@@ -15,6 +15,16 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.13.1',
+    date: 'Unreleased',
+    changes: {
+      fixed: [
+        'Overlays teleported from inside an MScheme (dialogs, menus, tooltips, sheets, select dropdowns, pickers, v-tooltip) keep its colors instead of the app\'s palette',
+        'A light/dark switch also transitions the colors of an MScheme',
+      ],
+    },
+  },
+  {
     version: '1.13.0',
     date: '2026-12-05',
     changes: {
