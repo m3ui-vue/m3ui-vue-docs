@@ -15,6 +15,20 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.13.2',
+    date: 'Unreleased',
+    changes: {
+      changed: [
+        'MRichTextEditor\'s placeholder, MPasswordMeter\'s labels and MFloorPlan\'s default statuses follow the locale (12 new locale strings)',
+        'Percentages and decimals follow the locale in MOrderBook, MCandlestickChart, MMortgageCalculator, MFileUpload and MFloorPlan',
+        'useSpring jumps to its target and MTransition only cross-fades with reduced motion',
+      ],
+      fixed: [
+        'MPinInput\'s boxes and MRating\'s value are announced in the app\'s language',
+      ],
+    },
+  },
+  {
     version: '1.13.1',
     date: '2026-12-05',
     changes: {
