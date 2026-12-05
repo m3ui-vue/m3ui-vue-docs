@@ -3,7 +3,7 @@
  * The lobby: a greeting with the balance, the daily bonus wheel (once a day), a card for each
  * game with a little scene of it, and the latest results.
  */
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { MBetChip, MButton, MIcon, MPlayingCard, MShape, MSpinWheel, useConfetti } from '@m3ui-vue/m3ui-vue'
 import type { SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
 import { chips, useCasino, type Screen } from '../useCasino'
@@ -23,6 +23,8 @@ const segments: (SpinWheelSegment & { amount: number })[] = [
 const wheel = ref<InstanceType<typeof MSpinWheel>>()
 const bonus = ref<number | null>(null)
 const spinning = ref(false)
+// Starting over makes the bonus ready again: forget today's prize
+watch(bonusReady, (ready) => ready && (bonus.value = null))
 async function spinBonus() {
   if (!bonusReady.value || spinning.value || !wheel.value) return
   spinning.value = true
@@ -35,6 +37,7 @@ async function spinBonus() {
 
 const games: { id: Screen; title: string; text: string; tone: string }[] = [
   { id: 'blackjack', title: 'Blackjack', text: 'Beat the dealer to 21. Blackjack pays 3 to 2.', tone: 'bg-primary-container text-on-primary-container' },
+  { id: 'poker', title: 'Video Poker', text: 'Jacks or Better: hold, draw, a royal pays 800.', tone: 'bg-primary text-on-primary' },
   { id: 'roulette', title: 'Roulette', text: 'European wheel, every bet on the layout.', tone: 'bg-tertiary-container text-on-tertiary-container' },
   { id: 'slots', title: 'Lucky Sevens', text: 'Three reels, a paytable with real odds.', tone: 'bg-secondary-container text-on-secondary-container' },
   { id: 'quick', title: 'Quick games', text: 'Over / Under dice, a coin toss and scratch tickets.', tone: 'bg-surface-container-highest text-on-surface' },
@@ -99,7 +102,7 @@ const ago = (t: number) => {
     <!-- Games -->
     <section>
       <h2 class="mb-3 px-1 text-title-large">Tables</h2>
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <button
           v-for="g in games"
           :key="g.id"
@@ -113,6 +116,9 @@ const ago = (t: number) => {
             <span v-if="g.id === 'blackjack'" class="cas-tile-art flex">
               <MPlayingCard rank="A" suit="hearts" :width="64" class="-rotate-6" />
               <MPlayingCard rank="J" suit="spades" :width="64" class="-ms-6 rotate-6" />
+            </span>
+            <span v-else-if="g.id === 'poker'" class="cas-tile-art flex gap-1">
+              <MPlayingCard v-for="r in (['10', 'J', 'Q', 'K', 'A'] as const)" :key="r" :rank="r" suit="spades" :width="40" :selected="r === 'A'" />
             </span>
             <span v-else-if="g.id === 'roulette'" class="cas-tile-art relative grid h-28 w-28 place-items-center">
               <span class="cas-mini-wheel absolute inset-0 rounded-full" />

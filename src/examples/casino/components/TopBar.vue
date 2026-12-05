@@ -1,17 +1,23 @@
 <script setup lang="ts">
 /*
- * The gem-shaped logo, the play-chip balance (it counts up and down on its own), then theme,
- * docs and source links.
+ * The gem-shaped logo, the play-chip balance (it counts up and down on its own), then start over
+ * (after a confirmation), theme, docs and source links.
  */
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { MAnimatedNumber, MIcon, MIconButton, MShape, MTooltip, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MAnimatedNumber, MConfirmDialog, MIcon, MIconButton, MShape, MTooltip, useTheme } from '@m3ui-vue/m3ui-vue'
 import { exampleSource } from '@/examples/registry'
 import { useCasino } from '../useCasino'
 
 const router = useRouter()
 const { theme, cycle } = useTheme()
-const { balance, screen } = useCasino()
+const { balance, screen, startOver } = useCasino()
+const confirming = ref(false)
+function restart() {
+  startOver()
+  screen.value = 'lobby'
+  confirming.value = false
+}
 const themeIcon = computed(() => ({ light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' })[theme.value])
 const openSource = () => window.open(exampleSource('casino'), '_blank', 'noopener')
 </script>
@@ -34,10 +40,21 @@ const openSource = () => window.open(exampleSource('casino'), '_blank', 'noopene
       <MAnimatedNumber :value="balance" class="text-title-medium font-medium tabular-nums" />
     </div>
 
+    <MTooltip text="Start over" placement="bottom">
+      <MIconButton icon="restart_alt" label="Start over" @click="confirming = true" />
+    </MTooltip>
     <MTooltip :text="`Theme: ${theme}`" placement="bottom">
       <MIconButton :icon="themeIcon" :label="`Theme: ${theme}`" @click="cycle" />
     </MTooltip>
     <MTooltip text="Back to the docs" placement="bottom"><MIconButton icon="menu_book" label="Back to the docs" @click="router.push('/examples')" /></MTooltip>
     <MTooltip text="View source on GitHub" placement="bottom"><MIconButton icon="code" label="View source on GitHub" @click="openSource" /></MTooltip>
+
+    <MConfirmDialog
+      v-model="confirming"
+      title="Start over?"
+      message="Your balance goes back to 1,000 play chips, the results are cleared and the daily bonus is ready again."
+      confirm-label="Start over"
+      @confirm="restart"
+    />
   </header>
 </template>

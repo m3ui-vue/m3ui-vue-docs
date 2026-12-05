@@ -24,6 +24,30 @@ const history = ref<RouletteNumber[]>([])
 const spinning = ref(false)
 const message = ref('Place your chips, then spin')
 
+// After a spin the chips stay on the layout, so you can see what you bet. The next chip placed (or Clear) sweeps them
+// off: only what that tap added stays.
+const settled = ref(false)
+const betKey = (b: RouletteBet) => `${b.kind}:${b.numbers.join(',')}`
+const tableBets = computed({
+  get: () => bets.value,
+  set: (next: RouletteBet[]) => {
+    if (settled.value) {
+      const before = new Map(bets.value.map((b) => [betKey(b), b.amount]))
+      next = next.flatMap((b) => {
+        const added = b.amount - (before.get(betKey(b)) ?? 0)
+        return added > 0 ? [{ ...b, amount: added }] : []
+      })
+      settled.value = false
+    }
+    bets.value = next
+  },
+})
+
+function clear() {
+  bets.value = []
+  settled.value = false
+}
+
 const staked = computed(() => bets.value.reduce((s, b) => s + b.amount, 0))
 
 async function spin() {
@@ -33,6 +57,7 @@ async function spin() {
     return
   }
   spinning.value = true
+  settled.value = false
   result.value = null
   message.value = 'No more bets'
   const n = await wheel.value.spin()
@@ -45,13 +70,14 @@ async function spin() {
     ? `${n} ${rouletteColor(n)} · ${s.winners.length} winning bet${s.winners.length > 1 ? 's' : ''}, +${chips(s.returned)}`
     : `${n} ${rouletteColor(n)} · no luck this time`
   if (s.net >= 200) fire({ from: 'top' })
-  previous.value = bets.value
-  bets.value = []
+  previous.value = bets.value.map((b) => ({ ...b }))
+  settled.value = true
   spinning.value = false
 }
 
 function rebet() {
   bets.value = previous.value.map((b) => ({ ...b }))
+  settled.value = false
 }
 
 const dot: Record<string, string> = { red: 'bg-[#c62828] text-white', black: 'bg-[#1d1b20] text-white', green: 'bg-[#2e7d32] text-white' }
@@ -82,7 +108,7 @@ const dot: Record<string, string> = { red: 'bg-[#c62828] text-white', black: 'bg
         </div>
 
         <div class="flex flex-wrap justify-center gap-2">
-          <MButton variant="text" icon="close" :disabled="!bets.length || spinning" @click="bets = []">Clear</MButton>
+          <MButton variant="text" icon="close" :disabled="!bets.length || spinning" @click="clear">Clear</MButton>
           <MButton v-if="previous.length && !bets.length" variant="tonal" icon="replay" :disabled="spinning" @click="rebet">Rebet</MButton>
           <MButton size="md" icon="autorenew" :disabled="!staked || spinning" :loading="spinning" @click="spin">
             Spin{{ staked ? ` · ${chips(staked)}` : '' }}
@@ -95,7 +121,7 @@ const dot: Record<string, string> = { red: 'bg-[#c62828] text-white', black: 'bg
     <section class="flex min-w-0 flex-col items-center gap-4 rounded-[2rem] bg-surface-container-low p-3 sm:p-6">
       <div class="cas-felt w-full rounded-[1.5rem] p-2 sm:p-4" :class="compact && 'max-w-[22rem]'">
         <MRouletteTable
-          v-model="bets"
+          v-model="tableBets"
           :chip-value="chip"
           :highlight="result"
           :disabled="spinning"

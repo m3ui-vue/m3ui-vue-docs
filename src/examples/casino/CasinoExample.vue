@@ -3,11 +3,13 @@
  * Casino example (Fortuna): a play-chip casino built only with m3ui-vue, around its games family.
  * - views/LobbyView.vue      greeting, daily bonus wheel (MSpinWheel), table cards, recent results
  * - views/BlackjackView.vue  blackjack on a felt table with MPlayingCard and MBetChip
+ * - views/PokerView.vue      video poker (Jacks or Better): hold cards, draw, a lit paytable
  * - views/RouletteView.vue   MRoulette + MRouletteTable, paid with settleRoulette()
  * - views/SlotsView.vue      MSlotMachine with a paytable that shows the real odds
  * - views/QuickView.vue      Over / Under with MDice, a coin toss (MCoinFlip), scratch tickets (MScratchCard)
  * - useCasino.ts             screen, balance (localStorage), chip value, results log, daily bonus
  * - blackjack.ts             the shoe, hand values and the dealer's rule, with no Vue in them
+ * - poker.ts                 the poker hand ranking and the 9/6 paytable, with no Vue in them
  * The whole app wears a scheme built from an emerald seed (MScheme), in light and dark.
  */
 import { computed, onMounted, ref } from 'vue'
@@ -17,6 +19,7 @@ import { useCasino, type Screen } from './useCasino'
 import TopBar from './components/TopBar.vue'
 import LobbyView from './views/LobbyView.vue'
 import BlackjackView from './views/BlackjackView.vue'
+import PokerView from './views/PokerView.vue'
 import RouletteView from './views/RouletteView.vue'
 import SlotsView from './views/SlotsView.vue'
 import QuickView from './views/QuickView.vue'
@@ -25,10 +28,11 @@ const { screen } = useCasino()
 const { widthClass } = useWindowSizeClass()
 const wide = computed(() => widthClass.value !== 'compact')
 
-const views = { lobby: LobbyView, blackjack: BlackjackView, roulette: RouletteView, slots: SlotsView, quick: QuickView }
+const views = { lobby: LobbyView, blackjack: BlackjackView, poker: PokerView, roulette: RouletteView, slots: SlotsView, quick: QuickView }
 const items: (ShortNavBarItem & NavRailItem)[] = [
   { value: 'lobby', label: 'Lobby', icon: 'home' },
   { value: 'blackjack', label: 'Blackjack', icon: 'playing_cards' },
+  { value: 'poker', label: 'Poker', icon: 'style' },
   { value: 'roulette', label: 'Roulette', icon: 'target' },
   { value: 'slots', label: 'Slots', icon: 'stars' },
   { value: 'quick', label: 'Quick', icon: 'casino' },

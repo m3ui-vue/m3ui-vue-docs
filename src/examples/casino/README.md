@@ -12,14 +12,16 @@ results on the server and passes them to the components (`spin(17)`, `roll([3, 4
 casino/
 ├── CasinoExample.vue        layout: MNavigationRail on wide screens, MShortNavigationBar on phones, top bar, pages;
 │                            an emerald scheme from MScheme; felt, tile and deal styles; loads DM Serif Display
-├── useCasino.ts             screen, play-chip balance (localStorage), chip value, results log, daily bonus
+├── useCasino.ts             screen, play-chip balance (localStorage), chip value, results log, daily bonus, start over
 ├── blackjack.ts             six-deck shoe (crypto shuffle), hand values, dealer rule and payouts, no Vue
+├── poker.ts                 Jacks or Better hand ranking, the 9/6 paytable, the winning cards, no Vue
 ├── components/
-│   ├── TopBar.vue           gem logo, the balance on MAnimatedNumber, theme, docs and source
+│   ├── TopBar.vue           gem logo, the balance on MAnimatedNumber, start over (MConfirmDialog), theme, docs and source
 │   └── ChipRack.vue         MBetChip values as a radio group
 └── views/
     ├── LobbyView.vue        greeting, the daily bonus MSpinWheel (slices sized by their odds), table cards, results
     ├── BlackjackView.vue    a felt table: cards dealt from the shoe, the hole card flipping, Hit / Stand / Double
+    ├── PokerView.vue        video poker: tap cards to hold (`selected`), Draw flips the rest over, a lit paytable
     ├── RouletteView.vue     MRoulette + MRouletteTable, settleRoulette() payouts, last numbers, Rebet
     ├── SlotsView.vue        MSlotMachine with weighted symbols and a paytable with each line's real odds
     └── QuickView.vue        Over / Under with two MDice, a coin toss with MCoinFlip, scratch tickets with MScratchCard
@@ -35,5 +37,9 @@ casino/
 - **Blackjack** keeps its rules in `blackjack.ts` (dealer stands on all 17s, blackjack pays 3 to 2; no split or
   insurance). Cards enter through a `TransitionGroup` from the shoe's corner, and the hole card turns over by
   switching `faceDown`.
+- **Video poker** deals a fresh 52-card deck each hand. Held cards are `selected`; the rest turn face down,
+  change while hidden and turn back over, so every card change is one of MPlayingCard's own 3D flips. The
+  paytable is the full-pay 9/6 Jacks or Better one, with the royal at its max-coin 800 for 1.
+- **Start over** (top bar) puts the balance back at 1,000 chips, clears the results and readies the daily bonus.
 - **Colors**: the whole app sits inside `MScheme` with an emerald seed, so every `--color-*` role (and the felt,
   mixed from `--color-primary`) follows light and dark.

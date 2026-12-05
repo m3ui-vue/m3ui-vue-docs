@@ -5,8 +5,8 @@
  */
 import { computed, ref, watch } from 'vue'
 
-export type Screen = 'lobby' | 'blackjack' | 'roulette' | 'slots' | 'quick'
-export type Game = 'Blackjack' | 'Roulette' | 'Slots' | 'Dice' | 'Coin' | 'Scratch' | 'Bonus'
+export type Screen = 'lobby' | 'blackjack' | 'poker' | 'roulette' | 'slots' | 'quick'
+export type Game = 'Blackjack' | 'Poker' | 'Roulette' | 'Slots' | 'Dice' | 'Coin' | 'Scratch' | 'Bonus'
 
 export interface LogEntry {
   id: number
@@ -58,6 +58,14 @@ export function useCasino() {
     balance.value = Math.max(balance.value, START)
   }
 
+  /** Back to a new player's state: 1,000 chips, no results, today's bonus ready again */
+  function startOver() {
+    balance.value = START
+    log.value = []
+    lastBonus.value = ''
+    localStorage.removeItem(BONUS_KEY)
+  }
+
   const bonusReady = computed(() => lastBonus.value !== today())
   function claimBonus(amount: number) {
     lastBonus.value = today()
@@ -68,7 +76,7 @@ export function useCasino() {
 
   const biggestWin = computed(() => log.value.reduce((m, e) => Math.max(m, e.net), 0))
 
-  return { screen, balance, chip, log, stake, pay, record, topUp, bonusReady, claimBonus, biggestWin }
+  return { screen, balance, chip, log, stake, pay, record, topUp, startOver, bonusReady, claimBonus, biggestWin }
 }
 
 export const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
