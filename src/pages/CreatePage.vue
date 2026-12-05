@@ -5,7 +5,7 @@ import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 const createCode = `pnpm create @m3ui-vue
 # npm create @m3ui-vue@latest · yarn create @m3ui-vue · bun create @m3ui-vue`
 
-const flagsCode = `pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --install
+const flagsCode = `pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --pm pnpm --install
 pnpm create @m3ui-vue my-app -y        # defaults: vite, purple, English`
 
 const templates = [
@@ -27,8 +27,9 @@ const templates = [
 
     <MCodeEditor :model-value="createCode" language="shell" :readonly="true" :line-numbers="false" min-height="40px" class="mb-4" />
     <p class="mb-8 text-body-medium text-on-surface-variant">
-      It asks for a name, a template, a palette, the language of the built-in text and, for Vue + Vite, Vue Router,
-      then installs the dependencies if you want.
+      It asks for a name, a template, a palette, the language of the built-in text, Vue Router (for Vue + Vite) and
+      the package manager (pnpm, npm, yarn or bun; the one you ran it with comes picked), then installs the
+      dependencies if you want.
     </p>
 
     <h2 class="mb-4 text-headline-small font-medium">Templates</h2>
