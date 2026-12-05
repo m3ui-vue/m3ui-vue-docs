@@ -60,19 +60,33 @@ function ch(base: string, names: string[]): DrawerItem[] {
 
 export const sections: DrawerSection[] = [
   {
-    title: 'Getting Started',
-    icon: 'rocket_launch',
+    title: 'Overview',
+    icon: 'home',
     collapsible: true,
     items: [
       { value: '/', label: 'Introduction', icon: 'home', to: '/' },
       { value: '/about', label: 'About', icon: 'info', to: '/about' },
+      { value: '/community', label: 'Community', icon: 'groups', to: '/community' },
+    ],
+  },
+  {
+    title: 'Getting Started',
+    icon: 'rocket_launch',
+    collapsible: true,
+    items: [
       { value: '/getting-started/create', label: 'Create a project', icon: 'rocket_launch', to: '/getting-started/create' },
       { value: '/getting-started/setup', label: 'Setup', icon: 'build', to: '/getting-started/setup' },
       { value: '/getting-started/nuxt', label: 'Nuxt & SSR', icon: 'dns', to: '/getting-started/nuxt' },
+    ],
+  },
+  {
+    title: 'Guides',
+    icon: 'menu_book',
+    collapsible: true,
+    items: [
       { value: '/getting-started/i18n', label: 'i18n', icon: 'translate', to: '/getting-started/i18n' },
       { value: '/getting-started/rtl', label: 'Right to left', icon: 'format_textdirection_r_to_l', to: '/getting-started/rtl' },
       { value: '/getting-started/plugins', label: 'Plugins', icon: 'extension', to: '/getting-started/plugins' },
-      { value: '/community', label: 'Community', icon: 'groups', to: '/community' },
       { value: '/getting-started/ai', label: 'AI agents', icon: 'smart_toy', to: '/getting-started/ai' },
     ],
   },
