@@ -26,6 +26,8 @@ const versions: Version[] = [
         'MDataTable: a column\'s render draws its cells from code (text or VNodes made with h())',
       ],
       changed: [
+        'Focus rings follow M3\'s focus indicator everywhere (3px secondary, 2px outside)',
+        'State layers at M3\'s opacities: 4% hovers (tables, trees, date pickers…) are 8%',
         'MAlert\'s info type (its default) and MResult\'s info status use the info colors instead of primary-container',
         'The ready-made palettes set success, warning and info harmonized with their seed',
         'MRichTextEditor\'s placeholder, MPasswordMeter\'s labels and MFloorPlan\'s default statuses follow the locale (12 new locale strings)',
