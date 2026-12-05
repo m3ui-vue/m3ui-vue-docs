@@ -120,7 +120,7 @@ const controlsCode = `<!-- main: m3WindowOptions({ controls: 'custom' }) — a f
 const props: PropDef[] = [
   { name: 'title', type: 'string', description: 'The window title (or the default slot)' },
   { name: 'icon', type: 'string', description: "App icon: an image (a path, an import, a URL or data: URL, shown at 20px) or a Material Symbol name ('edit_note')" },
-  { name: 'menus', type: 'MenuBarMenu[]', description: 'Menus (File, Edit…), rendered by MMenuBar: icons, shortcut hints, checks, dividers, submenus' },
+  { name: 'menus', type: 'MenuBarMenu[]', description: "Menus (File, Edit…), rendered by MMenuBar: icons, shortcut hints, checks, dividers, submenus. With native controls on macOS they go to the menu bar at the top of the screen instead (0.3.0)" },
   { name: 'menusPosition', type: "'inline' | 'below'", default: "'inline'", description: "inline: in the bar, after the icon. below: a row of their own under the bar, the classic desktop layout (that row doesn't drag the window)" },
   { name: 'menusVisibility', type: "'visible' | 'compact' | 'toggle' | 'hidden'", default: "'visible'", description: "As VS Code's menu bar visibility. compact: one ☰ button in the bar holding every menu. toggle: hidden until Alt is pressed and released alone; hidden again after a pick, Esc or a click elsewhere. hidden: no menus (offer another way to reach their actions)" },
   { name: 'color', type: 'string', default: "'surface'", description: "Bar color: an M3 role ('surface-container', 'primary-container') or any CSS color. The native buttons take it too" },
@@ -200,10 +200,18 @@ const slots: SlotDef[] = [
       </div>
     </ComponentDemo>
 
-    <p class="mb-8 text-body-medium text-on-surface-variant">
+    <p class="mb-4 text-body-medium text-on-surface-variant">
       Shortcut texts are only hints: bind the keys yourself (a <code :class="code">keydown</code> listener, or
       Electron's <code :class="code">Menu</code> accelerators). Each menu and item is documented on
       <RouterLink to="/components/navigation/mmenubar" class="text-primary underline">MMenuBar</RouterLink>.
+    </p>
+    <p class="mb-8 text-body-medium text-on-surface-variant">
+      <strong>On macOS with native controls</strong> the menus go to the menu bar at the top of the screen, like
+      every Mac app's: the app menu (About, Hide, Quit) comes first, then a standard Edit menu (it's what makes ⌘C/⌘V
+      work in the page) unless yours is called Edit, then yours. The same <code :class="code">onSelect</code> and
+      <code :class="code">menu-select</code> run, and there the shortcuts are bound by the menu: don't bind those keys
+      yourself too. Native menus have no icons, and <code :class="code">selected</code> shows as a check. On Windows and
+      Linux the native mode has no system title bar to hold a menu, so they stay in the bar.
     </p>
 
     <ComponentDemo title="Your Own Content" description="#start goes after the icon and menus, #end before the window buttons. The centered title stays centered on the window." :code="slotsCode">
