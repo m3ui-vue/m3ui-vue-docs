@@ -13,7 +13,7 @@ const exportButtonProps: PropDef[] = [
   { name: 'data', type: 'Record<string, unknown>[]', description: 'Array of objects to export' },
   { name: 'format', type: "'csv' | 'json'", default: "'csv'", description: 'Export format' },
   { name: 'filename', type: 'string', default: "'export'", description: 'Filename without extension — the extension is added automatically' },
-  { name: 'label', type: 'string', default: "'Export'", description: 'Button label (overridden by the default slot)' },
+  { name: 'label', type: 'string', default: "locale's export", description: 'Button label (overridden by the default slot); defaults to the locale\'s export string' },
   { name: 'icon', type: 'string', default: "'download'", description: 'Leading Material Symbol icon' },
   { name: 'variant', type: "'filled' | 'tonal' | 'outlined' | 'text' | 'elevated'", default: "'outlined'", description: 'Visual style (same as MButton)' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: 'Button size' },

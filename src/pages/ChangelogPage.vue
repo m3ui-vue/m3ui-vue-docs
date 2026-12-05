@@ -16,11 +16,16 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.13.1',
-    date: 'Unreleased',
+    date: '2026-12-05',
     changes: {
+      changed: [
+        'MCopyButton and MExportButton take their default labels from the locale',
+        'A plural\'s # in locale messages uses the locale\'s number grouping',
+      ],
       fixed: [
         'Overlays teleported from inside an MScheme (dialogs, menus, tooltips, sheets, select dropdowns, pickers, v-tooltip) keep its colors instead of the app\'s palette',
         'A light/dark switch also transitions the colors of an MScheme',
+        'Built-in text that skipped the app\'s locale (MStepper, MCodeEditor, MShader, MBar, MBreadcrumbs, MSignaturePad, MMarkdown, PDF notes, MFlow, MPdfSigner, MVirtualTable): 10 new locale strings',
       ],
     },
   },
