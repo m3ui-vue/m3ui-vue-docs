@@ -86,6 +86,21 @@ const STATIC = [
     description: "The Electron window from Vue: maximized and focus state, taskbar and dock progress, badges, attention requests and the system accent color.",
   },
   {
+    path: '/integrations/tauri',
+    title: `Tauri — ${SITE_NAME}`,
+    description: 'Build a desktop app with M3UI Vue and Tauri 2: an M3 title bar with your icon, menus and window buttons, native menus and title bar when you want them, plus taskbar progress and badges.',
+  },
+  {
+    path: '/integrations/tauri/mtitlebar',
+    title: `MTitleBar · Tauri title bar for Vue — ${SITE_NAME}`,
+    description: 'A Material 3 title bar for Tauri apps in Vue: app icon, menus, your own content, M3 window buttons laid out like the desktop\'s, or the system title bar and native menus.',
+  },
+  {
+    path: '/integrations/tauri/usetauriwindow',
+    title: `useTauriWindow — ${SITE_NAME}`,
+    description: "The Tauri window from Vue: maximized and focus state, the desktop's button layout, taskbar and dock progress, badges and attention requests.",
+  },
+  {
     path: '/getting-started/i18n',
     title: `Internationalization (i18n) — ${SITE_NAME}`,
     description: pageIntro('I18nPage.vue').description,

@@ -51,14 +51,20 @@ importers:
         specifier: ^6.43.11
         version: 6.43.15
       '@m3ui-vue/electron':
-        specifier: ^0.2.0
-        version: 0.2.0(@m3ui-vue/m3ui-vue@1.13.0(6e4ae89b24e5bb72ebac8524acd45d73))(vue@3.5.44(typescript@7.0.2))
+        specifier: ^0.3.0
+        version: 0.3.0(@m3ui-vue/m3ui-vue@1.13.1(6e4ae89b24e5bb72ebac8524acd45d73))(vue@3.5.44(typescript@7.0.2))
       '@m3ui-vue/m3ui-vue':
-        specifier: ^1.13.0
-        version: 1.13.0(6e4ae89b24e5bb72ebac8524acd45d73)
+        specifier: ^1.13.1
+        version: 1.13.1(6e4ae89b24e5bb72ebac8524acd45d73)
+      '@m3ui-vue/tauri':
+        specifier: ^0.1.0
+        version: 0.1.0(@m3ui-vue/m3ui-vue@1.13.1(6e4ae89b24e5bb72ebac8524acd45d73))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.3.5(jiti@2.7.0))
+      '@tauri-apps/api':
+        specifier: ^2.13.0
+        version: 2.13.0
       '@tiptap/extension-color':
         specifier: ^3.31.3
         version: 3.32.0(@tiptap/extension-text-style@3.32.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0)))
@@ -302,8 +308,8 @@ packages:
   '@lezer/rust@1.0.3':
     resolution: {integrity: sha512-XxErOjZzQ7yJt1agUT4fu9qQvESZ3acgoxpPaPTPOiUx+duCjaVAtZGFIgphkHxlN05djdVAIOy/wItShMEjqQ==}
 
-  '@m3ui-vue/electron@0.2.0':
-    resolution: {integrity: sha512-jvDl/e4w+Wij4Kvp6zB5AeIKtdLz2hrj1QSaBhTHoj5M3+jtuli8WTPb3IR1XEIwOJ9GkjqsQsB1hPXAz//DmQ==}
+  '@m3ui-vue/electron@0.3.0':
+    resolution: {integrity: sha512-POKEob5dPY27uCEX7erqNOzD9McGCD7SHStucHqNquWb2rhX2xI+Fo5muycQ1ztafSGOHBb3qSVR6DP2SuG0Ew==}
     peerDependencies:
       '@m3ui-vue/m3ui-vue': ^1.13.0
       electron: '>=33'
@@ -312,8 +318,8 @@ packages:
       electron:
         optional: true
 
-  '@m3ui-vue/m3ui-vue@1.13.0':
-    resolution: {integrity: sha512-OnNPDC95CkEgY69TA8TxSLH2IQgBPToE3xPJzc9A2zCHLmROIpG1EgnJMGpvNGjsIT6ucG/oPhLldw40Y/GkFA==}
+  '@m3ui-vue/m3ui-vue@1.13.1':
+    resolution: {integrity: sha512-iYfLBMkJRGE1ak0VqzItIJBIW0K8udCMJCmGD3KOGYHg6H591w8ci9FG4uoFd6vPaGkc45vp/iwQD/fr/k7mOg==}
     peerDependencies:
       '@codemirror/commands': '*'
       '@codemirror/lang-cpp': '*'
@@ -429,6 +435,13 @@ packages:
         optional: true
       vue-chartjs:
         optional: true
+
+  '@m3ui-vue/tauri@0.1.0':
+    resolution: {integrity: sha512-TW+qoQ1cXZJ4Vz0XAKeqf6bbu+kfj4XyQ8CKM/RXhmNby9xuNsHSzR+e63PwuJfphmFWDbSIaM5wCcUMxjlo2g==}
+    peerDependencies:
+      '@m3ui-vue/m3ui-vue': ^1.13.0
+      '@tauri-apps/api': '>=2.0.0'
+      vue: ^3.5.0
 
   '@mapbox/jsonlint-lines-primitives@2.0.3':
     resolution: {integrity: sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==}
@@ -738,6 +751,9 @@ packages:
     resolution: {integrity: sha512-yYU8cogLeSh/ms2jh8Fj7jaba/EWa7Ja6GoUqYZaraEuCI5YS6ms6ObZgjjedm+jm6XZjdNRWBpPP6Z86oOxcw==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
+
+  '@tauri-apps/api@2.13.0':
+    resolution: {integrity: sha512-O0uLpOZcFxbHMtkSv8sE6WNTuoUu4pOHtKQn0R6GPAFNJaOgaFa+LrR3emw1jRWA9ebVC8PZUS3Q2p881yFNrA==}
 
   '@tiptap/core@3.32.0':
     resolution: {integrity: sha512-Ghh2h02GKSqzytQGcLV4espYOG4EHxjj0MsrUB2Vnr47xmlZYRf6r7k2J09H+JpBdaGrWwrTkyBEi5i3c3yy2Q==}
@@ -2004,12 +2020,12 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.11
 
-  '@m3ui-vue/electron@0.2.0(@m3ui-vue/m3ui-vue@1.13.0(6e4ae89b24e5bb72ebac8524acd45d73))(vue@3.5.44(typescript@7.0.2))':
+  '@m3ui-vue/electron@0.3.0(@m3ui-vue/m3ui-vue@1.13.1(6e4ae89b24e5bb72ebac8524acd45d73))(vue@3.5.44(typescript@7.0.2))':
     dependencies:
-      '@m3ui-vue/m3ui-vue': 1.13.0(6e4ae89b24e5bb72ebac8524acd45d73)
+      '@m3ui-vue/m3ui-vue': 1.13.1(6e4ae89b24e5bb72ebac8524acd45d73)
       vue: 3.5.44(typescript@7.0.2)
 
-  '@m3ui-vue/m3ui-vue@1.13.0(6e4ae89b24e5bb72ebac8524acd45d73)':
+  '@m3ui-vue/m3ui-vue@1.13.1(6e4ae89b24e5bb72ebac8524acd45d73)':
     dependencies:
       shape-morph: 0.4.0
       tailwindcss: 4.3.3
@@ -2053,6 +2069,12 @@ snapshots:
       vue-chartjs: 5.3.4(chart.js@4.5.1)(vue@3.5.44(typescript@7.0.2))
     transitivePeerDependencies:
       - react
+
+  '@m3ui-vue/tauri@0.1.0(@m3ui-vue/m3ui-vue@1.13.1(6e4ae89b24e5bb72ebac8524acd45d73))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))':
+    dependencies:
+      '@m3ui-vue/m3ui-vue': 1.13.1(6e4ae89b24e5bb72ebac8524acd45d73)
+      '@tauri-apps/api': 2.13.0
+      vue: 3.5.44(typescript@7.0.2)
 
   '@mapbox/jsonlint-lines-primitives@2.0.3': {}
 
@@ -2265,6 +2287,8 @@ snapshots:
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
       vite: 8.3.5(jiti@2.7.0)
+
+  '@tauri-apps/api@2.13.0': {}
 
   '@tiptap/core@3.32.0(@tiptap/pm@3.32.0)':
     dependencies:

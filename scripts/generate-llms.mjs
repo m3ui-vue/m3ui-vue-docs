@@ -120,7 +120,7 @@ function pageInfo(section, name) {
 
 const guides = [
   { section: 'getting-started', label: 'Getting started', pages: [['setup', 'SetupPage'], ['nuxt', 'NuxtPage'], ['i18n', 'I18nPage'], ['ai', 'AiPage']] },
-  { section: 'integrations', label: 'Integrations', pages: [['electron', 'integrations/ElectronPage'], ['electron/mtitlebar', 'integrations/electron/MTitleBar'], ['electron/useelectronwindow', 'integrations/electron/useElectronWindow']] },
+  { section: 'integrations', label: 'Integrations', pages: [['electron', 'integrations/ElectronPage'], ['electron/mtitlebar', 'integrations/electron/MTitleBar'], ['electron/useelectronwindow', 'integrations/electron/useElectronWindow'], ['tauri', 'integrations/TauriPage'], ['tauri/mtitlebar', 'integrations/tauri/MTitleBar'], ['tauri/usetauriwindow', 'integrations/tauri/useTauriWindow']] },
   { section: 'styles', label: 'Styles', pages: [['palettes', 'PalettesPage'], ['colors', 'ColorsPage'], ['typography', 'TypographyPage'], ['shapes', 'ShapesPage'], ['motion', 'MotionPage']] },
 ]
 

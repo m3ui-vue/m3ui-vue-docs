@@ -83,6 +83,11 @@ export const sections: DrawerSection[] = [
           { value: '/integrations/electron/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/electron/mtitlebar' },
           { value: '/integrations/electron/useelectronwindow', label: 'useElectronWindow', icon: 'function', to: '/integrations/electron/useelectronwindow' },
         ] },
+      { value: '/integrations/tauri', label: 'Tauri', icon: 'desktop_windows', to: '/integrations/tauri',
+        children: [
+          { value: '/integrations/tauri/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/tauri/mtitlebar' },
+          { value: '/integrations/tauri/usetauriwindow', label: 'useTauriWindow', icon: 'function', to: '/integrations/tauri/usetauriwindow' },
+        ] },
     ],
   },
   {

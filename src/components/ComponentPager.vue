@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { MIcon } from '@m3ui-vue/m3ui-vue'
+import { useRoute } from 'vue-router'
 import { componentPageOrder, groupPageOrders } from '@/nav/sections'
 
 const props = defineProps<{ current: string }>()
+const route = useRoute()
 
-// Components page through each other; a composable or directive pages within its own group.
-const order = computed(() =>
-  [componentPageOrder, ...groupPageOrders].find((o) => o.some((c) => c.name === props.current)) ?? componentPageOrder,
-)
-const index = computed(() => order.value.findIndex((c) => c.name === props.current))
+// Components page through each other; a composable or directive pages within its own group. The page is found by
+// its path first: two integrations both have an MTitleBar page
+const orders = [componentPageOrder, ...groupPageOrders]
+const byPath = computed(() => orders.find((o) => o.some((c) => c.to === route.path)))
+const order = computed(() => byPath.value ?? orders.find((o) => o.some((c) => c.name === props.current)) ?? componentPageOrder)
+const index = computed(() => order.value.findIndex((c) => (byPath.value ? c.to === route.path : c.name === props.current)))
 const prev = computed(() => (index.value > 0 ? order.value[index.value - 1] : null))
 const next = computed(() =>
   index.value >= 0 && index.value < order.value.length - 1

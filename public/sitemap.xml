@@ -13,6 +13,30 @@
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/integrations/electron</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/electron/mtitlebar</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/electron/useelectronwindow</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/tauri</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/tauri/mtitlebar</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/tauri/usetauriwindow</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/getting-started/i18n</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
@@ -506,6 +530,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/navigation/mmenu</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/navigation/mmenubar</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>

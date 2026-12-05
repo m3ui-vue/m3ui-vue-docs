@@ -27,7 +27,8 @@ const componentRoutes: RouteRecordRaw[] = Object.entries(componentPageModules).m
 const integrationPageModules = import.meta.glob('./pages/integrations/*/*.vue')
 const integrationRoutes: RouteRecordRaw[] = Object.entries(integrationPageModules).map(([path, loader]) => {
   const [, integration, name] = path.match(/\.\/pages\/integrations\/([^/]+)\/([^/]+)\.vue$/)!
-  return { path: `/integrations/${integration}/${name.toLowerCase()}`, component: loader as RouteRecordRaw['component'], meta: { title: `${name} · Electron` } }
+  const label = integration.charAt(0).toUpperCase() + integration.slice(1)
+  return { path: `/integrations/${integration}/${name.toLowerCase()}`, component: loader as RouteRecordRaw['component'], meta: { title: `${name} · ${label}` } }
 })
 
 // Same for the top-level Composables and Directives groups: src/pages/<group>/<name>.vue → /<group>/<name>.
@@ -84,6 +85,11 @@ const router = createRouter({
       path: '/integrations/electron',
       component: () => import('./pages/integrations/ElectronPage.vue'),
       meta: { title: 'Electron setup' },
+    },
+    {
+      path: '/integrations/tauri',
+      component: () => import('./pages/integrations/TauriPage.vue'),
+      meta: { title: 'Tauri setup' },
     },
     ...integrationRoutes,
     {

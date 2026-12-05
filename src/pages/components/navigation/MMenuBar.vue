@@ -113,8 +113,9 @@ const types: TypeDef[] = [
       A desktop-style menu bar (File, Edit, View…) built from MMenu: each title opens its menu, and while one is open,
       hovering another title or pressing ←/→ moves to it. Menus are data: items with icons, shortcut hints, checks,
       dividers and submenus. Keyboard: ←/→ between titles, ↓ or Enter to open, Esc to close and return to the title.
-      It's what <RouterLink to="/integrations/electron/mtitlebar" class="text-primary underline">MTitleBar</RouterLink> renders
-      for its <code>menus</code> prop.
+      It's what MTitleBar (<RouterLink to="/integrations/electron/mtitlebar" class="text-primary underline">Electron</RouterLink>,
+      <RouterLink to="/integrations/tauri/mtitlebar" class="text-primary underline">Tauri</RouterLink>) renders for its
+      <code>menus</code> prop.
     </p>
 
     <ComponentDemo title="Menu Bar" description="Open File, then slide over the other titles. Word wrap toggles, View picks one." :code="basicCode">
