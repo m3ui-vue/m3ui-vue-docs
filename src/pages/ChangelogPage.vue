@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MTextField: density (comfortable 48px, compact 40px)',
         'MDataTable: a column\'s render draws its cells from code (text or VNodes made with h())',
       ],
       changed: [
@@ -27,6 +28,7 @@ const versions: Version[] = [
         'useSpring jumps to its target and MTransition only cross-fades with reduced motion',
       ],
       fixed: [
+        'Checkboxes, radios, chips, MButtonGroup and MSegmentedButton segments take a 48px tap on touch screens',
         'MPinInput\'s boxes and MRating\'s value are announced in the app\'s language',
       ],
     },

@@ -58,6 +58,7 @@ const textFieldProps: PropDef[] = [
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button when the field has a value' },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'debounce', type: 'number', default: '0', description: 'Delay (ms) before firing the @debounced event. v-model always updates immediately' },
+  { name: 'density', type: "'default' | 'comfortable' | 'compact'", default: "'default'", description: "Height of a single-line field: 56px (M3's only size), 48px or 40px, for dense forms, toolbars and tables. Multiline fields ignore it" },
 ]
 
 const textFieldEvents: EventDef[] = [
@@ -69,6 +70,7 @@ const textFieldEvents: EventDef[] = [
 const textFieldSlots: SlotDef[] = [
   { name: 'trailing', description: 'Custom trailing content (e.g. an icon button) — replaces the built-in clear button when present' },
 ]
+const densityValue = ref('Ada Lovelace')
 </script>
 
 <template>
@@ -89,6 +91,25 @@ const textFieldSlots: SlotDef[] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Filled" />
         <MTextField v-model="textOutlined" label="Outlined" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Density"
+      description="M3 has a single 56px text field; comfortable (48px) and compact (40px) are for dense forms, toolbars and table filters."
+      :code="`<template>
+  <MTextField v-model=&quot;value&quot; label=&quot;Default&quot; />
+  <MTextField v-model=&quot;value&quot; label=&quot;Comfortable&quot; density=&quot;comfortable&quot; />
+  <MTextField v-model=&quot;value&quot; label=&quot;Compact&quot; density=&quot;compact&quot; leading-icon=&quot;search&quot; clearable />
+</template>`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-3">
+        <MTextField v-model="densityValue" label="Default" />
+        <MTextField v-model="densityValue" label="Comfortable" density="comfortable" />
+        <MTextField v-model="densityValue" label="Compact" density="compact" leading-icon="search" clearable />
+        <MTextField v-model="densityValue" label="Default" variant="outlined" />
+        <MTextField v-model="densityValue" label="Comfortable" variant="outlined" density="comfortable" />
+        <MTextField v-model="densityValue" label="Compact" variant="outlined" density="compact" leading-icon="search" clearable />
       </div>
     </ComponentDemo>
 
