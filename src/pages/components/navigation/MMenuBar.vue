@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MMenuBar, MChip, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
+import { MMenuBar, MChip, MSegmentedButton, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -10,6 +10,12 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
 const last = ref('')
+const speed = ref('1.5')
+const speeds = [
+  { value: '1', label: '1×' },
+  { value: '1.5', label: '1.5×' },
+  { value: '2', label: '2×' },
+]
 const wrap = ref(true)
 const zoom = ref('100%')
 const menus = computed<MenuBarMenu[]>(() => [
@@ -73,6 +79,7 @@ const menus = computed<MenuBarMenu[]>(() => [
 const props: PropDef[] = [
   { name: 'menus', type: 'MenuBarMenu[]', default: '[]', description: 'The menus, in order (see the types below)' },
   { name: 'height', type: 'number', default: '32', description: 'Height of the menu titles in px' },
+  { name: 'speed', type: 'number', default: '1.5', description: "How fast menus open and close, as a multiple of M3's spring (MMenu's speed). Quicker than a plain MMenu, as desktop menus are; 1 gives M3's own pace" },
   { name: 'label', type: 'string', description: "Accessible name of the bar (default: the locale's menuBarLabel, \"Menu bar\")" },
 ]
 const events = [
@@ -121,8 +128,9 @@ const types: TypeDef[] = [
     <ComponentDemo title="Menu Bar" description="Open File, then slide over the other titles. Word wrap toggles, View picks one." :code="basicCode">
       <div class="flex w-full flex-col items-start gap-4">
         <div class="w-full rounded-xl bg-surface-container px-2 py-1">
-          <MMenuBar :menus="menus" @select="(item) => (last = item.label ?? '')" />
+          <MMenuBar :menus="menus" :speed="Number(speed)" @select="(item) => (last = item.label ?? '')" />
         </div>
+        <MSegmentedButton v-model="speed" :options="speeds" />
         <div class="flex flex-wrap gap-2">
           <MChip icon="touch_app">Last: {{ last || '—' }}</MChip>
           <MChip icon="wrap_text">Wrap: {{ wrap ? 'on' : 'off' }}</MChip>

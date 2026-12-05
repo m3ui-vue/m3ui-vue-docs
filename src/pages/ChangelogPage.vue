@@ -15,6 +15,18 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.15.0',
+    date: '2026-12-05',
+    changes: {
+      added: [
+        'speed prop on MMenu and MContextMenu: the panel\'s M3 spring played faster or slower',
+      ],
+      changed: [
+        'MMenuBar opens its menus at 1.5× by default (speed prop), as desktop menus do; MTitleBar in Electron and Tauri too',
+      ],
+    },
+  },
+  {
     version: '1.14.0',
     date: '2026-12-05',
     changes: {
