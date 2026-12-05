@@ -10,6 +10,7 @@ const components = [
   { name: 'MSpotlightSearch', description: 'A spotlight-style search overlay for consumer-driven async results.' },
   { name: 'MChart', description: 'A theme-aware Chart.js wrapper — line, bar, pie, doughnut, and radar.' },
   { name: 'MShader', description: 'A canvas container for hand-written GLSL/WGSL shaders.' },
+  { name: 'MParticles', description: 'Animated particles (links, snow, bubbles, stars) in the theme\'s colors, on tsParticles.' },
   { name: 'MQRCode', description: 'Generates a scannable QR code as inline SVG.' },
   { name: 'MBarcode', description: 'Generates a barcode as inline SVG in several symbologies.' },
   { name: 'MSeatMap', description: 'Seat picker for cinemas, theaters, buses and planes, drawn from rows of characters.' },

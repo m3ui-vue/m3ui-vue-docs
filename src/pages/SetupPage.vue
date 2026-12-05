@@ -77,6 +77,7 @@ import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
 import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
+import { MParticles, useParticles } from '@m3ui-vue/m3ui-vue/particles'
 import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'
 import { MMap } from '@m3ui-vue/m3ui-vue/map'
 import { MPdfViewer } from '@m3ui-vue/m3ui-vue/pdf'
@@ -94,6 +95,7 @@ const optionalDeps = [
   { sub: 'rich-text-editor', components: 'MRichTextEditor', install: 'pnpm add @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/extension-underline @tiptap/extension-text-align @tiptap/extension-link @tiptap/extension-image @tiptap/extension-color @tiptap/extension-text-style @tiptap/extension-highlight' },
   { sub: 'terminal', components: 'MTerminal', install: 'pnpm add @xterm/xterm @xterm/addon-fit' },
   { sub: 'qrcode', components: 'MQRCode', install: 'pnpm add qrcode-generator' },
+  { sub: 'particles', components: 'MParticles, useParticles', install: 'pnpm add @tsparticles/engine @tsparticles/slim' },
   { sub: 'barcode', components: 'MBarcode', install: 'pnpm add jsbarcode' },
   { sub: 'map', components: 'MMap and its family (markers, popups, layers, clusters, routes, draw, measure, search…), MAddressField', install: 'pnpm add maplibre-gl' },
   { sub: 'pdf', components: 'MPdfViewer', install: 'pnpm add pdfjs-dist' },

@@ -15,9 +15,12 @@ interface Version {
 
 const versions: Version[] = [
   {
-    version: '1.13.3',
+    version: '1.14.0',
     date: 'Unreleased',
     changes: {
+      added: [
+        'MParticles and useParticles (/particles, on tsParticles): presets in the theme\'s colors that follow dark mode and palettes',
+      ],
       fixed: [
         'MSwitch toggles with Enter as well as Space',
       ],
