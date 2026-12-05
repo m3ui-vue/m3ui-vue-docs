@@ -46,7 +46,7 @@ const listItemProps: PropDef[] = [
   { name: 'avatarName', type: 'string', description: "Name for the avatar (when leading='avatar')" },
   { name: 'avatarSrc', type: 'string', description: "Photo for the avatar (when leading='avatar'); the initials of avatarName show while it's missing or broken" },
   { name: 'image', type: 'string', description: "Image URL (when leading='image')" },
-  { name: 'iconContainerColor', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'", default: "'primary'", description: "Icon container background color (when leading='icon-container')" },
+  { name: 'iconContainerColor', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", default: "'primary'", description: "Icon container background color (when leading='icon-container')" },
   { name: 'trailingIcon', type: 'string', description: 'Trailing icon name' },
   { name: 'trailingText', type: 'string', description: 'Trailing text label' },
   { name: 'trailing', type: "'icon' | 'text' | 'switch' | 'checkbox'", description: 'Trailing element type — auto-resolves from trailingIcon/trailingText when omitted' },

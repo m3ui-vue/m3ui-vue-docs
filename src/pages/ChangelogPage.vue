@@ -19,10 +19,13 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'An info color role (info, on-info, info-container, on-info-container), harmonized with a seed; MChip, MStatCard, MKanban, MListItem and MNotificationCenter take info as a color',
         'MTextField: density (comfortable 48px, compact 40px)',
         'MDataTable: a column\'s render draws its cells from code (text or VNodes made with h())',
       ],
       changed: [
+        'MAlert\'s info type (its default) and MResult\'s info status use the info colors instead of primary-container',
+        'The ready-made palettes set success, warning and info harmonized with their seed',
         'MRichTextEditor\'s placeholder, MPasswordMeter\'s labels and MFloorPlan\'s default statuses follow the locale (12 new locale strings)',
         'Percentages and decimals follow the locale in MOrderBook, MCandlestickChart, MMortgageCalculator, MFileUpload and MFloorPlan',
         'useSpring jumps to its target and MTransition only cross-fades with reduced motion',

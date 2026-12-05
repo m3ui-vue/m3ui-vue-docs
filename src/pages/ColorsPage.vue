@@ -44,7 +44,7 @@ const groups: { group: string; note?: string; roles: Role[] }[] = [
   },
   {
     group: 'Success',
-    note: 'A library extension, not an M3 role: the same in every built-in palette; with a seed it is harmonized toward the seed hue, as M3 does with custom colors',
+    note: 'A library extension, not an M3 role: each built-in palette and any seed harmonizes it toward its own hue, as M3 does with custom colors',
     roles: [
       { name: 'success', use: 'Success states' },
       { name: 'on-success', use: 'Text and icons on success' },
@@ -60,6 +60,16 @@ const groups: { group: string; note?: string; roles: Role[] }[] = [
       { name: 'on-warning', use: 'Text and icons on warning' },
       { name: 'warning-container', use: 'Warning banners and backgrounds' },
       { name: 'on-warning-container', use: 'Text and icons on warning-container' },
+    ],
+  },
+  {
+    group: 'Info',
+    note: 'The third status extension (M3 custom-color tones of light blue #0288d1), for neutral notices: MAlert and MResult use it, and MChip, MStatCard, MListItem, MKanban and MNotificationCenter take it as a color; harmonized like the others',
+    roles: [
+      { name: 'info', use: 'Informational states' },
+      { name: 'on-info', use: 'Text and icons on info' },
+      { name: 'info-container', use: 'Info banners and backgrounds' },
+      { name: 'on-info-container', use: 'Text and icons on info-container' },
     ],
   },
   {
