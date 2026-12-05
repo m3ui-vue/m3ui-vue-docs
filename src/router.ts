@@ -103,6 +103,16 @@ const router = createRouter({
       meta: { title: 'Right to left (RTL)' },
     },
     {
+      path: '/getting-started/create',
+      component: () => import('./pages/CreatePage.vue'),
+      meta: { title: 'Create a project' },
+    },
+    {
+      path: '/community',
+      component: () => import('./pages/CommunityPage.vue'),
+      meta: { title: 'Community' },
+    },
+    {
       path: '/getting-started/plugins',
       component: () => import('./pages/PluginsPage.vue'),
       meta: { title: 'Plugins' },

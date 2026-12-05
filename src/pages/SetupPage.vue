@@ -107,7 +107,9 @@ const optionalDeps = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">Setup</h1>
     <p class="mb-6 text-body-large text-on-surface-variant">
-      Get M3UI Vue up and running in your project in a few steps.
+      Get M3UI Vue up and running in your project in a few steps. Starting from scratch?
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pnpm create @m3ui-vue</code>
+      does all of this for you: see <RouterLink to="/getting-started/create" class="text-primary underline">Create a project</RouterLink>.
     </p>
 
     <MCard class="mb-8 flex items-start gap-3 p-4">

@@ -111,6 +111,16 @@ const STATIC = [
     description: pageIntro('RtlPage.vue').description,
   },
   {
+    path: '/getting-started/create',
+    title: `Create a project — ${SITE_NAME}`,
+    description: pageIntro('CreatePage.vue').description,
+  },
+  {
+    path: '/community',
+    title: `Community — ${SITE_NAME}`,
+    description: pageIntro('CommunityPage.vue').description,
+  },
+  {
     path: '/getting-started/plugins',
     title: `Plugins — ${SITE_NAME}`,
     description: pageIntro('PluginsPage.vue').description,

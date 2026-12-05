@@ -21,6 +21,8 @@ const versions: Version[] = [
       added: [
         'MParticles and useParticles (/particles, on tsParticles): presets in the theme\'s colors that follow dark mode and palettes',
         'Plugins: the /kit entry, defineM3Plugin, createM3UI({ plugins, pluginLocales }), usePluginLocale and registerColors (colors harmonized with the palette)',
+        'pnpm create @m3ui-vue (new @m3ui-vue/create package): Vue + Vite, Nuxt, Electron, Tauri and plugin templates, each starting on a welcome page',
+        'Docs: Create a project and Community (plugins listed by pull request) pages',
       ],
       fixed: [
         'MSwitch toggles with Enter as well as Space',

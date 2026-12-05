@@ -92,7 +92,8 @@ const useCode = `/* the app's CSS: the library's theme first, then each plugin's
 @import 'tailwindcss';
 @import '@m3ui-vue/m3ui-vue/theme';
 @import '@m3ui-vue/m3ui-vue/palettes';
-@import 'm3ui-vue-plugin-boats/theme';`
+@import 'm3ui-vue-plugin-boats/theme';
+@import 'm3ui-vue-plugin-boats/styles';   /* its components' own CSS, if it ships any */`
 
 const installCode = `import { createM3UI } from '@m3ui-vue/m3ui-vue'
 import boats from 'm3ui-vue-plugin-boats'
@@ -140,6 +141,9 @@ const rules = [
       Everything they need comes from the
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@m3ui-vue/m3ui-vue/kit</code>
       entry, which follows semver like the main one. Good plugins can make their way into the library.
+      Start one with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pnpm create @m3ui-vue --template plugin</code>
+      (a package with a sample component and a playground), and list it on the
+      <RouterLink to="/community" class="text-primary underline">Community</RouterLink> page.
     </p>
 
     <MCard variant="outlined" class="mb-10 p-5">
