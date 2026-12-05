@@ -111,6 +111,11 @@ const STATIC = [
     description: pageIntro('RtlPage.vue').description,
   },
   {
+    path: '/getting-started/plugins',
+    title: `Plugins — ${SITE_NAME}`,
+    description: pageIntro('PluginsPage.vue').description,
+  },
+  {
     path: '/getting-started/ai',
     title: `AI agents — ${SITE_NAME}`,
     description: pageIntro('AiPage.vue').description,

@@ -1,0 +1,14 @@
+/* The Plugins page's live demo plays a plugin: this is the theme.css such a package would ship (its color
+   defaults; registerColors() swaps in values harmonized with the active palette in the browser) */
+@theme {
+  --color-boat: #0061a4;
+  --color-on-boat: #ffffff;
+  --color-boat-container: #d1e4ff;
+  --color-on-boat-container: #001d36;
+}
+.dark {
+  --color-boat: #9ecaff;
+  --color-on-boat: #003258;
+  --color-boat-container: #00497d;
+  --color-on-boat-container: #d1e4ff;
+}

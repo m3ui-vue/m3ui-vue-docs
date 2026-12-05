@@ -131,6 +131,8 @@ const options: PropDef[] = [
   { name: 'ripple', type: 'boolean', default: 'true', description: "false turns the press ripple off everywhere, from the server render on (data-m3-ripple=\"off\" on <html>). Needs @m3ui-vue/m3ui-vue 1.10.0 and module 0.7.0." },
   { name: 'motionScheme', type: "'standard' | 'expressive'", default: "'standard'", description: "'expressive' gives the components that follow the app's motion scheme M3 Expressive's bouncier springs (data-m3-motion-scheme on <html>). Needs @m3ui-vue/m3ui-vue 1.11.0." },
   { name: 'reducedMotion', type: "'system' | 'always'", default: "'system'", description: "'always' cuts animations down whatever the device says, from the server render on (data-m3-motion=\"reduce\" on <html>). Needs @m3ui-vue/m3ui-vue 1.11.0." },
+  { name: 'plugins', type: 'string[]', description: "m3ui-vue plugins by package name: each one is installed with the library, and the components, composables and stylesheet its package.json lists under m3ui are wired up (see Plugins). Needs @m3ui-vue/m3ui-vue 1.14.0 and module 0.10.0." },
+  { name: 'pluginLocales', type: 'Record<string, Record<string, string>>', description: 'Plugins\' strings by namespace, as in createM3UI(). Needs @m3ui-vue/m3ui-vue 1.14.0.' },
   { name: 'components', type: 'boolean', default: 'true', description: 'Auto-import the components. Each one is bundled only where it is used.' },
   { name: 'composables', type: 'boolean | { prefix: string }', default: "{ prefix: 'M3' }", description: 'Auto-import the composables with this prefix (useTheme becomes useM3Theme). false to import them yourself.' },
   { name: 'css', type: 'boolean', default: 'true', description: "Add the components' own stylesheet (@m3ui-vue/m3ui-vue/styles)." },

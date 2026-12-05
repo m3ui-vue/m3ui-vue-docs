@@ -20,6 +20,7 @@ const versions: Version[] = [
     changes: {
       added: [
         'MParticles and useParticles (/particles, on tsParticles): presets in the theme\'s colors that follow dark mode and palettes',
+        'Plugins: the /kit entry, defineM3Plugin, createM3UI({ plugins, pluginLocales }), usePluginLocale and registerColors (colors harmonized with the palette)',
       ],
       fixed: [
         'MSwitch toggles with Enter as well as Space',
