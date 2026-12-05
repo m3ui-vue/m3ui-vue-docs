@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.13.2',
-    date: 'Unreleased',
+    date: '2026-12-05',
     changes: {
       added: [
         'seedPaletteCss() and themeInitScript({ seedCss }): a seed default shows from the first paint on server-rendered pages',
