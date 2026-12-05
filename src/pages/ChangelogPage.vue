@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.13.3',
+    date: 'Unreleased',
+    changes: {
+      fixed: [
+        'MSwitch toggles with Enter as well as Space',
+      ],
+    },
+  },
+  {
     version: '1.13.2',
     date: '2026-12-05',
     changes: {

@@ -32,7 +32,8 @@ const switchProps: PropDef[] = [
     <h1 class="mb-2 text-headline-large font-medium">MSwitch</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the
-      thumb across: on release it settles to the side it's closer to, or the side you flung it toward.
+      thumb across: on release it settles to the side it's closer to, or the side you flung it toward. From the
+      keyboard, Space or Enter toggles it.
     </p>
 
     <ComponentDemo
