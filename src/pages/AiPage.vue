@@ -5,21 +5,21 @@ import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 const agentsCode = `UI components come from @m3ui-vue/m3ui-vue. Before using one, read its API in
 node_modules/@m3ui-vue/m3ui-vue/dist/API.md (or https://m3ui.dev/llms.txt).`
 
-const mcpInstallCode = `git clone https://github.com/smerechuk/m3ui-mcp.git
-cd m3ui-mcp
-npm ci --ignore-scripts`
+const mcpInstallCode = `# nothing to clone or build: npx fetches the published package
+# (run by hand it waits on stdin, which means it works: stop it with Ctrl+C)
+npx -y m3ui-mcp`
 
 const mcpClaudeCode = `# every project on this machine (user scope)
-claude mcp add --scope user m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts
+claude mcp add --scope user m3ui -- npx -y m3ui-mcp
 
 # or a single project: run it from that project's root folder
-claude mcp add m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts`
+claude mcp add m3ui -- npx -y m3ui-mcp`
 
 const mcpJsonCode = `{
   "mcpServers": {
     "m3ui": {
-      "command": "node",
-      "args": ["/absolute/path/to/m3ui-mcp/src/server.ts"]
+      "command": "npx",
+      "args": ["-y", "m3ui-mcp"]
     }
   }
 }`
@@ -77,8 +77,8 @@ const mcpJsonCode = `{
     <MCard class="mb-6 flex items-start gap-3 p-4">
       <MIcon name="verified_user" :size="22" class="mt-0.5 shrink-0 text-primary" />
       <div class="text-body-medium text-on-surface">
-        It runs on your machine, over stdio, and only reads its own files: no network access, no commands, nothing
-        written. It's a community project, not maintained here. Needs Node.js 24.11 or newer.
+        It runs on your machine, over stdio, and only reads its own files: it works offline (npx only downloads the
+        package the first time), runs no commands and writes nothing. It's a community project, not maintained here. Needs Node.js 24.11 or newer.
       </div>
     </MCard>
 
@@ -89,9 +89,9 @@ const mcpJsonCode = `{
     <p class="mb-3 text-body-medium text-on-surface-variant">
       Claude Code: <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">claude mcp add</code> registers a
       server only for the folder you run it in (its default <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">local</code>
-      scope), so running it inside the m3ui-mcp clone leaves it unavailable in your own projects. Add
+      scope), so running it in some other folder leaves it unavailable in your own projects. Add
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--scope user</code> to have it everywhere, or run it
-      from each project's root. Either way, pass the server's absolute path (the one you cloned to).
+      from each project's root.
     </p>
     <MCodeEditor :model-value="mcpClaudeCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-4" />
     <p class="mb-3 text-body-medium text-on-surface-variant">
@@ -99,6 +99,11 @@ const mcpJsonCode = `{
       (or a <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">.mcp.json</code> in your project):
     </p>
     <MCodeEditor :model-value="mcpJsonCode" language="json" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-4" />
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      On Windows, a client that doesn't start commands through a shell needs
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">"command": "cmd"</code> and
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">"args": ["/c", "npx", "-y", "m3ui-mcp"]</code>.
+    </p>
     <p class="text-body-medium text-on-surface-variant">
       Its <a href="https://github.com/smerechuk/m3ui-mcp#readme" target="_blank" rel="noopener" class="text-primary underline">README</a> lists every tool.
     </p>
