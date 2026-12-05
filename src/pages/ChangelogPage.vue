@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.14.0',
-    date: 'Unreleased',
+    date: '2026-12-05',
     changes: {
       added: [
         'MParticles and useParticles (/particles, on tsParticles): presets in the theme\'s colors that follow dark mode and palettes',
