@@ -18,6 +18,9 @@ const versions: Version[] = [
     version: '1.13.2',
     date: 'Unreleased',
     changes: {
+      added: [
+        'MDataTable: a column\'s render draws its cells from code (text or VNodes made with h())',
+      ],
       changed: [
         'MRichTextEditor\'s placeholder, MPasswordMeter\'s labels and MFloorPlan\'s default statuses follow the locale (12 new locale strings)',
         'Percentages and decimals follow the locale in MOrderBook, MCandlestickChart, MMortgageCalculator, MFileUpload and MFloorPlan',

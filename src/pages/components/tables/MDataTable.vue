@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { h, ref, watch } from 'vue'
 import { MDataTable, MIconButton, MChip } from '@m3ui-vue/m3ui-vue'
 import type { DataTableColumn, DataTableFetchParams, DataTableSort } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
@@ -82,6 +82,7 @@ const dataTableTypes: TypeDef[] = [
       { name: 'align', type: "'left' | 'center' | 'right'", description: 'Text alignment for header and cells' },
       { name: 'pinned', type: "'left' | 'right'", description: 'Pin the column to an edge of the table' },
       { name: 'hidden', type: 'boolean', description: 'Starts hidden; the column menu (columnToggle) can show it' },
+      { name: 'render', type: '(value, row, column) => VNodeChild', description: 'Draws the cell: return text or VNodes made with h(). A cell-<key> slot still wins over it' },
     ],
   },
   {
@@ -103,6 +104,12 @@ const dataTableTypes: TypeDef[] = [
       { name: 'sortDir', type: "'asc' | 'desc' | ''", required: true, description: 'Sort direction (empty string if no sort active)' },
     ],
   },
+]
+
+const renderColumns: DataTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email', render: (v) => h('a', { href: `mailto:${v}`, class: 'text-primary underline' }, v) },
+  { key: 'status', label: 'Status', render: (v) => h(MChip, { tone: v === 'Active' ? 'success' : 'neutral' }, () => v) },
 ]
 
 const rows = [
@@ -262,6 +269,27 @@ const rows = [
           :dense="true"
           :per-page="5"
         />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Render function"
+      description="A column's render draws its cells from code (text or VNodes made with h()), for tables whose columns are data rather than template."
+      :code="`<template>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot; />
+</template>`"
+      :script="`import { h } from 'vue'
+import { MDataTable, MChip, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const columns: DataTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email', render: (v) => h('a', { href: 'mailto:' + v, class: 'text-primary underline' }, v) },
+  { key: 'status', label: 'Status', render: (v) =>
+    h(MChip, { tone: v === 'Active' ? 'success' : 'neutral' }, () => v) },
+]`"
+    >
+      <div class="w-full">
+        <MDataTable :columns="renderColumns" :rows="rows" :per-page="5" />
       </div>
     </ComponentDemo>
 
