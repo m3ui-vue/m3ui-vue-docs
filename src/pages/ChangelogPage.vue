@@ -19,6 +19,8 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'seedPaletteCss() and themeInitScript({ seedCss }): a seed default shows from the first paint on server-rendered pages',
+        'initialState.host: MLink tells links to the site itself from external ones on the server',
         'An info color role (info, on-info, info-container, on-info-container), harmonized with a seed; MChip, MStatCard, MKanban, MListItem and MNotificationCenter take info as a color',
         'MTextField: density (comfortable 48px, compact 40px)',
         'MDataTable: a column\'s render draws its cells from code (text or VNodes made with h())',
@@ -31,6 +33,7 @@ const versions: Version[] = [
         'useSpring jumps to its target and MTransition only cross-fades with reduced motion',
       ],
       fixed: [
+        'useThemeTokens() renders like the server while hydrating, then reads the colors once mounted',
         'Checkboxes, radios, chips, MButtonGroup and MSegmentedButton segments take a 48px tap on touch screens',
         'MPinInput\'s boxes and MRating\'s value are announced in the app\'s language',
       ],

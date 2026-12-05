@@ -93,8 +93,12 @@ const viewport = viewportFromHeaders(request.headers)
 app.use(createM3UI({
   palette: 'teal',
   // from the request's cookies, however your server parses them
-  initialState: { theme: cookies['m3-theme'], palette: cookies['m3-palette'], contrast: cookies['m3-contrast'], viewport } as M3InitialState,
+  // host (1.13.2): MLink tells links to this site from external ones on the server
+  initialState: { theme: cookies['m3-theme'], palette: cookies['m3-palette'], contrast: cookies['m3-contrast'], viewport, host: request.headers.host } as M3InitialState,
 }))
+
+// with a seed default instead of a palette, generate its CSS once (1.13.2) and pass
+// themeInitScript({ seedCss: await seedPaletteCss(seed) }), so a first visit shows it from the first paint
 
 // inline it in <head>, before your stylesheets, with the size for the client
 const head = \`<script>\${themeInitScript({ palette: 'teal' })};window.__M3_VIEWPORT__=\${JSON.stringify(viewport ?? null)}<\/script>\`
@@ -123,7 +127,7 @@ const options: PropDef[] = [
   { name: 'customPalettes', type: 'Palette[]', description: 'Your own palettes, added to useM3ColorPalette().palettes.' },
   { name: 'themeColor', type: 'string', description: 'Keep <meta name="theme-color"> in sync with a color role, as in createM3UI().' },
   { name: 'locale', type: "'es' | 'fr' | 'pt' | 'de' | 'ja' | 'zh' | 'ko' | 'ar' | 'auto' | Partial<M3Locale>", default: 'English', description: "A preset's language code (only that preset is bundled), your own strings, or 'auto' to follow @nuxtjs/i18n." },
-  { name: 'dir', type: "'ltr' | 'rtl'", description: "The app's reading direction: 'rtl' sets dir on <html> and tells the components on the server, so a drawer renders on the right side from the start. Without it, a dir in app.head.htmlAttrs is used. Needs @m3ui-vue/m3ui-vue 1.9.0." },
+  { name: 'dir', type: "'ltr' | 'rtl'", description: "The app's reading direction: 'rtl' sets dir on <html> and tells the components on the server, so a drawer renders on the right side from the start. Without it, a dir in app.head.htmlAttrs is used, else 'rtl' with the 'ar' locale. Needs @m3ui-vue/m3ui-vue 1.9.0." },
   { name: 'ripple', type: 'boolean', default: 'true', description: "false turns the press ripple off everywhere, from the server render on (data-m3-ripple=\"off\" on <html>). Needs @m3ui-vue/m3ui-vue 1.10.0 and module 0.7.0." },
   { name: 'motionScheme', type: "'standard' | 'expressive'", default: "'standard'", description: "'expressive' gives the components that follow the app's motion scheme M3 Expressive's bouncier springs (data-m3-motion-scheme on <html>). Needs @m3ui-vue/m3ui-vue 1.11.0." },
   { name: 'reducedMotion', type: "'system' | 'always'", default: "'system'", description: "'always' cuts animations down whatever the device says, from the server render on (data-m3-motion=\"reduce\" on <html>). Needs @m3ui-vue/m3ui-vue 1.11.0." },
@@ -335,11 +339,11 @@ const options: PropDef[] = [
     <MCard class="mb-10 flex items-start gap-3 p-4">
       <MIcon name="palette" :size="22" class="mt-0.5 shrink-0 text-primary" />
       <div>
-        <p class="mb-2 text-body-medium font-medium text-on-surface">A seed color shows up on load</p>
+        <p class="mb-2 text-body-medium font-medium text-on-surface">A seed color from the first paint</p>
         <p class="text-body-medium text-on-surface-variant">
-          A scheme generated from a <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">seed</code>
-          is computed by the app, so on a first visit the page shows the default palette until it loads. Later
-          visits reuse the saved scheme and paint with it right away.
+          With a <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">seed</code> default, the
+          server generates its scheme once and the theme script applies it before the first paint, so a first visit
+          shows it right away too (with @m3ui-vue/m3ui-vue 1.13.2; before it, the default palette until the app loads).
         </p>
       </div>
     </MCard>
