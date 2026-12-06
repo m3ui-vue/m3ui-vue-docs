@@ -22,6 +22,7 @@ const versions: Version[] = [
         'divider on MNavigationRail (railDivider on MNavigationSuite): drop the line M3 doesn\'t draw between the rail and the content',
         'flush on MList: no padding around the items, so a list lines up with form fields',
         '#menu slot on MNavigationRail and MNavigationSuite: a menu button centered above the FAB, as in M3',
+        'v-model:expanded and modal on MNavigationSuite: a menu button expands the rail in the layout, or over the content as a modal panel',
       ],
       fixed: [
         'Icons keep a square of their size while the icon font loads, so FABs, nav items and buttons no longer widen or cut their labels',

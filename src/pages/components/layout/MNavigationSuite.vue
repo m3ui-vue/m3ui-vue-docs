@@ -18,17 +18,20 @@ const suiteProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Selected destination (v-model)' },
   { name: 'items', type: 'NavigationSuiteItem[]', description: 'Destinations, the same shape MNavigationRail and MShortNavigationBar take' },
   { name: 'layout', type: "'auto' | 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'none'", default: "'auto'", description: "'auto' picks by the component's own size: compact width → short bar, compact height (a phone in landscape) → short bar with icons beside labels, anything else → rail. Any other value forces that navigation; 'none' hides it" },
+  { name: 'expanded', type: 'boolean', default: 'false', description: "Expands the rail (v-model:expanded), e.g. from a menu button in #menu: labels beside the icons. In the layout by default (the content gives way); over the content with modal" },
+  { name: 'modal', type: 'boolean', default: 'false', description: "The expanded rail opens as a panel over the content, with a scrim, instead of pushing it (MNavigationRail's modal): the collapsed rail stays put, so nothing reflows. An extension: Compose's NavigationSuiteScaffold has no modal rail" },
   { name: 'railDivider', type: 'boolean', default: 'true', description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none." },
 ]
 
 const suiteEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'string | number', description: 'Emitted when a destination is picked (v-model)' },
+  { name: 'update:expanded', payload: 'boolean', description: 'The rail expanding or collapsing (v-model:expanded): the modal panel closing on the scrim, Escape or a pick, or the rail giving way to the bar' },
 ]
 
 const suiteSlots: SlotDef[] = [
   { name: 'default', scope: '{ layout }', description: 'The app content. It scrolls on its own and keeps its state when the navigation swaps. layout is the navigation in use' },
-  { name: 'menu', description: 'A menu button over the FAB in the rail\'s header (the rail only; the bar has none)' },
-  { name: 'fab', description: 'Primary action, e.g. an MFab: in the rail\'s header, or floating at the bottom end above the bar' },
+  { name: 'menu', scope: '{ expanded }', description: 'A menu button over the FAB in the rail\'s header (the rail only; the bar has none). expanded: whether this copy is in an expanded rail (a modal rail renders it in the collapsed rail and in its panel)' },
+  { name: 'fab', scope: '{ expanded }', description: 'Primary action, e.g. an MFab: in the rail\'s header, or floating at the bottom end above the bar. expanded as in menu (false above the bar): bind it to an extended MFab\'s expanded' },
 ]
 
 const suiteTypes: TypeDef[] = [
@@ -83,6 +86,14 @@ const linkItems: NavigationSuiteItem[] = [
   { value: 'sizes', label: 'Sizes', icon: 'devices', to: '/components/layout/usewindowsizeclass' },
 ]
 const current3 = ref<string | number>('suite')
+
+const current4 = ref<string | number>('home')
+const menuExpanded = ref(false)
+const menuMode = ref<'layout' | 'modal'>('modal')
+const menuModeOptions: SegmentedOption<'layout' | 'modal'>[] = [
+  { value: 'layout', label: 'In the layout' },
+  { value: 'modal', label: 'Modal' },
+]
 </script>
 
 <template>
@@ -185,6 +196,52 @@ const current = ref('home')`"
             </div>
           </MNavigationSuite>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Menu button and modal rail"
+      description="A menu button in #menu expands the rail through v-model:expanded. By default the content gives way to it; with modal the expanded rail opens over the content with a scrim (closing on the scrim, Escape or a pick), so nothing reflows. Narrow the frame to Phone with it open and it closes as the bar takes over."
+      :code="`<MNavigationSuite v-model=&quot;current&quot; v-model:expanded=&quot;expanded&quot; :items=&quot;items&quot; modal class=&quot;h-dvh&quot;>
+  <main class=&quot;p-4&quot;>
+    <!-- your page -->
+  </main>
+  <!-- the slot props say whether this copy sits in an expanded rail:
+       with modal, the collapsed rail and the panel each render one -->
+  <template #menu=&quot;{ expanded: wide }&quot;>
+    <MIconButton :icon=&quot;wide ? 'menu_open' : 'menu'&quot; label=&quot;Menu&quot; @click=&quot;expanded = !expanded&quot; />
+  </template>
+  <template #fab=&quot;{ expanded: wide }&quot;>
+    <MFab icon=&quot;edit&quot; label=&quot;New trip&quot; :expanded=&quot;wide&quot; />
+  </template>
+</MNavigationSuite>`"
+      :script="`const current = ref('home')
+const expanded = ref(false)`"
+    >
+      <div class="flex w-full min-w-0 flex-col gap-3">
+        <MSegmentedButton v-model="menuMode" :options="menuModeOptions" />
+        <AdaptiveFrame height="560px" initial="tablet">
+          <MNavigationSuite
+            v-model="current4"
+            v-model:expanded="menuExpanded"
+            :items="items"
+            :modal="menuMode === 'modal'"
+            class="h-full"
+          >
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 p-4">
+              <MCard v-for="c in cards" :key="c.title" variant="filled" class="flex flex-col gap-3 p-4">
+                <MIcon :name="c.icon" class="text-primary" />
+                <span class="text-title-small text-on-surface">{{ c.title }}</span>
+              </MCard>
+            </div>
+            <template #menu="{ expanded: wide }">
+              <MIconButton :icon="wide ? 'menu_open' : 'menu'" label="Menu" @click="menuExpanded = !menuExpanded" />
+            </template>
+            <template #fab="{ expanded: wide }">
+              <MFab icon="edit" label="New trip" :expanded="wide" />
+            </template>
+          </MNavigationSuite>
+        </AdaptiveFrame>
       </div>
     </ComponentDemo>
 

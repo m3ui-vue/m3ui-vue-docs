@@ -12,8 +12,8 @@ import type { TypeDef } from '@/components/TypesTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const railSlots: SlotDef[] = [
-  { name: 'menu', description: 'A menu button (an MIconButton that toggles expanded) at the very top, centered above the FAB as M3 draws the rail\'s header' },
-  { name: 'fab', description: 'A FAB (or MFabMenu) under the menu button, above the items. An extended MFab with :expanded bound to the rail shows its label when the rail expands' },
+  { name: 'menu', scope: '{ expanded }', description: 'A menu button (an MIconButton that toggles expanded) at the very top, centered above the FAB as M3 draws the rail\'s header. expanded: whether this copy is in an expanded rail (with modal the slot renders twice: in the collapsed rail and in the panel)' },
+  { name: 'fab', scope: '{ expanded }', description: 'A FAB (or MFabMenu) under the menu button, above the items. Bind expanded to an extended MFab\'s expanded so it shows its label only where the rail is wide' },
 ]
 
 const railProps: PropDef[] = [
