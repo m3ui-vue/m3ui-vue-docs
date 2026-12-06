@@ -16,6 +16,7 @@ const railProps: PropDef[] = [
   { name: 'expanded', type: 'boolean', default: 'false', description: "M3 WideNavigationRail's expanded state — items switch from icon-over-label in a narrow centered pill to icon-beside-label in a full-width pill (220 to 360px, fitting the longest label)" },
   { name: 'modal', type: 'boolean', default: 'false', description: "M3 ModalWideNavigationRail: the inline rail stays collapsed at all times and expanded instead opens a Teleported, scrim-backed panel flush against the screen edge above the app, closable via scrim click, Escape, or selecting an item. Emits update:expanded on close." },
   { name: 'hideOnCollapse', type: 'boolean', default: 'false', description: "With modal: no collapsed rail on screen. The expanded rail slides in from off-screen and can be swiped away (past half its width, or with a quick flick). Open it from your own menu button." },
+  { name: 'divider', type: 'boolean', default: 'true', description: "The outline-variant line on the rail's end edge, between it and the content. M3 (Compose's WideNavigationRail) draws none: set it to false for the spec's look, or when the content has its own edge." },
 ]
 
 const railEvents = [
@@ -39,6 +40,7 @@ const railTypes: TypeDef[] = [
 ]
 
 const railVal = ref<string | number>('home')
+const railNoDividerVal = ref<string | number>('home')
 const railDrawerVal = ref<string | number>('inbox')
 const railExpandedVal = ref<string | number>('home')
 const railExpanded = ref(false)
@@ -86,6 +88,19 @@ const items = [
         </MNavigationRail>
         <div class="flex flex-1 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
           {{ railVal }} view
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Without Divider"
+      description="M3 draws no line between the rail and the content: divider=false drops it, leaving the content's own surface as the edge."
+      :code="`<MNavigationRail v-model=&quot;active&quot; :items=&quot;items&quot; :divider=&quot;false&quot; />`"
+    >
+      <div class="flex h-72 w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+        <MNavigationRail v-model="railNoDividerVal" :items="railItems" :divider="false" />
+        <div class="m-2 ms-0 flex flex-1 items-center justify-center rounded-xl bg-surface-container text-body-medium text-on-surface-variant">
+          {{ railNoDividerVal }} view
         </div>
       </div>
     </ComponentDemo>

@@ -18,11 +18,15 @@ const versions: Version[] = [
     version: '1.17.0',
     date: 'Unreleased',
     changes: {
+      added: [
+        'divider on MNavigationRail (railDivider on MNavigationSuite): drop the line M3 doesn\'t draw between the rail and the content',
+      ],
       fixed: [
         'Icons keep a square of their size while the icon font loads, so FABs, nav items and buttons no longer widen or cut their labels',
         'Icons no longer vanish when the browser translates the page',
         'Screen readers announce toasts and notifications',
         'Dialogs, sheets, drawers and other modal surfaces stack in the order they were opened: a confirm dialog from a bottom sheet is no longer behind it',
+        'Bottom and side sheets lock the page\'s scroll, and no modal surface lets the wheel scroll the page behind it',
         'Built-in icons in Gantt, resource timeline, flow, drawing and comment thread drawn at their intended size',
       ],
     },

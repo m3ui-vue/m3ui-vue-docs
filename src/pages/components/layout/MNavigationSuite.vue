@@ -18,6 +18,7 @@ const suiteProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Selected destination (v-model)' },
   { name: 'items', type: 'NavigationSuiteItem[]', description: 'Destinations, the same shape MNavigationRail and MShortNavigationBar take' },
   { name: 'layout', type: "'auto' | 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'none'", default: "'auto'", description: "'auto' picks by the component's own size: compact width → short bar, compact height (a phone in landscape) → short bar with icons beside labels, anything else → rail. Any other value forces that navigation; 'none' hides it" },
+  { name: 'railDivider', type: 'boolean', default: 'true', description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none." },
 ]
 
 const suiteEvents: EventDef[] = [
