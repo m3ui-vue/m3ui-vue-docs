@@ -20,6 +20,7 @@ const versions: Version[] = [
     changes: {
       added: [
         'Safe areas: --m3-safe-* variables and a safeArea prop on the components that sit on a screen edge (bars, rail, drawer, sheets, full-screen dialog and search, lightbox; toasts too)',
+        'haptic() and setHapticHandler(): the components\' haptic feedback, plugged into a native shell\'s haptics with one handler',
       ],
       changed: [
         'With viewport-fit=cover on a phone, those components keep clear of the status bar, notch and gesture bar; nothing changes without it',

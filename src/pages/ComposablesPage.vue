@@ -27,6 +27,7 @@ const groups = [
     items: [
       { name: 'useWindowSizeClass', description: 'M3 window size classes (compact to extra-large) for the window or any element.' },
       { name: 'useDevice', description: 'Reactive composable for detecting a mobile-sized viewport.' },
+      { name: 'haptics', description: 'The haptic feedback components ask for, played through navigator.vibrate or your own native handler.' },
       { name: 'useDebounce', description: 'Debounce a function, cancelled automatically when the component unmounts.' },
       { name: 'useAutoGrow', description: 'Grow your own textarea with its text, between a minimum and a maximum of rows.' },
       { name: 'useSpring', description: 'Animate numbers on a real spring, with Material 3\'s motion specs, like the components do.' },
