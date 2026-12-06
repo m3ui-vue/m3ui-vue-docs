@@ -22,13 +22,16 @@ const versions: Version[] = [
         'Safe areas: --m3-safe-* variables and a safeArea prop on the components that sit on a screen edge (bars, rail, drawer, sheets, full-screen dialog and search, lightbox; toasts too)',
         'haptic() and setHapticHandler(): the components\' haptic feedback, plugged into a native shell\'s haptics with one handler',
         'dismissTopSurface() and hasOpenSurface(): close the top surface for a back button',
+        'headerBleed on MNavigationDrawer: a cover image in #header reaches under the status bar',
       ],
       changed: [
         'With viewport-fit=cover on a phone, those components keep clear of the status bar, notch and gesture bar; nothing changes without it',
         'Escape closes the date, time and range picker dropdowns, the modal drawer, FAB panels and menus, and MTour; every open list, popup and menu closes before a dialog around it',
+        'Popups and the centered MDialog keep clear of the status and navigation bars on a phone running edge to edge; MMultiSelect\'s list opens above its field when it doesn\'t fit below',
       ],
       fixed: [
         'MMultiSelect\'s modal list closes on Escape, and Escape on its field no longer closes a dialog around it',
+        'Sheets, the modal drawer and the sliding rail no longer stay in the page when unmounted while closing',
       ],
     },
   },

@@ -25,11 +25,13 @@ const drawerProps: PropDef[] = [
   { name: 'expandSelected', type: 'boolean', default: 'true', description: "Opens the groups that hold the selected item (and the selected item, if it's a group) whenever selected changes" },
   { name: 'accordion', type: 'boolean', default: 'false', description: 'Keeps one group open per level: opening a group, by hand or through expandSelected, closes its siblings' },
   { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'Lets the modal drawer be swiped closed toward its edge; with false it only closes through v-model or the scrim' },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: 'Modal only: pads the panel by the safe areas on the screen edges it touches (notch, status and gesture bars) when the page draws under them (viewport-fit=cover, Capacitor). See Setup → Edge to edge' },
+  { name: 'headerBleed', type: 'boolean', default: 'false', description: "Modal only: the #header reaches the panel's top edge, under the status bar, instead of starting below it, for a cover image. The slot's insetTop keeps its own text clear of the bar" },
 ]
 
 const drawerSlots: SlotDef[] = [
   { name: '#toggle', description: 'Collapse/expand toggle button area (inline variant only). Renders inside a 72px centered container with a bottom border that aligns with MTopAppBar (64px height). The icon stays anchored in the same position during collapse/expand transitions.' },
-  { name: '#header', description: 'Custom header content (e.g. profile card, logo). Fully generic, no positioning constraints applied — overrides the title prop.' },
+  { name: '#header', description: 'Custom header content (e.g. profile card, logo). Fully generic, no positioning constraints applied — overrides the title prop. Scope: { insetTop }, the status bar height to keep clear of with headerBleed (else 0px)' },
   { name: '#default', description: 'Free content rendered at the end of the scrollable area, after all sections. Use for footers, logout buttons, or any custom content.' },
 ]
 
@@ -593,10 +595,10 @@ const selected = ref('security')`"
 
     <ComponentDemo
       title="Profile Header (#header slot)"
-      description="Classic Material drawer with a cover image, profile avatar, name, and email in the header slot — overrides the title prop entirely."
-      :code="`<MNavigationDrawer v-model=&quot;open&quot; :sections=&quot;sections&quot; :selected=&quot;selected&quot; @select=&quot;selected = $event&quot;>
-  <template #header>
-    <div class=&quot;relative h-40 bg-gradient-to-br from-primary via-tertiary to-secondary&quot;>
+      description="Classic Material drawer with a cover image, profile avatar, name, and email in the header slot — overrides the title prop entirely. With header-bleed the cover reaches the top edge on a phone running edge to edge (under the status bar), growing by insetTop so its text stays clear of it."
+      :code="`<MNavigationDrawer v-model=&quot;open&quot; header-bleed :sections=&quot;sections&quot; :selected=&quot;selected&quot; @select=&quot;selected = $event&quot;>
+  <template #header=&quot;{ insetTop }&quot;>
+    <div class=&quot;relative bg-gradient-to-br from-primary via-tertiary to-secondary&quot; :style=&quot;{ height: \`calc(10rem + \${insetTop})\` }&quot;>
       <div class=&quot;absolute inset-0 bg-black/20&quot; />
       <div class=&quot;absolute bottom-0 start-0 p-4&quot;>
         <MAvatar fallback=&quot;AJ&quot; :size=&quot;56&quot; class=&quot;mb-2 ring-2 ring-white/30&quot; />
@@ -613,12 +615,13 @@ const selected = ref('security')`"
       </div>
       <MNavigationDrawer
         v-model="profileModalOpen"
+        header-bleed
         :sections="profileSections"
         :selected="profileSelected"
         @select="profileSelected = $event"
       >
-        <template #header>
-          <div class="relative h-40 bg-gradient-to-br from-primary via-tertiary to-secondary">
+        <template #header="{ insetTop }">
+          <div class="relative bg-gradient-to-br from-primary via-tertiary to-secondary" :style="{ height: `calc(10rem + ${insetTop})` }">
             <div class="absolute inset-0 bg-black/20" />
             <div class="absolute bottom-0 start-0 p-4">
               <MAvatar fallback="AJ" :size="56" class="mb-2 ring-2 ring-white/30" />
