@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.17.0',
-    date: 'Unreleased',
+    date: '2026-12-06',
     changes: {
       added: [
         'divider on MNavigationRail (railDivider on MNavigationSuite): drop the line M3 doesn\'t draw between the rail and the content',
