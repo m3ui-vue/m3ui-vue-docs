@@ -91,6 +91,11 @@ const STATIC = [
     description: "The Electron window from Vue: maximized and focus state, taskbar and dock progress, badges, attention requests and the system accent color.",
   },
   {
+    path: '/integrations/electron/bootsplash',
+    title: `Bootsplash · Electron launch window — ${SITE_NAME}`,
+    description: 'A Material 3 launch window for Electron apps: logo, wavy or flat loading bar and status in four presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
+  },
+  {
     path: '/integrations/tauri',
     title: `Tauri — ${SITE_NAME}`,
     description: 'Build a desktop app with M3UI Vue and Tauri 2: an M3 title bar with your icon, menus and window buttons, native menus and title bar when you want them, plus taskbar progress and badges.',
@@ -104,6 +109,11 @@ const STATIC = [
     path: '/integrations/tauri/usetauriwindow',
     title: `useTauriWindow — ${SITE_NAME}`,
     description: "The Tauri window from Vue: maximized and focus state, the desktop's button layout, taskbar and dock progress, badges and attention requests.",
+  },
+  {
+    path: '/integrations/tauri/bootsplash',
+    title: `Bootsplash · Tauri launch window — ${SITE_NAME}`,
+    description: 'A Material 3 launch window for Tauri apps, opened from Rust: logo, wavy or flat loading bar and status in four presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
   },
   {
     path: '/getting-started/i18n',

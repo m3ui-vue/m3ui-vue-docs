@@ -29,6 +29,10 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/integrations/electron/bootsplash</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/integrations/tauri</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
@@ -38,6 +42,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/integrations/tauri/usetauriwindow</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/integrations/tauri/bootsplash</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
