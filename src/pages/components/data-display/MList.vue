@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MList, MListItem, MListSubheader, MListGroup, MCard, MSwitch, MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MList, MListItem, MListSubheader, MListGroup, MCard, MSwitch, MIconButton, MTextField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -11,6 +11,8 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const notify = ref(true)
+
+const flushName = ref('')
 
 const listProps: PropDef[] = [
   { name: 'dense', type: 'boolean', default: 'false', description: 'Compact vertical padding on child items' },
@@ -23,6 +25,7 @@ const listProps: PropDef[] = [
   { name: 'multiSelect', type: 'boolean', default: 'false', description: "Multi-selection with M3's selection mode: a long press on an item (or a tap on its leading avatar or icon) starts it, then taps check and uncheck items, and a long press dragged across items checks them all. Unchecking the last item or Escape leaves it. Space checks the focused item from the keyboard. Items need a value" },
   { name: 'checked', type: '(string | number)[]', description: "With multiSelect: the checked items' values (v-model:checked)" },
   { name: 'selectionMode', type: 'boolean', description: 'With multiSelect: whether the list is selecting (v-model:selection-mode). Leave it unset and the list manages it; bind it to show a selection toolbar, or set it true to keep the list selecting' },
+  { name: 'flush', type: 'boolean', default: 'false', description: "No padding around the items (8px top and bottom; 8px all round when segmented, 12px sides with nav): rows reach the list's edges, to line up with form fields above or below it" },
 ]
 
 const listEvents: EventDef[] = [
@@ -581,6 +584,35 @@ const cutout = ref(true)
             <MListItem title="Sign out" icon="logout" :clickable="true" />
           </MList>
         </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Flush"
+      description="flush drops the padding around the items, so a list lines up with the form fields above or below it instead of sitting 8px inside them."
+      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
+<MList segmented flush>
+  <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; clickable trailing-icon=&quot;chevron_right&quot; />
+  <MListItem title=&quot;Privacy&quot; icon=&quot;lock&quot; clickable trailing-icon=&quot;chevron_right&quot; />
+</MList>`"
+    >
+      <div class="grid w-full gap-6 sm:grid-cols-2">
+        <div class="flex flex-col gap-3">
+          <p class="text-label-large text-on-surface-variant">Default</p>
+          <MTextField v-model="flushName" label="Name" />
+          <MList segmented>
+            <MListItem title="Notifications" icon="notifications" :clickable="true" trailing-icon="chevron_right" />
+            <MListItem title="Privacy" icon="lock" :clickable="true" trailing-icon="chevron_right" />
+          </MList>
+        </div>
+        <div class="flex flex-col gap-3">
+          <p class="text-label-large text-on-surface-variant">flush</p>
+          <MTextField v-model="flushName" label="Name" />
+          <MList segmented flush>
+            <MListItem title="Notifications" icon="notifications" :clickable="true" trailing-icon="chevron_right" />
+            <MListItem title="Privacy" icon="lock" :clickable="true" trailing-icon="chevron_right" />
+          </MList>
+        </div>
       </div>
     </ComponentDemo>
 
