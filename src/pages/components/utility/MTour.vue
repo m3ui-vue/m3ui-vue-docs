@@ -31,7 +31,7 @@ const tourSlots: SlotDef[] = [
 ]
 
 const tourEvents: EventDef[] = [
-  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the tour opens or closes (Escape-less — closed via the X button, clicking the scrim, or finishing) — powers v-model' },
+  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the tour opens or closes (the X button, the scrim, Escape, a back button through dismissTopSurface, or finishing) — powers v-model' },
   { name: 'update:step', payload: 'number', description: 'Emitted when the current step changes (v-model:step)' },
   { name: 'finish', description: 'Emitted when the user completes the last step (clicks the finish button)' },
 ]

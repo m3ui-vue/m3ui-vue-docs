@@ -406,7 +406,7 @@ const dialogSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Stacked dialogs"
-      description="A dialog that opens others on top of it: a date picker (MDatePickerModal, itself an MDialog) and a confirmation. Each stacks over the last with its own scrim and Escape closes the top one. They share one scroll lock: closing the ones on top keeps the page locked until the last dialog closes."
+      description="A dialog that opens others on top of it: a date picker (MDatePickerModal, itself an MDialog) and a confirmation. Each stacks over the last with its own scrim and Escape closes the top one; so does dismissTopSurface(), for a back button (it returns false when nothing is open, hasOpenSurface() asks first). They share one scroll lock: closing the ones on top keeps the page locked until the last dialog closes."
       :code="`<MDialog v-model=&quot;open&quot; title=&quot;Book a table&quot;>
   <MButton variant=&quot;outlined&quot; icon=&quot;event&quot; @click=&quot;picking = true&quot;>{{ dateLabel }}</MButton>
   <template #actions>
