@@ -26,6 +26,14 @@ const fontsCode = `<link
   rel="stylesheet"
 />`
 
+const viewportCode = `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />`
+
+const safeAreaCode = `/* Other values (a native shell that reports its own insets) */
+:root {
+  --m3-safe-top: 24px;
+  --m3-safe-bottom: 16px;
+}`
+
 const fontsOfflineInstallCode = `pnpm add material-symbols @fontsource/roboto @fontsource/roboto-mono`
 
 const fontsOfflineCssCode = `@import 'material-symbols/outlined.css';
@@ -282,6 +290,24 @@ const optionalDeps = [
       <code>/media</code> (MAudioPlayer, MVideoPlayer), <code>/flow</code> (MFlow), <code>/gantt</code> (MGantt, MResourceTimeline)
       and <code>/draw</code> (MDrawCanvas, MDrawToolbar, MDrawLayers) are separate entry points too, but need nothing else installed.
     </p>
+
+    <!-- Safe areas -->
+    <h2 id="safe-areas" class="mt-10 mb-4 text-headline-small font-medium">Edge to edge on phones</h2>
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      To draw under the status bar, the notch and the gesture bar (an installed PWA, Capacitor), add
+      <code>viewport-fit=cover</code> to the viewport. The components that sit on a screen edge then keep their content
+      clear of them, as Compose's <code>windowInsets</code> do: MTopAppBar, MNavigationBar, MShortNavigationBar,
+      MBottomAppBar, MNavigationRail, the modal MNavigationDrawer, MBottomSheet, MSideSheet, the full-screen MDialog
+      and MSearchBar, MLightbox, and toasts and notifications. On a plain page the safe areas are 0 and nothing moves.
+    </p>
+    <MCodeEditor :model-value="viewportCode" language="html" :readonly="true" :line-numbers="false" min-height="30px" max-height="80px" class="mb-3" />
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      Turn it off with <code>:safe-area="false"</code> on one that doesn't touch the screen's edge, such as a top app
+      bar inside a dialog. The values come from <code>--m3-safe-top</code>, <code>--m3-safe-bottom</code>,
+      <code>--m3-safe-left</code> and <code>--m3-safe-right</code> (the browser's <code>env(safe-area-inset-*)</code>),
+      which you can override:
+    </p>
+    <MCodeEditor :model-value="safeAreaCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
 
     <MCard class="mt-10 flex items-start gap-3 p-4">
       <MIcon name="smart_toy" :size="22" class="mt-0.5 shrink-0 text-primary" />

@@ -15,6 +15,18 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.16.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'Safe areas: --m3-safe-* variables and a safeArea prop on the components that sit on a screen edge (bars, rail, drawer, sheets, full-screen dialog and search, lightbox; toasts too)',
+      ],
+      changed: [
+        'With viewport-fit=cover on a phone, those components keep clear of the status bar, notch and gesture bar; nothing changes without it',
+      ],
+    },
+  },
+  {
     version: '1.15.0',
     date: '2026-12-05',
     changes: {
