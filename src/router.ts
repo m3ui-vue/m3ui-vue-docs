@@ -91,6 +91,11 @@ const router = createRouter({
       component: () => import('./pages/integrations/TauriPage.vue'),
       meta: { title: 'Tauri setup' },
     },
+    {
+      path: '/integrations/capacitor',
+      component: () => import('./pages/integrations/CapacitorPage.vue'),
+      meta: { title: 'Capacitor setup' },
+    },
     ...integrationRoutes,
     {
       path: '/getting-started/i18n',

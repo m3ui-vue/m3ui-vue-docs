@@ -71,6 +71,11 @@ const STATIC = [
     description: pageIntro('NuxtPage.vue').description,
   },
   {
+    path: '/integrations/capacitor',
+    title: `Capacitor — ${SITE_NAME}`,
+    description: "Build a phone app with M3UI Vue and Capacitor: edge to edge under the system bars, Android's back button closing what's open, themed bar icons, native haptics, an offline banner, sharing, a splash, permission prompts and the keyboard.",
+  },
+  {
     path: '/integrations/electron',
     title: `Electron — ${SITE_NAME}`,
     description: 'Build a desktop app with M3UI Vue and Electron: an M3 title bar with your icon, menus and native window buttons that follow your theme, plus remembered window size, taskbar progress and badges.',
