@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MScheme, MButton, MChip, MIcon, MIconButton, MSwitch, MSlider, seedFromImage, palettes, useColorPalette } from '@m3ui-vue/m3ui-vue'
+import { MScheme, MBottomSheet, MDialog, MMenu, MMenuItem, vTooltip, MButton, MChip, MIcon, MIconButton, MSwitch, MSlider, seedFromImage, palettes, useColorPalette } from '@m3ui-vue/m3ui-vue'
 import type { SchemeVariant } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -42,6 +42,17 @@ async function pick(e: Event) {
 
 // Palettes
 const { palette: appPalette, set: setPalette } = useColorPalette()
+
+// Surfaces opened from inside
+const dialogOpen = ref(false)
+const sheetOpen = ref(false)
+const overlaysCode = `<template>
+  <MScheme seed="#3b8a5a">
+    <MButton @click="open = true">Open dialog</MButton>
+    <!-- Teleported to <body>, and still in the scheme -->
+    <MDialog v-model="open" title="Same colors">…</MDialog>
+  </MScheme>
+</template>`
 
 // Variants
 const variants: SchemeVariant[] = ['tonal-spot', 'content', 'vibrant', 'expressive', 'fidelity', 'monochrome']
@@ -245,6 +256,39 @@ async function pick(e) {
           <span class="text-label-large">{{ p.label }}</span>
         </MScheme>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Dialogs, Sheets and Menus Follow It"
+      description="Surfaces opened from inside an MScheme are teleported to the body, and still wear its scheme: dialogs, bottom and side sheets, menus, tooltips, the pickers' popups."
+      :code="overlaysCode"
+    >
+      <MScheme seed="#3b8a5a" class="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-surface-container-low p-6">
+        <MButton icon="open_in_new" @click="dialogOpen = true">Dialog</MButton>
+        <MButton variant="tonal" icon="vertical_align_top" @click="sheetOpen = true">Bottom sheet</MButton>
+        <MMenu>
+          <template #trigger>
+            <MButton variant="outlined" icon="more_vert">Menu</MButton>
+          </template>
+          <MMenuItem icon="eco">Plant</MMenuItem>
+          <MMenuItem icon="water_drop">Water</MMenuItem>
+          <MMenuItem icon="sunny">Sun</MMenuItem>
+        </MMenu>
+        <MIconButton v-tooltip="'A tooltip, in the scheme too'" icon="info" aria-label="Info" />
+
+        <MDialog v-model="dialogOpen" title="Same colors">
+          <p class="text-body-medium text-on-surface-variant">This dialog lives at the end of the body, and is still green: it takes the scheme of the MScheme it was opened from.</p>
+          <template #actions>
+            <MButton variant="text" @click="dialogOpen = false">Close</MButton>
+          </template>
+        </MDialog>
+        <MBottomSheet v-model="sheetOpen" title="Same colors">
+          <div class="flex flex-col gap-4 p-4">
+            <p class="text-body-medium text-on-surface-variant">The sheet, its scrim and its handle follow the scheme too.</p>
+            <MSwitch v-model="notify" label="Notifications" />
+          </div>
+        </MBottomSheet>
+      </MScheme>
     </ComponentDemo>
 
     <ComponentDemo
