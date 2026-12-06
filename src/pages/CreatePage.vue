@@ -11,8 +11,9 @@ pnpm create @m3ui-vue my-app -y        # defaults: vite, purple, English`
 const templates = [
   { id: 'vite', icon: 'bolt', title: 'Vue + Vite', text: 'A web app with TypeScript; Vue Router if you want it.' },
   { id: 'nuxt', icon: 'dns', title: 'Nuxt', text: 'Server rendering through @m3ui-vue/nuxt: auto-imports, the user\'s theme from the first paint.' },
-  { id: 'electron', icon: 'desktop_windows', title: 'Electron', text: 'A desktop app with @m3ui-vue/electron: M3 title bar, window controls, menus.' },
-  { id: 'tauri', icon: 'memory', title: 'Tauri', text: 'A small desktop app on Rust with @m3ui-vue/tauri. Needs Rust installed.' },
+  { id: 'electron', icon: 'desktop_windows', title: 'Electron', text: 'A desktop app with @m3ui-vue/electron: a bootsplash, M3 title bar, window controls, menus.' },
+  { id: 'tauri', icon: 'memory', title: 'Tauri', text: 'A small desktop app on Rust with @m3ui-vue/tauri and its bootsplash. Needs Rust installed.' },
+  { id: 'capacitor', icon: 'smartphone', title: 'Capacitor', text: 'An Android and iOS app with @m3ui-vue/capacitor: back button, system bars, haptics, MSplash after the native splash.' },
   { id: 'plugin', icon: 'extension', title: 'Plugin', text: 'A package of your own components made with the plugin kit, with a playground.' },
 ]
 </script>
