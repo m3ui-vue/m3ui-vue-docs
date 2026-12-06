@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.17.1',
+    date: '2026-12-06',
+    changes: {
+      fixed: [
+        'MSegmentedButton no longer runs past its container: segments cut their labels, which show whole in a tooltip',
+      ],
+    },
+  },
+  {
     version: '1.17.0',
     date: '2026-12-06',
     changes: {
