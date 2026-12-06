@@ -9,7 +9,7 @@ export const iconMap: Record<string, string> = {
   MTimePicker: 'schedule', MTimePickerModal: 'schedule', MTimeScroll: 'more_time',
   MColorPicker: 'palette', MColorPickerModal: 'palette',
   MAlert: 'warning', useToast: 'chat_bubble', useConfirm: 'help', useUndo: 'undo', MAvatarGroup: 'group', MVirtualList: 'format_list_bulleted', MReactions: 'add_reaction', MCommentThread: 'forum', useNotification: 'notifications_active',
-  MDialog: 'open_in_new', MConfirmDialog: 'help', MTooltip: 'info',
+  MDialog: 'open_in_new', MConfirmDialog: 'help', MPermissionPrompt: 'shield_person', MSplash: 'rocket_launch', MTooltip: 'info',
   MProgressBar: 'linear_scale', MPageProgress: 'route', MCircleProgressBar: 'donut_large', MSpinner: 'progress_activity', MLoadingIndicator: 'blur_on', MPullToRefresh: 'swipe_down_alt', MExpansionPanel: 'expand_more', MCollapse: 'unfold_less', MNotificationCenter: 'notifications',
   MCard: 'crop_square', MChip: 'label', MBadge: 'notifications', MAvatar: 'account_circle',
   MIcon: 'emoji_symbols', MDivider: 'horizontal_rule', MStatCard: 'analytics', MAnimatedNumber: 'pin', MCountdown: 'timer', MTypewriter: 'keyboard', MMeterGroup: 'stacked_bar_chart', MCalendarHeatmap: 'calendar_view_month', MPhoneInput: 'call', MMentionField: 'alternate_email', MCronField: 'event_repeat', MCountrySelect: 'public', MTimezoneSelect: 'travel_explore', MSparkline: 'show_chart', MTimeline: 'timeline', MTrackingTimeline: 'local_shipping',
@@ -95,6 +95,7 @@ export const sections: DrawerSection[] = [
     icon: 'extension',
     collapsible: true,
     items: [
+      { value: '/integrations/capacitor', label: 'Capacitor', icon: 'smartphone', to: '/integrations/capacitor' },
       { value: '/integrations/electron', label: 'Electron', icon: 'desktop_windows', to: '/integrations/electron',
         children: [
           { value: '/integrations/electron/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/electron/mtitlebar' },
@@ -117,7 +118,7 @@ export const sections: DrawerSection[] = [
       { value: '/components/inputs', label: 'Inputs', icon: 'input', to: '/components/inputs',
         children: ch('/components/inputs', ['MForm', 'MFormRenderer', 'MFormBuilder', 'MTextField', 'MNumberField', 'MMaskField', 'MPinInput', 'MPosKeypad', 'MCreditCardInput', 'MPhoneInput', 'MProductConfigurator', 'MPasswordMeter', 'MSignaturePad', 'MSelect', 'MMultiSelect', 'MAutocomplete', 'MMultiAutocomplete', 'MTagInput', 'MMentionField', 'MCronField', 'MCountrySelect', 'MTimezoneSelect', 'MSearchField', 'MCheckbox', 'MSwitch', 'MRadioGroup', 'MSlider', 'MSeekBar', 'MScrollField', 'MRating', 'MDatePicker', 'MDatePickerModal', 'MDateRangePicker', 'MDateRangePickerModal', 'MAvailabilityCalendar', 'MTimePicker', 'MTimePickerModal', 'MTimeScroll', 'MColorPicker', 'MColorPickerModal']) },
       { value: '/components/feedback', label: 'Feedback', icon: 'feedback', to: '/components/feedback',
-        children: ch('/components/feedback', ['MAlert', 'MDialog', 'MConfirmDialog', 'MTooltip', 'MProgressBar', 'MPageProgress', 'MCircleProgressBar', 'MSpinner', 'MLoadingIndicator', 'MPullToRefresh', 'MExpansionPanel', 'MCollapse', 'MNotificationCenter']) },
+        children: ch('/components/feedback', ['MAlert', 'MDialog', 'MConfirmDialog', 'MPermissionPrompt', 'MSplash', 'MTooltip', 'MProgressBar', 'MPageProgress', 'MCircleProgressBar', 'MSpinner', 'MLoadingIndicator', 'MPullToRefresh', 'MExpansionPanel', 'MCollapse', 'MNotificationCenter']) },
       { value: '/components/data-display', label: 'Data Display', icon: 'dashboard', to: '/components/data-display',
         children: ch('/components/data-display', ['MCard', 'MChip', 'MBadge', 'MAvatar', 'MAvatarGroup', 'MIcon', 'MDivider', 'MStatCard', 'MAnimatedNumber', 'MCountdown', 'MTypewriter', 'MMeterGroup', 'MCalendarHeatmap', 'MSparkline', 'MTimeline', 'MTrackingTimeline', 'MSkeleton', 'MEmptyState', 'MResult', 'MTree', 'MList', 'MVirtualList', 'MEmoji', 'MEmojiButton', 'MEmojiSelector', 'MReactions', 'MCarousel', 'MSimpleCarousel', 'MLightbox', 'MBeforeAfter', 'MOrderTicket', 'MReceipt', 'MTicket', 'MCertificate', 'MChatBubble', 'MCommentThread', 'MRelativeTime']) },
       { value: '/components/navigation', label: 'Navigation', icon: 'menu_open', to: '/components/navigation',

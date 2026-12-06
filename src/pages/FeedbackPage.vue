@@ -6,6 +6,8 @@ const components = [
   { name: 'MAlert', description: 'An inline banner for contextual status messages — info, success, warning, or error.' },
   { name: 'MDialog', description: 'The generic M3 modal shell — centered card or full-screen, icon slot, scroll divider.' },
   { name: 'MConfirmDialog', description: 'A pre-built confirmation dialog with loading state and danger mode.' },
+  { name: 'MPermissionPrompt', description: 'Explains a permission before the system asks; offers the settings once it is denied for good.' },
+  { name: 'MSplash', description: 'A launch screen while the app starts: logo, name, a late loading indicator and an exit.' },
   { name: 'MTooltip', description: 'A hover/focus-triggered label — plain text, or a rich variant with actions.' },
   { name: 'MProgressBar', description: 'A linear progress indicator — determinate, indeterminate, or wavy.' },
   { name: 'MPageProgress', description: 'A thin route/page-level loading bar, auto-wired to vue-router.' },

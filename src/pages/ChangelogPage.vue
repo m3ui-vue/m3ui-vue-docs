@@ -16,13 +16,15 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.16.0',
-    date: 'Unreleased',
+    date: '2026-12-06',
     changes: {
       added: [
         'Safe areas: --m3-safe-* variables and a safeArea prop on the components that sit on a screen edge (bars, rail, drawer, sheets, full-screen dialog and search, lightbox; toasts too)',
         'haptic() and setHapticHandler(): the components\' haptic feedback, plugged into a native shell\'s haptics with one handler',
         'dismissTopSurface() and hasOpenSurface(): close the top surface for a back button',
         'headerBleed on MNavigationDrawer: a cover image in #header reaches under the status bar',
+        'MSplash: a launch screen while the app starts, which takes over from a native splash once painted',
+        'MPermissionPrompt: explains a permission before the system asks, and offers the settings once it is denied for good',
       ],
       changed: [
         'With viewport-fit=cover on a phone, those components keep clear of the status bar, notch and gesture bar; nothing changes without it',
