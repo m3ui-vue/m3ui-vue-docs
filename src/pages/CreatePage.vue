@@ -2,11 +2,11 @@
 import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
-const createCode = `pnpm create @m3ui-vue
+const createCode = `pnpm create @m3ui-vue@latest
 # npm create @m3ui-vue@latest · yarn create @m3ui-vue · bun create @m3ui-vue`
 
-const flagsCode = `pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --pm pnpm --install
-pnpm create @m3ui-vue my-app -y        # defaults: vite, purple, English`
+const flagsCode = `pnpm create @m3ui-vue@latest my-app --template vite --palette teal --locale es --router --pm pnpm --install
+pnpm create @m3ui-vue@latest my-app -y        # defaults: vite, purple, English`
 
 const templates = [
   { id: 'vite', icon: 'bolt', title: 'Vue + Vite', text: 'A web app with TypeScript; Vue Router if you want it.' },
