@@ -15,6 +15,17 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.17.0',
+    date: 'Unreleased',
+    changes: {
+      fixed: [
+        'Icons keep a square of their size while the icon font loads, so FABs, nav items and buttons no longer widen or cut their labels',
+        'Icons no longer vanish when the browser translates the page',
+        'Built-in icons in Gantt, resource timeline, flow, drawing and comment thread drawn at their intended size',
+      ],
+    },
+  },
+  {
     version: '1.16.0',
     date: '2026-12-06',
     changes: {
