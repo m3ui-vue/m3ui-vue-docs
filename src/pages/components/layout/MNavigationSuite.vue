@@ -27,6 +27,7 @@ const suiteEvents: EventDef[] = [
 
 const suiteSlots: SlotDef[] = [
   { name: 'default', scope: '{ layout }', description: 'The app content. It scrolls on its own and keeps its state when the navigation swaps. layout is the navigation in use' },
+  { name: 'menu', description: 'A menu button over the FAB in the rail\'s header (the rail only; the bar has none)' },
   { name: 'fab', description: 'Primary action, e.g. an MFab: in the rail\'s header, or floating at the bottom end above the bar' },
 ]
 

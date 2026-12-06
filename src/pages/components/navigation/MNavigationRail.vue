@@ -4,10 +4,17 @@ import { MNavigationRail, MFab, MIconButton } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
+
+const railSlots: SlotDef[] = [
+  { name: 'menu', description: 'A menu button (an MIconButton that toggles expanded) at the very top, centered above the FAB as M3 draws the rail\'s header' },
+  { name: 'fab', description: 'A FAB (or MFabMenu) under the menu button, above the items. An extended MFab with :expanded bound to the rail shows its label when the rail expands' },
+]
 
 const railProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active item value, v-model' },
@@ -107,26 +114,32 @@ const items = [
 
     <ComponentDemo
       title="Expanded Mode"
-      description="M3's wide navigation rail: the expanded prop switches items from a narrow icon-only pill to a full-width icon+label pill (220 to 360px, fitting the longest label). The menu-toggle button lives in the #fab slot's header area — same spot the real WideNavigationRail uses for its header menu button."
+      description="M3's wide navigation rail: the expanded prop switches items from a narrow icon-only pill to a full-width icon+label pill (220 to 360px, fitting the longest label). The menu-toggle button goes in #menu, centered above the FAB in #fab (an extended FAB that shows its label once the rail expands), as M3 draws the rail's header."
       :code="`<MNavigationRail v-model=&quot;active&quot; :items=&quot;items&quot; :expanded=&quot;expanded&quot;>
-  <template #fab>
+  <template #menu>
     <MIconButton
-      :icon=&quot;expanded ? 'left_panel_close' : 'left_panel_open'&quot;
+      :icon=&quot;expanded ? 'menu_open' : 'menu'&quot;
       :label=&quot;expanded ? 'Collapse' : 'Expand'&quot;
       @click=&quot;expanded = !expanded&quot;
     />
   </template>
+  <template #fab>
+    <MFab icon=&quot;edit&quot; label=&quot;Compose&quot; :expanded=&quot;expanded&quot; />
+  </template>
 </MNavigationRail>`"
       :script="`const expanded = ref(false)`"
     >
-      <div class="flex h-96 w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+      <div class="flex h-[28rem] w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
         <MNavigationRail v-model="railExpandedVal" :items="railItems" :expanded="railExpanded">
-          <template #fab>
+          <template #menu>
             <MIconButton
-              :icon="railExpanded ? 'left_panel_close' : 'left_panel_open'"
+              :icon="railExpanded ? 'menu_open' : 'menu'"
               :label="railExpanded ? 'Collapse' : 'Expand'"
               @click="railExpanded = !railExpanded"
             />
+          </template>
+          <template #fab>
+            <MFab icon="edit" label="Compose" :expanded="railExpanded" />
           </template>
         </MNavigationRail>
         <div class="flex flex-1 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
@@ -241,6 +254,9 @@ const items = [
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="railEvents" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="railSlots" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Types</h3>
     <TypesTable :types="railTypes" />
