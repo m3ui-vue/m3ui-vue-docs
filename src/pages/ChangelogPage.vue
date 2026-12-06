@@ -31,6 +31,7 @@ const versions: Version[] = [
         'Dialogs, sheets, drawers and other modal surfaces stack in the order they were opened: a confirm dialog from a bottom sheet is no longer behind it',
         'Bottom and side sheets lock the page\'s scroll, and no modal surface lets the wheel scroll the page behind it',
         'Built-in icons in Gantt, resource timeline, flow, drawing and comment thread drawn at their intended size',
+        'Navigation suite no longer jumps on a first visit in Safari or Firefox: the server renders the rail and the bars, and CSS shows the one that fits the window',
       ],
     },
   },

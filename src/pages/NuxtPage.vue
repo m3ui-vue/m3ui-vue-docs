@@ -331,7 +331,9 @@ const options: PropDef[] = [
           too, so from the second visit on the server renders the layout that fits that screen (a layout in a narrower
           column corrects itself once the page is interactive). On a first visit there's no cookie yet: the server
           renders for a size that stands for the kind of device (a phone, a tablet or a desktop, from the request), and
-          the layout settles on the exact one once the page is interactive. With
+          the layout settles on the exact one once the page is interactive. MNavigationSuite doesn't trust that guess:
+          it renders the bar and the rail and lets CSS show the one that fits the window from the first paint, so a
+          narrow desktop window or an iPad passing for a Mac doesn't jump. With
           <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">viewportHints</code>, Chromium sends
           the exact size from the first visit too (it repeats that first request once to do it).
         </p>
