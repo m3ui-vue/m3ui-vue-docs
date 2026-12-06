@@ -183,7 +183,12 @@ const options: PropDef[] = [
     <p class="mb-3 text-body-medium text-on-surface-variant">
       Register the module and set its options under <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">m3ui</code>.
       The fonts load the same way as in the <RouterLink to="/getting-started/setup" class="text-primary underline">Setup</RouterLink> guide,
-      here through <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">app.head</code>.
+      here through <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">app.head</code>: the icons
+      apart with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=block</code> so they never
+      show as their names. If the text visibly switches to Roboto after a reload, see
+      <RouterLink to="/getting-started/setup" class="text-primary underline">Without the font swap</RouterLink>, or let
+      <a href="https://fonts.nuxt.com" class="text-primary underline" target="_blank" rel="noopener">@nuxt/fonts</a> serve
+      Roboto (self-hosted, with a fallback sized like it).
     </p>
     <MCodeEditor :model-value="configCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="500px" class="mb-6" />
 

@@ -21,10 +21,34 @@ const installCode = `pnpm add @m3ui-vue/m3ui-vue@latest
 # or
 npm install @m3ui-vue/m3ui-vue@latest`
 
-const fontsCode = `<link
-  href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+const fontsCode = `<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Text: shown in the system font until Roboto arrives -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap"
+  rel="stylesheet"
+/>
+<!-- Icons: hidden until the font arrives, never shown as their names -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
   rel="stylesheet"
 />`
+
+const fontsOptionalCode = `<link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=optional"
+  rel="stylesheet"
+/>`
+
+const fontsFontaineCode = `// vite.config.ts (pnpm add -D fontaine), with the fonts from @fontsource/* (Option B)
+import { FontaineTransform } from 'fontaine'
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    tailwindcss(),
+    FontaineTransform.vite({ fallbacks: ['Arial', 'Helvetica Neue'] }),
+  ],
+})`
 
 const viewportCode = `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />`
 
@@ -190,6 +214,38 @@ const optionalDeps = [
         <p class="mt-3 text-body-medium text-on-surface-variant">
           The icon package is the full variable font (fill, weight, grade and optical size), so MIcon's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">filled</code>, <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">weight</code>, <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">grade</code> and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">opticalSize</code> work the same as with the CDN link. A CDN link trimmed to fewer axes ignores the missing ones.
         </p>
+        <p class="mt-5 mb-2 text-label-large font-medium text-on-surface">Without the font swap</p>
+        <p class="mb-3 text-body-medium text-on-surface-variant">
+          Fonts arrive after the page's first paint, so something has to stand in until they do. Icons and text want different
+          things, which is why Option A loads them with two links:
+        </p>
+        <ul class="mb-3 list-disc space-y-1.5 ps-6 text-body-medium text-on-surface-variant">
+          <li>
+            <strong class="text-on-surface">Icons:</strong> <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=block</code>. Each icon keeps a blank square of its size
+            until the font is there (up to about 3 seconds), instead of showing its name as text. With
+            <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=swap</code> on the icon font, the names flash on every slow load.
+          </li>
+          <li>
+            <strong class="text-on-surface">Text:</strong> <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=swap</code> shows the system font first and switches to
+            Roboto when it arrives, which you see as a small jump on a cold load. To avoid it, pick one:
+          </li>
+        </ul>
+        <ol class="mb-3 list-decimal space-y-1.5 ps-6 text-body-medium text-on-surface-variant">
+          <li>
+            <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=optional</code> on the text link: if Roboto isn't ready almost at once, that page view keeps the system font,
+            and later views (the font is cached by then) use Roboto from the first paint. Never a swap; a first visit may show
+            the system font.
+          </li>
+          <li>
+            A fallback sized like Roboto, so the swap moves nothing: <a href="https://github.com/unjs/fontaine" class="text-primary underline" target="_blank" rel="noopener">fontaine</a>
+            adjusts a local font's metrics (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">size-adjust</code>, <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">ascent-override</code>…) to match. It rewrites the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@font-face</code> rules your build bundles, so pair it with Option B's imports, not the CDN link. In Nuxt,
+            <a href="https://fonts.nuxt.com" class="text-primary underline" target="_blank" rel="noopener">@nuxt/fonts</a> does it
+            for you, and self-hosts the fonts too.
+          </li>
+          <li>Self-hosting (Option B): the files come from your own origin, cached with the app, so they're usually ready by the first paint.</li>
+        </ol>
+        <MCodeEditor :model-value="fontsOptionalCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-3" />
+        <MCodeEditor :model-value="fontsFontaineCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
         <p class="mt-3 text-body-medium text-on-surface-variant">
           Roboto isn't required — without it, text falls back to the system font. To use a different typeface (build time or runtime), see
           <RouterLink to="/styles/typography" class="text-primary underline">Typography</RouterLink>.
