@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MBottomSheet, MButton } from '@m3ui-vue/m3ui-vue'
+import { MBottomSheet, MButton, MConfirmDialog, MListItem } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -35,6 +35,8 @@ const sheetMaxHeight = ref(false)
 const sheetPartial = ref(false)
 const sheetPartialExpanded = ref(false)
 const sheetActions = ref(false)
+const sheetStack = ref(false)
+const confirmDelete = ref(false)
 </script>
 
 <template>
@@ -159,6 +161,42 @@ const open = ref(false)
           <MButton @click="sheetActions = false">Confirm</MButton>
         </template>
       </MBottomSheet>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Dialog from a Sheet"
+      description="A dialog, menu or another sheet opened from a sheet goes on top of it: modal surfaces stack in the order they were opened, whatever their kind."
+      :code="`<script setup>
+const open = ref(false)
+const confirm = ref(false)
+<\/script>
+
+<template>
+  <MButton @click=&quot;open = true&quot;>Open</MButton>
+  <MBottomSheet v-model=&quot;open&quot; title=&quot;Photo&quot;>
+    <MListItem title=&quot;Delete&quot; icon=&quot;delete&quot; clickable @click=&quot;confirm = true&quot; />
+  </MBottomSheet>
+  <MConfirmDialog
+    v-model=&quot;confirm&quot;
+    title=&quot;Delete photo?&quot;
+    message=&quot;It will be removed from all your devices.&quot;
+    danger
+    @confirm=&quot;confirm = false; open = false&quot;
+  />
+</template>`"
+    >
+      <MButton variant="tonal" @click="sheetStack = true">Open Sheet</MButton>
+      <MBottomSheet v-model="sheetStack" title="Photo">
+        <MListItem title="Share" icon="share" clickable @click="sheetStack = false" />
+        <MListItem title="Delete" icon="delete" clickable @click="confirmDelete = true" />
+      </MBottomSheet>
+      <MConfirmDialog
+        v-model="confirmDelete"
+        title="Delete photo?"
+        message="It will be removed from all your devices."
+        danger
+        @confirm="confirmDelete = false; sheetStack = false"
+      />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
