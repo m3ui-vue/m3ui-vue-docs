@@ -100,11 +100,13 @@ export const sections: DrawerSection[] = [
         children: [
           { value: '/integrations/electron/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/electron/mtitlebar' },
           { value: '/integrations/electron/useelectronwindow', label: 'useElectronWindow', icon: 'function', to: '/integrations/electron/useelectronwindow' },
+          { value: '/integrations/electron/bootsplash', label: 'Bootsplash', icon: 'hourglass_top', to: '/integrations/electron/bootsplash' },
         ] },
       { value: '/integrations/tauri', label: 'Tauri', icon: 'desktop_windows', to: '/integrations/tauri',
         children: [
           { value: '/integrations/tauri/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/tauri/mtitlebar' },
           { value: '/integrations/tauri/usetauriwindow', label: 'useTauriWindow', icon: 'function', to: '/integrations/tauri/usetauriwindow' },
+          { value: '/integrations/tauri/bootsplash', label: 'Bootsplash', icon: 'hourglass_top', to: '/integrations/tauri/bootsplash' },
         ] },
     ],
   },

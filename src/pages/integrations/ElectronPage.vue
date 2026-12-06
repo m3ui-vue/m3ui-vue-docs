@@ -84,6 +84,7 @@ const windowOptions: PropDef[] = [
 const pieces = [
   { name: 'MTitleBar', icon: 'web_asset', to: '/integrations/electron/mtitlebar', description: 'The title bar: app icon, menus (in the bar, below, compact or on Alt), your content and the window buttons, themed live.' },
   { name: 'useElectronWindow', icon: 'function', to: '/integrations/electron/useelectronwindow', description: 'The window from Vue: its state, taskbar progress, badges, attention, the system accent color.' },
+  { name: 'Bootsplash', icon: 'hourglass_top', to: '/integrations/electron/bootsplash', description: "A launch window with a loading bar while the app starts, in your user's theme, handing over to the app's window." },
 ]
 
 const support: PropDef[] = [

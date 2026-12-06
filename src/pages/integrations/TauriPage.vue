@@ -105,6 +105,7 @@ const permissions: PropDef[] = [
 const pieces = [
   { name: 'MTitleBar', icon: 'web_asset', to: '/integrations/tauri/mtitlebar', description: 'The title bar: app icon, menus (an MMenuBar or the native ones), your content and the window buttons.' },
   { name: 'useTauriWindow', icon: 'function', to: '/integrations/tauri/usetauriwindow', description: "The window from Vue: its state, the desktop's button layout, taskbar progress, badges, attention." },
+  { name: 'Bootsplash', icon: 'hourglass_top', to: '/integrations/tauri/bootsplash', description: 'A launch window with a loading bar, in your theme, that hands over to the app when it is ready.' },
 ]
 
 const support: PropDef[] = [

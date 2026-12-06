@@ -97,6 +97,8 @@ const actions: PropDef[] = [
   { name: 'requestAttention()', type: '() => void', description: "Flashes the taskbar button until the window gets focus (Windows, Linux), bounces the dock (macOS). Nothing if it's focused" },
   { name: 'setTheme(theme)', type: "('light' | 'dark' | 'system') => void", description: "Electron's nativeTheme. MTitleBar already keeps it on useTheme(); for an app without the bar" },
   { name: 'setOverlay(colors)', type: '({ color, symbolColor }) => void', description: "Recolors the native buttons (hex). MTitleBar does it; for a bar of your own" },
+  { name: 'splashProgress(value, status?) / splashDone()', type: '(number | null, string?) => void / () => void', description: 'Drive the bootsplash from the page and say when the window can show (see Bootsplash)' },
+  { name: 'rememberSplashColors()', type: '() => void', description: "Keeps the page's colors for the next bootsplash. Automatic on theme, palette and contrast changes" },
 ]
 </script>
 
