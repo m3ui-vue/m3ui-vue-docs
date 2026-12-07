@@ -18,6 +18,9 @@ const versions: Version[] = [
     version: '1.18.0',
     date: 'Unreleased',
     changes: {
+      added: [
+        'Syntax highlighting in MDiffViewer from your own highlighter (highlight.js, Prism, Shiki), with the changed words marked over its colors',
+      ],
       fixed: [
         'A vertical MSlider takes the height its box gives it, shorter than 160px too (160px when nothing sets one)',
       ],

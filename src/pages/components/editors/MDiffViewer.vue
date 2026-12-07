@@ -51,6 +51,18 @@ export function useCart() {
 
   return { items, total, add, remove, clear }
 }`)
+// A tiny highlighter for this page only (the docs don't ship highlight.js): JavaScript keywords, strings, numbers
+// and comments as highlight.js' class names, which MDiffViewer colors with M3 roles
+const KEYWORDS = /^(import|export|from|function|const|let|return|if|else|new)$/
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+function highlightJs(code: string) {
+  return code.replace(/(\/\/.*$)|('[^']*'|`[^`]*`)|(\b\d+\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)|([^\w'`/]+|\/)/gm,
+    (m, comment, str, num, fn, word) => {
+      const cls = comment ? 'comment' : str ? 'string' : num ? 'number' : fn && !KEYWORDS.test(fn) ? 'title function_' : (fn || word) && KEYWORDS.test(m) ? 'keyword' : ''
+      return cls ? `<span class="hljs-${cls}">${esc(m)}</span>` : esc(m)
+    })
+}
+
 const v1 = ref('The quick brown fox jumps over the lazy dog.')
 const v2 = ref('The quick red fox leaps over the sleepy dog.')
 
@@ -64,6 +76,8 @@ const diffProps: PropDef[] = [
   { name: 'lineNumbers / wrap', type: 'boolean', default: 'true / false', description: 'Line numbers; wrap long lines instead of scrolling.' },
   { name: 'breakpoint', type: 'number', default: '640', description: 'Below this width (its own) side by side shows unified.' },
   { name: 'maxHeight', type: 'string', description: 'Limit the height, scrolling inside.' },
+  { name: 'highlight', type: '(code: string, language?: string) => string | SyntaxToken[][]', description: 'Syntax highlighting from your own highlighter, called once per whole text: highlighted HTML (highlight.js, Prism, Shiki\'s codeToHtml) or tokens per line ({ text, class?, style? }, e.g. from Shiki\'s codeToTokens). The word marks are laid over it; highlight.js and Prism class names get M3 colors.' },
+  { name: 'language', type: 'string', description: 'Passed to highlight.' },
 ]
 const diffEvents: EventDef[] = [{ name: 'update:mode', payload: "'split' | 'unified'", description: 'The view changed from the toggle.' }]
 const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', description: 'The header\'s title area instead of the labels.' }]
@@ -75,7 +89,8 @@ const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', des
     <p class="mb-8 text-body-large text-on-surface-variant">
       What changed between two texts: side by side or unified, changed words highlighted inside changed lines, line
       numbers, counts, and long unchanged stretches folded. It has its own line and word diff, so it needs no editor or
-      extra dependency and renders on the server; diffLines() and diffWords() are exported too.
+      extra dependency and renders on the server; diffLines() and diffWords() are exported too. Syntax highlighting
+      comes from your own highlighter, if you want it.
     </p>
 
     <ComponentDemo
@@ -85,6 +100,23 @@ const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', des
       :script="`import { MDiffViewer } from '@m3ui-vue/m3ui-vue'`"
     >
       <MDiffViewer :original="original" :modified="modified" original-label="useCart.js (main)" modified-label="useCart.js (feature/qty)" class="w-full" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Syntax highlighting"
+      description="Bring your own highlighter through highlight: it gets each whole text, so multi-line comments and strings stay right, and the changed words are marked over its colors. HTML from highlight.js, Prism or Shiki works as is; htmlToTokens() is exported for other uses."
+      :code="`<MDiffViewer :original=&quot;before&quot; :modified=&quot;after&quot; :highlight=&quot;highlight&quot; language=&quot;javascript&quot; />`"
+      :script="`import { MDiffViewer } from '@m3ui-vue/m3ui-vue'
+import hljs from 'highlight.js/lib/common'
+
+const highlight = (code, language) => hljs.highlight(code, { language }).value
+
+// Or Shiki, with its own theme colors:
+// const highlight = (code, lang) =>
+//   highlighter.codeToTokens(code, { lang, theme: 'github-dark' }).tokens
+//     .map((line) => line.map((t) => ({ text: t.content, style: \`color: \${t.color}\` })))`"
+    >
+      <MDiffViewer :original="original" :modified="modified" :highlight="highlightJs" language="javascript" original-label="useCart.js (main)" modified-label="useCart.js (feature/qty)" class="w-full" />
     </ComponentDemo>
 
     <ComponentDemo
