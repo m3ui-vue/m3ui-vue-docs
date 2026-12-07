@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { examples } from './examples/registry'
+import redirects from './redirects.json'
 
 // Auto-discovers per-component doc pages from src/pages/components/<section>/<Component>.vue
 // so adding a new component page doesn't require a manual route entry here — the file's own
@@ -42,14 +43,10 @@ const groupRoutes: RouteRecordRaw[] = Object.entries(groupPageModules).map(([pat
   }
 })
 
-// Composable pages used to live under Components (until 0.9.3).
-const movedPages: RouteRecordRaw[] = [
-  ['feedback', 'usetoast'], ['feedback', 'usenotification'], ['layout', 'usewindowsizeclass'], ['utility', 'usedevice'],
-].map(([section, name]) => ({ path: `/components/${section}/${name}`, redirect: `/composables/${name}` }))
-
-// MMap's page lived in Advanced, with all the map components on it (until 1.1.0)
-movedPages.push({ path: '/components/advanced/mmap', redirect: '/components/map/mmap' })
-movedPages.push({ path: '/components/utility/mfloorplan', redirect: '/components/floorplan/mfloorplan' })
+// Pages that moved (composables used to live under Components until 0.9.3, MMap in Advanced until 1.1.0…) and short
+// URLs people type. The build also writes each one as a static page pointing at the new URL (scripts/prerender-meta.mjs),
+// since GitHub Pages would answer them with a 404 before this router ever runs.
+const movedPages: RouteRecordRaw[] = Object.entries(redirects).map(([path, redirect]) => ({ path, redirect }))
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

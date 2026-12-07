@@ -54,4 +54,29 @@ for (const route of routes) {
   if (routes.some((r) => r.path.startsWith(`${route.path}/`))) write(`${dist}${route.path.slice(1)}/index.html`, html)
 }
 write(`${dist}404.html`, stripJsonLd(readFileSync(`${dist}404.html`, 'utf8')))
-console.log(`Prerendered meta for ${routes.length} routes`)
+
+// Moved pages and short URLs: Pages has no server redirects, so each old URL gets a tiny page that sends the browser
+// on at once (keeping any #hash) and tells search engines where the page lives now. An instant meta refresh counts as
+// a permanent redirect for Google, so the old URL drops out of the index instead of showing as a 404.
+const redirects = JSON.parse(readFileSync(new URL('../src/redirects.json', import.meta.url), 'utf8'))
+for (const [from, to] of Object.entries(redirects)) {
+  if (routes.some((r) => r.path === from)) throw new Error(`${from} is both a page and a redirect`)
+  if (!routes.some((r) => r.path === to)) throw new Error(`${from} redirects to ${to}, which isn't a page`)
+  const url = esc(`${SITE_URL}${to}`)
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved to ${esc(to)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${url}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+</head>
+<body><a href="${url}">${url}</a></body>
+</html>
+`
+  write(`${dist}${from.slice(1)}.html`, html)
+  if (routes.some((r) => r.path.startsWith(`${from}/`))) write(`${dist}${from.slice(1)}/index.html`, html)
+}
+console.log(`Prerendered meta for ${routes.length} routes, ${Object.keys(redirects).length} redirects`)
