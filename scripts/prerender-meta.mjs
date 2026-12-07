@@ -68,7 +68,6 @@ for (const [from, to] of Object.entries(redirects)) {
 <head>
 <meta charset="utf-8">
 <title>Moved to ${esc(to)}</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
 <meta http-equiv="refresh" content="0; url=${url}">
 <script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>

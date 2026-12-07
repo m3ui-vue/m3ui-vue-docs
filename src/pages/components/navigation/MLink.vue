@@ -80,7 +80,7 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
 <nav class=&quot;flex gap-6&quot;>
   <MLink to=&quot;/colors&quot; underline=&quot;hover&quot; color=&quot;inherit&quot;>Colors</MLink>
   <MLink to=&quot;/typography&quot; underline=&quot;hover&quot; color=&quot;inherit&quot;>Typography</MLink>
-  <MLink to=&quot;/motion&quot; underline=&quot;hover&quot; color=&quot;inherit&quot;>Motion</MLink>
+  <MLink to=&quot;/styles/shapes&quot; underline=&quot;hover&quot; color=&quot;inherit&quot;>Shapes</MLink>
 </nav>`"
     >
       <div class="flex flex-col gap-4 text-body-large">
@@ -93,7 +93,7 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
         <nav class="flex flex-wrap gap-6 text-on-surface-variant">
           <MLink to="/colors" underline="hover" color="inherit">Colors</MLink>
           <MLink to="/typography" underline="hover" color="inherit">Typography</MLink>
-          <MLink to="/motion" underline="hover" color="inherit">Motion</MLink>
+          <MLink to="/styles/shapes" underline="hover" color="inherit">Shapes</MLink>
         </nav>
       </div>
     </ComponentDemo>

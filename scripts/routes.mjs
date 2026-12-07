@@ -150,6 +150,7 @@ const STATIC = [
   { path: '/styles/colors', title: `Colors — ${SITE_NAME}`, description: pageIntro('ColorsPage.vue').description },
   { path: '/styles/typography', title: `Typography — ${SITE_NAME}`, description: pageIntro('TypographyPage.vue').description },
   { path: '/styles/shapes', title: `Shapes — ${SITE_NAME}`, description: pageIntro('ShapesPage.vue').description },
+  { path: '/styles/spacing', title: `Spacing — ${SITE_NAME}`, description: pageIntro('SpacingPage.vue').description },
   { path: '/styles/motion', title: `Motion — ${SITE_NAME}`, description: pageIntro('MotionPage.vue').description },
   {
     path: '/styles/palette-builder',
