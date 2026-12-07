@@ -43,6 +43,7 @@ const SECTIONS = {
   flow: 'FlowPage.vue',
   gantt: 'GanttPage.vue',
   draw: 'DrawPage.vue',
+  math: 'MathPage.vue',
   floorplan: 'FloorPlanPage.vue',
   games: 'GamesPage.vue',
 }

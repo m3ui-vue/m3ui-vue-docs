@@ -15,6 +15,16 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.19.0',
+    date: '2026-12-07',
+    changes: {
+      added: [
+        'Math family: /math (no dependencies) with useMathExpr and its expression parser, MFunctionPlot (y = f(x), parametric and polar curves; pan, pinch, tracing, roots and extremes, areas, tangents, draggable points) and MMatrix (determinant, inverse, rank and echelon form with every row operation in exact fractions)',
+        'Math family: /math-tex (needs katex) with MMath, the v-math directive and MMathField, a formula field with a typeset preview and a symbol keyboard',
+      ],
+    },
+  },
+  {
     version: '1.18.0',
     date: '2026-12-06',
     changes: {

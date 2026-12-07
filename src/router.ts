@@ -220,6 +220,11 @@ const router = createRouter({
       meta: { title: 'Drawing · Material 3 Vue components' },
     },
     {
+      path: '/components/math',
+      component: () => import('./pages/MathPage.vue'),
+      meta: { title: 'Math · Material 3 Vue components' },
+    },
+    {
       path: '/examples',
       component: () => import('./pages/ExamplesPage.vue'),
       meta: { title: 'Examples' },

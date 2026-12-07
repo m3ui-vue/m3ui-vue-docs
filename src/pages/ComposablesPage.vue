@@ -68,6 +68,12 @@ const groups = [
       { name: 'useGantt', description: "The enclosing MGantt's (or MResourceTimeline's, with useResourceTimeline) state and controls: zoom, scroll, editing, scheduling, undo." },
     ],
   },
+  {
+    title: 'Math (from /math)',
+    items: [
+      { name: 'useMathExpr', description: 'An expression people type, parsed as it changes: tree, error position, TeX, variables, evaluate, compile, derivative.' },
+    ],
+  },
 
 ]
 </script>
