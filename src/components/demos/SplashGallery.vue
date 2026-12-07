@@ -38,8 +38,8 @@ function colors(): M3SplashColors {
   return out
 }
 
-const progress: Record<M3SplashPreset, number | null> = { classic: 0.62, banner: 0.4, minimal: null, immersive: 0.8 }
-const status: Record<M3SplashPreset, string> = { classic: 'Syncing 12 of 20 projects', banner: 'Loading your workspace…', minimal: '', immersive: 'Almost there…' }
+const progress: Record<M3SplashPreset, number | null> = { classic: 0.62, banner: 0.4, minimal: null, immersive: 0.8, spotlight: 0.5, split: 0.7, expressive: null, aurora: 0.35 }
+const status: Record<M3SplashPreset, string> = { classic: 'Syncing 12 of 20 projects', banner: 'Loading your workspace…', minimal: '', immersive: 'Almost there…', spotlight: 'Warming up…', split: 'Opening your library…', expressive: 'Getting things ready…', aurora: 'Loading your workspace…' }
 function page(preset: M3SplashPreset): string {
   void tick.value
   return splashHtml({

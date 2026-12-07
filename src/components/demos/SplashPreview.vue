@@ -2,8 +2,8 @@
 // The bootsplash page of @m3ui-vue/electron and @m3ui-vue/tauri (the same page), live in an iframe, painted with this
 // site's theme as an app's splash is from its second launch
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { MButton, MSegmentedButton, MSlider, MSwitch, MTextField, useTheme } from '@m3ui-vue/m3ui-vue'
-import { splashHtml, SPLASH_BASELINE, SPLASH_LOGO_SIZES, SPLASH_SIZES, SPLASH_TOKENS, type M3SplashColors, type M3SplashIndicator, type M3SplashPreset } from '@m3ui-vue/electron/splash-html'
+import { MButton, MSegmentedButton, MSelect, MSlider, MSwitch, MTextField, useTheme } from '@m3ui-vue/m3ui-vue'
+import { splashHtml, SPLASH_BASELINE, SPLASH_LOGO_SIZES, SPLASH_PRESETS, SPLASH_SIZES, SPLASH_TOKENS, type M3SplashColors, type M3SplashIndicator, type M3SplashPreset } from '@m3ui-vue/electron/splash-html'
 
 // The preview: the real page, in an iframe, painted like the splash of an app that last showed this site's theme
 const title = ref('Acme Studio')
@@ -79,10 +79,10 @@ function fill() {
       <iframe ref="frame" :srcdoc="page" title="Bootsplash preview" class="block border-0" :style="{ width: size.width + 'px', height: size.height + 'px', colorScheme: 'normal' }" />
     </div>
     <div class="flex w-96 max-w-full flex-col gap-4">
-      <MSegmentedButton
+      <MSelect
         v-model="preset"
-        density="compact"
-        :options="[{ value: 'classic', label: 'Classic' }, { value: 'banner', label: 'Banner' }, { value: 'minimal', label: 'Minimal' }, { value: 'immersive', label: 'Immersive' }]"
+        label="Preset"
+        :options="SPLASH_PRESETS.map((p) => ({ value: p, label: p[0]!.toUpperCase() + p.slice(1) }))"
       />
       <MSegmentedButton
         v-model="indicator"

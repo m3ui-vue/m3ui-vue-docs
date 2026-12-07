@@ -20,7 +20,7 @@ await splash.handoff(createWindow(), { waitForRenderer: true })`
 
 const presetCode = `createSplash({
   title: 'Acme Studio',
-  preset: 'banner',      // 'classic' | 'banner' | 'minimal' | 'immersive'
+  preset: 'banner',      // 'classic' | 'banner' | 'minimal' | 'immersive' | 'spotlight' | 'split' | 'expressive' | 'aurora'
   indicator: 'wavy',     // or 'linear'
   width: 560,            // each preset has its own size; change it as you like
   height: 300,
@@ -81,18 +81,18 @@ const colorsCode = `createSplash({
 })`
 
 const options: PropDef[] = [
-  { name: 'preset', type: "'classic' | 'banner' | 'minimal' | 'immersive'", default: "'classic'", description: 'The layout, with its own window and logo size (see Presets)' },
+  { name: 'preset', type: "'classic' | 'banner' | 'minimal' | 'immersive' | 'spotlight' | 'split' | 'expressive' | 'aurora'", default: "'classic'", description: 'The layout, with its own window and logo size (see Presets)' },
   { name: 'indicator', type: "'wavy' | 'linear'", default: "'wavy'", description: "M3 Expressive's wavy progress indicator, or the flat one" },
   { name: 'title', type: 'string', default: 'app.getName()', description: 'The app name, under the logo' },
   { name: 'logo', type: 'string', default: "the title's initial", description: 'A file path (png, svg, jpg, webp, ico), a data: URL or an http(s) URL. Without one, the initial in a primary-container circle' },
-  { name: 'logoSize', type: 'number', default: 'per preset', description: 'px: 96 classic, 72 banner, 112 minimal and immersive' },
+  { name: 'logoSize', type: 'number', default: 'per preset', description: 'px: 96 classic, 72 banner, 112 minimal and immersive, 88 spotlight, 96 split, 80 expressive, 48 aurora' },
   { name: 'status', type: 'string', default: "''", description: 'The first status line' },
   { name: 'progress', type: 'number | null', default: 'null', description: 'The first bar: 0–1, or null for indeterminate' },
   { name: 'footer', type: 'string', default: "''", description: 'A line at the bottom, e.g. the version' },
   { name: 'theme', type: "'light' | 'dark' | 'system'", default: "'system'", description: "The scheme: the system's (nativeTheme) by default" },
   { name: 'colors', type: 'Partial<M3SplashColors> | { light?, dark? }', default: 'M3 baseline', description: 'Colors for the first launch: primary, secondaryContainer, surface, onSurface, onSurfaceVariant, primaryContainer, onPrimaryContainer' },
   { name: 'remember', type: 'boolean', default: 'true', description: "Later launches use the colors the app last showed (kept in userData by useElectronWindow / MTitleBar)" },
-  { name: 'width / height', type: 'number', default: 'per preset', description: 'Window size: classic 300 × 340, banner 520 × 280, minimal 240 × 240, immersive 360 × 420' },
+  { name: 'width / height', type: 'number', default: 'per preset', description: 'Window size: classic 300 × 340, banner 520 × 280, minimal 240 × 240, immersive 360 × 420, spotlight 320 × 360, split 560 × 300, expressive 320 × 380, aurora 440 × 300' },
   { name: 'rounded', type: 'boolean', default: 'not on Linux', description: '28px corners on a transparent window. Off on Linux: a window manager without a compositor paints the corners black' },
   { name: 'fontFamily', type: 'string', default: "'system-ui, sans-serif'", description: "Your app's fonts aren't loaded in the splash" },
   { name: 'duration', type: 'number', description: "ms: a set time. The bar fills by itself over it and the splash stays that long, or until the app is ready if that takes longer. Leave it out to go as soon as the app is ready" },
@@ -134,7 +134,7 @@ const renderer: PropDef[] = [
 
     <ComponentDemo
       title="Presets"
-      description="Four layouts, each with its own size, all in M3 roles: they follow your palette and light or dark like the rest of the app. The width, height, logo size and colors stay yours to change."
+      description="Eight layouts, each with its own size, all in M3 roles: they follow your palette and light or dark like the rest of the app. The width, height, logo size and colors stay yours to change."
       :code="presetCode"
     >
       <SplashGallery />

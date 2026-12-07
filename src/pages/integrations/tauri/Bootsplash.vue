@@ -18,7 +18,7 @@ splash.progress(Some(0.4), Some("Opening your library…"));`
 
 const presetCode = `tauri_plugin_m3ui::Splash::new()
     .title("Acme Studio")
-    .preset(SplashPreset::Banner)       // Classic, Banner, Minimal, Immersive
+    .preset(SplashPreset::Banner)       // Classic, Banner, Minimal, Immersive, Spotlight, Split, Expressive, Aurora
     .indicator(SplashIndicator::Wavy)   // or Linear
     .size(560.0, 300.0)                 // each preset has its own size; change it as you like
     .show(app.handle())?;`
@@ -72,17 +72,17 @@ onMounted(async () => {
 <\/script>`
 
 const builder: PropDef[] = [
-  { name: '.preset(p)', type: 'SplashPreset', default: 'Classic', description: 'Classic, Banner, Minimal or Immersive: the layout, with its own window and logo size (see Presets)' },
+  { name: '.preset(p)', type: 'SplashPreset', default: 'Classic', description: 'Classic, Banner, Minimal, Immersive, Spotlight, Split, Expressive or Aurora: the layout, with its own window and logo size (see Presets)' },
   { name: '.indicator(i)', type: 'SplashIndicator', default: 'Wavy', description: "M3 Expressive's wavy progress indicator, or Linear" },
   { name: '.title(name)', type: 'impl Into<String>', default: 'product name', description: 'The app name, under the logo' },
   { name: '.logo(bytes, mime) / .logo_url(url)', type: 'Vec<u8>, &str / String', default: "the title's initial", description: 'include_bytes! an icon, or a data:/https: URL' },
-  { name: '.logo_size(px)', type: 'u32', default: 'per preset', description: '96 Classic, 72 Banner, 112 Minimal and Immersive' },
+  { name: '.logo_size(px)', type: 'u32', default: 'per preset', description: '96 Classic, 72 Banner, 112 Minimal and Immersive, 88 Spotlight, 96 Split, 80 Expressive, 48 Aurora' },
   { name: '.status(text) / .progress(value)', type: 'String / Option<f64>', default: "'' / None", description: 'The first status line and bar (None: indeterminate)' },
   { name: '.footer(text)', type: 'String', default: "''", description: 'A line at the bottom, e.g. the version' },
   { name: '.theme(t)', type: 'SplashTheme', default: 'System', description: "Light, Dark, or the system's (read from the app's window)" },
   { name: '.color(theme, key, value)', type: 'SplashTheme, &str, String', default: 'M3 baseline', description: 'A first-launch color for a scheme (Light, Dark, or System for both): primary, secondaryContainer, surface, onSurface, onSurfaceVariant, primaryContainer, onPrimaryContainer' },
   { name: '.remember(on)', type: 'bool', default: 'true', description: 'Later launches use the colors the app last showed (useTauriWindow keeps them in the app data folder)' },
-  { name: '.size(w, h)', type: 'f64, f64', default: 'per preset', description: 'Classic 300 × 340, Banner 520 × 280, Minimal 240 × 240, Immersive 360 × 420' },
+  { name: '.size(w, h)', type: 'f64, f64', default: 'per preset', description: 'Classic 300 × 340, Banner 520 × 280, Minimal 240 × 240, Immersive 360 × 420, Spotlight 320 × 360, Split 560 × 300, Expressive 320 × 380, Aurora 440 × 300' },
   { name: '.rounded(on)', type: 'bool', default: 'Windows only', description: "28px corners on a transparent window. Ignored on macOS (Tauri's macos-private-api); off on Linux by default, where a window manager without a compositor paints the corners black" },
   { name: '.font_family(css)', type: 'String', default: "'system-ui, sans-serif'", description: "Your app's fonts aren't loaded in the splash" },
   { name: '.duration(d)', type: 'Duration', default: 'none', description: "A set time. The bar fills by itself over it and the splash stays that long, or until the app is ready if that takes longer. Leave it out to go as soon as the app is ready" },
@@ -121,7 +121,7 @@ const renderer: PropDef[] = [
 
     <ComponentDemo
       title="Presets"
-      description="Four layouts, each with its own size, all in M3 roles: they follow your palette and light or dark like the rest of the app. The width, height, logo size and colors stay yours to change."
+      description="Eight layouts, each with its own size, all in M3 roles: they follow your palette and light or dark like the rest of the app. The width, height, logo size and colors stay yours to change."
       :code="presetCode"
     >
       <SplashGallery />
