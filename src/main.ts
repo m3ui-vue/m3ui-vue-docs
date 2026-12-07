@@ -1,4 +1,5 @@
 import './assets/main.css'
+import 'katex/dist/katex.min.css'
 
 import { createApp } from 'vue'
 import { createM3UI } from '@m3ui-vue/m3ui-vue'
