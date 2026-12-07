@@ -20,9 +20,13 @@ const versions: Version[] = [
     changes: {
       added: [
         'Syntax highlighting in MDiffViewer from your own highlighter (highlight.js, Prism, Shiki), with the changed words marked over its colors',
+        'MSplash marks <html data-m3-splash> while it\'s on screen, so Electron\'s native title bar buttons can take its color',
       ],
       fixed: [
         'A vertical MSlider takes the height its box gives it, shorter than 160px too (160px when nothing sets one)',
+        'MInfiniteScroll loads the next page when a load ends with the end of the list still in view',
+        'MCalendar\'s month steps from the 31st no longer skip a month, nor MAvailabilityCalendar\'s PageUp/PageDown',
+        'MMasonry lays out again when an item grows after the layout (an image loading) instead of overlapping the next one',
       ],
     },
   },

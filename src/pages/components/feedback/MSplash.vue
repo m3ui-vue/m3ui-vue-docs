@@ -91,6 +91,11 @@ loadEverything().then(() => (booting.value = false))`"
         <RouterLink to="/integrations/capacitor" class="text-primary underline">Capacitor</RouterLink>.
       </span>
     </p>
+    <p class="mb-6 text-body-medium text-on-surface-variant">
+      While it's on screen (until its exit ends) <code :class="code">&lt;html&gt;</code> carries
+      <code :class="code">data-m3-splash</code>, for chrome no page element can cover: in Electron with native
+      controls, MTitleBar paints the system's buttons in the splash's color, so they blend into it.
+    </p>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="splashProps" />
