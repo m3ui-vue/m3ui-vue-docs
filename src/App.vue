@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppShell from '@/components/layout/AppShell.vue'
+import BamboEasterEgg from '@/components/BamboEasterEgg.vue'
 import { palettes, useColorPalette, MPageProgress, MSpotlightSearch } from '@m3ui-vue/m3ui-vue'
 import type { SpotlightResult } from '@m3ui-vue/m3ui-vue'
 import { pageProgressPosition, pageProgressThickness, pageProgressColor } from '@/composables/usePageProgressDemo'
@@ -49,6 +50,8 @@ function onSpotlightSelect(result: SpotlightResult) {
       </Transition>
     </RouterView>
   </AppShell>
+  <!-- Bambo hides here: not in the example apps, which take the keyboard for themselves -->
+  <BamboEasterEgg v-if="!route.meta.fullscreen" />
 </template>
 
 <style>

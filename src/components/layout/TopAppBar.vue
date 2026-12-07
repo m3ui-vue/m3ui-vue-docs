@@ -13,6 +13,7 @@ import {
   MSegmentedButton,
 } from "@m3ui-vue/m3ui-vue";
 import { spotlightOpen } from "@/composables/useSpotlightSearch";
+import { logoClicked } from "@/composables/useBambo";
 import {
   activeLocaleId,
   localeOptions,
@@ -76,7 +77,8 @@ const themeLabel = computed(() => {
     <template #title>
       <div class="flex items-center gap-3">
         <span
-          class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container"
+          class="flex h-10 w-10 select-none items-center justify-center rounded-full bg-primary-container text-on-primary-container"
+          @click="logoClicked"
         >
           <MIcon name="widgets" :size="22" />
         </span>

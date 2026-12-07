@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { MNavigationDrawer, MIcon, MIconButton, MFlex } from '@m3ui-vue/m3ui-vue'
 import { sections } from '@/nav/sections'
+import { logoClicked } from '@/composables/useBambo'
 
 defineProps<{ expanded?: boolean; drawerOpen?: boolean }>()
 defineEmits<{ toggle: []; drawerClose: [] }>()
@@ -46,7 +47,7 @@ const selected = computed(() => route.path)
     <template #header>
       <MFlex align="center" justify="between" class="px-4 pt-5 pb-2">
         <MFlex align="center" gap="sm">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
+          <span class="flex h-8 w-8 select-none items-center justify-center rounded-full bg-primary-container text-on-primary-container" @click="logoClicked">
             <MIcon name="widgets" :size="18" />
           </span>
           <span class="text-title-medium font-medium text-on-surface">M3UI Docs</span>
