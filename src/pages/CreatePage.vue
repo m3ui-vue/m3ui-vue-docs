@@ -5,11 +5,11 @@ import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 const createCode = `pnpm create @m3ui-vue@latest
 # npm create @m3ui-vue@latest · yarn create @m3ui-vue · bun create @m3ui-vue`
 
-const flagsCode = `pnpm create @m3ui-vue@latest my-app --template vite --palette teal --locale es --router --pm pnpm --install
+const flagsCode = `pnpm create @m3ui-vue@latest my-app --template vite --palette teal --locale es --router --pinia --vitest --pm pnpm --install
 pnpm create @m3ui-vue@latest my-app -y        # defaults: vite, purple, English`
 
 const templates = [
-  { id: 'vite', icon: 'bolt', title: 'Vue + Vite', text: 'A web app with TypeScript; Vue Router if you want it.' },
+  { id: 'vite', icon: 'bolt', title: 'Vue + Vite', text: 'A web app with TypeScript; Vue Router, Pinia, VueUse and Vitest if you want them.' },
   { id: 'nuxt', icon: 'dns', title: 'Nuxt', text: 'Server rendering through @m3ui-vue/nuxt: auto-imports, the user\'s theme from the first paint.' },
   { id: 'electron', icon: 'desktop_windows', title: 'Electron', text: 'A desktop app with @m3ui-vue/electron: a bootsplash, M3 title bar, window controls, menus.' },
   { id: 'tauri', icon: 'memory', title: 'Tauri', text: 'A small desktop app on Rust with @m3ui-vue/tauri and its bootsplash. Needs Rust installed.' },
@@ -29,7 +29,8 @@ const templates = [
 
     <MCodeEditor :model-value="createCode" language="shell" :readonly="true" :line-numbers="false" min-height="40px" class="mb-4" />
     <p class="mb-8 text-body-medium text-on-surface-variant">
-      It asks for a name, a template, a palette, the language of the built-in text, Vue Router (for Vue + Vite) and
+      It asks for a name, a template, a palette, the language of the built-in text, any extras for Vue + Vite (Vue Router,
+      Pinia, VueUse, Vitest: <code>--router</code>, <code>--pinia</code>, <code>--vueuse</code>, <code>--vitest</code>) and
       the package manager (pnpm, npm, yarn or bun; the one you ran it with comes picked), then installs the
       dependencies if you want.
     </p>
