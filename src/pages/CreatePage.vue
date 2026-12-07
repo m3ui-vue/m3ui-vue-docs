@@ -23,7 +23,8 @@ const templates = [
     <h1 class="mb-2 text-headline-large font-medium">Create a project</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       The quickest start: one command makes an app with everything wired up (Tailwind, the theme, fonts, the
-      plugin, your palette and language) and a welcome page to play with. Or a plugin, ready to publish.
+      plugin, your palette and language) and a page to play with: a welcome page, or for desktop apps their package's
+      playground (bootsplash, MSplash, the title bar's options). Or a plugin, ready to publish.
     </p>
 
     <MCodeEditor :model-value="createCode" language="shell" :readonly="true" :line-numbers="false" min-height="40px" class="mb-4" />
