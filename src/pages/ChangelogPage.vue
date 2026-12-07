@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.18.0',
-    date: 'Unreleased',
+    date: '2026-12-06',
     changes: {
       added: [
         'Syntax highlighting in MDiffViewer from your own highlighter (highlight.js, Prism, Shiki), with the changed words marked over its colors',
