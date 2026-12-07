@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.18.0',
+    date: 'Unreleased',
+    changes: {
+      fixed: [
+        'A vertical MSlider takes the height its box gives it, shorter than 160px too (160px when nothing sets one)',
+      ],
+    },
+  },
+  {
     version: '1.17.1',
     date: '2026-12-06',
     changes: {

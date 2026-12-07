@@ -100,7 +100,7 @@ const sliderProps: PropDef[] = [
 
     <ComponentDemo
       title="Vertical"
-      description="Vertical orientation. Same design rotated — the thumb becomes horizontal. Supports icons, stops, and tooltip."
+      description="Vertical orientation. Same design rotated — the thumb becomes horizontal. Supports icons, stops, and tooltip. The track fills the height its box gives it (shorter than 160px too) and is 160px tall when nothing sets one."
       :code="`<MSlider v-model=&quot;val&quot; orientation=&quot;vertical&quot; :show-tooltip=&quot;true&quot; />`"
     >
       <div class="flex items-stretch gap-8" style="height: 360px">
@@ -124,6 +124,19 @@ const sliderProps: PropDef[] = [
           <MSlider v-model="verticalVal" orientation="vertical" :show-tooltip="true" size="xl" icon="speed" color="error" />
           <span class="text-label-small text-on-surface-variant">Speed</span>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vertical in a Short Box"
+      description="A vertical slider fills the box it sits in, even one shorter than its 160px default: here a 96px toolbar."
+      :code="`<div class=&quot;h-24&quot;>
+  <MSlider v-model=&quot;val&quot; orientation=&quot;vertical&quot; size=&quot;xs&quot; />
+</div>`"
+    >
+      <div class="flex h-24 items-stretch gap-4 rounded-lg bg-surface-container px-4 py-2">
+        <MSlider v-model="verticalVal" orientation="vertical" size="xs" />
+        <MSlider v-model="verticalVal" orientation="vertical" size="sm" color="tertiary" />
       </div>
     </ComponentDemo>
 
