@@ -22,6 +22,9 @@ const versions: Version[] = [
         'Selects and autocompletes place their list from its measured height, so it opens above the field exactly when it doesn\'t fit below',
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
+      fixed: [
+        'MMultiSelect\'s and MMultiAutocomplete\'s modal lists are announced as dialogs titled by their label, like the single selects\'',
+      ],
     },
   },
   {
