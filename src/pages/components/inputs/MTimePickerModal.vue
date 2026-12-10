@@ -14,6 +14,8 @@ const showTimePicker24h = ref(false)
 const timeModalVal24h = ref<string | null>(null)
 const showTimeScroll = ref(false)
 const timeScrollVal = ref<string | null>('07:30')
+const showVibrant = ref(false)
+const vibrantVal = ref<string | null>('18:45')
 
 const timePickerModalProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time in HH:MM format (v-model)' },
@@ -22,6 +24,7 @@ const timePickerModalProps: PropDef[] = [
   { name: 'minuteStep', type: 'number', default: '5', description: 'Minute increment step' },
   { name: 'title', type: 'string', default: "'Select time'", description: 'Dialog title' },
   { name: 'mode', type: "'dial' | 'scroll'", default: "'dial'", description: 'How the time is picked before switching to keyboard input: a clock dial, or scroll wheels (MTimeScroll)' },
+  { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant time picker (Compose's VibrantTimePickerDialog + TimePicker(shapes)): a surface-container dialog without a headline, 12dp around, the dial and time fields on surface-container-lowest, 16dp round fields with the selected digits in primary, AM/PM 8dp apart" },
 ]
 
 const timePickerModalEvents: EventDef[] = [
@@ -77,6 +80,18 @@ const timePickerModalEvents: EventDef[] = [
         <span v-if="timeScrollVal" class="text-body-medium text-on-surface-variant">{{ timeScrollVal }}</span>
       </div>
       <MTimePickerModal v-model="timeScrollVal" v-model:show="showTimeScroll" mode="scroll" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vibrant"
+      description="M3 Expressive's vibrant time picker, as Compose's VibrantTimePickerDialog with TimePicker(shapes = TimePickerDefaults.shapes()): no headline, a surface-container dialog, the dial and the hour / minute fields on surface-container-lowest with 16dp corners and the selected digits in primary. Works with mode scroll and the keyboard input too."
+      :code="`<MTimePickerModal v-model=&quot;time&quot; v-model:show=&quot;show&quot; vibrant />`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showVibrant = true">Pick time (vibrant)</MButton>
+        <span v-if="vibrantVal" class="text-body-medium text-on-surface-variant">{{ vibrantVal }}</span>
+      </div>
+      <MTimePickerModal v-model="vibrantVal" v-model:show="showVibrant" vibrant />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

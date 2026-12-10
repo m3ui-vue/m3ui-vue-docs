@@ -29,6 +29,7 @@ const versions: Version[] = [
         'MPinInput tonal',
         'MLoadingIndicator progress: the determinate loading indicator',
         'MTooltip caret, and start / end placements for tooltips',
+        'Vibrant time picker: MTimePickerModal / MTimePicker vibrant',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
@@ -46,6 +47,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Time pickers: Compose\'s current AM/PM toggle (two morphing toggle buttons); keyboard fields turn primary-container when focused',
         'Tooltips move to the opposite side of the trigger when theirs has no room',
         'Autocompletes and the tag input show their placeholder behind a floated label, fading in on focus',
         'Select family: the docked list opens in M3 Expressive\'s look by default (expressiveMenu: false for the baseline menu)',

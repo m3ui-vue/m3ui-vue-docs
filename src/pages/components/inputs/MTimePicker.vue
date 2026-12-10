@@ -13,6 +13,7 @@ const timeStep = ref<string | null>(null)
 const timePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time (HH:MM, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant picker (Compose's VibrantTimePickerDialog look) in the panel and in the dialog: no headline, surface-container, the dial and fields on surface-container-lowest" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MTimePickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no time is selected — falls back to label, then the current locale's string" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
