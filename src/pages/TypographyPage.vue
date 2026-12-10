@@ -24,21 +24,21 @@ const typeScaleOptions: SegmentedOption[] = [
   { value: 'emphasized', label: 'Emphasized' },
 ]
 const typeScale = [
-  { cls: 'text-display-large', emphasized: 'text-display-large-emphasized', weight: 500, size: '57 / 64' },
-  { cls: 'text-display-medium', emphasized: 'text-display-medium-emphasized', weight: 500, size: '45 / 52' },
-  { cls: 'text-display-small', emphasized: 'text-display-small-emphasized', weight: 500, size: '36 / 44' },
-  { cls: 'text-headline-large', emphasized: 'text-headline-large-emphasized', weight: 500, size: '32 / 40' },
-  { cls: 'text-headline-medium', emphasized: 'text-headline-medium-emphasized', weight: 500, size: '28 / 36' },
-  { cls: 'text-headline-small', emphasized: 'text-headline-small-emphasized', weight: 500, size: '24 / 32' },
-  { cls: 'text-title-large', emphasized: 'text-title-large-emphasized', weight: 500, size: '22 / 28' },
-  { cls: 'text-title-medium', emphasized: 'text-title-medium-emphasized', weight: 700, size: '16 / 24' },
-  { cls: 'text-title-small', emphasized: 'text-title-small-emphasized', weight: 700, size: '14 / 20' },
-  { cls: 'text-body-large', emphasized: 'text-body-large-emphasized', weight: 500, size: '16 / 24' },
-  { cls: 'text-body-medium', emphasized: 'text-body-medium-emphasized', weight: 500, size: '14 / 20' },
-  { cls: 'text-body-small', emphasized: 'text-body-small-emphasized', weight: 500, size: '12 / 16' },
-  { cls: 'text-label-large', emphasized: 'text-label-large-emphasized', weight: 700, size: '14 / 20' },
-  { cls: 'text-label-medium', emphasized: 'text-label-medium-emphasized', weight: 700, size: '12 / 16' },
-  { cls: 'text-label-small', emphasized: 'text-label-small-emphasized', weight: 700, size: '11 / 16' },
+  { cls: 'text-display-large', emphasized: 'text-display-large-emphasized', base: 400, weight: 500, size: '57 / 64' },
+  { cls: 'text-display-medium', emphasized: 'text-display-medium-emphasized', base: 400, weight: 500, size: '45 / 52' },
+  { cls: 'text-display-small', emphasized: 'text-display-small-emphasized', base: 400, weight: 500, size: '36 / 44' },
+  { cls: 'text-headline-large', emphasized: 'text-headline-large-emphasized', base: 400, weight: 500, size: '32 / 40' },
+  { cls: 'text-headline-medium', emphasized: 'text-headline-medium-emphasized', base: 400, weight: 500, size: '28 / 36' },
+  { cls: 'text-headline-small', emphasized: 'text-headline-small-emphasized', base: 400, weight: 500, size: '24 / 32' },
+  { cls: 'text-title-large', emphasized: 'text-title-large-emphasized', base: 400, weight: 500, size: '22 / 28' },
+  { cls: 'text-title-medium', emphasized: 'text-title-medium-emphasized', base: 500, weight: 700, size: '16 / 24' },
+  { cls: 'text-title-small', emphasized: 'text-title-small-emphasized', base: 500, weight: 700, size: '14 / 20' },
+  { cls: 'text-body-large', emphasized: 'text-body-large-emphasized', base: 400, weight: 500, size: '16 / 24' },
+  { cls: 'text-body-medium', emphasized: 'text-body-medium-emphasized', base: 400, weight: 500, size: '14 / 20' },
+  { cls: 'text-body-small', emphasized: 'text-body-small-emphasized', base: 400, weight: 500, size: '12 / 16' },
+  { cls: 'text-label-large', emphasized: 'text-label-large-emphasized', base: 500, weight: 700, size: '14 / 20' },
+  { cls: 'text-label-medium', emphasized: 'text-label-medium-emphasized', base: 500, weight: 700, size: '12 / 16' },
+  { cls: 'text-label-small', emphasized: 'text-label-small-emphasized', base: 500, weight: 700, size: '11 / 16' },
 ]
 
 // ── Code samples ─────────────────────────────────────────────────────────────
@@ -199,8 +199,10 @@ document.documentElement.style.removeProperty('--font-sans')`
     <!-- Type scale -->
     <h2 class="mb-4 text-headline-small font-medium">Type Scale</h2>
     <p class="mb-4 text-body-medium text-on-surface-variant">
-      The full M3 type scale is available as Tailwind utilities (size / line height in px), each with M3's letter
-      spacing (tracking: −0.25px for display large, 0.5px for body large and the small labels, and so on). Each
+      The full M3 type scale is available as Tailwind utilities (size / line height in px), each with M3's weight
+      (regular 400, except title medium, title small and the labels, which are medium 500) and letter spacing
+      (tracking: −0.25px for display large, 0.5px for body large and the small labels, and so on). A
+      <code>font-*</code> class on the same element still wins over the style's weight. Each
       style also has an emphasized version from Material 3 Expressive (<code>text-title-large-emphasized</code>
       and so on): the same size and spacing, heavier (medium or bold), for the text that should stand out.
     </p>
@@ -213,7 +215,7 @@ document.documentElement.style.removeProperty('--font-sans')`
       >
         <div class="w-72 shrink-0">
           <code class="text-label-medium text-primary">{{ typeStyle === 'emphasized' ? t.emphasized : t.cls }}</code>
-          <span class="ms-2 text-label-small text-on-surface-variant">{{ t.size }}{{ typeStyle === 'emphasized' ? ` · weight ${t.weight}` : '' }}</span>
+          <span class="ms-2 text-label-small text-on-surface-variant">{{ t.size }} · weight {{ typeStyle === 'emphasized' ? t.weight : t.base }}</span>
         </div>
         <span :class="typeStyle === 'emphasized' ? t.emphasized : t.cls" class="min-w-0 truncate">Material Design 3</span>
       </div>
