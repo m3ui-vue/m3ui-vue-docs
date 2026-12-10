@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MButtonGroup orientation vertical',
         'MButtonGroup buttonVariant (filled, tonal, outlined, elevated)',
         'MToolbar hideOnScroll / hideDirection (exitAlwaysScrollBehavior)',
         'MMenu / MContextMenu choiceGap (opt-in, not M3): 2dp between consecutive selectable items',

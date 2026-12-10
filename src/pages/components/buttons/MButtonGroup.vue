@@ -14,6 +14,7 @@ const buttonGroupProps: PropDef[] = [
   { name: 'modelValue', type: 'T | null | T[]', description: "Selected value (null when none), or values with multiSelect (v-model) — any type, typed after the options' values (MButtonGroup is generic over T)" },
   { name: 'options', type: 'ButtonGroupOption<T>[]', description: 'See the type below' },
   { name: 'variant', type: "'standard' | 'connected'", default: "'standard'", description: 'Standard (separated) or connected (joined)' },
+  { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "A row or a column (Compose's VerticalButtonGroupSample: 2dp apart when connected, full outer corners on the top and bottom buttons). In a column the buttons share the widest one's width" },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: 'Button size' },
   { name: 'multiSelect', type: 'boolean', default: 'false', description: 'Allow multiple selections' },
   { name: 'selectionRequired', type: 'boolean', default: 'false', description: 'At least one must be selected' },
@@ -138,6 +139,18 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
             <MButtonGroup v-model="bgSingle" :options="bgOptions" :button-variant="bv" variant="connected" />
           </div>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vertical"
+      description="orientation=&quot;vertical&quot; stacks the buttons, as Compose's VerticalButtonGroupSample: connected ones sit 2dp apart with full corners at the top and bottom, and the selected one becomes a pill."
+      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; orientation=&quot;vertical&quot; />`"
+    >
+      <div class="flex flex-wrap items-start gap-8">
+        <MButtonGroup v-model="bgSingle" :options="bgOptions" variant="connected" orientation="vertical" />
+        <MButtonGroup v-model="bgSingle" :options="bgOptions" variant="connected" orientation="vertical" button-variant="tonal" />
+        <MButtonGroup v-model="bgSingle" :options="bgOptions" orientation="vertical" button-variant="outlined" />
       </div>
     </ComponentDemo>
 
