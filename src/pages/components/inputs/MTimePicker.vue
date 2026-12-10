@@ -33,12 +33,14 @@ const timePickerProps: PropDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MTimePicker</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      An inline, dropdown-anchored hour/minute picker with 12h/24h format support.
+      A time field whose picker opens under it: M3's time picker, a clock dial with a keyboard toggle to typed hour
+      and minute (the same content as MTimePickerModal), in 24-hour or 12-hour format with AM/PM. OK sets the value,
+      Cancel or Escape leave it.
     </p>
 
     <ComponentDemo
       title="Time Picker"
-      description="Hour and minute selection with 12/24h format."
+      description="Pick the hour on the dial, then the minutes, and press OK. With use24h false the dial has AM/PM and the field shows a 12-hour time."
       :code="`<template>
   <MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; />
   <MTimePicker v-model=&quot;time&quot; label=&quot;12h&quot; :use24h=&quot;false&quot; />

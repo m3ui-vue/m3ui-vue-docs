@@ -23,6 +23,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'MTimePicker\'s panel is M3\'s time picker (clock dial, keyboard input, OK / Cancel), as MTimePickerModal\'s, instead of an hour grid; use24h false works there now',
         'Text fields on hover follow the M3 tokens: in error the outline and the label turn onErrorContainer, an outlined label turns onSurface',
         'MMultiSelect has a keyboard: arrows move an active option, Enter or Space checks it and the list stays open',
         'MSelect\'s arrow keys move an active option instead of changing the value; Enter or Space picks it, typing jumps to an option',
