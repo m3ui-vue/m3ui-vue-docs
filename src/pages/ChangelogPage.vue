@@ -66,6 +66,7 @@ const versions: Version[] = [
         'MIconButton vibrant outline and width="uniform"',
         'MScrollField: items, numeric range, #item slot, suffix, wrap, Home/End',
         'v-scrollbar directive (Compose\'s scrollbars on any scrolling element)',
+        'MListDetail / MSupportingPane: levitated pane; resize fling coasts, 48px handle target',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
