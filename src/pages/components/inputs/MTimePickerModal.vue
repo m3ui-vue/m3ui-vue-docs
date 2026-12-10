@@ -16,6 +16,10 @@ const showTimeScroll = ref(false)
 const timeScrollVal = ref<string | null>('07:30')
 const showVibrant = ref(false)
 const vibrantVal = ref<string | null>('18:45')
+const showInput = ref(false)
+const inputVal = ref<string | null>('08:15')
+const showLandscape = ref(false)
+const landscapeVal = ref<string | null>('16:20')
 
 const timePickerModalProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time in HH:MM format (v-model)' },
@@ -24,12 +28,15 @@ const timePickerModalProps: PropDef[] = [
   { name: 'minuteStep', type: 'number', default: '5', description: 'Minute increment step' },
   { name: 'title', type: 'string', default: "'Select time'", description: 'Dialog title' },
   { name: 'mode', type: "'dial' | 'scroll'", default: "'dial'", description: 'How the time is picked before switching to keyboard input: a clock dial, or scroll wheels (MTimeScroll)' },
-  { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant time picker (Compose's VibrantTimePickerDialog + TimePicker(shapes)): a surface-container dialog without a headline, 12dp around, the dial and time fields on surface-container-lowest, 16dp round fields with the selected digits in primary, AM/PM 8dp apart" },
+  { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant time picker (Compose's VibrantTimePickerDialog + TimePicker(shapes)): a surface-container dialog without a headline, 12dp around, the dial and time fields on surface-container-lowest, 100 × 120dp fields with 16dp corners and the selected one's digits and 2dp border in primary, AM/PM 8dp apart" },
+  { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What it opens on (Compose's TimePickerDisplayMode): the picker (the dial, or the wheels with mode scroll) or the keyboard input, headed \"Enter time\". The toggle switches between them (v-model:display-mode)" },
+  { name: 'layout', type: "'vertical' | 'horizontal' | 'auto'", default: "'vertical'", description: "The dial's layout (Compose's TimePickerLayoutType): the time fields over the dial, beside it (horizontal: AM/PM in a row under the fields, a wider dialog), or auto: beside it while the viewport is wider than tall, as Compose does on Android. A landscape dial shrinks to 238 / 200dp on short viewports" },
 ]
 
 const timePickerModalEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'string | null', description: 'Emitted when a time is confirmed — powers v-model' },
   { name: 'update:show', payload: 'boolean', description: 'Emitted when the dialog opens or closes — powers v-model:show' },
+  { name: 'update:displayMode', payload: "'picker' | 'input'", description: 'Emitted when the toggle switches between the picker and the keyboard input — powers v-model:display-mode' },
 ]
 </script>
 
@@ -39,7 +46,7 @@ const timePickerModalEvents: EventDef[] = [
     <p class="mb-8 text-body-large text-on-surface-variant">
       A modal, centered time picker with a clock dial (or, with <code>mode="scroll"</code>, M3 Expressive's scroll
       wheels from MTimeScroll) and a keyboard input mode. Supports AM/PM toggle and 24h
-      format — the sibling of MTimePicker, a fully separate component rather than a shared internal.
+      format. The same picker opens under a field as MTimePicker, and sits on the page as MTimePickerInline.
     </p>
 
     <ComponentDemo
@@ -93,6 +100,38 @@ const timePickerModalEvents: EventDef[] = [
       </div>
       <MTimePickerModal v-model="vibrantVal" v-model:show="showVibrant" vibrant />
     </ComponentDemo>
+
+    <ComponentDemo
+      title="Keyboard input first"
+      description="Opens straight on the keyboard input, as Compose's TimePickerDialog with TimePickerDisplayMode.Input (headed &quot;Enter time&quot;). Bind v-model:display-mode to remember the user's last choice."
+      :code="`<MTimePickerModal v-model=&quot;time&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showInput = true">Enter time</MButton>
+        <span v-if="inputVal" class="text-body-medium text-on-surface-variant">{{ inputVal }}</span>
+      </div>
+      <MTimePickerModal v-model="inputVal" v-model:show="showInput" display-mode="input" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Landscape"
+      description="The dial beside the time fields (Compose's TimePickerLayoutType.Horizontal), with AM/PM in a row under them. layout=&quot;auto&quot; picks it while the viewport is wider than tall: turn a phone sideways."
+      :code="`<MTimePickerModal v-model=&quot;time&quot; v-model:show=&quot;show&quot; layout=&quot;horizontal&quot; />`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showLandscape = true">Pick time (landscape)</MButton>
+        <span v-if="landscapeVal" class="text-body-medium text-on-surface-variant">{{ landscapeVal }}</span>
+      </div>
+      <MTimePickerModal v-model="landscapeVal" v-model:show="showLandscape" layout="horizontal" />
+    </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Accessibility</h3>
+    <p class="mb-6 text-body-medium text-on-surface-variant">
+      As in Compose's TimePicker: the hour and minute fields are radios in one group (&quot;Select hour, 9 o'clock&quot;),
+      the clock face is a radio group where only the selected number is in the tab order and the arrow keys move
+      round it (across both rings in 24-hour mode); Enter or Space picks without jumping to the minutes. The typed
+      fields are labeled by their &quot;Hour&quot; / &quot;Minute&quot; supporting text, and long localized AM/PM labels shrink to fit.
+    </p>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="timePickerModalProps" />

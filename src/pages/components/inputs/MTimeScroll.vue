@@ -1,22 +1,30 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MCard, MTimeScroll } from '@m3ui-vue/m3ui-vue'
+import { MCard, MIconButton, MTimeScroll } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const time = ref('09:30')
 const time24 = ref('18:45')
 const stepped = ref('14:15')
+const uncontained = ref('07:45')
+const vibrantTime = ref('10:10')
 
 const props: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time in HH:MM, 24-hour (v-model); null shows 12:00 AM (00:00 in 24-hour mode)' },
   { name: 'use24h', type: 'boolean', default: 'false', description: '24-hour wheel (00–23) instead of 1–12 with AM/PM' },
   { name: 'minuteStep', type: 'number', default: '1', description: 'Minute increment; the minute wheel shows only multiples of it' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the wheels and the AM/PM toggle' },
+  { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant shapes (Compose's TimeScroll(shapes = …)): a 16dp separator and a 56 × 120dp AM/PM stack 8dp away (standard: 24dp, 52 × 72dp, 4dp)" },
+]
+const slots: SlotDef[] = [
+  { name: 'toggle', description: "Compose's uncontained TimeScroll(toggle = …): a control under AM/PM in a side column beside taller wheels (136dp, items 60dp apart), e.g. an icon button switching to keyboard input. MTimePickerInline's toggle prop uses it" },
 ]
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'string', description: 'The time as HH:MM (24-hour), whenever a wheel or AM/PM changes' },
@@ -69,11 +77,43 @@ const time = ref('09:30')`"
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Uncontained, with a toggle"
+      description="Filling the toggle slot gives Compose's uncontained TimeScroll: taller wheels and a side column with the AM/PM pills and the slot's control under them. MTimePickerInline with mode=&quot;scroll&quot; and toggle wires it to the keyboard input."
+      :code="`<MTimeScroll v-model=&quot;time&quot;>
+  <template #toggle>
+    <MIconButton icon=&quot;keyboard&quot; label=&quot;Switch to text input mode&quot; />
+  </template>
+</MTimeScroll>`"
+    >
+      <div class="flex flex-col items-center gap-4">
+        <MTimeScroll v-model="uncontained">
+          <template #toggle>
+            <MIconButton icon="keyboard" label="Switch to text input mode" />
+          </template>
+        </MTimeScroll>
+        <p class="text-body-medium text-on-surface-variant">Value: <strong class="text-on-surface">{{ uncontained }}</strong></p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vibrant"
+      description="vibrant uses the M3 Expressive shapes: a narrower separator and a taller AM/PM stack as tall as the wheels."
+      :code="`<MTimeScroll v-model=&quot;time&quot; vibrant />`"
+    >
+      <MCard variant="filled" class="flex flex-col items-center gap-4 p-6">
+        <MTimeScroll v-model="vibrantTime" vibrant />
+      </MCard>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="props" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="events" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="slots" />
 
     <ComponentPager current="MTimeScroll" />
   </div>

@@ -59,6 +59,7 @@ const versions: Version[] = [
         'MTabs icon-only tabs, badges, tablist keyboard, #tab slot, divider / edgePadding; content-wide primary indicator',
         'MNavigationSuite visible (animated hide), fabAlign, bar-classic / rail-classic / drawer layouts',
         'MDatePickerInline / MDateRangePickerInline, typed input mode on the date dialogs, selectableDates / selectableYears',
+        'MTimePickerInline, time dialog keyboard-input start and landscape layout, accessible dial, MTimeScroll vibrant / #toggle',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

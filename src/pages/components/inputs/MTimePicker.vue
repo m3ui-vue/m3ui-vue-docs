@@ -9,12 +9,17 @@ import type { PropDef } from '@/components/PropsTable.vue'
 const tonalSel = ref<string | null>(null)
 const timeVal = ref<string | null>(null)
 const timeStep = ref<string | null>(null)
+const scrollVal = ref<string | null>('07:30')
+const typedVal = ref<string | null>(null)
 
 const timePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time (HH:MM, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant picker (Compose's VibrantTimePickerDialog look) in the panel and in the dialog: no headline, surface-container, the dial and fields on surface-container-lowest" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MTimePickerModal as a dialog (its title is the label; the value changes on confirm)' },
+  { name: 'picker', type: "'dial' | 'scroll'", default: "'dial'", description: "How the time is picked before switching to keyboard input, in the panel and in the dialog: a clock dial, or scroll wheels (MTimeScroll). MTimePickerModal's mode" },
+  { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What it opens on (Compose's TimePickerDisplayMode): the picker or the keyboard input" },
+  { name: 'layout', type: "'vertical' | 'horizontal' | 'auto'", default: "'vertical'", description: "With mode modal, the dial's layout (Compose's TimePickerLayoutType): fields over the dial, beside it, or by the viewport's orientation" },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no time is selected — falls back to label, then the current locale's string" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
@@ -82,6 +87,18 @@ const timePickerProps: PropDef[] = [
     >
       <div class="w-full sm:w-80">
         <MTimePicker v-model="timeVal" label="Alarm" mode="modal" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Scroll wheels and keyboard input"
+      description="picker=&quot;scroll&quot; puts MTimeScroll's wheels in the panel instead of the dial; display-mode=&quot;input&quot; opens straight on the typed hour and minute. Both reach the dialog of mode=&quot;modal&quot; too."
+      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Wake up&quot; picker=&quot;scroll&quot; :use24h=&quot;false&quot; />
+<MTimePicker v-model=&quot;time&quot; label=&quot;Typed&quot; display-mode=&quot;input&quot; />`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MTimePicker v-model="scrollVal" label="Wake up" picker="scroll" :use24h="false" />
+        <MTimePicker v-model="typedVal" label="Typed" display-mode="input" />
       </div>
     </ComponentDemo>
 
