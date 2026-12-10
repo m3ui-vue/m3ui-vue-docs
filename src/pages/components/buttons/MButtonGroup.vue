@@ -20,7 +20,7 @@ const buttonGroupProps: PropDef[] = [
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: 'Button size' },
   { name: 'multiSelect', type: 'boolean', default: 'false', description: 'Allow multiple selections' },
   { name: 'selectionRequired', type: 'boolean', default: 'false', description: 'At least one must be selected' },
-  { name: 'buttonVariant', type: "'filled' | 'tonal' | 'outlined' | 'elevated'", default: "'filled'", description: "The buttons' style, as MToggleButton's (Compose's ToggleButton, FilledTonalToggleButton, OutlinedToggleButton, ElevatedToggleButton). There's no text toggle button in M3" },
+  { name: 'buttonVariant', type: "'filled' | 'tonal' | 'outlined' | 'elevated' | 'text'", default: "'filled'", description: "The buttons' style, as MToggleButton's (Compose's ToggleButton, FilledTonalToggleButton, OutlinedToggleButton, ElevatedToggleButton). 'text' is not M3 (there's no text toggle button): no container and a primary label, a secondary-container fill when selected" },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Selected button color, for the filled style' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
   { name: 'checkmark', type: 'boolean', default: 'false', description: "A ✓ in place of a selected button's icon, as the older segmented buttons did. Off by default: like Compose's ToggleButtons, a selected button shows its checkedIcon, or its icon filled" },
@@ -138,12 +138,12 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
 
     <ComponentDemo
       title="Button Styles"
-      description="button-variant gives the buttons MToggleButton's styles: filled (default), tonal, outlined or elevated, each with its own unselected and selected colors."
+      description="button-variant gives the buttons MToggleButton's styles: filled (default), tonal, outlined or elevated, each with its own unselected and selected colors. text is not M3 (there's no text toggle button): no container until selected, then a secondary-container fill."
       :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; button-variant=&quot;tonal&quot; />
 <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; button-variant=&quot;outlined&quot; variant=&quot;connected&quot; />`"
     >
       <div class="flex flex-col gap-4">
-        <div v-for="bv in (['filled', 'tonal', 'outlined', 'elevated'] as const)" :key="bv">
+        <div v-for="bv in (['filled', 'tonal', 'outlined', 'elevated', 'text'] as const)" :key="bv">
           <p class="mb-2 text-label-medium text-on-surface-variant">{{ bv }}</p>
           <div class="flex flex-wrap gap-6">
             <MButtonGroup v-model="bgSingle" :options="bgOptions" :button-variant="bv" />
