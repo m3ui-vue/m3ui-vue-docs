@@ -54,6 +54,7 @@ function toggleFilter(key: keyof typeof filters) {
 }
 
 const menuProps: PropDef[] = [
+  { name: 'disabled', type: 'boolean', default: 'false', description: "Neither the trigger nor v-model opens it, and it closes if open. Disable the trigger's own button too for its look." },
   { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },

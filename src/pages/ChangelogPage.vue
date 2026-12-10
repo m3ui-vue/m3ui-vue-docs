@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MMenu disabled',
         'MContextMenu maxHeight, disabled and longPress',
         'MMenu / MContextMenu items prop (MenuItemData, shared with MMenuBar) and select event',
         'MMenuItem trailingIcon, #trailing slot, href / target',
