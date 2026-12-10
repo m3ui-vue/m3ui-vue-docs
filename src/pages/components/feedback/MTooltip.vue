@@ -9,8 +9,9 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const tooltipProps: PropDef[] = [
   { name: 'text', type: 'string', description: 'Tooltip text (plain variant), or the rich variant\'s title line' },
-  { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Tooltip position relative to the trigger' },
+  { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right' | 'start' | 'end'", default: "'top'", description: "Tooltip position relative to the trigger (start/end follow the text direction). It moves to the opposite side when its own has no room, as Compose's" },
   { name: 'delay', type: 'number', default: '600', description: 'Show delay in ms after hover/focus' },
+  { name: 'caret', type: 'boolean | { width: number; height: number }', default: 'false', description: "A caret pointing at the trigger (Compose's caretShape / TooltipDefaults.caretShape()): true for the default 16×8dp triangle, or its own size in px" },
   { name: 'rich', type: 'boolean', default: 'false', description: 'Rich tooltip with a #content slot and optional #actions. Stays open when hovering the tooltip itself instead of closing immediately.' },
 ]
 
@@ -49,6 +50,37 @@ const tooltipSlots: SlotDef[] = [
       </MTooltip>
       <MTooltip text="Right tooltip" placement="right">
         <MButton variant="outlined">Right</MButton>
+      </MTooltip>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Caret"
+      description="caret adds a triangle pointing at the trigger, as Compose's PlainTooltip / RichTooltip with TooltipDefaults.caretShape(): under the trigger's middle above or below it, halfway down the tooltip beside it, kept clear of the rounded corners. Pass { width, height } for a custom size."
+      :code="`<MTooltip text=&quot;Add to favorites&quot; caret>
+  <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
+</MTooltip>
+<MTooltip text=&quot;Below&quot; placement=&quot;bottom&quot; caret>…</MTooltip>
+<MTooltip text=&quot;Start&quot; placement=&quot;start&quot; caret>…</MTooltip>
+<MTooltip text=&quot;Bigger caret&quot; :caret=&quot;{ width: 24, height: 12 }&quot;>…</MTooltip>`"
+    >
+      <MTooltip text="Add to favorites" caret>
+        <MIconButton icon="favorite" label="Favorite" />
+      </MTooltip>
+      <MTooltip text="Below" placement="bottom" caret>
+        <MIconButton icon="arrow_downward" label="Below" />
+      </MTooltip>
+      <MTooltip text="Start" placement="start" caret>
+        <MIconButton icon="first_page" label="Start" />
+      </MTooltip>
+      <MTooltip text="End" placement="end" caret>
+        <MIconButton icon="last_page" label="End" />
+      </MTooltip>
+      <MTooltip text="Bigger caret" :caret="{ width: 24, height: 12 }">
+        <MIconButton icon="info" label="Bigger caret" />
+      </MTooltip>
+      <MTooltip text="Pinned" rich caret>
+        <template #content>A rich tooltip with a caret; its shadow follows the caret too.</template>
+        <MButton variant="outlined">Rich</MButton>
       </MTooltip>
     </ComponentDemo>
 

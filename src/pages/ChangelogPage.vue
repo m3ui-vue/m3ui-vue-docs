@@ -28,6 +28,7 @@ const versions: Version[] = [
         'labelPosition, labelAlwaysMinimized and MTextFieldGroup on the other fields; prefix / suffix on number, mask, select and autocomplete',
         'MPinInput tonal',
         'MLoadingIndicator progress: the determinate loading indicator',
+        'MTooltip caret, and start / end placements for tooltips',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
@@ -45,6 +46,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Tooltips move to the opposite side of the trigger when theirs has no room',
         'Autocompletes and the tag input show their placeholder behind a floated label, fading in on focus',
         'Select family: the docked list opens in M3 Expressive\'s look by default (expressiveMenu: false for the baseline menu)',
         'MButtonGroup single select is a radio group with arrow keys; ButtonGroupOption.ariaLabel for icon-only options',

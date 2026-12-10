@@ -23,7 +23,7 @@ const types: TypeDef[] = [
     name: 'TooltipOptions',
     fields: [
       { name: 'text', type: 'string', description: 'The tooltip\'s text; nothing shows while it\'s empty' },
-      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", description: "Side of the element it shows on (default 'top'); it stays inside the window" },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right' | 'start' | 'end'", description: "Side of the element it shows on (default 'top'; start/end follow the text direction); it moves to the opposite side when its own has no room, and stays inside the window" },
       { name: 'delay', type: 'number', description: 'Delay before it shows on hover or keyboard focus, in ms (default 600)' },
       { name: 'disabled', type: 'boolean', description: 'Never shows while true' },
     ],
