@@ -27,6 +27,13 @@ const buttonGroupEvents = [
   { name: 'update:modelValue', payload: 'unknown', description: 'Emitted on selection change — powers v-model' },
 ]
 
+// Keyboard (single select = WAI-ARIA APG radio group)
+const groupKeys: [string, string][] = [
+  ['Tab', 'Single select: into the group on the selected button (or the first enabled one), then out. Multi select: each button'],
+  ['→ ↓ / ← ↑', 'Single select: the next / previous enabled button, selecting it (wraps; ← → follow the page direction)'],
+  ['Space / Enter', 'Selects (single) or toggles (multi) the focused button'],
+]
+
 const buttonGroupTypes: TypeDef[] = [
   {
     name: 'ButtonGroupOption<T = unknown>',
@@ -34,6 +41,7 @@ const buttonGroupTypes: TypeDef[] = [
       { name: 'value', type: 'T', required: true, description: 'Any type — deep equality via JSON.stringify' },
       { name: 'label', type: 'string', description: 'Button text' },
       { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
+      { name: 'ariaLabel', type: 'string', description: 'Accessible name of an icon-only option (no label)' },
       { name: 'checkedIcon', type: 'string', description: 'Icon while selected (default: icon, filled)' },
       { name: 'disabled', type: 'boolean', description: 'Disables the option' },
     ],
@@ -263,6 +271,19 @@ const fileFilters = ref(['images'])
         </div>
       </div>
     </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Keyboard</h3>
+    <p class="mb-3 text-body-medium text-on-surface-variant">A single-select group is a radio group (role radiogroup, each button a radio, as Compose's samples give them Role.RadioButton); a multi-select one is a group of toggle buttons (aria-pressed).</p>
+    <div class="overflow-hidden rounded-lg border border-outline-variant">
+      <table class="w-full text-body-medium">
+        <tbody>
+          <tr v-for="[k, what] in groupKeys" :key="k" class="border-b border-outline-variant last:border-0">
+            <td class="w-48 px-4 py-2 font-mono text-label-large">{{ k }}</td>
+            <td class="px-4 py-2 text-on-surface-variant">{{ what }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="buttonGroupProps" />
