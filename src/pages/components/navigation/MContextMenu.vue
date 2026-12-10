@@ -23,6 +23,17 @@ const contextMenuSlots: SlotDef[] = [
   { name: '#trigger', description: 'The element(s) that respond to right-click. MContextMenu intercepts contextmenu events automatically and positions the panel at the cursor, clamped to stay on-screen.' },
   { name: '#default', description: 'Menu items — use MMenuItem, MMenuDivider, or any element.' },
 ]
+// Keyboard (WAI-ARIA APG menu)
+const menuKeys: [string, string][] = [
+  ['Menu key / Shift + F10', 'Opens the menu at the focused element, with the focus on its first item'],
+  ['↓ / ↑', 'Next / previous item, wrapping around'],
+  ['Home / End', 'First / last item'],
+  ['Letters', 'Next item starting with what was typed (a repeated letter cycles)'],
+  ['→ (← right to left) / Enter / Space', 'On an item with a submenu: opens it with the focus on its first item'],
+  ['← (→ right to left) / Escape', 'Leaves a submenu, back to its item (push mode: the previous level)'],
+  ['Enter / Space', 'Chooses the focused item'],
+  ['Escape / Tab', 'Closes the menu; the focus goes back to where it was (Tab then moves on)'],
+]
 </script>
 
 <template>
@@ -195,6 +206,18 @@ const contextMenuSlots: SlotDef[] = [
         <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
       </MContextMenu>
     </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Keyboard</h3>
+    <div class="overflow-hidden rounded-lg border border-outline-variant">
+      <table class="w-full text-body-medium">
+        <tbody>
+          <tr v-for="[k, what] in menuKeys" :key="k" class="border-b border-outline-variant last:border-0">
+            <td class="w-72 px-4 py-2 font-mono text-label-large">{{ k }}</td>
+            <td class="px-4 py-2 text-on-surface-variant">{{ what }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="contextMenuProps" />
