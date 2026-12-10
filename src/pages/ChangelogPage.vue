@@ -82,6 +82,7 @@ const versions: Version[] = [
         'MSplitButton inner corners morph on press and hover; Compose sizes, text styles and colors',
         'MCard: outlined doesn\'t lift on hover, opaque disabled cards, dragged prop, controls inside a clickable card don\'t click it',
         'MListItem follows the current Compose ListItem (spacing, three-line top alignment, focus ring); toggleable, align, dragged, leading radio',
+        'MProgressBar and MCircleProgressBar follow Compose: secondary-container track, stop indicator, track gaps, Compose\'s waves and indeterminate animations; new gap/wave props',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

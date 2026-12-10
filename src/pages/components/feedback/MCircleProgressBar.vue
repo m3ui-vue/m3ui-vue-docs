@@ -58,12 +58,16 @@ function cancelDl() {
 
 const circleProgressProps: PropDef[] = [
   { name: 'value', type: 'number', description: 'Progress 0–100 (omit when indeterminate)' },
-  { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Spinning arc — no value needed. Identical for both variants.' },
-  { name: 'variant', type: "'wavy' | 'circle'", default: "'wavy'", description: 'wavy: animated bumpy ring that fades to circle near 0% and 100%; circle: smooth arc' },
+  { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Spinning arc — no value needed. The wavy variant spins a wavy arc over its track; the circle one has no track unless trackColor is set.' },
+  { name: 'variant', type: "'wavy' | 'circle'", default: "'wavy'", description: 'wavy: waves that fade into a plain circle up to 10% and from 95%; circle: smooth arc' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | string", default: "'primary'", description: 'Ring color: an M3 role or any CSS color' },
-  { name: 'trackColor', type: 'string', description: "Track color: an M3 role or any CSS color. Default the role's container, or the ring color at 24% for a CSS color" },
-  { name: 'size', type: 'number', default: '48 wavy / 40 circle', description: 'Diameter in px — matches the real M3 WaveSize/Size tokens per variant' },
-  { name: 'thickness', type: 'number', default: '4', description: 'Stroke width of the ring/wave in px, matching the real M3 token' },
+  { name: 'trackColor', type: 'string', description: "Track color: an M3 role or any CSS color. Default secondary-container for primary (the M3 token), another role's own container, or the ring color at 24% for a CSS color. The circle indeterminate spinner has none unless set" },
+  { name: 'size', type: 'number', default: '48 wavy / 40 circle', description: 'Diameter in px — the M3 LargeSize/Size tokens per variant' },
+  { name: 'thickness', type: 'number', default: '4', description: 'Stroke width of the ring/wave in px (M3 4dp)' },
+  { name: 'gapSize', type: 'number', default: '4', description: 'Space between the ring and the track, in px (TrackActiveSpace)' },
+  { name: 'wavelength', type: 'number', default: '15', description: 'wavy: length of one wave around the ring, in px; sets how many waves fit (at least 5)' },
+  { name: 'waveSpeed', type: 'number', description: 'wavy: how fast the waves travel back around the ring, in px/s. Default one wavelength per second; 0 stops them' },
+  { name: 'amplitude', type: 'number | (progress: number) => number', description: 'wavy: wave depth as a fraction (0–1), or a function of the progress (0–1, NaN while indeterminate). Default a plain circle up to 10% and from 95%' },
   { name: 'label', type: 'string', description: 'Label text below the circle' },
 ]
 
@@ -105,7 +109,7 @@ const circleProgressSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Wavy Circle"
-      description="The active arc is a bumpy animated ring that rotates continuously. The track (unfilled circle) fades out as it fills. Near 0% and 100% the amplitude smoothly drops to zero, blending back into a clean circle."
+      description="The active arc is a ring of waves (one every 15px) that travel slowly back around it, with the track a gap away from each end. Up to 10% and from 95% the waves smooth out into a plain circle."
       :code="`<MCircleProgressBar :value=&quot;40&quot; />
 <MCircleProgressBar :value=&quot;75&quot; color=&quot;secondary&quot; />
 <MCircleProgressBar :value=&quot;90&quot; color=&quot;error&quot; :size=&quot;64&quot; />`"
@@ -127,8 +131,9 @@ const circleProgressSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Indeterminate"
-      description="When the duration is unknown, use indeterminate. The spinning arc looks the same regardless of the variant prop."
+      description="When the duration is unknown, use indeterminate: the arc grows and shrinks while it turns, 6 seconds a cycle. The wavy variant spins a wavy arc over its track; the circle variant has no track unless you set trackColor."
       :code="`<MCircleProgressBar indeterminate />
+<MCircleProgressBar indeterminate variant=&quot;circle&quot; />
 <MCircleProgressBar indeterminate color=&quot;secondary&quot; />
 <MCircleProgressBar indeterminate color=&quot;tertiary&quot; :size=&quot;64&quot; />
 <MCircleProgressBar indeterminate color=&quot;error&quot; :size=&quot;96&quot; />`"
@@ -136,6 +141,7 @@ const circleProgressSlots: SlotDef[] = [
     >
       <div class="flex flex-wrap items-center gap-8">
         <MCircleProgressBar indeterminate />
+        <MCircleProgressBar indeterminate variant="circle" />
         <MCircleProgressBar indeterminate color="secondary" />
         <MCircleProgressBar indeterminate color="tertiary" :size="64" />
         <MCircleProgressBar indeterminate color="error" :size="96" />
@@ -260,13 +266,13 @@ function cancelDl() {
       title="Thickness"
       description="Use the thickness prop to scale the ring stroke. Works on both variants and with the slot."
       :code="`<MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;1&quot; label=&quot;1px&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;3&quot; label=&quot;3px (default)&quot; />
+<MCircleProgressBar :value=&quot;60&quot; label=&quot;4px (default)&quot; />
 <MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;6&quot; label=&quot;6px&quot; />
 <MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;10&quot; label=&quot;10px&quot; />`"
     >
       <div class="flex flex-wrap items-end gap-8">
         <MCircleProgressBar :value="circleVal" :thickness="1" label="1px" />
-        <MCircleProgressBar :value="circleVal" :thickness="3" label="3px (default)" />
+        <MCircleProgressBar :value="circleVal" label="4px (default)" />
         <MCircleProgressBar :value="circleVal" :thickness="6" label="6px" color="secondary" />
         <MCircleProgressBar :value="circleVal" :thickness="10" label="10px" color="tertiary" :size="100" />
       </div>
@@ -291,6 +297,22 @@ function cancelDl() {
         </div>
         <MCircleProgressBar :value="circleVal" color="#1db954" />
         <MCircleProgressBar :value="circleVal" variant="wavy" color="#e8590c" track-color="surface-container-highest" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Gap and wave"
+      description="The M3 parameters of CircularWavyProgressIndicator: gapSize between the ring and the track, and the wavelength, waveSpeed and amplitude (a fraction, or a function of the progress) of the waves."
+      :code="`<MCircleProgressBar :value=&quot;60&quot; variant=&quot;circle&quot; :gap-size=&quot;10&quot; />
+<MCircleProgressBar :value=&quot;60&quot; :wavelength=&quot;8&quot; :size=&quot;64&quot; />
+<MCircleProgressBar :value=&quot;60&quot; :wave-speed=&quot;0&quot; :size=&quot;64&quot; />
+<MCircleProgressBar :value=&quot;98&quot; :amplitude=&quot;1&quot; :size=&quot;64&quot; />`"
+    >
+      <div class="flex flex-wrap items-end gap-8">
+        <MCircleProgressBar :value="circleVal" variant="circle" :gap-size="10" label="gap-size 10" />
+        <MCircleProgressBar :value="circleVal" :wavelength="8" :size="64" label="wavelength 8" />
+        <MCircleProgressBar :value="circleVal" :wave-speed="0" :size="64" label="wave-speed 0" />
+        <MCircleProgressBar :value="98" :amplitude="1" :size="64" label="amplitude 1 at 98%" />
       </div>
     </ComponentDemo>
 
