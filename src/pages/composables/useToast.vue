@@ -35,6 +35,8 @@ const toastApiTypes: TypeDef[] = [
       { name: 'loading', type: '(message: string, options?: Omit<ToastOptions, "loading">) => number', description: 'Show a persistent toast with a spinner (duration ignored until updated)' },
       { name: 'update', type: '(id: number, patch: Partial<Omit<Toast, "id">>) => void', description: 'Patch an existing toast in place — e.g. flip loading off and swap the variant/message once an async action resolves' },
       { name: 'dismiss', type: '(id: number) => void', description: 'Dismiss a toast immediately' },
+      { name: 'pause / resume', type: '() => void', description: 'Hold every auto-dismiss (and its progress bar), then let them run the time they had left. The host does it by itself while the pointer is over the toasts or focus is in them, so nothing closes while it is being read or its action reached' },
+      { name: 'paused', type: 'Ref<boolean>', description: 'Whether the auto-dismiss timers are held right now' },
       { name: 'max', type: 'Ref<number>', description: 'Most toasts on screen at once (default 0 = no limit). Showing one more dismisses the oldest that is not loading; lowering it trims right away' },
       { name: 'position', type: 'Ref<ToastPosition>', description: "Where toasts stack — assign directly, e.g. toast.position.value = 'top-right'" },
       { name: 'toasts', type: 'Ref<Toast[]>', description: 'The live queue backing the auto-mounted renderer — read-only in practice' },
@@ -44,7 +46,7 @@ const toastApiTypes: TypeDef[] = [
     name: 'ToastOptions',
     fields: [
       { name: 'description', type: 'string', description: 'A second, smaller line under the message, which then reads as a title' },
-      { name: 'duration', type: 'number', description: 'Auto-dismiss delay in ms (default 4000, 6000 for error, 0 = persistent)' },
+      { name: 'duration', type: 'number', description: 'Auto-dismiss delay in ms (default 4000, 6000 for error, 0 = persistent). It does not run while the toasts are hovered or focused' },
       { name: 'loading', type: 'boolean', description: 'Shows a spinner instead of the variant icon; set via loading() normally' },
       { name: 'action', type: '{ label: string; onClick: () => void }', description: 'An inline action button' },
       { name: 'icon', type: 'string | null', description: 'Override the variant icon; null suppresses the icon entirely' },

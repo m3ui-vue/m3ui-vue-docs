@@ -29,6 +29,8 @@ const notificationApiTypes: TypeDef[] = [
       { name: 'loading', type: '(message: string, options?: Omit<NotificationOptions, "loading">) => number', description: 'Show a persistent notification with a spinner (closable: false by default, unlike toasts)' },
       { name: 'update', type: '(id: number, patch: Partial<Omit<Notification, "id">>) => void', description: 'Patch an existing notification in place — e.g. flip loading off and swap the variant/message once an async action resolves' },
       { name: 'dismiss', type: '(id: number) => void', description: 'Dismiss a notification immediately' },
+      { name: 'pause / resume', type: '() => void', description: 'Hold every auto-dismiss, then let them run the time they had left. The host does it by itself while the pointer is over the notifications or focus is in them' },
+      { name: 'paused', type: 'Ref<boolean>', description: 'Whether the auto-dismiss timers are held right now' },
       { name: 'position', type: 'Ref<NotificationPosition>', description: "Where notifications stack — assign directly, e.g. notif.position.value = 'top-left'" },
       { name: 'notifications', type: 'Ref<Notification[]>', description: 'The live queue backing the auto-mounted renderer — read-only in practice' },
     ],
@@ -36,7 +38,7 @@ const notificationApiTypes: TypeDef[] = [
   {
     name: 'NotificationOptions',
     fields: [
-      { name: 'duration', type: 'number', default: '3000', description: 'Auto-dismiss delay in ms (0 = persistent)' },
+      { name: 'duration', type: 'number', default: '3000', description: 'Auto-dismiss delay in ms (0 = persistent). It does not run while the notifications are hovered or focused' },
       { name: 'loading', type: 'boolean', description: 'Shows a spinner instead of the variant icon; set via loading() normally' },
       { name: 'icon', type: 'string | null', description: 'Override the variant icon; null suppresses the icon entirely' },
       { name: 'closable', type: 'boolean', default: 'true', description: 'Shows the header close button (false hides it — loading() defaults this to false)' },

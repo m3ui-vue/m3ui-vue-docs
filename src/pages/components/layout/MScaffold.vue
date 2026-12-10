@@ -23,6 +23,7 @@ const slots: SlotDef[] = [
   { name: '#default', scope: '{ scrollTarget }', description: 'The content. It scrolls on its own between the bars' },
   { name: '#bottomBar', description: 'A navigation bar, bottom app bar or toolbar' },
   { name: '#fab', description: 'The floating action button' },
+  { name: '#snackbar', scope: '{ data, performAction, dismiss }', description: "Draws the snackbar yourself (Compose's SnackbarHost(snackbar = ...)). data is the shown one's { message, actionLabel, withDismissAction, duration, actionOnNewLine }; call performAction() or dismiss() to close it. It still shows one at a time, animated, above the bottom bar" },
 ]
 const types: TypeDef[] = [
   {
@@ -37,7 +38,8 @@ const types: TypeDef[] = [
     fields: [
       { name: 'actionLabel', type: 'string', description: 'A text button; pressing it resolves with \'action\'' },
       { name: 'withDismissAction', type: 'boolean', description: 'A close (✕) button' },
-      { name: 'duration', type: "'short' | 'long' | 'indefinite' | number", description: "4s, 10s, until closed, or ms. Defaults to short, or indefinite with an action (as in Compose)" },
+      { name: 'duration', type: "'short' | 'long' | 'indefinite' | number", description: "4s, 10s, until closed, or ms. Defaults to short, or indefinite with an action (as in Compose). The time doesn't run while the pointer is over the snackbar or focus is in it" },
+      { name: 'actionOnNewLine', type: 'boolean', description: 'Puts the action (and the close button) on their own line under the message, for a long message or action label' },
     ],
   },
 ]
@@ -129,7 +131,10 @@ async function archive(mail) {
           </template>
         </MScaffold>
         <p class="text-body-small text-on-surface-variant">Last snackbar: {{ lastResult || '—' }}</p>
-        <MButton variant="tonal" icon="notifications" @click="scaffold?.showSnackbar('Sync is paused', { withDismissAction: true, duration: 'long' })">A long one with a close button</MButton>
+        <div class="flex flex-wrap justify-center gap-2">
+          <MButton variant="tonal" icon="notifications" @click="scaffold?.showSnackbar('Sync is paused', { withDismissAction: true, duration: 'long' })">A long one with a close button</MButton>
+          <MButton variant="tonal" icon="wrap_text" @click="scaffold?.showSnackbar('Your photos could not be backed up because your storage is full', { actionLabel: 'Manage storage', withDismissAction: true, actionOnNewLine: true })">Action on a new line</MButton>
+        </div>
       </div>
     </ComponentDemo>
 
