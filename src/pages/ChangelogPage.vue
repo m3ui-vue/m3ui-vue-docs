@@ -99,6 +99,7 @@ const versions: Version[] = [
         'MSearchBar spring morph in every variant, docked-gap variant',
         'Sheets settle with Compose\'s thresholds; MBottomSheet dismissal controls and non-modal sheet; MSideSheet detached',
         'MFabMenu bounces each item on Expressive springs by default (motionScheme prop); new notes-app practical example',
+        'MScaffold: snackbar above the FAB (FAB stays put), snackbarPlacement, safe areas',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
