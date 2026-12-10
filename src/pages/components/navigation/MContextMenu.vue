@@ -2,6 +2,7 @@
 import { MContextMenu, MMenuItem, MMenuDivider, MIcon, useToast } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
@@ -12,7 +13,14 @@ function notifyClick(label: string) {
   toast.success(`Clicked: ${label}`)
 }
 
+const contextMenuEvents = [
+  { name: 'update:modelValue', description: 'The menu opened or closed — powers v-model.' },
+  { name: 'open', description: 'It opened.' },
+  { name: 'close', description: 'It closed.' },
+]
+
 const contextMenuProps: PropDef[] = [
+  { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model): false closes it; true opens it at the trigger area's start corner when nothing opened it at a point. Leave it unbound and right-clicks alone open it." },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How MMenuItem's with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the panel's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch/long-press context menus." },
   { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
   { name: 'speed', type: 'number', default: '1', description: "How fast the panel opens and closes, as a multiple of M3's spring: the same curve, played faster or slower." },
@@ -221,6 +229,9 @@ const menuKeys: [string, string][] = [
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="contextMenuProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="contextMenuEvents" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
     <SlotsTable :slots="contextMenuSlots" />

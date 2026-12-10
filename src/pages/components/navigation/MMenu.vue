@@ -46,6 +46,7 @@ function toggleFilter(key: keyof typeof filters) {
 }
 
 const menuProps: PropDef[] = [
+  { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
   { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
@@ -70,6 +71,12 @@ const menuItemProps: PropDef[] = [
   { name: 'value', type: 'unknown', description: 'Its value inside an MMenuGroup with v-model: the group makes it one choice of several, or with multiple an on/off setting, from that model (no selected / v-model:checked needed).' },
   { name: 'supportingText', type: 'string', description: "A second line under the label (Compose's supportingText), in bodyMedium." },
   { name: 'selectedIcon', type: 'string', default: "'check'", description: 'Icon shown while selected or checked. Without an icon, a check slides in beside the label; with an icon, that icon stays and turns filled unless you set this.' },
+]
+
+const menuEvents = [
+  { name: 'update:modelValue', description: 'The menu opened or closed — powers v-model.' },
+  { name: 'open', description: 'It opened.' },
+  { name: 'close', description: 'It closed: an item was chosen, Escape, Tab, a click outside, or v-model.' },
 ]
 
 const menuGroupProps: PropDef[] = [
@@ -705,6 +712,9 @@ const showPreview = ref(true)`"
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">MMenu Props</h3>
     <PropsTable :props="menuProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">MMenu Events</h3>
+    <EventsTable :events="menuEvents" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">MMenuItem Props</h3>
     <PropsTable :props="menuItemProps" />

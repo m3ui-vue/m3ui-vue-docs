@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MMenu / MContextMenu v-model (open state) and open / close events',
         'Menu keyboard: Home / End, typeahead, arrows into and out of submenus, Tab closes, focus back to the trigger',
         'MMenuGroup: titled menu groups with a v-model (one choice or multiple), free content; MMenuItem value and supportingText',
         'MAppBarRow and MAppBarColumn: app bar and toolbar actions that collapse what doesn\'t fit into a ⋮ overflow menu',
