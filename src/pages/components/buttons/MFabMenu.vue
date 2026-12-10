@@ -10,15 +10,19 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
 const fabMenuProps: PropDef[] = [
-  { name: 'icon', type: 'string', description: "Trigger FAB's Material Symbol icon — use a symmetric one like 'add', since MFab rotates it 45° on open (turning a + into a ×)" },
-  { name: 'label', type: 'string', description: 'Shows the trigger as an extended FAB (icon + text) instead of icon-only' },
+  { name: 'v-model', type: 'boolean', description: "Whether the menu is open (Compose's expanded); it can also be left to the menu itself" },
+  { name: 'icon', type: 'string', description: "Trigger FAB's Material Symbol icon; it swaps to checkedIcon halfway through the morph" },
+  { name: 'checkedIcon', type: 'string', default: "'close'", description: "The trigger's icon while the menu is open" },
+  { name: 'label', type: 'string', description: "Shows the trigger as an extended FAB (icon + text) instead of icon-only; it folds into the close button while open (not in Compose, whose menu button is always the square toggle FAB)" },
+  { name: 'ariaLabel', type: 'string', description: "Accessible name of the trigger; defaults to the label, or the locale's \"Toggle menu\"" },
   { name: 'items', type: 'FabMenuItem[]', description: 'See the type below — an item\'s own color overrides the menu\'s color for just that row' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'surface'", default: "'primary'", description: 'Color scheme applied to both the trigger FAB and every menu item row' },
-  { name: 'size', type: "'small' | 'regular' | 'large'", default: "'regular'", description: 'Trigger FAB size — independent from itemSize' },
+  { name: 'size', type: "'small' | 'regular' | 'medium' | 'large'", default: "'regular'", description: 'Trigger FAB size (56/80/96px; small, 40px, is not in M3). It morphs to the 56px close button either way. Independent from itemSize' },
   { name: 'itemSize', type: "'small' | 'regular' | 'large'", default: "'large'", description: 'Menu item row size (padding, icon, and text scale) — independent from the trigger FAB\'s size. \'large\' matches the real M3 FabMenuItem spec (56dp row height, 24dp icon, titleMedium text)' },
   { name: 'direction', type: "'up' | 'down'", default: "'up'", description: 'Which side of the FAB the menu list opens toward' },
   { name: 'align', type: "'start' | 'end'", default: "'end'", description: "Which edge the (usually wider-than-the-FAB) menu list anchors to — 'end' keeps it from running off-screen when the FAB sits in a bottom-right corner" },
-  { name: 'scrim', type: 'boolean', default: 'true', description: 'Dim the rest of the screen while the menu is open' },
+  { name: 'modal', type: 'boolean', default: 'false', description: "Modal menu: a scrim behind it, and a click outside or a scroll closes it. The default, like Compose, is non-modal: the page stays usable and scrollable, and the menu follows the FAB until it's closed (the FAB, Escape, an item, or the screen-reader \"Close menu\" button)" },
+  { name: 'scrim', type: 'boolean', default: 'modal', description: 'Dim the rest of the screen while the menu is open' },
   { name: 'persistent', type: 'boolean', default: 'false', description: 'Keep the menu open after clicking an item or clicking outside' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger FAB' },
 ]
@@ -44,6 +48,7 @@ const fabMenuItems = [
 ]
 
 const toast = useToast()
+const modalOpen = ref(false)
 
 const colorOverrideItems: FabMenuItem[] = [
   { icon: 'star', label: 'Favorite', onClick: () => toast.success('Marked as favorite') },
@@ -97,12 +102,14 @@ function noteMenuItems(note: Note): FabMenuItem[] {
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MFabMenu</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      The M3 "FAB Menu" — a thin wrapper around <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MFab</code>'s
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#content</code> slot, so opening/closing, the
-      icon's 45° morph, outside-click, and scroll-away are all inherited from <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MFab</code> —
-      this component only supplies the row list. Unlike the small circular buttons of a speed dial (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MFab</code>'s
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">items</code> prop), each row is a full icon+label pill, revealed one at a time starting
-      from the item closest to the FAB.
+      The M3 FAB menu, ported from Compose's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">FloatingActionButtonMenu</code>:
+      the FAB is a toggle FAB (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MFab toggle</code>) that morphs into a 56dp close
+      circle in the strong color, swapping its icon halfway, and the items are icon + label pills revealed one after another from
+      the one nearest the FAB (each pill's width on a spatial spring, its opacity on an effects spring), hidden farthest first on
+      close. Not modal by default, like Compose; <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">modal</code> adds a scrim and
+      closes it on a click outside. Tab or Down from the FAB moves into the items, arrows move between them, Escape closes it.
+      The springs follow the app's motion scheme: <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">createM3UI({ motionScheme: 'expressive' })</code>
+      gives the bouncy M3 Expressive reveal.
     </p>
 
     <ComponentDemo
@@ -159,6 +166,10 @@ function noteMenuItems(note: Note): FabMenuItem[] {
           <span class="text-label-small text-on-surface-variant">size="regular" (default)</span>
         </div>
         <div class="flex flex-col items-center gap-2">
+          <MFabMenu icon="add" :items="fabMenuItems" size="medium" />
+          <span class="text-label-small text-on-surface-variant">size="medium"</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
           <MFabMenu icon="add" :items="fabMenuItems" size="large" />
           <span class="text-label-small text-on-surface-variant">size="large"</span>
         </div>
@@ -197,14 +208,15 @@ function noteMenuItems(note: Note): FabMenuItem[] {
     </ComponentDemo>
 
     <ComponentDemo
-      title="Without a scrim"
-      description="scrim=&quot;false&quot; skips dimming the rest of the screen while the menu is open — useful when the menu should feel like a lightweight inline reveal rather than a modal-ish overlay."
+      title="Modal"
+      description="modal dims the rest of the screen and closes the menu on a click outside or a scroll. Without it (the default) the menu stays open while you use the page, like Compose's."
       :code="`<template>
-  <MFabMenu icon=&quot;add&quot; :items=&quot;items&quot; :scrim=&quot;false&quot; />
+  <MFabMenu v-model=&quot;open&quot; icon=&quot;add&quot; :items=&quot;items&quot; modal />
 </template>`"
     >
-      <div class="flex h-64 w-full items-end justify-end">
-        <MFabMenu icon="add" :items="fabMenuItems" :scrim="false" />
+      <div class="flex h-64 w-full items-end justify-between">
+        <span class="text-body-medium text-on-surface-variant">open: {{ modalOpen }}</span>
+        <MFabMenu v-model="modalOpen" icon="add" :items="fabMenuItems" modal />
       </div>
     </ComponentDemo>
 

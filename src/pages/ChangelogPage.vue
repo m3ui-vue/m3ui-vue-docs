@@ -93,6 +93,7 @@ const versions: Version[] = [
         'MNavigationBar / MShortNavigationBar follow Compose: no border or shadow, springing 56dp indicator, ripple; disabled, to, alwaysShowLabel, selectedIcon',
         'MNavigationRail is Compose\'s WideNavigationRail (96px, springs, modal panel from the rail); top/center/bottom sections, classic variant, selectedIcon',
         'MNavigationDrawer: state layer, 24dp end padding, badge colors, links without vue-router; selectedIcon, #footer, v-model:selected',
+        'MFab visible, lowered, iconPos, toggle morph; MFabMenu is Compose\'s FloatingActionButtonMenu, non-modal by default',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

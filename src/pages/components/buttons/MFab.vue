@@ -17,17 +17,34 @@ const fabProps: PropDef[] = [
   { name: 'expanded', type: 'boolean', default: 'true', description: 'Extended FAB only: false collapses it to a plain FAB (the label fades out and the width shrinks to a square), e.g. while the content scrolls' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'surface'", default: "'primary' ('secondary' in MBottomAppBar)", description: 'Color scheme' },
   { name: 'size', type: "'small' | 'regular' | 'medium' | 'large'", default: "'regular'", description: "FAB size. With a label, small/medium/large are M3 Expressive's extended FABs (56/80/96px with 24/28/36px icons and bigger labels); regular is the baseline extended FAB. The large FAB's icon is 36px" },
+  { name: 'iconPos', type: "'leading' | 'trailing'", default: "'leading'", description: "Extended FAB only: the icon before the label (Compose's only layout) or after it (the paddings mirror; it collapses toward the icon on that side)" },
+  { name: 'visible', type: 'boolean', default: 'true', description: "Shows or hides the FAB: it scales to 20% toward visibleAlignment on FastSpatial and fades on FastEffects, then leaves the layout. Compose's Modifier.animateFloatingActionButton, e.g. to hide it while a list scrolls" },
+  { name: 'visibleAlignment', type: "'center' | 'top' | 'bottom' | 'start' | 'end' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'", default: "'bottom-end'", description: 'The point the FAB scales toward when hidden and from when shown (start/end follow the text direction)' },
+  { name: 'lowered', type: 'boolean', default: 'false', description: "Lowered elevation for less emphasis: level 1, level 2 on hover (FloatingActionButtonDefaults.loweredElevation)" },
+  { name: 'toggle', type: 'boolean', default: 'false', description: "Toggle FAB (M3's ToggleFloatingActionButton): while checked it morphs into a 56dp circle in the role's strong color (primary instead of primary container) with a 20dp checkedIcon, inside a box of its unchecked size. MFabMenu's button. With a speed dial or #content it replaces the 45° icon turn" },
+  { name: 'v-model:checked', type: 'boolean', description: "The toggle FAB's state, or the speed dial's / panel's open state" },
+  { name: 'checkedIcon', type: 'string', default: "'close'", description: "The toggle FAB's icon while checked; it swaps in halfway through the morph" },
+  { name: 'ariaLabel', type: 'string', description: "Accessible name; an icon-only FAB needs one (an extended FAB's label already is)" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'items', type: 'SpeedDialItem[]', description: 'Speed-dial child items (see the type below)' },
   { name: 'direction', type: "'up' | 'down' | 'left' | 'right' | 'radial'", default: "'up'", description: 'Speed-dial expand direction' },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'persistent', type: 'boolean', default: 'false', description: 'Keep speed-dial open after clicking an item or clicking outside' },
+  { name: 'align', type: "'start' | 'end'", default: "'start'", description: "#content panel (up/down): which edge a panel wider than the FAB anchors to" },
+  { name: 'scrim', type: 'boolean', default: 'false', description: 'Dims the screen behind the #content panel while open' },
+  { name: 'contentTransition', type: "'scale' | 'fade' | 'none'", default: "'scale'", description: 'How the #content panel animates open and closed' },
+  { name: 'keepContent', type: 'boolean', default: 'false', description: 'Keeps the #content panel mounted after it first opens (hidden and inert while closed), so the slot can play its own close animation from the open slot prop' },
+  { name: 'closeOnScroll', type: 'boolean', default: 'true', description: 'Closes the speed dial / panel when anything scrolls. False keeps it open and following the FAB, closing only once the FAB is scrolled out of sight' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the FAB's content color. Same ripple as the v-ripple directive" },
 ]
 
 const fabEvents = [
   { name: 'click', payload: 'MouseEvent', description: 'Emitted when the FAB itself is clicked (not a speed-dial item)' },
+  { name: 'update:checked', payload: 'boolean', description: "The toggle FAB's state, or the speed dial's / panel's open state, changed" },
 ]
+
+const fabVisible = ref(true)
+const fabChecked = ref(false)
 
 const fabTypes: TypeDef[] = [
   {
@@ -138,6 +155,49 @@ function toggleLayer(id: string) {
     </ComponentDemo>
 
     <ComponentDemo
+      title="Icon position and lowered elevation"
+      description="iconPos=&quot;trailing&quot; puts the icon after the label (not in Compose's icon + text FAB; the paddings mirror and it collapses toward the icon). lowered uses M3's lowered elevation (level 1, 2 on hover) for a FAB that should stand out less."
+      :code="`<MFab icon=&quot;arrow_forward&quot; label=&quot;Next&quot; icon-pos=&quot;trailing&quot; />
+<MFab icon=&quot;edit&quot; label=&quot;Compose&quot; lowered />
+<MFab icon=&quot;add&quot; lowered />`"
+    >
+      <MFab icon="arrow_forward" label="Next" icon-pos="trailing" />
+      <MFab icon="arrow_forward" label="Next" size="medium" icon-pos="trailing" :expanded="fabExpanded" />
+      <MFab icon="edit" label="Compose" lowered />
+      <MFab icon="add" lowered />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Show and hide"
+      description="visible animates the FAB in and out like Compose's animateFloatingActionButton: it scales to 20% toward visibleAlignment and fades, then takes no space. Bind it to your scroll position to hide the FAB while a list scrolls."
+      :code="`<MFab icon=&quot;add&quot; :visible=&quot;visible&quot; visible-alignment=&quot;bottom-end&quot; />`"
+      :script="`const visible = ref(true)`"
+    >
+      <div class="flex w-full flex-col gap-4">
+        <label class="flex items-center gap-3 text-body-medium">
+          <MSwitch v-model="fabVisible" />
+          Visible
+        </label>
+        <div class="flex h-28 items-end justify-end gap-4 rounded-xl bg-surface-container-low p-4">
+          <MFab icon="add" :visible="fabVisible" visible-alignment="bottom-end" />
+          <MFab icon="edit" label="Compose" :visible="fabVisible" visible-alignment="center" />
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Toggle FAB"
+      description="toggle turns the FAB into M3's ToggleFloatingActionButton, the button of MFabMenu: checked, it morphs into a 56dp circle in the strong color with a 20dp checkedIcon, which swaps in halfway. A larger FAB shrinks toward its top end, inside a box that keeps its place."
+      :code="`<MFab v-model:checked=&quot;checked&quot; toggle icon=&quot;add&quot; size=&quot;large&quot; aria-label=&quot;Toggle menu&quot; />`"
+      :script="`const checked = ref(false)`"
+    >
+      <MFab v-model:checked="fabChecked" toggle icon="add" aria-label="Toggle" />
+      <MFab v-model:checked="fabChecked" toggle icon="add" size="medium" aria-label="Toggle" />
+      <MFab v-model:checked="fabChecked" toggle icon="add" size="large" aria-label="Toggle" />
+      <MFab v-model:checked="fabChecked" toggle icon="edit" label="Compose" color="tertiary" />
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Speed Dial"
       description="Pass an items array to turn the FAB into a speed dial. Each item needs an icon and optionally a label and onClick handler."
       :code="`<template>
@@ -175,7 +235,7 @@ function toggleLayer(id: string) {
 
     <ComponentDemo
       title="Custom Content"
-      description="Use the content slot to show any custom content when the FAB expands. The slot receives a close function. Supports all directions."
+      description="Use the content slot to show any custom content when the FAB expands. The slot receives close(), open and space (the room in px toward the window edge). Tab or Down from the FAB moves into the panel and Shift+Tab comes back; Escape closes it. Supports all directions."
       :code="`<MFab icon=&quot;add&quot;>
   <template #content=&quot;{ close }&quot;>
     <div class=&quot;rounded-2xl bg-surface-container-high shadow-elevation-3&quot;>
