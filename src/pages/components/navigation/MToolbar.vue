@@ -11,11 +11,13 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const toolbarProps: PropDef[] = [
-  { name: 'variant', type: "'docked' | 'floating'", default: "'docked'", description: 'Docked (edge-attached, full width/height, bordered) or floating (rounded pill with shadow)' },
+  { name: 'variant', type: "'docked' | 'floating'", default: "'docked'", description: "Docked (edge-attached, full width/height: M3's docked toolbar, Compose's FlexibleBottomAppBar) or floating (rounded pill: Compose's Horizontal/VerticalFloatingToolbar)" },
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Layout direction' },
-  { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: 'Background color scheme' },
+  { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: "Background color scheme: surface is M3's standard toolbar (surfaceContainer), primary the vibrant one (primaryContainer); secondary and tertiary are extras, not in M3" },
   { name: 'fabPosition', type: "'start' | 'end' | 'none'", default: "'none'", description: 'Where the #fab slot renders relative to the toolbar body' },
-  { name: 'align', type: "'start' | 'center' | 'end' | 'between'", default: "'center'", description: 'Item alignment along the main axis' },
+  { name: 'align', type: "'start' | 'center' | 'end' | 'between' | 'fixed'", default: "'center'", description: "Item alignment along the main axis. between is the docked toolbar's default arrangement in Compose; fixed its other one: centered, 32px apart" },
+  { name: 'divider', type: 'boolean', default: 'false', description: "Draw a divider line along a docked toolbar's inner edge (the look before 2.0.0; M3's docked toolbar has none)" },
+  { name: 'safeArea', type: 'boolean', default: 'false', description: "Pad a horizontal docked toolbar by the bottom and side safe areas (gesture bar, notch), as Compose's windowInsets does, for one at the bottom of the screen" },
   { name: 'expanded (v-model)', type: 'boolean', default: 'true', description: 'A floating toolbar\'s state. Collapsed, a toolbar with a FAB shows only the FAB (which grows to 80px) and one without shows only its center, closing #leading and #trailing. What it hides is out of reach for keyboard and screen readers. No effect on a docked toolbar' },
   { name: 'collapseOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: 'Collapse a floating toolbar as the content scrolls down and expand it as it scrolls back up (40px each way, like Compose): true follows the window, or pass the scrolling element or a CSS selector for it' },
   { name: 'hideOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: "Slide the whole toolbar off hideDirection's edge as the content scrolls down, following it pixel for pixel, and back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer (Compose's exitAlwaysScrollBehavior). true follows the window, or pass the scrolling element or a CSS selector. Keyboard focus inside brings it back." },
@@ -288,26 +290,38 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
 
     <ComponentDemo
       title="Docked Toolbar"
-      description="Docked variant attaches to an edge with a border. Spans full width (or height if vertical)."
-      :code="`<MToolbar variant=&quot;docked&quot; align=&quot;between&quot;>
-  <MIconButton icon=&quot;menu&quot; />
-  <MTextField placeholder=&quot;Search&quot; />
-  <MIconButton icon=&quot;account_circle&quot; />
-</MToolbar>`"
+      description="M3's docked toolbar (Compose's FlexibleBottomAppBar): edge to edge, 64px tall, no divider. align=&quot;between&quot; spreads the actions (Compose's default arrangement), align=&quot;fixed&quot; centers them 32px apart. safe-area pads it by the gesture bar when it sits at the bottom of the screen; divider brings back a line along its edge. Spans the full width (or height if vertical)."
+      :code="`<MToolbar variant=&quot;docked&quot; align=&quot;between&quot; safe-area>
+  <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+  <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+  <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
+  <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+</MToolbar>
+
+<MToolbar variant=&quot;docked&quot; align=&quot;fixed&quot;>...</MToolbar>`"
     >
-      <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
-        <MToolbar variant="docked" align="between">
-          <div class="flex items-center gap-1">
-            <MIconButton icon="menu" label="Menu" />
+      <div class="flex w-full flex-col gap-4">
+        <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
+          <div class="flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
+            align="between"
+          </div>
+          <MToolbar variant="docked" align="between">
             <MIconButton icon="arrow_back" label="Back" />
-          </div>
-          <div class="flex items-center gap-1">
-            <MIconButton icon="search" label="Search" />
+            <MIconButton icon="share" label="Share" />
+            <MIconButton icon="favorite" label="Favorite" />
             <MIconButton icon="more_vert" label="More" />
+          </MToolbar>
+        </div>
+        <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
+          <div class="flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
+            align="fixed"
           </div>
-        </MToolbar>
-        <div class="flex h-32 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
-          Content area
+          <MToolbar variant="docked" align="fixed">
+            <MIconButton icon="arrow_back" label="Back" />
+            <MIconButton icon="share" label="Share" />
+            <MIconButton icon="favorite" label="Favorite" />
+            <MIconButton icon="more_vert" label="More" />
+          </MToolbar>
         </div>
       </div>
     </ComponentDemo>

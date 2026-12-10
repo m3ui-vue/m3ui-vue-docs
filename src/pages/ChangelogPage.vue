@@ -106,6 +106,7 @@ const versions: Version[] = [
         'MSwitch thumb at Compose\'s centers, icon 16px when pressed, no shadow',
         'MNavigationRail modal panel closes without waiting for the labels',
         'Deprecated: MDatePickerModal, MDateRangePickerModal, MTimePickerModal, MColorPickerModal (use the field pickers\' mode="modal" or the *Inline pickers in an MDialog)',
+        'MToolbar docked: no divider by default (divider prop), align="fixed", safeArea',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
