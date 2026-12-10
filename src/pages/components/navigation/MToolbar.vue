@@ -17,6 +17,8 @@ const toolbarProps: PropDef[] = [
   { name: 'align', type: "'start' | 'center' | 'end' | 'between'", default: "'center'", description: 'Item alignment along the main axis' },
   { name: 'expanded (v-model)', type: 'boolean', default: 'true', description: 'A floating toolbar\'s state. Collapsed, a toolbar with a FAB shows only the FAB (which grows to 80px) and one without shows only its center, closing #leading and #trailing. What it hides is out of reach for keyboard and screen readers. No effect on a docked toolbar' },
   { name: 'collapseOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: 'Collapse a floating toolbar as the content scrolls down and expand it as it scrolls back up (40px each way, like Compose): true follows the window, or pass the scrolling element or a CSS selector for it' },
+  { name: 'hideOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: "Slide the whole toolbar off hideDirection's edge as the content scrolls down, following it pixel for pixel, and back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer (Compose's exitAlwaysScrollBehavior). true follows the window, or pass the scrolling element or a CSS selector. Keyboard focus inside brings it back." },
+  { name: 'hideDirection', type: "'bottom' | 'top' | 'start' | 'end'", default: "'bottom'", description: 'Which edge hideOnScroll slides it off: the window\'s, or the nearest ancestor that clips it. start / end follow the page direction.' },
 ]
 
 const toolbarEvents = [
@@ -34,6 +36,7 @@ const toolbarSlots: SlotDef[] = [
 const centered = ref(true)
 const fabbed = ref(true)
 const scroller = ref<HTMLElement | null>(null)
+const hideScroller = ref<HTMLElement | null>(null)
 </script>
 
 <template>
@@ -197,6 +200,30 @@ const scroller = ref<HTMLElement | null>(null)
           <template #fab>
             <MFab icon="add" label="New" />
           </template>
+        </MToolbar>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Hide on Scroll"
+      description="hide-on-scroll slides the whole toolbar off an edge (hide-direction, bottom by default) as the content scrolls down, following the scroll, and brings it back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer. In Compose this is exitAlwaysScrollBehavior. M3 places a floating toolbar 16dp from the edge."
+      :code="`<div ref=&quot;list&quot; class=&quot;overflow-y-auto&quot;>…</div>
+<MToolbar :hide-on-scroll=&quot;list&quot; variant=&quot;floating&quot; class=&quot;absolute bottom-4 left-1/2 -translate-x-1/2&quot;>
+  <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
+  <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
+  <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
+  <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
+</MToolbar>`"
+    >
+      <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant">
+        <div ref="hideScroller" class="h-full overflow-y-auto px-4 pb-28 pt-2">
+          <div v-for="n in 40" :key="n" class="border-b border-outline-variant py-3 text-body-large text-on-surface">Paragraph {{ n }}</div>
+        </div>
+        <MToolbar :hide-on-scroll="hideScroller" variant="floating" class="absolute bottom-4 left-1/2 -translate-x-1/2">
+          <MIconButton icon="format_bold" label="Bold" />
+          <MIconButton icon="format_italic" label="Italic" />
+          <MIconButton icon="format_underlined" label="Underline" />
+          <MIconButton icon="link" label="Link" />
         </MToolbar>
       </div>
     </ComponentDemo>
