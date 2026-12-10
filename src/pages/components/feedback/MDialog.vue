@@ -34,6 +34,8 @@ const bookingDateLabel = () =>
     ? new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'long' }).format(new Date(bookingDate.value + 'T00:00:00'))
     : 'Pick a date'
 const tallDialog = ref(false)
+const tallDividers = ref<'auto' | 'always' | 'never'>('auto')
+const roleColorsDialog = ref(false)
 
 // One dialog, opened with different sizes: Tailwind classes or CSS values.
 const sizes = [
@@ -58,7 +60,12 @@ const dialogProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
   { name: 'title', type: 'string', description: 'Dialog title (overridable via the #title slot)' },
   { name: 'maxWidth', type: 'string', default: "'max-w-[560px]'", description: "A Tailwind max-width class (max-w-sm) or a CSS value (420px, min(90vw, 40rem)). Default is M3's AlertDialogDefaults.DialogMaxWidth = 560dp; min-width is fixed at 280px (DialogMinWidth)" },
-  { name: 'maxHeight', type: 'string', default: "'max-h-[90vh]'", description: "A Tailwind max-height class (max-h-[60vh]) or a CSS value (480px, calc(100dvh - 4rem)). M3's AlertDialogDefaults has no max-height token at all (only DialogMaxWidth) — this is a library-chosen viewport-relative cap, not a spec value. When content overflows it, the body scrolls and a divider auto-appears above the actions row." },
+  { name: 'maxHeight', type: 'string', default: "'max-h-[90vh]'", description: "A Tailwind max-height class (max-h-[60vh]) or a CSS value (480px, calc(100dvh - 4rem)). M3's AlertDialogDefaults has no max-height token at all (only DialogMaxWidth) — this is a library-chosen viewport-relative cap, not a spec value. When content overflows it, the body scrolls and the dividers (see dividers) show by themselves." },
+  { name: 'dividers', type: "'auto' | 'always' | 'never'", default: "'auto'", description: "M3's optional dividers around scrolling content. auto: one under the headline once the content has scrolled away from the top, one above the actions while there's more below (as Material Web's md-dialog; Compose's AlertDialog draws none). A full-screen dialog's header takes the on-scroll container color (surface-container) instead. always: both dividers shown (full-screen: a divider under the header, the spec's \"with divider\" variant). never: none, and a flat full-screen header" },
+  { name: 'containerColor', type: 'string', description: "Container color, as AlertDialog's containerColor (default surface-container-high; surface for full-screen): an M3 role (surface-container-highest) or any CSS color" },
+  { name: 'iconContentColor', type: 'string', description: "Color of the #icon slot, as AlertDialog's iconContentColor (default secondary): a role or any CSS color" },
+  { name: 'titleContentColor', type: 'string', description: "Title color, as AlertDialog's titleContentColor (default on-surface): a role or any CSS color. Also colors a full-screen dialog's close icon" },
+  { name: 'textContentColor', type: 'string', description: "Body text color, as AlertDialog's textContentColor (default on-surface-variant): a role or any CSS color" },
   { name: 'persistent', type: 'boolean', default: 'false', description: 'Prevent closing by clicking the scrim, pressing Escape, or the X button' },
   { name: 'fullscreen', type: 'boolean', default: 'false', description: 'Full-screen variant — slides up from the bottom, covers the entire viewport' },
   { name: 'closeLabel', type: 'string', description: 'Aria label for the close (X) button — falls back to the locale string when omitted' },
@@ -169,12 +176,13 @@ const dialogSlots: SlotDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
-      title="maxHeight & the auto scroll divider"
-      description="When body content is taller than maxHeight, the body scrolls and a divider automatically appears above the actions row for as long as there's more to scroll to — try shrinking maxHeight to max-h-[280px] with a lot of content."
+      title="maxHeight & the scroll dividers"
+      description="When body content is taller than maxHeight, the body scrolls and M3's optional dividers show by themselves: one under the headline once you scroll away from the top, one above the actions for as long as there's more below. dividers=&quot;always&quot; keeps both, &quot;never&quot; hides them."
       :code="`<MDialog
   v-model=&quot;open&quot;
   title=&quot;Terms of Service&quot;
   max-height=&quot;max-h-[240px]&quot;
+  dividers=&quot;${tallDividers}&quot;
 >
   <p>… a lot of long content …</p>
   <template #actions>
@@ -183,10 +191,12 @@ const dialogSlots: SlotDef[] = [
   </template>
 </MDialog>`"
     >
-      <MButton @click="tallDialog = true">Open Long-Content Dialog</MButton>
-      <MDialog v-model="tallDialog" title="Terms of Service" max-height="max-h-[240px]">
+      <div class="flex flex-wrap items-center gap-2">
+        <MButton v-for="d in (['auto', 'always', 'never'] as const)" :key="d" :variant="tallDividers === d ? 'filled' : 'outlined'" @click="tallDividers = d; tallDialog = true">dividers="{{ d }}"</MButton>
+      </div>
+      <MDialog v-model="tallDialog" title="Terms of Service" max-height="max-h-[240px]" :dividers="tallDividers">
         <p v-for="i in 8" :key="i" class="mb-3 text-body-medium text-on-surface-variant">
-          Paragraph {{ i }} — scroll down to see the divider disappear once you reach the bottom of the content, right above the actions row.
+          Paragraph {{ i }} — scroll down: a divider appears under the title as soon as the content leaves the top, and the one above the actions goes away once you reach the bottom.
         </p>
         <template #actions>
           <MButton variant="text" @click="tallDialog = false">Decline</MButton>
@@ -242,7 +252,7 @@ const dialogSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Full-Screen Dialog"
-      description="Covers the entire viewport. Slides up on open, down on close. Actions go in the top bar — M3 typically uses text variant for the action button."
+      description="Covers the entire viewport. Slides up on open, down on close. Actions go in the top bar — M3 typically uses text variant for the action button. Scroll the content: the header takes the on-scroll container color (surface-container), as a top app bar does; dividers=&quot;always&quot; draws a divider under it instead."
       :code="`<MDialog v-model=&quot;open&quot; title=&quot;Edit Profile&quot; :fullscreen=&quot;true&quot;>
   <p>Content here...</p>
   <template #actions>
@@ -271,6 +281,9 @@ const dialogSlots: SlotDef[] = [
             <p class="mb-2 text-title-medium font-medium text-on-surface">Danger Zone</p>
             <p class="text-body-medium text-on-surface-variant">Deleting your account is permanent and cannot be undone.</p>
           </div>
+          <p v-for="i in 12" :key="i" class="text-body-medium text-on-surface-variant">
+            Activity {{ i }} — scroll to see the header change color.
+          </p>
         </div>
         <template #actions>
           <MButton variant="text" @click="fullscreenDialog = false">Save</MButton>
@@ -332,6 +345,42 @@ const dialogSlots: SlotDef[] = [
         <p class="text-on-tertiary-container">Your workspace is ready. We saved your preferences and invited your team.</p>
         <template #actions>
           <MButton @click="coloredDialog = false">Done</MButton>
+        </template>
+      </MDialog>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Color props"
+      description="AlertDialog's containerColor, iconContentColor, titleContentColor and textContentColor, each an M3 role name or any CSS color. They also work on the full-screen variant."
+      :code="`<MDialog
+  v-model=&quot;open&quot;
+  title=&quot;Backup complete&quot;
+  container-color=&quot;secondary-container&quot;
+  icon-content-color=&quot;tertiary&quot;
+  title-content-color=&quot;on-secondary-container&quot;
+  text-content-color=&quot;on-secondary-container&quot;
+>
+  <template #icon><MIcon name=&quot;cloud_done&quot; :size=&quot;24&quot; /></template>
+  <p>All 1,204 photos are safe in the cloud.</p>
+  <template #actions>
+    <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Close</MButton>
+  </template>
+</MDialog>`"
+    >
+      <MButton variant="tonal" icon="format_color_fill" @click="roleColorsDialog = true">Open with color props</MButton>
+      <MDialog
+        v-model="roleColorsDialog"
+        title="Backup complete"
+        max-width="400px"
+        container-color="secondary-container"
+        icon-content-color="tertiary"
+        title-content-color="on-secondary-container"
+        text-content-color="on-secondary-container"
+      >
+        <template #icon><MIcon name="cloud_done" :size="24" /></template>
+        <p>All 1,204 photos are safe in the cloud.</p>
+        <template #actions>
+          <MButton variant="text" @click="roleColorsDialog = false">Close</MButton>
         </template>
       </MDialog>
     </ComponentDemo>

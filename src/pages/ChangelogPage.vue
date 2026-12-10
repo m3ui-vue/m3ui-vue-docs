@@ -55,6 +55,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
         'MCarousel sublabel on items; dragging no longer selects the labels',
         'MDivider thickness, color and a wavy variant',
+        'MDialog scroll dividers (dividers prop), full-screen header color on scroll, AlertDialog color props',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
