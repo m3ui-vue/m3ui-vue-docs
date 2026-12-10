@@ -36,6 +36,7 @@ const selectProps: PropDef[] = [
   { name: 'placeholder', type: 'string', description: 'Placeholder when no value selected' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
+  { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The docked list in M3 Expressive's look (Compose's ExposedDropdownMenuSample): 16dp corners on surface-container-low, options shaped by their place (rounder at the ends), the selected ones 12dp all round on tertiary-container with a check. false for the baseline menu (4dp corners, flat rows)" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the select' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -112,6 +113,18 @@ const keys: [string, string][] = [
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MSelect v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
         <MSelect v-model="tonalSel" :options="tonalOpts" label="Label" variant="outlined" tonal />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive Menu"
+      description="By default the list opens in M3 Expressive's look, as in Compose's ExposedDropdownMenuSample: a 16dp box on surface-container-low whose options are shaped by their place, the selected one rounded all round on tertiary-container with a check. :expressive-menu=&quot;false&quot; keeps the baseline menu (4dp corners, flat rows)."
+      :code="`<MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Expressive (default)&quot; />
+<MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Baseline&quot; :expressive-menu=&quot;false&quot; />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MSelect v-model="tonalSel" :options="tonalOpts" label="Expressive (default)" />
+        <MSelect v-model="tonalSel" :options="tonalOpts" label="Baseline" :expressive-menu="false" />
       </div>
     </ComponentDemo>
 

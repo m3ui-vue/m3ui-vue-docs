@@ -37,6 +37,7 @@ const multiAutocompleteProps: PropDef[] = [
   { name: 'placeholder', type: 'string', description: 'Input placeholder' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Field style' },
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
+  { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The docked list in M3 Expressive's look (Compose's ExposedDropdownMenuSample): 16dp corners on surface-container-low, options shaped by their place (rounder at the ends), the selected ones 12dp all round on tertiary-container with a check (instead of a checkbox). false for the baseline menu (4dp corners, flat rows, checkboxes)" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },

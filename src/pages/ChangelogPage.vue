@@ -38,6 +38,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Select family: the docked list opens in M3 Expressive\'s look by default (expressiveMenu: false for the baseline menu)',
         'MButtonGroup single select is a radio group with arrow keys; ButtonGroupOption.ariaLabel for icon-only options',
         'MButtonGroup: selected buttons show their icon filled (or checkedIcon) instead of a check; checkmark prop for the old look',
         'Expressive menu groups: corners by position (16dp outer, 8dp inner), 2dp apart, morph to 8dp off the pointer',
