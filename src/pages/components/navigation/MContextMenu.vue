@@ -17,9 +17,14 @@ const contextMenuEvents = [
   { name: 'update:modelValue', description: 'The menu opened or closed — powers v-model.' },
   { name: 'open', description: 'It opened.' },
   { name: 'close', description: 'It closed.' },
+  { name: 'select', description: 'An entry of items was chosen, with that entry.' },
 ]
 
 const contextMenuProps: PropDef[] = [
+  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content (see MMenu's items); choosing one emits select." },
+  { name: 'maxHeight', type: 'number', description: "Tallest the panel gets before it scrolls, in px. Default: the window's height (less its margins)." },
+  { name: 'longPress', type: 'boolean', default: 'true', description: 'Opens on a touch long press too (500ms): iOS Safari never sends contextmenu. false leaves long presses to the page.' },
+  { name: 'disabled', type: 'boolean', default: 'false', description: "Doesn't open while true: the browser's own context menu shows instead." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model): false closes it; true opens it at the trigger area's start corner when nothing opened it at a point. Leave it unbound and right-clicks alone open it." },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How MMenuItem's with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the panel's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch/long-press context menus." },
   { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },

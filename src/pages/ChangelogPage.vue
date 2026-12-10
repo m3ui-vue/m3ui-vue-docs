@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MContextMenu maxHeight, disabled and longPress',
         'MMenu / MContextMenu items prop (MenuItemData, shared with MMenuBar) and select event',
         'MMenuItem trailingIcon, #trailing slot, href / target',
         'MMenu / MContextMenu v-model (open state) and open / close events',
@@ -40,6 +41,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MContextMenu opens on a touch long press (iOS sends no contextmenu)',
         'MMenuItem to without vue-router is a plain link instead of an unresolved RouterLink tag',
         'Menus are ARIA menus: menu-button trigger (aria-haspopup / aria-expanded), role=menu panels, menuitem items',
         'Date picker days are announced by their full date and state (start, end, in range, today); the docked pickers announce their panel as a dialog',
