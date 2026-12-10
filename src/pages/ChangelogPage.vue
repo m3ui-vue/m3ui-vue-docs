@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MMenu / MContextMenu items prop (MenuItemData, shared with MMenuBar) and select event',
         'MMenuItem trailingIcon, #trailing slot, href / target',
         'MMenu / MContextMenu v-model (open state) and open / close events',
         'Menu keyboard: Home / End, typeahead, arrows into and out of submenus, Tab closes, focus back to the trigger',

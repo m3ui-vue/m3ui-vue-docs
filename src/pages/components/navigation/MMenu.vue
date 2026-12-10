@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import type { MenuItemData } from '@m3ui-vue/m3ui-vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const toast = useToast()
@@ -38,6 +39,13 @@ const showHidden = ref(false)
 const showExtensions = ref(true)
 const showPreview = ref(true)
 const groupSort = ref('name')
+const dataItems: MenuItemData[] = [
+  { label: 'New file', icon: 'note_add', shortcut: 'Ctrl+N', id: 'new' },
+  { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf', id: 'r1' }, { label: 'notes.md', id: 'r2' }] },
+  { divider: 'gap' },
+  { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
+  { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+]
 const groupStyle = ref<string[]>(['bold'])
 const groupZoom = ref(100)
 
@@ -46,6 +54,7 @@ function toggleFilter(key: keyof typeof filters) {
 }
 
 const menuProps: PropDef[] = [
+  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
@@ -80,6 +89,7 @@ const menuEvents = [
   { name: 'update:modelValue', description: 'The menu opened or closed — powers v-model.' },
   { name: 'open', description: 'It opened.' },
   { name: 'close', description: 'It closed: an item was chosen, Escape, Tab, a click outside, or v-model.' },
+  { name: 'select', description: 'An entry of items was chosen, with that entry.' },
 ]
 
 const menuGroupProps: PropDef[] = [
@@ -468,6 +478,30 @@ const menuKeys: [string, string][] = [
           </template>
         </MMenuItem>
         <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
+      </MMenu>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="From data"
+      description="items builds the menu from an array instead of slot content: items, submenus (children), links (to, href) and dividers, with divider: 'gap' splitting an expressive menu into groups. Choosing an entry calls its onSelect and emits select with it."
+      :code="`<MMenu variant=&quot;expressive&quot; :items=&quot;items&quot; @select=&quot;(item) => toast.show(item.label)&quot;>
+  <template #trigger>
+    <MButton variant=&quot;tonal&quot; icon=&quot;folder&quot;>File</MButton>
+  </template>
+</MMenu>
+
+const items: MenuItemData[] = [
+  { label: 'New file', icon: 'note_add', shortcut: 'Ctrl+N', id: 'new' },
+  { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf' }, { label: 'notes.md' }] },
+  { divider: 'gap' },
+  { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
+  { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+]`"
+    >
+      <MMenu variant="expressive" :items="dataItems" @select="(item) => notifyClick(item.label ?? '')">
+        <template #trigger>
+          <MButton variant="tonal" icon="folder">File</MButton>
+        </template>
       </MMenu>
     </ComponentDemo>
 
