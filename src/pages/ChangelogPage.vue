@@ -15,6 +15,16 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.0.0',
+    date: 'Unreleased',
+    changes: {
+      changed: [
+        'Selects and autocompletes place their list from its measured height, so it opens above the field exactly when it doesn\'t fit below',
+        'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
+      ],
+    },
+  },
+  {
     version: '1.19.0',
     date: '2026-12-07',
     changes: {
