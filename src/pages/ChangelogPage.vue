@@ -44,6 +44,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MButtonGroup unselected colors: surface-container / on-surface-variant (ToggleButton)',
         'MContextMenu opens on a touch long press (iOS sends no contextmenu)',
         'MMenuItem to without vue-router is a plain link instead of an unresolved RouterLink tag',
         'Menus are ARIA menus: menu-button trigger (aria-haspopup / aria-expanded), role=menu panels, menuitem items',
