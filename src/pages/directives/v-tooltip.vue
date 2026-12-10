@@ -26,6 +26,7 @@ const types: TypeDef[] = [
       { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right' | 'start' | 'end'", description: "Side of the element it shows on (default 'top'; start/end follow the text direction); it moves to the opposite side when its own has no room, and stays inside the window" },
       { name: 'delay', type: 'number', description: 'Delay before it shows on hover or keyboard focus, in ms (default 600)' },
       { name: 'disabled', type: 'boolean', description: 'Never shows while true' },
+      { name: 'caret', type: 'boolean | { width: number; height: number }', description: 'A caret pointing at the element (Compose\'s caretShape): true for the default 16×8, or a size in px. It follows the tooltip when it moves to the other side. Off by default' },
     ],
   },
 ]
@@ -71,6 +72,25 @@ import { vTooltip } from '@m3ui-vue/m3ui-vue'`"
         >
           {{ p }}
         </MButton>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Caret"
+      description="{ caret: true } adds a caret pointing at the element, as Compose's caretShape (TooltipDefaults.caretSize, 16×8dp). Under the element's middle above or below it, halfway down beside it; it moves with the tooltip when there's no room on its side."
+      :code="`<MButton v-tooltip=&quot;{ text: 'On top', placement: 'top', caret: true }&quot; variant=&quot;tonal&quot;>top</MButton>
+<MButton v-tooltip=&quot;{ text: 'Bigger caret', caret: { width: 24, height: 12 } }&quot; variant=&quot;tonal&quot;>custom</MButton>`"
+    >
+      <div class="flex flex-wrap items-center gap-3 py-8">
+        <MButton
+          v-for="p in placements"
+          :key="p"
+          v-tooltip="{ text: `Shown ${p === 'top' || p === 'bottom' ? 'on the' : 'to the'} ${p}`, placement: p, delay: 0, caret: true }"
+          variant="tonal"
+        >
+          {{ p }}
+        </MButton>
+        <MButton v-tooltip="{ text: 'Bigger caret', delay: 0, caret: { width: 24, height: 12 } }" variant="tonal">custom</MButton>
       </div>
     </ComponentDemo>
 
