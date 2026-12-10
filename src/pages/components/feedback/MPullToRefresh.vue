@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MPullToRefresh, MCard, MIcon, MList, MListItem, MSwitch, MButton, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MPullToRefresh, MCard, MIcon, MList, MListItem, MSwitch, MButton, MSegmentedButton, MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -36,6 +36,32 @@ function refreshInbox() {
     inbox.value = [makeMail(), makeMail(), ...inbox.value]
     inboxRefreshing.value = false
   }, 1200)
+}
+
+// Variants demo
+type PtrVariant = 'loading' | 'arrow' | 'scale' | 'linear'
+const variant = ref<PtrVariant>('arrow')
+const variantOptions = [
+  { value: 'loading' as const, label: 'loading' },
+  { value: 'arrow' as const, label: 'arrow' },
+  { value: 'scale' as const, label: 'scale' },
+  { value: 'linear' as const, label: 'linear' },
+]
+const variantRefreshing = ref(false)
+const variantCount = ref(0)
+function refreshVariant() {
+  variantRefreshing.value = true
+  setTimeout(() => {
+    variantCount.value++
+    variantRefreshing.value = false
+  }, 1500)
+}
+
+// Custom indicator demo
+const customRefreshing = ref(false)
+function refreshCustom() {
+  customRefreshing.value = true
+  setTimeout(() => (customRefreshing.value = false), 1500)
 }
 
 // Color / size / threshold demo
@@ -96,11 +122,13 @@ function refreshFeed() {
 }
 
 const pullToRefreshProps: PropDef[] = [
-  { name: 'refreshing', type: 'boolean', default: 'false', description: "Controlled loading state — set it to true in your @refresh handler and back to false once the fetch resolves; the indicator settles and releases accordingly, same pattern as MInfiniteScroll's loading prop" },
+  { name: 'refreshing', type: 'boolean', default: 'false', description: "Controlled loading state — set it to true in your @refresh handler and back to false once the fetch resolves; the indicator settles and releases accordingly, same pattern as MInfiniteScroll's loading prop. If it's still false once the handler has run, the indicator goes back up (as in Compose)" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the pull gesture' },
-  { name: 'threshold', type: 'number', default: '64', description: 'Pull distance in px required to trigger a refresh on release' },
-  { name: 'size', type: 'number', default: '36', description: 'Indicator size in px' },
-  { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Indicator color' },
+  { name: 'threshold', type: 'number', default: '80', description: "How far the indicator has to come down, in px, for a release to refresh (Compose's PositionalThreshold, 80dp). The finger travels twice that: the pull is halved (Compose's DragMultiplier, 0.5)" },
+  { name: 'variant', type: "'loading' | 'arrow' | 'scale' | 'linear'", default: "'loading'", description: "The indicator. loading: the M3 Expressive contained loading indicator, morphing with the pull (PullToRefreshDefaults.LoadingIndicator). arrow: the baseline one, a raised circle with an arc and an arrow that grow and turn with the pull, then a spinner (PullToRefreshDefaults.Indicator). scale: the same, also growing from nothing as it comes down (Compose's scaling sample). linear: a progress bar across the top that fills with the pull, indeterminate while refreshing (Compose's linear sample)" },
+  { name: 'size', type: 'number', default: '48 / 40', description: 'Indicator size in px: 48 for loading (LoadingIndicatorDefaults.ContainerWidth/Height), 40 for arrow and scale (the circle; the arc inside stays 16)' },
+  { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: '—', description: "Indicator color. loading: the contained indicator's role (primary by default); arrow/scale: the arc, arrow and spinner (on-surface-variant by default); linear: the bar (primary by default)" },
+  { name: 'maxDistance', type: 'number', default: '80', description: "Where the indicator rests at the threshold and while refreshing: its bottom edge this many px below the top (Compose's IndicatorMaxDistance, 80dp)" },
 ]
 
 const pullToRefreshEvents: EventDef[] = [
@@ -109,6 +137,7 @@ const pullToRefreshEvents: EventDef[] = [
 
 const pullToRefreshSlots: SlotDef[] = [
   { name: 'default', description: 'The scrollable content. A pull starts only when it\'s scrolled to the top; otherwise touch scrolls it normally' },
+  { name: 'indicator', scope: '{ progress: number, refreshing: boolean }', description: "Your own indicator in place of the built-in one (Compose's IndicatorBox with custom content): it slides down with the pull, with no container of its own. progress is the pull as a fraction of the threshold: 0 at rest, 1 at the threshold and while refreshing, up to 2 when pulled further" },
 ]
 </script>
 
@@ -221,13 +250,65 @@ async function refreshInbox() {
     </ComponentDemo>
 
     <ComponentDemo
+      title="Indicator variants"
+      description="variant picks the indicator, each one a Compose original. loading (the default) is the M3 Expressive contained loading indicator: its shape morphs as you pull and it keeps turning past the threshold. arrow is the baseline indicator: a raised surface-container-high circle whose arc and arrow grow and turn with the pull, turning solid at the threshold, then a spinner. scale is the same one also growing from nothing as it comes down. linear is a progress bar across the top that fills with the pull."
+      :code="`<MSegmentedButton v-model=&quot;variant&quot; :options=&quot;options&quot; />
+<MPullToRefresh :variant=&quot;variant&quot; :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-64 ...&quot;>
+  ...
+</MPullToRefresh>`"
+      :script="`const variant = ref('arrow')
+const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, label: v }))`"
+    >
+      <div class="flex w-full flex-col items-start gap-3">
+        <MSegmentedButton v-model="variant" :options="variantOptions" />
+        <MPullToRefresh
+          :variant="variant"
+          :refreshing="variantRefreshing"
+          @refresh="refreshVariant"
+          class="h-64 w-full max-w-sm rounded-lg border border-outline-variant"
+        >
+          <ul class="divide-y divide-outline-variant">
+            <li v-for="n in 12" :key="n" class="px-4 py-3 text-body-medium">Item {{ n }}</li>
+          </ul>
+        </MPullToRefresh>
+        <span class="text-label-medium text-on-surface-variant">Refreshed {{ variantCount }} times</span>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Custom indicator"
+      description="The #indicator slot replaces the indicator and still slides down with the pull. It gets progress (the pull as a fraction of the threshold, up to 2) and refreshing. This is Compose's custom indicator sample: a determinate MCircleProgressBar that fills with the pull, indeterminate while refreshing."
+      :code="`<MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-64 ...&quot;>
+  <template #indicator=&quot;{ progress, refreshing }&quot;>
+    <MCircleProgressBar v-if=&quot;refreshing&quot; variant=&quot;circle&quot; indeterminate track-color=&quot;transparent&quot; />
+    <MCircleProgressBar v-else variant=&quot;circle&quot; :value=&quot;progress * 100&quot; track-color=&quot;transparent&quot; />
+  </template>
+  ...
+</MPullToRefresh>`"
+    >
+      <MPullToRefresh
+        :refreshing="customRefreshing"
+        @refresh="refreshCustom"
+        class="h-64 w-full max-w-sm rounded-lg border border-outline-variant"
+      >
+        <template #indicator="{ progress, refreshing }">
+          <MCircleProgressBar v-if="refreshing" variant="circle" indeterminate track-color="transparent" />
+          <MCircleProgressBar v-else variant="circle" :value="progress * 100" track-color="transparent" />
+        </template>
+        <ul class="divide-y divide-outline-variant">
+          <li v-for="n in 12" :key="n" class="px-4 py-3 text-body-medium">Item {{ n }}</li>
+        </ul>
+      </MPullToRefresh>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Color, size and threshold"
-      description="color picks the indicator's M3 role, size its diameter, and threshold how far you have to pull. This one needs a longer 120px pull and shows a larger tertiary indicator."
+      description="color picks the indicator's M3 role, size its diameter, and threshold how far the indicator has to come down (the finger travels twice that, as in Compose). This one triggers with a shorter 60px pull (120px of finger, against the default 80/160) and shows a smaller tertiary indicator."
       :code="`<MPullToRefresh
   :refreshing=&quot;refreshing&quot;
   color=&quot;tertiary&quot;
-  :size=&quot;48&quot;
-  :threshold=&quot;120&quot;
+  :size=&quot;40&quot;
+  :threshold=&quot;60&quot;
   @refresh=&quot;onRefresh&quot;
   class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
 >
@@ -238,8 +319,8 @@ async function refreshInbox() {
         <MPullToRefresh
           :refreshing="tunedRefreshing"
           color="tertiary"
-          :size="48"
-          :threshold="120"
+          :size="40"
+          :threshold="60"
           @refresh="refreshTuned"
           class="h-64 w-full max-w-sm rounded-lg border border-outline-variant"
         >
