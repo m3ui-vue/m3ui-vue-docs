@@ -110,6 +110,7 @@ const versions: Version[] = [
         'Deprecated: MDatePickerModal, MDateRangePickerModal, MTimePickerModal, MColorPickerModal (use the field pickers\' mode="modal" or the *Inline pickers in an MDialog)',
         'MToolbar docked: no divider by default (divider prop), align="fixed", safeArea',
         'Menus: Compose item spacing and 112–280dp width, shortcut style, grouped items from data',
+        'MTopAppBar / MBottomAppBar: Compose title inset, centering, baseline padding, snap; icon insets',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
