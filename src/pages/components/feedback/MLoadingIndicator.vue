@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { MLoadingIndicator } from '@m3ui-vue/m3ui-vue'
+import { ref } from 'vue'
+import { MLoadingIndicator, MSlider } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+
+const progress = ref(40)
 
 const loadingIndicatorProps: PropDef[] = [
   { name: 'size', type: 'number', default: '48', description: 'Overall footprint in px. The active shape sits inset within it (38/48 ratio) unless contained, where it scales to 55% of size.' },
   { name: 'contained', type: 'boolean', default: 'false', description: 'Wraps the shape in a filled container circle, and recolors the shape to the OnXContainer role instead of the bare X role' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Active shape (and container, when contained) color' },
   { name: 'label', type: 'string', description: "Aria label for the indicator's status role — falls back to the locale string ('Loading') when omitted" },
+  { name: 'progress', type: 'number | null', default: 'null', description: "Makes it determinate (Compose's LoadingIndicator(progress)): 0 to 1, coerced. A circle morphs into the soft burst and turns counterclockwise up to 180° as it grows; changes ease in on ProgressIndicatorDefaults.ProgressAnimationSpec. A progressbar for assistive technology. Leave it out for the indeterminate loop" },
 ]
 </script>
 
@@ -89,6 +93,27 @@ const loadingIndicatorProps: PropDef[] = [
           <MLoadingIndicator contained :size="80" />
           <span class="text-label-small text-on-surface-variant">contained, 80px</span>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Determinate"
+      description="With progress (0 to 1) the indicator shows how far along a task is, as Compose's determinate LoadingIndicator: a circle that grows into the soft burst while turning half a turn counterclockwise. Plain or contained."
+      :code="`<MLoadingIndicator :progress=&quot;progress&quot; />
+<MLoadingIndicator :progress=&quot;progress&quot; contained />
+<MSlider v-model=&quot;percent&quot; />`"
+      :script="`import { computed, ref } from 'vue'
+import { MLoadingIndicator, MSlider } from '@m3ui-vue/m3ui-vue'
+
+const percent = ref(40)
+const progress = computed(() => percent.value / 100)`"
+    >
+      <div class="flex w-full flex-col items-center gap-6">
+        <div class="flex items-center gap-8">
+          <MLoadingIndicator :progress="progress / 100" />
+          <MLoadingIndicator :progress="progress / 100" contained />
+        </div>
+        <MSlider v-model="progress" class="w-full max-w-xs" label="Progress" />
       </div>
     </ComponentDemo>
 

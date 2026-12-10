@@ -27,6 +27,7 @@ const versions: Version[] = [
         'MTextField prefix and suffix; the placeholder fades in and out, rising with the label as it floats',
         'labelPosition, labelAlwaysMinimized and MTextFieldGroup on the other fields; prefix / suffix on number, mask, select and autocomplete',
         'MPinInput tonal',
+        'MLoadingIndicator progress: the determinate loading indicator',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
