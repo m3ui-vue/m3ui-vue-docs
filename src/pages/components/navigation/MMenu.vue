@@ -54,6 +54,7 @@ function toggleFilter(key: keyof typeof filters) {
 }
 
 const menuProps: PropDef[] = [
+  { name: 'choiceGap', type: 'boolean', default: 'false', description: "2dp between consecutive selectable / checkable items, so several on ones don't touch. Not M3: Compose stacks them flush." },
   { name: 'disabled', type: 'boolean', default: 'false', description: "Neither the trigger nor v-model opens it, and it closes if open. Disable the trigger's own button too for its look." },
   { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
