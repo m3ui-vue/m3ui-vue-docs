@@ -316,6 +316,27 @@ function cancelDl() {
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Same size, different wavelength"
+      description="wavelength is the length of one wave along the ring, in px (15 by default, CircularProgressIndicatorTokens.ActiveWaveWavelength). The ring fits a whole number of waves, round(circumference / wavelength) and at least 5, so at the same size a shorter wavelength gives more, tighter waves and a longer one fewer, wider ones."
+      :code="`<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;8&quot; />
+<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;10&quot; />
+<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; />  <!-- 15, the default -->
+<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;20&quot; />
+<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;30&quot; />`"
+    >
+      <div class="flex flex-wrap items-end gap-8">
+        <MCircleProgressBar
+          v-for="w in [8, 10, 15, 20, 30]"
+          :key="w"
+          :value="circleVal"
+          :size="64"
+          :wavelength="w"
+          :label="w === 15 ? 'wavelength 15 (default)' : `wavelength ${w}`"
+        />
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="circleProgressProps" />
 
