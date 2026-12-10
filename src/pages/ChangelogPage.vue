@@ -26,6 +26,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MPhoneInput\'s disabled filled box has the 4% container of the other disabled fields',
         'MMultiSelect\'s and MMultiAutocomplete\'s modal lists are announced as dialogs titled by their label, like the single selects\'',
       ],
     },
