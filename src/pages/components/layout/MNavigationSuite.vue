@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MNavigationSuite, MFab, MCard, MIcon, MSegmentedButton, MChip, MAvatar, MListItem, MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MNavigationSuite, MFab, MCard, MIcon, MSegmentedButton, MChip, MAvatar, MListItem, MIconButton, MButton } from '@m3ui-vue/m3ui-vue'
 import type { NavigationSuiteItem, NavigationSuiteLayout, SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -17,7 +17,10 @@ import type { TypeDef } from '@/components/TypesTable.vue'
 const suiteProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Selected destination (v-model)' },
   { name: 'items', type: 'NavigationSuiteItem[]', description: 'Destinations, the same shape MNavigationRail and MShortNavigationBar take' },
-  { name: 'layout', type: "'auto' | 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'none'", default: "'auto'", description: "'auto' picks by the component's own size: compact width → short bar, compact height (a phone in landscape) → short bar with icons beside labels, anything else → rail. Any other value forces that navigation; 'none' hides it" },
+  { name: 'layout', type: "'auto' | 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'bar-classic' | 'rail-classic' | 'drawer' | 'none'", default: "'auto'", description: "'auto' picks by the component's own size: compact width → short bar, compact height (a phone in landscape) → short bar with icons beside labels, anything else → rail. Any other value forces that navigation; 'none' removes it at once. bar-classic (the 80px MNavigationBar), rail-classic (the 80px rail) and drawer (a permanent MNavigationDrawer) are the older types Compose's NavigationSuiteScaffold still offers; 'auto' never picks them" },
+  { name: 'visible', type: 'boolean', default: 'true', description: "Shows or hides the navigation: the rail slides out past its edge, the bar slides down, on M3's DefaultSpatial spring, and the content takes the space (Compose's NavigationSuiteScaffoldState hide()/show()). For full-screen content or hiding on scroll" },
+  { name: 'fabAlign', type: "'start' | 'center' | 'end'", default: "'end'", description: "Where #fab floats above the bar (Compose's primaryActionContentHorizontalAlignment)" },
+  { name: 'railAlignment', type: "'top' | 'center' | 'bottom'", default: "'top'", description: "Vertical alignment of the rail's items without a section of their own (Compose's navigationItemVerticalArrangement)" },
   { name: 'expanded', type: 'boolean', default: 'false', description: "Expands the rail (v-model:expanded), e.g. from a menu button in #menu: labels beside the icons. In the layout by default (the content gives way); over the content with modal" },
   { name: 'modal', type: 'boolean', default: 'false', description: "The expanded rail opens as a panel over the content, with a scrim, instead of pushing it (MNavigationRail's modal): the collapsed rail stays put, so nothing reflows. An extension: Compose's NavigationSuiteScaffold has no modal rail" },
   { name: 'railDivider', type: 'boolean', default: 'true', description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none." },
@@ -31,7 +34,7 @@ const suiteEvents: EventDef[] = [
 const suiteSlots: SlotDef[] = [
   { name: 'default', scope: '{ layout }', description: 'The app content. It scrolls on its own and keeps its state when the navigation swaps. layout is the navigation in use' },
   { name: 'menu', scope: '{ expanded }', description: 'A menu button over the FAB in the rail\'s header (the rail only; the bar has none). expanded: whether this copy is in an expanded rail (a modal rail renders it in the collapsed rail and in its panel)' },
-  { name: 'fab', scope: '{ expanded }', description: 'Primary action, e.g. an MFab: in the rail\'s header, or floating at the bottom end above the bar. expanded as in menu (false above the bar): bind it to an extended MFab\'s expanded' },
+  { name: 'fab', scope: '{ expanded }', description: 'Primary action, e.g. an MFab: in the rail\'s (or drawer\'s) header, or floating above the bar (fabAlign). expanded as in menu (false above the bar): bind it to an extended MFab\'s expanded' },
 ]
 
 const suiteTypes: TypeDef[] = [
@@ -41,6 +44,8 @@ const suiteTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique identifier, used in modelValue' },
       { name: 'label', type: 'string', required: true, description: 'Destination name' },
       { name: 'icon', type: 'string', required: true, description: 'Material Symbol' },
+      { name: 'selectedIcon', type: 'string', description: 'Icon while selected, e.g. a filled glyph (where the navigation in use supports it; the rail does)' },
+      { name: 'section', type: "'top' | 'center' | 'bottom'", description: "Where the item sits in a rail: top, center or bottom, all at once (MNavigationRail's section). The bars ignore it" },
       { name: 'badge', type: 'number', description: 'Count badge on the icon' },
       { name: 'badgeDot', type: 'boolean', description: 'Small dot badge on the icon' },
       { name: 'disabled', type: 'boolean', description: 'Disables the destination' },
@@ -75,7 +80,23 @@ const forcedOptions: SegmentedOption<NavigationSuiteLayout>[] = [
   { value: 'bar-medium', label: 'bar-medium' },
   { value: 'rail', label: 'rail' },
   { value: 'rail-expanded', label: 'rail-expanded' },
+  { value: 'bar-classic', label: 'bar-classic' },
+  { value: 'rail-classic', label: 'rail-classic' },
+  { value: 'drawer', label: 'drawer' },
 ]
+const navVisible = ref(true)
+const fabAlign = ref<'start' | 'center' | 'end'>('end')
+const fabAlignOptions: SegmentedOption<'start' | 'center' | 'end'>[] = [
+  { value: 'start', label: 'start' },
+  { value: 'center', label: 'center' },
+  { value: 'end', label: 'end' },
+]
+const visibleLayout = ref<NavigationSuiteLayout>('rail')
+const visibleLayoutOptions: SegmentedOption<NavigationSuiteLayout>[] = [
+  { value: 'rail', label: 'rail' },
+  { value: 'bar', label: 'bar' },
+]
+const current5 = ref<string | number>('home')
 const current2 = ref<string | number>('explore')
 
 // Links: real docs routes, so clicking one navigates
@@ -184,7 +205,7 @@ const current = ref('home')`"
 
     <ComponentDemo
       title="Forcing a navigation"
-      description="layout overrides the automatic choice, for example an expanded rail with labels on large screens, or the landscape bar."
+      description="layout overrides the automatic choice, for example an expanded rail with labels on large screens, or the landscape bar. bar-classic, rail-classic and drawer are the older navigation types Compose still offers, for apps that want the old look; the automatic choice never picks them."
       :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; layout=&quot;rail-expanded&quot; />`"
     >
       <div class="flex w-full min-w-0 flex-col gap-3">
@@ -193,6 +214,31 @@ const current = ref('home')`"
           <MNavigationSuite v-model="current2" :items="items" :layout="forced" class="h-full">
             <div class="flex h-full items-center justify-center p-4">
               <p class="text-title-medium capitalize text-on-surface-variant">{{ current2 }}</p>
+            </div>
+          </MNavigationSuite>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Hiding the navigation"
+      description="visible=false slides the navigation away (the rail toward its edge, the bar down) on M3's DefaultSpatial spring while the content takes its space, as Compose's NavigationSuiteScaffoldState does; true brings it back. fabAlign places the FAB above the bar at the start, center or end."
+      :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; :visible=&quot;visible&quot; fab-align=&quot;center&quot;>
+  <template #fab><MFab icon=&quot;add&quot; /></template>
+  ...
+</MNavigationSuite>`"
+    >
+      <div class="flex w-full min-w-0 flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <MButton variant="tonal" @click="navVisible = !navVisible">{{ navVisible ? 'Hide' : 'Show' }} navigation</MButton>
+          <MSegmentedButton v-model="visibleLayout" :options="visibleLayoutOptions" />
+          <MSegmentedButton v-model="fabAlign" :options="fabAlignOptions" />
+        </div>
+        <div class="h-80 w-full overflow-hidden rounded-xl border border-outline-variant">
+          <MNavigationSuite v-model="current5" :items="items" :layout="visibleLayout" :visible="navVisible" :fab-align="fabAlign" class="h-full">
+            <template #fab><MFab icon="add" size="small" /></template>
+            <div class="flex h-full items-center justify-center bg-surface-container p-4">
+              <p class="text-title-medium capitalize text-on-surface-variant">{{ current5 }}</p>
             </div>
           </MNavigationSuite>
         </div>
