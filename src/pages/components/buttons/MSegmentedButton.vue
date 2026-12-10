@@ -34,7 +34,7 @@ const segmentedTypes: TypeDef[] = [
     fields: [
       { name: 'value', type: 'V', required: true, description: "Option value. Type the options (SegmentedOption<'a' | 'b'>[], or as const) and v-model gets that type" },
       { name: 'label', type: 'string', required: true, description: 'Segment text' },
-      { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
+      { name: 'icon', type: 'string', description: 'Material Symbol icon name. Shown while unselected; crossfades with the check when selected' },
       { name: 'disabled', type: 'boolean', description: 'Disables the segment' },
     ],
   },
@@ -53,7 +53,7 @@ const segmentedMulti = ref<string[]>(['bold'])
 
     <ComponentDemo
       title="Single Select"
-      description="Only one segment can be active at a time."
+      description="Only one segment can be active at a time. Segments share the width equally; the selected one shows a check that springs in while its label slides aside to stay centered."
       :code="`<template>
   <MSegmentedButton
     v-model=&quot;value&quot;
@@ -78,7 +78,7 @@ const segmentedMulti = ref<string[]>(['bold'])
 
     <ComponentDemo
       title="Multi Select"
-      description="Multiple segments can be active simultaneously."
+      description="Multiple segments can be active simultaneously. With an icon, the icon and the check crossfade."
       :code="`<template>
   <MSegmentedButton
     v-model=&quot;values&quot;

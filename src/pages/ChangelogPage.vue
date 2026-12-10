@@ -76,6 +76,7 @@ const versions: Version[] = [
         'MSelect\'s arrow keys move an active option instead of changing the value; Enter or Space picks it, typing jumps to an option',
         'Selects and autocompletes place their list from its measured height, so it opens above the field exactly when it doesn\'t fit below',
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
+        'MSegmentedButton follows Compose: equal-width segments, 12dp padding, the check springs in while the label slides',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
