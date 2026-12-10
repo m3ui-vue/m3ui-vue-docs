@@ -12,6 +12,8 @@ const backup = ref(true)
 const backupCell = ref(false)
 const checked = ref(false)
 const indeterminate = ref(true)
+const rounded = ref(true)
+const roundedInd = ref(true)
 
 const checkboxProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Checked state (v-model)' },
@@ -28,6 +30,7 @@ const checkboxProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+  { name: 'strokeCap', type: "'square' | 'round'", default: "'square'", description: "The checkmark's line ends: square (Compose's default) or round, with round joins too (Compose's rounded checkmark stroke)" },
 ]
 
 const checkboxSlots: SlotDef[] = [
@@ -87,6 +90,18 @@ const val = ref(false)`"
       <MCheckbox :model-value="true">
         I agree to the <a href="#" class="text-primary underline" @click.prevent>Terms of Service</a>
       </MCheckbox>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Rounded strokes"
+      description="strokeCap round draws the checkmark with round ends and joins, as Compose's CheckboxRoundedStrokesSample. The check traces in when ticked and slides flat into the indeterminate dash, as Compose draws it."
+      :code="`<MCheckbox v-model=&quot;checked&quot; stroke-cap=&quot;round&quot; label=&quot;Rounded&quot; />
+<MCheckbox v-model=&quot;checked&quot; indeterminate stroke-cap=&quot;round&quot; label=&quot;Indeterminate&quot; />`"
+    >
+      <div class="flex flex-wrap items-center gap-6">
+        <MCheckbox v-model="rounded" stroke-cap="round" label="Rounded" />
+        <MCheckbox v-model="roundedInd" :indeterminate="roundedInd" stroke-cap="round" label="Rounded indeterminate" />
+      </div>
     </ComponentDemo>
 
     <ComponentDemo

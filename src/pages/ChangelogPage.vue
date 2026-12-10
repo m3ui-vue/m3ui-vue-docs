@@ -29,6 +29,7 @@ const versions: Version[] = [
         'MPinInput tonal',
         'MLoadingIndicator progress: the determinate loading indicator',
         'MTooltip caret, and start / end placements for tooltips',
+        'MCheckbox strokeCap: rounded checkmark strokes',
         'MButton / MIconButton morph: Expressive press shape morph',
         'Vibrant time picker: MTimePickerModal / MTimePicker vibrant',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
@@ -48,6 +49,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'MCheckbox draws its checkmark as Compose does: a traced line that slides into the indeterminate dash',
         'Time pickers: Compose\'s current AM/PM toggle (two morphing toggle buttons); keyboard fields turn primary-container when focused',
         'Tooltips move to the opposite side of the trigger when theirs has no room',
         'Autocompletes and the tag input show their placeholder behind a floated label, fading in on focus',
