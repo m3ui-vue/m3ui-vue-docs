@@ -27,6 +27,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MMultiSelect, MMultiAutocomplete and MSlider inside a disabled MForm look and read disabled (arrow, clear, input, slider thumbs)',
         'MDatePickerModal, MDateRangePickerModal and MTimePickerModal mounted already open show their value',
         'MContextMenu opened with a right click no longer shows a focus ring on its first item the first time',
         'MPhoneInput\'s disabled filled box has the 4% container of the other disabled fields',

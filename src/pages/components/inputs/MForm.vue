@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MForm, MTextField, MButton, MSelect, MDatePicker, MTimePicker, MPhoneInput, MNumberField, MTagInput, MCountrySelect, MCheckbox, MRadioGroup, MSwitch, MRating, MFileUpload, MSignaturePad, required, email, minLength, sameAs, min, maxLength, type ValidationRule } from '@m3ui-vue/m3ui-vue'
+import { MForm, MTextField, MButton, MSelect, MMultiSelect, MMultiAutocomplete, MSlider, MDatePicker, MTimePicker, MPhoneInput, MNumberField, MTagInput, MCountrySelect, MCheckbox, MRadioGroup, MSwitch, MRating, MFileUpload, MSignaturePad, required, email, minLength, sameAs, min, maxLength, type ValidationRule } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -10,6 +10,13 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+
+// Disabled demo
+const formDisabled = ref(true)
+const dis = ref({ name: 'Ada', fruit: 'apple', tags: ['vue', 'ts'], people: [1], volume: 40, range: [20, 70] as [number, number] })
+const fruitOptions = [{ label: 'Apple', value: 'apple' }, { label: 'Pear', value: 'pear' }]
+const tagOptions = [{ label: 'Vue', value: 'vue' }, { label: 'TypeScript', value: 'ts' }, { label: 'Tailwind', value: 'tw' }]
+const peopleOptions = [{ label: 'Ada Lovelace', value: 1 }, { label: 'Alan Turing', value: 2 }]
 
 // Sign-up demo
 const signup = ref({ name: '', email: '', password: '', confirm: '' })
@@ -303,6 +310,31 @@ async function send(values) {
     >
       <div class="w-full max-w-md">
         <MTextField v-model="username" label="Username" validate-on="input" :validate-debounce="300" :rules="[minLength(3), available]" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Disabled"
+      description="disabled turns off every control inside, through a native fieldset: they look, read and behave disabled, the ones that aren't native controls (slider thumbs, chips) included."
+      :code="`<MForm :disabled=&quot;locked&quot;>
+  <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
+  <MSelect v-model=&quot;fruit&quot; label=&quot;Fruit&quot; :options=&quot;fruits&quot; />
+  <MMultiSelect v-model=&quot;tags&quot; label=&quot;Tags&quot; :options=&quot;tags&quot; clearable />
+  <MMultiAutocomplete v-model=&quot;people&quot; label=&quot;People&quot; :options=&quot;people&quot; clearable />
+  <MSlider v-model=&quot;volume&quot; label=&quot;Volume&quot; />
+  <MSlider v-model=&quot;range&quot; variant=&quot;range&quot; label=&quot;Range&quot; />
+</MForm>`"
+    >
+      <div class="w-full max-w-md space-y-4">
+        <MSwitch v-model="formDisabled" label="Disabled" />
+        <MForm :disabled="formDisabled" class="space-y-4">
+          <MTextField v-model="dis.name" label="Name" />
+          <MSelect v-model="dis.fruit" label="Fruit" :options="fruitOptions" />
+          <MMultiSelect v-model="dis.tags" label="Tags" :options="tagOptions" clearable />
+          <MMultiAutocomplete v-model="dis.people" label="People" :options="peopleOptions" clearable />
+          <MSlider v-model="dis.volume" label="Volume" />
+          <MSlider v-model="dis.range" variant="range" label="Range" />
+        </MForm>
       </div>
     </ComponentDemo>
 
