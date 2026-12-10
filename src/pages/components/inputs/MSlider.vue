@@ -12,6 +12,7 @@ const sizesVal = ref(40)
 const stopsVal = ref(40)
 const verticalVal = ref(40)
 const iconVal = ref(40)
+const endIconVal = ref(60)
 const colorsVal = ref(40)
 const thumbIconVal = ref(40)
 const sliderCentered = ref(0)
@@ -33,14 +34,15 @@ const sliderProps: PropDef[] = [
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the slider' },
   { name: 'label', type: 'string', description: 'Label text' },
   { name: 'showValue', type: 'boolean', default: 'false', description: 'Show current value beside label' },
-  { name: 'showTooltip', type: 'boolean', default: 'false', description: 'Show value tooltip while dragging' },
+  { name: 'showTooltip', type: 'boolean', default: 'false', description: 'Show the value indicator (inverse surface, label large) 12px above the thumb while dragging' },
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Slider orientation' },
-  { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'xs'", description: 'Track and thumb size' },
+  { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'xs'", description: 'M3 size tier (track / corner / handle height): xs 16/8/44, sm 24/8/44, md 40/12/44, lg 56/16/68, xl 96/28/108; the handle is 4px wide in all of them' },
   { name: 'variant', type: "'standard' | 'centered' | 'range'", default: "'standard'", description: 'Standard, centered (from middle), or range (two thumbs)' },
-  { name: 'stops', type: 'boolean', default: 'false', description: 'Show stop dots at each step (max 30 visible), and make a dragged thumb snap from step to step (a discrete slider)' },
-  { name: 'icon', type: 'string', description: 'Material Symbol icon shown before the slider — hides once the fill reaches it' },
+  { name: 'stops', type: 'boolean', default: 'false', description: 'A discrete slider: a tick at each step (max 28 drawn) between the track\'s end corners, colored for the piece it is on, and a dragged thumb snaps from step to step' },
+  { name: 'icon', type: 'string', description: 'Inset icon 10px into the piece at the track\'s start (the active one); when the thumb gets too close it moves to just after the thumb, on the inactive piece, recolored, and back. Sized per tier (md/lg 24px, xl 32px; xs/sm 14/16px are a plus)' },
+  { name: 'endIcon', type: 'string', description: 'Inset icon 10px into the piece at the track\'s end (the inactive one); when the thumb gets too close it moves to just before the thumb, on the active piece, and back. Takes the place of the end stop indicator' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Base color — used for the fill and thumb unless overridden by fillColor/thumbColor' },
-  { name: 'fillColor', type: 'string', description: 'Custom color (hex, rgb(), a CSS var…) for the filled/active track and corner dot — not limited to the 4 M3 roles. Defaults to color' },
+  { name: 'fillColor', type: 'string', description: 'Custom color (hex, rgb(), a CSS var…) for the filled/active track (and the stop indicators and icons on the inactive one) — not limited to the 4 M3 roles. Defaults to color' },
   { name: 'thumbColor', type: 'string', description: 'Custom color (hex, rgb(), a CSS var…) for the thumb (bar or icon) — not limited to the 4 M3 roles. Defaults to color' },
   { name: 'thumbIcon', type: 'string', description: 'Replaces the draggable bar thumb with a Material Symbol icon' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -75,7 +77,7 @@ const sliderProps: PropDef[] = [
 
     <ComponentDemo
       title="Sizes"
-      description="Five track sizes from XS (default) to XL."
+      description="The five M3 size tiers, XS (default) to XL: track 16/24/40/56/96px with corners 8/8/12/16/28px, a 4px handle 44px tall (68px for LG, 108px for XL)."
       :code="`<MSlider v-model=&quot;val&quot; size=&quot;md&quot; />`"
     >
       <div class="w-full space-y-6">
@@ -89,7 +91,7 @@ const sliderProps: PropDef[] = [
 
     <ComponentDemo
       title="Stops"
-      description="Discrete slider with visible stop dots at each step."
+      description="A discrete slider: a tick at each step between the track's end corners (none in the thumb's gap), in the inactive track's color on the active piece and the active color on the inactive one, plus the stop indicator at the end."
       :code="`<MSlider v-model=&quot;val&quot; :step=&quot;10&quot; :stops=&quot;true&quot; />`"
     >
       <div class="w-full space-y-6">
@@ -164,18 +166,20 @@ const sliderProps: PropDef[] = [
 
     <ComponentDemo
       title="With Icon"
-      description="Optional inset icon displayed before the slider. It fades out once the fill reaches it, same as the corner dot."
-      :code="`<MSlider v-model=&quot;val&quot; icon=&quot;volume_up&quot; :show-tooltip=&quot;true&quot; />`"
+      description="Inset icons, as in M3's slider with track icons: icon sits 10px into the active piece at the start, endIcon 10px into the inactive piece at the end. Drag the thumb close to one and it jumps past the thumb to the other piece, recolored, and comes back once there is room. Meant for the medium, large and extra large tiers."
+      :code="`<MSlider v-model=&quot;val&quot; icon=&quot;volume_up&quot; size=&quot;md&quot; />
+<MSlider v-model=&quot;val&quot; icon=&quot;music_note&quot; end-icon=&quot;music_off&quot; size=&quot;lg&quot; />`"
     >
       <div class="w-full space-y-6">
-        <MSlider v-model="iconVal" icon="volume_up" :show-tooltip="true" size="sm" />
-        <MSlider v-model="iconVal" icon="brightness_6" :show-tooltip="true" size="md" color="tertiary" />
+        <MSlider v-model="iconVal" icon="volume_up" :show-tooltip="true" size="md" />
+        <MSlider v-model="endIconVal" icon="music_note" end-icon="music_off" :show-tooltip="true" size="lg" color="tertiary" />
+        <MSlider v-model="endIconVal" icon="brightness_low" end-icon="brightness_high" size="xl" color="secondary" />
       </div>
     </ComponentDemo>
 
     <ComponentDemo
       title="Independent Colors"
-      description="color picks an M3 role and is the shared default for both the fill and the thumb. fillColor and thumbColor override each independently — unlike color, they accept any CSS color (hex, rgb(), a var…), not just the four M3 roles, so you can match an arbitrary brand color. The unfilled track shade is derived automatically from it via color-mix()."
+      description="color picks an M3 role and is the shared default for both the fill and the thumb. fillColor and thumbColor override each independently — unlike color, they accept any CSS color (hex, rgb(), a var…), not just the four M3 roles, so you can match an arbitrary brand color. The unfilled track stays secondary-container, as in M3."
       :code="`<MSlider v-model=&quot;val&quot; color=&quot;tertiary&quot; :show-value=&quot;true&quot; label=&quot;color (M3 role)&quot; />
 <MSlider v-model=&quot;val&quot; fill-color=&quot;#e63946&quot; :show-value=&quot;true&quot; label=&quot;fillColor (hex)&quot; />
 <MSlider v-model=&quot;val&quot; thumb-color=&quot;#4361ee&quot; :show-value=&quot;true&quot; label=&quot;thumbColor (hex)&quot; />

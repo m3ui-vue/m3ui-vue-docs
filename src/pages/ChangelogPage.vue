@@ -84,6 +84,7 @@ const versions: Version[] = [
         'MCard: outlined doesn\'t lift on hover, opaque disabled cards, dragged prop, controls inside a clickable card don\'t click it',
         'MListItem follows the current Compose ListItem (spacing, three-line top alignment, focus ring); toggleable, align, dragged, leading radio',
         'MProgressBar and MCircleProgressBar follow Compose: secondary-container track, stop indicator, track gaps, Compose\'s waves and indeterminate animations; new gap/wave props',
+        'MSlider follows the M3 tier tokens and Compose\'s track (gap, stops, ticks, value indicator); inset icons move past the thumb, new endIcon',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
