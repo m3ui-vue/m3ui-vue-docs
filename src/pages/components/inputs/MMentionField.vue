@@ -65,6 +65,7 @@ const fieldProps: PropDef[] = [
   { name: 'rows / autoGrow / maxRows', type: 'number / boolean / number', default: '3 / true / —', description: 'As on MTextField.' },
   { name: 'debounce', type: 'number', default: '200', description: 'The delay before a search, in ms.' },
   { name: 'variant / leadingIcon / hint / error (boolean | string) / errorLabel / required / disabled', type: '…', description: 'As on MTextField.' },
+  { name: 'tonal / labelPosition / labelAlwaysMinimized / labelAlignment / labelExpandedAlignment', type: '…', description: 'The expressive field options, as on MTextField, passed on to its field(s)' },
   { name: 'rules / validateOn / validateDebounce / name', type: '…', description: 'Validation, as on MTextField (see MForm).' },
 ]
 const fieldEvents: EventDef[] = [

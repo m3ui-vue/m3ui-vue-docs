@@ -40,6 +40,7 @@ const props: PropDef[] = [
   { name: 'preview', type: 'boolean', default: 'true', description: 'Shows the card preview above the fields' },
   { name: 'showName', type: 'boolean', default: 'false', description: 'Adds the "Name on card" field' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style of the fields' },
+  { name: 'tonal / labelPosition / labelAlwaysMinimized / labelAlignment / labelExpandedAlignment', type: '…', description: 'The expressive field options, as on MTextField, passed on to its field(s)' },
   { name: 'autoAdvance', type: 'boolean', default: 'true', description: 'Moves focus to the next field once one is complete and valid' },
   { name: 'errors', type: "Partial<Record<'number' | 'expiry' | 'cvc' | 'name', string>>", description: 'Error messages shown regardless of the built-in checks, e.g. a decline from the server' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables every field' },

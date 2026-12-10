@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MCheckbox, MTextField, MTextFieldGroup } from '@m3ui-vue/m3ui-vue'
+import { MCheckbox, MSegmentedButton, MTextField, MTextFieldGroup } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -35,6 +35,8 @@ const tonalFilled = ref('')
 const lpEmail = ref('')
 const lpSite = ref('')
 const lpMin = ref(false)
+const laName = ref('')
+const laAlign = ref<'start' | 'center' | 'end'>('center')
 const firstName = ref('')
 const lastName = ref('')
 const firstErr = ref(false)
@@ -60,6 +62,8 @@ const textFieldProps: PropDef[] = [
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), as in its Expressive text field samples): 12dp corners all round; filled on surface-container with no indicator line (error-container in error); outlined with an outline-variant border (2dp focused) and its label inside the box. The label stays on-surface-variant when focused" },
   { name: 'labelPosition', type: "'inside' | 'cutout' | 'above'", default: "filled/tonal: 'inside', outlined: 'cutout'", description: "Where the label sits (Compose's TextFieldLabelPosition): inside the box, cut into the outlined border, or above the box, always small, 4dp over it" },
   { name: 'labelAlwaysMinimized', type: 'boolean', default: 'false', description: "Keeps the label small even when the field is empty and unfocused (Compose's isAlwaysMinimized), so the placeholder shows next to it" },
+  { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it's small: floated (inside the box or on the outlined border, where it's centered between the 16dp paddings), always minimized, or above the box (Compose's TextFieldLabelPosition minimizedAlignment / Above(alignment))" },
+  { name: 'labelExpandedAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it rests large in the empty, unfocused box (Compose's expandedAlignment)" },
   { name: 'prefix', type: 'string', default: '—', description: "Text before the value, e.g. www. or $ (Compose's prefix). Shown while the field is focused or has a value (always with the label above or always minimized), fading in. Single-line fields only" },
   { name: 'suffix', type: 'string', default: '—', description: "Text after the value, e.g. .com or kg (Compose's suffix); shown like prefix. Single-line fields only" },
   { name: 'error', type: 'boolean | string', description: 'Puts the field in error state (red border and label). A string is also the message' },
@@ -156,6 +160,29 @@ const densityValue = ref('Ada Lovelace')
           <MTextField v-model="lpSite" label="Website" placeholder="google.com" variant="outlined" :label-always-minimized="lpMin" />
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" label-position="above" />
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" variant="outlined" label-position="above" />
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Label Alignment"
+      description="label-alignment and label-expanded-alignment are Compose's TextFieldLabelPosition minimizedAlignment and expandedAlignment (Above(alignment) for a label above the box): where the label sits while it's small, and while it rests large in the empty field. On the outlined border the label is aligned between the 16dp paddings."
+      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-alignment=&quot;center&quot; label-expanded-alignment=&quot;center&quot; />
+<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; variant=&quot;outlined&quot; label-alignment=&quot;center&quot; />
+<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-position=&quot;above&quot; label-alignment=&quot;center&quot; />`"
+    >
+      <div class="flex w-full max-w-2xl flex-col gap-4">
+        <MSegmentedButton
+          v-model="laAlign"
+          :options="[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }]"
+        />
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <MTextField v-model="laName" label="Name" :label-alignment="laAlign" :label-expanded-alignment="laAlign" />
+          <MTextField v-model="laName" label="Name" variant="outlined" :label-alignment="laAlign" :label-expanded-alignment="laAlign" />
+          <MTextField v-model="laName" label="Name" tonal :label-alignment="laAlign" />
+          <MTextField v-model="laName" label="Name" variant="outlined" leading-icon="person" :label-alignment="laAlign" />
+          <MTextField v-model="laName" label="Name" label-position="above" :label-alignment="laAlign" />
+          <MTextField v-model="laName" label="Name" placeholder="Ada Lovelace" variant="outlined" label-always-minimized :label-alignment="laAlign" />
         </div>
       </div>
     </ComponentDemo>

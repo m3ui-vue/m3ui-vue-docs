@@ -26,6 +26,7 @@ const props: PropDef[] = [
   { name: 'keyboard', type: "'toggle' | 'always' | 'none'", default: "'toggle'", description: 'The symbol keyboard: behind the button at the field\'s end, always open, or none' },
   { name: 'keys', type: 'MathKeyGroup[]', description: 'Your own keyboard pages instead of the built-in ones (exprKeyGroups / texKeyGroups are exported)' },
   { name: 'variant / hint / error / disabled / placeholder', type: '', description: 'As on MTextField; other attributes (inputmode, name…) go to the input' },
+  { name: 'tonal / labelPosition / labelAlwaysMinimized / labelAlignment / labelExpandedAlignment', type: '…', description: 'The expressive field options, as on MTextField, passed on to its field(s)' },
 ]
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'string', description: 'On every change' },

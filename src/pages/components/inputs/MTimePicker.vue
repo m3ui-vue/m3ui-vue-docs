@@ -22,7 +22,10 @@ const timePickerProps: PropDef[] = [
   { name: 'layout', type: "'vertical' | 'horizontal' | 'auto'", default: "'vertical'", description: "With mode modal, the dial's layout (Compose's TimePickerLayoutType): fields over the dial, beside it, or by the viewport's orientation" },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no time is selected — falls back to label, then the current locale's string" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
-  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners and the label inside the box; outlined with an outline-variant border, filled on surface-container with no indicator line" },
+  { name: 'variant', type: "'outlined' | 'filled'", default: "'outlined'", description: "The field's box: outlined, or filled (surface-container-highest with a bottom indicator, as Compose's TextField; with tonal, the tonal filled box on surface-container with no indicator)" },
+  { name: 'labelPosition', type: "'cutout' | 'inside' | 'above'", default: "outlined: 'cutout', filled/tonal: 'inside'", description: "Where the always-small label sits (Compose's TextFieldLabelPosition): cut into the outlined border, inside the box, or above it" },
+  { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label (Compose's minimizedAlignment / Above(alignment))" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -57,6 +60,21 @@ const timePickerProps: PropDef[] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Time (24h)" />
         <MTimePicker v-model="timeVal" label="Time (12h)" :use24h="false" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants & Label Position"
+      description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
+      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; variant=&quot;filled&quot; />
+<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; variant=&quot;filled&quot; tonal />
+<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; label-position=&quot;above&quot; />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MTimePicker v-model="timeVal" label="Filled" variant="filled" />
+        <MTimePicker v-model="timeVal" label="Filled tonal" variant="filled" tonal />
+        <MTimePicker v-model="timeVal" label="Above" label-position="above" />
+        <MTimePicker v-model="timeVal" label="Centered" label-alignment="center" />
       </div>
     </ComponentDemo>
 

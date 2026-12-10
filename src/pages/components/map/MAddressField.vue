@@ -43,6 +43,7 @@ const fieldProps: PropDef[] = [
   { name: 'minLength', type: 'number', default: '3', description: 'Characters needed before searching.' },
   { name: 'label', type: 'string', description: 'The field\'s label; the locale\'s "Address" by default.' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Field style.' },
+  { name: 'tonal / labelPosition / labelAlwaysMinimized / labelAlignment / labelExpandedAlignment', type: '…', description: 'The expressive field options, as on MTextField, passed on to its field(s)' },
   { name: 'leadingIcon', type: 'string', default: "'location_on'", description: 'Material Symbol on the left.' },
   { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'hint / error (boolean | string) / errorLabel / required / disabled', type: '…', description: 'As on MTextField.' },

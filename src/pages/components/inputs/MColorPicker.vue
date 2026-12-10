@@ -21,7 +21,10 @@ const colorPickerProps: PropDef[] = [
   { name: 'recentLimit', type: 'number', default: '7', description: 'How many recent colors to keep' },
   { name: 'eyedropper', type: 'boolean', default: 'true', description: 'Show a button to pick a color from the screen, where the browser supports it (Chrome, Edge)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
-  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners and the label inside the box; outlined with an outline-variant border, filled on surface-container with no indicator line" },
+  { name: 'variant', type: "'outlined' | 'filled'", default: "'outlined'", description: "The field's box: outlined, or filled (surface-container-highest with a bottom indicator, as Compose's TextField; with tonal, the tonal filled box on surface-container with no indicator)" },
+  { name: 'labelPosition', type: "'cutout' | 'inside' | 'above'", default: "outlined: 'cutout', filled/tonal: 'inside'", description: "Where the always-small label sits (Compose's TextFieldLabelPosition): cut into the outlined border, inside the box, or above it" },
+  { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label (Compose's minimizedAlignment / Above(alignment))" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -60,6 +63,21 @@ const colorPickerProps: PropDef[] = [
           />
           <span class="text-body-medium text-on-surface-variant">{{ colorVal }}</span>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants & Label Position"
+      description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
+      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; variant=&quot;filled&quot; />
+<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; variant=&quot;filled&quot; tonal />
+<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; label-position=&quot;above&quot; />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MColorPicker v-model="colorVal" label="Filled" variant="filled" />
+        <MColorPicker v-model="colorVal" label="Filled tonal" variant="filled" tonal />
+        <MColorPicker v-model="colorVal" label="Above" label-position="above" />
+        <MColorPicker v-model="colorVal" label="Centered" label-alignment="center" />
       </div>
     </ComponentDemo>
 

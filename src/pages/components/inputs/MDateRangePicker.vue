@@ -23,7 +23,10 @@ const dateRangeProps: PropDef[] = [
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
-  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners and the label inside the box; outlined with an outline-variant border, filled on surface-container with no indicator line" },
+  { name: 'variant', type: "'outlined' | 'filled'", default: "'outlined'", description: "The field's box: outlined, or filled (surface-container-highest with a bottom indicator, as Compose's TextField; with tonal, the tonal filled box on surface-container with no indicator)" },
+  { name: 'labelPosition', type: "'cutout' | 'inside' | 'above'", default: "outlined: 'cutout', filled/tonal: 'inside'", description: "Where the always-small label sits (Compose's TextFieldLabelPosition): cut into the outlined border, inside the box, or above it" },
+  { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label (Compose's minimizedAlignment / Above(alignment))" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -72,6 +75,21 @@ const dateRangeTypes: TypeDef[] = [
       <p v-if="dateRange.start" class="mt-2 text-body-medium text-on-surface-variant">
         {{ dateRange.start }} — {{ dateRange.end ?? '...' }}
       </p>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants & Label Position"
+      description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
+      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; variant=&quot;filled&quot; />
+<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; variant=&quot;filled&quot; tonal />
+<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; label-position=&quot;above&quot; />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MDateRangePicker v-model="dateRange" label="Filled" variant="filled" />
+        <MDateRangePicker v-model="dateRange" label="Filled tonal" variant="filled" tonal />
+        <MDateRangePicker v-model="dateRange" label="Above" label-position="above" />
+        <MDateRangePicker v-model="dateRange" label="Centered" label-alignment="center" />
+      </div>
     </ComponentDemo>
 
     <ComponentDemo
