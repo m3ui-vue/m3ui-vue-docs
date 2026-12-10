@@ -124,7 +124,7 @@ const splitItems = [
 
     <ComponentDemo
       title="Sizes"
-      description="Five sizes matching MButton."
+      description="Five sizes matching MButton. Hover or press either half and its inner corners open up (M3 Expressive's shape morph, larger on each size); the open arrow becomes a circle."
       :code="`<MSplitButton label=&quot;Send&quot; size=&quot;xs&quot; :items=&quot;items&quot; />
 <MSplitButton label=&quot;Send&quot; size=&quot;sm&quot; :items=&quot;items&quot; />
 <MSplitButton label=&quot;Send&quot; size=&quot;md&quot; :items=&quot;items&quot; />
