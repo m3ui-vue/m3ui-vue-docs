@@ -60,6 +60,17 @@ const selectTypes: TypeDef[] = [
     ],
   },
 ]
+
+// Keyboard of the docked list (select-only combobox: the field keeps the focus)
+const keys: [string, string][] = [
+  ['↓ / ↑ / Enter / Space', 'Opens the list on the selected option (or the first one)'],
+  ['↓ / ↑', 'Moves the active option, skipping disabled ones; the value only changes on Enter'],
+  ['Home / End', 'First / last option'],
+  ['Page Down / Page Up', '10 options down / up'],
+  ['Letters', 'Jumps to the next option starting with what was typed (opens the list when closed)'],
+  ['Enter / Space / Alt + ↑', 'Picks the active option and closes'],
+  ['Escape / Tab', 'Closes without a change'],
+]
 </script>
 
 <template>
@@ -136,6 +147,18 @@ const val = ref('a')`"
         <MSelect v-model="selectVal" :options="selectOptions" label="Modal Outlined" mode="modal" variant="outlined" leading-icon="list" />
       </div>
     </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Keyboard</h3>
+    <div class="overflow-hidden rounded-lg border border-outline-variant">
+      <table class="w-full text-body-medium">
+        <tbody>
+          <tr v-for="[k, what] in keys" :key="k" class="border-b border-outline-variant last:border-0">
+            <td class="w-72 px-4 py-2 font-mono text-label-large">{{ k }}</td>
+            <td class="px-4 py-2 text-on-surface-variant">{{ what }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="selectProps" />
