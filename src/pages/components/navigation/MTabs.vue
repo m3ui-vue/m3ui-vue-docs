@@ -10,17 +10,38 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const tabsProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active tab value (v-model)' },
-  { name: 'tabs', type: '{ value, label, icon?, disabled? }[]', description: 'Tab definitions' },
-  { name: 'variant', type: "'primary' | 'secondary'", default: "'primary'", description: 'Primary: short sliding underline shorter than the tab with a stretch animation. Secondary: full-width underline spanning the entire tab, text-only.' },
+  { name: 'tabs', type: 'TabItem[]', description: 'Tab definitions: { value, label?, ariaLabel?, icon?, disabled?, badge?, badgeDot?, id?, panelId? }. An icon-only tab has no label and requires ariaLabel (its accessible name, also shown as a tooltip). badge puts a number on the label (on the icon of an icon-only tab), badgeDot a dot. id is the tab element\'s id (generated otherwise), for a panel\'s aria-labelledby; panelId is set as aria-controls.' },
+  { name: 'variant', type: "'primary' | 'secondary'", default: "'primary'", description: "Primary (Compose's PrimaryTabRow): a short indicator as wide as the tab's content (at least 24px), centered, with a stretch animation. Secondary (SecondaryTabRow): an indicator as wide as the whole tab." },
   { name: 'iconPosition', type: "'top' | 'leading'", default: "'top' (primary), 'leading' (secondary)", description: "Where a tab's icon goes: top, stacked above the label in a 64px tab (Compose's Tab), or leading, beside the label in a 48px tab (Compose's LeadingIconTab)" },
-  { name: 'scrollable', type: 'boolean', default: 'false', description: "M3's Fixed vs Scrollable TabRow: false (default) evenly distributes tabs with no scroll (use for 2-5 tabs), true keeps each tab at its natural width and scrolls horizontally on overflow, keeping the active tab in view (centered on mount and smoothly on every change; use for many tabs)" },
+  { name: 'scrollable', type: 'boolean', default: 'false', description: "M3's Fixed vs Scrollable TabRow: false (default) evenly distributes tabs with no scroll (use for 2-5 tabs), true keeps each tab at its natural width (at least 90px) and scrolls horizontally on overflow, keeping the active tab in view (centered on mount and smoothly on every change; use for many tabs)" },
+  { name: 'edgePadding', type: 'number', default: '52', description: "Space in px before the first and after the last tab of a scrollable row (Compose's ScrollableTabRow edgePadding, 52dp)" },
+  { name: 'divider', type: 'boolean', default: 'true', description: "The 1px outline-variant divider under the row (Compose's divider)" },
 ]
 
 const activeTab = ref<string | number>('home')
 const fancyTab = ref<string | number>('all')
 
 const tabsSlots: SlotDef[] = [
-  { name: 'indicator', scope: '{ index: number, tab: Tab }', description: "A custom indicator instead of the bar, as Compose TabRow's indicator with tabIndicatorOffset: drawn over the row in a box covering the selected tab's full width and height, moving on the same springs" },
+  { name: 'indicator', scope: '{ index: number, tab: TabItem }', description: "A custom indicator instead of the bar, as Compose TabRow's indicator with tabIndicatorOffset: drawn over the row in a box covering the selected tab's full width and height, moving on the same springs" },
+  { name: 'tab', scope: '{ tab: TabItem, index: number, selected: boolean }', description: "Custom content for each tab instead of its icon and label (Compose's FancyTab sample). The tab keeps its click, keys, state layer and ripple." },
+]
+const iconTab = ref<string | number>('favorites')
+const badgeTab = ref<string | number>('chats')
+const customTab = ref<string | number>('tab1')
+const iconTabsDemo = [
+  { value: 'favorites', icon: 'favorite', ariaLabel: 'Favorites' },
+  { value: 'history', icon: 'history', ariaLabel: 'History' },
+  { value: 'downloads', icon: 'download', ariaLabel: 'Downloads', badgeDot: true },
+]
+const badgeTabsDemo = [
+  { value: 'chats', label: 'Chats', badge: 3 },
+  { value: 'calls', label: 'Calls', badgeDot: true },
+  { value: 'status', label: 'Status' },
+]
+const panelTabsDemo = [
+  { value: 'tab1', label: 'Overview', id: 'demo-tab-overview', panelId: 'demo-panel-overview' },
+  { value: 'tab2', label: 'Features', id: 'demo-tab-features', panelId: 'demo-panel-features' },
+  { value: 'tab3', label: 'Pricing', id: 'demo-tab-pricing', panelId: 'demo-panel-pricing' },
 ]
 const secondaryTab = ref<string | number>('all')
 const leadingTab = ref<string | number>('flights')
@@ -81,7 +102,7 @@ const manyTabsDemo = [
 
     <ComponentDemo
       title="Primary Tabs"
-      description="Underline indicator shorter than the tab, with a stretch animation when switching. Icons and text pushed up from the indicator."
+      description="An indicator as wide as the tab's content, with a stretch animation when switching. Tabs with an icon and a label are 64px tall, the label lifted toward the indicator. The row is a WAI-ARIA tablist: Tab focuses the active tab, the arrow keys, Home and End move between tabs, Enter or Space picks one."
       :code="`<MTabs
   v-model=&quot;active&quot;
   :tabs=&quot;[
@@ -120,7 +141,7 @@ const manyTabsDemo = [
 
     <ComponentDemo
       title="Secondary Tabs"
-      description="Full-width underline indicator spanning the entire tab. Text-only, simpler style. No icons."
+      description="Full-width underline indicator spanning the entire tab, for secondary navigation inside a content area. A disabled tab (Archived) can't be picked or focused."
       :code="`<MTabs
   v-model=&quot;active&quot;
   variant=&quot;secondary&quot;
@@ -173,7 +194,7 @@ const manyTabsDemo = [
 
     <ComponentDemo
       title="Many Tabs (Scrollable)"
-      description="Pass scrollable to opt into M3's ScrollableTabRow instead: tabs keep their natural width and scroll horizontally when there are too many to fit."
+      description="Pass scrollable to opt into M3's ScrollableTabRow instead: tabs keep their natural width (at least 90px) and scroll horizontally when there are too many to fit, with 52px before the first tab and after the last (edgePadding)."
       :code="`<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable />`"
     >
       <div class="w-full max-w-md">
@@ -195,6 +216,90 @@ const manyTabsDemo = [
           <div class="m-[5px] h-[calc(100%-10px)] rounded-[5px] border-2 border-primary" />
         </template>
       </MTabs>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Icon-only Tabs"
+      description="Compose's PrimaryIconTabs / SecondaryIconTabs: leave out the label and give each tab an ariaLabel, its accessible name, also shown as a tooltip on hover or focus. Icon-only tabs are 48px tall."
+      :code="`<MTabs
+  v-model=&quot;active&quot;
+  :tabs=&quot;[
+    { value: 'favorites', icon: 'favorite', ariaLabel: 'Favorites' },
+    { value: 'history', icon: 'history', ariaLabel: 'History' },
+    { value: 'downloads', icon: 'download', ariaLabel: 'Downloads', badgeDot: true },
+  ]&quot;
+/>`"
+      :script="`const active = ref('favorites')`"
+    >
+      <div class="flex w-full max-w-md flex-col gap-6">
+        <MTabs v-model="iconTab" :tabs="iconTabsDemo" />
+        <MTabs v-model="iconTab" variant="secondary" :tabs="iconTabsDemo" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Badges"
+      description="badge shows a number on a tab's label (as Compose's sample, a BadgedBox around the text), badgeDot a small dot; on an icon-only tab the badge sits on the icon."
+      :code="`<MTabs
+  v-model=&quot;active&quot;
+  :tabs=&quot;[
+    { value: 'chats', label: 'Chats', badge: 3 },
+    { value: 'calls', label: 'Calls', badgeDot: true },
+    { value: 'status', label: 'Status' },
+  ]&quot;
+/>`"
+      :script="`const active = ref('chats')`"
+    >
+      <div class="w-full max-w-md">
+        <MTabs v-model="badgeTab" :tabs="badgeTabsDemo" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tabs with panels"
+      description="Give each tab an id and a panelId: the tab gets aria-controls, and each panel role=&quot;tabpanel&quot; with aria-labelledby pointing back at its tab."
+      :code="`<MTabs v-model=&quot;tab&quot; :tabs=&quot;[
+  { value: 'tab1', label: 'Overview', id: 'tab-overview', panelId: 'panel-overview' },
+  { value: 'tab2', label: 'Features', id: 'tab-features', panelId: 'panel-features' },
+]&quot; />
+<div id=&quot;panel-overview&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-overview&quot; v-show=&quot;tab === 'tab1'&quot;>…</div>
+<div id=&quot;panel-features&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-features&quot; v-show=&quot;tab === 'tab2'&quot;>…</div>`"
+    >
+      <div class="w-full max-w-md">
+        <MTabs v-model="customTab" :tabs="panelTabsDemo" />
+        <div
+          v-for="t in panelTabsDemo"
+          v-show="customTab === t.value"
+          :id="t.panelId"
+          :key="t.value"
+          role="tabpanel"
+          :aria-labelledby="t.id"
+          tabindex="0"
+          class="p-4 text-body-medium text-on-surface-variant"
+        >
+          {{ t.label }} panel
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Custom tab content"
+      description="The #tab slot replaces each tab's icon and label, as Compose's FancyTab sample (a 10px square above the label, primary when selected)."
+      :code="`<MTabs v-model=&quot;tab&quot; :tabs=&quot;tabs&quot;>
+  <template #tab=&quot;{ tab, selected }&quot;>
+    <span class=&quot;size-2.5&quot; :class=&quot;selected ? 'bg-primary' : 'bg-on-surface-variant'&quot; />
+    <span>{{ tab.label }}</span>
+  </template>
+</MTabs>`"
+    >
+      <div class="w-full max-w-md">
+        <MTabs v-model="fancyTab" :tabs="secondaryTabsDemo">
+          <template #tab="{ tab, selected }">
+            <span class="size-2.5" :class="selected ? 'bg-primary' : 'bg-on-surface-variant'" />
+            <span>{{ tab.label }}</span>
+          </template>
+        </MTabs>
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

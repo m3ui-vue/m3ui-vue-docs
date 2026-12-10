@@ -56,6 +56,7 @@ const versions: Version[] = [
         'MCarousel sublabel on items; dragging no longer selects the labels',
         'MDivider thickness, color and a wavy variant',
         'MDialog scroll dividers (dividers prop), full-screen header color on scroll, AlertDialog color props',
+        'MTabs icon-only tabs, badges, tablist keyboard, #tab slot, divider / edgePadding; content-wide primary indicator',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
