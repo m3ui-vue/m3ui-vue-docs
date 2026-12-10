@@ -60,6 +60,7 @@ const textFieldProps: PropDef[] = [
   { name: 'maxRows', type: 'number', description: 'With autoGrow, the most rows it grows to before scrolling. Unset grows without limit' },
   { name: 'autocomplete', type: 'string', description: 'Passed through to the native autocomplete attribute' },
   { name: 'leadingIcon', type: 'string', description: 'Material Symbol shown before the input' },
+  { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button when the field has a value' },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'debounce', type: 'number', default: '0', description: 'Delay (ms) before firing the @debounced event. v-model always updates immediately' },
@@ -104,14 +105,14 @@ const densityValue = ref('Ada Lovelace')
       description="tonal gives filled and outlined fields M3 Expressive's look (Compose's roundedShape and tonalColors(), the Expressive samples of Google's M3 catalog): rounded 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box. Focus doesn't turn them primary: only the caret, and the outlined border's width."
       :code="`<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; tonal />
 <MTextField v-model=&quot;name&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
-<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; clearable tonal />
+<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; leading-icon-filled clearable tonal />
 <MTextField v-model=&quot;user&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; tonal />`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTextField v-model="tonalFilled" label="Label" tonal />
         <MTextField v-model="tonalOutlined" label="Label" variant="outlined" tonal />
-        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" clearable tonal />
-        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" clearable variant="outlined" tonal />
+        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" leading-icon-filled clearable tonal />
+        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" leading-icon-filled clearable variant="outlined" tonal />
         <MTextField v-model="tonalError" label="Username" error="Text input too long" tonal />
         <MTextField v-model="tonalError" label="Username" error="Text input too long" variant="outlined" tonal />
         <MTextField model-value="Disabled" label="Label" disabled tonal />

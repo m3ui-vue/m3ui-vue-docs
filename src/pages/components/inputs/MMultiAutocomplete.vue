@@ -50,6 +50,7 @@ const multiAutocompleteProps: PropDef[] = [
   { name: 'required', type: 'boolean', default: 'false', description: 'Marks as required — adds a red asterisk; inside an MForm or with rules, also validates it' },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear-all button' },
   { name: 'leadingIcon', type: 'string', description: 'Material Symbol icon name' },
+  { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'maxChips', type: 'number', default: '3', description: 'Max visible chips before "+N"' },
   { name: 'noResultsText', type: 'string', default: "'No results'", description: 'Text when no options match' },

@@ -44,6 +44,7 @@ const fieldProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'The field\'s label; the locale\'s "Address" by default.' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Field style.' },
   { name: 'leadingIcon', type: 'string', default: "'location_on'", description: 'Material Symbol on the left.' },
+  { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'hint / error (boolean | string) / errorLabel / required / disabled', type: '…', description: 'As on MTextField.' },
   { name: 'rules / validateOn / validateDebounce / name', type: '…', description: 'Validation, as on MTextField (see MForm). On MAddressField they check the picked place, so required needs a place picked.' },
 ]

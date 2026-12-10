@@ -62,6 +62,7 @@ const multiSelectProps: PropDef[] = [
   { name: 'hint', type: 'string', description: 'Hint text below the field' },
   { name: 'required', type: 'boolean', default: 'false', description: 'Marks as required — adds a red asterisk; inside an MForm or with rules, also validates it' },
   { name: 'leadingIcon', type: 'string', description: 'Material Symbol shown before the trigger' },
+  { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'searchable', type: 'boolean', default: 'true', description: 'Show search in dropdown' },
   { name: 'maxChips', type: 'number', default: '3', description: 'Max visible chips before "+N"' },

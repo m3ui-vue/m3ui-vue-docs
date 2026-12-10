@@ -48,6 +48,7 @@ const selectProps: PropDef[] = [
   { name: 'hint', type: 'string', description: 'Hint text below the field' },
   { name: 'required', type: 'boolean', default: 'false', description: 'Marks as required — adds a red asterisk; inside an MForm or with rules, also validates it' },
   { name: 'leadingIcon', type: 'string', description: 'Material Symbol shown before the trigger' },
+  { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button to reset the selection' },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'noResultsText', type: 'string', description: "Text shown when options is empty — defaults to the current locale's string" },
