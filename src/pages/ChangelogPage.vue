@@ -32,6 +32,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'MButtonGroup: selected buttons show their icon filled (or checkedIcon) instead of a check; checkmark prop for the old look',
         'Expressive menu groups: corners by position (16dp outer, 8dp inner), 2dp apart, morph to 8dp off the pointer',
         'Expressive menus: plain items inset 4dp with 4dp corners; selectable items use labelLarge',
         'Plain menu items: 48dp tall, 12dp sides, labelLarge and 24dp icons, as Compose\'s DropdownMenuItem',

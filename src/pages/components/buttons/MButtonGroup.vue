@@ -19,6 +19,7 @@ const buttonGroupProps: PropDef[] = [
   { name: 'selectionRequired', type: 'boolean', default: 'false', description: 'At least one must be selected' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Selected button color' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
+  { name: 'checkmark', type: 'boolean', default: 'false', description: "A ✓ in place of a selected button's icon, as the older segmented buttons did. Off by default: like Compose's ToggleButtons, a selected button shows its checkedIcon, or its icon filled" },
 ]
 
 const buttonGroupEvents = [
@@ -32,6 +33,7 @@ const buttonGroupTypes: TypeDef[] = [
       { name: 'value', type: 'T', required: true, description: 'Any type — deep equality via JSON.stringify' },
       { name: 'label', type: 'string', description: 'Button text' },
       { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
+      { name: 'checkedIcon', type: 'string', description: 'Icon while selected (default: icon, filled)' },
       { name: 'disabled', type: 'boolean', description: 'Disables the option' },
     ],
   },
