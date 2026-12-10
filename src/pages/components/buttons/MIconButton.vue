@@ -21,7 +21,8 @@ const iconButtonProps: PropDef[] = [
   { name: 'contentColor', type: 'string', description: 'Icon color over what the variant and color give: an M3 role (on-surface…) or any CSS color (#000 on a white filled button). Disabled buttons and toggles keep their own' },
   { name: 'shape', type: "'rounded' | 'squared'", default: "'rounded'", description: 'Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | number", default: "'sm'", description: "M3's 5-tier icon button sizing (xs:32, sm:40, md:56, lg:96, xl:136), or a custom pixel value" },
-  { name: 'width', type: "'narrow' | 'default' | 'wide'", default: "'default'", description: 'M3 Expressive width option: narrow and wide keep the height and change only the width (sm: 32 / 40 / 52px). Ignored with a numeric size' },
+  { name: 'width', type: "'narrow' | 'default' | 'uniform' | 'wide'", default: "'default'", description: "M3 Expressive width option: narrow and wide keep the height and change only the width (sm: 32 / 40 / 52px). 'uniform' (Compose's name) is the same as 'default'. Ignored with a numeric size" },
+  { name: 'vibrant', type: 'boolean', default: 'false', description: "The spec's vibrant colors (Compose's outlinedIconButtonVibrantBorder): an outlined button's border becomes outline-variant instead of following the icon color. The icon colors are already the spec's either way" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
@@ -108,6 +109,21 @@ const iconButtonEvents: EventDef[] = [
         <MIconButton icon="settings" label="Squared" shape="squared" variant="tonal" />
         <MIconButton icon="settings" label="Rounded" shape="rounded" variant="outlined" />
         <MIconButton icon="settings" label="Squared" shape="squared" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vibrant outline"
+      description="By default an outlined icon button's border follows its icon color, like Compose's outlinedIconButtonBorder. vibrant switches to the spec's outline-variant border (outlinedIconButtonVibrantBorder), lighter next to the icon."
+      :code="`<MIconButton icon=&quot;bookmark&quot; variant=&quot;outlined&quot; />
+<MIconButton icon=&quot;bookmark&quot; variant=&quot;outlined&quot; vibrant />
+<MIconButton icon=&quot;bookmark&quot; variant=&quot;outlined&quot; vibrant disabled />`"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <MIconButton icon="bookmark" label="Default outline" variant="outlined" />
+        <MIconButton icon="bookmark" label="Vibrant outline" variant="outlined" vibrant />
+        <MIconButton icon="bookmark" label="Vibrant outline" variant="outlined" size="md" vibrant />
+        <MIconButton icon="bookmark" label="Vibrant outline, disabled" variant="outlined" vibrant disabled />
       </div>
     </ComponentDemo>
 
