@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MColorPickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MColorPickerModal, MAlert } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -33,6 +33,9 @@ const colorPickerModalEvents: EventDef[] = [
 <template>
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MColorPickerModal</h1>
+    <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
+      MColorPickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MColorPicker</code> with <code class="font-mono">mode="modal"</code> instead.
+    </MAlert>
     <p class="mb-8 text-body-large text-on-surface-variant">
       The same picker as MColorPicker in a dialog (built on MDialog): saturation/brightness area, hue slider,
       eyedropper, HEX/RGB/HSL fields, recent colors and preset swatches. The color only applies on confirm; the

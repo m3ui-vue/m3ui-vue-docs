@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MTimePickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MTimePickerModal, MAlert } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -43,6 +43,9 @@ const timePickerModalEvents: EventDef[] = [
 <template>
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MTimePickerModal</h1>
+    <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
+      MTimePickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MTimePicker</code> with <code class="font-mono">mode="modal"</code>, or <code class="font-mono">MTimePickerInline</code> inside an <code class="font-mono">MDialog</code> instead.
+    </MAlert>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A modal, centered time picker with a clock dial (or, with <code>mode="scroll"</code>, M3 Expressive's scroll
       wheels from MTimeScroll) and a keyboard input mode. Supports AM/PM toggle and 24h

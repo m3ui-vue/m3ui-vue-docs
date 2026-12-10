@@ -103,6 +103,7 @@ const versions: Version[] = [
         'MSideSheet closes with a swipe anywhere on the sheet (touch / pen)',
         'MSwitch thumb at Compose\'s centers, icon 16px when pressed, no shadow',
         'MNavigationRail modal panel closes without waiting for the labels',
+        'Deprecated: MDatePickerModal, MDateRangePickerModal, MTimePickerModal, MColorPickerModal (use the field pickers\' mode="modal" or the *Inline pickers in an MDialog)',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

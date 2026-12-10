@@ -48,8 +48,17 @@ export const iconMap: Record<string, string> = {
 export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useToast', 'useConfirm', 'useUndo', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'haptics', 'useDebounce', 'useAutoGrow', 'useSpring', 'useScrollReveal', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan', 'useMathExpr']
 export const directiveNames = ['v-ripple', 'v-state-layer', 'v-tooltip', 'v-focus-ring', 'v-scroll-elevation', 'v-long-press', 'v-swipe', 'v-click-outside', 'v-skeleton', 'v-sparkle', 'v-reveal']
 
+// Deprecated public components: still documented, flagged in the drawer (and on their page)
+export const deprecatedNames = new Set(['MDatePickerModal', 'MDateRangePickerModal', 'MTimePickerModal', 'MColorPickerModal'])
+
 function pages(base: string, names: string[]): DrawerItem[] {
-  return names.map(n => ({ value: `${base}/${n.toLowerCase()}`, label: n, icon: iconMap[n] ?? 'code', to: `${base}/${n.toLowerCase()}` }))
+  return names.map(n => ({
+    value: `${base}/${n.toLowerCase()}`,
+    label: n,
+    icon: iconMap[n] ?? 'code',
+    to: `${base}/${n.toLowerCase()}`,
+    ...(deprecatedNames.has(n) ? { labelClass: 'line-through opacity-70' } : {}),
+  }))
 }
 
 // One page per component: src/pages/components/<section>/<Component>.vue, routed at

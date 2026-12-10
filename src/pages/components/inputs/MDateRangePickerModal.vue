@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MButton, MDateRangePickerModal } from '@m3ui-vue/m3ui-vue'
+import { MButton, MDateRangePickerModal, MAlert } from '@m3ui-vue/m3ui-vue'
 import type { DateRange } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -38,6 +38,9 @@ const dateRangePickerModalEvents: EventDef[] = [
 <template>
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerModal</h1>
+    <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
+      MDateRangePickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MDateRangePicker</code> with <code class="font-mono">mode="modal"</code>, or <code class="font-mono">MDateRangePickerInline</code> inside an <code class="font-mono">MDialog</code> instead.
+    </MAlert>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A modal, centered date range picker, Compose's DateRangePicker in a dialog: the month grid with the range
       highlighted or, with the header's toggle, the two dates typed, then Cancel / OK. Its insides are the same as
