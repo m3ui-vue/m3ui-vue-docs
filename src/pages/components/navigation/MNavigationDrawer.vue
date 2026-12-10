@@ -33,10 +33,12 @@ const drawerSlots: SlotDef[] = [
   { name: '#toggle', description: 'Collapse/expand toggle button area (inline variant only). Renders inside a 72px centered container with a bottom border that aligns with MTopAppBar (64px height). The icon stays anchored in the same position during collapse/expand transitions.' },
   { name: '#header', description: 'Custom header content (e.g. profile card, logo). Fully generic, no positioning constraints applied — overrides the title prop. Scope: { insetTop }, the status bar height to keep clear of with headerBleed (else 0px)' },
   { name: '#default', description: 'Free content rendered at the end of the scrollable area, after all sections. Use for footers, logout buttons, or any custom content.' },
+  { name: '#footer', description: "Content pinned under the scrollable area (it doesn't scroll with the items): a sign-out button, an account row, a version line" },
 ]
 
 const drawerEvents = [
   { name: 'select', payload: 'string | number', description: 'Fires when an item is clicked — use to track the selected item' },
+  { name: 'update:selected', payload: 'string | number', description: "The clicked item's value, for v-model:selected" },
   { name: 'update:modelValue', payload: 'boolean', description: 'Open/closed state for v-model' },
 ]
 
@@ -47,9 +49,10 @@ const drawerTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique item identifier' },
       { name: 'label', type: 'string', required: true, description: 'Item label' },
       { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
-      { name: 'badge', type: 'string | number', description: 'Badge text/count shown on the right' },
+      { name: 'selectedIcon', type: 'string', description: "Icon shown instead of icon while the item is selected (Compose's samples swap to a filled icon)" },
+      { name: 'badge', type: 'string | number', description: "Badge text/count shown at the end, in the label's color" },
       { name: 'disabled', type: 'boolean', description: 'Disables the item' },
-      { name: 'to', type: 'string | Record<string, any>', description: 'Vue Router destination — renders as RouterLink instead of button' },
+      { name: 'to', type: 'string | Record<string, any>', description: 'Destination: a RouterLink when the app uses vue-router, else a plain link for a string URL (instead of a button). The selected item gets aria-current="page"' },
       { name: 'children', type: 'DrawerItem[]', description: 'Nested sub-items (recursive, unlimited depth)' },
       { name: 'iconSize', type: 'number', description: 'Override icon size (px) for this item' },
       { name: 'labelClass', type: 'string', description: "Override label CSS class (e.g. 'text-label-large')" },
@@ -77,7 +80,7 @@ const drawerSections: DrawerSection[] = [
   {
     title: 'Mail',
     items: [
-      { value: 'inbox', label: 'Inbox', icon: 'inbox', badge: '12' },
+      { value: 'inbox', label: 'Inbox', icon: 'inbox', selectedIcon: 'move_to_inbox', badge: '12' },
       { value: 'sent', label: 'Sent', icon: 'send' },
       { value: 'drafts', label: 'Drafts', icon: 'drafts', badge: '3' },
     ],
@@ -232,22 +235,25 @@ const customWidthSelected = ref<string | number>('w-home')
 
     <ComponentDemo
       title="Modal Drawer"
-      description="Slide-out drawer with grouped items and badges. Swipe it toward its edge to close it (past half its width, or with a quick flick), as in Compose's ModalNavigationDrawer."
+      description="Slide-out drawer with grouped items and badges. Swipe it toward its edge to close it (past half its width, or with a quick flick), as in Compose's ModalNavigationDrawer. An item's selectedIcon replaces its icon while it's selected (Inbox here), and the #footer slot stays pinned under the scrolling list."
       :code="`<MButton @click=&quot;open = true&quot;>Open Drawer</MButton>
 <MNavigationDrawer
   v-model=&quot;open&quot;
+  v-model:selected=&quot;selected&quot;
   :sections=&quot;sections&quot;
-  :selected=&quot;selected&quot;
   title=&quot;My App&quot;
-  @select=&quot;selected = $event&quot;
-/>`"
+>
+  <template #footer>
+    <MButton variant=&quot;text&quot; icon=&quot;logout&quot; class=&quot;m-3&quot;>Sign out</MButton>
+  </template>
+</MNavigationDrawer>`"
       :script="`const open = ref(false)
 const selected = ref('inbox')
 const sections = [
   {
     title: 'Mail',
     items: [
-      { value: 'inbox', label: 'Inbox', icon: 'inbox', badge: '12' },
+      { value: 'inbox', label: 'Inbox', icon: 'inbox', selectedIcon: 'move_to_inbox', badge: '12' },
       { value: 'sent', label: 'Sent', icon: 'send' },
       { value: 'drafts', label: 'Drafts', icon: 'drafts', badge: '3' },
     ],
@@ -267,11 +273,14 @@ const sections = [
       </div>
       <MNavigationDrawer
         v-model="drawerOpen"
+        v-model:selected="drawerSelected"
         :sections="drawerSections"
-        :selected="drawerSelected"
         title="My App"
-        @select="drawerSelected = $event"
-      />
+      >
+        <template #footer>
+          <MButton variant="text" icon="logout" class="m-3">Sign out</MButton>
+        </template>
+      </MNavigationDrawer>
     </ComponentDemo>
 
     <ComponentDemo
