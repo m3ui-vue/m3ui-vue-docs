@@ -6,12 +6,16 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
+import type { EventDef } from '@/components/EventsTable.vue'
+import { ref } from 'vue'
 
 const cardProps: PropDef[] = [
   { name: 'variant', type: "'elevated' | 'filled' | 'outlined'", default: "'elevated'", description: 'Card surface style' },
   { name: 'elevated', type: 'boolean', default: 'false', description: "Shortcut that forces the elevated variant regardless of variant — true is equivalent to variant='elevated'" },
-  { name: 'clickable', type: 'boolean', default: 'false', description: 'Makes the card an interactive element — hover/press elevation (varies by variant per M3), a focus ring/border on keyboard focus, and reachable/activatable via Tab + Enter/Space, not just mouse' },
-  { name: 'disabled', type: 'boolean', default: 'false', description: 'Disabled visual state (own per-variant color, not just a dimmed one) and, when combined with clickable, blocks interaction entirely' },
+  { name: 'clickable', type: 'boolean', default: 'false', description: 'Makes the card an interactive element — hover/press elevation (varies by variant per M3), a focus ring/border on keyboard focus, and reachable/activatable via Tab + Enter/Space, not just mouse. Controls inside it (buttons, links, fields, data-card-action) keep their own clicks' },
+  { name: 'disabled', type: 'boolean', default: 'false', description: 'Disabled visual state (own per-variant color, not just a dimmed one, and content at 38%) and, when combined with clickable, blocks interaction entirely' },
+  { name: 'dragged', type: 'boolean', default: 'false', description: "Dragged state (M3 DraggedContainerElevation: elevated Level 4, filled/outlined Level 3, plus the 16% dragged state layer). Set it while your drag code moves the card, e.g. from MDragDropList's dragging" },
   { name: 'image', type: 'string', description: 'URL for a full-bleed header image' },
   { name: 'imageAlt', type: 'string', description: 'Alt text for the header image' },
   { name: 'imageHeight', type: 'string', default: "'h-48'", description: 'Tailwind height class for the image' },
@@ -25,6 +29,13 @@ const cardSlots: SlotDef[] = [
   { name: '#media', description: 'Custom media content (alternative to the image prop)' },
   { name: '#actions', description: 'Bottom action buttons (flex row, right-aligned)' },
 ]
+
+const cardEvents: EventDef[] = [
+  { name: 'click', payload: 'MouseEvent', description: 'A click on the card. On a clickable card, clicks on a control inside it (a button, link, field, or anything marked data-card-action) don\'t count: that control handles its own, as in Compose' },
+]
+
+const draggedCard = ref(false)
+const lastAction = ref('none')
 </script>
 
 <template>
@@ -62,7 +73,7 @@ const cardSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Clickable"
-      description="Cards with hover/press elevation (varies by variant, per M3 — elevated reaches a higher elevation than filled/outlined) plus an M3 state layer (8% hover, 10% on keyboard focus and press), same as MButton/MListItem. Also Tab-focusable and activatable with Enter/Space, with a focus ring (or border color, for outlined) on keyboard focus — try tabbing to one instead of clicking."
+      description="Cards with hover/press elevation (varies by variant, per M3 Compose: elevated lifts to Level 2 on hover, filled to Level 1, outlined stays flat) plus an M3 state layer (8% hover, 10% on keyboard focus and press), same as MButton/MListItem. Also Tab-focusable and activatable with Enter/Space, with a focus ring (or border color, for outlined) on keyboard focus — try tabbing to one instead of clicking."
       :code="`<template>
   <MCard :clickable=&quot;true&quot; class=&quot;p-6&quot;>
     Click me — I have hover feedback
@@ -76,14 +87,56 @@ const cardSlots: SlotDef[] = [
         </MCard>
         <MCard :clickable="true" variant="outlined" class="p-6">
           <h3 class="text-title-medium font-medium">Clickable outlined</h3>
-          <p class="mt-1 text-body-medium text-on-surface-variant">Hover/press to see the shadow + state layer appear</p>
+          <p class="mt-1 text-body-medium text-on-surface-variant">No shadow on hover (M3), only the state layer</p>
         </MCard>
       </div>
     </ComponentDemo>
 
     <ComponentDemo
+      title="Clickable with actions inside"
+      description="A whole card that opens something, with its own buttons. Pressing or clicking a button (or a link, a field, or anything marked data-card-action) doesn't press or click the card; Enter on a focused button activates the button, not the card."
+      :code="`<template>
+  <MCard clickable title=&quot;Mountain cabin&quot; subtitle=&quot;2 guests · 1 bedroom&quot; @click=&quot;open&quot;>
+    <template #actions>
+      <MButton variant=&quot;text&quot; @click=&quot;share&quot;>Share</MButton>
+      <MButton variant=&quot;tonal&quot; @click=&quot;book&quot;>Book</MButton>
+    </template>
+  </MCard>
+</template>`"
+    >
+      <div class="flex w-full flex-col gap-3">
+        <MCard clickable title="Mountain cabin" subtitle="2 guests · 1 bedroom" class="w-72" @click="lastAction = 'Card opened'">
+          <template #actions>
+            <MButton variant="text" @click="lastAction = 'Shared'">Share</MButton>
+            <MButton variant="tonal" @click="lastAction = 'Booked'">Book</MButton>
+          </template>
+        </MCard>
+        <p class="text-body-medium text-on-surface-variant">Last action: {{ lastAction }}</p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Dragged"
+      description="The M3 dragged state: elevated lifts to Level 4, filled and outlined to Level 3, with the 16% dragged state layer. MCard doesn't drag by itself: set dragged from your drag code (e.g. MDragDropList's dragging slot value)."
+      :code="`<template>
+  <MCard variant=&quot;elevated&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Elevated</MCard>
+  <MCard variant=&quot;filled&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Filled</MCard>
+  <MCard variant=&quot;outlined&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Outlined</MCard>
+</template>`"
+    >
+      <div class="flex w-full flex-col gap-4">
+        <MButton variant="tonal" class="self-start" @click="draggedCard = !draggedCard">{{ draggedCard ? 'Drop' : 'Lift' }}</MButton>
+        <div class="grid w-full gap-4 sm:grid-cols-3">
+          <MCard variant="elevated" :dragged="draggedCard" class="p-6">Elevated</MCard>
+          <MCard variant="filled" :dragged="draggedCard" class="p-6">Filled</MCard>
+          <MCard variant="outlined" :dragged="draggedCard" class="p-6">Outlined</MCard>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Disabled"
-      description="The disabled prop uses each variant's own M3 disabled color (elevated swaps to plain surface, filled to surface-variant, both at 38% opacity) — not just a dimmed version of the resting one — and, combined with clickable, blocks all interaction (mouse, keyboard focus, and the hover/press state layer)."
+      description="The disabled prop uses each variant's own M3 disabled color, opaque as in Compose (elevated swaps to plain surface and keeps its Level 1 shadow, filled to surface-variant at 38% over its own container, outlined dims only its border), with the content at 38% — and, combined with clickable, blocks all interaction (mouse, keyboard focus, and the hover/press state layer)."
       :code="`<template>
   <MCard variant=&quot;elevated&quot; disabled class=&quot;p-6&quot;>Disabled elevated</MCard>
   <MCard variant=&quot;filled&quot; disabled class=&quot;p-6&quot;>Disabled filled</MCard>
@@ -96,19 +149,19 @@ const cardSlots: SlotDef[] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard variant="elevated" disabled class="p-6">
           <h3 class="text-title-medium font-medium">Disabled elevated</h3>
-          <p class="mt-1 text-body-medium text-on-surface-variant">Swaps to plain surface at 38%</p>
+          <p class="mt-1 text-body-medium">Plain surface, keeps its Level 1 shadow</p>
         </MCard>
         <MCard variant="filled" disabled class="p-6">
           <h3 class="text-title-medium font-medium">Disabled filled</h3>
-          <p class="mt-1 text-body-medium text-on-surface-variant">Swaps to surface-variant at 38%</p>
+          <p class="mt-1 text-body-medium">Surface-variant at 38% over its container</p>
         </MCard>
         <MCard variant="outlined" disabled class="p-6">
           <h3 class="text-title-medium font-medium">Disabled outlined</h3>
-          <p class="mt-1 text-body-medium text-on-surface-variant">Background stays put, only the border dims (12%)</p>
+          <p class="mt-1 text-body-medium">Background stays put, only the border dims (12%)</p>
         </MCard>
         <MCard variant="elevated" :clickable="true" disabled class="p-6">
           <h3 class="text-title-medium font-medium">Disabled + clickable</h3>
-          <p class="mt-1 text-body-medium text-on-surface-variant">No hover, press, or keyboard focus at all</p>
+          <p class="mt-1 text-body-medium">No hover, press, or keyboard focus at all</p>
         </MCard>
       </div>
     </ComponentDemo>
@@ -311,6 +364,9 @@ const cardSlots: SlotDef[] = [
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
     <SlotsTable :slots="cardSlots" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="cardEvents" />
 
     <ComponentPager current="MCard" />
   </div>

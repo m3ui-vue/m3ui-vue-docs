@@ -78,6 +78,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
         'MSegmentedButton follows Compose: equal-width segments, 12dp padding, the check springs in while the label slides',
         'MSplitButton inner corners morph on press and hover; Compose sizes, text styles and colors',
+        'MCard: outlined doesn\'t lift on hover, opaque disabled cards, dragged prop, controls inside a clickable card don\'t click it',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
