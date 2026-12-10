@@ -31,6 +31,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'Date picker days are announced by their full date and state (start, end, in range, today); the docked pickers announce their panel as a dialog',
         'MAutocomplete and MMultiAutocomplete keep the focus in the field on Escape and after a pick, and look focused with the list closed',
         'MSearchField\'s search icon is onSurface, as MSearchBar\'s',
         'MMultiSelect, MMultiAutocomplete and MSlider inside a disabled MForm look and read disabled (arrow, clear, input, slider thumbs)',
