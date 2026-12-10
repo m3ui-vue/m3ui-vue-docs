@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MBottomAppBar, MIconButton, MFab, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MBottomAppBar, MIconButton, MFab, MSegmentedButton, MAppBarRow } from '@m3ui-vue/m3ui-vue'
+import type { AppBarRowItem } from '@m3ui-vue/m3ui-vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -33,6 +34,14 @@ const arrangementOptions: SegmentedOption[] = [
 
 const scrollEl = ref<HTMLElement | null>(null)
 const messages = Array.from({ length: 30 }, (_, i) => `Message ${i + 1}`)
+const overflowActions: AppBarRowItem[] = [
+  { icon: 'check_box', label: 'Select' },
+  { icon: 'edit', label: 'Edit' },
+  { icon: 'mic', label: 'Voice note' },
+  { icon: 'image', label: 'Add image' },
+  { icon: 'label', label: 'Label' },
+  { icon: 'share', label: 'Share' },
+]
 </script>
 
 <template>
@@ -68,6 +77,29 @@ const messages = Array.from({ length: 30 }, (_, i) => `Message ${i + 1}`)
             <MFab icon="add" />
           </template>
         </MBottomAppBar>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Overflow"
+      description="An MAppBarRow as the bar's content (Compose's BottomAppBarWithOverflow): the actions that don't fit beside the FAB go into a ⋮ menu. Drag the frame's corner."
+      :code="`<MBottomAppBar>
+  <MAppBarRow :items=&quot;actions&quot; />
+  <template #fab>
+    <MFab icon=&quot;add&quot; />
+  </template>
+</MBottomAppBar>`"
+    >
+      <div class="w-full">
+        <div class="overflow-hidden rounded-xl border border-outline-variant" style="resize: horizontal; width: 480px; min-width: 200px; max-width: 100%">
+          <MBottomAppBar :safe-area="false">
+            <MAppBarRow :items="overflowActions" />
+            <template #fab>
+              <MFab icon="add" />
+            </template>
+          </MBottomAppBar>
+        </div>
+        <p class="mt-2 text-body-small text-on-surface-variant">Drag the frame's bottom-right corner to resize it.</p>
       </div>
     </ComponentDemo>
 

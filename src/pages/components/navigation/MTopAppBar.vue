@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MTopAppBar, MIconButton, MCard, MResponsive, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MTopAppBar, MIconButton, MCard, MResponsive, MSegmentedButton, MAppBarRow, useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
+import type { AppBarRowItem } from '@m3ui-vue/m3ui-vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -51,6 +52,18 @@ const topAppBarSlots: SlotDef[] = [
   { name: '#navigation', description: 'Custom leading area (default: an MIconButton built from the navigationIcon prop)' },
   { name: '#actions', description: 'Trailing action buttons' },
 ]
+const starred = ref(false)
+// M3: 3 actions at most in a compact width, 5 elsewhere (as Compose's sample); the frame stands in for the window
+const adaptiveFrame = ref<HTMLElement | null>(null)
+const { widthClass: adaptiveWidth } = useWindowSizeClass(adaptiveFrame)
+const adaptiveMax = computed(() => (adaptiveWidth.value === 'compact' ? 3 : 5))
+const adaptiveActions = computed<AppBarRowItem[]>(() => [
+  { icon: 'attach_file', label: 'Attach' },
+  { icon: 'star', label: 'Star', checked: starred.value, onCheckedChange: (v) => (starred.value = v) },
+  { icon: 'archive', label: 'Archive' },
+  { icon: 'delete', label: 'Delete' },
+  { icon: 'mark_email_unread', label: 'Mark unread' },
+])
 </script>
 
 <template>
@@ -157,6 +170,27 @@ const topAppBarSlots: SlotDef[] = [
             <p class="text-body-medium text-on-surface-variant">{{ m.subject }}</p>
           </div>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Adaptive Actions"
+      description="Put an MAppBarRow in #actions (Compose's SimpleTopAppBarWithAdaptiveActions): the actions that don't fit go into a ⋮ menu by their label. As in Compose, the actions are laid out first and the title takes what's left, so cap them with max-item-count: M3 asks for 3 at most in a compact width and 5 elsewhere (useWindowSizeClass). Drag the frame's corner."
+      :code="`<MTopAppBar title=&quot;Inbox&quot; navigation-icon=&quot;arrow_back&quot;>
+  <template #actions>
+    <MAppBarRow :items=&quot;actions&quot; :max-item-count=&quot;widthClass === 'compact' ? 3 : 5&quot; />
+  </template>
+</MTopAppBar>
+
+const { widthClass } = useWindowSizeClass()`"
+    >
+      <div class="w-full">
+        <div ref="adaptiveFrame" class="overflow-hidden rounded-xl border border-outline-variant" style="resize: horizontal; width: 680px; min-width: 220px; max-width: 100%">
+          <MTopAppBar title="Inbox" navigation-icon="arrow_back" navigation-label="Back">
+            <template #actions><MAppBarRow :items="adaptiveActions" :max-item-count="adaptiveMax" /></template>
+          </MTopAppBar>
+        </div>
+        <p class="mt-2 text-body-small text-on-surface-variant">Drag the frame's bottom-right corner to resize it.</p>
       </div>
     </ComponentDemo>
 
