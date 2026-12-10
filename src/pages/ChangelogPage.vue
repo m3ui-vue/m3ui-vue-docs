@@ -24,6 +24,7 @@ const versions: Version[] = [
         'leadingIconFilled on every field with a leading icon',
         'MTextField labelPosition (inside/cutout/above) and labelAlwaysMinimized',
         'MTextFieldGroup: connected text fields (Compose\'s Expressive connected fields sample)',
+        'MTextField prefix and suffix; the placeholder fades in and out',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',

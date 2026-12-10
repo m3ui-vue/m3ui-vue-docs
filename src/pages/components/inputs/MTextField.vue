@@ -34,6 +34,9 @@ const lpMin = ref(false)
 const firstName = ref('')
 const lastName = ref('')
 const firstErr = ref(false)
+const affixSite = ref('')
+const affixPrice = ref('')
+const affixMin = ref(false)
 const tonalOutlined = ref('')
 const tonalIcons = ref('Ada')
 const tonalError = ref('way too long a name')
@@ -53,6 +56,8 @@ const textFieldProps: PropDef[] = [
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), as in its Expressive text field samples): 12dp corners all round; filled on surface-container with no indicator line (error-container in error); outlined with an outline-variant border (2dp focused) and its label inside the box. The label stays on-surface-variant when focused" },
   { name: 'labelPosition', type: "'inside' | 'cutout' | 'above'", default: "filled/tonal: 'inside', outlined: 'cutout'", description: "Where the label sits (Compose's TextFieldLabelPosition): inside the box, cut into the outlined border, or above the box, always small, 4dp over it" },
   { name: 'labelAlwaysMinimized', type: 'boolean', default: 'false', description: "Keeps the label small even when the field is empty and unfocused (Compose's isAlwaysMinimized), so the placeholder shows next to it" },
+  { name: 'prefix', type: 'string', default: '—', description: "Text before the value, e.g. www. or $ (Compose's prefix). Shown while the field is focused or has a value (always with the label above or always minimized), fading in. Single-line fields only" },
+  { name: 'suffix', type: 'string', default: '—', description: "Text after the value, e.g. .com or kg (Compose's suffix); shown like prefix. Single-line fields only" },
   { name: 'error', type: 'boolean | string', description: 'Puts the field in error state (red border and label). A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown below the field (only visible when error is true)' },
   { name: 'hint', type: 'string', description: 'Hint text shown below the field' },
@@ -143,6 +148,23 @@ const densityValue = ref('Ada Lovelace')
           <MTextField v-model="lpSite" label="Website" placeholder="google.com" variant="outlined" :label-always-minimized="lpMin" />
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" label-position="above" />
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" variant="outlined" label-position="above" />
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Prefix & Suffix"
+      description="prefix and suffix are Compose's: text around the value that shows while the field is focused or has a value, fading in on FastEffects (always shown with label-always-minimized, as in the Expressive samples). The placeholder fades in too."
+      :code="`<MTextField v-model=&quot;site&quot; label=&quot;Label&quot; prefix=&quot;www.&quot; suffix=&quot;.com&quot; placeholder=&quot;google&quot; tonal />
+<MTextField v-model=&quot;price&quot; label=&quot;Price&quot; prefix=&quot;$&quot; suffix=&quot;USD&quot; variant=&quot;outlined&quot; />`"
+    >
+      <div class="flex w-full max-w-2xl flex-col gap-4">
+        <MCheckbox v-model="affixMin" label="Show placeholder even when unfocused" />
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <MTextField v-model="affixSite" label="Label" prefix="www." suffix=".com" placeholder="google" tonal :label-always-minimized="affixMin" />
+          <MTextField v-model="affixSite" label="Label" prefix="www." suffix=".com" placeholder="google" variant="outlined" tonal :label-always-minimized="affixMin" />
+          <MTextField v-model="affixPrice" label="Price" prefix="$" suffix="USD" :label-always-minimized="affixMin" />
+          <MTextField v-model="affixPrice" label="Price" prefix="$" suffix="USD" leading-icon="sell" clearable variant="outlined" :label-always-minimized="affixMin" />
         </div>
       </div>
     </ComponentDemo>
