@@ -19,7 +19,8 @@ const railSlots: SlotDef[] = [
 const railProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active item value, v-model' },
   { name: 'items', type: 'NavRailItem[]', description: 'Array of rail items (see the type below)' },
-  { name: 'alignment', type: "'top' | 'center' | 'bottom'", default: "'top'", description: 'Vertical alignment of items within the rail' },
+  { name: 'alignment', type: "'top' | 'center' | 'bottom'", default: "'top'", description: "Vertical alignment of the items without a section of their own (an item's section puts it at the top, center or bottom, all at once)" },
+  { name: 'variant', type: "'wide' | 'classic'", default: "'wide'", description: "wide is M3's current WideNavigationRail: 96px collapsed, items 44px from the top and 40px under the header. classic keeps the older 80px NavigationRail look (the rail's look before 2.0)" },
   { name: 'expanded', type: 'boolean', default: 'false', description: "M3 WideNavigationRail's expanded state — items switch from icon-over-label in a narrow centered pill to icon-beside-label in a full-width pill (220 to 360px, fitting the longest label)" },
   { name: 'modal', type: 'boolean', default: 'false', description: "M3 ModalWideNavigationRail: the inline rail stays collapsed at all times and expanded instead opens a Teleported, scrim-backed panel flush against the screen edge above the app, closable via scrim click, Escape, or selecting an item. Emits update:expanded on close." },
   { name: 'hideOnCollapse', type: 'boolean', default: 'false', description: "With modal: no collapsed rail on screen. The expanded rail slides in from off-screen and can be swiped away (past half its width, or with a quick flick). Open it from your own menu button." },
@@ -38,6 +39,8 @@ const railTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique item identifier' },
       { name: 'label', type: 'string', required: true, description: 'Item label' },
       { name: 'icon', type: 'string', required: true, description: 'Material Symbol icon name' },
+      { name: 'selectedIcon', type: 'string', description: "Icon while the item is selected, e.g. a filled glyph (Compose's samples swap an outlined icon for a filled one)" },
+      { name: 'section', type: "'top' | 'center' | 'bottom'", description: "Where the item sits: with the items at the top, centered in the free space, or at the bottom. Items of different sections show at the same time (e.g. settings at the bottom). Defaults to the rail's alignment" },
       { name: 'badge', type: 'number', description: 'Numeric badge count shown on the icon' },
       { name: 'badgeDot', type: 'boolean', description: 'Shows a small dot badge instead of a count' },
       { name: 'disabled', type: 'boolean', description: 'Disables the item' },
@@ -55,6 +58,16 @@ const railModalVal = ref<string | number>('home')
 const railModalExpanded = ref(false)
 const railHiddenVal = ref<string | number>('home')
 const railHiddenExpanded = ref(false)
+const railSectionsVal = ref<string | number>('home')
+const railSectionsExpanded = ref(false)
+const railClassicVal = ref<string | number>('home')
+const railSectionItems = [
+  { value: 'home', label: 'Home', icon: 'home', selectedIcon: 'home' },
+  { value: 'search', label: 'Search', icon: 'search' },
+  { value: 'new', label: 'New project', icon: 'add_circle', section: 'center' as const },
+  { value: 'help', label: 'Help', icon: 'help', section: 'bottom' as const },
+  { value: 'settings', label: 'Settings', icon: 'settings', section: 'bottom' as const },
+]
 const railItems = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'search', label: 'Search', icon: 'search' },
@@ -67,8 +80,9 @@ const railItems = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MNavigationRail</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      Compact vertical navigation for desktop/tablet layouts with a pill indicator, an optional wide
-      "expanded" state, and an optional modal (flyout) variant.
+      Vertical navigation for desktop/tablet layouts after M3's WideNavigationRail: icons over labels in a 96px rail,
+      an optional expanded state (labels beside the icons, on a spring) and an optional modal (flyout) variant.
+      <code>variant="classic"</code> keeps the older 80px rail.
     </p>
 
     <ComponentDemo
@@ -87,7 +101,7 @@ const items = [
   { value: 'settings', label: 'Settings', icon: 'settings' },
 ]`"
     >
-      <div class="flex h-72 w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+      <div class="flex h-[26rem] w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
         <MNavigationRail v-model="railVal" :items="railItems">
           <template #fab>
             <MFab icon="edit" size="small" />
@@ -95,6 +109,47 @@ const items = [
         </MNavigationRail>
         <div class="flex flex-1 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
           {{ railVal }} view
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Top, Center and Bottom"
+      description="An item's section places it at the top, centered in the free space, or at the bottom, all at once (a plus: Compose's rails take one arrangement for every item). Works collapsed, expanded and in the modal panels, and Tab goes top → center → bottom. selectedIcon swaps the icon while the item is selected."
+      :code="`<MNavigationRail v-model=&quot;active&quot; :items=&quot;items&quot; :expanded=&quot;expanded&quot;>
+  <template #menu>
+    <MIconButton :icon=&quot;expanded ? 'menu_open' : 'menu'&quot; label=&quot;Menu&quot; @click=&quot;expanded = !expanded&quot; />
+  </template>
+</MNavigationRail>`"
+      :script="`const items = [
+  { value: 'home', label: 'Home', icon: 'home', selectedIcon: 'home' },
+  { value: 'search', label: 'Search', icon: 'search' },
+  { value: 'new', label: 'New project', icon: 'add_circle', section: 'center' },
+  { value: 'help', label: 'Help', icon: 'help', section: 'bottom' },
+  { value: 'settings', label: 'Settings', icon: 'settings', section: 'bottom' },
+]`"
+    >
+      <div class="flex h-[32rem] w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+        <MNavigationRail v-model="railSectionsVal" :items="railSectionItems" :expanded="railSectionsExpanded" :divider="false">
+          <template #menu>
+            <MIconButton :icon="railSectionsExpanded ? 'menu_open' : 'menu'" label="Menu" @click="railSectionsExpanded = !railSectionsExpanded" />
+          </template>
+        </MNavigationRail>
+        <div class="m-2 ms-0 flex flex-1 items-center justify-center rounded-xl bg-surface-container text-body-medium text-on-surface-variant">
+          {{ railSectionsVal }} view
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Classic Variant"
+      description="variant=&quot;classic&quot;: the older 80px NavigationRail, with its items closer together and nearer the top (the rail's look before 2.0)."
+      :code="`<MNavigationRail v-model=&quot;active&quot; :items=&quot;items&quot; variant=&quot;classic&quot; />`"
+    >
+      <div class="flex h-72 w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+        <MNavigationRail v-model="railClassicVal" :items="railItems" variant="classic" />
+        <div class="flex flex-1 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
+          {{ railClassicVal }} view
         </div>
       </div>
     </ComponentDemo>
@@ -114,7 +169,7 @@ const items = [
 
     <ComponentDemo
       title="Expanded Mode"
-      description="M3's wide navigation rail: the expanded prop switches items from a narrow icon-only pill to a full-width icon+label pill (220 to 360px, fitting the longest label). The menu-toggle button goes in #menu, centered above the FAB in #fab (an extended FAB that shows its label once the rail expands), as M3 draws the rail's header."
+      description="M3's wide navigation rail: the expanded prop widens the rail (220 to 360px, fitting the longest label) on M3's DefaultSpatial spring while each item's label leaves from under the icon and comes back beside it, in a pill that grows around icon and label. The menu-toggle button goes in #menu, centered above the FAB in #fab (an extended FAB that shows its label once the rail expands), as M3 draws the rail's header."
       :code="`<MNavigationRail v-model=&quot;active&quot; :items=&quot;items&quot; :expanded=&quot;expanded&quot;>
   <template #menu>
     <MIconButton
@@ -164,7 +219,7 @@ const items = [
 </MNavigationRail>`"
       :script="`const expanded = ref(false)`"
     >
-      <div class="relative flex h-72 w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
+      <div class="relative flex h-[26rem] w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
         <MNavigationRail
           v-model="railModalVal"
           :items="railItems"
@@ -195,7 +250,7 @@ const items = [
 />`"
       :script="`const expanded = ref(false)`"
     >
-      <div class="relative flex h-72 w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant">
+      <div class="relative flex h-[26rem] w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant">
         <div class="flex h-16 shrink-0 items-center gap-2 bg-surface-container px-2">
           <MIconButton icon="menu" label="Menu" @click="railHiddenExpanded = true" />
           <span class="text-title-large">{{ railHiddenVal }}</span>
