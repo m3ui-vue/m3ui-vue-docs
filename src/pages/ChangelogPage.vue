@@ -64,6 +64,7 @@ const versions: Version[] = [
         'MTooltip v-model / show() / persistent, MSwitch thumb icons, MTextField password reveal',
         'MButtonGroup buttonVariant="text" (not M3)',
         'MIconButton vibrant outline and width="uniform"',
+        'MScrollField: items, numeric range, #item slot, suffix, wrap, Home/End',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

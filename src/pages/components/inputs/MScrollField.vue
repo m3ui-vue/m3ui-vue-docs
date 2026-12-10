@@ -14,18 +14,25 @@ const hour = ref(12)
 const minute = ref(30)
 const bounce = ref(7)
 
-const minYear = 2000
-const yearIndex = ref(26)
+const year = ref(2026)
 
-const amount = ref(26)
-const unit = ref(0)
-const units = ['L', 'oz']
+const amount = ref(2.7)
+const unit = ref('L')
+
+const weight = ref(70)
 
 const scrollFieldProps: PropDef[] = [
-  { name: 'modelValue', type: 'number', description: 'Index of the selected item, 0 to count - 1 (v-model)' },
-  { name: 'count', type: 'number', description: 'Number of items; the wheel wraps around after the last one' },
+  { name: 'modelValue', type: 'number | string', description: 'The selected item (v-model): its index with count, its value with items, the number itself with min/max' },
+  { name: 'count', type: 'number', description: 'Number of items; v-model is the index, 0 to count - 1 (as in Compose). Not needed with items or min/max' },
+  { name: 'items', type: '(string | number | { value, label? })[]', description: 'The options; v-model is the selected item\'s value. Labels default to String(value)' },
+  { name: 'min', type: 'number', description: 'With max, a numeric range: v-model is the number (min, min + step, … max)' },
+  { name: 'max', type: 'number', description: 'Last value of the numeric range' },
+  { name: 'step', type: 'number', default: '1', description: 'Distance between values of the range; its decimals set the decimals shown (0.1 → one)' },
+  { name: 'formatOptions', type: 'Intl.NumberFormatOptions', description: 'How the range\'s numbers are shown, in the app\'s locale (grouping off unless set)' },
   { name: 'label', type: 'string', description: 'Accessible name. Include the range when it isn\'t obvious, since the wheel wraps' },
-  { name: 'format', type: '(index: number) => string', default: 'two-digit index', description: 'Text for each item, also what screen readers announce' },
+  { name: 'format', type: '(index: number, value) => string', default: 'two-digit index / item label / localized number', description: 'Text for each item, also what screen readers announce' },
+  { name: 'suffix', type: 'string', description: 'A unit shown after the wheel, fixed in the middle, and announced with the value. Plus, not in Compose' },
+  { name: 'wrap', type: 'boolean', default: 'true', description: 'The wheel wraps around after the last item, as Compose\'s always does. false stops at the first and last items (short lists like units). Plus' },
   { name: 'height', type: 'number', default: '120', description: 'Height in px. The default shows the selected item with its neighbors cut off; a taller field shows more items' },
   { name: 'itemHeight', type: 'number', default: '52', description: 'Distance between the centers of adjacent items in px; the default leaves a 16px gap between them (200 / 3 gives the spacing before 1.10)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
@@ -33,11 +40,11 @@ const scrollFieldProps: PropDef[] = [
 ]
 
 const scrollFieldEvents: EventDef[] = [
-  { name: 'update:modelValue', payload: 'number', description: 'The centered item\'s index, as it changes while scrolling' },
+  { name: 'update:modelValue', payload: 'number | string', description: 'The centered item\'s value (its index with count), as it changes while scrolling' },
 ]
 
 const scrollFieldSlots: SlotDef[] = [
-  { name: '#item', description: 'Custom content for each item instead of the formatted text. Receives { index, selected }. Give the field a width when you use it' },
+  { name: '#item', description: 'Custom content for each item instead of the formatted text. Receives { index, value, label, selected }. Give the field a width when you use it' },
 ]
 </script>
 
@@ -47,7 +54,8 @@ const scrollFieldSlots: SlotDef[] = [
     <p class="mb-8 text-body-large text-on-surface-variant">
       Material 3 Expressive's scroll field: an endless wheel where the centered item is the selected one, shown
       larger and bolder. Drag it, flick it, use the mouse wheel or the arrow keys, or click an item to bring it to
-      the center. It wraps around after the last item, so 59 is followed by 00.
+      the center (Home and End jump to the first and last). It wraps around after the last item, so 59 is followed
+      by 00. It holds a count of items (v-model is the index), a list of options, or a numeric range with decimals.
     </p>
 
     <ComponentDemo
@@ -82,45 +90,48 @@ const minute = ref(30)`"
     </ComponentDemo>
 
     <ComponentDemo
-      title="Custom Range"
-      description="The value is an index; map it to your own range with format. Say the range in label, since the wheel never ends."
-      :code="`<template>
-  <MScrollField
-    v-model=&quot;yearIndex&quot;
-    :count=&quot;51&quot;
-    :format=&quot;(i) => String(2000 + i)&quot;
-    label=&quot;Year, from 2000 to 2050&quot;
-  />
-</template>`"
-      :script="`const yearIndex = ref(26) // 2026`"
+      title="Numeric Range"
+      description="With min and max, v-model is the number itself, not an index. Say the range in label, since the wheel never ends."
+      :code="`<MScrollField v-model=&quot;year&quot; :min=&quot;2000&quot; :max=&quot;2050&quot; label=&quot;Year, from 2000 to 2050&quot; />`"
+      :script="`const year = ref(2026)`"
     >
       <div class="flex flex-col items-center gap-3">
         <div class="rounded-[28px] bg-surface-container-highest p-3">
-          <MScrollField v-model="yearIndex" :count="51" :format="(i: number) => String(minYear + i)" label="Year, from 2000 to 2050" />
+          <MScrollField v-model="year" :min="2000" :max="2050" label="Year, from 2000 to 2050" />
         </div>
-        <span class="text-body-medium text-on-surface-variant">{{ minYear + yearIndex }}</span>
+        <span class="text-body-medium text-on-surface-variant">{{ year }}</span>
       </div>
     </ComponentDemo>
 
     <ComponentDemo
       title="Amount and Unit"
-      description="Any list of options works: here a decimal amount and a unit."
+      description="Compose's units sample: a decimal amount (step 0.1, shown in the app's locale) beside a wheel of options. items takes strings, numbers or { value, label } and v-model gets the value; wrap=false stops a short list at its ends instead of repeating it."
       :code="`<template>
   <div class=&quot;flex items-center gap-2 rounded-[28px] bg-surface-container-highest p-3&quot;>
-    <MScrollField v-model=&quot;amount&quot; :count=&quot;100&quot; :height=&quot;160&quot; :format=&quot;(i) => ((i + 1) / 10).toFixed(1)&quot; label=&quot;Amount&quot; />
-    <MScrollField v-model=&quot;unit&quot; :count=&quot;2&quot; :height=&quot;160&quot; :format=&quot;(i) => units[i]&quot; label=&quot;Unit&quot; />
+    <MScrollField v-model=&quot;amount&quot; :min=&quot;0.1&quot; :max=&quot;10&quot; :step=&quot;0.1&quot; label=&quot;Amount&quot; class=&quot;w-[120px]&quot; />
+    <MScrollField v-model=&quot;unit&quot; :items=&quot;['L', 'oz']&quot; :wrap=&quot;false&quot; label=&quot;Unit&quot; class=&quot;w-[120px]&quot; />
   </div>
 </template>`"
-      :script="`const amount = ref(26) // 2.7
-const unit = ref(0)
-const units = ['L', 'oz']`"
+      :script="`const amount = ref(2.7)
+const unit = ref('L')`"
     >
       <div class="flex flex-col items-center gap-3">
         <div class="flex items-center gap-2 rounded-[28px] bg-surface-container-highest p-3">
-          <MScrollField v-model="amount" :count="100" :height="160" :format="(i: number) => ((i + 1) / 10).toFixed(1)" label="Amount" />
-          <MScrollField v-model="unit" :count="2" :height="160" :format="(i: number) => units[i]!" label="Unit" />
+          <MScrollField v-model="amount" :min="0.1" :max="10" :step="0.1" label="Amount" class="w-[120px]" />
+          <MScrollField v-model="unit" :items="['L', 'oz']" :wrap="false" label="Unit" class="w-[120px]" />
         </div>
-        <span class="text-body-medium text-on-surface-variant">{{ ((amount + 1) / 10).toFixed(1) }} {{ units[unit] }}</span>
+        <span class="text-body-medium text-on-surface-variant">{{ amount }} {{ unit }}</span>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Suffix"
+      description="A fixed unit after the wheel, announced with the value (&quot;70 kg&quot;)."
+      :code="`<MScrollField v-model=&quot;weight&quot; :min=&quot;30&quot; :max=&quot;200&quot; suffix=&quot;kg&quot; label=&quot;Weight&quot; />`"
+      :script="`const weight = ref(70)`"
+    >
+      <div class="rounded-[28px] bg-surface-container-highest p-3">
+        <MScrollField v-model="weight" :min="30" :max="200" suffix="kg" label="Weight" />
       </div>
     </ComponentDemo>
 
