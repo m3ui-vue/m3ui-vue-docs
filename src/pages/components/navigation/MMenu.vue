@@ -62,7 +62,10 @@ const menuDividerProps: PropDef[] = [
 const menuItemProps: PropDef[] = [
   { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
   { name: 'shortcut', type: 'string', description: 'Keyboard shortcut hint displayed on the right (e.g. "Ctrl+C") — hidden when the item has #children' },
-  { name: 'to', type: 'string | Record<string, any>', description: 'Vue Router destination — renders as RouterLink instead of button' },
+  { name: 'to', type: 'string | Record<string, any>', description: 'Where it leads: a vue-router location (a RouterLink) or, without vue-router, a URL (a plain link), so middle-click and open in a new tab work.' },
+  { name: 'href', type: 'string', description: 'A plain URL to open (an <a href>), with or without vue-router.' },
+  { name: 'target', type: 'string', description: "The link's target with href; '_blank' also gets rel=\"noopener noreferrer\"." },
+  { name: 'trailingIcon', type: 'string', description: "Material Symbol at the end (Compose's trailingIcon). The #trailing slot takes anything instead." },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the item' },
   { name: 'danger', type: 'boolean', default: 'false', description: 'Danger/destructive styling (error color)' },
   { name: 'keepOpen', type: 'boolean', default: 'true with checked, false otherwise', description: 'Keep the menu open after this item is clicked, instead of the default close-on-click. Useful for toggle items where the user picks several without the menu closing on every tap.' },
@@ -92,7 +95,8 @@ const menuItemEvents = [
 
 const menuItemSlots: SlotDef[] = [
   { name: '#default', description: 'Item label text.' },
-  { name: '#icon', description: 'Replaces the leading icon (an MIcon with a class, an image, an avatar…), { on } while selected or checked. It gets the icon\'s 20px box and color' },
+  { name: '#icon', description: 'Replaces the leading icon (an MIcon with a class, an image, an avatar…), { on } while selected or checked. It gets the icon\'s box (24px, 20px on selectable items and in expressive menus) and color' },
+  { name: '#trailing', description: 'Content at the end, replacing trailingIcon and shortcut (a badge, a counter…), { on } while selected or checked.' },
   { name: '#children', description: "Nested submenu items. In the parent MMenu's default 'flyout' mode, clicking or hovering (mouse only) the item opens a side panel — supports unlimited nesting depth. In 'push' mode, clicking the item instead swaps the whole menu panel to the submenu with a back header; hover does nothing." },
 ]
 // Keyboard (WAI-ARIA APG menu)

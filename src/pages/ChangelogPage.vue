@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MMenuItem trailingIcon, #trailing slot, href / target',
         'MMenu / MContextMenu v-model (open state) and open / close events',
         'Menu keyboard: Home / End, typeahead, arrows into and out of submenus, Tab closes, focus back to the trigger',
         'MMenuGroup: titled menu groups with a v-model (one choice or multiple), free content; MMenuItem value and supportingText',
@@ -38,6 +39,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MMenuItem to without vue-router is a plain link instead of an unresolved RouterLink tag',
         'Menus are ARIA menus: menu-button trigger (aria-haspopup / aria-expanded), role=menu panels, menuitem items',
         'Date picker days are announced by their full date and state (start, end, in range, today); the docked pickers announce their panel as a dialog',
         'MAutocomplete and MMultiAutocomplete keep the focus in the field on Escape and after a pick, and look focused with the list closed',
