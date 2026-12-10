@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MToolbar, MIconButton, MButton, MDivider, MFab, MTextField } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MToolbar, MIconButton, MButton, MDivider, MFab, MTextField, MAppBarRow } from '@m3ui-vue/m3ui-vue'
+import type { AppBarRowItem } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
@@ -37,6 +38,15 @@ const centered = ref(true)
 const fabbed = ref(true)
 const scroller = ref<HTMLElement | null>(null)
 const hideScroller = ref<HTMLElement | null>(null)
+const bold = ref(false)
+const overflowItems = computed<AppBarRowItem[]>(() => [
+  { icon: 'format_bold', label: 'Bold', checked: bold.value, onCheckedChange: (v) => (bold.value = v) },
+  { icon: 'format_italic', label: 'Italic' },
+  { icon: 'format_underlined', label: 'Underline' },
+  { icon: 'format_color_text', label: 'Text color' },
+  { icon: 'format_list_bulleted', label: 'Bulleted list' },
+  { icon: 'link', label: 'Insert link' },
+])
 </script>
 
 <template>
@@ -226,6 +236,24 @@ const hideScroller = ref<HTMLElement | null>(null)
           <MIconButton icon="link" label="Link" />
         </MToolbar>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Overflow"
+      description="Put an MAppBarRow in the toolbar (Compose's AppBarRow, as in its overflowing toolbar samples): actions stay icon buttons while they fit and the rest go into a ⋮ menu by their label. A floating toolbar sizes to its content, so give the row a max-width. For a vertical toolbar use MAppBarColumn."
+      :code="`<MToolbar variant=&quot;floating&quot; color=&quot;primary&quot; fab-position=&quot;end&quot;>
+  <MAppBarRow :items=&quot;items&quot; style=&quot;max-width: 200px&quot; />
+  <template #fab>
+    <MFab icon=&quot;edit&quot; label=&quot;Edit&quot; />
+  </template>
+</MToolbar>`"
+    >
+      <MToolbar variant="floating" color="primary" fab-position="end">
+        <MAppBarRow :items="overflowItems" style="max-width: 200px" />
+        <template #fab>
+          <MFab icon="edit" label="Edit" />
+        </template>
+      </MToolbar>
     </ComponentDemo>
 
     <ComponentDemo
