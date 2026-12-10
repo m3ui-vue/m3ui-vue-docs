@@ -43,6 +43,8 @@ const scrollVariantOptions: SegmentedOption[] = [
 ]
 const scrollEl = ref<HTMLElement | null>(null)
 const customScrollEl = ref<HTMLElement | null>(null)
+const chatEl = ref<HTMLElement | null>(null)
+const chat = Array.from({ length: 40 }, (_, i) => ({ id: i, mine: i % 3 === 0, text: `Message ${40 - i}` }))
 const mails = Array.from({ length: 24 }, (_, i) => ({ from: ['Ana', 'Bruno', 'Carla', 'Diego'][i % 4], subject: `Message ${i + 1}` }))
 
 const topAppBarEvents = [
@@ -205,6 +207,22 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
         <div v-for="m in mails" :key="m.subject" class="border-b border-outline-variant px-4 py-3">
           <p class="text-title-small text-on-surface">{{ m.from }}</p>
           <p class="text-body-medium text-on-surface-variant">{{ m.subject }}</p>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Reversed List (Chat)"
+      description="A chat list that starts at its newest message (flex-direction: column-reverse) works with enter-always too, as Compose's EnterAlwaysTopAppBarWithReverseScrolling: the bar takes the scrolled color away from the newest message, hides as you scroll toward it and comes back as you scroll to older ones."
+      :code="`<MTopAppBar title=&quot;Ana&quot; scroll-behavior=&quot;enter-always&quot; :scroll-target=&quot;list&quot; />
+<div ref=&quot;list&quot; class=&quot;flex flex-col-reverse overflow-y-auto&quot;>
+  <!-- newest message first -->
+</div>`"
+    >
+      <div class="flex h-[420px] w-full max-w-sm flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface">
+        <MTopAppBar title="Ana" navigation-icon="arrow_back" navigation-label="Back" scroll-behavior="enter-always" :scroll-target="chatEl" :safe-area="false" />
+        <div ref="chatEl" class="flex min-h-0 flex-1 flex-col-reverse gap-2 overflow-y-auto p-3">
+          <div v-for="m in chat" :key="m.id" class="max-w-[75%] rounded-2xl px-3 py-2 text-body-medium" :class="m.mine ? 'self-end bg-primary-container text-on-primary-container' : 'self-start bg-surface-container-high text-on-surface'">{{ m.text }}</div>
         </div>
       </div>
     </ComponentDemo>

@@ -50,6 +50,7 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MTopAppBar scroll behaviors work over a reversed (chat) list',
         'MAppBarRow with maxItemCount no longer takes the app bar title\'s room',
         'MButtonGroup disabled options use ToggleButton disabled colors',
         'MButtonGroup unselected colors: surface-container / on-surface-variant (ToggleButton)',
