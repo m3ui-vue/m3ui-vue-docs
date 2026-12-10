@@ -14,10 +14,16 @@ const sideSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
   { name: 'title', type: 'string', description: 'Sheet header title, ignored if the header slot is used' },
   { name: 'width', type: 'string', default: "'w-80'", description: 'Tailwind width class for the panel (capped at max-w-[90vw])' },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: 'Pads the panel by the end, top and bottom safe areas (viewport-fit=cover, Capacitor)' },
+  { name: 'detached', type: 'boolean', default: 'false', description: 'Floats the sheet 16px from the screen edges with all four corners rounded (M3 detached side sheet)' },
+  { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: 'Tapping the scrim closes the sheet' },
+  { name: 'dismissOnEscape', type: 'boolean', default: 'true', description: 'Escape (or a back gesture) closes the sheet' },
+  { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'The sheet can be dragged closed from its inner edge' },
+  { name: 'confirmValueChange', type: "(value: 'hidden' | 'expanded') => boolean", description: 'Confirms or vetoes a close the user asks for (drag, scrim, Escape, close button): return false and the sheet stays open' },
 ]
 
 const sideSheetEvents: EventDef[] = [
-  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss from the left edge, Escape, or the close button) — powers v-model' },
+  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss from its inner edge, Escape, or the close button), unless confirmValueChange vetoes it — powers v-model' },
 ]
 
 const sideSheetSlots: SlotDef[] = [
@@ -29,14 +35,17 @@ const sideSheetSlots: SlotDef[] = [
 const sideSheetOpen = ref(false)
 const sideSheetWide = ref(false)
 const sideSheetHeader = ref(false)
+const sideSheetDetached = ref(false)
 </script>
 
 <template>
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MSideSheet</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A panel that slides in from the right edge of the screen. Supports drag-to-dismiss from its left
-      edge, or tapping the scrim.
+      A modal side sheet: a panel that slides in from the end edge of the screen (the right, or the left in a
+      right-to-left page), with 16px corners on its inner edge. Supports drag-to-dismiss from its inner edge
+      (released past half its width, or flung faster than 500px/s), or tapping the scrim. Compose has no side sheet,
+      so its tokens and thresholds follow Material Components for Android.
     </p>
 
     <ComponentDemo
@@ -119,6 +128,21 @@ const open = ref(false)
         <p class="text-body-medium text-on-surface-variant">
           The header slot replaces the default title text — useful when you need an icon or
           other rich content next to the title.
+        </p>
+      </MSideSheet>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Detached"
+      description="detached floats the sheet 16px from the screen edges with all four corners rounded."
+      :code="`<MSideSheet v-model=&quot;open&quot; title=&quot;Details&quot; detached>
+  <p>Side sheet content goes here.</p>
+</MSideSheet>`"
+    >
+      <MButton variant="tonal" @click="sideSheetDetached = true">Open Detached Sheet</MButton>
+      <MSideSheet v-model="sideSheetDetached" title="Details" detached>
+        <p class="text-body-medium text-on-surface-variant">
+          A detached side sheet keeps a 16px margin from the edges of the screen.
         </p>
       </MSideSheet>
     </ComponentDemo>

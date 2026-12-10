@@ -95,6 +95,7 @@ const versions: Version[] = [
         'MNavigationDrawer: state layer, 24dp end padding, badge colors, links without vue-router; selectedIcon, #footer, v-model:selected',
         'MFab visible, lowered, iconPos, toggle morph; MFabMenu is Compose\'s FloatingActionButtonMenu, non-modal by default',
         'MSearchBar spring morph in every variant, docked-gap variant',
+        'Sheets settle with Compose\'s thresholds; MBottomSheet dismissal controls and non-modal sheet; MSideSheet detached',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

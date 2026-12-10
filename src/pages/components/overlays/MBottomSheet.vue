@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MBottomSheet, MButton, MConfirmDialog, MListItem } from '@m3ui-vue/m3ui-vue'
+import { MBottomSheet, MButton, MConfirmDialog, MListItem, MTextField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -17,17 +17,25 @@ const bottomSheetProps: PropDef[] = [
   { name: 'partial', type: 'boolean | number', default: 'false', description: 'Opens a sheet taller than this share of the screen partially expanded (true = half, or a ratio like 0.4); dragging the handle or the content up expands it fully' },
   { name: 'expanded', type: 'boolean', default: 'false', description: 'Fully (true) or partially (false) expanded, with partial (v-model:expanded)' },
   { name: 'squareCornersWhenFull', type: 'boolean', default: 'false', description: "Squares the top corners while the expanded sheet fills the screen, as Android's views sheet does" },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: "Pads the sheet by the bottom and side safe areas and keeps the top one clear when it fills the screen (viewport-fit=cover, Capacitor)" },
+  { name: 'modal', type: 'boolean', default: 'true', description: "Blocks the page behind a scrim, traps focus and locks its scroll. With false it's Compose's standalone BottomSheet: no scrim, the page stays usable, Escape still closes it" },
+  { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: 'Tapping the scrim closes the sheet (Compose: shouldDismissOnClickOutside)' },
+  { name: 'dismissOnEscape', type: 'boolean', default: 'true', description: 'Escape (or a back gesture) closes the sheet, or first collapses an expanded one that has a partially expanded state (Compose: shouldDismissOnBackPress)' },
+  { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'The sheet can be dragged by its handle and content (Compose: sheetGesturesEnabled); taps on the handle still work' },
+  { name: 'handle', type: 'boolean', default: 'true', description: 'Shows the drag handle' },
+  { name: 'confirmValueChange', type: "(value: 'hidden' | 'partial' | 'expanded') => boolean", description: 'Confirms or vetoes a change the user asks for (drag, handle, scrim, Escape, close button): return false and the sheet stays where it was' },
   { name: 'fullHeight', type: 'boolean', default: 'false', description: 'Deprecated: use max-height="92vh"' },
 ]
 
 const bottomSheetEvents: EventDef[] = [
-  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss, Escape, or the close button) — powers v-model' },
+  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss, Escape, the handle or the close button), unless confirmValueChange vetoes it — powers v-model' },
   { name: 'update:expanded', payload: 'boolean', description: 'Emitted when the sheet moves between partially and fully expanded (or closes) — powers v-model:expanded' },
 ]
 
 const bottomSheetSlots: SlotDef[] = [
   { name: 'default', description: 'Sheet body content (scrollable)' },
   { name: 'actions', description: 'Footer action buttons, shown in a bordered strip below the content' },
+  { name: 'handle', description: "Replaces the drag handle's pill (the 48px row around it still drags and toggles the sheet)" },
 ]
 
 const sheetOpen = ref(false)
@@ -37,6 +45,17 @@ const sheetPartialExpanded = ref(false)
 const sheetActions = ref(false)
 const sheetStack = ref(false)
 const confirmDelete = ref(false)
+const sheetLocked = ref(false)
+const sheetDraft = ref(false)
+const draftText = ref('')
+const confirmDiscard = ref(false)
+const sheetStandalone = ref(false)
+// Asked on every change the user starts: closing with unsaved text asks first
+function confirmDraft(value: string) {
+  if (value !== 'hidden' || !draftText.value) return true
+  confirmDiscard.value = true
+  return false
+}
 </script>
 
 <template>
@@ -45,7 +64,9 @@ const confirmDelete = ref(false)
     <p class="mb-8 text-body-large text-on-surface-variant">
       A sheet that slides up from the bottom of the screen, capped at a 640px max width and rounded top
       corners. Supports drag-to-dismiss via the handle bar, or tapping the scrim, and optionally a partially
-      expanded state that expands to the full screen. For a standard sheet that stays
+      expanded state that expands to the full screen. A drag released more than 56px down, or flung faster than
+      125px/s, moves to the next state, as Compose's ModalBottomSheet does; tapping the handle collapses or expands a
+      partial sheet and dismisses one without that state. For a standard sheet that stays
       on screen without a scrim, use <RouterLink to="/components/overlays/mbottomsheetscaffold" class="text-primary underline">MBottomSheetScaffold</RouterLink>.
     </p>
 
@@ -197,6 +218,90 @@ const confirm = ref(false)
         danger
         @confirm="confirmDelete = false; sheetStack = false"
       />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Dismissal Controls"
+      description="dismissOnScrim, dismissOnEscape and swipeEnabled turn off each way of closing, and handle hides the drag handle: this sheet only closes from its button. confirmValueChange vetoes a change instead, so you can ask first (type something, then try to close the second sheet)."
+      :code="`<script setup>
+const open = ref(false)
+const text = ref('')
+const askDiscard = ref(false)
+function confirmChange(value) {
+  if (value !== 'hidden' || !text.value) return true
+  askDiscard.value = true
+  return false
+}
+<\/script>
+
+<template>
+  <MBottomSheet
+    v-model=&quot;locked&quot;
+    title=&quot;Terms&quot;
+    :dismiss-on-scrim=&quot;false&quot;
+    :dismiss-on-escape=&quot;false&quot;
+    :swipe-enabled=&quot;false&quot;
+    :handle=&quot;false&quot;
+  >
+    ...
+  </MBottomSheet>
+
+  <MBottomSheet v-model=&quot;open&quot; title=&quot;Reply&quot; :confirm-value-change=&quot;confirmChange&quot;>
+    <MTextField v-model=&quot;text&quot; label=&quot;Message&quot; />
+  </MBottomSheet>
+  <MConfirmDialog
+    v-model=&quot;askDiscard&quot;
+    title=&quot;Discard reply?&quot;
+    @confirm=&quot;text = ''; askDiscard = false; open = false&quot;
+  />
+</template>`"
+    >
+      <div class="flex flex-wrap gap-3">
+        <MButton variant="tonal" @click="sheetLocked = true">Open Locked Sheet</MButton>
+        <MButton variant="tonal" @click="sheetDraft = true">Open Sheet that Asks</MButton>
+      </div>
+      <MBottomSheet
+        v-model="sheetLocked"
+        title="Terms"
+        :dismiss-on-scrim="false"
+        :dismiss-on-escape="false"
+        :swipe-enabled="false"
+        :handle="false"
+      >
+        <p class="text-body-medium text-on-surface-variant">
+          The scrim, Escape and dragging don't close this sheet, and it has no handle: only the buttons below do.
+        </p>
+        <template #actions>
+          <div class="flex justify-end gap-2">
+            <MButton variant="text" @click="sheetLocked = false">Decline</MButton>
+            <MButton @click="sheetLocked = false">Accept</MButton>
+          </div>
+        </template>
+      </MBottomSheet>
+      <MBottomSheet v-model="sheetDraft" title="Reply" :confirm-value-change="confirmDraft">
+        <MTextField v-model="draftText" label="Message" />
+      </MBottomSheet>
+      <MConfirmDialog
+        v-model="confirmDiscard"
+        title="Discard reply?"
+        message="What you typed will be lost."
+        @confirm="draftText = ''; confirmDiscard = false; sheetDraft = false"
+      />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Standalone (Non-modal) Sheet"
+      description="With :modal=&quot;false&quot; the sheet has no scrim and doesn't trap focus or lock the scroll: the page behind stays usable while it's open (Compose's standalone BottomSheet). It still drags, and Escape still closes it. For a sheet that peeks out of a screen layout, see MBottomSheetScaffold."
+      :code="`<MBottomSheet v-model=&quot;open&quot; title=&quot;Now playing&quot; :modal=&quot;false&quot;>
+  ...
+</MBottomSheet>`"
+    >
+      <MButton variant="tonal" @click="sheetStandalone = !sheetStandalone">{{ sheetStandalone ? 'Close' : 'Open' }} Standalone Sheet</MButton>
+      <MBottomSheet v-model="sheetStandalone" title="Now playing" :modal="false" max-height="240px">
+        <p class="text-body-medium text-on-surface-variant">
+          The page behind this sheet still scrolls and takes clicks: try the button again to close it.
+        </p>
+      </MBottomSheet>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
