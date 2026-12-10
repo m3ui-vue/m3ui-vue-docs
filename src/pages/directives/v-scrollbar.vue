@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MCard, MIcon, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
+import ComponentDemo from '@/components/ComponentDemo.vue'
+import TypesTable from '@/components/TypesTable.vue'
+import ComponentPager from '@/components/ComponentPager.vue'
+import type { TypeDef } from '@/components/TypesTable.vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))
+const photos = Array.from({ length: 16 }, (_, i) => i)
+const fade = ref(true)
+
+const types: TypeDef[] = [
+  {
+    name: 'ScrollbarValue',
+    description: 'What v-scrollbar accepts',
+    fields: [
+      { name: '(none) / true', type: 'undefined | true', description: 'The indicator, on the axes the element scrolls on' },
+      { name: 'false', type: 'false', description: "Off: the browser's scrollbar comes back (same as { disabled: true })" },
+      { name: "'indicator' / 'interactive'", type: 'string', description: 'Same as { mode }' },
+      { name: '{ … }', type: 'ScrollbarDirectiveOptions', description: 'Several settings at once' },
+    ],
+  },
+  {
+    name: 'ScrollbarDirectiveOptions',
+    fields: [
+      { name: 'mode', type: "'indicator' | 'interactive'", description: "'indicator' (default): thin and visual only, like Compose's nonInteractiveScrollbar. 'interactive': drag the thumb, or press the track to jump there and keep dragging, like interactiveScrollbar" },
+      { name: 'direction', type: "'auto' | 'vertical' | 'horizontal' | 'both'", description: "Which axes get one; 'auto' (default) follows the element's overflow-x / overflow-y" },
+      { name: 'fade', type: 'boolean', description: 'Show it only while scrolling (and while a mouse is over the interactive one), fading out after (default true)' },
+      { name: 'thickness', type: 'number', description: 'px (default 4 indicator, 8 interactive)' },
+      { name: 'thumbMinLength', type: 'number', description: 'Shortest the thumb gets, px (default 24)' },
+      { name: 'thumbMaxLengthFraction', type: 'number', description: 'Longest the thumb gets, as a fraction of the track (default 0.9)' },
+      { name: 'fadeDelay', type: 'number', description: 'ms after the last scroll before it fades (default 400)' },
+      { name: 'fadeDuration', type: 'number', description: 'ms the fade lasts (default 250)' },
+      { name: 'mainAxisInset', type: 'number', description: 'Gap at both ends of the track, px (default 2)' },
+      { name: 'crossAxisInset', type: 'number', description: 'Gap from the edge, px (default 0 indicator, 2 interactive)' },
+      { name: 'thumbColor', type: 'string', description: "Any CSS color (default var(--color-outline)); M3's opacities go on top: 70%, 80% hovered, 95% pressed" },
+      { name: 'trackColor', type: 'string', description: 'Any CSS color (default transparent)' },
+      { name: 'disabled', type: 'boolean', description: "Gives the browser's scrollbar back while true" },
+    ],
+  },
+]
+</script>
+
+<template>
+  <div>
+    <h1 class="mb-2 text-headline-large font-medium">v-scrollbar</h1>
+    <p class="mb-8 text-body-large text-on-surface-variant">
+      Material 3's scrollbar on any element that scrolls: your own list, a sidebar, a code block. The thin
+      indicator shows where you are while you scroll and fades out after; the interactive one is thicker and
+      you can drag it. It's the same scrollbar as MScrollable's
+      <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop, for when the
+      scroll container is already yours. Wheel, touch and keyboard scrolling stay the browser's.
+    </p>
+
+    <ComponentDemo
+      title="Indicator"
+      description="Put it on the element that scrolls. Scroll the list: the 4px indicator appears and fades out 400ms after you stop."
+      :code="`<ul v-scrollbar class=&quot;h-72 overflow-y-auto&quot;>…</ul>`"
+      :script="`// With createM3UI() installed, v-scrollbar is already registered.
+// Without the plugin, import it: a vScrollbar variable becomes v-scrollbar in the template.
+import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
+    >
+      <ul v-scrollbar="{ fade }" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
+        <li v-for="(m, i) in messages" :key="i" class="flex items-center gap-4 px-4 py-3">
+          <MIcon name="account_circle" class="text-on-surface-variant" />
+          <div class="min-w-0">
+            <p class="text-body-large">{{ m.from }}</p>
+            <p class="truncate text-body-medium text-on-surface-variant">{{ m.text }}</p>
+          </div>
+        </li>
+      </ul>
+      <label class="mt-3 flex items-center gap-3 text-body-medium">
+        <MSwitch v-model="fade" />
+        fade
+      </label>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Interactive"
+      description="'interactive' gives the 8px scrollbar: drag its thumb, or press the track to jump there and keep dragging. A mouse over it wakes it and keeps it visible. When it has faded out, touches go to the content."
+      :code="`<ul v-scrollbar=&quot;'interactive'&quot; class=&quot;h-72 overflow-y-auto&quot;>…</ul>`"
+    >
+      <ul v-scrollbar="'interactive'" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
+        <li v-for="(m, i) in messages" :key="i" class="px-4 py-3 text-body-large">{{ i + 1 }}. {{ m.text }}</li>
+      </ul>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Horizontal"
+      description="It follows the axes the element scrolls on: here only overflow-x. In a right-to-left page it mirrors (a vertical one sits on the left)."
+      :code="`<div v-scrollbar=&quot;'interactive'&quot; class=&quot;flex gap-3 overflow-x-auto pb-4&quot;>…</div>`"
+    >
+      <div v-scrollbar="'interactive'" class="flex w-full max-w-xl gap-3 overflow-x-auto overflow-y-hidden pb-4">
+        <div
+          v-for="i in photos"
+          :key="i"
+          class="flex h-28 w-40 shrink-0 items-center justify-center rounded-lg bg-secondary-container text-title-medium text-on-secondary-container"
+        >
+          {{ i + 1 }}
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Your own look"
+      description="Thickness, insets and colors are options. The thumb color keeps M3's opacities on top."
+      :code="`<pre v-scrollbar=&quot;{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }&quot;
+     class=&quot;h-48 overflow-auto&quot;>…</pre>`"
+    >
+      <pre
+        v-scrollbar="{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }"
+        class="h-48 w-full max-w-md overflow-auto rounded-xl bg-surface-container p-4 font-mono text-body-small"
+      >{{ messages.map((m, i) => `${String(i + 1).padStart(2, '0')}  ${m.from.padEnd(10)} ${m.text} — a long line that also scrolls sideways`).join('\n') }}</pre>
+    </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
+    <TypesTable :types="types" />
+
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
+      <p class="mb-2 text-title-small font-medium">Details</p>
+      <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
+        <li>A port of Compose's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">Modifier.nonInteractiveScrollbar</code> and <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">Modifier.interactiveScrollbar</code>: same sizes, insets, outline opacities, fade delay and duration</li>
+        <li>The track is drawn inside the element (absolutely positioned; a static element gets <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">position: relative</code>), so it doesn't work on elements without children, like a textarea</li>
+        <li>It follows the element's size and its content's (a ResizeObserver), and puts itself back if the content is replaced</li>
+        <li>For a ready-made scroll area with a fixed or maximum height, MScrollable's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop does the same</li>
+      </ul>
+    </MCard>
+
+    <ComponentPager current="v-scrollbar" />
+  </div>
+</template>
