@@ -23,6 +23,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Expressive menus: plain items inset 4dp with 4dp corners; selectable items use labelLarge',
         'Plain menu items: 48dp tall, 12dp sides, labelLarge and 24dp icons, as Compose\'s DropdownMenuItem',
         'Flyout submenus open and close with the menu\'s own scale + fade springs, from the side of their item',
         'MTimePicker\'s panel is M3\'s time picker (clock dial, keyboard input, OK / Cancel), as MTimePickerModal\'s, instead of an hour grid; use24h false works there now',
