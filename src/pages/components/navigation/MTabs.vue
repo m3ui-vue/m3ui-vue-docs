@@ -5,6 +5,8 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const tabsProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active tab value (v-model)' },
@@ -15,6 +17,11 @@ const tabsProps: PropDef[] = [
 ]
 
 const activeTab = ref<string | number>('home')
+const fancyTab = ref<string | number>('all')
+
+const tabsSlots: SlotDef[] = [
+  { name: 'indicator', scope: '{ index: number, tab: Tab }', description: "A custom indicator instead of the bar, as Compose TabRow's indicator with tabIndicatorOffset: drawn over the row in a box covering the selected tab's full width and height, moving on the same springs" },
+]
 const secondaryTab = ref<string | number>('all')
 const leadingTab = ref<string | number>('flights')
 const secondaryIconTab = ref<string | number>('inbox')
@@ -174,8 +181,27 @@ const manyTabsDemo = [
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Custom indicator"
+      description="The #indicator slot replaces the bar with any content, drawn in a box that covers the selected tab and moves on the indicator's springs, as Compose's FancyIndicator sample (a rounded border inset 5dp)."
+      :code="`<MTabs v-model=&quot;tab&quot; :tabs=&quot;tabs&quot; variant=&quot;secondary&quot;>
+  <template #indicator>
+    <div class=&quot;m-[5px] h-[calc(100%-10px)] rounded-[5px] border-2 border-primary&quot; />
+  </template>
+</MTabs>`"
+    >
+      <MTabs v-model="fancyTab" :tabs="secondaryTabsDemo" variant="secondary">
+        <template #indicator>
+          <div class="m-[5px] h-[calc(100%-10px)] rounded-[5px] border-2 border-primary" />
+        </template>
+      </MTabs>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="tabsProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="tabsSlots" />
 
     <ComponentPager current="MTabs" />
   </div>
