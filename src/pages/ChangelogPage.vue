@@ -113,6 +113,7 @@ const versions: Version[] = [
         'MToolbar docked: no divider by default (divider prop), align="fixed", safeArea',
         'Menus: Compose item spacing and 112–280dp width, shortcut style, grouped items from data',
         'MTopAppBar / MBottomAppBar: Compose title inset, centering, baseline padding, snap; icon insets',
+        'Minimum interactive size takes layout room (48dp, as Compose): icon buttons, small buttons, chips, controls; app bars/toolbar spacing, docked toolbar align between',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

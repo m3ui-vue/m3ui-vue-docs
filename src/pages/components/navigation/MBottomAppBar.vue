@@ -12,7 +12,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const bottomAppBarProps: PropDef[] = [
   { name: 'flexible', type: 'boolean', default: 'false', description: "M3 Expressive's FlexibleBottomAppBar: 64px instead of 80px, 16px side padding, actions spread across the bar, no FAB slot" },
-  { name: 'arrangement', type: "'start' | 'between' | 'around' | 'evenly' | 'fixed'", default: "'start' (standard), 'between' (flexible)", description: 'How the actions are spread; fixed centers them 32px apart' },
+  { name: 'arrangement', type: "'start' | 'between' | 'around' | 'evenly' | 'fixed'", default: "'start' (standard), 'between' (flexible)", description: "How the actions are spread; fixed centers them 32px between their 48px boxes (40px between icon buttons), Compose's FlexibleFixedHorizontalArrangement" },
   { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: 'Container color: surface-container, or a color\'s container for a vibrant bar' },
   { name: 'scrollBehavior', type: "'pinned' | 'exit-always'", default: "'pinned'", description: 'exit-always collapses the bar while the content scrolls down and brings it back when it scrolls up; left half-way, it snaps to the closer end' },
   { name: 'scrollTarget', type: 'HTMLElement | string | null', default: 'null (the window)', description: 'What exit-always follows: an element or a CSS selector for it' },

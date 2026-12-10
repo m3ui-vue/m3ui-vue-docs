@@ -80,7 +80,7 @@ const iconButtonEvents: EventDef[] = [
 
     <ComponentDemo
       title="Sizes"
-      description="Five preset sizes or a custom pixel value. On a touch screen the smaller ones still take a 48px tap (M3's minimum touch target): an invisible area around the button, so nothing moves."
+      description="Five preset sizes or a custom pixel value. The smaller ones still take 48x48 in the layout, their container centered in it (M3's minimum interactive size, Compose's minimumInteractiveComponentSize), so icon buttons side by side sit 48px apart; on a touch screen that whole box takes the tap. A margin utility on the button, or --m3-min-interactive-size: 0px on a container (Compose's LocalMinimumInteractiveComponentSize), turns it off."
       :code="`<MIconButton icon=&quot;favorite&quot; size=&quot;xs&quot; variant=&quot;tonal&quot; />
 <MIconButton icon=&quot;favorite&quot; size=&quot;sm&quot; variant=&quot;tonal&quot; />
 <MIconButton icon=&quot;favorite&quot; size=&quot;md&quot; variant=&quot;tonal&quot; />

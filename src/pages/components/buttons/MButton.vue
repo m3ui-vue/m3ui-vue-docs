@@ -146,7 +146,7 @@ const buttonProps: PropDef[] = [
 
     <ComponentDemo
       title="Sizes"
-      description="Five sizes following M3 spec. Default is sm (40px). On a touch screen xs and sm still take a 48px tap (M3's minimum touch target): an invisible area around the button, so nothing moves."
+      description="Five sizes following M3 spec. Default is sm (40px). xs and sm still take 48px of height in the layout, the button centered in it (M3's minimum interactive size, Compose's minimumInteractiveComponentSize); on a touch screen that box takes the tap. A margin utility on the button, or --m3-min-interactive-size: 0px on a container, turns it off."
       :code="`<MButton size=&quot;xs&quot;>Extra Small</MButton>
 <MButton size=&quot;sm&quot;>Small</MButton>
 <MButton size=&quot;md&quot;>Medium</MButton>

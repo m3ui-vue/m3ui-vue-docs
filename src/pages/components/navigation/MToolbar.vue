@@ -15,7 +15,7 @@ const toolbarProps: PropDef[] = [
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Layout direction' },
   { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: "Background color scheme: surface is M3's standard toolbar (surfaceContainer), primary the vibrant one (primaryContainer); secondary and tertiary are extras, not in M3" },
   { name: 'fabPosition', type: "'start' | 'end' | 'none'", default: "'none'", description: 'Where the #fab slot renders relative to the toolbar body' },
-  { name: 'align', type: "'start' | 'center' | 'end' | 'between' | 'fixed'", default: "'center'", description: "Item alignment along the main axis. between is the docked toolbar's default arrangement in Compose; fixed its other one: centered, 32px apart" },
+  { name: 'align', type: "'start' | 'center' | 'end' | 'between' | 'fixed'", default: "'between' (docked), 'center' (floating)", description: "Item alignment along the main axis. between is the docked toolbar's default arrangement in Compose (FlexibleHorizontalArrangement); fixed its other one: centered, 32px between the items' 48px boxes (40px between icon buttons). start and end are extras. Items sit side by side with no gap: icon buttons are 48px apart through their minimum interactive size" },
   { name: 'divider', type: 'boolean', default: 'false', description: "Draw a divider line along a docked toolbar's inner edge (the look before 2.0.0; M3's docked toolbar has none)" },
   { name: 'safeArea', type: 'boolean', default: 'false', description: "Pad a horizontal docked toolbar by the bottom and side safe areas (gesture bar, notch), as Compose's windowInsets does, for one at the bottom of the screen" },
   { name: 'expanded (v-model)', type: 'boolean', default: 'true', description: 'A floating toolbar\'s state. Collapsed, a toolbar with a FAB shows only the FAB (which grows to 80px) and one without shows only its center, closing #leading and #trailing. What it hides is out of reach for keyboard and screen readers. No effect on a docked toolbar' },
@@ -290,7 +290,7 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
 
     <ComponentDemo
       title="Docked Toolbar"
-      description="M3's docked toolbar (Compose's FlexibleBottomAppBar): edge to edge, 64px tall, no divider. align=&quot;between&quot; spreads the actions (Compose's default arrangement), align=&quot;fixed&quot; centers them 32px apart. safe-area pads it by the gesture bar when it sits at the bottom of the screen; divider brings back a line along its edge. Spans the full width (or height if vertical)."
+      description="M3's docked toolbar (Compose's FlexibleBottomAppBar): edge to edge, 64px tall, no divider. It spreads the actions by default (align=&quot;between&quot;, Compose's default arrangement); align=&quot;fixed&quot; centers them 40px apart. safe-area pads it by the gesture bar when it sits at the bottom of the screen; divider brings back a line along its edge. Spans the full width (or height if vertical)."
       :code="`<MToolbar variant=&quot;docked&quot; align=&quot;between&quot; safe-area>
   <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
   <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
