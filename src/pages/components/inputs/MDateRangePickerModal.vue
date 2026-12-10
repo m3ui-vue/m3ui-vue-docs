@@ -11,13 +11,19 @@ import type { EventDef } from '@/components/EventsTable.vue'
 
 const showDateRangePicker = ref(false)
 const dateRangeModalVal = ref<DateRange>({ start: null, end: null })
+const showTypedRange = ref(false)
+const typedRange = ref<DateRange>({ start: null, end: null })
 
 const dateRangePickerModalProps: PropDef[] = [
   { name: 'modelValue', type: 'DateRange', description: 'Selected date range (v-model) — see the DateRange type on the MDateRangePicker page' },
   { name: 'show', type: 'boolean', default: 'false', description: 'Controls dialog visibility (v-model:show)' },
   { name: 'min', type: 'string', description: 'Minimum selectable date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum selectable date (YYYY-MM-DD)' },
-  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers; years with no day inside min/max are disabled' },
+  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers and a typed date may fall in; years with no day inside min/max are disabled' },
+  { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed" },
+  { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
+  { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "The mode it opens in: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
+  { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the header's toggle between picking and typing (Compose's showModeToggle)" },
   { name: 'locale', type: 'string', description: "Locale for month/day names. Falls back to the app's configured locale (createM3UI({ locale })) — same pattern as MRelativeTime" },
   { name: 'title', type: 'string', default: "'Select range'", description: 'Dialog title' },
 ]
@@ -25,6 +31,7 @@ const dateRangePickerModalProps: PropDef[] = [
 const dateRangePickerModalEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'DateRange', description: 'Emitted when the end date is confirmed — powers v-model' },
   { name: 'update:show', payload: 'boolean', description: 'Emitted when the dialog opens or closes — powers v-model:show' },
+  { name: 'update:displayMode', payload: "'picker' | 'input'", description: 'The mode the toggle switched to — powers v-model:display-mode' },
 ]
 </script>
 
@@ -32,8 +39,9 @@ const dateRangePickerModalEvents: EventDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerModal</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A modal, centered date range picker with range highlighting — the sibling of MDateRangePicker, a fully
-      separate component rather than a shared internal.
+      A modal, centered date range picker, Compose's DateRangePicker in a dialog: the month grid with the range
+      highlighted or, with the header's toggle, the two dates typed, then Cancel / OK. Its insides are the same as
+      MDateRangePickerInline's (the picker laid out in the page) and MDateRangePicker's mode="modal".
     </p>
 
     <ComponentDemo
@@ -51,6 +59,23 @@ const dateRangePickerModalEvents: EventDef[] = [
         </span>
       </div>
       <MDateRangePickerModal v-model="dateRangeModalVal" v-model:show="showDateRangePicker" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Typing the range"
+      description="display-mode=&quot;input&quot; opens it on Compose's DateRangeInput: a start and an end field in the locale's order. An end before the start (or a start after the end) shows &quot;Invalid date range input&quot; and isn't taken."
+      :code="`<template>
+  <MButton @click=&quot;show = true&quot;>Type a range</MButton>
+  <MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />
+</template>`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showTypedRange = true">Type a range</MButton>
+        <span v-if="typedRange.start" class="text-body-medium text-on-surface-variant">
+          {{ typedRange.start }} → {{ typedRange.end ?? '...' }}
+        </span>
+      </div>
+      <MDateRangePickerModal v-model="typedRange" v-model:show="showTypedRange" display-mode="input" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

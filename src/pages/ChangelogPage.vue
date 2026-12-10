@@ -58,6 +58,7 @@ const versions: Version[] = [
         'MDialog scroll dividers (dividers prop), full-screen header color on scroll, AlertDialog color props',
         'MTabs icon-only tabs, badges, tablist keyboard, #tab slot, divider / edgePadding; content-wide primary indicator',
         'MNavigationSuite visible (animated hide), fabAlign, bar-classic / rail-classic / drawer layouts',
+        'MDatePickerInline / MDateRangePickerInline, typed input mode on the date dialogs, selectableDates / selectableYears',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

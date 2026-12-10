@@ -13,6 +13,12 @@ const dateModalVal = ref<string | null>(null)
 const showBirth = ref(false)
 const birthVal = ref<string | null>('1990-05-14')
 const todayIso = new Date().toISOString().slice(0, 10)
+const showTyped = ref(false)
+const typedVal = ref<string | null>(null)
+const showWeekday = ref(false)
+const weekdayVal = ref<string | null>(null)
+// Compose's SelectableDates sample: no weekends
+const noWeekends = (iso: string) => ![0, 6].includes(new Date(`${iso}T00:00:00`).getDay())
 
 const datePickerModalProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected date in YYYY-MM-DD format (v-model)' },
@@ -21,12 +27,17 @@ const datePickerModalProps: PropDef[] = [
   { name: 'max', type: 'string', description: 'Maximum selectable date (YYYY-MM-DD)' },
   { name: 'locale', type: 'string', description: "Locale for month/day names. Falls back to the app's configured locale (createM3UI({ locale })) — same pattern as MRelativeTime" },
   { name: 'title', type: 'string', default: "'Select date'", description: 'Dialog title' },
-  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers; years with no day inside min/max are disabled' },
+  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers and a typed date may fall in; years with no day inside min/max are disabled' },
+  { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed" },
+  { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
+  { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "The mode it opens in: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
+  { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the header's toggle between picking and typing (Compose's showModeToggle)" },
 ]
 
 const datePickerModalEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'string | null', description: 'Emitted when a date is confirmed — powers v-model' },
   { name: 'update:show', payload: 'boolean', description: 'Emitted when the dialog opens or closes — powers v-model:show' },
+  { name: 'update:displayMode', payload: "'picker' | 'input'", description: 'The mode the toggle switched to — powers v-model:display-mode' },
 ]
 </script>
 
@@ -34,8 +45,9 @@ const datePickerModalEvents: EventDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MDatePickerModal</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A modal, centered date picker with calendar and keyboard input modes — the sibling of MDatePicker, a fully
-      separate component rather than a shared internal (see the component docs' "inline vs. Modal" note).
+      A modal, centered date picker, Compose's DatePickerDialog around a DatePicker: the month grid or, with the
+      header's toggle, the date typed in the locale's order, then Cancel / OK. Its insides are the same as
+      MDatePickerInline's (the picker laid out in the page) and MDatePicker's mode="modal".
     </p>
 
     <ComponentDemo
@@ -81,6 +93,39 @@ const today = new Date().toISOString().slice(0, 10)
         <span v-if="birthVal" class="text-body-medium text-on-surface-variant">{{ birthVal }}</span>
       </div>
       <MDatePickerModal v-model="birthVal" v-model:show="showBirth" title="Birth date" :max="todayIso" :year-range="[1920, 2100]" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Typing the date"
+      description="display-mode=&quot;input&quot; opens it on Compose's DateInput: an outlined field that takes digits only and draws the locale's delimiters (DD/MM/YYYY in Spain, MM/DD/YYYY in the US). A date that isn't one, falls outside yearRange or isn't allowed shows Compose's error and leaves OK disabled. The header's calendar icon goes back to the grid."
+      :code="`<template>
+  <MButton @click=&quot;show = true&quot;>Type a date</MButton>
+  <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />
+</template>`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showTyped = true">Type a date</MButton>
+        <span v-if="typedVal" class="text-body-medium text-on-surface-variant">{{ typedVal }}</span>
+      </div>
+      <MDatePickerModal v-model="typedVal" v-model:show="showTyped" display-mode="input" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Selectable dates"
+      description="selectableDates decides day by day which ones can be picked, on top of min/max (Compose's SelectableDates): here weekdays only. Typed weekends are refused with &quot;Date not allowed&quot;. selectableYears does the same for whole years."
+      :code="`<script setup lang=&quot;ts&quot;>
+const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())
+</script>
+
+<template>
+  <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; :selectable-dates=&quot;noWeekends&quot; />
+</template>`"
+    >
+      <div class="flex items-center gap-4">
+        <MButton @click="showWeekday = true">Pick a weekday</MButton>
+        <span v-if="weekdayVal" class="text-body-medium text-on-surface-variant">{{ weekdayVal }}</span>
+      </div>
+      <MDatePickerModal v-model="weekdayVal" v-model:show="showWeekday" :selectable-dates="noWeekends" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
