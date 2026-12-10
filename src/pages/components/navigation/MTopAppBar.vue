@@ -12,6 +12,8 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const topAppBarProps: PropDef[] = [
+  { name: 'collapsedHeight', type: 'number', default: '64', description: "Height in px of a medium/large bar's top row, the bar's height once collapsed (Compose's collapsedHeight)" },
+  { name: 'expandedHeight', type: 'number', description: "Height in px of the bar expanded (Compose's expandedHeight): a medium/large bar's two rows together, or a single-row bar's height. Default: the variant's (64, 112, 152; flexible 112/136, 120/152). Never below collapsedHeight" },
   { name: 'title', type: 'string', description: 'App bar title' },
   { name: 'variant', type: "'center' | 'small' | 'medium' | 'large'", default: "'small'", description: '64dp small/center-aligned row, or a 112dp medium / 152dp large two-row layout with the title below' },
   { name: 'subtitle', type: 'string', description: 'A line below the title: small, center-aligned and flexible medium/large bars' },
@@ -40,6 +42,7 @@ const scrollVariantOptions: SegmentedOption[] = [
   { value: 'large', label: 'Large' },
 ]
 const scrollEl = ref<HTMLElement | null>(null)
+const customScrollEl = ref<HTMLElement | null>(null)
 const mails = Array.from({ length: 24 }, (_, i) => ({ from: ['Ana', 'Bruno', 'Carla', 'Diego'][i % 4], subject: `Message ${i + 1}` }))
 
 const topAppBarEvents = [
@@ -47,8 +50,8 @@ const topAppBarEvents = [
 ]
 
 const topAppBarSlots: SlotDef[] = [
-  { name: '#title', description: 'Custom title content (default: renders the title prop)' },
-  { name: '#subtitle', description: 'Custom subtitle content (default: renders the subtitle prop)' },
+  { name: '#title', description: "Custom title content (default: renders the title prop). Props: { expanded }, true in a medium/large bar's big bottom row and false in its small top row (and in a single-row bar), so each can show a different title (Compose's TwoRowsTopAppBar title(expanded))" },
+  { name: '#subtitle', description: "Custom subtitle content (default: renders the subtitle prop). Props: { expanded }, as #title's" },
   { name: '#navigation', description: 'Custom leading area (default: an MIconButton built from the navigationIcon prop)' },
   { name: '#actions', description: 'Trailing action buttons' },
 ]
@@ -169,6 +172,39 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
             <p class="text-title-small text-on-surface">{{ m.from }}</p>
             <p class="text-body-medium text-on-surface-variant">{{ m.subject }}</p>
           </div>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Custom Heights and Titles"
+      description="collapsed-height and expanded-height set a medium/large bar's heights (Compose's TwoRowsTopAppBar), and #title / #subtitle get { expanded } so the big row and the collapsed one can say different things. Scroll the list."
+      :code="`<MTopAppBar
+  variant=&quot;large&quot;
+  :collapsed-height=&quot;56&quot;
+  :expanded-height=&quot;200&quot;
+  scroll-behavior=&quot;exit-until-collapsed&quot;
+  :scroll-target=&quot;scrollEl&quot;
+  navigation-icon=&quot;arrow_back&quot;
+>
+  <template #title=&quot;{ expanded }&quot;>{{ expanded ? 'Good morning, Ana' : 'Home' }}</template>
+</MTopAppBar>`"
+    >
+      <div ref="customScrollEl" class="h-[420px] w-full max-w-sm overflow-y-auto rounded-xl border border-outline-variant bg-surface">
+        <MTopAppBar
+          variant="large"
+          :collapsed-height="56"
+          :expanded-height="200"
+          scroll-behavior="exit-until-collapsed"
+          :scroll-target="customScrollEl"
+          navigation-icon="arrow_back"
+          navigation-label="Back"
+        >
+          <template #title="{ expanded }">{{ expanded ? 'Good morning, Ana' : 'Home' }}</template>
+        </MTopAppBar>
+        <div v-for="m in mails" :key="m.subject" class="border-b border-outline-variant px-4 py-3">
+          <p class="text-title-small text-on-surface">{{ m.from }}</p>
+          <p class="text-body-medium text-on-surface-variant">{{ m.subject }}</p>
         </div>
       </div>
     </ComponentDemo>
