@@ -30,6 +30,8 @@ const versions: Version[] = [
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',
       ],
       fixed: [
+        'MAutocomplete and MMultiAutocomplete keep the focus in the field on Escape and after a pick, and look focused with the list closed',
+        'MSearchField\'s search icon is onSurface, as MSearchBar\'s',
         'MMultiSelect, MMultiAutocomplete and MSlider inside a disabled MForm look and read disabled (arrow, clear, input, slider thumbs)',
         'MDatePickerModal, MDateRangePickerModal and MTimePickerModal mounted already open show their value',
         'MContextMenu opened with a right click no longer shows a focus ring on its first item the first time',
