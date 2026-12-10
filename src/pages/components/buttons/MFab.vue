@@ -16,7 +16,7 @@ const fabProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'Extended FAB label text' },
   { name: 'expanded', type: 'boolean', default: 'true', description: 'Extended FAB only: false collapses it to a plain FAB (the label fades out and the width shrinks to a square), e.g. while the content scrolls' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'surface'", default: "'primary' ('secondary' in MBottomAppBar)", description: 'Color scheme' },
-  { name: 'size', type: "'small' | 'regular' | 'medium' | 'large'", default: "'regular'", description: "FAB size. With a label, small/medium/large are M3 Expressive's extended FABs (56/80/96px with bigger labels); regular is the baseline extended FAB" },
+  { name: 'size', type: "'small' | 'regular' | 'medium' | 'large'", default: "'regular'", description: "FAB size. With a label, small/medium/large are M3 Expressive's extended FABs (56/80/96px with 24/28/36px icons and bigger labels); regular is the baseline extended FAB. The large FAB's icon is 36px" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'items', type: 'SpeedDialItem[]', description: 'Speed-dial child items (see the type below)' },
   { name: 'direction', type: "'up' | 'down' | 'left' | 'right' | 'radial'", default: "'up'", description: 'Speed-dial expand direction' },
@@ -117,7 +117,7 @@ function toggleLayer(id: string) {
 
     <ComponentDemo
       title="Extended FAB Sizes"
-      description="M3 Expressive's small, medium and large extended FABs: 56, 80 and 96px tall, with title-medium, title-large and headline-small labels. Toggle the switch to collapse them to plain FABs, as you would while the content scrolls."
+      description="The baseline extended FAB, then M3 Expressive's small, medium and large ones: 56, 80 and 96px tall, with 24, 28 and 36px icons and title-medium, title-large and headline-small labels. Toggle the switch to collapse them to plain FABs, as you would while the content scrolls: the width springs like Compose's (the expressive sizes on FastSpatial both ways; the baseline one collapses on the slower DefaultSpatial and fades its label back in on DefaultEffects), and with the Expressive motion scheme it overshoots a little."
       :code="`<MFab icon=&quot;edit&quot; label=&quot;Compose&quot; size=&quot;small&quot; :expanded=&quot;expanded&quot; />
 <MFab icon=&quot;edit&quot; label=&quot;Compose&quot; size=&quot;medium&quot; :expanded=&quot;expanded&quot; />
 <MFab icon=&quot;edit&quot; label=&quot;Compose&quot; size=&quot;large&quot; :expanded=&quot;expanded&quot; />`"
