@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { MMenu, MMenuItem, MMenuDivider, MButton, MIconButton, MIcon, MAvatar, useToast } from '@m3ui-vue/m3ui-vue'
+import { MMenu, MMenuItem, MMenuDivider, MMenuGroup, MButton, MIconButton, MIcon, MAvatar, useToast } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -37,6 +37,9 @@ const vibrantViews = [
 const showHidden = ref(false)
 const showExtensions = ref(true)
 const showPreview = ref(true)
+const groupSort = ref('name')
+const groupStyle = ref<string[]>(['bold'])
+const groupZoom = ref(100)
 
 function toggleFilter(key: keyof typeof filters) {
   filters[key] = !filters[key]
@@ -64,7 +67,15 @@ const menuItemProps: PropDef[] = [
   { name: 'keepOpen', type: 'boolean', default: 'true with checked, false otherwise', description: 'Keep the menu open after this item is clicked, instead of the default close-on-click. Useful for toggle items where the user picks several without the menu closing on every tap.' },
   { name: 'selected', type: 'boolean', description: "Makes it one choice of several (M3's SelectableDropdownMenuItem, radio-like): tertiary container, rounder corners and a check while true. Leave unset for a plain item." },
   { name: 'checked', type: 'boolean', description: "Makes it an on/off setting (v-model:checked, M3's CheckableDropdownMenuItem, checkbox-like): same look as selected while true. Leave unset for a plain item." },
+  { name: 'value', type: 'unknown', description: 'Its value inside an MMenuGroup with v-model: the group makes it one choice of several, or with multiple an on/off setting, from that model (no selected / v-model:checked needed).' },
+  { name: 'supportingText', type: 'string', description: "A second line under the label (Compose's supportingText), in bodyMedium." },
   { name: 'selectedIcon', type: 'string', default: "'check'", description: 'Icon shown while selected or checked. Without an icon, a check slides in beside the label; with an icon, that icon stays and turns filled unless you set this.' },
+]
+
+const menuGroupProps: PropDef[] = [
+  { name: 'title', type: 'string', description: "Text over the group, with a divider under it (Compose's DropdownMenuGroupLabel). Also names the group for screen readers. The #title slot replaces it." },
+  { name: 'modelValue', type: 'unknown', description: 'The value of the chosen item, or with multiple the array of the checked ones. Drives the items that have a value. Leave unset and the items work on their own.' },
+  { name: 'multiple', type: 'boolean', default: 'false', description: 'Each item with a value is an on/off setting and modelValue an array; the menu stays open while toggling.' },
 ]
 
 const menuItemEvents = [
@@ -439,6 +450,55 @@ const menuItemSlots: SlotDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
+      title="Groups"
+      description="MMenuGroup is Compose's DropdownMenuGroup: a title over a divider, then its items; in an expressive menu each group is its own rounded box. With v-model the items that have a value become one choice, or with multiple on/off settings kept in an array. A group can also hold any other content, like the zoom row of icon buttons here (a group without a title). Items take supportingText for a second line."
+      :code="`<MMenu variant=&quot;expressive&quot;>
+  <template #trigger>
+    <MButton variant=&quot;tonal&quot; icon=&quot;tune&quot;>View</MButton>
+  </template>
+  <MMenuGroup v-model=&quot;sort&quot; title=&quot;Sort by&quot;>
+    <MMenuItem value=&quot;name&quot;>Name</MMenuItem>
+    <MMenuItem value=&quot;date&quot; supporting-text=&quot;Newest first&quot;>Date modified</MMenuItem>
+    <MMenuItem value=&quot;size&quot;>Size</MMenuItem>
+  </MMenuGroup>
+  <MMenuGroup v-model=&quot;style&quot; title=&quot;Text&quot; multiple>
+    <MMenuItem value=&quot;bold&quot; icon=&quot;format_bold&quot;>Bold</MMenuItem>
+    <MMenuItem value=&quot;italic&quot; icon=&quot;format_italic&quot;>Italic</MMenuItem>
+  </MMenuGroup>
+  <MMenuGroup>
+    <div class=&quot;flex items-center justify-center gap-1 px-3 py-1&quot;>
+      <MIconButton icon=&quot;remove&quot; variant=&quot;tonal&quot; label=&quot;Zoom out&quot; @click=&quot;zoom -= 10&quot; />
+      <span class=&quot;w-14 text-center text-label-large&quot;>{{ zoom }}%</span>
+      <MIconButton icon=&quot;add&quot; variant=&quot;tonal&quot; label=&quot;Zoom in&quot; @click=&quot;zoom += 10&quot; />
+    </div>
+  </MMenuGroup>
+</MMenu>`"
+    >
+      <MMenu variant="expressive">
+        <template #trigger>
+          <MButton variant="tonal" icon="tune">View</MButton>
+        </template>
+        <MMenuGroup v-model="groupSort" title="Sort by">
+          <MMenuItem value="name">Name</MMenuItem>
+          <MMenuItem value="date" supporting-text="Newest first">Date modified</MMenuItem>
+          <MMenuItem value="size">Size</MMenuItem>
+        </MMenuGroup>
+        <MMenuGroup v-model="groupStyle" title="Text" multiple>
+          <MMenuItem value="bold" icon="format_bold">Bold</MMenuItem>
+          <MMenuItem value="italic" icon="format_italic">Italic</MMenuItem>
+        </MMenuGroup>
+        <MMenuGroup>
+          <div class="flex items-center justify-center gap-1 px-3 py-1">
+            <MIconButton icon="remove" variant="tonal" label="Zoom out" @click="groupZoom -= 10" />
+            <span class="w-14 text-center text-label-large">{{ groupZoom }}%</span>
+            <MIconButton icon="add" variant="tonal" label="Zoom in" @click="groupZoom += 10" />
+          </div>
+        </MMenuGroup>
+      </MMenu>
+      <span class="ms-3 text-body-small text-on-surface-variant">sort: {{ groupSort }} · text: {{ groupStyle.join(', ') || 'none' }} · zoom: {{ groupZoom }}%</span>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Selectable and Checkable Items"
       description="selected makes an item one choice of several, checked (v-model:checked) an on/off setting, as M3 Expressive's SelectableDropdownMenuItem and CheckableDropdownMenuItem: the item takes the tertiary container, rounds its corners and slides a check in. Checked items keep the menu open; selected ones close it."
       :code="`<MMenu variant=&quot;expressive&quot;>
@@ -631,6 +691,9 @@ const showPreview = ref(true)`"
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">MMenuItem Slots</h3>
     <SlotsTable :slots="menuItemSlots" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">MMenuGroup Props</h3>
+    <PropsTable :props="menuGroupProps" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">MMenuDivider Props</h3>
     <PropsTable :props="menuDividerProps" />
