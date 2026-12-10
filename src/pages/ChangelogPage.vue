@@ -131,6 +131,7 @@ const versions: Version[] = [
         'MContextMenu opened with a right click no longer shows a focus ring on its first item the first time',
         'MPhoneInput\'s disabled filled box has the 4% container of the other disabled fields',
         'MMultiSelect\'s and MMultiAutocomplete\'s modal lists are announced as dialogs titled by their label, like the single selects\'',
+        'Spreadsheet ROUND/AND/OR/COUNTIF/SUMIF, MMarkdown multi-line highlight, MFlowMinimap re-fit, bare gamma in math',
       ],
     },
   },
