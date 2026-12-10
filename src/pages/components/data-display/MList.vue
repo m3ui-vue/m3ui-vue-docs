@@ -42,10 +42,10 @@ const listItemProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'Primary text (headline)' },
   { name: 'overline', type: 'string', description: 'Small label above the title' },
   { name: 'subtitle', type: 'string', description: 'Secondary text (line 2)' },
-  { name: 'description', type: 'string', description: 'Tertiary text (line 3)' },
+  { name: 'description', type: 'string', description: 'Tertiary text (line 3), in the same style as the subtitle (all supporting text is Body Medium in M3)' },
   { name: 'lines', type: '1 | 2 | 3', description: 'Number of text lines — auto-detected from which text props/parent MList lines are set when omitted' },
   { name: 'icon', type: 'string', description: 'Leading Material Symbol icon' },
-  { name: 'leading', type: "'icon' | 'avatar' | 'checkbox' | 'radio' | 'image' | 'icon-container'", description: "Leading element type — auto-resolves to 'icon'/'avatar'/'image' from icon/avatarName/image when omitted" },
+  { name: 'leading', type: "'icon' | 'avatar' | 'checkbox' | 'radio' | 'image' | 'icon-container'", description: "Leading element type — auto-resolves to 'icon'/'avatar'/'image' from icon/avatarName/image when omitted. 'checkbox' and 'radio' show the row's state (selected in a selectable list, or a toggleable item's value): the row is the control, so a click on the box or anywhere on the row acts once" },
   { name: 'avatarName', type: 'string', description: "Name for the avatar (when leading='avatar')" },
   { name: 'avatarSrc', type: 'string', description: "Photo for the avatar (when leading='avatar'); the initials of avatarName show while it's missing or broken" },
   { name: 'image', type: 'string', description: "Image URL (when leading='image')" },
@@ -54,12 +54,15 @@ const listItemProps: PropDef[] = [
   { name: 'trailingText', type: 'string', description: 'Trailing text label' },
   { name: 'trailing', type: "'icon' | 'text' | 'switch' | 'checkbox'", description: 'Trailing element type — auto-resolves from trailingIcon/trailingText when omitted' },
   { name: 'trailingValue', type: 'boolean', description: 'Value for a trailing switch/checkbox (v-model:trailingValue)' },
+  { name: 'toggleable', type: 'boolean', default: 'false', description: "The whole row toggles trailingValue (M3's toggleable list item): a click or Space anywhere on it flips the value once, the row is a checkbox (a switch with trailing='switch') for the keyboard and screen readers, its switch/checkbox only shows the state, and while on it takes the selected colors" },
+  { name: 'align', type: "'center' | 'top'", description: 'Vertical alignment of the leading, text and trailing parts. By default centered, and at the top for three-line items' },
+  { name: 'dragged', type: 'boolean', default: 'false', description: "Dragged look of a reorderable item (tertiary container, large corners, elevation 4). Set it while you drag the row, e.g. from MDragDropList's dragging slot value" },
   { name: 'value', type: 'string | number', description: 'Selection value — compared against the parent MList selected prop' },
   { name: 'active', type: 'boolean', default: 'false', description: 'Force the active/highlighted state regardless of parent list selection' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disabled state (38% opacity, blocks interaction)' },
   { name: 'clickable', type: 'boolean', description: 'Force interactive styling/behavior (auto-true when href, to, @click, selectable, or expandable apply). A clickable item that isn\'t a link is a button inside its list item: focusable, Enter and Space click it' },
   { name: 'href', type: 'string', description: 'Link URL — renders the item as an <a>' },
-  { name: 'to', type: 'string | object', description: 'Vue Router destination — renders the item as a router-link' },
+  { name: 'to', type: 'string | object', description: 'Vue Router destination — renders the item as a RouterLink (a plain <a href> for a string without vue-router). A disabled link has no destination, and an active one is marked as the current page' },
   { name: 'expandable', type: 'boolean', default: 'false', description: 'Show an expand/collapse chevron revealing the #children slot' },
   { name: 'expanded', type: 'boolean', description: 'Control the expanded state (v-model:expanded) — otherwise managed internally' },
   { name: 'indent', type: 'number | string', default: '32px', description: 'Indent of the expanded #children: px, or any CSS length. Narrow it on small screens' },
@@ -67,7 +70,7 @@ const listItemProps: PropDef[] = [
 
 const listItemEvents: EventDef[] = [
   { name: 'click', payload: 'MouseEvent', description: 'Fires on any click, including on an expandable item (right before it toggles)' },
-  { name: 'update:trailingValue', payload: 'boolean', description: "Fires when a trailing switch/checkbox is toggled (trailing='switch' | 'checkbox')" },
+  { name: 'update:trailingValue', payload: 'boolean', description: "Fires when a trailing switch/checkbox is toggled (trailing='switch' | 'checkbox'), or when a toggleable row is clicked" },
   { name: 'update:expanded', payload: 'boolean', description: 'Fires when an expandable item is toggled open/closed' },
 ]
 
@@ -114,6 +117,13 @@ const notifications = ref(true)
 const autoUpdate = ref(false)
 const segSelected = ref<string | number | null>('display')
 const cutout = ref(true)
+// Toggleable rows demo
+const wifi = ref(true)
+const bluetooth = ref(false)
+const syncPhotos = ref(true)
+const syncContacts = ref(false)
+// Radio selection demo
+const ringtone = ref<string | number | null>('chime')
 </script>
 
 <template>
@@ -326,6 +336,52 @@ const cutout = ref(true)
             <MListItem title="Dark Mode" icon="dark_mode" trailing="switch" :trailing-value="darkMode" @update:trailing-value="darkMode = $event" />
             <MListItem title="Notifications" icon="notifications" trailing="switch" :trailing-value="notifications" @update:trailing-value="notifications = $event" />
             <MListItem title="Auto-update" icon="system_update" trailing="switch" :trailing-value="autoUpdate" @update:trailing-value="autoUpdate = $event" />
+          </MList>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Toggleable Rows"
+      description="With toggleable the whole row is the switch or checkbox: a click or Space anywhere on it toggles the value once, and while on, the row takes the selected colors (as M3's toggleable list item does)."
+      :code="`<template>
+  <MList>
+    <MListItem v-model:trailing-value=&quot;wifi&quot; toggleable title=&quot;Wi-Fi&quot; icon=&quot;wifi&quot; trailing=&quot;switch&quot; />
+    <MListItem v-model:trailing-value=&quot;bluetooth&quot; toggleable title=&quot;Bluetooth&quot; icon=&quot;bluetooth&quot; trailing=&quot;switch&quot; />
+    <MListItem v-model:trailing-value=&quot;syncPhotos&quot; toggleable title=&quot;Photos&quot; subtitle=&quot;Back up new photos&quot; leading=&quot;checkbox&quot; />
+    <MListItem v-model:trailing-value=&quot;syncContacts&quot; toggleable title=&quot;Contacts&quot; subtitle=&quot;Sync with your account&quot; leading=&quot;checkbox&quot; />
+  </MList>
+</template>`"
+    >
+      <div class="w-full max-w-sm">
+        <MCard variant="outlined" class="overflow-hidden">
+          <MList>
+            <MListItem v-model:trailing-value="wifi" toggleable title="Wi-Fi" icon="wifi" trailing="switch" />
+            <MListItem v-model:trailing-value="bluetooth" toggleable title="Bluetooth" icon="bluetooth" trailing="switch" />
+            <MListItem v-model:trailing-value="syncPhotos" toggleable title="Photos" subtitle="Back up new photos" leading="checkbox" />
+            <MListItem v-model:trailing-value="syncContacts" toggleable title="Contacts" subtitle="Sync with your account" leading="checkbox" />
+          </MList>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Single Selection with Radios"
+      description="In a selectable list, leading='radio' shows which item is selected; the row is the control, so a click on the radio or anywhere on the row selects it. Three-line items line up their leading and trailing parts at the top."
+      :code="`<template>
+  <MList selectable :selected=&quot;ringtone&quot; @update:selected=&quot;ringtone = $event&quot;>
+    <MListItem title=&quot;Chime&quot; value=&quot;chime&quot; leading=&quot;radio&quot; />
+    <MListItem title=&quot;Marimba&quot; value=&quot;marimba&quot; leading=&quot;radio&quot; />
+    <MListItem title=&quot;Silent&quot; subtitle=&quot;No sound&quot; description=&quot;Calls and notifications still vibrate if vibration is on&quot; value=&quot;silent&quot; leading=&quot;radio&quot; trailing-icon=&quot;volume_off&quot; />
+  </MList>
+</template>`"
+    >
+      <div class="w-full max-w-sm">
+        <MCard variant="outlined" class="overflow-hidden">
+          <MList selectable :selected="ringtone" @update:selected="ringtone = $event">
+            <MListItem title="Chime" value="chime" leading="radio" />
+            <MListItem title="Marimba" value="marimba" leading="radio" />
+            <MListItem title="Silent" subtitle="No sound" description="Calls and notifications still vibrate if vibration is on" value="silent" leading="radio" trailing-icon="volume_off" />
           </MList>
         </MCard>
       </div>
