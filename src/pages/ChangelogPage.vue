@@ -94,6 +94,7 @@ const versions: Version[] = [
         'MNavigationRail is Compose\'s WideNavigationRail (96px, springs, modal panel from the rail); top/center/bottom sections, classic variant, selectedIcon',
         'MNavigationDrawer: state layer, 24dp end padding, badge colors, links without vue-router; selectedIcon, #footer, v-model:selected',
         'MFab visible, lowered, iconPos, toggle morph; MFabMenu is Compose\'s FloatingActionButtonMenu, non-modal by default',
+        'MSearchBar spring morph in every variant, docked-gap variant',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

@@ -13,13 +13,14 @@ const searchBarProps: PropDef[] = [
   { name: 'modelValue', type: 'string', default: "''", description: 'Search query (v-model)' },
   { name: 'expanded', type: 'boolean', description: 'Controls the expanded/collapsed state (v-model:expanded) — also works uncontrolled if omitted' },
   { name: 'placeholder', type: 'string', description: "Defaults to the locale's \"Search...\"" },
-  { name: 'variant', type: "'docked' | 'fullscreen' | 'fullscreen-contained'", default: "'docked'", description: "'docked' grows into a rounded panel anchored below the bar; 'fullscreen' takes over the viewport (the mobile M3 pattern); 'fullscreen-contained' (Material 3 Expressive) also takes the viewport but keeps the input in its pill shape, with no divider. The leading icon becomes a back button either way once expanded." },
+  { name: 'variant', type: "'docked' | 'docked-gap' | 'fullscreen' | 'fullscreen-contained'", default: "'docked'", description: "'docked' grows down out of the bar into a rounded panel (at least 240px, at most 2/3 of the screen); 'docked-gap' (Material 3 Expressive, for tablets and desktops) keeps the bar and opens the results in their own dropdown 2px below it, over a scrim, down to half the screen; 'fullscreen' grows out of the bar into the whole viewport (the mobile M3 pattern); 'fullscreen-contained' (Material 3 Expressive) also takes the viewport but keeps the input in its pill shape, with no divider. The leading icon becomes a back button once expanded, and each variant expands and collapses on Compose's springs." },
   { name: 'leadingIcon', type: 'string', default: "'search'", description: 'Icon shown in the collapsed bar' },
   { name: 'iconPosition', type: "'start' | 'end'", default: "'start'", description: "Which side of the collapsed bar the leading icon sits on. The expanded panel's back button always stays at the start" },
   { name: 'textAlign', type: "'start' | 'center'", default: "'start'", description: 'Centers the input/placeholder text (an iOS-style look) instead of the M3-standard start alignment' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner in the expanded header instead of the clear button' },
   { name: 'clearable', type: 'boolean', default: 'true', description: 'Shows a clear (×) button once there is a query' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the collapsed bar' },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: 'Full-screen variants: pads the expanded view by the safe areas (notch, status and gesture bars) when the page draws under them' },
 ]
 
 const searchBarEvents = [
@@ -53,7 +54,7 @@ const submittedQuery = ref('')
 
     <ComponentDemo
       title="Docked (default)"
-      description="Click to expand into a rounded panel anchored below the bar, with results shown underneath. Escape, clicking outside, or scrolling away collapses it."
+      description="Click to expand: the panel grows down out of the bar, with results shown underneath. Escape, clicking outside, or scrolling away collapses it; ArrowDown in the input moves to the first focusable result."
       :code="`<template>
   <MSearchBar v-model=&quot;query&quot;>
     <div v-for=&quot;result in results&quot; :key=&quot;result&quot; class=&quot;px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8 cursor-pointer&quot;>
@@ -73,6 +74,33 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
           >
             {{ result }}
           </div>
+        </MSearchBar>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Docked with gap"
+      description="variant=&quot;docked-gap&quot; is Material 3 Expressive's docked search for medium and large screens: the bar stays as it is and the results open in their own dropdown (12px corners) 2px below it, over a scrim that collapses the search when clicked. The dropdown slides down as it fades in."
+      :code="`<template>
+  <MSearchBar v-model=&quot;query&quot; variant=&quot;docked-gap&quot;>
+    <button v-for=&quot;result in results&quot; :key=&quot;result&quot; class=&quot;block w-full px-4 py-3 text-start text-body-large text-on-surface hover:bg-on-surface/8&quot;>
+      {{ result }}
+    </button>
+  </MSearchBar>
+</template>`"
+      :script="`const query = ref('')
+const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
+    >
+      <div class="w-full max-w-md">
+        <MSearchBar v-model="searchBarQuery" variant="docked-gap">
+          <button
+            v-for="result in searchBarResults.filter(r => r.toLowerCase().includes(searchBarQuery.toLowerCase()))"
+            :key="result"
+            type="button"
+            class="block w-full px-4 py-3 text-start text-body-large text-on-surface hover:bg-on-surface/8"
+          >
+            {{ result }}
+          </button>
         </MSearchBar>
       </div>
     </ComponentDemo>
@@ -102,7 +130,7 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
 
     <ComponentDemo
       title="Fullscreen"
-      description="variant=&quot;fullscreen&quot; takes over the whole viewport when expanded, matching M3's mobile search pattern — a taller header with a back button instead of a docked dropdown."
+      description="variant=&quot;fullscreen&quot; takes over the whole viewport when expanded, matching M3's mobile search pattern: the bar grows into the screen, its corners straightening as the input row rises to a taller header with a back button."
       :code="`<template>
   <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen&quot; />
 </template>`"
@@ -122,7 +150,7 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
 
     <ComponentDemo
       title="Fullscreen, contained"
-      description="variant=&quot;fullscreen-contained&quot; is Material 3 Expressive's contained full-screen search: the screen turns surface-container-low and the input keeps its pill shape at the top, with no divider above the results."
+      description="variant=&quot;fullscreen-contained&quot; is Material 3 Expressive's contained full-screen search: the screen fades to surface-container-low while the input keeps its pill shape and widens up to the top, with no divider above the results."
       :code="`<template>
   <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen-contained&quot; />
 </template>`"
