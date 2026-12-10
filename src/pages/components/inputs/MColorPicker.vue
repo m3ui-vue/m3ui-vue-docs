@@ -13,6 +13,7 @@ const colorAlpha = ref('#6750a4cc')
 const colorPickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string', description: 'Selected color in hex format (v-model): #rrggbb, or #rrggbbaa when alpha is on and the color isn\'t opaque. Updates live while picking' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MColorPickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'presets', type: 'string[]', default: '21-color default set', description: 'Preset color swatches shown in the panel' },
   { name: 'alpha', type: 'boolean', default: 'false', description: 'Adds an opacity slider and an alpha channel to the value' },
   { name: 'recent', type: 'boolean', default: 'true', description: 'Remember picked colors and show them above the presets (localStorage, shared by every picker)' },
@@ -78,6 +79,16 @@ const colorPickerProps: PropDef[] = [
       :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Overlay&quot; alpha />`"
     >
       <MColorPicker v-model="colorAlpha" label="Overlay" alpha />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Modal mode"
+      description="With mode=&quot;modal&quot; the field opens MColorPickerModal (color panel) instead of the panel under it, titled by the label; the color only changes on Confirm, instead of live as in the panel. Handy on small screens."
+      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Accent&quot; mode=&quot;modal&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MColorPicker v-model="colorVal" label="Accent" mode="modal" />
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

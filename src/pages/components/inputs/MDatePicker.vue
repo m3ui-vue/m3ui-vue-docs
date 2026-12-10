@@ -12,6 +12,7 @@ const dateMinMax = ref<string | null>(null)
 const datePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected date (YYYY-MM-DD, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MDatePickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no date is selected — falls back to label, then the current locale's string" },
   { name: 'min', type: 'string', description: 'Minimum selectable date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum selectable date (YYYY-MM-DD)' },
@@ -59,6 +60,16 @@ const datePickerProps: PropDef[] = [
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="dateMinMax" label="Appointment" min="2026-01-01" max="2026-12-31" hint="Only 2026 dates are selectable" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Modal mode"
+      description="With mode=&quot;modal&quot; the field opens MDatePickerModal (calendar and keyboard input) instead of the panel under it, titled by the label; the value only changes on OK. Handy on small screens."
+      :code="`<MDatePicker v-model=&quot;date&quot; label=&quot;Birthday&quot; mode=&quot;modal&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MDatePicker v-model="dateVal" label="Birthday" mode="modal" />
       </div>
     </ComponentDemo>
 

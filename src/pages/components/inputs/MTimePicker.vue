@@ -12,6 +12,7 @@ const timeStep = ref<string | null>(null)
 const timePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time (HH:MM, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MTimePickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no time is selected — falls back to label, then the current locale's string" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -56,6 +57,16 @@ const timePickerProps: PropDef[] = [
     >
       <div class="w-full sm:w-64">
         <MTimePicker v-model="timeStep" label="Appointment" :minute-step="15" hint="15-minute increments" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Modal mode"
+      description="With mode=&quot;modal&quot; the field opens MTimePickerModal (clock dial and keyboard input) instead of the panel under it, titled by the label; the value only changes on OK. Handy on small screens."
+      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Alarm&quot; mode=&quot;modal&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MTimePicker v-model="timeVal" label="Alarm" mode="modal" />
       </div>
     </ComponentDemo>
 

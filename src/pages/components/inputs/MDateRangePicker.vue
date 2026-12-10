@@ -14,6 +14,7 @@ const dateRange = ref<DateRange>({ start: null, end: null })
 const dateRangeProps: PropDef[] = [
   { name: 'modelValue', type: 'DateRange', description: 'Selected date range (v-model) — see the type below' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MDateRangePickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no range is selected — falls back to label, then the current locale's string" },
   { name: 'min', type: 'string', description: 'Minimum date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum date (YYYY-MM-DD)' },
@@ -67,6 +68,16 @@ const dateRangeTypes: TypeDef[] = [
       <p v-if="dateRange.start" class="mt-2 text-body-medium text-on-surface-variant">
         {{ dateRange.start }} — {{ dateRange.end ?? '...' }}
       </p>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Modal mode"
+      description="With mode=&quot;modal&quot; the field opens MDateRangePickerModal (range calendar) instead of the panel under it, titled by the label; the value only changes on OK. Handy on small screens."
+      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MDateRangePicker v-model="dateRange" label="Trip" mode="modal" />
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
