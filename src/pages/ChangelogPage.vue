@@ -54,6 +54,7 @@ const versions: Version[] = [
         'MAppBarRow and MAppBarColumn: app bar and toolbar actions that collapse what doesn\'t fit into a ⋮ overflow menu',
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
         'MCarousel sublabel on items; dragging no longer selects the labels',
+        'MDivider thickness, color and a wavy variant',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

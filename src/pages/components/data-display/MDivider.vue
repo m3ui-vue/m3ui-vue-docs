@@ -9,6 +9,12 @@ const dividerProps: PropDef[] = [
   { name: 'vertical', type: 'boolean', default: 'false', description: 'Render as a vertical divider (fills the height of a flex container)' },
   { name: 'label', type: 'string', description: 'Text label in the middle of the divider (horizontal only)' },
   { name: 'inset', type: 'boolean', default: 'false', description: "Add left margin (ml-16) to align with content that has a leading icon" },
+  { name: 'thickness', type: 'number', default: '1', description: 'Line thickness in px (M3 DividerTokens.Thickness: 1dp)' },
+  { name: 'color', type: 'string', default: "'outline-variant'", description: 'Line color: an M3 role (outline-variant, primary, …) or any CSS color' },
+  { name: 'wavy', type: 'boolean', default: 'false', description: 'Draw the line as a wave, the one of the wavy progress indicators (a plus: M3 dividers are straight)' },
+  { name: 'wavelength', type: 'number', default: '40', description: 'wavy: length of one wave in px' },
+  { name: 'amplitude', type: 'number', default: '3', description: 'wavy: wave height from the middle of the line, in px' },
+  { name: 'animated', type: 'boolean', default: 'false', description: 'wavy: the wave travels toward the start, one wavelength per second (stops under reduced motion)' },
 ]
 </script>
 
@@ -55,6 +61,46 @@ const dividerProps: PropDef[] = [
             <MDivider :vertical="true" />
             <span class="text-body-medium">Right</span>
           </div>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Thickness and color"
+      description="Compose's HorizontalDivider / VerticalDivider parameters: thickness in px and any M3 role or CSS color."
+      :code="`<template>
+  <MDivider :thickness=&quot;2&quot; color=&quot;primary&quot; />
+  <MDivider :thickness=&quot;4&quot; color=&quot;tertiary-container&quot; label=&quot;Section&quot; />
+</template>`"
+    >
+      <div class="w-full space-y-6">
+        <MDivider :thickness="2" color="primary" />
+        <MDivider :thickness="4" color="tertiary-container" label="Section" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Wavy"
+      description="Not in M3 (a plus): the line drawn as the wave of the wavy progress indicators. Works with a label, vertically, and can travel with animated."
+      :code="`<template>
+  <MDivider wavy />
+  <MDivider wavy label=&quot;OR&quot; color=&quot;primary&quot; :thickness=&quot;2&quot; />
+  <MDivider wavy animated :wavelength=&quot;20&quot; :amplitude=&quot;2&quot; />
+  <div class=&quot;flex h-16 items-center gap-4&quot;>
+    <span>Left</span>
+    <MDivider wavy vertical />
+    <span>Right</span>
+  </div>
+</template>`"
+    >
+      <div class="w-full space-y-6">
+        <MDivider wavy />
+        <MDivider wavy label="OR" color="primary" :thickness="2" />
+        <MDivider wavy animated :wavelength="20" :amplitude="2" />
+        <div class="flex h-16 items-center gap-4">
+          <span class="text-body-medium">Left</span>
+          <MDivider wavy vertical />
+          <span class="text-body-medium">Right</span>
         </div>
       </div>
     </ComponentDemo>
