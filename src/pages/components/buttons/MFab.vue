@@ -36,6 +36,7 @@ const fabProps: PropDef[] = [
   { name: 'keepContent', type: 'boolean', default: 'false', description: 'Keeps the #content panel mounted after it first opens (hidden and inert while closed), so the slot can play its own close animation from the open slot prop' },
   { name: 'closeOnScroll', type: 'boolean', default: 'true', description: 'Closes the speed dial / panel when anything scrolls. False keeps it open and following the FAB, closing only once the FAB is scrolled out of sight' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the FAB's content color. Same ripple as the v-ripple directive" },
+  { name: 'motionScheme', type: "'expressive' | 'standard' | 'app'", description: "Motion scheme of the FAB's springs ('app' is createM3UI's motionScheme). Unset, the toggle FAB's morph uses Expressive (ToggleFloatingActionButton is an Expressive component, and overshoots there) and everything else follows the app" },
 ]
 
 const fabEvents = [

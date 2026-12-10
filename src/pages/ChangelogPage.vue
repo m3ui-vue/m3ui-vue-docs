@@ -98,6 +98,7 @@ const versions: Version[] = [
         'MFab visible, lowered, iconPos, toggle morph; MFabMenu is Compose\'s FloatingActionButtonMenu, non-modal by default',
         'MSearchBar spring morph in every variant, docked-gap variant',
         'Sheets settle with Compose\'s thresholds; MBottomSheet dismissal controls and non-modal sheet; MSideSheet detached',
+        'MFabMenu bounces each item on Expressive springs by default (motionScheme prop); new notes-app practical example',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

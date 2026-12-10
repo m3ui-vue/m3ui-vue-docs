@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MFabMenu, MCard, MButton, useToast } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MFabMenu, MCard, MChip, MIconButton, MListItem, MTopAppBar, useToast } from '@m3ui-vue/m3ui-vue'
 import type { FabMenuItem } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -25,6 +25,7 @@ const fabMenuProps: PropDef[] = [
   { name: 'scrim', type: 'boolean', default: 'modal', description: 'Dim the rest of the screen while the menu is open' },
   { name: 'persistent', type: 'boolean', default: 'false', description: 'Keep the menu open after clicking an item or clicking outside' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger FAB' },
+  { name: 'motionScheme', type: "'expressive' | 'standard' | 'app'", default: "'expressive'", description: "Motion scheme of the reveal and the toggle FAB's morph. The FAB menu is an M3 Expressive component, so it uses the Expressive springs by default: each item's width overshoots and bounces back at the end of its reveal. 'app' follows createM3UI's motionScheme; 'standard' settles without the bounce" },
 ]
 
 const fabMenuTypes: TypeDef[] = [
@@ -56,46 +57,43 @@ const colorOverrideItems: FabMenuItem[] = [
   { icon: 'delete', label: 'Delete', color: 'tertiary', onClick: () => toast.error('Deleted') },
 ]
 
-// A small, functional example: a note card whose FAB Menu actually edits,
-// duplicates, shares, and deletes the note it's attached to.
-interface Note { id: number; title: string; body: string }
-let nextNoteId = 3
-const notes = ref<Note[]>([
-  { id: 1, title: 'Grocery list', body: 'Milk, eggs, bread, coffee' },
-  { id: 2, title: 'Trip ideas', body: 'Patagonia, Bariloche, Ushuaia' },
-])
-const editingNoteId = ref<number | null>(null)
-
-function noteMenuItems(note: Note): FabMenuItem[] {
-  return [
-    { icon: 'edit', label: 'Edit', onClick: () => { editingNoteId.value = note.id } },
-    {
-      icon: 'content_copy',
-      label: 'Duplicate',
-      onClick: () => {
-        notes.value.push({ id: nextNoteId++, title: `${note.title} (copy)`, body: note.body })
-        toast.success('Note duplicated')
-      },
-    },
-    {
-      icon: 'share',
-      label: 'Share',
-      onClick: () => {
-        navigator.clipboard?.writeText(`${note.title}: ${note.body}`)
-        toast.info('Copied note to clipboard')
-      },
-    },
-    {
-      icon: 'delete',
-      label: 'Delete',
-      color: 'tertiary',
-      onClick: () => {
-        notes.value = notes.value.filter(n => n.id !== note.id)
-        toast.error('Note deleted')
-      },
-    },
-  ]
+// Practical example: a small notes app whose FAB menu creates each kind of entry
+type Kind = 'note' | 'list' | 'memo' | 'photo'
+const kinds: Record<Kind, { icon: string; label: string; color: 'primary' | 'secondary' | 'tertiary' | 'success' }> = {
+  note: { icon: 'description', label: 'Note', color: 'primary' },
+  list: { icon: 'checklist', label: 'Checklist', color: 'secondary' },
+  memo: { icon: 'mic', label: 'Voice memo', color: 'tertiary' },
+  photo: { icon: 'photo_camera', label: 'Photo', color: 'success' },
 }
+interface Entry { id: number; kind: Kind; title: string; detail: string; time: string }
+let nextEntryId = 6
+const entries = ref<Entry[]>([
+  { id: 1, kind: 'list', title: 'Groceries', detail: '3 of 7 done · milk, eggs, coffee', time: '9:41' },
+  { id: 2, kind: 'note', title: 'Trip ideas', detail: 'Bariloche in March, then the lakes route', time: '8:15' },
+  { id: 3, kind: 'memo', title: 'Standup recap', detail: '1:24 · design review moved to Friday', time: 'Yesterday' },
+  { id: 4, kind: 'photo', title: 'Whiteboard', detail: 'Sprint plan, column two', time: 'Mon' },
+  { id: 5, kind: 'note', title: 'Book list', detail: 'Piranesi, The Dispossessed, Hyperion', time: 'Sun' },
+])
+const filter = ref<Kind | 'all'>('all')
+const filters: { id: Kind | 'all'; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'note', label: 'Notes' },
+  { id: 'list', label: 'Lists' },
+  { id: 'memo', label: 'Memos' },
+]
+const shownEntries = computed(() => entries.value.filter((e) => filter.value === 'all' || e.kind === filter.value))
+const newTitles: Record<Kind, string> = { note: 'Untitled note', list: 'New checklist', memo: 'New recording', photo: 'New photo' }
+const newDetails: Record<Kind, string> = { note: 'Tap to start writing', list: '0 of 0 done', memo: '0:00', photo: 'Camera roll' }
+// items[0] sits next to the FAB
+const createItems: FabMenuItem[] = (['photo', 'memo', 'list', 'note'] as Kind[]).map((kind) => ({
+  icon: kinds[kind].icon,
+  label: kinds[kind].label,
+  onClick: () => {
+    entries.value.unshift({ id: nextEntryId++, kind, title: newTitles[kind], detail: newDetails[kind], time: 'Now' })
+    filter.value = 'all'
+    toast.success(`${kinds[kind].label} created`)
+  },
+}))
 </script>
 
 <template>
@@ -108,8 +106,9 @@ function noteMenuItems(note: Note): FabMenuItem[] {
       the one nearest the FAB (each pill's width on a spatial spring, its opacity on an effects spring), hidden farthest first on
       close. Not modal by default, like Compose; <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">modal</code> adds a scrim and
       closes it on a click outside. Tab or Down from the FAB moves into the items, arrows move between them, Escape closes it.
-      The springs follow the app's motion scheme: <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">createM3UI({ motionScheme: 'expressive' })</code>
-      gives the bouncy M3 Expressive reveal.
+      It's an M3 Expressive component, so its springs are the Expressive ones by default: each item's pill overshoots its
+      width and bounces back as it lands. <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">motion-scheme="app"</code> follows
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">createM3UI({ motionScheme })</code> instead.
     </p>
 
     <ComponentDemo
@@ -248,71 +247,84 @@ function noteMenuItems(note: Note): FabMenuItem[] {
     </ComponentDemo>
 
     <ComponentDemo
-      title="Practical example: note actions"
-      description="Each note card has its own MFabMenu whose items actually edit, duplicate, share (copies to clipboard), and delete that note — not just placeholder onClick handlers."
+      title="Practical example: a notes app"
+      description="The FAB menu in its natural place, the bottom end corner of a screen, creating one of several kinds of entry. Each item adds a note, checklist, voice memo or photo to the list; the menu isn't modal, so the list stays usable under it."
       :code="`<template>
-  <MCard v-for=&quot;note in notes&quot; :key=&quot;note.id&quot; class=&quot;relative p-4&quot;>
-    <h3>{{ note.title }}</h3>
-    <p>{{ note.body }}</p>
-    <MFabMenu
-      icon=&quot;more_vert&quot;
-      size=&quot;small&quot;
-      color=&quot;surface&quot;
-      :items=&quot;noteMenuItems(note)&quot;
-      class=&quot;absolute end-3 bottom-3&quot;
-    />
-  </MCard>
-</template>
-
-<script setup>
-function noteMenuItems(note) {
-  return [
-    { icon: 'edit', label: 'Edit', onClick: () => { editingNoteId.value = note.id } },
-    { icon: 'content_copy', label: 'Duplicate', onClick: () => {
-        notes.value.push({ id: nextNoteId++, title: \`\${note.title} (copy)\`, body: note.body })
-        toast.success('Note duplicated')
-    } },
-    { icon: 'share', label: 'Share', onClick: () => {
-        navigator.clipboard?.writeText(\`\${note.title}: \${note.body}\`)
-        toast.info('Copied note to clipboard')
-    } },
-    { icon: 'delete', label: 'Delete', color: 'tertiary', onClick: () => {
-        notes.value = notes.value.filter(n => n.id !== note.id)
-        toast.error('Note deleted')
-    } },
-  ]
+  <div class=&quot;relative flex h-[560px] flex-col overflow-hidden rounded-[28px] bg-surface&quot;>
+    <MTopAppBar title=&quot;Notes&quot; navigation-icon=&quot;menu&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search notes&quot; />
+      </template>
+    </MTopAppBar>
+    <div class=&quot;flex gap-2 px-4 pb-2&quot;>
+      <MChip
+        v-for=&quot;f in filters&quot; :key=&quot;f.id&quot; type=&quot;filter&quot;
+        :selected=&quot;filter === f.id&quot; @update:selected=&quot;filter = f.id&quot;
+      >{{ f.label }}</MChip>
+    </div>
+    <div class=&quot;flex-1 overflow-y-auto pb-24&quot;>
+      <MListItem
+        v-for=&quot;e in shownEntries&quot; :key=&quot;e.id&quot; clickable
+        leading=&quot;icon-container&quot; :icon=&quot;kinds[e.kind].icon&quot; :icon-container-color=&quot;kinds[e.kind].color&quot;
+        :title=&quot;e.title&quot; :subtitle=&quot;e.detail&quot; :trailing-text=&quot;e.time&quot;
+      />
+    </div>
+    <MFabMenu icon=&quot;add&quot; aria-label=&quot;Create&quot; :items=&quot;createItems&quot; class=&quot;absolute end-4 bottom-4&quot; />
+  </div>
+</template>`"
+      :script="`const kinds = {
+  note: { icon: 'description', label: 'Note', color: 'primary' },
+  list: { icon: 'checklist', label: 'Checklist', color: 'secondary' },
+  memo: { icon: 'mic', label: 'Voice memo', color: 'tertiary' },
+  photo: { icon: 'photo_camera', label: 'Photo', color: 'success' },
 }
-<\/script>`"
+// items[0] sits next to the FAB
+const createItems = ['photo', 'memo', 'list', 'note'].map((kind) => ({
+  icon: kinds[kind].icon,
+  label: kinds[kind].label,
+  onClick: () => entries.value.unshift({ id: nextId++, kind, title: 'Untitled', detail: '', time: 'Now' }),
+}))`"
     >
-      <div class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
-        <MCard v-if="notes.length === 0" class="col-span-full p-6 text-center text-body-medium text-on-surface-variant">
-          No notes left — duplicate one from the other demos above, or refresh the page to reset.
-        </MCard>
-        <MCard v-for="note in notes" :key="note.id" class="relative overflow-visible p-4 pb-14">
-          <template v-if="editingNoteId === note.id">
-            <input
-              v-model="note.title"
-              class="mb-2 w-full rounded border border-outline bg-surface px-2 py-1 text-title-medium text-on-surface"
+      <div class="flex w-full justify-center">
+        <div
+          class="relative flex h-[560px] w-full max-w-[380px] flex-col overflow-hidden rounded-[28px] border border-outline-variant bg-surface shadow-elevation-2"
+        >
+          <MTopAppBar title="Notes" navigation-icon="menu" navigation-label="Open navigation">
+            <template #actions>
+              <MIconButton icon="search" label="Search notes" />
+              <MIconButton icon="account_circle" label="Account" />
+            </template>
+          </MTopAppBar>
+          <div class="flex shrink-0 gap-2 overflow-x-auto px-4 pb-2">
+            <MChip
+              v-for="f in filters"
+              :key="f.id"
+              type="filter"
+              :selected="filter === f.id"
+              @update:selected="filter = f.id"
+            >
+              {{ f.label }}
+            </MChip>
+          </div>
+          <div class="flex-1 overflow-y-auto pb-24">
+            <p class="px-4 pb-1 pt-3 text-label-large text-on-surface-variant">Recent</p>
+            <MListItem
+              v-for="e in shownEntries"
+              :key="e.id"
+              clickable
+              leading="icon-container"
+              :icon="kinds[e.kind].icon"
+              :icon-container-color="kinds[e.kind].color"
+              :title="e.title"
+              :subtitle="e.detail"
+              :trailing-text="e.time"
             />
-            <textarea
-              v-model="note.body"
-              rows="2"
-              class="w-full rounded border border-outline bg-surface px-2 py-1 text-body-medium text-on-surface"
-            />
-            <MButton size="xs" variant="text" class="mt-2" @click="editingNoteId = null">Done</MButton>
-          </template>
-          <template v-else>
-            <h3 class="text-title-medium font-medium text-on-surface">{{ note.title }}</h3>
-            <p class="mt-1 text-body-medium text-on-surface-variant">{{ note.body }}</p>
-          </template>
-          <MFabMenu
-            icon="more_vert"
-            size="small"
-            color="surface"
-            :items="noteMenuItems(note)"
-            class="absolute end-3 bottom-3"
-          />
-        </MCard>
+            <p v-if="shownEntries.length === 0" class="px-4 py-12 text-center text-body-medium text-on-surface-variant">
+              Nothing here yet. Create one from the + button.
+            </p>
+          </div>
+          <MFabMenu icon="add" aria-label="Create" :items="createItems" class="absolute end-4 bottom-4" />
+        </div>
       </div>
     </ComponentDemo>
 
