@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
+const tonalSel = ref('')
 const phone = ref<string | null>(null)
 const country = ref<string>()
 const valid = ref(false)
@@ -23,6 +24,7 @@ const props: PropDef[] = [
   { name: 'countries', type: 'string[]', description: 'Only these countries in the list' },
   { name: 'preferred', type: 'string[]', description: 'Countries pinned at the top of the list' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style, as MTextField' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message below the field' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -61,6 +63,18 @@ const props: PropDef[] = [
       <div class="flex w-full max-w-sm flex-col gap-3">
         <MPhoneInput v-model="phone" v-model:country="country" v-model:valid="valid" label="Phone" :preferred="['AR', 'MX', 'ES', 'US']" />
         <code class="text-body-small text-on-surface-variant">{{ phone ?? 'null' }} · {{ country }} · {{ valid ? 'valid' : 'incomplete' }}</code>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
+      :code="`<MPhoneInput v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
+<MPhoneInput v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MPhoneInput v-model="tonalSel" label="Label" tonal />
+        <MPhoneInput v-model="tonalSel" label="Label" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

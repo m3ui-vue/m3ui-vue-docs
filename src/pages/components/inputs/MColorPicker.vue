@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
+const tonalSel = ref('#6750a4')
 const colorVal = ref('#6750a4')
 const colorCustomPresets = ref('#1976d2')
 const colorAlpha = ref('#6750a4cc')
@@ -20,6 +21,7 @@ const colorPickerProps: PropDef[] = [
   { name: 'recentLimit', type: 'number', default: '7', description: 'How many recent colors to keep' },
   { name: 'eyedropper', type: 'boolean', default: 'true', description: 'Show a button to pick a color from the screen, where the browser supports it (Chrome, Edge)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -58,6 +60,16 @@ const colorPickerProps: PropDef[] = [
           />
           <span class="text-body-medium text-on-surface-variant">{{ colorVal }}</span>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
+      :code="`<MColorPicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MColorPicker v-model="tonalSel" label="Label" tonal />
       </div>
     </ComponentDemo>
 

@@ -10,6 +10,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
+const tonalSel = ref('')
 const maskCard = ref('')
 const maskPhone = ref('')
 const maskDate = ref('')
@@ -24,6 +25,7 @@ const maskFieldProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'mask', type: 'string | MaskPreset', description: "Mask pattern (# = digit) or a built-in preset name (see the type below)" },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -83,6 +85,18 @@ const maskFieldTypes: TypeDef[] = [
         <MMaskField v-model="maskPhone" label="Phone" mask="phone" leading-icon="phone" :clearable="true" variant="outlined" />
         <MMaskField v-model="maskDate" label="Birthday" mask="date" leading-icon="calendar_today" hint="MM/DD/YYYY" />
         <MMaskField v-model="maskCustom" label="Custom Code" mask="##-###-####" variant="outlined" hint="Pattern: ##-###-####" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
+      :code="`<MMaskField v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
+<MMaskField v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MMaskField v-model="tonalSel" mask="credit-card" label="Label" tonal />
+        <MMaskField v-model="tonalSel" mask="credit-card" label="Label" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

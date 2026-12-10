@@ -8,6 +8,8 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
+const tonalSel = ref<string | null>('apple')
+const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
 const selectVal = ref<unknown>(null)
 const selectOptions = [
   { label: 'Option A', value: 'a' },
@@ -33,6 +35,7 @@ const selectProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'placeholder', type: 'string', description: 'Placeholder when no value selected' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the select' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -97,6 +100,18 @@ const keys: [string, string][] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="selectVal" :options="selectOptions" label="Filled" leading-icon="list" />
         <MSelect v-model="selectVal" :options="selectOptions" label="Outlined" variant="outlined" leading-icon="list" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
+      :code="`<MSelect v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
+<MSelect v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MSelect v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
+        <MSelect v-model="tonalSel" :options="tonalOpts" label="Label" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

@@ -10,6 +10,8 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
+const tonalSel = ref<string[]>(['apple'])
+const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
 const multiVal = ref<unknown[]>([])
 const multiOptions = [
   { label: 'Vue', value: 'vue' },
@@ -47,6 +49,7 @@ const multiSelectProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'placeholder', type: 'string', description: 'Placeholder when nothing selected' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -116,6 +119,18 @@ const keys: [string, string][] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Frameworks" leading-icon="code" />
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Outlined" variant="outlined" leading-icon="code" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
+      :code="`<MMultiSelect v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
+<MMultiSelect v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MMultiSelect v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
+        <MMultiSelect v-model="tonalSel" :options="tonalOpts" label="Label" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

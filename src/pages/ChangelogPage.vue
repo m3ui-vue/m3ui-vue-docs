@@ -20,6 +20,7 @@ const versions: Version[] = [
     changes: {
       added: [
         'MTextField tonal: M3 Expressive text fields (rounded, tonal colors, outlined label inside)',
+        'tonal on every field: selects, autocompletes, tag input, number, mask, phone and the picker triggers',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',

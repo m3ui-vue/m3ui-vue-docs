@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
+const tonalSel = ref<string | null>(null)
 const timeVal = ref<string | null>(null)
 const timeStep = ref<string | null>(null)
 
@@ -15,6 +16,7 @@ const timePickerProps: PropDef[] = [
   { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MTimePickerModal as a dialog (its title is the label; the value changes on confirm)' },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no time is selected — falls back to label, then the current locale's string" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors()): 12dp corners, an outline-variant border and the label inside the box" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -49,6 +51,16 @@ const timePickerProps: PropDef[] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Time (24h)" />
         <MTimePicker v-model="timeVal" label="Time (12h)" :use24h="false" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
+      :code="`<MTimePicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MTimePicker v-model="tonalSel" label="Label" tonal />
       </div>
     </ComponentDemo>
 

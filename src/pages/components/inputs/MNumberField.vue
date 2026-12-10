@@ -8,6 +8,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 
+const tonalSel = ref(3)
 const numVal = ref<number | null>(25)
 const numPrice = ref<number | null>(9.99)
 const numDebounce = ref<number | null>(50)
@@ -19,6 +20,7 @@ const numberFieldProps: PropDef[] = [
   { name: 'modelValue', type: 'number | null', description: 'Bound numeric value (v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
   { name: 'min', type: 'number', description: 'Minimum allowed value' },
   { name: 'max', type: 'number', description: 'Maximum allowed value' },
   { name: 'step', type: 'number', default: '1', description: 'Increment/decrement step' },
@@ -62,6 +64,18 @@ const quantity = ref(25)`"
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MNumberField v-model="numVal" label="Quantity" :min="0" :max="100" />
         <MNumberField v-model="numPrice" label="Price" :step="0.5" :min="0" leading-icon="attach_money" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
+      :code="`<MNumberField v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
+<MNumberField v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MNumberField v-model="tonalSel" label="Label" tonal />
+        <MNumberField v-model="tonalSel" label="Label" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 
