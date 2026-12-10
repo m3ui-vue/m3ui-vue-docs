@@ -61,6 +61,7 @@ const versions: Version[] = [
         'MDatePickerInline / MDateRangePickerInline, typed input mode on the date dialogs, selectableDates / selectableYears',
         'MTimePickerInline, time dialog keyboard-input start and landscape layout, accessible dial, MTimeScroll vibrant / #toggle',
         'MScaffold snackbar actionOnNewLine and #snackbar; toasts and notifications pause on hover',
+        'MTooltip v-model / show() / persistent, MSwitch thumb icons, MTextField password reveal',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

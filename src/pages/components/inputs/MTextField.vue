@@ -14,6 +14,10 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 const textFilled = ref('')
 const textOutlined = ref('')
 const textPassword = ref('')
+const pwReveal = ref('')
+const pwLastTyped = ref('')
+const pwOutlined = ref('')
+const pwShown = ref(false)
 const textMultiline = ref('')
 const textGrow = ref('')
 const textGrowOutlined = ref('')
@@ -78,16 +82,20 @@ const textFieldProps: PropDef[] = [
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'debounce', type: 'number', default: '0', description: 'Delay (ms) before firing the @debounced event. v-model always updates immediately' },
   { name: 'density', type: "'default' | 'comfortable' | 'compact'", default: "'default'", description: "Height of a single-line field: 56px (M3's only size), 48px or 40px, for dense forms, toolbars and tables. Multiline fields ignore it" },
+  { name: 'revealable', type: 'boolean', default: 'false', description: "With type=\"password\": a trailing eye button that shows and hides the password, with a Show password / Hide password tooltip (Compose's SecureTextField sample). Takes the clear button's place" },
+  { name: 'passwordVisible', type: 'boolean', default: '—', description: 'With type="password": the password shown as plain text (v-model:password-visible; TextObfuscationMode.Visible). Unset, the toggle keeps its own state' },
+  { name: 'obfuscation', type: "'hidden' | 'reveal-last-typed'", default: "'hidden'", description: "With type=\"password\", how hidden text looks (Compose's TextObfuscationMode): the browser's own password input, or each typed character shown for 1.5s before it turns into a dot. reveal-last-typed is an approximation: the field becomes a text input showing bullets, so a browser's password manager may not offer to save or fill it. Single-line only" },
 ]
 
 const textFieldEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'string', description: 'Emitted on every keystroke — powers v-model' },
   { name: 'debounced', payload: 'string', description: 'Emitted debounce ms after the user stops typing (only when debounce > 0)' },
   { name: 'blur / focus', payload: 'FocusEvent', description: "The field lost / gained focus (wire vee-validate's handleBlur or Vuelidate's $touch to blur)" },
+  { name: 'update:passwordVisible', payload: 'boolean', description: 'The reveal toggle showed or hid the password (v-model:password-visible)' },
 ]
 
 const textFieldSlots: SlotDef[] = [
-  { name: 'trailing', description: 'Custom trailing content (e.g. an icon button) — replaces the built-in clear button when present' },
+  { name: 'trailing', description: "Custom trailing content (e.g. an icon button) — replaces the built-in clear button (and a password field's reveal toggle) when present" },
 ]
 const densityValue = ref('Ada Lovelace')
 </script>
@@ -216,6 +224,22 @@ const densityValue = ref('Ada Lovelace')
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Email" type="email" leading-icon="mail" hint="We'll never share your email" />
         <MTextField v-model="textPassword" label="Password" type="password" leading-icon="lock" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Password"
+      description="Compose's SecureTextField: revealable adds the eye toggle from its sample (Show password / Hide password, with a tooltip), bound with v-model:password-visible if you need its state. obfuscation=&quot;reveal-last-typed&quot; shows each character typed for 1.5s, as Android does (TextObfuscationMode.RevealLastTyped); on the web it's an approximation (a text input showing bullets), so password managers may not fill it."
+      :code="`<template>
+  <MTextField v-model=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; revealable />
+  <MTextField v-model=&quot;pin&quot; label=&quot;Reveal last typed&quot; type=&quot;password&quot; obfuscation=&quot;reveal-last-typed&quot; revealable />
+  <MTextField v-model=&quot;password&quot; v-model:password-visible=&quot;shown&quot; label=&quot;Outlined&quot; type=&quot;password&quot; variant=&quot;outlined&quot; revealable />
+</template>`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-3">
+        <MTextField v-model="pwReveal" label="Password" type="password" autocomplete="new-password" revealable />
+        <MTextField v-model="pwLastTyped" label="Reveal last typed" type="password" obfuscation="reveal-last-typed" revealable />
+        <MTextField v-model="pwOutlined" v-model:password-visible="pwShown" label="Outlined" type="password" variant="outlined" autocomplete="new-password" revealable :hint="pwShown ? 'Shown' : 'Hidden'" />
       </div>
     </ComponentDemo>
 

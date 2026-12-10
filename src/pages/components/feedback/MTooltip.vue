@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { MTooltip, MButton, MIconButton } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import type { EventDef } from '@/components/EventsTable.vue'
+
+const manualTip = ref<InstanceType<typeof MTooltip>>()
+const tipOpen = ref(false)
+const codeOnlyOpen = ref(false)
 
 const tooltipProps: PropDef[] = [
   { name: 'text', type: 'string', description: 'Tooltip text (plain variant), or the rich variant\'s title line' },
@@ -13,6 +20,19 @@ const tooltipProps: PropDef[] = [
   { name: 'delay', type: 'number', default: '600', description: 'Show delay in ms after hover/focus' },
   { name: 'caret', type: 'boolean | { width: number; height: number }', default: 'false', description: "A caret pointing at the trigger (Compose's caretShape / TooltipDefaults.caretShape()): true for the default 16×8dp triangle, or its own size in px" },
   { name: 'rich', type: 'boolean', default: 'false', description: 'Rich tooltip with a #content slot and optional #actions. Stays open when hovering the tooltip itself instead of closing immediately.' },
+  { name: 'modelValue', type: 'boolean', default: '—', description: "Whether it's shown (v-model; Compose's TooltipState.isVisible, its initial value initialIsVisible). Hover, focus and long press still open and close it, and update the model" },
+  { name: 'persistent', type: 'boolean', default: 'false', description: "Compose's isPersistent: it stays until a touch or click outside it, Escape, or code (dismiss(), the model) hides it. The pointer leaving doesn't, nor the 1.5s after a long press; on scroll it follows its trigger. Use it for a rich tooltip with actions. Without it, show() from code hides it after 1.5s" },
+  { name: 'userInput', type: 'boolean', default: 'true', description: "Compose's enableUserInput: false turns off hover, focus and long press, leaving the tooltip to code (show()/dismiss() or the model)" },
+]
+
+const tooltipEvents: EventDef[] = [
+  { name: 'update:modelValue', payload: 'boolean', description: 'It opened or closed, by user input or by code (v-model)' },
+]
+
+const tooltipExposed: PropDef[] = [
+  { name: 'show()', type: '() => Promise<void>', description: "Shows it now (Compose's TooltipState.show()); without persistent it hides itself after 1.5s (BasicTooltipDefaults.TooltipDuration)" },
+  { name: 'dismiss()', type: '() => void', description: "Hides it (Compose's TooltipState.dismiss())" },
+  { name: 'isVisible', type: 'boolean', description: "Whether it's shown (Compose's TooltipState.isVisible)" },
 ]
 
 const tooltipSlots: SlotDef[] = [
@@ -196,8 +216,58 @@ const tooltipSlots: SlotDef[] = [
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Manual control"
+      description="Compose's TooltipState: a template ref exposes show() and dismiss() (a non-persistent tooltip shown from code hides itself after 1.5s), and v-model holds whether it's shown. persistent keeps it up until a click outside, Escape or code hides it; userInput=false leaves it to code alone, e.g. for an onboarding hint."
+      :code="`<template>
+  <MTooltip ref=&quot;tip&quot; text=&quot;Shown from code&quot;>
+    <MIconButton icon=&quot;bookmark&quot; label=&quot;Bookmark&quot; />
+  </MTooltip>
+  <MButton variant=&quot;text&quot; @click=&quot;tip?.show()&quot;>show()</MButton>
+
+  <MTooltip v-model=&quot;open&quot; text=&quot;New: save searches&quot; rich persistent>
+    <MButton variant=&quot;outlined&quot;>Persistent</MButton>
+    <template #content>Stays until you click outside it.</template>
+    <template #actions><MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Got it</MButton></template>
+  </MTooltip>
+  <MButton variant=&quot;text&quot; @click=&quot;open = !open&quot;>Toggle v-model ({{ open }})</MButton>
+
+  <MTooltip v-model=&quot;hint&quot; text=&quot;Only code opens me&quot; :user-input=&quot;false&quot; persistent>
+    <MButton variant=&quot;outlined&quot;>Hover does nothing</MButton>
+  </MTooltip>
+</template>`"
+      :script="`const tip = ref<InstanceType<typeof MTooltip>>()
+const open = ref(false)
+const hint = ref(false)`"
+    >
+      <div class="flex flex-wrap items-center gap-4">
+        <MTooltip ref="manualTip" text="Shown from code">
+          <MIconButton icon="bookmark" label="Bookmark" />
+        </MTooltip>
+        <MButton variant="text" @click="manualTip?.show()">show()</MButton>
+
+        <MTooltip v-model="tipOpen" text="New: save searches" rich persistent>
+          <MButton variant="outlined">Persistent</MButton>
+          <template #content>Stays until you click outside it.</template>
+          <template #actions><MButton variant="text" @click="tipOpen = false">Got it</MButton></template>
+        </MTooltip>
+        <MButton variant="text" @click="tipOpen = !tipOpen">Toggle v-model ({{ tipOpen }})</MButton>
+
+        <MTooltip v-model="codeOnlyOpen" text="Only code opens me" :user-input="false" persistent>
+          <MButton variant="outlined">Hover does nothing</MButton>
+        </MTooltip>
+        <MButton variant="text" @click="codeOnlyOpen = !codeOnlyOpen">Toggle hint</MButton>
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="tooltipProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="tooltipEvents" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Exposed</h3>
+    <PropsTable :props="tooltipExposed" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
     <SlotsTable :slots="tooltipSlots" />

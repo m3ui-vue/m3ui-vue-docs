@@ -1,14 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MIcon, MSwitch } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const dnd = ref(false)
 const switchVal = ref(true)
 const switchNoIconVal = ref(true)
+const darkMode = ref(false)
+const wifi = ref(true)
+const lock = ref(false)
 
 const switchProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Toggle state (v-model)' },
@@ -17,6 +22,8 @@ const switchProps: PropDef[] = [
   { name: 'description', type: 'string', description: 'Supporting text under the label; screen readers read it as the description' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Track/thumb color when on' },
   { name: 'icon', type: 'boolean', default: 'true', description: "M3 officially has two Switch variants — with a check icon inside the thumb, and without (Compose's actual default). Set to false for the plain/no-icon variant." },
+  { name: 'checkedIcon', type: 'string', description: "Material Symbol in the thumb while on (Compose's thumbContent), in place of the check. Shown even with icon false" },
+  { name: 'uncheckedIcon', type: 'string', description: 'Material Symbol in the thumb while off (e.g. close). The thumb then stays 24dp when off instead of shrinking to 16dp, as Compose\'s does with thumb content' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'required', type: 'boolean', default: 'false', description: 'Inside an MForm or with rules, must be on' },
@@ -24,6 +31,10 @@ const switchProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+]
+
+const switchSlots: SlotDef[] = [
+  { name: 'thumb', description: "Content drawn inside the thumb, in place of the icons (Compose's thumbContent; scope { checked }). Sized for a 16px icon (SwitchDefaults.IconSize); with it the thumb is 24dp in both states" },
 ]
 </script>
 
@@ -81,6 +92,33 @@ const val = ref(true)`"
     </ComponentDemo>
 
     <ComponentDemo
+      title="Thumb icons"
+      description="Compose's thumbContent: checkedIcon and uncheckedIcon put any Material Symbol in the thumb (16dp, SwitchDefaults.IconSize). With an unchecked icon the thumb stays 24dp when off. For anything else, the #thumb slot gets { checked } and keeps the icon colors (on-primary-container on, surface-container-highest off)."
+      :code="`<template>
+  <MSwitch v-model=&quot;wifi&quot; checked-icon=&quot;check&quot; unchecked-icon=&quot;close&quot; label=&quot;Wi-Fi&quot; />
+  <MSwitch v-model=&quot;dark&quot; checked-icon=&quot;dark_mode&quot; unchecked-icon=&quot;light_mode&quot; label=&quot;Dark mode&quot; />
+  <MSwitch v-model=&quot;lock&quot; label=&quot;Lock&quot;>
+    <template #thumb=&quot;{ checked }&quot;>
+      <MIcon :name=&quot;checked ? 'lock' : 'lock_open'&quot; :size=&quot;16&quot; filled />
+    </template>
+  </MSwitch>
+</template>`"
+      :script="`const wifi = ref(true)
+const dark = ref(false)
+const lock = ref(false)`"
+    >
+      <div class="flex flex-wrap items-center gap-6">
+        <MSwitch v-model="wifi" checked-icon="check" unchecked-icon="close" label="Wi-Fi" />
+        <MSwitch v-model="darkMode" checked-icon="dark_mode" unchecked-icon="light_mode" label="Dark mode" />
+        <MSwitch v-model="lock" label="Lock">
+          <template #thumb="{ checked }">
+            <MIcon :name="checked ? 'lock' : 'lock_open'" :size="16" filled />
+          </template>
+        </MSwitch>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="With description"
       description="description adds supporting text under the label, read by screen readers as the switch's description."
       :code="`<MSwitch v-model=&quot;dnd&quot; label=&quot;Do not disturb&quot; description=&quot;Silences calls and notifications&quot; />`"
@@ -90,6 +128,9 @@ const val = ref(true)`"
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="switchProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="switchSlots" />
 
     <ComponentPager current="MSwitch" />
   </div>
