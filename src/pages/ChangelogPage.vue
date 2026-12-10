@@ -23,6 +23,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'MMultiSelect has a keyboard: arrows move an active option, Enter or Space checks it and the list stays open',
         'MSelect\'s arrow keys move an active option instead of changing the value; Enter or Space picks it, typing jumps to an option',
         'Selects and autocompletes place their list from its measured height, so it opens above the field exactly when it doesn\'t fit below',
         'MColorPicker\'s panel is placed like the other dropdown pickers, against the field\'s start edge (right to left too)',

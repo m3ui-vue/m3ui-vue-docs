@@ -82,6 +82,16 @@ const multiSelectTypes: TypeDef[] = [
     ],
   },
 ]
+
+// Keyboard of the docked list
+const keys: [string, string][] = [
+  ['↓ / ↑ / Enter / Space', 'Opens the list (with searchable, the search box takes the focus)'],
+  ['↓ / ↑', 'Moves the active option, skipping disabled ones'],
+  ['Enter (Space without a search box)', 'Checks or unchecks the active option; the list stays open'],
+  ['Home / End, Page Down / Page Up', 'First / last option, 10 down / up (without a search box)'],
+  ['Letters', 'Without a search box: jump to the next option starting with what was typed. With one: they search'],
+  ['Escape / Tab', 'Closes the list; focus goes back to the field'],
+]
 </script>
 
 <template>
@@ -173,6 +183,18 @@ const val = ref(['vue', 'svelte'])`"
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Modal Outlined" mode="modal" variant="outlined" leading-icon="code" />
       </div>
     </ComponentDemo>
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Keyboard</h3>
+    <div class="overflow-hidden rounded-lg border border-outline-variant">
+      <table class="w-full text-body-medium">
+        <tbody>
+          <tr v-for="[k, what] in keys" :key="k" class="border-b border-outline-variant last:border-0">
+            <td class="w-72 px-4 py-2 font-mono text-label-large">{{ k }}</td>
+            <td class="px-4 py-2 text-on-surface-variant">{{ what }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="multiSelectProps" />
