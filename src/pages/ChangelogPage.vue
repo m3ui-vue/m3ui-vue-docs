@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
         'MButtonGroup buttonVariant (filled, tonal, outlined, elevated)',
         'MToolbar hideOnScroll / hideDirection (exitAlwaysScrollBehavior)',

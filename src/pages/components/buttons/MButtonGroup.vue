@@ -14,6 +14,8 @@ const buttonGroupProps: PropDef[] = [
   { name: 'modelValue', type: 'T | null | T[]', description: "Selected value (null when none), or values with multiSelect (v-model) — any type, typed after the options' values (MButtonGroup is generic over T)" },
   { name: 'options', type: 'ButtonGroupOption<T>[]', description: 'See the type below' },
   { name: 'variant', type: "'standard' | 'connected'", default: "'standard'", description: 'Standard (separated) or connected (joined)' },
+  { name: 'overflow', type: 'boolean', default: 'false', description: "Options that don't fit the group's width go into a ⋮ menu (Compose's overflowIndicator: a filled icon button), by label and icon; choosing one there selects or toggles it. The first options stay. The group then takes its container's width at most. Horizontal only" },
+  { name: 'overflowLabel', type: 'string', description: "Accessible name and tooltip of the ⋮ button — defaults to the locale's moreOptions" },
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "A row or a column (Compose's VerticalButtonGroupSample: 2dp apart when connected, full outer corners on the top and bottom buttons). In a column the buttons share the widest one's width" },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: 'Button size' },
   { name: 'multiSelect', type: 'boolean', default: 'false', description: 'Allow multiple selections' },
@@ -51,6 +53,15 @@ const buttonGroupTypes: TypeDef[] = [
 
 const bgSingle = ref<string | null>('left')
 const bgMulti = ref<string[]>(['bold', 'italic'])
+const bgDay = ref<string | null>('mon')
+const bgDays = [
+  { value: 'mon', label: 'Monday', icon: 'work' },
+  { value: 'tue', label: 'Tuesday', icon: 'school' },
+  { value: 'wed', label: 'Wednesday', icon: 'fitness_center' },
+  { value: 'thu', label: 'Thursday', icon: 'restaurant' },
+  { value: 'fri', label: 'Friday', icon: 'local_bar' },
+  { value: 'sat', label: 'Saturday', icon: 'hiking' },
+]
 
 const bgOptions = [
   { value: 'left', label: 'Left', icon: 'format_align_left' },
@@ -139,6 +150,16 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
             <MButtonGroup v-model="bgSingle" :options="bgOptions" :button-variant="bv" variant="connected" />
           </div>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Overflow"
+      description="With overflow, the options that don't fit go into a ⋮ menu (Compose's ButtonGroup overflowIndicator). Drag the frame's corner: the first options stay as buttons, the rest show in the menu by label and icon, and choosing one there selects it."
+      :code="`<MButtonGroup v-model=&quot;day&quot; :options=&quot;days&quot; overflow />`"
+    >
+      <div class="w-[520px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
+        <MButtonGroup v-model="bgDay" :options="bgDays" overflow />
       </div>
     </ComponentDemo>
 
