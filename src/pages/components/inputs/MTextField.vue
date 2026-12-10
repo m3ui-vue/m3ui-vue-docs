@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MTextField } from '@m3ui-vue/m3ui-vue'
+import { MCheckbox, MTextField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -28,6 +28,9 @@ const textRequired = ref('')
 const textTrailing = ref('Hello')
 const textCode = ref('')
 const tonalFilled = ref('')
+const lpEmail = ref('')
+const lpSite = ref('')
+const lpMin = ref(false)
 const tonalOutlined = ref('')
 const tonalIcons = ref('Ada')
 const tonalError = ref('way too long a name')
@@ -45,6 +48,8 @@ const textFieldProps: PropDef[] = [
   { name: 'type', type: 'string', default: "'text'", description: 'HTML input type' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), as in its Expressive text field samples): 12dp corners all round; filled on surface-container with no indicator line (error-container in error); outlined with an outline-variant border (2dp focused) and its label inside the box. The label stays on-surface-variant when focused" },
+  { name: 'labelPosition', type: "'inside' | 'cutout' | 'above'", default: "filled/tonal: 'inside', outlined: 'cutout'", description: "Where the label sits (Compose's TextFieldLabelPosition): inside the box, cut into the outlined border, or above the box, always small, 4dp over it" },
+  { name: 'labelAlwaysMinimized', type: 'boolean', default: 'false', description: "Keeps the label small even when the field is empty and unfocused (Compose's isAlwaysMinimized), so the placeholder shows next to it" },
   { name: 'error', type: 'boolean | string', description: 'Puts the field in error state (red border and label). A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown below the field (only visible when error is true)' },
   { name: 'hint', type: 'string', description: 'Hint text shown below the field' },
@@ -117,6 +122,25 @@ const densityValue = ref('Ada Lovelace')
         <MTextField v-model="tonalError" label="Username" error="Text input too long" variant="outlined" tonal />
         <MTextField model-value="Disabled" label="Label" disabled tonal />
         <MTextField model-value="Disabled" label="Label" disabled variant="outlined" tonal />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Label Position"
+      description="label-position and label-always-minimized are Compose's TextFieldLabelPosition (the Expressive samples' checkbox &quot;Show placeholder even when unfocused&quot;): the label inside the box, cut into the outlined border, or above the box; always minimized, the placeholder shows next to it while the field is empty."
+      :code="`<MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; tonal label-always-minimized />
+<MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; variant=&quot;outlined&quot; label-position=&quot;above&quot; />`"
+    >
+      <div class="flex w-full max-w-2xl flex-col gap-4">
+        <MCheckbox v-model="lpMin" label="Show placeholder even when unfocused" />
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" tonal :label-always-minimized="lpMin" />
+          <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" variant="outlined" tonal :label-always-minimized="lpMin" />
+          <MTextField v-model="lpSite" label="Website" placeholder="google.com" :label-always-minimized="lpMin" />
+          <MTextField v-model="lpSite" label="Website" placeholder="google.com" variant="outlined" :label-always-minimized="lpMin" />
+          <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" label-position="above" />
+          <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" variant="outlined" label-position="above" />
+        </div>
       </div>
     </ComponentDemo>
 
