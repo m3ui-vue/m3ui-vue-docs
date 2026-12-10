@@ -55,6 +55,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
         'Type scale carries M3 font weights: labels and title medium/small are Medium (500)',
         'MFab large icon 36px, Compose\'s extended FAB springs and overshoot',
         'MPullToRefresh follows Compose\'s pull: threshold 80, drag multiplier, tension curve, 48px indicator that slides',
