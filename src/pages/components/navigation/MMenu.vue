@@ -42,9 +42,13 @@ const groupSort = ref('name')
 const dataItems: MenuItemData[] = [
   { label: 'New file', icon: 'note_add', shortcut: 'Ctrl+N', id: 'new' },
   { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf', id: 'r1' }, { label: 'notes.md', id: 'r2' }] },
-  { divider: 'gap' },
-  { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
-  { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+  {
+    title: 'More',
+    group: [
+      { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
+      { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+    ],
+  },
 ]
 const groupStyle = ref<string[]>(['bold'])
 const groupZoom = ref(100)
@@ -56,7 +60,7 @@ function toggleFilter(key: keyof typeof filters) {
 const menuProps: PropDef[] = [
   { name: 'choiceGap', type: 'boolean', default: 'false', description: "2dp between consecutive selectable / checkable items, so several on ones don't touch. Not M3: Compose stacks them flush." },
   { name: 'disabled', type: 'boolean', default: 'false', description: "Neither the trigger nor v-model opens it, and it closes if open. Disable the trigger's own button too for its look." },
-  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
+  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), group + title (an MMenuGroup of these entries under that title, its own box in an expressive menu), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
@@ -72,7 +76,7 @@ const menuDividerProps: PropDef[] = [
 
 const menuItemProps: PropDef[] = [
   { name: 'icon', type: 'string', description: 'Material Symbol icon name' },
-  { name: 'shortcut', type: 'string', description: 'Keyboard shortcut hint displayed on the right (e.g. "Ctrl+C") — hidden when the item has #children' },
+  { name: 'shortcut', type: 'string', description: "Keyboard shortcut hint at the end (e.g. \"Ctrl+C\"), as Compose's DropdownMenuItemTrailingLabel: labelLarge in on-surface-variant. Hidden when the item has #children" },
   { name: 'to', type: 'string | Record<string, any>', description: 'Where it leads: a vue-router location (a RouterLink) or, without vue-router, a URL (a plain link), so middle-click and open in a new tab work.' },
   { name: 'href', type: 'string', description: 'A plain URL to open (an <a href>), with or without vue-router.' },
   { name: 'target', type: 'string', description: "The link's target with href; '_blank' also gets rel=\"noopener noreferrer\"." },
@@ -485,7 +489,7 @@ const menuKeys: [string, string][] = [
 
     <ComponentDemo
       title="From data"
-      description="items builds the menu from an array instead of slot content: items, submenus (children), links (to, href) and dividers, with divider: 'gap' splitting an expressive menu into groups. Choosing an entry calls its onSelect and emits select with it."
+      description="items builds the menu from an array instead of slot content: items, submenus (children), links (to, href), dividers (divider: 'gap' splits an expressive menu into groups) and groups ({ title, group: [...] }, an MMenuGroup: a title over a divider, its own box in an expressive menu). Choosing an entry calls its onSelect and emits select with it."
       :code="`<MMenu variant=&quot;expressive&quot; :items=&quot;items&quot; @select=&quot;(item) => toast.show(item.label)&quot;>
   <template #trigger>
     <MButton variant=&quot;tonal&quot; icon=&quot;folder&quot;>File</MButton>
@@ -495,9 +499,13 @@ const menuKeys: [string, string][] = [
 const items: MenuItemData[] = [
   { label: 'New file', icon: 'note_add', shortcut: 'Ctrl+N', id: 'new' },
   { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf' }, { label: 'notes.md' }] },
-  { divider: 'gap' },
-  { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
-  { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+  {
+    title: 'More',
+    group: [
+      { label: 'Documentation', icon: 'menu_book', trailingIcon: 'open_in_new', href: 'https://m3ui.dev', target: '_blank' },
+      { label: 'Delete', icon: 'delete', danger: true, id: 'delete' },
+    ],
+  },
 ]`"
     >
       <MMenu variant="expressive" :items="dataItems" @select="(item) => notifyClick(item.label ?? '')">

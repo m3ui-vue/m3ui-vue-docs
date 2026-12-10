@@ -22,7 +22,7 @@ const contextMenuEvents = [
 
 const contextMenuProps: PropDef[] = [
   { name: 'choiceGap', type: 'boolean', default: 'false', description: "2dp between consecutive selectable / checkable items, so several on ones don't touch. Not M3: Compose stacks them flush." },
-  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content (see MMenu's items); choosing one emits select." },
+  { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content (see MMenu's items: items, submenus, dividers, and groups as { title, group: [...] }); choosing one emits select." },
   { name: 'maxHeight', type: 'number', description: "Tallest the panel gets before it scrolls, in px. Default: the window's height (less its margins)." },
   { name: 'longPress', type: 'boolean', default: 'true', description: 'Opens on a touch long press too (500ms): iOS Safari never sends contextmenu. false leaves long presses to the page.' },
   { name: 'disabled', type: 'boolean', default: 'false', description: "Doesn't open while true: the browser's own context menu shows instead." },
