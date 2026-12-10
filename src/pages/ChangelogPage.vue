@@ -23,6 +23,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Text fields on hover follow the M3 tokens: in error the outline and the label turn onErrorContainer, an outlined label turns onSurface',
         'MMultiSelect has a keyboard: arrows move an active option, Enter or Space checks it and the list stays open',
         'MSelect\'s arrow keys move an active option instead of changing the value; Enter or Space picks it, typing jumps to an option',
         'Selects and autocompletes place their list from its measured height, so it opens above the field exactly when it doesn\'t fit below',
