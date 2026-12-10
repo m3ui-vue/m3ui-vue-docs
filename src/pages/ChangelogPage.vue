@@ -114,6 +114,7 @@ const versions: Version[] = [
         'Menus: Compose item spacing and 112–280dp width, shortcut style, grouped items from data',
         'MTopAppBar / MBottomAppBar: Compose title inset, centering, baseline padding, snap; icon insets',
         'Minimum interactive size takes layout room (48dp, as Compose): icon buttons, small buttons, chips, controls; app bars/toolbar spacing, docked toolbar align between',
+        'Fields: Compose icon slots and label placement, label slides between alignments (cutout too), select check 8dp',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

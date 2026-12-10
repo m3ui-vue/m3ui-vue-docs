@@ -166,7 +166,7 @@ const densityValue = ref('Ada Lovelace')
 
     <ComponentDemo
       title="Label Alignment"
-      description="label-alignment and label-expanded-alignment are Compose's TextFieldLabelPosition minimizedAlignment and expandedAlignment (Above(alignment) for a label above the box): where the label sits while it's small, and while it rests large in the empty field. On the outlined border the label is aligned between the 16dp paddings."
+      description="label-alignment and label-expanded-alignment are Compose's TextFieldLabelPosition minimizedAlignment and expandedAlignment (Above(alignment) for a label above the box): where the label sits while it's small, and while it rests large in the empty field. The label slides from one place to the other as it floats, as Compose's does (the tonal field and the outlined one with an icon below: empty them, then focus them). On the outlined border the small label is aligned between the 16dp paddings, a leading icon or not, its cutout following it."
       :code="`<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-alignment=&quot;center&quot; label-expanded-alignment=&quot;center&quot; />
 <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; variant=&quot;outlined&quot; label-alignment=&quot;center&quot; />
 <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-position=&quot;above&quot; label-alignment=&quot;center&quot; />`"
