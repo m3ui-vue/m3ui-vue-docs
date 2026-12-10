@@ -100,6 +100,7 @@ const versions: Version[] = [
         'Sheets settle with Compose\'s thresholds; MBottomSheet dismissal controls and non-modal sheet; MSideSheet detached',
         'MFabMenu bounces each item on Expressive springs by default (motionScheme prop); new notes-app practical example',
         'MScaffold: snackbar above the FAB (FAB stays put), snackbarPlacement, safe areas',
+        'MSideSheet closes with a swipe anywhere on the sheet (touch / pen)',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

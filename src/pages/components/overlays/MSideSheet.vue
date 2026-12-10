@@ -18,12 +18,12 @@ const sideSheetProps: PropDef[] = [
   { name: 'detached', type: 'boolean', default: 'false', description: 'Floats the sheet 16px from the screen edges with all four corners rounded (M3 detached side sheet)' },
   { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: 'Tapping the scrim closes the sheet' },
   { name: 'dismissOnEscape', type: 'boolean', default: 'true', description: 'Escape (or a back gesture) closes the sheet' },
-  { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'The sheet can be dragged closed from its inner edge' },
+  { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'The sheet can be dragged closed: by touch or pen from anywhere on it, by mouse from its inner edge (so a mouse still selects text). Add data-sheet-no-drag to an element to keep drags on it its own' },
   { name: 'confirmValueChange', type: "(value: 'hidden' | 'expanded') => boolean", description: 'Confirms or vetoes a close the user asks for (drag, scrim, Escape, close button): return false and the sheet stays open' },
 ]
 
 const sideSheetEvents: EventDef[] = [
-  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss from its inner edge, Escape, or the close button), unless confirmValueChange vetoes it — powers v-model' },
+  { name: 'update:modelValue', payload: 'boolean', description: 'Emitted when the sheet closes (scrim click, drag-to-dismiss, Escape, or the close button), unless confirmValueChange vetoes it — powers v-model' },
 ]
 
 const sideSheetSlots: SlotDef[] = [
@@ -43,14 +43,14 @@ const sideSheetDetached = ref(false)
     <h1 class="mb-2 text-headline-large font-medium">MSideSheet</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A modal side sheet: a panel that slides in from the end edge of the screen (the right, or the left in a
-      right-to-left page), with 16px corners on its inner edge. Supports drag-to-dismiss from its inner edge
-      (released past half its width, or flung faster than 500px/s), or tapping the scrim. Compose has no side sheet,
+      right-to-left page), with 16px corners on its inner edge. A finger or pen drags it closed from anywhere on
+      it, as Android's side sheet does, and a mouse from its inner edge (released past half its width, or flung faster than 500px/s), or tapping the scrim. Compose has no side sheet,
       so its tokens and thresholds follow Material Components for Android.
     </p>
 
     <ComponentDemo
       title="Basic Side Sheet"
-      description="A panel that slides in from the right. Supports drag-to-dismiss from the left edge."
+      description="A panel that slides in from the right. Swipe it closed with a finger from anywhere on it, or drag its left edge with a mouse."
       :code="`<script setup>
 const open = ref(false)
 <\/script>
@@ -66,7 +66,7 @@ const open = ref(false)
       <MSideSheet v-model="sideSheetOpen" title="Details">
         <p class="text-body-medium text-on-surface-variant">
           This is a basic side sheet that slides in from the right side of the screen.
-          You can drag from the left edge to dismiss it.
+          Swipe it to the right to dismiss it (with a mouse, from its left edge).
         </p>
       </MSideSheet>
     </ComponentDemo>
