@@ -22,6 +22,8 @@ const tagInputProps: PropDef[] = [
   { name: 'placeholder', type: 'string', description: 'Input placeholder' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Field style' },
   { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), the Expressive text field samples): 12dp corners; filled on surface-container with no indicator line, outlined with an outline-variant border and its label inside the box" },
+  { name: 'labelPosition', type: "'inside' | 'cutout' | 'above'", default: "filled/tonal: 'inside', outlined: 'cutout'", description: "Where the label sits (Compose's TextFieldLabelPosition): inside the box, cut into the outlined border, or above the box, always small, 4dp over it" },
+  { name: 'labelAlwaysMinimized', type: 'boolean', default: 'false', description: "Keeps the label small even when the field is empty and unfocused (Compose's isAlwaysMinimized), so the placeholder shows next to it" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },

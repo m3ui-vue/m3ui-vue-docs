@@ -10,6 +10,8 @@ import type { EventDef } from '@/components/EventsTable.vue'
 
 const pinVal = ref('')
 const pinOutlined = ref('')
+const pinTonal = ref('')
+const pinTonalOutlined = ref('')
 const pinMasked = ref('')
 const pinAlpha = ref('A1B2C3')
 const pinComplete = ref('')
@@ -27,6 +29,7 @@ const pinInputProps: PropDef[] = [
   { name: 'type', type: "'numeric' | 'alphanumeric'", default: "'numeric'", description: 'Restricts which characters are accepted' },
   { name: 'masked', type: 'boolean', default: 'false', description: 'Renders each box as a password field (dots instead of characters)' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "M3 Expressive tonal look (Compose's tonalColors() with roundedShape): 12dp boxes, filled on surface-container without an indicator line, or outlined in outline-variant" },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
   { name: 'rules', type: 'ValidationRule | ValidationRule[]', description: "Validation rules: functions (value, ctx) => true | 'message' (may be async) or a Standard Schema (zod, valibot). See MForm" },
@@ -67,6 +70,21 @@ const code = ref('')`"
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinVal" :length="6" label="Verification code" />
         <MPinInput v-model="pinOutlined" :length="6" variant="outlined" label="Verification code" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives the boxes the M3 Expressive field look, as in MTextField: 12dp corners, a filled box on surface-container without the indicator line, or a soft outline-variant border; an error fills them with error-container."
+      :code="`<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; tonal label=&quot;Verification code&quot; />
+<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; tonal variant=&quot;outlined&quot; label=&quot;Verification code&quot; />`"
+      :script="`import { MPinInput } from '@m3ui-vue/m3ui-vue'
+
+const code = ref('')`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MPinInput v-model="pinTonal" :length="6" tonal label="Verification code" />
+        <MPinInput v-model="pinTonalOutlined" :length="6" tonal variant="outlined" label="Verification code" />
       </div>
     </ComponentDemo>
 

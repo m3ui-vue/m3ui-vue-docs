@@ -25,6 +25,8 @@ const versions: Version[] = [
         'MTextField labelPosition (inside/cutout/above) and labelAlwaysMinimized',
         'MTextFieldGroup: connected text fields (Compose\'s Expressive connected fields sample)',
         'MTextField prefix and suffix; the placeholder fades in and out',
+        'labelPosition, labelAlwaysMinimized and MTextFieldGroup on the other fields; prefix / suffix on number, mask, select and autocomplete',
+        'MPinInput tonal',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
@@ -42,6 +44,7 @@ const versions: Version[] = [
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
       ],
       changed: [
+        'Autocompletes and the tag input show their placeholder behind a floated label, fading in on focus',
         'Select family: the docked list opens in M3 Expressive\'s look by default (expressiveMenu: false for the baseline menu)',
         'MButtonGroup single select is a radio group with arrow keys; ButtonGroupOption.ariaLabel for icon-only options',
         'MButtonGroup: selected buttons show their icon filled (or checkedIcon) instead of a check; checkmark prop for the old look',
