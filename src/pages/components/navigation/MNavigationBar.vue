@@ -12,6 +12,8 @@ import type { TypeDef } from '@/components/TypesTable.vue'
 const navBarProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active item value, v-model' },
   { name: 'items', type: 'NavBarItem[]', description: 'Array of nav bar items (see the type below)' },
+  { name: 'alwaysShowLabel', type: 'boolean', default: 'true', description: "Show every item's label. When false only the selected item shows its label, and the icon slides up to make room for it (Compose's alwaysShowLabel); unselected items stay labelled for assistive technology" },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: "Pads the bar by the bottom and side safe areas (gesture bar, notch) when the page draws under them. Turn it off for a bar that doesn't sit at the bottom of the screen" },
 ]
 
 const navBarEvents = [
@@ -25,8 +27,11 @@ const navBarTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique item identifier' },
       { name: 'label', type: 'string', required: true, description: 'Item label' },
       { name: 'icon', type: 'string', required: true, description: 'Material Symbol icon name' },
+      { name: 'selectedIcon', type: 'string', description: 'Icon shown while the item is selected (Compose swaps to a filled icon); defaults to icon' },
       { name: 'badge', type: 'number', description: 'Numeric badge count shown on the icon' },
       { name: 'badgeDot', type: 'boolean', description: 'Shows a small dot badge instead of a count' },
+      { name: 'disabled', type: 'boolean', description: 'Not selectable: icon and label dimmed to 38%, no hover' },
+      { name: 'to', type: 'string | RouteLocationRaw', description: 'Makes the item a real link (middle-click, open in a new tab): a RouterLink when vue-router is installed, a plain <a href> otherwise. Clicking still updates v-model' },
     ],
   },
 ]
@@ -35,7 +40,16 @@ const navBarVal = ref<string | number>('home')
 const navBarItems = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'search', label: 'Search', icon: 'search' },
-  { value: 'notifications', label: 'Alerts', icon: 'notifications', badge: 3 },
+  { value: 'notifications', label: 'Alerts', icon: 'notifications', selectedIcon: 'notifications_active', badge: 3 },
+  { value: 'profile', label: 'Profile', icon: 'person' },
+]
+
+const labelVal = ref<string | number>('home')
+const labelItems = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'library', label: 'Library', icon: 'video_library' },
+  { value: 'wallet', label: 'Wallet', icon: 'account_balance_wallet', disabled: true },
   { value: 'profile', label: 'Profile', icon: 'person' },
 ]
 </script>
@@ -44,26 +58,47 @@ const navBarItems = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MNavigationBar</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A mobile bottom navigation bar with a pill indicator and badge support.
+      M3's classic 80dp bottom navigation bar: 3 to 5 destinations, each an icon in a pill indicator over its
+      label, with badges, links and disabled items. The selected item's indicator grows and fades in on a spring.
     </p>
 
     <ComponentDemo
       title="Bottom Navigation"
-      description="Mobile bottom navigation bar with pill indicator and badges."
+      description="Mobile bottom navigation bar with pill indicator and badges. selectedIcon swaps the icon while the item is selected (Alerts)."
       :code="`<MNavigationBar v-model=&quot;active&quot; :items=&quot;items&quot; />`"
       :script="`const active = ref('home')
 const items = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'search', label: 'Search', icon: 'search' },
-  { value: 'notifications', label: 'Alerts', icon: 'notifications', badge: 3 },
+  { value: 'notifications', label: 'Alerts', icon: 'notifications', selectedIcon: 'notifications_active', badge: 3 },
   { value: 'profile', label: 'Profile', icon: 'person' },
 ]`"
     >
       <div class="w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant">
-        <div class="flex h-32 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
+        <div class="flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
           {{ navBarVal }} view
         </div>
         <MNavigationBar v-model="navBarVal" :items="navBarItems" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Selected label only"
+      description=":always-show-label=&quot;false&quot; shows only the selected item's label: the icons sit centered and slide up as their label fades in. disabled dims an item to 38% and makes it unselectable (Wallet)."
+      :code="`<MNavigationBar v-model=&quot;active&quot; :items=&quot;items&quot; :always-show-label=&quot;false&quot; />`"
+      :script="`const items = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'library', label: 'Library', icon: 'video_library' },
+  { value: 'wallet', label: 'Wallet', icon: 'account_balance_wallet', disabled: true },
+  { value: 'profile', label: 'Profile', icon: 'person' },
+]`"
+    >
+      <div class="w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant">
+        <div class="flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
+          {{ labelVal }} view
+        </div>
+        <MNavigationBar v-model="labelVal" :items="labelItems" :always-show-label="false" />
       </div>
     </ComponentDemo>
 

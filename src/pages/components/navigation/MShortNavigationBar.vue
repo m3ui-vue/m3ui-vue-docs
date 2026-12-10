@@ -14,6 +14,7 @@ const navBarProps: PropDef[] = [
   { name: 'items', type: 'ShortNavBarItem[]', description: 'Array of nav bar items (see the type below)' },
   { name: 'arrangement', type: "'equal' | 'centered'", default: "'equal'", description: "'equal' fills the bar edge to edge (small screens); 'centered' groups items toward the middle instead, recommended for medium/landscape screens" },
   { name: 'iconPosition', type: "'top' | 'start'", default: "'top'", description: "'top' stacks the icon above the label; 'start' places it beside the label in one wider pill — typically paired with arrangement='centered'" },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: "Pads the bar by the bottom and side safe areas (gesture bar, notch) when the page draws under them. Turn it off for a bar that doesn't sit at the bottom of the screen" },
 ]
 
 const navBarEvents = [
@@ -27,6 +28,7 @@ const navBarTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique item identifier' },
       { name: 'label', type: 'string', required: true, description: 'Item label' },
       { name: 'icon', type: 'string', required: true, description: 'Material Symbol icon name' },
+      { name: 'selectedIcon', type: 'string', description: 'Icon shown while the item is selected (Compose swaps to a filled icon); defaults to icon' },
       { name: 'badge', type: 'number', description: 'Numeric badge count shown on the icon' },
       { name: 'badgeDot', type: 'boolean', description: 'Shows a small dot badge instead of a count' },
       { name: 'disabled', type: 'boolean', description: 'Not selectable: icon and label dimmed to 38%, no hover' },
@@ -39,7 +41,7 @@ const smallVal = ref<string | number>('home')
 const smallItems = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'search', label: 'Search', icon: 'search' },
-  { value: 'notifications', label: 'Alerts', icon: 'notifications', badge: 3 },
+  { value: 'notifications', label: 'Alerts', icon: 'notifications', selectedIcon: 'notifications_active', badge: 3 },
   { value: 'profile', label: 'Profile', icon: 'person' },
 ]
 
@@ -69,18 +71,18 @@ const disabledItems = [
 
     <ComponentDemo
       title="Equal Weight — Small Screens"
-      description="The default: items fill the bar edge to edge with a top icon position, exactly like a phone in portrait mode."
+      description="The default: items fill the bar edge to edge with a top icon position, exactly like a phone in portrait mode. selectedIcon swaps the icon while the item is selected (Alerts)."
       :code="`<MShortNavigationBar v-model=&quot;active&quot; :items=&quot;items&quot; />`"
       :script="`const active = ref('home')
 const items = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'search', label: 'Search', icon: 'search' },
-  { value: 'notifications', label: 'Alerts', icon: 'notifications', badge: 3 },
+  { value: 'notifications', label: 'Alerts', icon: 'notifications', selectedIcon: 'notifications_active', badge: 3 },
   { value: 'profile', label: 'Profile', icon: 'person' },
 ]`"
     >
       <div class="w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant">
-        <div class="flex h-28 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
+        <div class="flex h-28 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
           {{ smallVal }} view
         </div>
         <MShortNavigationBar v-model="smallVal" :items="smallItems" />
@@ -98,7 +100,7 @@ const items = [
 />`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
-        <div class="flex h-28 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
+        <div class="flex h-28 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
           {{ mediumVal }} view
         </div>
         <MShortNavigationBar v-model="mediumVal" :items="mediumItems" arrangement="centered" icon-position="start" />
@@ -117,7 +119,7 @@ const items = [
 ]`"
     >
       <div class="w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant">
-        <div class="flex h-28 items-center justify-center bg-surface-container text-body-medium text-on-surface-variant">
+        <div class="flex h-28 items-center justify-center bg-surface text-body-medium text-on-surface-variant">
           {{ disabledVal }} view
         </div>
         <MShortNavigationBar v-model="disabledVal" :items="disabledItems" />

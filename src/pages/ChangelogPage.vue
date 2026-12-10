@@ -87,6 +87,7 @@ const versions: Version[] = [
         'MProgressBar and MCircleProgressBar follow Compose: secondary-container track, stop indicator, track gaps, Compose\'s waves and indeterminate animations; new gap/wave props',
         'MSlider follows the M3 tier tokens and Compose\'s track (gap, stops, ticks, value indicator); inset icons move past the thumb, new endIcon',
         'Date pickers: the day is a 40dp circle and a range is one continuous band',
+        'MNavigationBar / MShortNavigationBar follow Compose: no border or shadow, springing 56dp indicator, ripple; disabled, to, alwaysShowLabel, selectedIcon',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
