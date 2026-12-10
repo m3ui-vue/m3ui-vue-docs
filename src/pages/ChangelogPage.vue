@@ -29,6 +29,7 @@ const versions: Version[] = [
         'MPinInput tonal',
         'MLoadingIndicator progress: the determinate loading indicator',
         'MTooltip caret, and start / end placements for tooltips',
+        'MButton / MIconButton morph: Expressive press shape morph',
         'Vibrant time picker: MTimePickerModal / MTimePicker vibrant',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',

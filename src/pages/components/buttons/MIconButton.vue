@@ -25,6 +25,7 @@ const iconButtonProps: PropDef[] = [
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
+  { name: 'morph', type: 'boolean', default: 'false', description: "M3 Expressive's press morph on a plain icon button (Compose's shapes = IconButtonDefaults.shapes()): the corners close to the tier's pressed shape while pressed (8px xs/sm, 12px md, 16px lg/xl). Toggles always morph" },
   { name: 'checked', type: 'boolean', description: 'Makes it a toggle button (v-model:checked): selected colors, a filled icon, and a shape that changes when pressed and when checked. Leave it unset for a plain icon button' },
   { name: 'checkedIcon', type: 'string', description: "Icon shown while checked, when it differs from icon (e.g. 'pause' for 'play_arrow')" },
   { name: 'iconFilled', type: 'boolean', default: 'false', description: "Draws the icon filled (Material Symbols' FILL axis) without making it a toggle, e.g. a player's skip buttons" },
@@ -107,6 +108,19 @@ const iconButtonEvents: EventDef[] = [
         <MIconButton icon="settings" label="Squared" shape="squared" variant="tonal" />
         <MIconButton icon="settings" label="Rounded" shape="rounded" variant="outlined" />
         <MIconButton icon="settings" label="Squared" shape="squared" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Press morph (Expressive)"
+      description="With morph, a plain icon button closes its corners to the tier's pressed shape while held, as Compose's IconButton with shapes = IconButtonDefaults.shapes(). Toggle icon buttons always do."
+      :code="`<MIconButton icon=&quot;edit&quot; variant=&quot;filled&quot; morph />
+<MIconButton icon=&quot;edit&quot; variant=&quot;tonal&quot; size=&quot;md&quot; morph />`"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <MIconButton icon="edit" label="Edit" variant="filled" morph />
+        <MIconButton icon="share" label="Share" variant="tonal" size="md" morph />
+        <MIconButton icon="favorite" label="Favorite" variant="outlined" size="lg" shape="squared" morph />
       </div>
     </ComponentDemo>
 

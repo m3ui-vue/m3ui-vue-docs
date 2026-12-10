@@ -15,6 +15,7 @@ const buttonProps: PropDef[] = [
   { name: 'iconPos', type: "'leading' | 'trailing'", default: "'leading'", description: 'Which side of the label the icon renders on' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: "M3's 5-tier expressive button sizing (xs: 32px, sm: 40px, md: 56px, lg: 96px, xl: 136px) — lg/xl are meant for hero-style prominent buttons, not everyday UI" },
   { name: 'shape', type: "'rounded' | 'squared'", default: "'rounded'", description: 'Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)' },
+  { name: 'morph', type: 'boolean', default: 'false', description: "M3 Expressive's press morph (Compose's shapes = ButtonDefaults.shapes()): the corners close to the tier's pressed shape while pressed (8px xs/sm, 12px md, 16px lg/xl) and open back, on a spring without bounce" },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'contentColor', type: 'string', description: "Label and icon color, over what the variant and color give: an M3 role (on-surface for a neutral text button, on-primary-container…) or any CSS color (#000 on a white filled button). Disabled buttons keep their own" },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
@@ -174,6 +175,21 @@ const buttonProps: PropDef[] = [
         <MButton shape="squared" variant="outlined" icon="edit">Squared</MButton>
         <MButton shape="rounded" variant="tonal" icon="star">Rounded</MButton>
         <MButton shape="squared" variant="tonal" icon="star">Squared</MButton>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Press morph (Expressive)"
+      description="With morph, the corners close to the size tier's pressed shape while the button is held (mouse, touch, or Enter / Space) and open back when released, as Compose's Button with shapes = ButtonDefaults.shapes(). Hold one to see it."
+      :code="`<MButton morph>Small</MButton>
+<MButton morph size=&quot;md&quot; shape=&quot;squared&quot;>Medium</MButton>
+<MButton morph size=&quot;lg&quot; variant=&quot;tonal&quot;>Large</MButton>`"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <MButton morph size="xs">Extra small</MButton>
+        <MButton morph icon="add">Small</MButton>
+        <MButton morph size="md" shape="squared" variant="tonal">Medium</MButton>
+        <MButton morph size="lg" variant="outlined">Large</MButton>
       </div>
     </ComponentDemo>
 
