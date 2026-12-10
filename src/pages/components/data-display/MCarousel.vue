@@ -35,7 +35,7 @@ const carouselEvents: EventDef[] = [
 ]
 
 const carouselSlots: SlotDef[] = [
-  { name: 'item', scope: '{ item: T, index: number }', description: 'Content of each item, filling its full (unmasked) box. Replaces the default image and label. Each item sets --m3-carousel-mask-start, --m3-carousel-mask-size, --m3-carousel-min-size, --m3-carousel-max-size and --m3-carousel-reveal (0–1)' },
+  { name: 'item', scope: '{ item: T, index: number }', description: 'Content of each item, filling its full (unmasked) box. Replaces the default image, label and sublabel. Each item sets --m3-carousel-mask-start, --m3-carousel-mask-size, --m3-carousel-min-size, --m3-carousel-max-size and --m3-carousel-reveal (0–1). Every press is a possible drag, so text in it can\'t be selected with the mouse unless it has an explicit user-select: text (select-text)' },
 ]
 
 const carouselTypes: TypeDef[] = [
@@ -45,6 +45,7 @@ const carouselTypes: TypeDef[] = [
       { name: 'src', type: 'string', required: true, description: 'Image URL' },
       { name: 'alt', type: 'string', description: 'Alt text (falls back to label)' },
       { name: 'label', type: 'string', description: 'Title at the bottom of the item. It follows the visible part and fades out as the item shrinks' },
+      { name: 'sublabel', type: 'string', description: 'Second line under the label, in body-medium. Moves and fades together with the label (not in M3: Compose has no default item content)' },
     ],
   },
 ]
@@ -75,6 +76,8 @@ const places: Place[] = [
   { src: photo('1533105079780-92b9be482077'), city: 'Santorini', country: 'Greece' },
   { src: photo('1496442226666-8d4d0e62e6e9'), city: 'New York', country: 'United States' },
 ]
+
+const sublabelItems: CarouselItem[] = places.map((p) => ({ src: p.src, label: p.city, sublabel: p.country }))
 
 const controlledItems = copy()
 const flingItems = copy()
@@ -108,6 +111,23 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     >
       <div class="w-full max-w-xl">
         <MCarousel :items="multiBrowseItems" :content-padding="16" label="Landscapes" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Label and sublabel"
+      description="An item's optional sublabel adds a second line under its label. Both follow the visible part of the item and fade out together as it shrinks."
+      :code="`<MCarousel
+  :items=&quot;[
+    { src: 'paris.jpg', label: 'Paris', sublabel: 'France' },
+    { src: 'tokyo.jpg', label: 'Tokyo', sublabel: 'Japan' },
+  ]&quot;
+  :content-padding=&quot;16&quot;
+  label=&quot;Destinations&quot;
+/>`"
+    >
+      <div class="w-full max-w-xl">
+        <MCarousel :items="sublabelItems" :content-padding="16" label="Destinations" />
       </div>
     </ComponentDemo>
 

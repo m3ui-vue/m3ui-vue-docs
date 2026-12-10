@@ -53,6 +53,7 @@ const versions: Version[] = [
         'MMenuGroup: titled menu groups with a v-model (one choice or multiple), free content; MMenuItem value and supportingText',
         'MAppBarRow and MAppBarColumn: app bar and toolbar actions that collapse what doesn\'t fit into a ⋮ overflow menu',
         'mode="modal" on MDatePicker, MDateRangePicker, MTimePicker and MColorPicker: the field opens its picker\'s dialog instead of the panel under it',
+        'MCarousel sublabel on items; dragging no longer selects the labels',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
