@@ -101,6 +101,8 @@ const versions: Version[] = [
         'MFabMenu bounces each item on Expressive springs by default (motionScheme prop); new notes-app practical example',
         'MScaffold: snackbar above the FAB (FAB stays put), snackbarPlacement, safe areas',
         'MSideSheet closes with a swipe anywhere on the sheet (touch / pen)',
+        'MSwitch thumb at Compose\'s centers, icon 16px when pressed, no shadow',
+        'MNavigationRail modal panel closes without waiting for the labels',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
