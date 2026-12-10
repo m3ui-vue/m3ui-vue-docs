@@ -29,6 +29,7 @@ const versions: Version[] = [
         'MPinInput tonal',
         'MLoadingIndicator progress: the determinate loading indicator',
         'MTooltip caret, and start / end placements for tooltips',
+        'MCarousel item draw info as CSS variables (min / max size, reveal)',
         'MScrollField overshoot selection animation',
         'MCheckbox strokeCap: rounded checkmark strokes',
         'MButton / MIconButton morph: Expressive press shape morph',

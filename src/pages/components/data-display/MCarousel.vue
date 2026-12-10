@@ -35,7 +35,7 @@ const carouselEvents: EventDef[] = [
 ]
 
 const carouselSlots: SlotDef[] = [
-  { name: 'item', scope: '{ item: T, index: number }', description: 'Content of each item, filling its full (unmasked) box. Replaces the default image and label' },
+  { name: 'item', scope: '{ item: T, index: number }', description: 'Content of each item, filling its full (unmasked) box. Replaces the default image and label. Each item sets --m3-carousel-mask-start, --m3-carousel-mask-size, --m3-carousel-min-size, --m3-carousel-max-size and --m3-carousel-reveal (0–1)' },
 ]
 
 const carouselTypes: TypeDef[] = [
@@ -154,13 +154,13 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
 
     <ComponentDemo
       title="Custom Content"
-      description="The #item slot fills each item's full box, and the carousel masks it. --m3-carousel-mask-start and --m3-carousel-mask-size describe the visible part, so content can follow it, like this caption pinned to its left edge."
+      description="The #item slot fills each item's full box, and the carousel masks it. Each item carries Compose's CarouselItemDrawInfo as CSS variables: --m3-carousel-mask-start and --m3-carousel-mask-size (the visible part), --m3-carousel-min-size and --m3-carousel-max-size, plus --m3-carousel-reveal, 0 at the smallest size and 1 at the largest (unitless, so CSS can fade or scale by it). This caption is pinned to the visible left edge and fades as the item shrinks, as Compose's fading carousel sample."
       :code="`<MCarousel :items=&quot;places&quot; :item-size=&quot;240&quot; height=&quot;260px&quot;>
   <template #item=&quot;{ item }&quot;>
     <img :src=&quot;item.src&quot; :alt=&quot;item.city&quot; class=&quot;size-full object-cover&quot; draggable=&quot;false&quot; />
     <div
       class=&quot;absolute top-3 rounded-lg bg-surface-container px-3 py-1.5&quot;
-      style=&quot;inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px)&quot;
+      style=&quot;inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px); opacity: var(--m3-carousel-reveal)&quot;
     >
       <p class=&quot;text-title-small text-on-surface&quot;>{{ item.city }}</p>
       <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ item.country }}</p>
@@ -174,7 +174,7 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
             <img :src="item.src" :alt="item.city" class="size-full object-cover" draggable="false" />
             <div
               class="absolute top-3 whitespace-nowrap rounded-lg bg-surface-container px-3 py-1.5"
-              style="inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px)"
+              style="inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px); opacity: var(--m3-carousel-reveal)"
             >
               <p class="text-title-small text-on-surface">{{ item.city }}</p>
               <p class="text-body-small text-on-surface-variant">{{ item.country }}</p>
