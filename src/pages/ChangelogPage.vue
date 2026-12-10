@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MTextField tonal: M3 Expressive text fields (rounded, tonal colors, outlined label inside)',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',

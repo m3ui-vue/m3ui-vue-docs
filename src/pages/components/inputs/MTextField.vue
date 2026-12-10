@@ -27,6 +27,10 @@ function onDebounced(v: string) {
 const textRequired = ref('')
 const textTrailing = ref('Hello')
 const textCode = ref('')
+const tonalFilled = ref('')
+const tonalOutlined = ref('')
+const tonalIcons = ref('Ada')
+const tonalError = ref('way too long a name')
 
 const textFieldExposed: PropDef[] = [
   { name: 'focus(options?) / blur()', type: 'function', description: 'Focus the field, or take focus away' },
@@ -40,6 +44,7 @@ const textFieldProps: PropDef[] = [
   { name: 'placeholder', type: 'string', description: 'Shown while the field is focused and empty (the label sits above it then, as in M3)' },
   { name: 'type', type: 'string', default: "'text'", description: 'HTML input type' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "The expressive look (Compose's roundedShape + tonalColors(), as in its Expressive text field samples): 12dp corners all round; filled on surface-container with no indicator line (error-container in error); outlined with an outline-variant border (2dp focused) and its label inside the box. The label stays on-surface-variant when focused" },
   { name: 'error', type: 'boolean | string', description: 'Puts the field in error state (red border and label). A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown below the field (only visible when error is true)' },
   { name: 'hint', type: 'string', description: 'Hint text shown below the field' },
@@ -91,6 +96,26 @@ const densityValue = ref('Ada Lovelace')
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Filled" />
         <MTextField v-model="textOutlined" label="Outlined" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Tonal (Expressive)"
+      description="tonal gives filled and outlined fields M3 Expressive's look (Compose's roundedShape and tonalColors(), the Expressive samples of Google's M3 catalog): rounded 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box. Focus doesn't turn them primary: only the caret, and the outlined border's width."
+      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; tonal />
+<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; clearable tonal />
+<MTextField v-model=&quot;user&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; tonal />`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MTextField v-model="tonalFilled" label="Label" tonal />
+        <MTextField v-model="tonalOutlined" label="Label" variant="outlined" tonal />
+        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" clearable tonal />
+        <MTextField v-model="tonalIcons" label="Label" leading-icon="favorite" clearable variant="outlined" tonal />
+        <MTextField v-model="tonalError" label="Username" error="Text input too long" tonal />
+        <MTextField v-model="tonalError" label="Username" error="Text input too long" variant="outlined" tonal />
+        <MTextField model-value="Disabled" label="Label" disabled tonal />
+        <MTextField model-value="Disabled" label="Label" disabled variant="outlined" tonal />
       </div>
     </ComponentDemo>
 
