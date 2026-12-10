@@ -12,6 +12,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const hour = ref(12)
 const minute = ref(30)
+const bounce = ref(7)
 
 const minYear = 2000
 const yearIndex = ref(26)
@@ -28,6 +29,7 @@ const scrollFieldProps: PropDef[] = [
   { name: 'height', type: 'number', default: '120', description: 'Height in px. The default shows the selected item with its neighbors cut off; a taller field shows more items' },
   { name: 'itemHeight', type: 'number', default: '52', description: 'Distance between the centers of adjacent items in px; the default leaves a 16px gap between them (200 / 3 gives the spacing before 1.10)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
+  { name: 'overshoot', type: 'boolean', default: 'false', description: "The selected item grows past its selected size and settles back (Compose's ScrollFieldDefaults.overshootSelectionAnimationSpec: spring, damping 0.4, StiffnessMediumLow) instead of the default FastSpatial spring" },
 ]
 
 const scrollFieldEvents: EventDef[] = [
@@ -69,6 +71,14 @@ const minute = ref(30)`"
         </div>
         <span class="text-body-medium text-on-surface-variant">{{ String(hour).padStart(2, '0') }}:{{ String(minute).padStart(2, '0') }}</span>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Overshoot selection"
+      description="With overshoot, the number that lands in the middle grows a little past its selected size and settles back, as Compose's ScrollField with overshootSelectionAnimationSpec."
+      :code="`<MScrollField v-model=&quot;value&quot; :count=&quot;100&quot; overshoot label=&quot;Value&quot; />`"
+    >
+      <MScrollField v-model="bounce" :count="100" overshoot label="Value" />
     </ComponentDemo>
 
     <ComponentDemo
