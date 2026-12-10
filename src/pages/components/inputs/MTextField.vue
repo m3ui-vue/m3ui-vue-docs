@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MCheckbox, MTextField } from '@m3ui-vue/m3ui-vue'
+import { MCheckbox, MTextField, MTextFieldGroup } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -31,6 +31,9 @@ const tonalFilled = ref('')
 const lpEmail = ref('')
 const lpSite = ref('')
 const lpMin = ref(false)
+const firstName = ref('')
+const lastName = ref('')
+const firstErr = ref(false)
 const tonalOutlined = ref('')
 const tonalIcons = ref('Ada')
 const tonalError = ref('way too long a name')
@@ -141,6 +144,23 @@ const densityValue = ref('Ada Lovelace')
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" label-position="above" />
           <MTextField v-model="lpEmail" label="Email" placeholder="example@gmail.com" variant="outlined" label-position="above" />
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Connected Fields"
+      description="MTextFieldGroup stacks fields into one block, as Compose's ExpressiveConnectedTextFieldsSample draws them: 2dp apart, 12dp outer corners, 4dp where two fields meet. A field showing a message below it (an error) breaks the block there. Not an M3 component of its own (in Compose each field's shape is set by hand); meant for tonal fields."
+      :code="`<MTextFieldGroup>
+  <MTextField v-model=&quot;first&quot; label=&quot;First name&quot; tonal />
+  <MTextField v-model=&quot;last&quot; label=&quot;Last name&quot; tonal />
+</MTextFieldGroup>`"
+    >
+      <div class="flex w-full max-w-sm flex-col gap-4">
+        <MTextFieldGroup>
+          <MTextField v-model="firstName" :label="firstErr ? 'First name*' : 'First name'" :error="firstErr ? 'Text is invalid' : undefined" tonal />
+          <MTextField v-model="lastName" label="Last name" tonal />
+        </MTextFieldGroup>
+        <MCheckbox v-model="firstErr" label="Show first name error" />
       </div>
     </ComponentDemo>
 

@@ -23,6 +23,7 @@ const versions: Version[] = [
         'tonal on every field: selects, autocompletes, tag input, number, mask, phone and the picker triggers',
         'leadingIconFilled on every field with a leading icon',
         'MTextField labelPosition (inside/cutout/above) and labelAlwaysMinimized',
+        'MTextFieldGroup: connected text fields (Compose\'s Expressive connected fields sample)',
         'MTopAppBar collapsedHeight / expandedHeight and { expanded } on #title / #subtitle',
         'MButtonGroup overflow: options that don\'t fit go into a ⋮ menu',
         'MButtonGroup orientation vertical',
