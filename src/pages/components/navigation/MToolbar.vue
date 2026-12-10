@@ -73,7 +73,7 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
           <MIconButton icon="format_bold" label="Bold" />
           <MIconButton icon="format_italic" label="Italic" />
           <MIconButton icon="format_underlined" label="Underline" />
-          <MDivider vertical class="h-6" />
+          <MDivider vertical class="h-6 my-auto" />
           <MIconButton icon="format_align_left" label="Align left" />
           <MIconButton icon="format_align_center" label="Align center" />
           <MIconButton icon="format_align_right" label="Align right" />
@@ -82,7 +82,7 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
         <MToolbar variant="floating" color="primary">
           <MIconButton icon="undo" label="Undo" />
           <MIconButton icon="redo" label="Redo" />
-          <MDivider vertical class="h-6" />
+          <MDivider vertical class="h-6 my-auto" />
           <MIconButton icon="content_cut" label="Cut" />
           <MIconButton icon="content_copy" label="Copy" />
           <MIconButton icon="content_paste" label="Paste" />
