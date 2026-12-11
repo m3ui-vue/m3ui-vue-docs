@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { MButton, MChip, MIcon, MIconButton, MSearchField, MShape } from '@m3ui-vue/m3ui-vue'
+import { MButton, MChip, MCollapse, MIcon, MIconButton, MSearchField, MShape } from '@m3ui-vue/m3ui-vue'
 import type { ShapeName } from '@m3ui-vue/m3ui-vue'
 
 interface ChangeEntry {
@@ -2428,8 +2428,9 @@ function seriesIndex(key: string) {
             />
           </button>
 
-          <!-- Versions: rendered only while open -->
-          <div v-if="isOpen(s.key, si)" :id="`${s.slug}-body`" class="versions">
+          <!-- Versions: animated open/closed like an expansion panel (MCollapse), mounted only while open -->
+          <MCollapse :open="isOpen(s.key, si)" unmount-on-close>
+          <div :id="`${s.slug}-body`" class="versions">
             <article
               v-for="sv in s.versions"
               :id="sv.anchor"
@@ -2478,6 +2479,7 @@ function seriesIndex(key: string) {
               </div>
             </article>
           </div>
+          </MCollapse>
         </section>
       </div>
     </div>
