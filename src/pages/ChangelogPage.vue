@@ -27,6 +27,7 @@ const versions: Version[] = [
       changed: [
       ],
       fixed: [
+        'MScaffold safeArea pads the content only by the insets its bars leave uncovered',
       ],
     },
   },

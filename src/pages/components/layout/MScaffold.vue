@@ -16,7 +16,7 @@ import PageHeader from '@/components/PageHeader.vue'
 const props: PropDef[] = [
   { name: 'fabPosition', type: "'start' | 'center' | 'end' | 'end-overlay'", default: "'end'", description: 'Where the FAB sits: at the start, center or end, 16dp above the bottom bar, or end-overlay, over the bottom bar (16dp from the bottom)' },
   { name: 'snackbarPlacement', type: "'above-fab' | 'above-bar'", default: "'above-fab'", description: "Where snackbars show. above-fab (Compose's Scaffold): on top of the FAB, or of the bottom bar without a FAB, never covering the bar, and the FAB stays put. above-bar (Gmail): just above the bottom bar, and the FAB moves up out of their way" },
-  { name: 'safeArea', type: 'boolean', default: 'true', description: "Keeps the FAB and the snackbar clear of the device's safe areas (gesture bar, rounded corners) where no bottom bar does it for them, as Compose's contentWindowInsets does" },
+  { name: 'safeArea', type: 'boolean', default: 'true', description: "Keeps the content, the FAB and the snackbar clear of the device's safe areas (notch, gesture bar, rounded corners), as Compose's contentWindowInsets does: the content is padded on both sides, and at the top / bottom only where no top / bottom bar handles the inset itself" },
   { name: 'snackbarHostState', type: 'SnackbarHostState', description: "A snackbar queue from useSnackbarHost() (Compose's Scaffold(snackbarHost = { SnackbarHost(hostState) })): any code can call its showSnackbar() and the scaffold shows them in its place. Without it the scaffold has its own queue, reached through showSnackbar() on a template ref. See MSnackbarHost for snackbars without a scaffold" },
 ]
 const events: EventDef[] = [
