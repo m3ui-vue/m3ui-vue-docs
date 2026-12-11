@@ -18,9 +18,9 @@ const toolbarProps: PropDef[] = [
   { name: 'align', type: "'start' | 'center' | 'end' | 'between' | 'fixed'", default: "'between' (docked), 'center' (floating)", description: "Item alignment along the main axis. between is the docked toolbar's default arrangement in Compose (FlexibleHorizontalArrangement); fixed its other one: centered, 32px between the items' 48px boxes (40px between icon buttons). start and end are extras. Items sit side by side with no gap: icon buttons are 48px apart through their minimum interactive size" },
   { name: 'divider', type: 'boolean', default: 'false', description: "Draw a divider line along a docked toolbar's inner edge (the look before 2.0.0; M3's docked toolbar has none)" },
   { name: 'safeArea', type: 'boolean', default: 'false', description: "Pad a horizontal docked toolbar by the bottom and side safe areas (gesture bar, notch), as Compose's windowInsets does, for one at the bottom of the screen" },
-  { name: 'expanded (v-model)', type: 'boolean', default: 'true', description: 'A floating toolbar\'s state. Collapsed, a toolbar with a FAB shows only the FAB (which grows to 80px) and one without shows only its center, closing #leading and #trailing. What it hides is out of reach for keyboard and screen readers. No effect on a docked toolbar' },
+  { name: 'expanded (v-model)', type: 'boolean', default: 'true', description: 'A floating toolbar\'s state. Collapsed, a toolbar with a FAB shows only the FAB (which grows to 80px) and one without shows only its center, closing #leading and #trailing. What it hides is out of reach for keyboard and screen readers. While keyboard focus is inside it shows expanded whatever expanded says (without changing it), as Compose does under a screen reader, and Escape collapses it until focus leaves (Compose\'s Collapse accessibility action). No effect on a docked toolbar' },
   { name: 'collapseOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: 'Collapse a floating toolbar as the content scrolls down and expand it as it scrolls back up (40px each way, like Compose): true follows the window, or pass the scrolling element or a CSS selector for it' },
-  { name: 'hideOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: "Slide the whole toolbar off hideDirection's edge as the content scrolls down, following it pixel for pixel, and back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer (Compose's exitAlwaysScrollBehavior). true follows the window, or pass the scrolling element or a CSS selector. Keyboard focus inside brings it back." },
+  { name: 'hideOnScroll', type: 'boolean | string | HTMLElement | null', default: 'false', description: "Slide the whole toolbar off hideDirection's edge as the content scrolls down, following it pixel for pixel, and back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer (Compose's exitAlwaysScrollBehavior). true follows the window, or pass the scrolling element or a CSS selector. While it's off its place it can't take keyboard focus (as in Compose); keyboard focus inside keeps it in view." },
   { name: 'hideDirection', type: "'bottom' | 'top' | 'start' | 'end'", default: "'bottom'", description: 'Which edge hideOnScroll slides it off: the window\'s, or the nearest ancestor that clips it. start / end follow the page direction.' },
 ]
 
@@ -29,7 +29,7 @@ const toolbarEvents = [
 ]
 
 const toolbarSlots: SlotDef[] = [
-  { name: '#default', description: 'Toolbar items — typically MIconButton/MButton, separated with MDivider. With #leading or #trailing, the center, which stays when a floating toolbar without a FAB collapses' },
+  { name: '#default', description: "Toolbar items — typically MIconButton/MButton, separated with MDivider. With #leading or #trailing, the center, which stays when a floating toolbar without a FAB collapses. Icon buttons in it take the toolbar's content color (on-surface, on-primary-container on the vibrant one), as Compose's LocalContentColor" },
   { name: '#leading', description: 'Items before the center, closed when a floating toolbar without a FAB collapses' },
   { name: '#trailing', description: 'Items after the center, closed when a floating toolbar without a FAB collapses' },
   { name: '#fab', description: 'A FAB rendered alongside the toolbar body, positioned by fabPosition. The toolbar sizes an MFab in it (56px, 80px collapsed) and colors it (primary container, tertiary on a colored toolbar); its label names it' },
@@ -99,7 +99,7 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
 
     <ComponentDemo
       title="With FAB"
-      description="Pair the toolbar with a FAB at start or end for emphasis on a primary action. The toolbar sizes and colors an MFab in the slot; its label names it."
+      description="Pair the toolbar with a FAB at start or end for emphasis on a primary action. The toolbar sizes and colors an MFab in the slot; its label names it. Longer than the room it has, the toolbar part scrolls (Compose's horizontalScroll), as the narrow one below does."
       :code="`<MToolbar variant=&quot;floating&quot; fab-position=&quot;end&quot;>
   <MIconButton icon=&quot;edit&quot; />
   <template #fab>
@@ -126,12 +126,26 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
             <MFab icon="edit" label="Compose" color="secondary" />
           </template>
         </MToolbar>
+
+        <div class="w-64 max-w-full">
+          <MToolbar variant="floating" fab-position="end">
+            <MIconButton icon="format_bold" label="Bold" />
+            <MIconButton icon="format_italic" label="Italic" />
+            <MIconButton icon="format_underlined" label="Underline" />
+            <MIconButton icon="strikethrough_s" label="Strikethrough" />
+            <MIconButton icon="link" label="Link" />
+            <MIconButton icon="format_list_bulleted" label="List" />
+            <template #fab>
+              <MFab icon="check" label="Done" />
+            </template>
+          </MToolbar>
+        </div>
       </div>
     </ComponentDemo>
 
     <ComponentDemo
       title="Collapsing to a Center Button"
-      description="#leading and #trailing close toward the center (the default slot) when v-model:expanded is false, on M3 Expressive's FastSpatial spring. Typically a filled button in the middle that stays."
+      description="#leading and #trailing close toward the center (the default slot) when v-model:expanded is false, on M3 Expressive's FastSpatial spring. Typically a filled button in the middle that stays. Alone, the center gets extra side padding so the pill's edge is as far from the button as its top is (Compose's minimumInteractiveBalancedPadding)."
       :code="`<MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot;>
   <template #leading>
     <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
@@ -164,7 +178,7 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
 
     <ComponentDemo
       title="FAB That Hides the Toolbar"
-      description="With a FAB, a collapsed toolbar closes into it and the FAB grows from 56 to 80px, keeping the toolbar's footprint so nothing around it moves. Toggle expanded from the FAB's click."
+      description="With a FAB, a collapsed toolbar closes into it and the FAB grows from 56 to 80px, keeping the toolbar's footprint so nothing around it moves; its shadow fades out as it closes (Level 1 to 0, like Compose). Toggle expanded from the FAB's click."
       :code="`<MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot; fab-position=&quot;end&quot;>
   <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
   <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />

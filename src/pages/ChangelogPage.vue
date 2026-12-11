@@ -122,6 +122,7 @@ const versions: Version[] = [
         'Minimum interactive size takes layout room (48dp, as Compose): icon buttons, small buttons, chips, controls; app bars/toolbar spacing, docked toolbar align between',
         'Fields: Compose icon slots and label placement, label slides between alignments (cutout too), select check 8dp',
         'MBottomSheet: no shadow, partial state and full height by default; inline / partialAnchor / maxWidth',
+        'MToolbar scrolls with a FAB, fading shadow; icon buttons take their container\'s content color; toggles morph only with morph',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
