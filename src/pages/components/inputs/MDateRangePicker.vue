@@ -5,21 +5,30 @@ import type { DateRange } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import type { EventDef } from '@/components/EventsTable.vue'
 
 const tonalSel = ref<{ start: Date | null; end: Date | null }>({ start: null, end: null })
 const dateRange = ref<DateRange>({ start: null, end: null })
+const typedRange = ref<DateRange>({ start: null, end: null })
+const fullRange = ref<DateRange>({ start: null, end: null })
 
 const dateRangeProps: PropDef[] = [
   { name: 'modelValue', type: 'DateRange', description: 'Selected date range (v-model) — see the type below' },
   { name: 'label', type: 'string', description: 'Field label' },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or MDateRangePickerModal as a dialog (its title is the label; the value changes on confirm)' },
+  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: "How it opens: a panel under the field, or the range picker as a dialog (Compose's DateRangePicker under a close / Save row; its title is the label; the value changes on Save)" },
+  { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's 'Select range'" },
+  { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What the dialog (mode=\"modal\") opens on: the month grid, or the two dates typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
+  { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the dialog's header toggle between picking and typing (mode=\"modal\", Compose's showModeToggle)" },
+  { name: 'fullscreen', type: 'boolean', default: 'true', description: "The dialog (mode=\"modal\") fills the screen, as Compose's DateRangePickerSample (fillMaxSize) and M3's full-screen range picker; false: a centered 360px dialog at most 568dp tall" },
+  { name: 'confirmText', type: 'string', description: "The dialog's confirm button text (mode=\"modal\") — defaults to the current locale's 'Save'" },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no range is selected — falls back to label, then the current locale's string" },
   { name: 'min', type: 'string', description: 'Minimum date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum date (YYYY-MM-DD)' },
-  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers; years with no day inside min/max are disabled' },
+  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'The years offered: in the panel, by the year grid (opened from the month title; years with no day inside min/max disabled); in the dialog, the months its list scrolls through' },
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
@@ -41,6 +50,12 @@ const dateRangeProps: PropDef[] = [
   { name: 'nextMonthLabel', type: 'string', description: "Aria label for the next-month button — defaults to the current locale's string" },
   { name: 'pickStartText', type: 'string', description: "Header text shown while picking the start date — defaults to the current locale's string" },
   { name: 'pickEndText', type: 'string', description: "Header text shown while picking the end date — defaults to the current locale's string" },
+]
+
+const dateRangeEvents: EventDef[] = [
+  { name: 'update:modelValue', payload: 'DateRange', description: 'Emitted with the picked range — powers v-model' },
+  { name: 'update:displayMode', payload: "'picker' | 'input'", description: "The mode the dialog's toggle switched to (mode=\"modal\") — powers v-model:display-mode" },
+  { name: 'blur', payload: '—', description: 'Emitted when the focus leaves the field (not while its picker is open)' },
 ]
 
 const dateRangeTypes: TypeDef[] = [
@@ -104,7 +119,7 @@ const dateRangeTypes: TypeDef[] = [
 
     <ComponentDemo
       title="Modal mode"
-      description="With mode=&quot;modal&quot; the field opens MDateRangePickerModal (range calendar) instead of the panel under it, titled by the label; the value only changes on OK. Handy on small screens."
+      description="With mode=&quot;modal&quot; the field opens Compose's DateRangePicker full screen (Compose's DateRangePicker) instead of the panel under it: a row with a close button and Save over the header (titled by the label, or dialog-title), the weekdays fixed on top and the months scrolling under them, one after another. The value only changes on Save. Handy on small screens."
       :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; />`"
     >
       <div class="w-full sm:w-80">
@@ -112,8 +127,31 @@ const dateRangeTypes: TypeDef[] = [
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Typing the range"
+      description="display-mode=&quot;input&quot; opens the dialog on Compose's DateRangeInput: a start and an end field in the locale's order. An end before the start (or a start after the end) shows &quot;Invalid date range input&quot; and isn't taken. The header's toggle switches back to the calendar (v-model:display-mode keeps that choice); show-mode-toggle=&quot;false&quot; hides it."
+      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; display-mode=&quot;input&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MDateRangePicker v-model="typedRange" label="Trip" mode="modal" display-mode="input" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Centered dialog"
+      description=":fullscreen=&quot;false&quot; opens the same picker in a centered 360px dialog, at most 568dp tall (DatePickerModalTokens.ContainerHeight) plus its close / Save row, the months scrolling inside it."
+      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Stay&quot; mode=&quot;modal&quot; :fullscreen=&quot;false&quot; />`"
+    >
+      <div class="w-full sm:w-80">
+        <MDateRangePicker v-model="fullRange" label="Stay" mode="modal" :fullscreen="false" />
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="dateRangeProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="dateRangeEvents" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Types</h3>
     <TypesTable :types="dateRangeTypes" />

@@ -129,6 +129,7 @@ const versions: Version[] = [
         'Fields: Compose icon slots and label placement, label slides between alignments (cutout too), select check 8dp',
         'MBottomSheet: no shadow, partial state and full height by default; inline / partialAnchor / maxWidth',
         'MToolbar scrolls with a FAB, fading shadow; icon buttons take their container\'s content color; toggles morph only with morph',
+        'Date pickers as Compose: vertical month list in the range dialog (full screen by default), locale week start, 48px rows, arrow keys between days, docked panel sizes',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',

@@ -19,13 +19,15 @@ const dateRangePickerModalProps: PropDef[] = [
   { name: 'show', type: 'boolean', default: 'false', description: 'Controls dialog visibility (v-model:show)' },
   { name: 'min', type: 'string', description: 'Minimum selectable date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum selectable date (YYYY-MM-DD)' },
-  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers and a typed date may fall in; years with no day inside min/max are disabled' },
+  { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'The months the list scrolls through (every month of these years) and the years a typed date may fall in' },
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
   { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "The mode it opens in: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
   { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the header's toggle between picking and typing (Compose's showModeToggle)" },
   { name: 'locale', type: 'string', description: "Locale for month/day names. Falls back to the app's configured locale (createM3UI({ locale })) — same pattern as MRelativeTime" },
   { name: 'title', type: 'string', default: "'Select range'", description: 'Dialog title' },
+  { name: 'fullscreen', type: 'boolean', default: 'true', description: "Fill the screen (Compose's DateRangePickerSample, fillMaxSize); false: a centered 360px dialog at most 568dp tall" },
+  { name: 'confirmText', type: 'string', description: "The confirm button's text — defaults to the current locale's 'Save'" },
 ]
 
 const dateRangePickerModalEvents: EventDef[] = [
@@ -43,13 +45,14 @@ const dateRangePickerModalEvents: EventDef[] = [
     </MAlert>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A modal, centered date range picker, Compose's DateRangePicker in a dialog: the month grid with the range
-      highlighted or, with the header's toggle, the two dates typed, then Cancel / OK. Its insides are the same as
+      highlighted or, with the header's toggle, the two dates typed, under a row with a close button and Save (as
+      Compose's DateRangePickerSample lays it out). Its insides are the same as
       MDateRangePickerInline's (the picker laid out in the page) and MDateRangePicker's mode="modal".
     </p>
 
     <ComponentDemo
       title="Date Range Picker Modal"
-      description="Modal date range picker. Select start and end dates within a dialog with range highlighting. Tap the month title to jump to another year."
+      description="Modal date range picker. Select start and end dates within a dialog with range highlighting. The weekdays stay on top while the months scroll under them."
       :code="`<template>
   <MButton @click=&quot;show = true&quot;>Pick range</MButton>
   <MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; />
