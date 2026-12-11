@@ -157,8 +157,25 @@ function onLogo() {
       <div class="px-4 pb-2 pt-5">
         <!-- Phones have no rail: the destinations as a grid of shapes, the panel below follows the pick -->
         <div v-if="layout === 'compact'">
-          <div class="mb-2 flex items-center justify-between">
-            <span class="text-title-large font-medium tracking-tight text-on-surface">M3UI Vue</span>
+          <div class="mb-4 flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="M3UI Vue home"
+              class="relative flex size-12 shrink-0 cursor-pointer select-none items-center justify-center text-primary focus-visible:outline-none"
+              v-focus-ring
+              @click="onLogo"
+              @pointerenter="logoHover = true"
+              @pointerleave="logoHover = false"
+            >
+              <span class="absolute inset-0" aria-hidden="true">
+                <MShape :shape="logoHover ? 'SoftBurst' : 'Cookie9Sided'" class="size-full" />
+              </span>
+              <MIcon name="widgets" :size="24" class="relative text-on-primary" />
+            </button>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-title-large font-medium tracking-tight text-on-surface">M3UI Vue</p>
+              <p class="truncate text-label-medium text-on-surface-variant">Material 3 for Vue + Tailwind</p>
+            </div>
             <MIconButton icon="close" label="Close menu" @click="emit('update:modalOpen', false)" />
           </div>
           <!-- The destinations behind one selector (a row of 7 was too tight, and a sideways scroll fights the
@@ -175,8 +192,8 @@ function onLogo() {
                 aria-label="Choose a section"
               >
                 <span class="relative flex size-11 shrink-0 items-center justify-center" aria-hidden="true">
-                  <span class="absolute inset-0"><MShape :shape="modalGroup.shape" class="size-full text-primary" /></span>
-                  <MIcon :name="modalGroup.icon" :size="22" class="relative text-on-primary" />
+                  <span class="absolute inset-0"><MShape :shape="modalGroup.shape" class="size-full text-tertiary-container" /></span>
+                  <MIcon :name="modalGroup.icon" :size="22" class="relative text-on-tertiary-container" />
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-title-medium font-medium">{{ modalGroup.label }}</span>
