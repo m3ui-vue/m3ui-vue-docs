@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { MBadge, MIconButton, MAvatar } from '@m3ui-vue/m3ui-vue'
+import { MBadge, MIcon, MIconButton, MAvatar } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const badgeProps: PropDef[] = [
   { name: 'count', type: 'number', description: 'Numeric badge value' },
+  { name: 'text', type: 'string', description: "Short text for a large badge, such as \"New\" or \"!\" (Compose's Badge(content)); takes the place of count" },
   { name: 'dot', type: 'boolean', default: 'false', description: 'Show a small dot instead of a number' },
   { name: 'color', type: "'primary' | 'error' | 'secondary' | 'tertiary'", default: "'error'", description: 'Badge color' },
   { name: 'max', type: 'number', default: '99', description: 'Max value before showing "N+"' },
   { name: 'position', type: "'top-end' | 'top-start' | 'bottom-end' | 'bottom-start' | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-end'", description: 'Corner where the badge is placed. start/end follow the reading direction (top-end is the top right, or the top left right to left); left/right are always that corner' },
   { name: 'overlap', type: "'inside' | 'outside' | 'edge'", default: "'edge'", description: 'How much the badge overlaps the content' },
+]
+
+const badgeSlots: SlotDef[] = [
+  { name: 'default', description: 'The element the badge sits on' },
+  { name: 'content', description: "Short custom content for a large badge (an icon, styled text), like Compose's Badge(content); shows the badge on its own, in place of text/count" },
 ]
 </script>
 
@@ -19,7 +27,7 @@ const badgeProps: PropDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MBadge</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A small numeric or dot indicator overlaid on another element, such as an icon button or avatar.
+      A small numeric, text or dot indicator overlaid on another element, such as an icon button or avatar.
     </p>
 
     <ComponentDemo
@@ -51,6 +59,32 @@ const badgeProps: PropDef[] = [
       </MBadge>
       <MBadge :count="7" color="tertiary">
         <MIconButton icon="favorite" label="Favorites" variant="tonal" />
+      </MBadge>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Text and Custom Content"
+      description="Like Compose's Badge(content), a large badge can hold any short content: text, or an icon through the #content slot."
+      :code="`<MBadge text=&quot;New&quot;>
+  <MIconButton icon=&quot;inventory_2&quot; label=&quot;Products&quot; variant=&quot;tonal&quot; />
+</MBadge>
+<MBadge text=&quot;!&quot; color=&quot;tertiary&quot;>
+  <MIconButton icon=&quot;sync&quot; label=&quot;Sync&quot; variant=&quot;tonal&quot; />
+</MBadge>
+<MBadge color=&quot;primary&quot;>
+  <MIconButton icon=&quot;cloud&quot; label=&quot;Cloud&quot; variant=&quot;tonal&quot; />
+  <template #content><MIcon name=&quot;check&quot; :size=&quot;12&quot; /></template>
+</MBadge>`"
+    >
+      <MBadge text="New">
+        <MIconButton icon="inventory_2" label="Products" variant="tonal" />
+      </MBadge>
+      <MBadge text="!" color="tertiary">
+        <MIconButton icon="sync" label="Sync" variant="tonal" />
+      </MBadge>
+      <MBadge color="primary">
+        <MIconButton icon="cloud" label="Cloud" variant="tonal" />
+        <template #content><MIcon name="check" :size="12" /></template>
       </MBadge>
     </ComponentDemo>
 
@@ -121,6 +155,9 @@ const badgeProps: PropDef[] = [
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="badgeProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="badgeSlots" />
 
     <ComponentPager current="MBadge" />
   </div>

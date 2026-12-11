@@ -14,6 +14,8 @@ const loadingIndicatorProps: PropDef[] = [
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Active shape (and container, when contained) color' },
   { name: 'label', type: 'string', description: "Aria label for the indicator's status role — falls back to the locale string ('Loading') when omitted" },
   { name: 'progress', type: 'number | null', default: 'null', description: "Makes it determinate (Compose's LoadingIndicator(progress)): 0 to 1, coerced. A circle morphs into the soft burst and turns counterclockwise up to 180° as it grows; changes ease in on ProgressIndicatorDefaults.ProgressAnimationSpec. A progressbar for assistive technology. Leave it out for the indeterminate loop" },
+  { name: 'animateProgress', type: 'boolean', default: 'true', description: 'Whether a progress change eases in, or is drawn right away (for a value that already follows something live, like a finger)' },
+  { name: 'shapes', type: 'ShapeName[]', description: "Your own sequence of M3 shapes (the MaterialShapes names MShape takes, at least two) instead of the default seven, like Compose's LoadingIndicator(polygons): in a loop, or with progress from the first to the last across the range. Like the default ones, drawn from the real polygons" },
 ]
 </script>
 
@@ -23,7 +25,7 @@ const loadingIndicatorProps: PropDef[] = [
     <p class="mb-8 text-body-large text-on-surface-variant">
       The M3 Expressive loading indicator — continuously morphs between rounded shapes (soft burst, cookie,
       pentagon, pill, sunny, oval) via an underdamped spring while slowly rotating. Comes in a plain and a
-      contained (circle-backed) variant.
+      contained (circle-backed) variant. The shapes are the real MaterialShapes polygons, as Compose draws them.
     </p>
 
     <ComponentDemo
@@ -114,6 +116,20 @@ const progress = computed(() => percent.value / 100)`"
           <MLoadingIndicator :progress="progress / 100" contained />
         </div>
         <MSlider v-model="progress" class="w-full max-w-xs" label="Progress" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Custom Shapes"
+      description="shapes takes any sequence of MaterialShapes names, like Compose's LoadingIndicator(polygons): the indeterminate one loops through them (the last morphs back to the first), the determinate one goes from the first to the last as progress grows."
+      :code="`<MLoadingIndicator :shapes=&quot;['Triangle', 'Diamond', 'Flower', 'Heart']&quot; />
+<MLoadingIndicator :shapes=&quot;['Circle', 'Clover4Leaf', 'Sunny']&quot; contained color=&quot;tertiary&quot; />
+<MLoadingIndicator :progress=&quot;progress&quot; :shapes=&quot;['Circle', 'Heart']&quot; />`"
+    >
+      <div class="flex items-center gap-8">
+        <MLoadingIndicator :shapes="['Triangle', 'Diamond', 'Flower', 'Heart']" />
+        <MLoadingIndicator :shapes="['Circle', 'Clover4Leaf', 'Sunny']" contained color="tertiary" />
+        <MLoadingIndicator :progress="progress / 100" :shapes="['Circle', 'Heart']" color="error" />
       </div>
     </ComponentDemo>
 

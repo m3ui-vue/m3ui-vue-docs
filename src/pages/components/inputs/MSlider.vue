@@ -3,8 +3,12 @@ import { ref } from 'vue'
 import { MSlider } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import type { EventDef } from '@/components/EventsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const sliderVal = ref(40)
 // Each demo has its own value: a slider dragged re-renders only its demo's sliders, not every one on the page
@@ -25,6 +29,10 @@ const eqMid = ref(70)
 const eqHigh = ref(40)
 const vertCentered = ref(0)
 const vertRange = ref<[number, number]>([30, 75])
+const changeVal = ref(40)
+const committed = ref(40)
+const customVal = ref(60)
+const customRange = ref<[number, number]>([25, 75])
 
 const sliderProps: PropDef[] = [
   { name: 'modelValue', type: 'number | [number, number]', description: 'Current value — a tuple when variant is range' },
@@ -36,6 +44,7 @@ const sliderProps: PropDef[] = [
   { name: 'showValue', type: 'boolean', default: 'false', description: 'Show current value beside label' },
   { name: 'showTooltip', type: 'boolean', default: 'false', description: 'Show the value indicator (inverse surface, label large) 12px above the thumb while dragging' },
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Slider orientation' },
+  { name: 'topToBottom', type: 'boolean', default: 'true', description: "Vertical only: the minimum at the top, growing downward, like Compose's VerticalSlider(topToBottom = true); the up arrow moves the thumb up. false puts the minimum at the bottom (a volume or equalizer)" },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'xs'", description: 'M3 size tier (track / corner / handle height): xs 16/8/44, sm 24/8/44, md 40/12/44, lg 56/16/68, xl 96/28/108; the handle is 4px wide in all of them' },
   { name: 'variant', type: "'standard' | 'centered' | 'range'", default: "'standard'", description: 'Standard, centered (from middle), or range (two thumbs)' },
   { name: 'stops', type: 'boolean', default: 'false', description: 'A discrete slider: a tick at each step (max 28 drawn) between the track\'s end corners, colored for the piece it is on, and a dragged thumb snaps from step to step' },
@@ -52,6 +61,17 @@ const sliderProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+]
+
+const sliderEvents: EventDef[] = [
+  { name: 'update:modelValue', payload: 'number | [number, number]', description: 'While dragging and on each key press — powers v-model' },
+  { name: 'change', payload: 'number | [number, number]', description: "Once the user finishes changing the value: on releasing a drag or a tap, and on each key up: arrows, Page Up/Down (a tenth of the steps, 1 to 10), Home/End (Compose's onValueChangeFinished). Save or seek here instead of on every step" },
+  { name: 'blur', payload: '—', description: 'Focus left the slider (both thumbs, for a range)' },
+]
+
+const sliderSlots: SlotDef[] = [
+  { name: 'thumb', description: "Replaces the thumb (each of a range's two), centered on its position, like Compose's thumb lambda. Scope: { value, index, dragging, focused, disabled }" },
+  { name: 'track', description: "Replaces what is drawn in the track (pieces, stop indicators, ticks, inset icons), like Compose's track lambda. It fills the track's box, drawn from the minimum's end (mirrored right to left, and top to bottom when vertical). Scope: { value, percent, startPercent, endPercent, vertical, dragging, disabled }" },
 ]
 </script>
 
@@ -102,8 +122,9 @@ const sliderProps: PropDef[] = [
 
     <ComponentDemo
       title="Vertical"
-      description="Vertical orientation. Same design rotated — the thumb becomes horizontal. Supports icons, stops, and tooltip. The track fills the height its box gives it (shorter than 160px too) and is 160px tall when nothing sets one."
-      :code="`<MSlider v-model=&quot;val&quot; orientation=&quot;vertical&quot; :show-tooltip=&quot;true&quot; />`"
+      description="Vertical orientation. Same design rotated — the thumb becomes horizontal. Supports icons, stops, and tooltip. Like Compose's VerticalSlider, the minimum is at the top by default (topToBottom); the last two set :top-to-bottom=&quot;false&quot; to grow upward. The track fills the height its box gives it (shorter than 160px too) and is 160px tall when nothing sets one."
+      :code="`<MSlider v-model=&quot;val&quot; orientation=&quot;vertical&quot; :show-tooltip=&quot;true&quot; />
+<MSlider v-model=&quot;val&quot; orientation=&quot;vertical&quot; :top-to-bottom=&quot;false&quot; />`"
     >
       <div class="flex items-stretch gap-8" style="height: 360px">
         <div class="flex flex-1 flex-col items-center gap-2">
@@ -119,12 +140,12 @@ const sliderProps: PropDef[] = [
           <span class="text-label-small text-on-surface-variant">Brightness</span>
         </div>
         <div class="flex flex-1 flex-col items-center gap-2">
-          <MSlider v-model="verticalVal" orientation="vertical" :show-tooltip="true" size="lg" icon="thermostat" color="secondary" :step="10" :stops="true" />
-          <span class="text-label-small text-on-surface-variant">Temperature</span>
+          <MSlider v-model="verticalVal" orientation="vertical" :top-to-bottom="false" :show-tooltip="true" size="lg" icon="thermostat" color="secondary" :step="10" :stops="true" />
+          <span class="text-label-small text-on-surface-variant">Temperature (bottom up)</span>
         </div>
         <div class="flex flex-1 flex-col items-center gap-2">
-          <MSlider v-model="verticalVal" orientation="vertical" :show-tooltip="true" size="xl" icon="speed" color="error" />
-          <span class="text-label-small text-on-surface-variant">Speed</span>
+          <MSlider v-model="verticalVal" orientation="vertical" :top-to-bottom="false" :show-tooltip="true" size="xl" icon="speed" color="error" />
+          <span class="text-label-small text-on-surface-variant">Speed (bottom up)</span>
         </div>
       </div>
     </ComponentDemo>
@@ -234,6 +255,48 @@ const sliderProps: PropDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
+      title="Change on Release"
+      description="update:modelValue fires on every step; change fires once the drag or tap ends, and on each key up (Compose's onValueChangeFinished): the place to save a setting or seek a player once."
+      :code="`<MSlider v-model=&quot;val&quot; @change=&quot;committed = $event&quot; />`"
+    >
+      <div class="w-full space-y-2">
+        <MSlider v-model="changeVal" label="Drag me" :show-value="true" @change="committed = $event as number" />
+        <p class="text-body-medium text-on-surface-variant">Committed: <span class="tabular-nums text-on-surface">{{ committed }}</span></p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Custom Thumb and Track"
+      description="The #thumb and #track slots replace the thumb and what the track draws, like Compose's thumb and track lambdas (SliderWithCustomTrackAndThumbSample). The track slot is drawn from the minimum's end; percent, startPercent and endPercent say where the thumb and the active piece are."
+      :code="`<MSlider v-model=&quot;val&quot;>
+  <template #thumb=&quot;{ value }&quot;>
+    <span class=&quot;grid size-10 place-items-center rounded-full bg-primary text-label-large text-on-primary shadow-elevation-2&quot;>{{ value }}</span>
+  </template>
+  <template #track=&quot;{ percent }&quot;>
+    <div class=&quot;absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-surface-container-highest&quot; />
+    <div class=&quot;absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary&quot; :style=&quot;{ width: percent + '%' }&quot; />
+  </template>
+</MSlider>`"
+    >
+      <div class="w-full space-y-6">
+        <MSlider v-model="customVal" label="Custom thumb and track">
+          <template #thumb="{ value }">
+            <span class="grid size-10 place-items-center rounded-full bg-primary text-label-large tabular-nums text-on-primary shadow-elevation-2">{{ value }}</span>
+          </template>
+          <template #track="{ percent }">
+            <div class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-surface-container-highest" />
+            <div class="absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary" :style="{ width: percent + '%' }" />
+          </template>
+        </MSlider>
+        <MSlider v-model="customRange" variant="range" label="Range with custom thumbs">
+          <template #thumb="{ dragging }">
+            <span class="block size-5 rounded-full border-2 border-tertiary bg-surface transition-transform" :class="dragging && 'scale-125'" />
+          </template>
+        </MSlider>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Audio Mixer"
       description="Practical example combining horizontal and vertical sliders with icons, centered variant, and different sizes."
       :code="`<!-- Horizontal controls -->
@@ -241,7 +304,7 @@ const sliderProps: PropDef[] = [
 <MSlider v-model=&quot;bass&quot; :min=&quot;-20&quot; :max=&quot;20&quot; variant=&quot;centered&quot; label=&quot;Bass&quot; />
 
 <!-- Vertical EQ -->
-<MSlider v-model=&quot;low&quot; orientation=&quot;vertical&quot; icon=&quot;graphic_eq&quot; size=&quot;lg&quot; />`"
+<MSlider v-model=&quot;low&quot; orientation=&quot;vertical&quot; :top-to-bottom=&quot;false&quot; icon=&quot;graphic_eq&quot; size=&quot;lg&quot; />`"
     >
       <div class="w-full rounded-xl bg-surface-container p-6">
         <p class="mb-4 text-title-medium font-medium text-on-surface">Audio Mixer</p>
@@ -255,15 +318,15 @@ const sliderProps: PropDef[] = [
         <p class="mb-3 text-label-large text-on-surface-variant">Equalizer</p>
         <div class="flex items-stretch gap-6" style="height: 240px">
           <div class="flex flex-1 flex-col items-center gap-1">
-            <MSlider v-model="eqLow" orientation="vertical" :show-tooltip="true" size="lg" icon="graphic_eq" color="secondary" />
+            <MSlider v-model="eqLow" orientation="vertical" :top-to-bottom="false" :show-tooltip="true" size="lg" icon="graphic_eq" color="secondary" />
             <span class="text-label-small text-on-surface-variant">Low</span>
           </div>
           <div class="flex flex-1 flex-col items-center gap-1">
-            <MSlider v-model="eqMid" orientation="vertical" :show-tooltip="true" size="lg" icon="graphic_eq" />
+            <MSlider v-model="eqMid" orientation="vertical" :top-to-bottom="false" :show-tooltip="true" size="lg" icon="graphic_eq" />
             <span class="text-label-small text-on-surface-variant">Mid</span>
           </div>
           <div class="flex flex-1 flex-col items-center gap-1">
-            <MSlider v-model="eqHigh" orientation="vertical" :show-tooltip="true" size="lg" icon="graphic_eq" color="tertiary" />
+            <MSlider v-model="eqHigh" orientation="vertical" :top-to-bottom="false" :show-tooltip="true" size="lg" icon="graphic_eq" color="tertiary" />
             <span class="text-label-small text-on-surface-variant">High</span>
           </div>
         </div>
@@ -272,6 +335,12 @@ const sliderProps: PropDef[] = [
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="sliderProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="sliderEvents" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="sliderSlots" />
 
     <ComponentPager current="MSlider" />
   </div>

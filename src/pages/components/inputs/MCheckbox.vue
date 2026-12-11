@@ -31,6 +31,8 @@ const checkboxProps: PropDef[] = [
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
   { name: 'strokeCap', type: "'square' | 'round'", default: "'square'", description: "The checkmark's line ends: square (Compose's default) or round, with round joins too (Compose's rounded checkmark stroke)" },
+  { name: 'outlineWidth', type: 'number', default: '2', description: "Width of the box's outline in px (Compose's outlineStroke; CheckboxDefaults.StrokeWidth is 2dp). As in Compose, only the width applies to the rounded box" },
+  { name: 'checkmarkWidth', type: 'number', default: '2', description: "Width of the checkmark (and the indeterminate dash) in px (Compose's checkmarkStroke width; CheckboxDefaults.StrokeWidth is 2dp)" },
 ]
 
 const checkboxSlots: SlotDef[] = [
@@ -94,13 +96,17 @@ const val = ref(false)`"
 
     <ComponentDemo
       title="Rounded strokes"
-      description="strokeCap round draws the checkmark with round ends and joins, as Compose's CheckboxRoundedStrokesSample. The check traces in when ticked and slides flat into the indeterminate dash, as Compose draws it."
+      description="strokeCap round draws the checkmark with round ends and joins, as Compose's CheckboxRoundedStrokesSample. The check traces in when ticked and slides flat into the indeterminate dash, as Compose draws it. outlineWidth and checkmarkWidth set the box outline's and the checkmark's widths (Compose's outlineStroke and checkmarkStroke), here 1px and 3px."
       :code="`<MCheckbox v-model=&quot;checked&quot; stroke-cap=&quot;round&quot; label=&quot;Rounded&quot; />
-<MCheckbox v-model=&quot;checked&quot; indeterminate stroke-cap=&quot;round&quot; label=&quot;Indeterminate&quot; />`"
+<MCheckbox v-model=&quot;checked&quot; indeterminate stroke-cap=&quot;round&quot; label=&quot;Indeterminate&quot; />
+<MCheckbox v-model=&quot;checked&quot; :outline-width=&quot;1&quot; label=&quot;Thin outline&quot; />
+<MCheckbox v-model=&quot;checked&quot; :outline-width=&quot;3&quot; :checkmark-width=&quot;3&quot; label=&quot;Thick outline&quot; />`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <MCheckbox v-model="rounded" stroke-cap="round" label="Rounded" />
         <MCheckbox v-model="roundedInd" :indeterminate="roundedInd" stroke-cap="round" label="Rounded indeterminate" />
+        <MCheckbox v-model="rounded" :outline-width="1" label="Thin outline" />
+        <MCheckbox v-model="rounded" :outline-width="3" :checkmark-width="3" label="Thick outline" />
       </div>
     </ComponentDemo>
 
