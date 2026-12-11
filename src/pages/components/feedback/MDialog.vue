@@ -67,6 +67,8 @@ const dialogProps: PropDef[] = [
   { name: 'titleContentColor', type: 'string', description: "Title color, as AlertDialog's titleContentColor (default on-surface): a role or any CSS color. Also colors a full-screen dialog's close icon" },
   { name: 'textContentColor', type: 'string', description: "Body text color, as AlertDialog's textContentColor (default on-surface-variant): a role or any CSS color" },
   { name: 'persistent', type: 'boolean', default: 'false', description: 'Prevent closing by clicking the scrim, pressing Escape, or the X button' },
+  { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: "Clicking the scrim closes the dialog (Compose's DialogProperties.dismissOnClickOutside). Turn it off alone to keep a half-filled form from closing on a stray click, while Escape and the X still close it" },
+  { name: 'dismissOnEscape', type: 'boolean', default: 'true', description: "Escape (or the back gesture) closes the dialog (DialogProperties.dismissOnBackPress). Off, the dialog still takes the key and stays" },
   { name: 'fullscreen', type: 'boolean', default: 'false', description: 'Full-screen variant — slides up from the bottom, covers the entire viewport' },
   { name: 'closeLabel', type: 'string', description: 'Aria label for the close (X) button — falls back to the locale string when omitted' },
   { name: 'closable', type: 'boolean', default: 'true', description: 'Show the header close (X) button — a library addition, not part of the M3 AlertDialog spec, so it can be turned off' },

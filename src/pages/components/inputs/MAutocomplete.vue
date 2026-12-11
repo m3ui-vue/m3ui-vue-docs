@@ -28,6 +28,7 @@ const autoOptions = [
 const autoDebounceLog = ref('')
 function onAutoDebounced(v: string) { autoDebounceLog.value = `@debounced: "${v}"` }
 const autoRequired = ref<unknown>(null)
+const customFruit = ref<unknown>(null)
 
 const autocompleteProps: PropDef[] = [
   { name: 'modelValue', type: 'unknown', description: 'Selected value (v-model)' },
@@ -54,11 +55,12 @@ const autocompleteProps: PropDef[] = [
   { name: 'hint', type: 'string', description: 'Helper text below field' },
   { name: 'required', type: 'boolean', default: 'false', description: 'Marks as required — adds a red asterisk; inside an MForm or with rules, also validates it' },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button' },
-  { name: 'leadingIcon', type: 'string', description: 'Material Symbol icon name' },
+  { name: 'leadingIcon', type: 'string', description: 'Material Symbol icon name (or any content in the #leading slot)' },
   { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'noResultsText', type: 'string', default: "'No results'", description: 'Text when no options match' },
   { name: 'debounce', type: 'number', default: '0', description: 'Delay (ms) before filtering and firing @debounced. Selection is always instant' },
+  { name: 'allowCustom', type: 'boolean', default: 'false', description: "Free text (Compose's editable exposed dropdown menu): what the user types is the value, sent through v-model on every keystroke, and the list only suggests options that match it, hiding when none does. Picking one still gives its value; Enter with nothing highlighted keeps the text. Always the docked list (mode is ignored)" },
 ]
 
 const autocompleteEvents: EventDef[] = [
@@ -161,6 +163,19 @@ const countries = [
         <MAutocomplete v-model="autoVal" :options="autoOptions" label="Country (400ms)" leading-icon="public" :debounce="400" @debounced="onAutoDebounced" />
         <div class="flex items-center">
           <p class="text-body-medium text-on-surface-variant">{{ autoDebounceLog || 'Type to search — filtering and @debounced fire after 400ms' }}</p>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Free text (allow-custom)"
+      description="Compose's editable exposed dropdown menu: type anything and it's the value; the list only suggests what matches, and hides when nothing does. Pick a suggestion or keep your own text."
+      :code="`<MAutocomplete v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Fruit&quot; allow-custom />`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MAutocomplete v-model="customFruit" :options="tonalOpts" label="Fruit" allow-custom />
+        <div class="flex items-center">
+          <p class="text-body-medium text-on-surface-variant">v-model: {{ JSON.stringify(customFruit) }}</p>
         </div>
       </div>
     </ComponentDemo>

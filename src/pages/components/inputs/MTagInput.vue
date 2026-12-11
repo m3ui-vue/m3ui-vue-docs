@@ -35,7 +35,7 @@ const tagInputProps: PropDef[] = [
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
   { name: 'hint', type: 'string', description: 'Helper text below field' },
   { name: 'required', type: 'boolean', default: 'false', description: 'Marks as required — adds a red asterisk; inside an MForm or with rules, also validates it' },
-  { name: 'leadingIcon', type: 'string', description: 'Material Symbol icon name' },
+  { name: 'leadingIcon', type: 'string', description: 'Material Symbol icon name (or any content in the #leading slot)' },
   { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'maxTags', type: 'number', description: 'Max number of tags allowed' },

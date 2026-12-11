@@ -75,6 +75,7 @@ const fieldEvents: EventDef[] = [
 ]
 const fieldSlots: SlotDef[] = [
   { name: 'item', scope: '{ item, source, active }', description: 'One entry of the list instead of the default (avatar, image or icon; label; description).' },
+  { name: 'leading', description: "Any content in the leading icon's place, instead of leading-icon: an avatar, an icon button (at least the icon's 48dp box; wider content moves the text past it)." },
 ]
 const keys = [
   ['@ or # at the start of a word', 'Opens the list for that trigger, filtered as you type; a space or a click elsewhere closes it.'],

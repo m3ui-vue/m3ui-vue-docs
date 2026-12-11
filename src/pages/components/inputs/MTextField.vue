@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MCheckbox, MSegmentedButton, MTextField, MTextFieldGroup } from '@m3ui-vue/m3ui-vue'
+import { MCheckbox, MIconButton, MSegmentedButton, MTextField, MTextFieldGroup } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -80,7 +80,7 @@ const textFieldProps: PropDef[] = [
   { name: 'autoGrow', type: 'boolean', default: 'false', description: 'Multiline only: grows with the text from rows up to maxRows, instead of a fixed height with a drag handle' },
   { name: 'maxRows', type: 'number', description: 'With autoGrow, the most rows it grows to before scrolling. Unset grows without limit' },
   { name: 'autocomplete', type: 'string', description: 'Passed through to the native autocomplete attribute' },
-  { name: 'leadingIcon', type: 'string', description: 'Material Symbol shown before the input' },
+  { name: 'leadingIcon', type: 'string', description: 'Material Symbol shown before the input (or any content in the #leading slot)' },
   { name: 'leadingIconFilled', type: 'boolean', default: 'false', description: "Fills the leading icon (Material Symbols' FILL axis, as MIcon's filled); Compose's samples use Icons.Filled" },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'Show a clear button when the field has a value' },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
@@ -99,9 +99,12 @@ const textFieldEvents: EventDef[] = [
 ]
 
 const textFieldSlots: SlotDef[] = [
+  { name: 'leading', description: "Any content in the leading icon's place, instead of leading-icon (Compose's leadingIcon takes any composable): an avatar, an icon button, a currency picker. It sits in a box at least 48dp wide centered where the icon is; wider content is measured and the label and text move past it, as in Compose. Every field has it" },
   { name: 'trailing', description: "Custom trailing content (e.g. an icon button) — replaces the built-in clear button (and a password field's reveal toggle) when present" },
 ]
 const densityValue = ref('Ada Lovelace')
+const leadingTo = ref('')
+const leadingQuery = ref('')
 </script>
 
 <template>
@@ -122,6 +125,34 @@ const densityValue = ref('Ada Lovelace')
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Filled" />
         <MTextField v-model="textOutlined" label="Outlined" variant="outlined" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Leading content"
+      description="The #leading slot puts anything in the leading icon's place: an avatar, an icon button that opens a menu. Up to 48dp wide it takes the icon's place; wider content is measured and the text and label move past it; every field (selects, autocompletes, number, mask, tags) has it."
+      :code="`<MTextField v-model=&quot;to&quot; label=&quot;To&quot;>
+  <template #leading>
+    <img src=&quot;/ana.jpg&quot; alt=&quot;&quot; class=&quot;size-8 rounded-full&quot; />
+  </template>
+</MTextField>
+<MTextField v-model=&quot;query&quot; label=&quot;Search&quot; variant=&quot;outlined&quot;>
+  <template #leading>
+    <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
+  </template>
+</MTextField>`"
+    >
+      <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <MTextField v-model="leadingTo" label="To">
+          <template #leading>
+            <span class="flex size-8 items-center justify-center rounded-full bg-tertiary-container text-label-large text-on-tertiary-container">A</span>
+          </template>
+        </MTextField>
+        <MTextField v-model="leadingQuery" label="Search" variant="outlined">
+          <template #leading>
+            <MIconButton icon="menu" label="Menu" />
+          </template>
+        </MTextField>
       </div>
     </ComponentDemo>
 
