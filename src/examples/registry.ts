@@ -37,6 +37,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./clock/ClockExample.vue'),
   },
   {
+    id: 'habits',
+    title: 'Habits',
+    description:
+      'Pulse, a habit and fitness tracker in Material 3 Expressive: wavy activity rings, habits whose shapes burst when done, swipe to complete or skip, a habit that grows into its own page, live workouts on a turning shape, streaks with confetti and a year of heatmaps. Phone first.',
+    icon: 'ecg_heart',
+    uses: ['MGauge', 'MSwipeActions', 'MContainerTransform', 'MFabMenu', 'MShape', 'MLoadingIndicator', 'MAnimatedNumber', 'MCalendarHeatmap', 'MButtonGroup', 'useConfetti'],
+    component: () => import('./habits/HabitsExample.vue'),
+  },
+  {
     id: 'chat',
     title: 'Chat',
     description:

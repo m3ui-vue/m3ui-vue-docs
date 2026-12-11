@@ -19,7 +19,7 @@ const kinds: { id: Kind; label: string; icon: string; chip: string }[] = [
   { id: 'play', label: 'Games', icon: 'casino', chip: 'bg-surface-container-highest text-on-surface' },
 ]
 const kindOf: Record<string, Kind> = {
-  clock: 'everyday', chat: 'everyday', music: 'everyday', feed: 'everyday', travel: 'everyday', recipes: 'everyday', store: 'everyday', flick: 'everyday',
+  clock: 'everyday', habits: 'everyday', chat: 'everyday', music: 'everyday', feed: 'everyday', travel: 'everyday', recipes: 'everyday', store: 'everyday', flick: 'everyday',
   desktop: 'work', mail: 'work', dashboard: 'work', forge: 'work', roadmap: 'work', automations: 'work',
   photo: 'canvas', sketchbook: 'canvas', circuits: 'canvas', floor: 'canvas', orvian: 'canvas',
   casino: 'play',

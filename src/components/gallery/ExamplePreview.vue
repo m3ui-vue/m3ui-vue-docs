@@ -262,6 +262,20 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         <span class="relative h-[60%] w-[30%] rounded-full" :class="n === 1 ? 'bg-primary' : 'bg-on-surface/15'"><span class="absolute top-1/2 aspect-square h-[70%] -translate-y-1/2 rounded-full" :class="n === 1 ? 'end-[8%] bg-on-primary' : 'start-[8%] bg-outline'" /></span>
       </span>
     </div>
+    <!-- Pulse: three activity rings and two habit rows -->
+    <div v-else-if="id === 'habits'" class="@container absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col items-center gap-[6%] rounded-2xl bg-surface p-[6%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <span class="relative grid aspect-square w-[78%] place-items-center">
+        <svg viewBox="0 0 100 100" class="absolute inset-0 h-full w-full -rotate-90 transition-transform duration-700 group-hover:rotate-[0deg]">
+          <circle v-for="(r, i) in [44, 32, 20]" :key="r" cx="50" cy="50" :r="r" fill="none" stroke-width="9" stroke-linecap="round" class="stroke-surface-container-highest" />
+          <circle v-for="(r, i) in [44, 32, 20]" :key="'f' + r" cx="50" cy="50" :r="r" fill="none" stroke-width="9" stroke-linecap="round" :stroke-dasharray="`${2 * Math.PI * r * [0.78, 0.6, 0.9][i]} 999`" :class="['stroke-primary', 'stroke-tertiary', 'stroke-secondary'][i]" />
+        </svg>
+        <MShape shape="Heart" class="relative h-[18%] w-[18%] text-error" />
+      </span>
+      <span v-for="n in 2" :key="n" class="flex h-[12%] w-full items-center gap-[8%] rounded-full bg-surface-container-high px-[6%]">
+        <MShape :shape="n === 1 ? 'SoftBurst' : 'Cookie4Sided'" class="h-[70%] w-auto shrink-0 aspect-square" :class="n === 1 ? 'text-primary' : 'text-tertiary-container'" />
+        <span class="h-[30%] flex-1 rounded-full bg-on-surface/25" />
+      </span>
+    </div>
     <!-- A tiny desktop: two windows and a taskbar -->
     <template v-else>
     <div class="absolute top-[18%] start-[12%] h-[46%] w-[42%] rounded-lg bg-surface shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-1">
