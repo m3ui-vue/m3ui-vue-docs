@@ -18,6 +18,17 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.0.3',
+    date: 'Unreleased',
+    changes: {
+      fixed: [
+        'MNavigationRail no longer makes a full-height page scroll (its item list hung 8px below the rail)',
+        'MShape, MLoadingIndicator, useConfetti, useFireworks and v-sparkle draw a Circle for an unknown shape name instead of crashing',
+        'MSlider no longer leaves stray pixels above the track while dragging in Chrome',
+      ],
+    },
+  },
+  {
     version: '2.0.2',
     date: '2026-12-11',
     changes: {
