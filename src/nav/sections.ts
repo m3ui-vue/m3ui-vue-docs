@@ -2,7 +2,7 @@ import type { DrawerSection, DrawerItem, SpotlightResult, ShapeName } from '@m3u
 import { examples } from '@/examples/registry'
 
 export const iconMap: Record<string, string> = {
-  MScrollField: 'swipe_vertical', MDragHandle: 'drag_handle', MSwipeToDismiss: 'swipe_left', MZoomable: 'zoom_in', MTransition: 'animation', MContainerTransform: 'open_in_full', useContainerTransform: 'open_in_full', MButton: 'smart_button', MIconButton: 'touch_app', MFab: 'add_circle', MFabMenu: 'apps',MSplitButton: 'call_split', MButtonGroup: 'view_week', MSegmentedButton: 'toggle_on', MToggleButton: 'change_circle', MCopyButton: 'content_copy', MExportButton: 'file_download',
+  MScrollField: 'swipe_vertical', MDragHandle: 'drag_handle', MSwipeToDismiss: 'swipe_left', MZoomable: 'zoom_in', MSelectionBox: 'select_all', MTransition: 'animation', MContainerTransform: 'open_in_full', useContainerTransform: 'open_in_full', MButton: 'smart_button', MIconButton: 'touch_app', MFab: 'add_circle', MFabMenu: 'apps',MSplitButton: 'call_split', MButtonGroup: 'view_week', MSegmentedButton: 'toggle_on', MToggleButton: 'change_circle', MCopyButton: 'content_copy', MExportButton: 'file_download',
   MTextField: 'edit', MForm: 'fact_check', MFormRenderer: 'dynamic_form', MFormBuilder: 'build', Validators: 'rule', MSelect: 'arrow_drop_down_circle', MMultiSelect: 'checklist', MAutocomplete: 'search', MMultiAutocomplete: 'filter_list', MTagInput: 'sell', MCheckbox: 'check_box', MSwitch: 'toggle_on',
   MRadioGroup: 'radio_button_checked', MSlider: 'tune', MSeekBar: 'line_start_circle', MRating: 'star_half', MCreditCardInput: 'credit_card', MPosKeypad: 'dialpad', MBeforeAfter: 'compare', MSeatMap: 'event_seat', MOrderTicket: 'receipt_long', MReceipt: 'receipt', MProductConfigurator: 'tune', MAvailabilityCalendar: 'date_range', MTicket: 'confirmation_number', MCandlestickChart: 'candlestick_chart', MOrderBook: 'menu_book', MMortgageCalculator: 'calculate', MBodyMap: 'accessibility_new', MOdontogram: 'dentistry', MVitalsChart: 'monitor_heart', MQuiz: 'quiz', MCertificate: 'workspace_premium', MDatePicker: 'calendar_today',
   MDatePickerModal: 'event', MDateRangePickerModal: 'date_range', MDatePickerInline: 'calendar_month', MDateRangePickerInline: 'calendar_view_week',
@@ -141,7 +141,7 @@ export const sections: DrawerSection[] = [
       { value: '/components/tables', label: 'Tables', icon: 'table_chart', to: '/components/tables',
         children: ch('/components/tables', ['MTable', 'MDataTable', 'MTreeTable', 'MVirtualTable', 'MSpreadsheet', 'MFilterBuilder']) },
       { value: '/components/utility', label: 'Utility', icon: 'build', to: '/components/utility',
-        children: ch('/components/utility', ['MScheme', 'MFileUpload', 'MImageCropper', 'MDragDropList', 'MSwipeToDismiss', 'MZoomable', 'MTransferList', 'MTransition', 'MContainerTransform', 'MHotkeys', 'MInfiniteScroll', 'MTour']) },
+        children: ch('/components/utility', ['MScheme', 'MFileUpload', 'MImageCropper', 'MDragDropList', 'MSwipeToDismiss', 'MZoomable', 'MSelectionBox', 'MTransferList', 'MTransition', 'MContainerTransform', 'MHotkeys', 'MInfiniteScroll', 'MTour']) },
       { value: '/components/editors', label: 'Editors', icon: 'code', to: '/components/editors',
         children: ch('/components/editors', ['MCodeEditor', 'MDiffViewer', 'MJsonEditor', 'MJsonViewer', 'MMarkdown', 'MTerminal', 'MRichTextEditor']) },
       { value: '/components/advanced', label: 'Advanced', icon: 'auto_awesome', to: '/components/advanced',

@@ -26,6 +26,7 @@ const versions: Version[] = [
         'MSideSheet modal=false (the standard side sheet, in the layout) and closable',
         'MScrollField maxFlingItems and snapSpring',
         'MZoomable: zoom / pan container (pinch, wheel, fling, keyboard, bounds, fit)',
+        'MSelectionBox: rubber-band selection',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
