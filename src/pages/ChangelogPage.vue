@@ -76,6 +76,7 @@ const versions: Version[] = [
         'MTopAppBar / MBottomAppBar drag to resize; scrollbar colors and thumb state',
         'MSplitButton trailing action and leading/trailing slots; optically centered arrow',
         '#leading slot on every field; MAutocomplete allow-custom; MDialog dismiss-on-scrim / dismiss-on-escape',
+        'Picker fields: dialogTitle, displayMode, fullscreen, confirmText; time picker dialog spacing as Compose',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
