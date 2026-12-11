@@ -17,6 +17,7 @@ const components = [
   { name: 'MNavigationDrawer', description: 'A slide-out or inline drawer of grouped, nestable navigation items.' },
   { name: 'MNavigationRail', description: 'Compact vertical navigation with expanded and modal flyout variants.' },
   { name: 'MToolbar', description: 'Docked or floating container for grouping icon buttons, with an optional FAB.' },
+  { name: 'MContextualToolbar', description: 'A floating toolbar next to a text selection, an element or a point, like an editor\'s formatting bubble.' },
   { name: 'MTopAppBar', description: 'A top app bar in center, small, medium, and large M3 layouts.' },
   { name: 'MBottomAppBar', description: 'A bottom bar with actions and a FAB, standard or flexible, that can hide while scrolling.' },
   { name: 'MSearchBar', description: 'A search field that expands into a docked panel or fullscreen overlay.' },
