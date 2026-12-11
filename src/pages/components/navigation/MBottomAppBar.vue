@@ -16,6 +16,7 @@ const bottomAppBarProps: PropDef[] = [
   { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: 'Container color: surface-container, or a color\'s container for a vibrant bar' },
   { name: 'scrollBehavior', type: "'pinned' | 'exit-always'", default: "'pinned'", description: 'exit-always collapses the bar while the content scrolls down and brings it back when it scrolls up; left half-way, it snaps to the closer end' },
   { name: 'scrollTarget', type: 'HTMLElement | string | null', default: 'null (the window)', description: 'What exit-always follows: an element or a CSS selector for it' },
+  { name: 'dragResize', type: 'boolean', default: 'true', description: "With exit-always, dragging the bar itself down collapses it and up brings it back, then flings and snaps it as a scroll does (Compose's appBarDragModifier). The bar takes the gesture: a drag that starts on it doesn't scroll the page. false turns it off" },
 ]
 
 const bottomAppBarSlots: SlotDef[] = [

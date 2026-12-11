@@ -25,6 +25,7 @@ const topAppBarProps: PropDef[] = [
   { name: 'bordered', type: 'boolean', default: 'false', description: 'Add a bottom border (border-outline-variant)' },
   { name: 'scrollBehavior', type: "'pinned' | 'enter-always' | 'exit-until-collapsed'", description: "How the bar reacts to scrollTarget scrolling. pinned stays put and takes the scrolled color once content moves under it; enter-always hides (a medium/large bar collapses to the small one) while scrolling down and returns as soon as you scroll up; exit-until-collapsed collapses a medium/large bar with the content and expands it only back at the top. A bar left half-way snaps open or closed once the scroll stops and the finger lifts (exit-until-collapsed scrolls the content with it). The last two make the bar sticky: put it at the top of the scrolling element (or of the page)" },
   { name: 'scrollTarget', type: 'HTMLElement | string | null', default: 'null (the window)', description: 'What scrollBehavior follows: an element or a CSS selector for it' },
+  { name: 'dragResize', type: 'boolean', default: 'true', description: "With enter-always or exit-until-collapsed, dragging the bar itself collapses or expands it (hides or shows a single-row bar), then flings and snaps it as a scroll does (Compose's appBarDragModifier). The bar takes the gesture: a drag that starts on it doesn't scroll the page. false turns it off" },
 ]
 
 type Behavior = 'pinned' | 'enter-always' | 'exit-until-collapsed'
@@ -133,7 +134,7 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
 
     <ComponentDemo
       title="Scroll Behaviors"
-      description="Scroll the list. Pinned stays and changes color; enter-always hides while you scroll down (a medium/large bar collapses to the small one) and comes back as soon as you scroll up; exit-until-collapsed shrinks with the content and expands only at the top. The bar is the first child of the scrolling element."
+      description="Scroll the list. Pinned stays and changes color; enter-always hides while you scroll down (a medium/large bar collapses to the small one) and comes back as soon as you scroll up; exit-until-collapsed shrinks with the content and expands only at the top. With enter-always and exit-until-collapsed you can also drag the bar itself, by finger or mouse, to collapse or expand it; let go and it flings and snaps like a scroll (dragResize). The bar is the first child of the scrolling element."
       :code="`<div ref=&quot;scrollEl&quot; class=&quot;h-[480px] overflow-y-auto&quot;>
   <MTopAppBar
     variant=&quot;${scrollVariant}&quot;

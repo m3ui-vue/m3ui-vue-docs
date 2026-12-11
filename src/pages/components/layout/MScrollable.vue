@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { MScrollable, MCard, MText, MBox, MFlex } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
+import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
@@ -11,7 +13,28 @@ const scrollableProps: PropDef[] = [
   { name: 'maxHeight', type: 'string', description: 'Maximum height (CSS value)' },
   { name: 'scrollbar', type: "'native' | 'indicator' | 'interactive' | 'none'", default: "'native'", description: "The browser's scrollbar, Material 3's thin visual-only indicator, Material 3's interactive scrollbar (drag the thumb, press the track to jump), or none" },
   { name: 'scrollbarFade', type: 'boolean', default: 'true', description: 'With the indicator or the interactive scrollbar: show it only while scrolling (false keeps it visible). Hovering the interactive one keeps it visible too' },
+  { name: 'scrollbarColors', type: 'string | ScrollbarColors', description: "Scrollbar colors. A CSS color is the shorthand: the thumb in that color at Material 3's 70% (80% hovered, 95% pressed or dragged). An object is Compose's InteractiveScrollbarColors, each color used as given: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }; any left out keeps its default (outline at those opacities, a transparent track). The indicator uses thumbColor and trackColor" },
+  { name: 'thumbState', type: 'ScrollbarThumbStates', description: "The interactive thumb's state per axis, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, Compose's hoisted thumbInteractionSource). Bound, it also drives the thumb's look, so a state set from outside previews it (look only: turn scrollbarFade off to see it)" },
 ]
+
+const scrollableEvents = [
+  { name: 'thumbInteraction', description: "Each interaction with the interactive scrollbar's thumb, as Compose emits them into its thumbInteractionSource: { axis, type, state }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one (it becomes a drag once the thumb is under the pointer and it moves)" },
+  { name: 'update:thumbState', description: "The thumbs' states after each interaction (v-model:thumb-state)" },
+]
+
+const thumbState = ref<Record<string, { hovered?: boolean; pressed?: boolean; dragged?: boolean }>>({})
+const lastInteraction = ref('')
+const stateLabel = () => {
+  const s = thumbState.value.vertical
+  return s?.dragged ? 'dragged' : s?.pressed ? 'pressed' : s?.hovered ? 'hovered' : 'idle'
+}
+const demoColors = {
+  thumbColor: 'color-mix(in srgb, var(--color-primary) 50%, transparent)',
+  hoveredThumbColor: 'var(--color-primary)',
+  pressedThumbColor: 'var(--color-tertiary)',
+  draggedThumbColor: 'var(--color-tertiary)',
+  trackColor: 'var(--color-surface-container-high)',
+}
 </script>
 
 <template>
@@ -97,8 +120,65 @@ const scrollableProps: PropDef[] = [
       </MCard>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Scrollbar Colors and Thumb State"
+      description="scrollbar-colors takes one color (Material 3's opacities go on top) or Compose's per-state colors, each used as given. v-model:thumb-state and the thumbInteraction event report the thumb's hover, press and drag, like Compose's thumbInteractionSource. Hover, press and drag the thumb."
+      :code="`<template>
+  <MScrollable
+    v-model:thumb-state=&quot;thumbState&quot;
+    max-height=&quot;220px&quot;
+    scrollbar=&quot;interactive&quot;
+    :scrollbar-colors=&quot;{
+      thumbColor: 'color-mix(in srgb, var(--color-primary) 50%, transparent)',
+      hoveredThumbColor: 'var(--color-primary)',
+      pressedThumbColor: 'var(--color-tertiary)',
+      draggedThumbColor: 'var(--color-tertiary)',
+      trackColor: 'var(--color-surface-container-high)',
+    }&quot;
+    @thumb-interaction=&quot;(i) => (last = i.type)&quot;
+  >
+    Long content...
+  </MScrollable>
+
+  <!-- The shorthand: one color, M3's opacities per state -->
+  <MScrollable max-height=&quot;220px&quot; scrollbar=&quot;interactive&quot; scrollbar-colors=&quot;var(--color-primary)&quot;>
+    Long content...
+  </MScrollable>
+</template>`"
+      :script="`const thumbState = ref({})
+const last = ref('')`"
+    >
+      <div class="flex w-full max-w-md flex-col gap-2">
+        <MText variant="label-large" color="on-surface-variant">Thumb: {{ stateLabel() }} · last: {{ lastInteraction || '—' }}</MText>
+        <MCard variant="outlined" class="overflow-hidden">
+          <MScrollable
+            v-model:thumb-state="thumbState"
+            max-height="220px"
+            scrollbar="interactive"
+            :scrollbar-fade="false"
+            :scrollbar-colors="demoColors"
+            @thumb-interaction="(i: { type: string }) => (lastInteraction = i.type)"
+          >
+            <div class="space-y-3 p-3 pe-5">
+              <MText v-for="i in 30" :key="i" variant="body-small" color="on-surface-variant">Paragraph {{ i }}: each state of the thumb has its own color.</MText>
+            </div>
+          </MScrollable>
+        </MCard>
+        <MCard variant="outlined" class="overflow-hidden">
+          <MScrollable max-height="160px" scrollbar="interactive" :scrollbar-fade="false" scrollbar-colors="var(--color-primary)">
+            <div class="space-y-3 p-3 pe-5">
+              <MText v-for="i in 20" :key="i" variant="body-small" color="on-surface-variant">Paragraph {{ i }}: one color, Material 3's opacities per state.</MText>
+            </div>
+          </MScrollable>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="scrollableProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="scrollableEvents" />
 
     <ComponentPager current="MScrollable" />
   </div>

@@ -12,6 +12,18 @@ const messages = Array.from({ length: 30 }, (_, i) => ({
 }))
 const photos = Array.from({ length: 16 }, (_, i) => i)
 const fade = ref(true)
+const lastInteraction = ref('')
+// One object, so a re-render doesn't hand the directive new options for nothing
+const stateColorsOptions = {
+  mode: 'interactive' as const,
+  colors: {
+    thumbColor: 'var(--color-secondary)',
+    hoveredThumbColor: 'var(--color-primary)',
+    pressedThumbColor: 'var(--color-tertiary)',
+    draggedThumbColor: 'var(--color-tertiary)',
+  },
+  onThumbInteraction: (i: { type: string }) => (lastInteraction.value = i.type),
+}
 
 const types: TypeDef[] = [
   {
@@ -39,6 +51,9 @@ const types: TypeDef[] = [
       { name: 'crossAxisInset', type: 'number', description: 'Gap from the edge, px (default 0 indicator, 2 interactive)' },
       { name: 'thumbColor', type: 'string', description: "Any CSS color (default var(--color-outline)); M3's opacities go on top: 70%, 80% hovered, 95% pressed" },
       { name: 'trackColor', type: 'string', description: 'Any CSS color (default transparent)' },
+      { name: 'colors', type: 'string | ScrollbarColors', description: "Compose's InteractiveScrollbarColors: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }, each any CSS color used as given (no opacity on top); one left out keeps its default (thumbColor above at M3's opacities, the trackColor above). Win over thumbColor / trackColor. A string is the same as thumbColor. The indicator uses thumbColor and trackColor" },
+      { name: 'onThumbInteraction', type: '(i: ScrollbarThumbInteraction) => void', description: "Called on each interaction with the interactive thumb, as Compose emits them into thumbInteractionSource: { axis: 'vertical' | 'horizontal', type, state: { hovered, pressed, dragged } }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one until it drags the thumb" },
+      { name: 'thumbState', type: 'ScrollbarThumbStates', description: "{ vertical?: { hovered, pressed, dragged }, horizontal?: … }: draws that thumb in this state instead of its own, as a hoisted thumbInteractionSource does (to preview states, or to mirror onThumbInteraction back). Look only: it doesn't wake a faded scrollbar" },
       { name: 'disabled', type: 'boolean', description: "Gives the browser's scrollbar back while true" },
     ],
   },
@@ -115,6 +130,30 @@ import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
         v-scrollbar="{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }"
         class="h-48 w-full max-w-md overflow-auto rounded-xl bg-surface-container p-4 font-mono text-body-small"
       >{{ messages.map((m, i) => `${String(i + 1).padStart(2, '0')}  ${m.from.padEnd(10)} ${m.text} — a long line that also scrolls sideways`).join('\n') }}</pre>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Per-state colors and thumb interactions"
+      description="colors gives each thumb state its own color, used as given (Compose's InteractiveScrollbarColors); onThumbInteraction reports the thumb's hover, press and drag (its thumbInteractionSource). Hover, press and drag the thumb."
+      :code="`<ul
+  v-scrollbar=&quot;{
+    mode: 'interactive',
+    colors: {
+      thumbColor: 'var(--color-secondary)',
+      hoveredThumbColor: 'var(--color-primary)',
+      pressedThumbColor: 'var(--color-tertiary)',
+      draggedThumbColor: 'var(--color-tertiary)',
+    },
+    onThumbInteraction: (i) => (last = i.type),
+  }&quot;
+  class=&quot;h-72 overflow-y-auto&quot;
+>…</ul>`"
+      :script="`const last = ref('')`"
+    >
+      <p class="mb-2 text-label-large text-on-surface-variant">Last interaction: {{ lastInteraction || '—' }}</p>
+      <ul v-scrollbar="stateColorsOptions" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
+        <li v-for="(m, i) in messages" :key="i" class="px-4 py-3 text-body-large">{{ i + 1 }}. {{ m.text }}</li>
+      </ul>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
