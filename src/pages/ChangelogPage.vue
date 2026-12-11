@@ -36,14 +36,18 @@ const versions: Version[] = [
         'MScrollSpy and useScrollSpy: on-this-page table of contents',
         'MPropertyGrid: property editor / inspector from a schema or the object',
         'MFormRenderer and MPropertyGrid variant and tonal',
+        'MFloorPlan highlight, focusTable, table-contextmenu, keyboard between tables, stats; MFloorPlanLegend',
+        'MFloorPlan align / distribute (toolbar Arrange menu), Ctrl+A / C / V, R, Escape, locked items, alignment guides',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
         'Time input fields replace a full value with the typed digit and move on to the minute',
         'MWindow resizes through the shared resize gesture: Escape restores, Shift keeps proportions',
         'MFlow: Ctrl / ⌘ + drag toggles nodes with the selection box (it used to pan)',
+        'MFloorPlan: Ctrl / ⌘ + drag toggles tables (it used to add); outside editing the tables are one tab stop',
       ],
       fixed: [
+        'MFloorPlan: keys typed into a field in its overlay no longer delete what is selected',
         'MScaffold safeArea pads the content only by the insets its bars leave uncovered',
       ],
     },

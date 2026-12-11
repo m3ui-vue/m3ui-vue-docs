@@ -170,6 +170,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MFlex: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFlex.vue' },
   MFloorPlan: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFloorPlan.vue' },
   MFloorPlanInspector: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFloorPlanInspector.vue' },
+  MFloorPlanLegend: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFloorPlanLegend.vue' },
   MFloorPlanToolbar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFloorPlanToolbar.vue' },
   MFlow: { entry: '@m3ui-vue/m3ui-vue/flow', source: 'src/components/MFlow.vue' },
   MFlowControls: { entry: '@m3ui-vue/m3ui-vue/flow', source: 'src/components/MFlowControls.vue' },

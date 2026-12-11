@@ -40,7 +40,8 @@ const slots: SlotDef[] = [
       <h1 class="mb-2 text-headline-large font-medium">MFloorPlanInspector</h1>
       <p class="mb-8 text-body-large text-on-surface-variant">
         Edits what's picked on an MFloorPlan: a table (name, seats, shape, angle; split its merge), several tables (merge
-        them), a zone (name, color, size), a wall (thickness, a corner to delete) or decor (text, size, angle). A slot per
+        them), a zone (name, color, size), a wall (thickness, a corner to delete) or decor (text, size, angle); each one can be
+        Locked, so it stays where it is while the rest is edited. A slot per
         kind adds fields of your own, with an <code>update</code> that goes into the plan's undo history.
       </p>
     </PageHeader>

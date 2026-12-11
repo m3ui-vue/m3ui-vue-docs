@@ -4,8 +4,9 @@ import OverviewGrid from '@/components/OverviewGrid.vue'
 
 const components = [
   { name: 'MFloorPlan', description: 'Tables (with chairs, statuses, badges, merges), zones, walls and decor, scaled to its width; arrange it or run service on it.' },
-  { name: 'MFloorPlanToolbar', description: 'Move, draw walls and zones, add tables and decor, duplicate, delete, undo and redo.' },
+  { name: 'MFloorPlanToolbar', description: 'Move, draw walls and zones, add tables and decor, align and distribute, duplicate, delete, undo and redo.' },
   { name: 'MFloorPlanInspector', description: 'Edits what is picked, with a slot per kind for fields of your own.' },
+  { name: 'MFloorPlanLegend', description: 'The statuses with their colors and counts, and the seats taken; pick one to highlight its tables.' },
 ]
 </script>
 

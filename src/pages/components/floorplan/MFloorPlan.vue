@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MAvatar, MButton, MChip, MIcon, MSegmentedButton, MSwitch, useToast } from '@m3ui-vue/m3ui-vue'
-import { MFloorPlan, MFloorPlanToolbar, type FloorArea, type FloorDecor, type FloorMerge, type FloorStatus, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
+import { MAvatar, MButton, MContextMenu, MIcon, MMenuItem, MSegmentedButton, MSwitch, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
+import { MFloorPlan, MFloorPlanLegend, MFloorPlanToolbar, type FloorArea, type FloorDecor, type FloorMerge, type FloorStatus, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -39,6 +39,40 @@ function open(t: FloorTable) {
   const next = order[(order.indexOf(t.status ?? 'free') + 1) % order.length]!
   tables.value = tables.value.map((x) => (x.id === t.id ? { ...x, status: next, badge: next === 'free' ? undefined : x.badge } : x))
 }
+const service = ref<InstanceType<typeof MFloorPlan>>()
+const serviceHighlight = ref<(string | number)[] | null>(null)
+// ── Finding a table, quick actions ──
+const finder = ref<InstanceType<typeof MFloorPlan>>()
+const findRoom = ref<FloorTable[]>(tables.value.map((t) => ({ ...t })))
+const query = ref('')
+const found = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return q ? findRoom.value.filter((t) => t.label.toLowerCase().includes(q)).map((t) => t.id) : null
+})
+function findFirst() {
+  const id = found.value?.[0]
+  if (id !== undefined) finder.value?.focusTable(id)
+}
+const menu = ref<InstanceType<typeof MContextMenu>>()
+const menuTable = ref<FloorTable | null>(null)
+function onTableMenu(t: FloorTable, e: MouseEvent) {
+  menuTable.value = t
+  menu.value?.showAt(e.clientX, e.clientY)
+}
+function setStatus(status?: string) {
+  findRoom.value = findRoom.value.map((x) => (x.id === menuTable.value?.id ? { ...x, status, badge: status ? x.badge : undefined } : x))
+}
+// ── Lining up and locking ──
+const arrangePlan = ref<InstanceType<typeof MFloorPlan>>()
+const lineup = ref<FloorTable[]>([
+  { id: 'a', label: '1', x: 150, y: 130, shape: 'round', seats: 4 },
+  { id: 'b', label: '2', x: 330, y: 160, shape: 'round', seats: 4 },
+  { id: 'c', label: '3', x: 470, y: 120, shape: 'round', seats: 4 },
+  { id: 'd', label: '4', x: 160, y: 380, shape: 'square', seats: 4 },
+  { id: 'e', label: '5', x: 420, y: 400, shape: 'square', seats: 4 },
+  { id: 'bar', label: 'Bar', x: 820, y: 300, shape: 'rect', width: 260, height: 60, seats: 0, locked: true },
+])
+const lineupSel = ref<(string | number)[]>([])
 // ── Service: carrying a party to another table, and seats ──
 const party = ref<FloorTable[]>([
   { id: 'a', label: 'A', x: 140, y: 150, shape: 'rect', seats: 6, status: 'occupied', badge: '$48', activeSeats: [1, 2, 4] },
@@ -94,7 +128,6 @@ const cellsTables = ref<FloorTable[]>([
   { id: 'y', label: 'Y', x: 3, y: 1, shape: 'round', seats: 0, width: 60, height: 60 },
 ])
 
-const counts = computed(() => order.map((s) => ({ s, n: tables.value.filter((t) => (t.status ?? 'free') === s && t.seats).length })))
 
 // Editing
 const layout = ref<FloorTable[]>(tables.value.map(({ status: _, badge: __, ...t }) => t))
@@ -202,13 +235,15 @@ const props: PropDef[] = [
   { name: 'v-model:decor', type: 'FloorDecor[]', default: '[]', description: 'Doors, windows, plants, columns, restroom, kitchen, register, stairs, text, and kinds of yours; editing drags, resizes (by the corner, along the item\'s own axes when turned, the opposite corner staying put) and turns them (handle)' },
   { name: 'v-model:tool', type: "'select' | 'wall' | 'area' | 'polygon'", default: "'select'", description: 'Editing: select moves things (a drag on empty floor selects tables; Delete removes a picked zone, wall or decor); wall draws one corner per click (double-click or Enter ends, Escape cancels, undo takes back the last corner), joining other walls\' corners nearby; a finger places a corner where it lifts, the next side following it, and a tap on the last corner ends the wall; area drags out a zone; polygon draws a zone of any shape (click its first corner, double-click or Enter to close it)' },
   { name: 'statuses', type: 'Record<string, FloorStatus>', default: 'free, occupied, bill, reserved', description: 'Your statuses: a color (an M3 role like primary or tertiary, or any CSS color), an icon, a name' },
-  { name: 'editable', type: 'boolean', default: 'false', description: 'Drag tables (several when selected; by touch, hold one down to add it), turn them by the handle, nudge with the arrows (Shift: 5 steps); Delete, Ctrl+D duplicates, Ctrl+Z / Ctrl+Shift+Z undo and redo' },
+  { name: 'editable', type: 'boolean', default: 'false', description: 'Drag tables (several when selected; by touch, hold one down to add it), turn them by the handle, nudge with the arrows (Shift: 5 steps); Delete, Ctrl+D duplicates, Ctrl+C / Ctrl+V copy and paste at the pointer, Ctrl+A selects all, R / Shift+R turn 15°, Escape lets go, Ctrl+Z / Ctrl+Shift+Z undo and redo. A drag on empty floor selects tables (Shift adds, Ctrl / ⌘ toggles)' },
   { name: 'width / height', type: 'number', default: '1000 / 600', description: "The plan's size in plan units; it scales to the component's width" },
   { name: 'grid', type: 'number', default: '10', description: 'Snapping step in plan units (0: none)' },
   { name: 'showGrid', type: 'boolean', default: 'true', description: 'Dots on the grid points while editing' },
   { name: 'subgrid', type: 'number', default: '1', description: 'Snapping steps per grid square for walls, zones and decor: 2 puts them on the points and halfway between them, drawn as smaller dots (tables keep to the grid; arrows on a picked zone, wall or decor move by this step)' },
   { name: 'tableSnap', type: "'point' | 'cell'", default: "'point'", description: "Where a table's middle snaps: a grid point, or with 'cell' the middle of a grid square, so tables sit in the squares between the points and step a square at a time while walls, zones and decor snap to the points (a plan of cells)" },
   { name: 'chairs', type: 'boolean', default: 'true', description: 'Draw chairs from seats' },
+  { name: 'guides', type: 'boolean', default: 'false', description: "While a table is dragged, guide lines show where its edges or middle line up with another table's, and it snaps to them (that axis then keeps the guide's position instead of the grid's). Not with cellSize" },
+  { name: 'v-model:highlight', type: '(string | number)[] | null', default: 'null', description: 'Tables to emphasize (a search, a section, a status picked in MFloorPlanLegend): the rest are dimmed' },
   { name: 'label', type: 'string', default: 'locale', description: 'Accessible name' },
 ]
 const events: EventDef[] = [
@@ -218,6 +253,7 @@ const events: EventDef[] = [
   { name: 'seat-click', payload: 'FloorTable, seat, MouseEvent', description: 'A chair clicked in service, with seatNumbers (seats count from 1)' },
   { name: 'merge / split', payload: 'FloorMerge', description: 'Tables merged or a merge split, by merge() / split() (call your API here)' },
   { name: 'merge-refused', payload: 'ids, reason', description: 'canMerge said no' },
+  { name: 'table-contextmenu', payload: 'FloorTable, MouseEvent', description: "A right click on a table, or (outside editing, without transferable) a finger held on it: open a menu of quick actions at the event's position. The browser's own menu stays closed while you listen" },
 ]
 const exposed: PropDef[] = [
   { name: 'context', type: 'FloorPlanContext', description: "Everything useFloorPlan() returns: pass the plan's ref to MFloorPlanToolbar / MFloorPlanInspector outside it" },
@@ -227,6 +263,11 @@ const exposed: PropDef[] = [
   { name: 'undo() / redo() / canUndo / canRedo', type: 'function / ComputedRef', description: "The history of the plan's own edits" },
   { name: 'zoomTo(z, px?, py?) / centerOn(x, y, z?)', type: 'function', description: 'Zoom to a level keeping a point of the view in place; center the view on a plan point' },
   { name: 'toSVG() / toPNG(pixelRatio?)', type: 'function', description: 'The plan as a standalone SVG string (theme colors resolved; icons left out) or a PNG Blob' },
+  { name: 'focusTable(id, { zoom? }?)', type: 'function', description: 'Points a table out: zoomed in on it (with zoomable; to zoom, or at least 2×), a pulse around it, the focus. Resolves to the table, or null' },
+  { name: "align(edge, ids?) / distribute('x' | 'y', ids?)", type: 'function', description: "Line tables up (left, center, right, top, middle, bottom of their turned boxes) / space three or more evenly; default the selection; locked tables stay put. The toolbar's Arrange menu" },
+  { name: 'copy() / paste(at?)', type: 'function', description: 'Copy the selected tables or the picked zone or decor / paste centered on a plan point (default: the pointer), picked; also Ctrl+C / Ctrl+V, across plans' },
+  { name: 'selectAll() / rotateSelected(deg)', type: 'function', description: 'What Ctrl+A and R / Shift+R (±15°) do' },
+  { name: 'stats', type: 'ComputedRef<FloorPlanStats>', description: 'Tables and seats per status ({ tables, seats, taken, byStatus }), for a legend or a summary (also context.stats)' },
 ]
 const slots: SlotDef[] = [
   { name: 'table', description: 'The inside of a table: { table, status, selected } (it stays upright when the table turns)' },
@@ -243,6 +284,7 @@ const types: TypeDef[] = [
     { name: 'width / height / rotation', type: 'number', description: 'Its own size, and degrees' },
     { name: 'status / badge / data', type: 'string / string | number / object', description: 'A key of statuses, a small badge (minutes, the total), anything of yours' },
     { name: 'activeSeats', type: 'number[]', description: 'Seats taken (from 1), drawn in the status color' },
+    { name: 'locked', type: 'boolean', description: "While editing it can be picked but not moved, resized, turned or deleted (a fixed bar); also on FloorDecor, FloorArea and FloorWall" },
   ] },
   { name: 'FloorDecor', fields: [
     { name: 'kind', type: "'door' | 'window' | 'plant' | 'column' | 'restroom' | 'kitchen' | 'register' | 'stairs' | 'label' | string", required: true, description: 'A built-in kind or one of decorKinds' },
@@ -272,17 +314,17 @@ const types: TypeDef[] = [
 
     <ComponentDemo
       title="Service"
-      description="Tap a table to move it to the next status. Tables 5 and 6 are merged."
+      description="Tap a table to move it to the next status. Tables 5 and 6 are merged. MFloorPlanLegend counts the tables per status; pick a status to highlight its tables (the rest dim)."
       flush
       :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
-  <div class=&quot;flex flex-wrap gap-2&quot;>
-    <MChip v-for=&quot;c in counts&quot; :key=&quot;c.s&quot; :icon=&quot;statuses[c.s]!.icon ?? 'table_restaurant'&quot;>{{ statuses[c.s]!.label }} · {{ c.n }}</MChip>
-  </div>
-  <MFloorPlan v-model:tables=&quot;tables&quot; :merges=&quot;merges&quot; :statuses=&quot;statuses&quot; @table-click=&quot;open&quot; />
+  <MFloorPlanLegend :plan=&quot;plan&quot; interactive />
+  <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; v-model:highlight=&quot;highlight&quot; :merges=&quot;merges&quot; :statuses=&quot;statuses&quot; @table-click=&quot;open&quot; />
 </div>`"
-      :script="`import { computed, ref } from 'vue'
-import { MChip } from '@m3ui-vue/m3ui-vue'
-import { MFloorPlan, type FloorMerge, type FloorTable } from '@m3ui-vue/m3ui-vue'
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, MFloorPlanLegend, type FloorMerge, type FloorStatus, type FloorTable } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const highlight = ref<(string | number)[] | null>(null)
 
 const tables = ref<FloorTable[]>([
   { id: 1, label: '1', x: 120, y: 110, shape: 'round', seats: 4, status: 'occupied', badge: '35′' },
@@ -307,14 +349,62 @@ const order = ['free', 'occupied', 'bill', 'reserved']
 function open(t: FloorTable) {
   const next = order[(order.indexOf(t.status ?? 'free') + 1) % order.length]!
   tables.value = tables.value.map((x) => (x.id === t.id ? { ...x, status: next, badge: next === 'free' ? undefined : x.badge } : x))
-}
-const counts = computed(() => order.map((s) => ({ s, n: tables.value.filter((t) => (t.status ?? 'free') === s && t.seats).length })))`"
+}`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
-        <div class="flex flex-wrap gap-2">
-          <MChip v-for="c in counts" :key="c.s" :icon="statuses[c.s]!.icon ?? 'table_restaurant'">{{ statuses[c.s]!.label }} · {{ c.n }}</MChip>
-        </div>
-        <MFloorPlan v-model:tables="tables" :merges="merges" :statuses="statuses" @table-click="open" />
+        <MFloorPlanLegend :plan="service" interactive />
+        <MFloorPlan ref="service" v-model:tables="tables" v-model:highlight="serviceHighlight" :merges="merges" :statuses="statuses" @table-click="open" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Finding a Table, Quick Actions"
+      description="Type a table's name: the others dim (highlight). Enter points the first match out: focusTable zooms in on it, pulses it and focuses it. Right-click a table, or hold a finger on it, for its quick actions (table-contextmenu). Outside editing the tables are one tab stop, and the arrows go from table to table (Home / End: the first and the last)."
+      flush
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MTextField v-model=&quot;query&quot; label=&quot;Find a table&quot; leading-icon=&quot;search&quot; variant=&quot;outlined&quot; class=&quot;max-w-xs&quot; @keydown.enter=&quot;findFirst&quot; />
+  <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; :highlight=&quot;found&quot; :statuses=&quot;statuses&quot; zoomable @table-contextmenu=&quot;onTableMenu&quot; />
+  <MContextMenu ref=&quot;menu&quot;>
+    <MMenuItem icon=&quot;restaurant&quot; @click=&quot;setStatus('occupied')&quot;>Seat a party</MMenuItem>
+    <MMenuItem icon=&quot;receipt_long&quot; @click=&quot;setStatus('bill')&quot;>Bill requested</MMenuItem>
+    <MMenuItem icon=&quot;event&quot; @click=&quot;setStatus('reserved')&quot;>Reserve</MMenuItem>
+    <MMenuItem icon=&quot;check_circle&quot; @click=&quot;setStatus(undefined)&quot;>Free</MMenuItem>
+  </MContextMenu>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MContextMenu, MFloorPlan, MMenuItem, MTextField, type FloorTable } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const tables = ref<FloorTable[]>([/* … */])
+const query = ref('')
+// The tables whose name matches: the plan dims the rest
+const found = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return q ? tables.value.filter((t) => t.label.toLowerCase().includes(q)).map((t) => t.id) : null
+})
+function findFirst() {
+  const id = found.value?.[0]
+  if (id !== undefined) plan.value?.focusTable(id)
+}
+const menu = ref<InstanceType<typeof MContextMenu>>()
+const menuTable = ref<FloorTable | null>(null)
+function onTableMenu(t: FloorTable, e: MouseEvent) {
+  menuTable.value = t
+  menu.value?.showAt(e.clientX, e.clientY)
+}
+function setStatus(status?: string) {
+  tables.value = tables.value.map((x) => (x.id === menuTable.value?.id ? { ...x, status, badge: status ? x.badge : undefined } : x))
+}`"
+    >
+      <div class="flex flex-col gap-3 p-4 sm:p-6">
+        <MTextField v-model="query" label="Find a table" leading-icon="search" variant="outlined" class="max-w-xs" @keydown.enter="findFirst" />
+        <MFloorPlan ref="finder" v-model:tables="findRoom" :highlight="found" :statuses="statuses" zoomable @table-contextmenu="onTableMenu" />
+        <MContextMenu ref="menu">
+          <MMenuItem icon="restaurant" @click="setStatus('occupied')">Seat a party</MMenuItem>
+          <MMenuItem icon="receipt_long" @click="setStatus('bill')">Bill requested</MMenuItem>
+          <MMenuItem icon="event" @click="setStatus('reserved')">Reserve</MMenuItem>
+          <MMenuItem icon="check_circle" @click="setStatus(undefined)">Free</MMenuItem>
+        </MContextMenu>
       </div>
     </ComponentDemo>
 
@@ -350,6 +440,34 @@ const grid = ref(true)`"
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <MSwitch v-model="grid" label="Snap to a 20-unit grid" :icon="false" />
         <MFloorPlan v-model:tables="layout" v-model:selection="selection" editable :grid="grid ? 20 : 0" @move="toast.info(`Moved ${$event.map((m) => `#${m.id}`).join(', ')}`)" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Lining Up, Copying and Locking"
+      description="guides: drag a table near another one's edge or middle and a guide line snaps it there. Select several (drag a box over them, Ctrl+A for all; Ctrl / ⌘ + drag toggles) and line them up or space them evenly from the toolbar's Arrange menu (align / distribute). Ctrl+C / Ctrl+V pastes at the pointer, R turns 15° (Shift+R back), Escape lets go. The bar is locked: it can be picked, but not moved, turned or deleted (the inspector's Locked)."
+      flush
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MFloorPlanToolbar :plan=&quot;plan&quot; :tools=&quot;false&quot; class=&quot;self-start&quot; />
+  <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; v-model:selection=&quot;selection&quot; editable guides :grid=&quot;10&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, MFloorPlanToolbar, type FloorTable } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const tables = ref<FloorTable[]>([
+  { id: 'a', label: '1', x: 150, y: 130, shape: 'round', seats: 4 },
+  { id: 'b', label: '2', x: 330, y: 160, shape: 'round', seats: 4 },
+  { id: 'c', label: '3', x: 470, y: 120, shape: 'round', seats: 4 },
+  { id: 'd', label: '4', x: 160, y: 380, shape: 'square', seats: 4 },
+  { id: 'e', label: '5', x: 420, y: 400, shape: 'square', seats: 4 },
+  { id: 'bar', label: 'Bar', x: 820, y: 300, shape: 'rect', width: 260, height: 60, seats: 0, locked: true },
+])
+const selection = ref<(string | number)[]>([])`"
+    >
+      <div class="flex flex-col gap-3 p-4 sm:p-6">
+        <MFloorPlanToolbar :plan="arrangePlan" :tools="false" class="self-start" />
+        <MFloorPlan ref="arrangePlan" v-model:tables="lineup" v-model:selection="lineupSel" editable guides :grid="10" />
       </div>
     </ComponentDemo>
 

@@ -24,6 +24,7 @@ const props: PropDef[] = [
   { name: 'decor', type: 'string[]', default: 'every kind', description: 'Decor kinds offered (yours from decorKinds included)' },
   { name: 'tools', type: 'boolean', default: 'true', description: 'Move / wall / zone' },
   { name: 'history', type: 'boolean', default: 'true', description: 'Undo and redo' },
+  { name: 'arrange', type: 'boolean', default: 'true', description: 'The Arrange menu: align the selected tables by an edge or their centers, or space three or more evenly' },
 ]
 const slots: SlotDef[] = [
   { name: 'default', description: 'Controls of yours at the start' },
