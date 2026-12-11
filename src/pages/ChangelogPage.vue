@@ -25,6 +25,7 @@ const versions: Version[] = [
         'MScrollField maxFlingItems and snapSpring',
       ],
       changed: [
+        'Time input fields replace a full value with the typed digit and move on to the minute',
       ],
       fixed: [
         'MScaffold safeArea pads the content only by the insets its bars leave uncovered',
