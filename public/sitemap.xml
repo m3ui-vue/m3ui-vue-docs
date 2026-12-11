@@ -605,6 +605,10 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/navigation/mcontextualtoolbar</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/navigation/mlink</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
@@ -857,6 +861,10 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/utility/mconnectionlayer</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/utility/mcontainertransform</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
@@ -874,6 +882,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/utility/mimagecropper</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/utility/minfinitecanvas</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
@@ -930,6 +942,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/editors/mjsonviewer</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/editors/mlogviewer</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
@@ -1241,7 +1257,23 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/games/mcooldown</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/games/mdice</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/games/mexperiencebar</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/games/mhealthbar</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/games/minventorygrid</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
@@ -1466,6 +1498,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/examples/clock</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/examples/weather</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
