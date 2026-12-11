@@ -50,6 +50,7 @@ const percent = computed(() => (f.used.value / f.quota) * 100)
 
 <template>
   <MNavigationDrawer
+    :class="wide && 'border-e border-outline-variant rounded-e-lg'"
     v-model="open"
     :sections="sections"
     :selected="f.query.value ? undefined : f.section.value"

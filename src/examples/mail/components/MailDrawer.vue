@@ -35,6 +35,7 @@ function newMail() {
 
 <template>
   <MNavigationDrawer
+    :class="wide && 'border-e border-outline-variant rounded-e-lg'"
     v-model="open"
     :sections="sections"
     :selected="searching ? undefined : view"

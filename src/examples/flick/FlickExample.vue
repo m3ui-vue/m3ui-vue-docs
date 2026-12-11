@@ -141,6 +141,7 @@ onBeforeUnmount(stop)
     <TopBar :wide="wide" @menu="onMenu" />
     <div class="flex min-h-0 flex-1">
       <MNavigationDrawer
+        class="border-e border-outline-variant rounded-e-lg"
         v-if="wide && !watching"
         :model-value="true"
         :modal="false"
