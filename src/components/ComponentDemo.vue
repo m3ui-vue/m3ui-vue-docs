@@ -50,7 +50,7 @@ function setView(v: View | null) {
     <div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1">
       <div class="min-w-0 flex-[1_1_18rem]">
         <h2 v-if="title" class="demo-title text-headline-small font-medium text-on-surface">{{ title }}</h2>
-        <p v-if="description" class="mt-1.5 max-w-[68ch] text-body-large text-on-surface-variant">
+        <p v-if="description" class="mt-1.5 max-w-[68ch] text-body-large [overflow-wrap:anywhere] text-on-surface-variant">
           {{ description }}
         </p>
       </div>
