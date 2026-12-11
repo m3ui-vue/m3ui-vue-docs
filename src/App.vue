@@ -55,16 +55,30 @@ function onSpotlightSelect(result: SpotlightResult) {
 </template>
 
 <style>
-.page-enter-active,
+/* Page change: M3's emphasized decelerate in (a short rise), accelerate out. Opacity and transform only, so the
+   compositor runs it; nothing at all with reduced motion */
+.page-enter-active {
+  transition: opacity 250ms cubic-bezier(0.05, 0.7, 0.1, 1), transform 400ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
 .page-leave-active {
-  transition: opacity 150ms ease, transform 150ms ease;
+  transition: opacity 120ms cubic-bezier(0.3, 0, 0.8, 0.15), transform 120ms cubic-bezier(0.3, 0, 0.8, 0.15);
 }
 .page-enter-from {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(24px);
 }
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+  .page-enter-from,
+  .page-leave-to {
+    transform: none;
+  }
 }
 </style>

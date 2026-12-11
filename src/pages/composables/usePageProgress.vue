@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pageProgress = usePageProgress()
 
@@ -45,28 +46,28 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">usePageProgress</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The state behind <RouterLink to="/components/feedback/mpageprogress" class="text-primary underline">MPageProgress</RouterLink>,
-      the thin loading bar at the top of the page. MPageProgress follows vue-router navigations by itself; call this
-      to show it for anything else: a fetch, a save, an upload.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">usePageProgress</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The state behind <RouterLink to="/components/feedback/mpageprogress" class="text-primary underline">MPageProgress</RouterLink>,
+        the thin loading bar at the top of the page. MPageProgress follows vue-router navigations by itself; call this
+        to show it for anything else: a fetch, a save, an upload.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Around async work"
       description="start() when the work begins and done() when it ends. Watch the top of this page."
-      :code="`<MPageProgress />  <!-- once, e.g. in App.vue -->`"
-      :script="`import { usePageProgress } from '@m3ui-vue/m3ui-vue'
+      :code="`<MButton icon=&quot;refresh&quot; @click=&quot;load&quot;>Load orders</MButton>`"
+      :script="`// The bar itself: <MPageProgress /> once, e.g. in App.vue
+import { MButton, usePageProgress } from '@m3ui-vue/m3ui-vue'
 
 const progress = usePageProgress()
 
-async function load() {
+function load() {
   progress.start()
-  try {
-    await fetch('/api/orders')
-  } finally {
-    progress.done()
-  }
+  // Your request here, then progress.done() (in a finally)
+  setTimeout(() => progress.done(), 1800)
 }`"
     >
       <MButton icon="refresh" @click="fakeFetch">Load orders</MButton>
@@ -75,13 +76,35 @@ async function load() {
     <ComponentDemo
       title="Real progress"
       description="When the work reports how far it got, set() the percentage instead of letting it trickle. progress and isActive are refs, so you can show the same value elsewhere."
-      :code="`<MProgressBar :value=&quot;progress.progress.value&quot; />`"
-      :script="`import { usePageProgress } from '@m3ui-vue/m3ui-vue'
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-md flex-col gap-3 p-4&quot;>
+  <div class=&quot;flex items-center justify-between&quot;>
+    <span class=&quot;text-body-large&quot;>report.pdf</span>
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ Math.round(progress.progress.value) }}%</span>
+  </div>
+  <MProgressBar :value=&quot;progress.progress.value&quot; />
+  <MButton variant=&quot;tonal&quot; icon=&quot;upload&quot; :disabled=&quot;uploading&quot; class=&quot;self-start&quot; @click=&quot;upload&quot;>Upload</MButton>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCard, MProgressBar, usePageProgress } from '@m3ui-vue/m3ui-vue'
 
+// Same state as the <MPageProgress /> at the top of the page
 const progress = usePageProgress()
 
-upload.onProgress = (pct) => progress.set(pct)
-upload.onDone = () => progress.done()`"
+const uploading = ref(false)
+function upload() {
+  uploading.value = true
+  let pct = 0
+  // Stands in for an upload's progress events
+  const timer = setInterval(() => {
+    pct += 10
+    progress.set(pct)
+    if (pct >= 100) {
+      clearInterval(timer)
+      progress.done()
+      uploading.value = false
+    }
+  }, 250)
+}`"
     >
       <MCard variant="outlined" class="flex w-full max-w-md flex-col gap-3 p-4">
         <div class="flex items-center justify-between">

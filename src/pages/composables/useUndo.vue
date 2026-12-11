@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tasks = ref([
   { id: 1, text: 'Water the plants', done: false },
@@ -66,28 +67,68 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useUndo</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Undo and redo for your app's actions, with Material's "Undo" snackbar after each one, the way Gmail says
-      "Conversation archived · Undo". <code>run()</code> does an action and remembers how to revert it;
-      <code>undo()</code> and <code>redo()</code> walk the history, also with Ctrl/Cmd+Z. An action with
-      <code>commit</code> becomes final only once Undo isn't offered any more, so a delete can wait before telling
-      your server.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useUndo</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Undo and redo for your app's actions, with Material's "Undo" snackbar after each one, the way Gmail says
+        "Conversation archived · Undo". <code>run()</code> does an action and remembers how to revert it;
+        <code>undo()</code> and <code>redo()</code> walk the history, also with Ctrl/Cmd+Z. An action with
+        <code>commit</code> becomes final only once Undo isn't offered any more, so a delete can wait before telling
+        your server.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Tasks"
       description="Delete a task: it goes away at once, and the request below is only sent when the snackbar closes (or when you delete another). Undo from the snackbar, the buttons or Ctrl+Z; checking a task is undoable too, without a snackbar."
-      :code="`const { run, undo, redo, canUndo, canRedo } = useUndo()
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <div class=&quot;flex gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;undo&quot; :disabled=&quot;!canUndo&quot; @click=&quot;undo&quot;>Undo</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;redo&quot; :disabled=&quot;!canRedo&quot; @click=&quot;redo&quot;>Redo</MButton>
+  </div>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MListItem
+      v-for=&quot;t in tasks&quot;
+      :key=&quot;t.id&quot;
+      :title=&quot;t.text&quot;
+      leading=&quot;checkbox&quot;
+      :active=&quot;t.done&quot;
+      clickable
+      @click=&quot;toggle(t.id)&quot;
+    >
+      <template #trailing>
+        <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; @click.stop=&quot;remove(t.id)&quot; />
+      </template>
+    </MListItem>
+  </MCard>
+  <p class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ log.length ? log.join(' · ') : 'No requests sent yet' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCard, MIconButton, MListItem, useUndo } from '@m3ui-vue/m3ui-vue'
 
-function remove(task) {
-  const index = tasks.value.indexOf(task)
+const tasks = ref([
+  { id: 1, text: 'Water the plants', done: false },
+  { id: 2, text: 'Reply to Ana', done: false },
+  { id: 3, text: 'Book the dentist', done: false },
+  { id: 4, text: 'Renew the passport', done: false },
+])
+const log = ref<string[]>([])
+const { run, undo, redo, canUndo, canRedo } = useUndo()
+
+function remove(id: number) {
+  const index = tasks.value.findIndex((t) => t.id === id)
+  const task = tasks.value[index]!
   run({
-    label: 'Task deleted',
-    do: () => tasks.value.splice(index, 1),
-    undo: () => tasks.value.splice(index, 0, task),
-    commit: () => api.delete(task.id),
+    label: \`&quot;\${task.text}&quot; deleted\`,
+    do: () => { tasks.value.splice(tasks.value.indexOf(task), 1) },
+    undo: () => { tasks.value.splice(index, 0, task) },
+    // The server call waits until Undo isn't offered any more
+    commit: () => { log.value.unshift(\`DELETE /tasks/\${task.id}\`) },
   })
+}
+function toggle(id: number) {
+  const task = tasks.value.find((t) => t.id === id)!
+  run({ do: () => { task.done = !task.done }, undo: () => { task.done = !task.done } })
 }`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">

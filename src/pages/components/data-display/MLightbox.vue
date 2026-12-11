@@ -13,6 +13,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const lightboxProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', default: 'false', description: 'v-model — open/closed state' },
@@ -102,13 +103,15 @@ Click any image above to view it full-screen.`
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MLightbox</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A full-screen image viewer in the style of Google Photos. Images grow out of the picture you
-      tapped and shrink back into it, you swipe between them with the next one already in view, zoom
-      with a double tap or a pinch, and drag one down to close. Tapping the image hides the bars.
-      Wrap your content and it finds the &lt;img&gt; elements by itself, or pass items.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MLightbox</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A full-screen image viewer in the style of Google Photos. Images grow out of the picture you
+        tapped and shrink back into it, you swipe between them with the next one already in view, zoom
+        with a double tap or a pinch, and drag one down to close. Tapping the image hides the bars.
+        Wrap your content and it finds the &lt;img&gt; elements by itself, or pass items.
+      </p>
+    </PageHeader>
 
     <MCard class="mb-6 flex items-start gap-3 p-4">
       <MIcon name="science" :size="22" class="mt-0.5 shrink-0 text-error" />
@@ -121,7 +124,25 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="Auto-detected gallery"
       description="Wrap arbitrary content and MLightbox scans it for <img> elements, wiring click-to-open + prev/next navigation automatically — no items array needed. Each image opens from the picture you clicked and closes back into it."
-      :code="`<MLightbox>\n  <img v-for=&quot;p in photos&quot; :key=&quot;p.src&quot; :src=&quot;p.src&quot; :alt=&quot;p.alt&quot; />\n</MLightbox>`"
+      :code="`<MLightbox>
+  <div class=&quot;flex flex-wrap gap-3&quot;>
+    <img
+      v-for=&quot;p in lightboxItems&quot;
+      :key=&quot;p.src&quot;
+      :src=&quot;p.src&quot;
+      :alt=&quot;p.alt&quot;
+      class=&quot;h-24 w-36 rounded-lg object-cover&quot;
+    />
+  </div>
+</MLightbox>`"
+      :script="`import { MLightbox } from '@m3ui-vue/m3ui-vue'
+import type { LightboxItem } from '@m3ui-vue/m3ui-vue'
+
+const lightboxItems: LightboxItem[] = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop', alt: 'Mountain Vista', caption: 'Swiss Alps at sunrise' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop', alt: 'Tropical Beach', caption: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&amp;h=800&amp;fit=crop', alt: 'Starry Night', caption: 'Milky way over the mountains' },
+]`"
     >
       <MLightbox>
         <div class="flex flex-wrap gap-3">
@@ -139,7 +160,20 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="Wraps MMarkdown output too"
       description="Since it just scans for rendered <img> tags, wrapping MMarkdown makes every image in the markdown clickable for free."
-      :code="`<MLightbox>\n  <MMarkdown :source=&quot;content&quot; />\n</MLightbox>`"
+      :code="`<MLightbox>
+  <MMarkdown :source=&quot;lightboxMarkdown&quot; />
+</MLightbox>`"
+      :script="`import { MLightbox } from '@m3ui-vue/m3ui-vue'
+import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
+
+const lightboxMarkdown = \`# Trip report
+
+Some photos from the trip:
+
+![Mountain Vista](https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop)
+![Tropical Beach](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop)
+
+Click any image above to view it full-screen.\``"
     >
       <MLightbox>
         <MMarkdown :source="lightboxMarkdown" />
@@ -149,7 +183,22 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="Explicit items + v-model"
       description="Pass items directly and control open state / current index yourself — useful when you're not rendering plain <img> tags."
-      :code="`<MLightbox v-model=&quot;open&quot; v-model:index=&quot;index&quot; :items=&quot;items&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton @click=&quot;lightboxIndex = 0; lightboxOpen = true&quot;>Open gallery</MButton>
+  <MLightbox v-model=&quot;lightboxOpen&quot; v-model:index=&quot;lightboxIndex&quot; :items=&quot;lightboxItems&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MLightbox, MButton } from '@m3ui-vue/m3ui-vue'
+import type { LightboxItem } from '@m3ui-vue/m3ui-vue'
+
+const lightboxItems: LightboxItem[] = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop', alt: 'Mountain Vista', caption: 'Swiss Alps at sunrise' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop', alt: 'Tropical Beach', caption: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&amp;h=800&amp;fit=crop', alt: 'Starry Night', caption: 'Milky way over the mountains' },
+]
+
+const lightboxOpen = ref(false)
+const lightboxIndex = ref(0)`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton @click="lightboxIndex = 0; lightboxOpen = true">Open gallery</MButton>
@@ -160,7 +209,22 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="With thumbnails"
       description="Optional thumbnail strip (showThumbnails) for jumping straight to an image instead of stepping through with the arrows."
-      :code="`<MLightbox v-model=&quot;open&quot; :items=&quot;items&quot; show-thumbnails />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton @click=&quot;lightboxThumbsIndex = 0; lightboxThumbsOpen = true&quot;>Open gallery</MButton>
+  <MLightbox v-model=&quot;lightboxThumbsOpen&quot; v-model:index=&quot;lightboxThumbsIndex&quot; :items=&quot;lightboxItems&quot; show-thumbnails />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MLightbox, MButton } from '@m3ui-vue/m3ui-vue'
+import type { LightboxItem } from '@m3ui-vue/m3ui-vue'
+
+const lightboxItems: LightboxItem[] = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop', alt: 'Mountain Vista', caption: 'Swiss Alps at sunrise' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop', alt: 'Tropical Beach', caption: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&amp;h=800&amp;fit=crop', alt: 'Starry Night', caption: 'Milky way over the mountains' },
+]
+
+const lightboxThumbsOpen = ref(false)
+const lightboxThumbsIndex = ref(0)`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton @click="lightboxThumbsIndex = 0; lightboxThumbsOpen = true">Open gallery</MButton>
@@ -171,12 +235,41 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="Actions in the top bar"
       description="The #actions slot adds buttons next to the position, for the image being shown. The bar sits on a dark gradient, so give the icons a light color."
-      :code="`<MLightbox v-model=&quot;open&quot; v-model:index=&quot;index&quot; :items=&quot;items&quot;>
+      :code="`<MButton icon=&quot;photo_library&quot; @click=&quot;actionsIndex = 0; actionsOpen = true&quot;>Open gallery</MButton>
+<MLightbox v-model=&quot;actionsOpen&quot; v-model:index=&quot;actionsIndex&quot; :items=&quot;lightboxItems&quot;>
   <template #actions=&quot;{ item }&quot;>
     <MIconButton icon=&quot;download&quot; label=&quot;Download&quot; style=&quot;color: #fff&quot; @click=&quot;download(item)&quot; />
     <MIconButton icon=&quot;share&quot; label=&quot;Copy link&quot; style=&quot;color: #fff&quot; @click=&quot;share(item)&quot; />
   </template>
 </MLightbox>`"
+      :script="`import { ref } from 'vue'
+import { MLightbox, MButton, MIconButton, useToast } from '@m3ui-vue/m3ui-vue'
+import type { LightboxItem } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const actionsOpen = ref(false)
+const actionsIndex = ref(0)
+function download(item: LightboxItem) {
+  const a = document.createElement('a')
+  a.href = item.src
+  a.download = ''
+  a.target = '_blank'
+  a.click()
+}
+async function share(item: LightboxItem) {
+  try {
+    await navigator.clipboard.writeText(item.src)
+    toast.success('Link copied')
+  } catch {
+    toast.error('Could not copy the link')
+  }
+}
+
+const lightboxItems: LightboxItem[] = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop', alt: 'Mountain Vista', caption: 'Swiss Alps at sunrise' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop', alt: 'Tropical Beach', caption: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&amp;h=800&amp;fit=crop', alt: 'Starry Night', caption: 'Milky way over the mountains' },
+]`"
     >
       <MButton icon="photo_library" @click="actionsIndex = 0; actionsOpen = true">Open gallery</MButton>
       <MLightbox v-model="actionsOpen" v-model:index="actionsIndex" :items="lightboxItems">
@@ -190,10 +283,29 @@ Click any image above to view it full-screen.`
     <ComponentDemo
       title="Open from your own thumbnails"
       description="With items, pass the clicked element to open(index, el) through a template ref: the image grows out of it and, if you close on that image, shrinks back into it."
-      :code="`<button v-for=&quot;(p, i) in items&quot; :key=&quot;p.src&quot; @click=&quot;viewer.open(i, $event.currentTarget)&quot;>
-  <img :src=&quot;p.src&quot; :alt=&quot;p.alt&quot; />
-</button>
-<MLightbox ref=&quot;viewer&quot; :items=&quot;items&quot; show-thumbnails />`"
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <button
+    v-for=&quot;(p, i) in lightboxItems&quot;
+    :key=&quot;p.src&quot;
+    type=&quot;button&quot;
+    class=&quot;cursor-zoom-in overflow-hidden rounded-xl&quot;
+    @click=&quot;custom?.open(i, $event.currentTarget as HTMLElement)&quot;
+  >
+    <img :src=&quot;p.src&quot; :alt=&quot;p.alt&quot; class=&quot;h-28 w-28 object-cover&quot; />
+  </button>
+  <MLightbox ref=&quot;custom&quot; :items=&quot;lightboxItems&quot; show-thumbnails />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MLightbox } from '@m3ui-vue/m3ui-vue'
+import type { LightboxItem } from '@m3ui-vue/m3ui-vue'
+
+const custom = ref<{ open(index?: number, sourceEl?: HTMLElement): void } | null>(null)
+
+const lightboxItems: LightboxItem[] = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop', alt: 'Mountain Vista', caption: 'Swiss Alps at sunrise' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&amp;h=800&amp;fit=crop', alt: 'Tropical Beach', caption: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&amp;h=800&amp;fit=crop', alt: 'Starry Night', caption: 'Milky way over the mountains' },
+]`"
     >
       <div class="flex flex-wrap gap-3">
         <button

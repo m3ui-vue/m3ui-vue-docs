@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // ── Basic ───────────────────────────────────────────────────────────────────────────────────────────────
 const nodes = ref<FlowNode[]>([
@@ -322,15 +323,17 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFlow</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      A node editor: nodes you drag around a canvas that pans and zooms, joined by edges you draw from one handle to
-      another. For workflows, automations, pipelines, org charts and diagrams. Nodes and edges are plain objects in
-      <code>v-model</code>s; selection, undo and redo, copy and paste, groups and automatic layouts are built in.
-      Available from the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/flow</code>
-      entry point, with no dependencies. Not an M3 spec component: it's made of M3 parts (cards, a floating toolbar)
-      with the shape of Vue Flow's API.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFlow</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        A node editor: nodes you drag around a canvas that pans and zooms, joined by edges you draw from one handle to
+        another. For workflows, automations, pipelines, org charts and diagrams. Nodes and edges are plain objects in
+        <code>v-model</code>s; selection, undo and redo, copy and paste, groups and automatic layouts are built in.
+        Available from the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/flow</code>
+        entry point, with no dependencies. Not an M3 spec component: it's made of M3 parts (cards, a floating toolbar)
+        with the shape of Vue Flow's API.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-medium text-on-surface-variant">
       Drag the background to pan, Ctrl + wheel or pinch to zoom, Shift + drag to select several. Drag from a handle to
       another node to connect. To disconnect, click the edge and its ×, or drag a connected input (or a selected
@@ -344,17 +347,19 @@ const types: TypeDef[] = [
       title="Basic"
       description="Default nodes (input, default and output types), edges with a label and an animated one, the controls and the minimap. Connect, move, delete and undo. default-edge-options sets what new connections look like: switch them to animated."
       flush
-      :code="`<MFlow
-  v-model:nodes=&quot;nodes&quot;
-  v-model:edges=&quot;edges&quot;
-  :default-edge-options=&quot;{ animated: newEdges === 'animated' }&quot;
-  fit-view
-  class=&quot;h-[420px] rounded-xl&quot;
->
-  <MFlowControls history />
-  <MFlowMinimap />
-</MFlow>`"
-      :script="`import { MFlow, MFlowControls, MFlowMinimap, type FlowNode, type FlowEdge } from '@m3ui-vue/m3ui-vue/flow'
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <span class=&quot;text-label-large text-on-surface-variant&quot;>New connections</span>
+    <MSegmentedButton v-model=&quot;newEdges&quot; :options=&quot;[{ value: 'solid', label: 'Solid' }, { value: 'animated', label: 'Animated' }]&quot; />
+  </div>
+  <MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; :default-edge-options=&quot;{ animated: newEdges === 'animated' }&quot; fit-view class=&quot;h-[420px] rounded-xl border border-outline-variant&quot;>
+    <MFlowControls history />
+    <MFlowMinimap />
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MFlow, MFlowControls, MFlowMinimap, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
   { id: 'order', type: 'input', position: { x: 0, y: 80 }, data: { label: 'New order', subtitle: 'Webhook', icon: 'shopping_cart' } },
@@ -369,7 +374,8 @@ const edges = ref<FlowEdge[]>([
   { id: 'e3', source: 'stock', target: 'ship' },
   { id: 'e4', source: 'pay', target: 'ship', animated: true },
   { id: 'e5', source: 'ship', target: 'mail', label: 'tracking' },
-])`"
+])
+const newEdges = ref<'solid' | 'animated'>('solid')`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <div class="flex flex-wrap items-center gap-3">
@@ -387,7 +393,25 @@ const edges = ref<FlowEdge[]>([
       title="Edges You Lay Out"
       description="With edgesReroutable, click a smoothstep or step edge and drag the grips on its segments: sideways moves a segment, the leg at either end gets a jog. The route lives in edge.route (Filter → Alert starts with one), stays square when you move a node, and one Ctrl+Z undoes a drag."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; edges-reroutable :default-edge-options=&quot;{ type: 'smoothstep' }&quot; fit-view />`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;routeNodes&quot; v-model:edges=&quot;routeEdges&quot; edges-reroutable :default-edge-options=&quot;{ type: 'smoothstep' }&quot; fit-view class=&quot;h-[360px] rounded-xl border border-outline-variant&quot;>
+    <MFlowControls history />
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, MFlowControls, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const routeNodes = ref<FlowNode[]>([
+  { id: 'sensor', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Sensor', icon: 'sensors' } },
+  { id: 'filter', position: { x: 300, y: 140 }, data: { label: 'Filter', icon: 'filter_alt' } },
+  { id: 'store', type: 'output', position: { x: 600, y: 0 }, data: { label: 'Store', icon: 'database' } },
+  { id: 'alert', type: 'output', position: { x: 600, y: 240 }, data: { label: 'Alert', icon: 'notifications' } },
+])
+const routeEdges = ref<FlowEdge[]>([
+  { id: 'r1', source: 'sensor', target: 'filter', type: 'smoothstep' },
+  { id: 'r2', source: 'filter', target: 'store', type: 'smoothstep' },
+  { id: 'r3', source: 'filter', target: 'alert', type: 'step', route: [560] },
+])`"
     >
       <div class="p-4 sm:p-6">
         <MFlow v-model:nodes="routeNodes" v-model:edges="routeEdges" edges-reroutable :default-edge-options="{ type: 'smoothstep' }" fit-view class="h-[360px] rounded-xl border border-outline-variant">
@@ -400,7 +424,28 @@ const edges = ref<FlowEdge[]>([
       title="Parallel Edges Kept Apart"
       description="edgeSpacing moves the middle run of a step edge off another edge's when both would run the same way on top of each other (Temperature → Heater and Humidity → Fan here), so two wires never read as one. Edges from the same source may still share a run (Temperature → Log). Turn it off to compare, and drag the nodes."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; :edge-spacing=&quot;12&quot; fit-view />`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <label class=&quot;flex items-center gap-3 text-body-medium&quot;><MSwitch v-model=&quot;keepApart&quot; />Keep apart (edge-spacing 12)</label>
+  <MFlow v-model:nodes=&quot;spaceNodes&quot; v-model:edges=&quot;spaceEdges&quot; :edge-spacing=&quot;keepApart ? 12 : 0&quot; fit-view class=&quot;h-[360px] rounded-xl border border-outline-variant&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+// Two wires from different sources whose middle runs land on the same x: without spacing they read as one
+const spaceNodes = ref<FlowNode[]>([
+  { id: 'temp', type: 'input', position: { x: 0, y: 40 }, data: { label: 'Temperature', icon: 'thermostat' } },
+  { id: 'hum', type: 'input', position: { x: 0, y: 160 }, data: { label: 'Humidity', icon: 'humidity_percentage' } },
+  { id: 'heat', type: 'output', position: { x: 480, y: 280 }, data: { label: 'Heater', icon: 'heat' } },
+  { id: 'fan', type: 'output', position: { x: 480, y: -80 }, data: { label: 'Fan', icon: 'mode_fan' } },
+  { id: 'log', type: 'output', position: { x: 480, y: 100 }, data: { label: 'Log', icon: 'list_alt' } },
+])
+const spaceEdges = ref<FlowEdge[]>([
+  { id: 's1', source: 'temp', target: 'heat', type: 'smoothstep' },
+  { id: 's2', source: 'hum', target: 'fan', type: 'smoothstep' },
+  { id: 's3', source: 'temp', target: 'log', type: 'smoothstep' },
+])
+const keepApart = ref(true)`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <label class="flex items-center gap-3 text-body-medium"><MSwitch v-model="keepApart" />Keep apart (edge-spacing 12)</label>
@@ -412,7 +457,22 @@ const edges = ref<FlowEdge[]>([
       title="Splice Into an Edge"
       description="Drag Clean up data onto the edge between Fetch orders and Save report: it lights up, and dropped there the node goes in between, keeping the edge's look. There's no room, so Save report and what comes after it move along. One Ctrl+Z puts everything back."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view @insert=&quot;({ node, edge }) => save(node, edge)&quot; />`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;spliceNodes&quot; v-model:edges=&quot;spliceEdges&quot; fit-view class=&quot;h-[300px] rounded-xl border border-outline-variant&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const spliceNodes = ref<FlowNode[]>([
+  { id: 'fetch', type: 'input', position: { x: 0, y: 40 }, data: { label: 'Fetch orders', icon: 'download' } },
+  { id: 'save', position: { x: 300, y: 40 }, data: { label: 'Save report', icon: 'save' } },
+  { id: 'notify', type: 'output', position: { x: 580, y: 40 }, data: { label: 'Notify team', icon: 'notifications' } },
+  { id: 'clean', position: { x: 150, y: 220 }, data: { label: 'Clean up data', icon: 'cleaning_services' } },
+])
+const spliceEdges = ref<FlowEdge[]>([
+  { id: 's1', source: 'fetch', target: 'save', animated: true },
+  { id: 's2', source: 'save', target: 'notify' },
+])`"
     >
       <div class="p-4 sm:p-6">
         <MFlow v-model:nodes="spliceNodes" v-model:edges="spliceEdges" fit-view class="h-[300px] rounded-xl border border-outline-variant" />
@@ -423,25 +483,30 @@ const edges = ref<FlowEdge[]>([
       title="Custom Nodes"
       description="A #node-condition slot draws its own node with two source handles (yes, no); edges pick one with sourceHandle. Handles are measured where they end up, so place them with classes."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view>
-  <template #node-condition=&quot;{ data, selected }&quot;>
-    <div class=&quot;relative flex size-36 items-center justify-center&quot;>
-      <div class=&quot;absolute inset-5 rotate-45 rounded-md bg-tertiary-container&quot;
-           :class=&quot;selected && 'ring-2 ring-tertiary'&quot; />
-      <span class=&quot;relative px-6 text-center text-label-large text-on-tertiary-container&quot;>{{ data.label }}</span>
-      <MFlowHandle type=&quot;target&quot; position=&quot;left&quot; />
-      <MFlowHandle id=&quot;yes&quot; position=&quot;top&quot; />
-      <MFlowHandle id=&quot;no&quot; position=&quot;bottom&quot; />
-    </div>
-  </template>
-</MFlow>`"
-      :script="`const nodes = ref<FlowNode[]>([
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;customNodes&quot; v-model:edges=&quot;customEdges&quot; fit-view class=&quot;h-[380px] rounded-xl border border-outline-variant&quot;>
+    <template #node-condition=&quot;{ data, selected }&quot;>
+      <div class=&quot;relative flex size-36 items-center justify-center&quot;>
+        <div class=&quot;absolute inset-5 rotate-45 rounded-md bg-tertiary-container transition-shadow&quot; :class=&quot;selected && 'ring-2 ring-tertiary'&quot; />
+        <span class=&quot;relative px-6 text-center text-label-large text-on-tertiary-container&quot;>{{ data.label }}</span>
+        <MFlowHandle type=&quot;target&quot; position=&quot;left&quot; />
+        <MFlowHandle id=&quot;yes&quot; position=&quot;top&quot; />
+        <MFlowHandle id=&quot;no&quot; position=&quot;bottom&quot; />
+      </div>
+    </template>
+    <MFlowControls />
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, MFlowControls, MFlowHandle, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const customNodes = ref<FlowNode[]>([
   { id: 'in', type: 'input', position: { x: 0, y: 100 }, data: { label: 'Form submitted', icon: 'description' } },
   { id: 'if', type: 'condition', position: { x: 260, y: 92 }, data: { label: 'Budget over $10k?' } },
   { id: 'sales', type: 'output', position: { x: 540, y: 0 }, data: { label: 'Assign to sales', icon: 'support_agent' } },
   { id: 'nurture', type: 'output', position: { x: 540, y: 200 }, data: { label: 'Nurture sequence', icon: 'schedule_send' } },
 ])
-const edges = ref<FlowEdge[]>([
+const customEdges = ref<FlowEdge[]>([
   { id: 'c1', source: 'in', target: 'if' },
   { id: 'c2', source: 'if', sourceHandle: 'yes', target: 'sales', label: 'Yes', type: 'smoothstep' },
   { id: 'c3', source: 'if', sourceHandle: 'no', target: 'nurture', label: 'No', type: 'smoothstep' },
@@ -467,27 +532,50 @@ const edges = ref<FlowEdge[]>([
       title="Automatic Layout"
       description="layout lays the nodes out whenever the graph's shape changes: a tidy tree, or layers for directed graphs. New nodes spring into place. Pass a function to use dagre or elkjs instead."
       flush
-      :code="`<MFlow
-  v-model:nodes=&quot;nodes&quot;
-  v-model:edges=&quot;edges&quot;
-  :layout=&quot;mode&quot;
-  :direction=&quot;direction&quot;
-  fit-view
-/>`"
-      :script="`const mode = ref<'tree' | 'layered'>('tree')
-const direction = ref<'vertical' | 'horizontal'>('vertical')
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton v-model=&quot;layoutMode&quot; :options=&quot;[{ value: 'tree', label: 'Tree' }, { value: 'layered', label: 'Layered' }]&quot; />
+    <MSegmentedButton v-model=&quot;layoutDir&quot; :options=&quot;[{ value: 'vertical', label: 'Vertical' }, { value: 'horizontal', label: 'Horizontal' }]&quot; />
+    <MButton variant=&quot;tonal&quot; icon=&quot;person_add&quot; @click=&quot;hire&quot;>Add a hire</MButton>
+  </div>
+  <MFlow
+    :key=&quot;\`\${layoutMode}-\${layoutDir}\`&quot;
+    v-model:nodes=&quot;layoutNodes&quot;
+    v-model:edges=&quot;layoutEdges&quot;
+    :layout=&quot;layoutMode&quot;
+    :direction=&quot;layoutDir&quot;
+    fit-view
+    class=&quot;h-[420px] rounded-xl border border-outline-variant&quot;
+  >
+    <MFlowControls />
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MFlow, MFlowControls, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
-// Or any layout function: (nodes, edges, { sizes, direction }) => ({ [id]: { x, y } })
-import dagre from '@dagrejs/dagre'
-function dagreLayout(nodes, edges, { sizes, direction }) {
-  const g = new dagre.graphlib.Graph().setGraph({ rankdir: direction }).setDefaultEdgeLabel(() => ({}))
-  for (const n of nodes) g.setNode(n.id, sizes.get(n.id))
-  for (const e of edges) g.setEdge(e.source, e.target)
-  dagre.layout(g)
-  return Object.fromEntries(nodes.map((n) => {
-    const p = g.node(n.id)
-    return [n.id, { x: p.x - p.width / 2, y: p.y - p.height / 2 }]
-  }))
+const team = (id: string, label: string, subtitle: string): FlowNode => ({ id, position: { x: 0, y: 0 }, data: { label, subtitle, icon: 'person' } })
+const layoutNodes = ref<FlowNode[]>([
+  team('ceo', 'Ada', 'CEO'), team('cto', 'Linus', 'CTO'), team('cfo', 'Grace', 'CFO'),
+  team('fe', 'Evan', 'Frontend'), team('be', 'Rasmus', 'Backend'), team('acc', 'Luca', 'Accounting'),
+])
+const layoutEdges = ref<FlowEdge[]>([
+  { id: 'l1', source: 'ceo', target: 'cto', type: 'smoothstep', markerEnd: 'none' },
+  { id: 'l2', source: 'ceo', target: 'cfo', type: 'smoothstep', markerEnd: 'none' },
+  { id: 'l3', source: 'cto', target: 'fe', type: 'smoothstep', markerEnd: 'none' },
+  { id: 'l4', source: 'cto', target: 'be', type: 'smoothstep', markerEnd: 'none' },
+  { id: 'l5', source: 'cfo', target: 'acc', type: 'smoothstep', markerEnd: 'none' },
+])
+const layoutMode = ref<'tree' | 'layered'>('tree')
+const layoutDir = ref<'vertical' | 'horizontal'>('vertical')
+let hires = 0
+function hire() {
+  const id = \`new\${++hires}\`
+  const parent = ['cto', 'cfo', 'fe', 'be'][hires % 4]!
+  // Starts where its manager is, then springs to its place in the new layout
+  const from = layoutNodes.value.find((n) => n.id === parent)!.position
+  layoutNodes.value = [...layoutNodes.value, { ...team(id, \`Hire \${hires}\`, 'New'), position: { ...from } }]
+  layoutEdges.value = [...layoutEdges.value, { id: \`l-\${id}\`, source: parent, target: id, type: 'smoothstep', markerEnd: 'none' }]
 }`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
@@ -514,19 +602,93 @@ function dagreLayout(nodes, edges, { sizes, direction }) {
       title="DOT and Mermaid"
       description="parseDot and parseMermaid read a Graphviz graph or a Mermaid flowchart into nodes and edges, laid out in layers along the graph's direction (clusters and subgraphs become groups); toDot and toMermaid write them back. Edit the text and read it, or move and connect nodes and write them out."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; :direction=&quot;direction&quot; fit-view />`"
-      :script="`import { parseDot, parseMermaid, toDot, toMermaid } from '@m3ui-vue/m3ui-vue/flow'
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton :model-value=&quot;textLang&quot; :options=&quot;[{ value: 'dot', label: 'DOT' }, { value: 'mermaid', label: 'Mermaid' }]&quot; @update:model-value=&quot;sample($event as 'dot' | 'mermaid')&quot; />
+    <MButton variant=&quot;tonal&quot; icon=&quot;arrow_downward&quot; @click=&quot;readText&quot;>Read</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;arrow_upward&quot; @click=&quot;writeText&quot;>Write</MButton>
+  </div>
+  <div class=&quot;grid gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]&quot;>
+    <MTextField
+      v-model=&quot;text&quot;
+      multiline
+      :rows=&quot;14&quot;
+      :label=&quot;textLang === 'dot' ? 'DOT' : 'Mermaid'&quot;
+      :error=&quot;!!textError&quot;
+      :error-label=&quot;textError&quot;
+      class=&quot;font-mono text-body-small&quot;
+    />
+    <MFlow
+      :key=&quot;textKey&quot;
+      v-model:nodes=&quot;textNodes&quot;
+      v-model:edges=&quot;textEdges&quot;
+      :direction=&quot;textDir&quot;
+      fit-view
+      class=&quot;h-[420px] rounded-xl border border-outline-variant&quot;
+    >
+      <MFlowControls />
+    </MFlow>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSegmentedButton, MTextField } from '@m3ui-vue/m3ui-vue'
+import { MFlow, MFlowControls, parseDot, parseMermaid, toDot, toMermaid, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
-const graph = parseDot(source) // or parseMermaid(source); throws a SyntaxError with line and column
-nodes.value = graph.nodes
-edges.value = graph.edges
-direction.value = graph.direction // from rankdir / flowchart LR
-
-// Options: { layout: 'layered' | 'tree' | false, layoutOptions, nodeType, edgeType }
-// Every DOT attribute is kept in data.attrs; Mermaid shapes in data.shape
-
-const dot = toDot(nodes.value, edges.value, { direction: direction.value, name: 'deploy' })
-const mermaid = toMermaid(nodes.value, edges.value, { direction: direction.value })`"
+const SAMPLES = {
+  dot: \`digraph deploy {
+  rankdir=LR;
+  push [label=&quot;Push to main&quot;];
+  subgraph cluster_ci {
+    label=&quot;CI&quot;;
+    lint -> test;
+    build;
+  }
+  push -> lint;
+  push -> build;
+  test -> deploy [label=&quot;green&quot;];
+  build -> deploy;
+  deploy -> notify [style=dashed, color=gray];
+  deploy -> rollback [label=&quot;fails&quot;, color=red];
+}\`,
+  mermaid: \`flowchart LR
+  A[Order placed] --> B{In stock?}
+  B -->|Yes| C[Pack]
+  B -->|No| D[Back order]
+  D -.-> B
+  subgraph ship [Shipping]
+    C --> E[Label] --> F((Sent))
+  end
+  F ==> G[Delivered]\`,
+}
+const textLang = ref<'dot' | 'mermaid'>('dot')
+const text = ref(SAMPLES.dot)
+const textError = ref('')
+const textNodes = ref<FlowNode[]>([])
+const textEdges = ref<FlowEdge[]>([])
+const textDir = ref<'horizontal' | 'vertical'>('horizontal')
+const textKey = ref(0)
+function readText() {
+  try {
+    const g = textLang.value === 'dot' ? parseDot(text.value) : parseMermaid(text.value)
+    textNodes.value = g.nodes
+    textEdges.value = g.edges
+    textDir.value = g.direction
+    textError.value = ''
+    textKey.value++
+  } catch (e) {
+    textError.value = (e as Error).message
+  }
+}
+function writeText() {
+  text.value = (textLang.value === 'dot' ? toDot : toMermaid)(textNodes.value, textEdges.value, { direction: textDir.value })
+  textError.value = ''
+}
+function sample(lang: 'dot' | 'mermaid') {
+  textLang.value = lang
+  text.value = SAMPLES[lang]
+  readText()
+}
+readText()`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <div class="flex flex-wrap items-center gap-3">
@@ -562,13 +724,22 @@ const mermaid = toMermaid(nodes.value, edges.value, { direction: direction.value
       title="Groups"
       description="A node of type group holds the nodes whose parentId is it: they move with it, and the group grows around them. With drop-into-groups, drop the Web app or the CDN inside to make it join."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; drop-into-groups fit-view />`"
-      :script="`const nodes = ref<FlowNode[]>([
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;groupNodes&quot; v-model:edges=&quot;groupEdges&quot; drop-into-groups fit-view class=&quot;h-[380px] rounded-xl border border-outline-variant&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const groupNodes = ref<FlowNode[]>([
   { id: 'vpc', type: 'group', position: { x: 0, y: 0 }, data: { label: 'Private network', icon: 'lan' } },
   { id: 'api', parentId: 'vpc', position: { x: 24, y: 52 }, data: { label: 'API', icon: 'api' } },
   { id: 'db', parentId: 'vpc', position: { x: 24, y: 152 }, data: { label: 'Database', icon: 'database' } },
   { id: 'web', position: { x: -300, y: 60 }, data: { label: 'Web app', icon: 'web' } },
   { id: 'cdn', position: { x: -300, y: 200 }, data: { label: 'CDN', icon: 'public' } },
+])
+const groupEdges = ref<FlowEdge[]>([
+  { id: 'g1', source: 'api', target: 'db', type: 'smoothstep' },
+  { id: 'g2', source: 'web', target: 'api', type: 'smoothstep' },
 ])`"
     >
       <div class="p-4 sm:p-6">
@@ -580,12 +751,22 @@ const mermaid = toMermaid(nodes.value, edges.value, { direction: direction.value
       title="Add on Drop"
       description="A connection dropped on nothing fires connect-end with the spot in flow coordinates: drag from Start's handle into the empty canvas to add a step there, already connected."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; @connect-end=&quot;onConnectEnd&quot; />`"
-      :script="`function onConnectEnd({ connection, position, from }) {
-  if (connection || from.type !== 'source') return
-  const id = crypto.randomUUID()
-  nodes.value = [...nodes.value, { id, position: { x: position.x, y: position.y - 32 }, data: { label: 'Step', icon: 'bolt' } }]
-  edges.value = [...edges.value, { id: \`e-\${id}\`, source: from.nodeId, target: id }]
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;dropNodes&quot; v-model:edges=&quot;dropEdges&quot; class=&quot;h-[340px] rounded-xl border border-outline-variant&quot; @connect-end=&quot;onConnectEnd&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, type FlowConnection, type FlowEdge, type FlowNode, type FlowXY } from '@m3ui-vue/m3ui-vue/flow'
+
+const dropNodes = ref<FlowNode[]>([
+  { id: 'start', type: 'input', position: { x: 0, y: 80 }, data: { label: 'Start', icon: 'play_arrow' } },
+])
+const dropEdges = ref<FlowEdge[]>([])
+let steps = 0
+function onConnectEnd(e: { connection: FlowConnection | null; position: FlowXY; from: { nodeId: string; type: 'source' | 'target' } }) {
+  if (e.connection || e.from.type !== 'source') return
+  const id = \`step\${++steps}\`
+  dropNodes.value = [...dropNodes.value, { id, position: { x: e.position.x, y: e.position.y - 32 }, data: { label: \`Step \${steps}\`, icon: 'bolt' } }]
+  dropEdges.value = [...dropEdges.value, { id: \`d-\${id}\`, source: e.from.nodeId, target: id }]
 }`"
     >
       <div class="p-4 sm:p-6">
@@ -597,22 +778,52 @@ const mermaid = toMermaid(nodes.value, edges.value, { direction: direction.value
       title="Events"
       description="Everything that happens comes out as an event, to save or react: move a node, connect, pull an edge off an input, click an edge and its × to disconnect, delete a node (it asks first, with beforeDelete)."
       flush
-      :code="`<MFlow
-  v-model:nodes=&quot;nodes&quot;
-  v-model:edges=&quot;edges&quot;
-  :before-delete=&quot;beforeDelete&quot;
-  @node-drag-stop=&quot;({ nodes }) => api.patch('/positions', nodes)&quot;
-  @connect=&quot;(c) => api.post('/links', c)&quot;
-  @reconnect=&quot;({ edge, connection }) => api.put(\`/links/\${edge.id}\`, connection)&quot;
-  @delete=&quot;({ nodes, edges }) => api.delete('/items', { nodes, edges })&quot;
-/>`"
-      :script="`// Deleting nodes asks first, in a dialog; edges go right away
-const asking = ref(null)
-function beforeDelete({ nodes }) {
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MFlow
+    v-model:nodes=&quot;eventNodes&quot;
+    v-model:edges=&quot;eventEdges&quot;
+    :before-delete=&quot;beforeDelete&quot;
+    fit-view
+    class=&quot;h-[320px] rounded-xl border border-outline-variant&quot;
+    @node-drag-stop=&quot;({ nodes }) => logEvent(\`PATCH /positions  \${names(nodes)}\`)&quot;
+    @connect=&quot;(c) => logEvent(\`POST /links  \${c.source} → \${c.target}\`)&quot;
+    @reconnect=&quot;({ edge, connection }) => logEvent(\`PUT /links/\${edge.id}  \${connection.source} → \${connection.target}\`)&quot;
+    @delete=&quot;({ nodes, edges }) => logEvent(\`DELETE /items  \${[...nodes.map((n) => n.id), ...edges.map((e) => e.id)].join(', ')}\`)&quot;
+  />
+  <MConfirmDialog v-model=&quot;askOpen&quot; title=&quot;Delete node?&quot; :message=&quot;asking?.text ?? ''&quot; confirm-label=&quot;Delete&quot; danger @confirm=&quot;answer(true)&quot; />
+  <div class=&quot;rounded-lg bg-surface-container p-3 font-mono text-body-small text-on-surface-variant&quot;>
+    <p v-if=&quot;!events.length&quot;>Changes show here.</p>
+    <p v-for=&quot;(l, i) in events&quot; :key=&quot;i&quot;>{{ l }}</p>
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MConfirmDialog } from '@m3ui-vue/m3ui-vue'
+import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const eventNodes = ref<FlowNode[]>([
+  { id: 'cart', type: 'input', position: { x: 0, y: 60 }, data: { label: 'Cart', icon: 'shopping_cart' } },
+  { id: 'checkout', position: { x: 260, y: 0 }, data: { label: 'Checkout', icon: 'payments' } },
+  { id: 'invoice', type: 'output', position: { x: 520, y: 60 }, data: { label: 'Invoice', icon: 'receipt' } },
+  { id: 'refund', type: 'output', position: { x: 260, y: 140 }, data: { label: 'Refund', icon: 'undo' } },
+])
+const eventEdges = ref<FlowEdge[]>([
+  { id: 'x1', source: 'cart', target: 'checkout' },
+  { id: 'x2', source: 'checkout', target: 'invoice' },
+])
+const events = ref<string[]>([])
+const logEvent = (line: string) => (events.value = [line, ...events.value].slice(0, 6))
+const names = (ns: FlowNode[]) => ns.map((n) => n.data.label).join(', ')
+// Deleting nodes asks first, in a dialog (edges go right away)
+const asking = ref<{ text: string; answer: (yes: boolean) => void } | null>(null)
+const askOpen = computed({ get: () => !!asking.value, set: (v) => { if (!v) answer(false) } })
+function beforeDelete({ nodes }: { nodes: FlowNode[] }) {
   if (!nodes.length) return true
-  return new Promise((resolve) => (asking.value = { resolve }))
+  return new Promise<boolean>((resolve) => (asking.value = { text: \`Delete \${names(nodes)} and its connections?\`, answer: resolve }))
 }
-// <MConfirmDialog :model-value=&quot;!!asking&quot; @confirm=&quot;asking.resolve(true); asking = null&quot; ... />`"
+function answer(yes: boolean) {
+  asking.value?.answer(yes)
+  asking.value = null
+}`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <MFlow

@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const backup = ref(true)
 const backupCell = ref(false)
@@ -42,22 +43,24 @@ const checkboxSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCheckbox</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A checkbox with checked, indeterminate, and disabled states, and 4 semantic color options.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCheckbox</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A checkbox with checked, indeterminate, and disabled states, and 4 semantic color options.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Checkbox"
       description="Standard, indeterminate, and disabled states."
-      :code="`<template>
-  <MCheckbox v-model=&quot;val&quot; label=&quot;Accept terms&quot; />
-  <MCheckbox :model-value=&quot;true&quot; :indeterminate=&quot;true&quot; label=&quot;Indeterminate&quot; />
-  <MCheckbox :model-value=&quot;false&quot; :disabled=&quot;true&quot; label=&quot;Disabled&quot; />
-</template>`"
-      :script="`import { MCheckbox } from '@m3ui-vue/m3ui-vue'
+      :code="`<MCheckbox v-model=&quot;val&quot; label=&quot;Accept terms&quot; />
+<MCheckbox v-model=&quot;indeterminate&quot; :indeterminate=&quot;true&quot; label=&quot;Indeterminate&quot; />
+<MCheckbox :model-value=&quot;false&quot; :disabled=&quot;true&quot; label=&quot;Disabled&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MCheckbox } from '@m3ui-vue/m3ui-vue'
 
-const val = ref(false)`"
+const val = ref(false)
+const indeterminate = ref(true)`"
     >
       <MCheckbox v-model="checked" label="Accept terms" />
       <MCheckbox v-model="indeterminate" :indeterminate="true" label="Indeterminate" />
@@ -85,8 +88,8 @@ const val = ref(false)`"
     <ComponentDemo
       title="Custom label content"
       description="The default slot overrides label with any markup — e.g. linking out to terms of service."
-      :code="`<MCheckbox v-model=&quot;accepted&quot;>
-  I agree to the <a href=&quot;#&quot;>Terms of Service</a>
+      :code="`<MCheckbox :model-value=&quot;true&quot;>
+  I agree to the <a href=&quot;#&quot; class=&quot;text-primary underline&quot; @click.prevent>Terms of Service</a>
 </MCheckbox>`"
     >
       <MCheckbox :model-value="true">
@@ -97,10 +100,17 @@ const val = ref(false)`"
     <ComponentDemo
       title="Rounded strokes"
       description="strokeCap round draws the checkmark with round ends and joins, as Compose's CheckboxRoundedStrokesSample. The check traces in when ticked and slides flat into the indeterminate dash, as Compose draws it. outlineWidth and checkmarkWidth set the box outline's and the checkmark's widths (Compose's outlineStroke and checkmarkStroke), here 1px and 3px."
-      :code="`<MCheckbox v-model=&quot;checked&quot; stroke-cap=&quot;round&quot; label=&quot;Rounded&quot; />
-<MCheckbox v-model=&quot;checked&quot; indeterminate stroke-cap=&quot;round&quot; label=&quot;Indeterminate&quot; />
-<MCheckbox v-model=&quot;checked&quot; :outline-width=&quot;1&quot; label=&quot;Thin outline&quot; />
-<MCheckbox v-model=&quot;checked&quot; :outline-width=&quot;3&quot; :checkmark-width=&quot;3&quot; label=&quot;Thick outline&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <MCheckbox v-model=&quot;rounded&quot; stroke-cap=&quot;round&quot; label=&quot;Rounded&quot; />
+  <MCheckbox v-model=&quot;roundedInd&quot; :indeterminate=&quot;roundedInd&quot; stroke-cap=&quot;round&quot; label=&quot;Rounded indeterminate&quot; />
+  <MCheckbox v-model=&quot;rounded&quot; :outline-width=&quot;1&quot; label=&quot;Thin outline&quot; />
+  <MCheckbox v-model=&quot;rounded&quot; :outline-width=&quot;3&quot; :checkmark-width=&quot;3&quot; label=&quot;Thick outline&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCheckbox } from '@m3ui-vue/m3ui-vue'
+
+const rounded = ref(true)
+const roundedInd = ref(true)`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <MCheckbox v-model="rounded" stroke-cap="round" label="Rounded" />
@@ -113,7 +123,15 @@ const val = ref(false)`"
     <ComponentDemo
       title="With description"
       description="description adds a line of supporting text under the label, like a two-line list item; it's linked to the checkbox so screen readers read it too."
-      :code="`<MCheckbox v-model=&quot;backup&quot; label=&quot;Back up photos&quot; description=&quot;Over Wi-Fi only, while charging&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-2&quot;>
+  <MCheckbox v-model=&quot;backup&quot; label=&quot;Back up photos&quot; description=&quot;Over Wi-Fi only, while charging&quot; />
+  <MCheckbox v-model=&quot;backupCell&quot; label=&quot;Use mobile data&quot; description=&quot;May cost extra with your carrier&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCheckbox } from '@m3ui-vue/m3ui-vue'
+
+const backup = ref(true)
+const backupCell = ref(false)`"
     >
       <div class="flex flex-col gap-2">
         <MCheckbox v-model="backup" label="Back up photos" description="Over Wi-Fi only, while charging" />

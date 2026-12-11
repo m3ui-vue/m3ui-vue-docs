@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const overlayProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', default: 'true', description: 'Controls visibility (v-model)' },
@@ -28,30 +29,33 @@ const confirmOpen = ref(false)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MOverlay</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Full-screen overlay with scrim and teleport to body. A generic low-level building block — content is entirely
-      up to you via the default slot.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MOverlay</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Full-screen overlay with scrim and teleport to body. A generic low-level building block — content is entirely
+        up to you via the default slot.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Overlay"
       description="Full-screen overlay with scrim and teleport to body."
       :code="`<template>
-  <MButton @click=&quot;show = true&quot;>Show Overlay</MButton>
-  <MOverlay v-model=&quot;show&quot;>
+  <MButton @click=&quot;showOverlay = true&quot;>Show Overlay</MButton>
+  <MOverlay v-model=&quot;showOverlay&quot;>
     <MCenter class=&quot;h-full&quot;>
       <MCard class=&quot;p-6&quot;>
-        <MText variant=&quot;title-medium&quot;>Overlay content</MText>
-        <MButton class=&quot;mt-4&quot; @click=&quot;show = false&quot;>Close</MButton>
+        <MText variant=&quot;title-medium&quot; weight=&quot;medium&quot;>Overlay Content</MText>
+        <MSubtitle size=&quot;medium&quot; class=&quot;mt-1&quot;>Click the scrim or button to close.</MSubtitle>
+        <MButton class=&quot;mt-4&quot; @click=&quot;showOverlay = false&quot;>Close</MButton>
       </MCard>
     </MCenter>
   </MOverlay>
 </template>`"
       :script="`import { ref } from 'vue'
-import { MOverlay, MButton, MCenter, MCard, MText } from '@m3ui-vue/m3ui-vue'
+import { MOverlay, MButton, MCenter, MCard, MText, MSubtitle } from '@m3ui-vue/m3ui-vue'
 
-const show = ref(false)`"
+const showOverlay = ref(false)`"
     >
       <MButton @click="showOverlay = true">Show Overlay</MButton>
       <MOverlay v-model="showOverlay">
@@ -68,29 +72,40 @@ const show = ref(false)`"
     <ComponentDemo
       title="Full-screen viewer"
       description="Without a scrim, your classes paint and lay out the content layer (they go on it, over the scrim, not on the teleported wrapper), so it becomes a photo or story viewer. closeOnEscape and lockScroll do what a modal needs; Escape goes to whatever opened last, so with the dialog open it closes the dialog first. transition plays your own enter/leave."
-      :code="`<MOverlay
-  v-model=&quot;open&quot;
+      :code="`<MButton icon=&quot;photo&quot; @click=&quot;viewerOpen = true&quot;>Open photo</MButton>
+<MOverlay
+  v-model=&quot;viewerOpen&quot;
   :scrim=&quot;false&quot;
   close-on-escape
   lock-scroll
-  transition=&quot;viewer&quot;
+  transition=&quot;docs-viewer&quot;
   class=&quot;flex flex-col bg-black text-white&quot;
   role=&quot;dialog&quot;
   aria-label=&quot;Photo&quot;
 >
   <header class=&quot;flex justify-end gap-1 p-2&quot;>
-    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; color=&quot;#fff&quot; @click=&quot;confirm = true&quot; />
-    <MIconButton icon=&quot;close&quot; label=&quot;Close&quot; color=&quot;#fff&quot; @click=&quot;open = false&quot; />
+    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; color=&quot;#fff&quot; @click=&quot;confirmOpen = true&quot; />
+    <MIconButton icon=&quot;close&quot; label=&quot;Close&quot; color=&quot;#fff&quot; @click=&quot;viewerOpen = false&quot; />
   </header>
-  ...
+  <div class=&quot;flex min-h-0 flex-1 items-center justify-center p-6&quot;>
+    <div class=&quot;flex aspect-[4/3] w-full max-w-2xl items-center justify-center rounded-2xl bg-linear-to-br from-amber-300 via-rose-400 to-indigo-700&quot;>
+      <MIcon name=&quot;landscape&quot; :size=&quot;96&quot; class=&quot;text-white/80&quot; />
+    </div>
+  </div>
+  <p class=&quot;pb-6 text-center text-body-medium text-white/70&quot;>Press Escape: with the dialog open it closes the dialog, then the viewer.</p>
 </MOverlay>
-<MDialog v-model=&quot;confirm&quot; title=&quot;Delete photo?&quot;>...</MDialog>
+<MDialog v-model=&quot;confirmOpen&quot; title=&quot;Delete photo?&quot;>
+  It will be gone from all your albums.
+  <template #actions>
+    <MButton variant=&quot;text&quot; @click=&quot;confirmOpen = false&quot;>Cancel</MButton>
+    <MButton @click=&quot;confirmOpen = false; viewerOpen = false&quot;>Delete</MButton>
+  </template>
+</MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MOverlay, MButton, MIconButton, MIcon, MDialog } from '@m3ui-vue/m3ui-vue'
 
-<style>
-/* Unscoped: the overlay is teleported out of this component */
-.viewer-enter-active, .viewer-leave-active { transition: opacity 200ms, transform 250ms cubic-bezier(0.2, 0, 0, 1); }
-.viewer-enter-from, .viewer-leave-to { opacity: 0; transform: scale(0.96); }
-</style>`"
+const viewerOpen = ref(false)
+const confirmOpen = ref(false)`"
     >
       <MButton icon="photo" @click="viewerOpen = true">Open photo</MButton>
       <MOverlay

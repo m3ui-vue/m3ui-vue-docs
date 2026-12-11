@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const copyButtonProps: PropDef[] = [
   { name: 'value', type: 'string', description: 'Text copied to the clipboard on click' },
@@ -31,19 +32,29 @@ function onCopyButtonCopied(value: string) { copyButtonLog.value = `@copied: "${
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCopyButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Wraps MIconButton and swaps to a checkmark for resetDelay ms after a successful copy.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCopyButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Wraps MIconButton and swaps to a checkmark for resetDelay ms after a successful copy.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Copy to clipboard"
       description="Emits copied with the copied value, or error if the browser refuses the clipboard write."
-      :code="`<MCopyButton value=&quot;npm install @m3ui-vue/m3ui-vue&quot; label=&quot;Copy install command&quot; />
-<MCopyButton value=&quot;npm install @m3ui-vue/m3ui-vue&quot; variant=&quot;tonal&quot; @copied=&quot;onCopied&quot; />`"
-      :script="`function onCopied(value: string) {
-  toast.success('Copied: ' + value)
-}`"
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <div class=&quot;flex items-center gap-2 rounded-lg bg-surface-container-high px-3 py-2&quot;>
+    <code class=&quot;text-body-medium text-on-surface-variant&quot;>npm install @m3ui-vue/m3ui-vue</code>
+    <MCopyButton value=&quot;npm install @m3ui-vue/m3ui-vue&quot; label=&quot;Copy install command&quot; />
+  </div>
+  <MCopyButton value=&quot;npm install @m3ui-vue/m3ui-vue&quot; variant=&quot;tonal&quot; @copied=&quot;onCopyButtonCopied&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ copyButtonLog }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCopyButton } from '@m3ui-vue/m3ui-vue'
+
+const copyButtonLog = ref('')
+function onCopyButtonCopied(value: string) { copyButtonLog.value = \`@copied: &quot;\${value}&quot;\` }`"
     >
       <div class="flex items-center gap-4">
         <div class="flex items-center gap-2 rounded-lg bg-surface-container-high px-3 py-2">

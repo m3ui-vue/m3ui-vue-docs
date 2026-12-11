@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const messages = Array.from({ length: 30 }, (_, i) => ({
   from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
@@ -62,22 +63,43 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-scrollbar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's scrollbar on any element that scrolls: your own list, a sidebar, a code block. The thin
-      indicator shows where you are while you scroll and fades out after; the interactive one is thicker and
-      you can drag it. It's the same scrollbar as MScrollable's
-      <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop, for when the
-      scroll container is already yours. Wheel, touch and keyboard scrolling stay the browser's.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-scrollbar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's scrollbar on any element that scrolls: your own list, a sidebar, a code block. The thin
+        indicator shows where you are while you scroll and fades out after; the interactive one is thicker and
+        you can drag it. It's the same scrollbar as MScrollable's
+        <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop, for when the
+        scroll container is already yours. Wheel, touch and keyboard scrolling stay the browser's.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Indicator"
       description="Put it on the element that scrolls. Scroll the list: the 4px indicator appears and fades out 400ms after you stop."
-      :code="`<ul v-scrollbar class=&quot;h-72 overflow-y-auto&quot;>…</ul>`"
+      :code="`<ul v-scrollbar=&quot;{ fade }&quot; class=&quot;h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+  <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;flex items-center gap-4 px-4 py-3&quot;>
+    <MIcon name=&quot;account_circle&quot; class=&quot;text-on-surface-variant&quot; />
+    <div class=&quot;min-w-0&quot;>
+      <p class=&quot;text-body-large&quot;>{{ m.from }}</p>
+      <p class=&quot;truncate text-body-medium text-on-surface-variant&quot;>{{ m.text }}</p>
+    </div>
+  </li>
+</ul>
+<label class=&quot;mt-3 flex items-center gap-3 text-body-medium&quot;>
+  <MSwitch v-model=&quot;fade&quot; />
+  fade
+</label>`"
       :script="`// With createM3UI() installed, v-scrollbar is already registered.
 // Without the plugin, import it: a vScrollbar variable becomes v-scrollbar in the template.
-import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
+import { ref } from 'vue'
+import { MIcon, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))
+const fade = ref(true)`"
     >
       <ul v-scrollbar="{ fade }" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
         <li v-for="(m, i) in messages" :key="i" class="flex items-center gap-4 px-4 py-3">
@@ -97,7 +119,15 @@ import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Interactive"
       description="'interactive' gives the 8px scrollbar: drag its thumb, or press the track to jump there and keep dragging. A mouse over it wakes it and keeps it visible. When it has faded out, touches go to the content."
-      :code="`<ul v-scrollbar=&quot;'interactive'&quot; class=&quot;h-72 overflow-y-auto&quot;>…</ul>`"
+      :code="`<ul v-scrollbar=&quot;'interactive'&quot; class=&quot;h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+  <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;px-4 py-3 text-body-large&quot;>{{ i + 1 }}. {{ m.text }}</li>
+</ul>`"
+      :script="`import { vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))`"
     >
       <ul v-scrollbar="'interactive'" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
         <li v-for="(m, i) in messages" :key="i" class="px-4 py-3 text-body-large">{{ i + 1 }}. {{ m.text }}</li>
@@ -107,7 +137,18 @@ import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Horizontal"
       description="It follows the axes the element scrolls on: here only overflow-x. In a right-to-left page it mirrors (a vertical one sits on the left)."
-      :code="`<div v-scrollbar=&quot;'interactive'&quot; class=&quot;flex gap-3 overflow-x-auto pb-4&quot;>…</div>`"
+      :code="`<div v-scrollbar=&quot;'interactive'&quot; class=&quot;flex w-full max-w-xl gap-3 overflow-x-auto overflow-y-hidden pb-4&quot;>
+  <div
+    v-for=&quot;i in photos&quot;
+    :key=&quot;i&quot;
+    class=&quot;flex h-28 w-40 shrink-0 items-center justify-center rounded-lg bg-secondary-container text-title-medium text-on-secondary-container&quot;
+  >
+    {{ i + 1 }}
+  </div>
+</div>`"
+      :script="`import { vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const photos = Array.from({ length: 16 }, (_, i) => i)`"
     >
       <div v-scrollbar="'interactive'" class="flex w-full max-w-xl gap-3 overflow-x-auto overflow-y-hidden pb-4">
         <div
@@ -123,8 +164,16 @@ import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Your own look"
       description="Thickness, insets and colors are options. The thumb color keeps M3's opacities on top."
-      :code="`<pre v-scrollbar=&quot;{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }&quot;
-     class=&quot;h-48 overflow-auto&quot;>…</pre>`"
+      :code="`<pre
+  v-scrollbar=&quot;{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }&quot;
+  class=&quot;h-48 w-full max-w-md overflow-auto rounded-xl bg-surface-container p-4 font-mono text-body-small&quot;
+>{{ messages.map((m, i) => \`\${String(i + 1).padStart(2, '0')}  \${m.from.padEnd(10)} \${m.text} — a long line that also scrolls sideways\`).join('\\n') }}</pre>`"
+      :script="`import { vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))`"
     >
       <pre
         v-scrollbar="{ thickness: 6, thumbColor: 'var(--color-primary)', trackColor: 'var(--color-surface-container-highest)', fade: false }"
@@ -135,20 +184,29 @@ import { vScrollbar } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Per-state colors and thumb interactions"
       description="colors gives each thumb state its own color, used as given (Compose's InteractiveScrollbarColors); onThumbInteraction reports the thumb's hover, press and drag (its thumbInteractionSource). Hover, press and drag the thumb."
-      :code="`<ul
-  v-scrollbar=&quot;{
-    mode: 'interactive',
-    colors: {
-      thumbColor: 'var(--color-secondary)',
-      hoveredThumbColor: 'var(--color-primary)',
-      pressedThumbColor: 'var(--color-tertiary)',
-      draggedThumbColor: 'var(--color-tertiary)',
-    },
-    onThumbInteraction: (i) => (last = i.type),
-  }&quot;
-  class=&quot;h-72 overflow-y-auto&quot;
->…</ul>`"
-      :script="`const last = ref('')`"
+      :code="`<p class=&quot;mb-2 text-label-large text-on-surface-variant&quot;>Last interaction: {{ last || '—' }}</p>
+<ul v-scrollbar=&quot;options&quot; class=&quot;h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+  <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;px-4 py-3 text-body-large&quot;>{{ i + 1 }}. {{ m.text }}</li>
+</ul>`"
+      :script="`import { ref } from 'vue'
+import { vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))
+const last = ref('')
+// One object, so a re-render doesn't hand the directive new options for nothing
+const options = {
+  mode: 'interactive' as const,
+  colors: {
+    thumbColor: 'var(--color-secondary)',
+    hoveredThumbColor: 'var(--color-primary)',
+    pressedThumbColor: 'var(--color-tertiary)',
+    draggedThumbColor: 'var(--color-tertiary)',
+  },
+  onThumbInteraction: (i: { type: string }) => (last.value = i.type),
+}`"
     >
       <p class="mb-2 text-label-large text-on-surface-variant">Last interaction: {{ lastInteraction || '—' }}</p>
       <ul v-scrollbar="stateColorsOptions" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">

@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const hour = ref(12)
 const minute = ref(30)
@@ -50,25 +51,31 @@ const scrollFieldSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MScrollField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3 Expressive's scroll field: an endless wheel where the centered item is the selected one, shown
-      larger and bolder. Drag it, flick it, use the mouse wheel or the arrow keys, or click an item to bring it to
-      the center (Home and End jump to the first and last). It wraps around after the last item, so 59 is followed
-      by 00. It holds a count of items (v-model is the index), a list of options, or a numeric range with decimals.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MScrollField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3 Expressive's scroll field: an endless wheel where the centered item is the selected one, shown
+        larger and bolder. Drag it, flick it, use the mouse wheel or the arrow keys, or click an item to bring it to
+        the center (Home and End jump to the first and last). It wraps around after the last item, so 59 is followed
+        by 00. It holds a count of items (v-model is the index), a list of options, or a numeric range with decimals.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Time"
       description="Two fields side by side for hours and minutes."
-      :code="`<template>
+      :code="`<div class=&quot;flex flex-col items-center gap-3&quot;>
   <div class=&quot;flex items-center gap-2 rounded-[28px] bg-surface-container-highest p-3&quot;>
     <MScrollField v-model=&quot;hour&quot; :count=&quot;24&quot; :height=&quot;120&quot; label=&quot;Hour&quot; />
-    <span class=&quot;text-display-large text-on-surface-variant&quot; aria-hidden=&quot;true&quot;>:</span>
+    <span class=&quot;-mt-1 text-display-large text-on-surface-variant&quot; aria-hidden=&quot;true&quot;>:</span>
     <MScrollField v-model=&quot;minute&quot; :count=&quot;60&quot; :height=&quot;120&quot; label=&quot;Minute&quot; />
   </div>
-</template>`"
-      :script="`const hour = ref(12)
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ String(hour).padStart(2, '0') }}:{{ String(minute).padStart(2, '0') }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const hour = ref(12)
 const minute = ref(30)`"
     >
       <div class="flex flex-col items-center gap-3">
@@ -84,7 +91,11 @@ const minute = ref(30)`"
     <ComponentDemo
       title="Overshoot selection"
       description="With overshoot, the number that lands in the middle grows a little past its selected size and settles back, as Compose's ScrollField with overshootSelectionAnimationSpec."
-      :code="`<MScrollField v-model=&quot;value&quot; :count=&quot;100&quot; overshoot label=&quot;Value&quot; />`"
+      :code="`<MScrollField v-model=&quot;bounce&quot; :count=&quot;100&quot; overshoot label=&quot;Value&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const bounce = ref(7)`"
     >
       <MScrollField v-model="bounce" :count="100" overshoot label="Value" />
     </ComponentDemo>
@@ -92,8 +103,16 @@ const minute = ref(30)`"
     <ComponentDemo
       title="Numeric Range"
       description="With min and max, v-model is the number itself, not an index. Say the range in label, since the wheel never ends."
-      :code="`<MScrollField v-model=&quot;year&quot; :min=&quot;2000&quot; :max=&quot;2050&quot; label=&quot;Year, from 2000 to 2050&quot; />`"
-      :script="`const year = ref(2026)`"
+      :code="`<div class=&quot;flex flex-col items-center gap-3&quot;>
+  <div class=&quot;rounded-[28px] bg-surface-container-highest p-3&quot;>
+    <MScrollField v-model=&quot;year&quot; :min=&quot;2000&quot; :max=&quot;2050&quot; label=&quot;Year, from 2000 to 2050&quot; />
+  </div>
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ year }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const year = ref(2026)`"
     >
       <div class="flex flex-col items-center gap-3">
         <div class="rounded-[28px] bg-surface-container-highest p-3">
@@ -106,13 +125,17 @@ const minute = ref(30)`"
     <ComponentDemo
       title="Amount and Unit"
       description="Compose's units sample: a decimal amount (step 0.1, shown in the app's locale) beside a wheel of options. items takes strings, numbers or { value, label } and v-model gets the value; wrap=false stops a short list at its ends instead of repeating it."
-      :code="`<template>
+      :code="`<div class=&quot;flex flex-col items-center gap-3&quot;>
   <div class=&quot;flex items-center gap-2 rounded-[28px] bg-surface-container-highest p-3&quot;>
     <MScrollField v-model=&quot;amount&quot; :min=&quot;0.1&quot; :max=&quot;10&quot; :step=&quot;0.1&quot; label=&quot;Amount&quot; class=&quot;w-[120px]&quot; />
     <MScrollField v-model=&quot;unit&quot; :items=&quot;['L', 'oz']&quot; :wrap=&quot;false&quot; label=&quot;Unit&quot; class=&quot;w-[120px]&quot; />
   </div>
-</template>`"
-      :script="`const amount = ref(2.7)
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ amount }} {{ unit }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const amount = ref(2.7)
 const unit = ref('L')`"
     >
       <div class="flex flex-col items-center gap-3">
@@ -127,8 +150,13 @@ const unit = ref('L')`"
     <ComponentDemo
       title="Suffix"
       description="A fixed unit after the wheel, announced with the value (&quot;70 kg&quot;)."
-      :code="`<MScrollField v-model=&quot;weight&quot; :min=&quot;30&quot; :max=&quot;200&quot; suffix=&quot;kg&quot; label=&quot;Weight&quot; />`"
-      :script="`const weight = ref(70)`"
+      :code="`<div class=&quot;rounded-[28px] bg-surface-container-highest p-3&quot;>
+  <MScrollField v-model=&quot;weight&quot; :min=&quot;30&quot; :max=&quot;200&quot; suffix=&quot;kg&quot; label=&quot;Weight&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const weight = ref(70)`"
     >
       <div class="rounded-[28px] bg-surface-container-highest p-3">
         <MScrollField v-model="weight" :min="30" :max="200" suffix="kg" label="Weight" />

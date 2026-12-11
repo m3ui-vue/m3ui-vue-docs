@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const stepperProps: PropDef[] = [
   { name: 'modelValue', type: 'number', description: 'Active step index (0-based), v-model' },
@@ -59,16 +60,27 @@ const verticalSteps = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MStepper</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A multi-step wizard, horizontal or vertical, with icons, descriptions, and optional/error states.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MStepper</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A multi-step wizard, horizontal or vertical, with icons, descriptions, and optional/error states.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Horizontal Stepper"
       description="Multi-step wizard with icons and descriptions."
-      :code="`<MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; :linear=&quot;false&quot; />`"
-      :script="`const step = ref(1)
+      :code="`<div class=&quot;w-full&quot;>
+  <MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; :linear=&quot;false&quot; />
+  <div class=&quot;mt-4 flex justify-center gap-3&quot;>
+    <MButton variant=&quot;outlined&quot; :disabled=&quot;step === 0&quot; @click=&quot;step--&quot;>Back</MButton>
+    <MButton :disabled=&quot;step === steps.length - 1&quot; @click=&quot;step++&quot;>Next</MButton>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MStepper, MButton } from '@m3ui-vue/m3ui-vue'
+
+const step = ref(1)
 const steps = [
   { label: 'Account', description: 'Create your account', icon: 'person' },
   { label: 'Profile', description: 'Set up your profile', icon: 'badge' },
@@ -88,12 +100,18 @@ const steps = [
     <ComponentDemo
       title="Error and Optional Steps"
       description="A step with error: true shows in the error color with a warning icon; optional: true adds an 'Optional' hint below the label."
-      :code="`<MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; :linear=&quot;false&quot; />`"
-      :script="`const steps = [
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; :linear=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MStepper } from '@m3ui-vue/m3ui-vue'
+
+const steps = [
   { label: 'Cart', icon: 'shopping_cart' },
   { label: 'Payment', icon: 'credit_card', error: true },
   { label: 'Confirm', icon: 'check_circle', optional: true },
-]`"
+]
+const step = ref(1)`"
     >
       <div class="w-full max-w-md">
         <MStepper v-model="errorStepVal" :steps="errorSteps" :linear="false" />
@@ -103,9 +121,19 @@ const steps = [
     <ComponentDemo
       title="Vertical Stepper"
       description="Vertical layout for longer step descriptions."
-      :code="`<template>
-  <MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; direction=&quot;vertical&quot; />
-</template>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; direction=&quot;vertical&quot; :linear=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MStepper } from '@m3ui-vue/m3ui-vue'
+
+const step = ref(1)
+const steps = [
+  { label: 'Account', description: 'Create your account', icon: 'person' },
+  { label: 'Profile', description: 'Set up your profile', icon: 'badge' },
+  { label: 'Settings', description: 'Configure preferences', icon: 'settings' },
+  { label: 'Done', description: 'All set!', icon: 'check_circle' },
+]`"
     >
       <div class="w-full max-w-md">
         <MStepper v-model="stepperVal" :steps="steps" direction="vertical" :linear="false" />
@@ -115,14 +143,34 @@ const steps = [
     <ComponentDemo
       title="Vertical with Step Content"
       description="Use the dynamic #step-{i} slot to render custom content (e.g. a form) below the active step only, in vertical direction."
-      :code="`<MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; direction=&quot;vertical&quot;>
-  <template #step-0>
-    <MButton size=&quot;xs&quot; @click=&quot;step = 1&quot;>Continue</MButton>
-  </template>
-  <template #step-1>
-    <MButton size=&quot;xs&quot; @click=&quot;step = 2&quot;>Continue</MButton>
-  </template>
-</MStepper>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MStepper v-model=&quot;step&quot; :steps=&quot;steps&quot; direction=&quot;vertical&quot;>
+    <template #step-0>
+      <MButton size=&quot;xs&quot; @click=&quot;step = 1&quot;>Continue</MButton>
+    </template>
+    <template #step-1>
+      <div class=&quot;flex gap-2&quot;>
+        <MButton size=&quot;xs&quot; variant=&quot;outlined&quot; @click=&quot;step = 0&quot;>Back</MButton>
+        <MButton size=&quot;xs&quot; @click=&quot;step = 2&quot;>Continue</MButton>
+      </div>
+    </template>
+    <template #step-2>
+      <div class=&quot;flex gap-2&quot;>
+        <MButton size=&quot;xs&quot; variant=&quot;outlined&quot; @click=&quot;step = 1&quot;>Back</MButton>
+        <MButton size=&quot;xs&quot; color=&quot;primary&quot;>Place order</MButton>
+      </div>
+    </template>
+  </MStepper>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MStepper, MButton } from '@m3ui-vue/m3ui-vue'
+
+const step = ref(0)
+const steps = [
+  { label: 'Shipping address', description: 'Where should we send it?' },
+  { label: 'Payment method', description: 'How would you like to pay?' },
+  { label: 'Review', description: 'Confirm your order' },
+]`"
     >
       <div class="w-full max-w-md">
         <MStepper v-model="verticalVal" :steps="verticalSteps" direction="vertical">

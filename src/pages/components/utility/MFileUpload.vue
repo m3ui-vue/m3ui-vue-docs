@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Upload with progress demo
 const uploadFiles = ref<UploadFile[]>([])
@@ -83,17 +84,22 @@ const fileUploadTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFileUpload</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A drag-and-drop file upload zone with image previews, per-file size formatting, and progress/status display. It only selects files: uploading them is up to you, and each entry's status and progress show how it's going.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFileUpload</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A drag-and-drop file upload zone with image previews, per-file size formatting, and progress/status display. It only selects files: uploading them is up to you, and each entry's status and progress show how it's going.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="File Upload"
       description="Drag-and-drop file upload zone with preview and progress tracking."
       :code="`<template>
-  <MFileUpload accept=&quot;image/*,.pdf&quot; :multiple=&quot;true&quot; @select=&quot;handleFiles&quot; />
+  <div class=&quot;mx-auto w-full max-w-lg&quot;>
+    <MFileUpload accept=&quot;image/*,.pdf&quot; :multiple=&quot;true&quot; />
+  </div>
 </template>`"
+      :script="`import { MFileUpload } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-lg">
         <MFileUpload accept="image/*,.pdf" :multiple="true" />
@@ -104,8 +110,11 @@ const fileUploadTypes: TypeDef[] = [
       title="Single File"
       description="Restrict to a single file upload — a new selection replaces the previous file."
       :code="`<template>
-  <MFileUpload accept=&quot;.pdf&quot; />
+  <div class=&quot;mx-auto w-full max-w-lg&quot;>
+    <MFileUpload accept=&quot;.pdf&quot; />
+  </div>
 </template>`"
+      :script="`import { MFileUpload } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-lg">
         <MFileUpload accept=".pdf" />
@@ -116,9 +125,12 @@ const fileUploadTypes: TypeDef[] = [
       title="Max Size & Disabled"
       description="maxSize (in bytes) filters out oversized files and is shown formatted in the drop zone text via maxSizePrefix. disabled greys out the whole zone."
       :code="`<template>
-  <MFileUpload :max-size=&quot;2 * 1024 * 1024&quot; />
-  <MFileUpload :disabled=&quot;true&quot; />
+  <div class=&quot;flex w-full flex-col gap-4&quot;>
+    <MFileUpload :max-size=&quot;2 * 1024 * 1024&quot; />
+    <MFileUpload :disabled=&quot;true&quot; />
+  </div>
 </template>`"
+      :script="`import { MFileUpload } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex w-full flex-col gap-4">
         <MFileUpload :max-size="2 * 1024 * 1024" />
@@ -129,32 +141,37 @@ const fileUploadTypes: TypeDef[] = [
     <ComponentDemo
       title="Upload with progress"
       description="Bind v-model to own the list, and use the #actions slot for your buttons. Setting status and progress on each entry drives its progress bar, spinner and check. Here the upload is simulated; in an app, set progress from your request's upload events."
-      :code="`<MFileUpload v-model=&quot;files&quot; accept=&quot;image/*,.pdf&quot; multiple>
-  <template #actions=&quot;{ files, clear }&quot;>
-    <MButton variant=&quot;text&quot; :disabled=&quot;uploading&quot; @click=&quot;clear&quot;>Clear</MButton>
-    <MButton icon=&quot;upload&quot; :disabled=&quot;!pendingCount || uploading&quot; @click=&quot;uploadAll(files)&quot;>
-      Upload {{ pendingCount || '' }}
-    </MButton>
-  </template>
-</MFileUpload>`"
-      :script="`import type { UploadFile } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;mx-auto w-full max-w-lg&quot;>
+  <MFileUpload v-model=&quot;uploadFiles&quot; accept=&quot;image/*,.pdf&quot; multiple>
+    <template #actions=&quot;{ files, clear }&quot;>
+      <MButton variant=&quot;text&quot; :disabled=&quot;uploading&quot; @click=&quot;clear&quot;>Clear</MButton>
+      <MButton icon=&quot;upload&quot; :disabled=&quot;!pendingCount || uploading&quot; @click=&quot;uploadAll(files)&quot;>
+        Upload {{ pendingCount || '' }}
+      </MButton>
+    </template>
+  </MFileUpload>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MFileUpload, MButton } from '@m3ui-vue/m3ui-vue'
+import type { UploadFile } from '@m3ui-vue/m3ui-vue'
 
-const files = ref<UploadFile[]>([])
-const pendingCount = computed(() => files.value.filter((f) => f.status === 'pending').length)
-const uploading = computed(() => files.value.some((f) => f.status === 'uploading'))
-
-function uploadAll(list: UploadFile[]) {
-  for (const entry of list.filter((f) => f.status === 'pending')) {
-    entry.status = 'uploading'
-    const body = new FormData()
-    body.append('file', entry.file)
-    axios
-      .post('/api/upload', body, {
-        onUploadProgress: (e) => (entry.progress = Math.round((e.loaded / (e.total ?? 1)) * 100)),
-      })
-      .then(() => (entry.status = 'done'))
-      .catch(() => (entry.status = 'error'))
-  }
+// Upload with progress demo
+const uploadFiles = ref<UploadFile[]>([])
+const pendingCount = computed(() => uploadFiles.value.filter((f) => f.status === 'pending').length)
+const uploading = computed(() => uploadFiles.value.some((f) => f.status === 'uploading'))
+function fakeUpload(entry: UploadFile) {
+  entry.status = 'uploading'
+  entry.progress = 0
+  const timer = setInterval(() => {
+    entry.progress = Math.min(100, entry.progress + 8 + Math.random() * 18)
+    if (entry.progress >= 100) {
+      clearInterval(timer)
+      entry.status = 'done'
+    }
+  }, 180)
+}
+function uploadAll(files: UploadFile[]) {
+  files.filter((f) => f.status === 'pending').forEach(fakeUpload)
 }`"
     >
       <div class="mx-auto w-full max-w-lg">
@@ -172,9 +189,15 @@ function uploadAll(list: UploadFile[]) {
     <ComponentDemo
       title="Clear from a template ref"
       description="Without v-model, the component keeps the list itself and exposes clear() through a template ref, for example to reset the field after a form is submitted."
-      :code="`<MFileUpload ref=&quot;upload&quot; multiple />
-<MButton variant=&quot;outlined&quot; icon=&quot;delete_sweep&quot; @click=&quot;upload.clear()&quot;>Clear list</MButton>`"
-      :script="`const upload = ref()`"
+      :code="`<div class=&quot;mx-auto flex w-full max-w-lg flex-col gap-3&quot;>
+  <MFileUpload ref=&quot;refUpload&quot; multiple />
+  <MButton variant=&quot;outlined&quot; icon=&quot;delete_sweep&quot; class=&quot;self-start&quot; @click=&quot;refUpload?.clear()&quot;>Clear list</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFileUpload, MButton } from '@m3ui-vue/m3ui-vue'
+
+// Template ref demo
+const refUpload = ref<InstanceType<typeof MFileUpload> | null>(null)`"
     >
       <div class="mx-auto flex w-full max-w-lg flex-col gap-3">
         <MFileUpload ref="refUpload" multiple />

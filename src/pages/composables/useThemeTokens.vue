@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const names = ['primary', 'tertiary', 'secondary-container', 'outline-variant', 'on-surface-variant'] as const
 const settled = useThemeTokens(names)
@@ -77,29 +78,86 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useThemeTokens</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The theme's colors as plain strings, for what can't read CSS variables: your own canvas, a map layer's paint,
-      chart colors you compute in code. They stay current across light/dark, palette, contrast and generated (seed) palette changes, read
-      once the theme switch's color transition settles.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useThemeTokens</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The theme's colors as plain strings, for what can't read CSS variables: your own canvas, a map layer's paint,
+        chart colors you compute in code. They stay current across light/dark, palette, contrast and generated (seed) palette changes, read
+        once the theme switch's color transition settles.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Canvas chart"
       description="The bars and grid are drawn on a canvas with the token values, and redrawn when they change: switch the theme or the palette in the top bar. With live on, the canvas fades along with the page; off, it jumps to the new colors once the fade ends."
-      :code="`<canvas ref=&quot;canvas&quot; class=&quot;h-56 w-full&quot; />`"
-      :script="`import { onMounted, ref, watch } from 'vue'
-import { useThemeTokens } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <label class=&quot;flex items-center gap-3 text-body-medium&quot;>
+    <MSwitch v-model=&quot;followFade&quot; />
+    live (follow the theme switch's fade)
+  </label>
+  <div class=&quot;flex w-full flex-col gap-4 md:flex-row&quot;>
+    <canvas ref=&quot;canvas&quot; class=&quot;h-56 min-w-0 flex-1&quot; aria-label=&quot;Sales by weekday&quot; role=&quot;img&quot; />
+    <ul class=&quot;flex shrink-0 flex-col gap-2 text-body-small md:w-56&quot;>
+      <li v-for=&quot;n in names&quot; :key=&quot;n&quot; class=&quot;flex items-center gap-2&quot;>
+        <span class=&quot;size-4 shrink-0 rounded-sm border border-outline-variant&quot; :style=&quot;{ background: colors[n] }&quot; />
+        <code class=&quot;min-w-0 flex-1 truncate text-on-surface-variant&quot;>{{ n }}</code>
+        <code class=&quot;text-on-surface&quot;>{{ colors[n] }}</code>
+      </li>
+    </ul>
+  </div>
+</div>`"
+      :script="`import { computed, onMounted, ref, watch } from 'vue'
+import { MSwitch, useThemeTokens } from '@m3ui-vue/m3ui-vue'
 
+const names = ['primary', 'tertiary', 'secondary-container', 'outline-variant', 'on-surface-variant'] as const
+const settled = useThemeTokens(names)
 // live: redraw every frame of the theme switch, fading with the page
-const colors = useThemeTokens(['primary', 'tertiary', 'outline-variant'] as const, { live: true })
+const live = useThemeTokens(names, { live: true })
+const followFade = ref(true)
+const colors = computed(() => (followFade.value ? live : settled).value)
+
 const canvas = ref<HTMLCanvasElement>()
+const values = [42, 68, 55, 90, 74, 61, 83]
 
 function draw() {
-  const ctx = canvas.value!.getContext('2d')!
-  ctx.fillStyle = colors.value.primary
-  // ...
+  const c = canvas.value
+  const ctx = c?.getContext('2d')
+  if (!c || !ctx) return
+  const dpr = window.devicePixelRatio || 1
+  const w = c.clientWidth
+  const h = c.clientHeight
+  c.width = w * dpr
+  c.height = h * dpr
+  ctx.scale(dpr, dpr)
+  ctx.clearRect(0, 0, w, h)
+  const t = colors.value
+  // Grid lines
+  ctx.strokeStyle = t['outline-variant']
+  ctx.lineWidth = 1
+  for (let i = 1; i <= 3; i++) {
+    const y = Math.round((h - 24) * (i / 4)) + 0.5
+    ctx.beginPath()
+    ctx.moveTo(0, y)
+    ctx.lineTo(w, y)
+    ctx.stroke()
+  }
+  // Bars, the best one in tertiary
+  const gap = 12
+  const bw = (w - gap * (values.length - 1)) / values.length
+  const max = Math.max(...values)
+  values.forEach((v, i) => {
+    const bh = ((h - 24) * v) / 100
+    ctx.fillStyle = v === max ? t.tertiary : i % 2 ? t['secondary-container'] : t.primary
+    ctx.beginPath()
+    ctx.roundRect(i * (bw + gap), h - 24 - bh, bw, bh, [8, 8, 0, 0])
+    ctx.fill()
+    ctx.fillStyle = t['on-surface-variant']
+    ctx.font = '12px system-ui, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.fillText(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]!, i * (bw + gap) + bw / 2, h - 6)
+  })
 }
+
 onMounted(draw)
 watch(colors, draw)`"
     >

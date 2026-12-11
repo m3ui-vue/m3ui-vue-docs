@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const positionProps: PropDef[] = [
   { name: 'placement', type: "'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", description: 'Preset corner/edge placement' },
@@ -21,29 +22,34 @@ const positionProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAbsolute</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Declarative absolute positioning without Tailwind classes. Supports manual offsets, placement shortcuts, and per-axis control. Pair it with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MRelative</code> as the positioning parent.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAbsolute</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Declarative absolute positioning without Tailwind classes. Supports manual offsets, placement shortcuts, and per-axis control. Pair it with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MRelative</code> as the positioning parent.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Manual Offsets"
       description="Use top, right, bottom, left props for precise positioning."
       :code="`<template>
-  <MRelative>
-    <MBox surface=&quot;container&quot; padding=&quot;lg&quot; rounded=&quot;lg&quot; class=&quot;h-40&quot;>
-      Base content
-    </MBox>
-    <MAbsolute :top=&quot;8&quot; :right=&quot;8&quot;>
-      <MBadge :count=&quot;3&quot;>
-        <MIconButton icon=&quot;notifications&quot; variant=&quot;tonal&quot; />
-      </MBadge>
-    </MAbsolute>
-    <MAbsolute :bottom=&quot;8&quot; :left=&quot;8&quot;>
-      <MChip tone=&quot;primary&quot;>Overlay chip</MChip>
-    </MAbsolute>
-  </MRelative>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MRelative>
+      <MBox surface=&quot;container&quot; padding=&quot;lg&quot; rounded=&quot;lg&quot; class=&quot;h-40&quot;>
+        <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot;>Base content area</MText>
+      </MBox>
+      <MAbsolute :top=&quot;8&quot; :right=&quot;8&quot;>
+        <MBadge :count=&quot;3&quot;>
+          <MIconButton icon=&quot;notifications&quot; variant=&quot;tonal&quot; label=&quot;Notifications&quot; />
+        </MBadge>
+      </MAbsolute>
+      <MAbsolute :bottom=&quot;12&quot; :left=&quot;12&quot;>
+        <MButton size=&quot;small&quot; variant=&quot;tonal&quot; label=&quot;Action&quot; />
+      </MAbsolute>
+    </MRelative>
+  </div>
 </template>`"
+      :script="`import { MAbsolute, MRelative, MBox, MText, MBadge, MIconButton, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MRelative>
@@ -66,13 +72,16 @@ const positionProps: PropDef[] = [
       title="Inset Overlay"
       description="Use inset to fill the entire parent."
       :code="`<template>
-  <MRelative>
-    <img src=&quot;...&quot; class=&quot;h-40 w-full rounded-lg object-cover&quot; />
-    <MAbsolute :inset=&quot;true&quot; class=&quot;flex items-end rounded-lg bg-gradient-to-t from-black/60 to-transparent p-4&quot;>
-      <MText variant=&quot;title-medium&quot; color=&quot;inherit&quot; class=&quot;text-white&quot;>Image title</MText>
-    </MAbsolute>
-  </MRelative>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MRelative>
+      <div class=&quot;h-40 w-full rounded-lg bg-linear-to-br from-primary to-tertiary&quot; />
+      <MAbsolute :inset=&quot;true&quot; class=&quot;flex items-end rounded-lg bg-linear-to-t from-black/60 to-transparent p-4&quot;>
+        <MText variant=&quot;title-medium&quot; class=&quot;text-white&quot;>Overlay Title</MText>
+      </MAbsolute>
+    </MRelative>
+  </div>
 </template>`"
+      :script="`import { MAbsolute, MRelative, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MRelative>
@@ -88,14 +97,18 @@ const positionProps: PropDef[] = [
       title="Placement Shortcuts"
       description="Use placement to position in corners, edges, or center without manual offsets."
       :code="`<template>
-  <MRelative class=&quot;h-48&quot;>
-    <MAbsolute placement=&quot;top-left&quot; :offset=&quot;8&quot;>TL</MAbsolute>
-    <MAbsolute placement=&quot;top-right&quot; :offset=&quot;8&quot;>TR</MAbsolute>
-    <MAbsolute placement=&quot;center&quot;>Center</MAbsolute>
-    <MAbsolute placement=&quot;bottom-left&quot; :offset=&quot;8&quot;>BL</MAbsolute>
-    <MAbsolute placement=&quot;bottom-right&quot; :offset=&quot;8&quot;>BR</MAbsolute>
-  </MRelative>
+  <div class=&quot;w-full max-w-md&quot;>
+    <MRelative>
+      <MBox surface=&quot;container&quot; padding=&quot;lg&quot; rounded=&quot;lg&quot; class=&quot;h-48&quot; />
+      <MAbsolute v-for=&quot;p in (['top-left', 'top-center', 'top-right', 'center-left', 'center', 'center-right', 'bottom-left', 'bottom-center', 'bottom-right'] as const)&quot; :key=&quot;p&quot; :placement=&quot;p&quot; :offset=&quot;8&quot;>
+        <MBox surface=&quot;primary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+          <MText variant=&quot;label-small&quot;>{{ p }}</MText>
+        </MBox>
+      </MAbsolute>
+    </MRelative>
+  </div>
 </template>`"
+      :script="`import { MAbsolute, MRelative, MBox, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-md">
         <MRelative>
@@ -112,14 +125,27 @@ const positionProps: PropDef[] = [
     <ComponentDemo
       title="Separate X / Y Offsets"
       description="Use offsetX and offsetY to set different distances per axis. They override the general offset prop."
-      :code="`<MRelative class=&quot;h-48&quot;>
-  <MAbsolute placement=&quot;top-right&quot; :offset-x=&quot;16&quot; :offset-y=&quot;8&quot;>
-    Close to top, further from right
-  </MAbsolute>
-  <MAbsolute placement=&quot;bottom-right&quot; :offset-x=&quot;24&quot; :offset-y=&quot;96&quot;>
-    Large Y offset (e.g. above a bottom nav)
-  </MAbsolute>
-</MRelative>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MRelative>
+    <MBox surface=&quot;container&quot; padding=&quot;lg&quot; rounded=&quot;lg&quot; class=&quot;h-48&quot; />
+    <MAbsolute placement=&quot;top-right&quot; :offset-x=&quot;16&quot; :offset-y=&quot;8&quot;>
+      <MBox surface=&quot;primary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+        <MText variant=&quot;label-small&quot;>offsetX: 16, offsetY: 8</MText>
+      </MBox>
+    </MAbsolute>
+    <MAbsolute placement=&quot;bottom-left&quot; :offset-x=&quot;12&quot; :offset-y=&quot;32&quot;>
+      <MBox surface=&quot;secondary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+        <MText variant=&quot;label-small&quot;>offsetX: 12, offsetY: 32</MText>
+      </MBox>
+    </MAbsolute>
+    <MAbsolute placement=&quot;bottom-right&quot; :offset-x=&quot;24&quot; :offset-y=&quot;48&quot;>
+      <MBox surface=&quot;tertiary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+        <MText variant=&quot;label-small&quot;>offsetX: 24, offsetY: 48</MText>
+      </MBox>
+    </MAbsolute>
+  </MRelative>
+</div>`"
+      :script="`import { MAbsolute, MRelative, MBox, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-md">
         <MRelative>

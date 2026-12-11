@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const launch = new Date(Date.now() + 3 * 86_400_000 + 7 * 3_600_000 + 42 * 60_000)
 const sale = ref(new Date(Date.now() + 14 * 60_000 + 30_000))
@@ -28,13 +29,15 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCountdown</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A countdown to a date for launches, sales, bookings and events: days, hours, minutes and seconds with rolling
-      digits, in boxes or as one line of text. Unit names come from <code>Intl</code> in your app's language, so there's
-      nothing to translate. It ticks on the second boundary with a single timer, emits <code>finished</code> once when it
-      reaches zero, and screen readers get the whole time left as a <code>role="timer"</code> label.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCountdown</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A countdown to a date for launches, sales, bookings and events: days, hours, minutes and seconds with rolling
+        digits, in boxes or as one line of text. Unit names come from <code>Intl</code> in your app's language, so there's
+        nothing to translate. It ticks on the second boundary with a single timer, emits <code>finished</code> once when it
+        reaches zero, and screen readers get the whole time left as a <code>role="timer"</code> label.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Launch"
@@ -42,6 +45,9 @@ const props: PropDef[] = [
       :code="`<template>
   <MCountdown :to=&quot;launch&quot; />
 </template>`"
+      :script="`import { MCountdown } from '@m3ui-vue/m3ui-vue'
+
+const launch = new Date(Date.now() + 3 * 86_400_000 + 7 * 3_600_000 + 42 * 60_000)`"
     >
       <MCountdown :to="launch" />
     </ComponentDemo>
@@ -50,8 +56,16 @@ const props: PropDef[] = [
       title="Inline"
       description="One line of text that sits in a sentence or a banner, in any size."
       :code="`<template>
-  <p>Sale ends in <MCountdown :to=&quot;saleEnd&quot; variant=&quot;inline&quot; size=&quot;sm&quot; hide-empty /></p>
+  <MCard variant=&quot;filled&quot; class=&quot;flex w-full max-w-md items-center gap-3 p-4&quot;>
+    <MIcon name=&quot;local_offer&quot; class=&quot;text-primary&quot; />
+    <span class=&quot;text-body-large&quot;>Sale ends in</span>
+    <MCountdown :to=&quot;sale&quot; variant=&quot;inline&quot; size=&quot;sm&quot; hide-empty class=&quot;font-medium&quot; />
+  </MCard>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MCountdown, MCard, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const sale = ref(new Date(Date.now() + 14 * 60_000 + 30_000))`"
     >
       <MCard variant="filled" class="flex w-full max-w-md items-center gap-3 p-4">
         <MIcon name="local_offer" class="text-primary" />
@@ -64,8 +78,11 @@ const props: PropDef[] = [
       title="Units"
       description="A booking hold in hours and minutes only: the days fold into the hours, and the seconds round up into the minutes."
       :code="`<template>
-  <MCountdown :to=&quot;holdUntil&quot; :units=&quot;['hours', 'minutes']&quot; size=&quot;lg&quot; />
+  <MCountdown :to=&quot;hold&quot; :units=&quot;['hours', 'minutes']&quot; size=&quot;lg&quot; />
 </template>`"
+      :script="`import { MCountdown } from '@m3ui-vue/m3ui-vue'
+
+const hold = new Date(Date.now() + 52 * 3_600_000 + 15 * 60_000)`"
     >
       <MCountdown :to="hold" :units="['hours', 'minutes']" size="lg" />
     </ComponentDemo>
@@ -74,14 +91,27 @@ const props: PropDef[] = [
       title="Finished and Custom Slots"
       description="#finished replaces it once it reaches zero, and the finished event fires once. The default slot draws your own: it gets days, hours, minutes, seconds, total and finished."
       :code="`<template>
-  <MCountdown :to=&quot;to&quot; @finished=&quot;count++&quot;>
-    <template #finished>We're live!</template>
-  </MCountdown>
-
-  <MCountdown :to=&quot;to&quot; v-slot=&quot;{ seconds, finished }&quot;>
-    {{ finished ? 'Go' : seconds + ' s' }}
-  </MCountdown>
+  <div class=&quot;flex flex-col items-center gap-4&quot;>
+    <MCountdown :to=&quot;short&quot; :units=&quot;['minutes', 'seconds']&quot; @finished=&quot;finishedCount++&quot;>
+      <template #finished>
+        <span class=&quot;text-headline-medium text-primary&quot;>We're live!</span>
+      </template>
+    </MCountdown>
+    <MCountdown :to=&quot;short&quot; v-slot=&quot;{ seconds, finished }&quot;>
+      <span class=&quot;text-title-medium&quot;>{{ finished ? 'Go' : \`\${seconds} s\` }}</span>
+    </MCountdown>
+    <div class=&quot;flex items-center gap-3&quot;>
+      <MButton variant=&quot;tonal&quot; icon=&quot;restart_alt&quot; @click=&quot;restart&quot;>Restart</MButton>
+      <span class=&quot;text-body-medium text-on-surface-variant&quot;>finished fired {{ finishedCount }}×</span>
+    </div>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MCountdown, MButton } from '@m3ui-vue/m3ui-vue'
+
+const short = ref(new Date(Date.now() + 10_000))
+const finishedCount = ref(0)
+const restart = () => (short.value = new Date(Date.now() + 10_000))`"
     >
       <div class="flex flex-col items-center gap-4">
         <MCountdown :to="short" :units="['minutes', 'seconds']" @finished="finishedCount++">

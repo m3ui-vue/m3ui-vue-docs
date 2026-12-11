@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const rows = [
   { icon: 'person', title: 'Account', subtitle: 'Name, email, password' },
@@ -46,35 +47,52 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-ripple</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The Material 3 press ripple, the same one the library's buttons, chips, cards, list and menu items,
-      segmented buttons and selection controls use, on any element of your own: tiles, custom buttons, rows. It
-      spreads from where the pointer pressed, in the element's text color unless you give it one. Pressing a
-      control inside the element (a button in a card) doesn't ripple the element. To turn the ripple off
-      everywhere, pass <code>ripple: false</code> to <code>createM3UI()</code> or set
-      <code>data-m3-ripple="off"</code> on <code>&lt;html&gt;</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-ripple</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The Material 3 press ripple, the same one the library's buttons, chips, cards, list and menu items,
+        segmented buttons and selection controls use, on any element of your own: tiles, custom buttons, rows. It
+        spreads from where the pointer pressed, in the element's text color unless you give it one. Pressing a
+        control inside the element (a button in a card) doesn't ripple the element. To turn the ripple off
+        everywhere, pass <code>ripple: false</code> to <code>createM3UI()</code> or set
+        <code>data-m3-ripple="off"</code> on <code>&lt;html&gt;</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Add v-ripple to any element. It is clipped to the element's rounded corners, with no overflow-hidden needed."
-      :code="`<div v-ripple class=&quot;rounded-xl bg-surface-container p-6&quot;>
-  Press me
-</div>
-
-<ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
-  <li v-for=&quot;row in rows&quot; :key=&quot;row.title&quot; v-ripple class=&quot;flex cursor-pointer items-center gap-4 px-4 py-3&quot;>
-    <MIcon :name=&quot;row.icon&quot; />
-    <div>
-      <p class=&quot;text-body-large&quot;>{{ row.title }}</p>
-      <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ row.subtitle }}</p>
-    </div>
-  </li>
-</ul>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <div
+    v-ripple
+    class=&quot;flex cursor-pointer select-none items-center justify-center rounded-xl bg-surface-container p-6 text-title-medium&quot;
+  >
+    Press me
+  </div>
+  <ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
+    <li
+      v-for=&quot;row in rows&quot;
+      :key=&quot;row.title&quot;
+      v-ripple
+      class=&quot;flex cursor-pointer select-none items-center gap-4 px-4 py-3&quot;
+    >
+      <MIcon :name=&quot;row.icon&quot; class=&quot;text-on-surface-variant&quot; />
+      <div>
+        <p class=&quot;text-body-large&quot;>{{ row.title }}</p>
+        <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ row.subtitle }}</p>
+      </div>
+    </li>
+  </ul>
+</div>`"
       :script="`// With createM3UI() installed, v-ripple is already registered.
 // Without the plugin, import it: a vRipple variable becomes v-ripple in the template.
-import { vRipple } from '@m3ui-vue/m3ui-vue'`"
+import { MIcon, vRipple } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { icon: 'person', title: 'Account', subtitle: 'Name, email, password' },
+  { icon: 'notifications', title: 'Notifications', subtitle: 'Sounds, badges, quiet hours' },
+  { icon: 'lock', title: 'Privacy', subtitle: 'Permissions, activity' },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <div
@@ -103,11 +121,25 @@ import { vRipple } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Color"
       description="Pass a CSS color, or a theme token so it follows the palette and dark mode."
-      :code="`<div v-ripple=&quot;'var(--color-primary)'&quot;>Primary</div>
-<div v-ripple=&quot;'#e91e63'&quot;>Pink</div>
+      :code="`<div class=&quot;grid w-full grid-cols-2 gap-3 sm:grid-cols-4&quot;>
+  <div
+    v-for=&quot;s in swatches&quot;
+    :key=&quot;s.label&quot;
+    v-ripple=&quot;s.color&quot;
+    class=&quot;flex h-24 cursor-pointer select-none items-center justify-center rounded-2xl border border-outline-variant text-label-large&quot;
+  >
+    {{ s.label }}
+  </div>
+</div>`"
+      :script="`import { vRipple } from '@m3ui-vue/m3ui-vue'
 
-<!-- same thing, as an option -->
-<div v-ripple=&quot;{ color: 'var(--color-tertiary)' }&quot;>Tertiary</div>`"
+// v-ripple=&quot;'#e91e63'&quot; is the same as v-ripple=&quot;{ color: '#e91e63' }&quot;
+const swatches = [
+  { label: 'Primary', color: 'var(--color-primary)' },
+  { label: 'Tertiary', color: 'var(--color-tertiary)' },
+  { label: 'Error', color: 'var(--color-error)' },
+  { label: 'Pink', color: '#e91e63' },
+]`"
     >
       <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         <div
@@ -124,12 +156,21 @@ import { vRipple } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Turning it off"
       description="Bind false, or { disabled }, to the element's own state."
-      :code="`<MSwitch v-model=&quot;enabled&quot; />
-
-<MCard v-ripple=&quot;{ disabled: !enabled }&quot; class=&quot;p-4&quot;>
-  …
-</MCard>`"
+      :code="`<div class=&quot;flex w-full flex-col items-start gap-4&quot;>
+  <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+    <MSwitch v-model=&quot;enabled&quot; />
+    Ripple {{ enabled ? 'on' : 'off' }}
+  </label>
+  <MCard v-ripple=&quot;{ disabled: !enabled }&quot; variant=&quot;outlined&quot; class=&quot;flex w-full max-w-sm cursor-pointer select-none items-center gap-4 p-4&quot;>
+    <MAvatar name=&quot;Ada Lovelace&quot; />
+    <div>
+      <p class=&quot;text-title-medium&quot;>Ada Lovelace</p>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>Tap the card</p>
+    </div>
+  </MCard>
+</div>`"
       :script="`import { ref } from 'vue'
+import { MAvatar, MCard, MSwitch, vRipple } from '@m3ui-vue/m3ui-vue'
 
 const enabled = ref(true)`"
     >
@@ -151,10 +192,13 @@ const enabled = ref(true)`"
     <ComponentDemo
       title="Buttons: rippleColor"
       description="The library's buttons use the same ripple, and take its color through a rippleColor prop."
-      :code="`<MButton ripple-color=&quot;#e91e63&quot;>Filled</MButton>
-<MButton variant=&quot;outlined&quot; ripple-color=&quot;var(--color-tertiary)&quot;>Outlined</MButton>
-<MIconButton icon=&quot;favorite&quot; ripple-color=&quot;#e91e63&quot; />
-<MFab icon=&quot;edit&quot; ripple-color=&quot;var(--color-primary)&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton ripple-color=&quot;#e91e63&quot;>Filled</MButton>
+  <MButton variant=&quot;outlined&quot; ripple-color=&quot;var(--color-tertiary)&quot;>Outlined</MButton>
+  <MIconButton icon=&quot;favorite&quot; label=&quot;Like&quot; ripple-color=&quot;#e91e63&quot; />
+  <MFab icon=&quot;edit&quot; ripple-color=&quot;var(--color-primary)&quot; />
+</div>`"
+      :script="`import { MButton, MFab, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton ripple-color="#e91e63">Filled</MButton>

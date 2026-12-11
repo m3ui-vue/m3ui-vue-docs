@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const panel1 = ref(true)
 const panel2 = ref(false)
@@ -45,19 +46,34 @@ const panelSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MExpansionPanel</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A collapsible section with a smooth height animation. Works controlled via v-model, or uncontrolled by
-      simply omitting modelValue.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MExpansionPanel</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A collapsible section with a smooth height animation. Works controlled via v-model, or uncontrolled by
+        simply omitting modelValue.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Expansion Panel"
       description="Collapsible sections with smooth animation."
-      :code="`<MExpansionPanel v-model=&quot;open&quot; title=&quot;Section Title&quot; icon=&quot;settings&quot;>
-  Content goes here.
-</MExpansionPanel>`"
-      :script="`const open = ref(true)`"
+      :code="`<div class=&quot;w-full space-y-2&quot;>
+  <MExpansionPanel v-model=&quot;panel1&quot; title=&quot;General Settings&quot; icon=&quot;settings&quot; subtitle=&quot;App preferences&quot;>
+    Configure your application preferences and default behavior here.
+  </MExpansionPanel>
+  <MExpansionPanel v-model=&quot;panel2&quot; title=&quot;Notifications&quot; icon=&quot;notifications&quot;>
+    Manage which notifications you receive and how they are delivered.
+  </MExpansionPanel>
+  <MExpansionPanel v-model=&quot;panel3&quot; title=&quot;Privacy&quot; icon=&quot;lock&quot;>
+    Control your privacy settings and data sharing preferences.
+  </MExpansionPanel>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MExpansionPanel } from '@m3ui-vue/m3ui-vue'
+
+const panel1 = ref(true)
+const panel2 = ref(false)
+const panel3 = ref(false)`"
     >
       <div class="w-full space-y-2">
         <MExpansionPanel v-model="panel1" title="General Settings" icon="settings" subtitle="App preferences">
@@ -76,10 +92,13 @@ const panelSlots: SlotDef[] = [
       title="Variants"
       description="Outlined, filled, and elevated styles."
       :code="`<template>
-  <MExpansionPanel title=&quot;Outlined&quot; variant=&quot;outlined&quot; />
-  <MExpansionPanel title=&quot;Filled&quot; variant=&quot;filled&quot; />
-  <MExpansionPanel title=&quot;Elevated&quot; variant=&quot;elevated&quot; />
+  <div class=&quot;w-full space-y-2&quot;>
+    <MExpansionPanel title=&quot;Outlined&quot; variant=&quot;outlined&quot;>Outlined content.</MExpansionPanel>
+    <MExpansionPanel title=&quot;Filled&quot; variant=&quot;filled&quot;>Filled content.</MExpansionPanel>
+    <MExpansionPanel title=&quot;Elevated&quot; variant=&quot;elevated&quot;>Elevated content.</MExpansionPanel>
+  </div>
 </template>`"
+      :script="`import { MExpansionPanel } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-2">
         <MExpansionPanel title="Outlined" variant="outlined">Outlined content.</MExpansionPanel>
@@ -91,14 +110,21 @@ const panelSlots: SlotDef[] = [
     <ComponentDemo
       title="Uncontrolled & disabled"
       description="Omit modelValue entirely and the panel manages its own open state internally — no v-model needed for simple cases. disabled prevents toggling altogether (e.g. while a related action is unavailable)."
-      :code="`<!-- No v-model — opens/closes on its own -->
-<MExpansionPanel title=&quot;FAQ: What is M3UI?&quot;>
-  A Material Design 3 component library for Vue 3 + Tailwind.
-</MExpansionPanel>
+      :code="`<div class=&quot;w-full space-y-2&quot;>
+  <MExpansionPanel title=&quot;FAQ: What is M3UI?&quot; icon=&quot;help&quot;>
+    A Material Design 3 component library for Vue 3 + Tailwind CSS v4.
+  </MExpansionPanel>
+  <MExpansionPanel title=&quot;Locked section&quot; icon=&quot;lock&quot; :disabled=&quot;locked&quot;>
+    Unavailable until you upgrade your plan.
+  </MExpansionPanel>
+</div>
+<MButton variant=&quot;text&quot; class=&quot;mt-3&quot; @click=&quot;locked = !locked&quot;>
+  {{ locked ? 'Unlock section' : 'Lock section' }}
+</MButton>`"
+      :script="`import { ref } from 'vue'
+import { MExpansionPanel, MButton } from '@m3ui-vue/m3ui-vue'
 
-<MExpansionPanel title=&quot;Locked section&quot; :disabled=&quot;true&quot;>
-  Unavailable until you upgrade your plan.
-</MExpansionPanel>`"
+const locked = ref(true)`"
     >
       <div class="w-full space-y-2">
         <MExpansionPanel title="FAQ: What is M3UI?" icon="help">
@@ -116,9 +142,64 @@ const panelSlots: SlotDef[] = [
     <ComponentDemo
       title="Rich Content"
       description="Expansion panels can hold any complex content — forms, lists, cards, nested panels."
-      :code="`<MExpansionPanel title=&quot;Account Details&quot; icon=&quot;person&quot;>
-  <!-- any content here -->
-</MExpansionPanel>`"
+      :code="`<div class=&quot;w-full space-y-2&quot;>
+  <MExpansionPanel title=&quot;Account Details&quot; icon=&quot;person&quot; subtitle=&quot;Personal information and preferences&quot; variant=&quot;outlined&quot;>
+    <div class=&quot;flex flex-col gap-4&quot;>
+      <div class=&quot;grid grid-cols-2 gap-4&quot;>
+        <div>
+          <p class=&quot;text-label-small text-on-surface-variant&quot;>Name</p>
+          <p class=&quot;text-body-large text-on-surface&quot;>Fadel Chafworking</p>
+        </div>
+        <div>
+          <p class=&quot;text-label-small text-on-surface-variant&quot;>Email</p>
+          <p class=&quot;text-body-large text-on-surface&quot;>fadel@example.com</p>
+        </div>
+        <div>
+          <p class=&quot;text-label-small text-on-surface-variant&quot;>Role</p>
+          <p class=&quot;text-body-large text-on-surface&quot;>Administrator</p>
+        </div>
+        <div>
+          <p class=&quot;text-label-small text-on-surface-variant&quot;>Joined</p>
+          <p class=&quot;text-body-large text-on-surface&quot;>June 2024</p>
+        </div>
+      </div>
+      <div class=&quot;flex gap-2&quot;>
+        <MButton variant=&quot;tonal&quot; icon=&quot;edit&quot;>Edit profile</MButton>
+        <MButton variant=&quot;text&quot; icon=&quot;logout&quot; color=&quot;error&quot;>Sign out</MButton>
+      </div>
+    </div>
+  </MExpansionPanel>
+
+  <MExpansionPanel title=&quot;Billing History&quot; icon=&quot;receipt_long&quot; subtitle=&quot;Recent transactions&quot; variant=&quot;filled&quot;>
+    <div class=&quot;flex flex-col divide-y divide-outline-variant&quot;>
+      <div v-for=&quot;(item, i) in [
+        { date: 'Jun 15, 2026', desc: 'Pro Plan — Monthly', amount: '$12.00' },
+        { date: 'May 15, 2026', desc: 'Pro Plan — Monthly', amount: '$12.00' },
+        { date: 'Apr 15, 2026', desc: 'Pro Plan — Monthly', amount: '$12.00' },
+        { date: 'Mar 10, 2026', desc: 'Storage Add-on', amount: '$4.00' },
+      ]&quot; :key=&quot;i&quot; class=&quot;flex items-center justify-between py-3&quot;>
+        <div>
+          <p class=&quot;text-body-medium text-on-surface&quot;>{{ item.desc }}</p>
+          <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ item.date }}</p>
+        </div>
+        <p class=&quot;text-body-medium font-medium text-on-surface&quot;>{{ item.amount }}</p>
+      </div>
+    </div>
+  </MExpansionPanel>
+
+  <MExpansionPanel title=&quot;Danger Zone&quot; icon=&quot;warning&quot; subtitle=&quot;Irreversible actions&quot; variant=&quot;elevated&quot;>
+    <div class=&quot;flex flex-col gap-3&quot;>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+        These actions are permanent and cannot be undone. Please proceed with caution.
+      </p>
+      <div class=&quot;flex gap-2&quot;>
+        <MButton variant=&quot;tonal&quot; color=&quot;error&quot; icon=&quot;delete&quot;>Delete account</MButton>
+        <MButton variant=&quot;text&quot; color=&quot;error&quot; icon=&quot;download&quot;>Export data</MButton>
+      </div>
+    </div>
+  </MExpansionPanel>
+</div>`"
+      :script="`import { MExpansionPanel, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-2">
         <MExpansionPanel title="Account Details" icon="person" subtitle="Personal information and preferences" variant="outlined">
@@ -182,19 +263,22 @@ const panelSlots: SlotDef[] = [
     <ComponentDemo
       title="Custom headers, rows with nothing inside, and lists"
       description="Header slots: a colored icon, a title with a highlighted part, a count before the chevron. The second row has nothing to open (expandable false): a plain row, not dimmed. The third opens onto an edge-to-edge list (flush)."
-      :code="`<MExpansionPanel>
-  <template #leading>
-    <span class=&quot;grid size-10 place-items-center rounded-full bg-tertiary-container text-on-tertiary-container&quot;><MIcon name=&quot;construction&quot; /></span>
-  </template>
-  <template #title>Obra <mark class=&quot;rounded bg-primary-container px-1 text-on-primary-container&quot;>Norte</mark></template>
-  <template #subtitle>3 tasks due this week</template>
-  <template #trailing><span class=&quot;rounded-full bg-error px-2 text-label-small text-on-error&quot;>3</span></template>
-  …
-</MExpansionPanel>
-<MExpansionPanel title=&quot;Obra Sur&quot; subtitle=&quot;No tasks yet&quot; icon=&quot;construction&quot; :expandable=&quot;false&quot; />
-<MExpansionPanel title=&quot;Team&quot; icon=&quot;group&quot; flush>
-  <MListItem v-for=&quot;p in people&quot; :key=&quot;p&quot; :title=&quot;p&quot; />
-</MExpansionPanel>`"
+      :code="`<div class=&quot;flex w-full max-w-xl flex-col gap-3&quot;>
+  <MExpansionPanel>
+    <template #leading>
+      <span class=&quot;grid size-10 shrink-0 place-items-center rounded-full bg-tertiary-container text-on-tertiary-container&quot;><MIcon name=&quot;construction&quot; :size=&quot;22&quot; /></span>
+    </template>
+    <template #title>Obra <mark class=&quot;rounded bg-primary-container px-1 text-on-primary-container&quot;>Norte</mark></template>
+    <template #subtitle>3 tasks due this week</template>
+    <template #trailing><span class=&quot;rounded-full bg-error px-2 text-label-small text-on-error&quot;>3</span></template>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>Pour the slab, check the scaffolding, order the windows.</p>
+  </MExpansionPanel>
+  <MExpansionPanel title=&quot;Obra Sur&quot; subtitle=&quot;No tasks yet&quot; icon=&quot;construction&quot; :expandable=&quot;false&quot; />
+  <MExpansionPanel title=&quot;Team&quot; icon=&quot;group&quot; flush>
+    <MListItem v-for=&quot;p in ['Ana López', 'Bruno Díaz', 'Carla Ruiz']&quot; :key=&quot;p&quot; :title=&quot;p&quot; />
+  </MExpansionPanel>
+</div>`"
+      :script="`import { MExpansionPanel, MIcon, MListItem } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex w-full max-w-xl flex-col gap-3">
         <MExpansionPanel>
@@ -234,11 +318,15 @@ const panelSlots: SlotDef[] = [
   </template>
   <template #subtitle>{{ o.client }} · {{ dueText(o) }} · <span v-for=&quot;t in o.tags&quot;>{{ t }}</span></template>
   <template #trailing>
-    <MCircleProgressBar :value=&quot;progress(o)&quot; :size=&quot;36&quot; variant=&quot;circle&quot; :color=&quot;STATUS[o.status].ring&quot; />
+    <MCircleProgressBar :value=&quot;progress(o)&quot; :size=&quot;40&quot; :thickness=&quot;3&quot; variant=&quot;circle&quot; :color=&quot;STATUS[o.status].ring&quot; />
   </template>
 
   <MListItem v-for=&quot;t in o.tasks&quot; :title=&quot;t.label&quot; trailing=&quot;checkbox&quot; v-model:trailing-value=&quot;t.done&quot; />
 </MExpansionPanel>`"
+      :script="`import { MCircleProgressBar, MExpansionPanel, MIcon, MListItem } from '@m3ui-vue/m3ui-vue'
+
+// Condensed: the orders, the search (shown, parts()), STATUS colors, open, dueText() and progress()
+// are in ExpansionPanelWorkOrders.vue in the docs repo`"
     >
       <ExpansionPanelWorkOrders />
     </ComponentDemo>

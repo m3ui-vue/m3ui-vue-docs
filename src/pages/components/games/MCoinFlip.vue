@@ -8,25 +8,11 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const side = ref<CoinSide>('heads')
 const tally = ref({ heads: 0, tails: 0 })
 const kickoff = ref<InstanceType<typeof MCoinFlip>>()
-
-const basicCode = `<script setup lang="ts">
-const side = ref<CoinSide>('heads')
-<\/script>
-
-<template>
-  <!-- Tap the coin -->
-  <MCoinFlip v-model="side" @end="(s) => tally[s]++" />
-</template>`
-
-const customCode = `<MCoinFlip ref="coin" color="primary" :size="120" :flip-on-click="false">
-  <template #heads><MIcon name="sports_soccer" :size="48" /> Home</template>
-  <template #tails><MIcon name="flight" :size="48" /> Away</template>
-</MCoinFlip>
-<MButton @click="coin.flip()">Kick-off toss</MButton>`
 
 const props: PropDef[] = [
   { name: 'modelValue', type: "'heads' | 'tails'", default: "'heads'", description: 'The side showing (v-model)' },
@@ -47,21 +33,42 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCoinFlip</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A coin tossed in 3D: it rises on a parabola, spins, grows as it nears the eye and lands. <code>flip('tails')</code>
-      lands on that side; <code>flip()</code> draws one with <code>crypto.getRandomValues</code>. The words follow the
-      app's language (Cara/Cruz, Pile/Face, Kopf/Zahl…), and <code>#heads</code>/<code>#tails</code> take any face.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCoinFlip</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A coin tossed in 3D: it rises on a parabola, spins, grows as it nears the eye and lands. <code>flip('tails')</code>
+        lands on that side; <code>flip()</code> draws one with <code>crypto.getRandomValues</code>. The words follow the
+        app's language (Cara/Cruz, Pile/Face, Kopf/Zahl…), and <code>#heads</code>/<code>#tails</code> take any face.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Heads or Tails" description="Tap the coin; the tally counts the results." :code="basicCode">
+    <ComponentDemo title="Heads or Tails" description="Tap the coin; the tally counts the results." :code="`<div class=&quot;flex w-full flex-col items-center gap-3 pt-16&quot;>
+  <MCoinFlip v-model=&quot;side&quot; @end=&quot;(s: CoinSide) => tally[s]++&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>Heads {{ tally.heads }} · Tails {{ tally.tails }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCoinFlip } from '@m3ui-vue/m3ui-vue'
+import type { CoinSide } from '@m3ui-vue/m3ui-vue'
+
+const side = ref<CoinSide>('heads')
+const tally = ref({ heads: 0, tails: 0 })`">
       <div class="flex w-full flex-col items-center gap-3 pt-16">
         <MCoinFlip v-model="side" @end="(s: CoinSide) => tally[s]++" />
         <span class="text-body-medium text-on-surface-variant">Heads {{ tally.heads }} · Tails {{ tally.tails }}</span>
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="Faces of Your Own" description="A kick-off toss with slots for each side, in the primary color." :code="customCode">
+    <ComponentDemo title="Faces of Your Own" description="A kick-off toss with slots for each side, in the primary color." :code="`<div class=&quot;flex w-full flex-col items-center gap-4 pt-20&quot;>
+  <MCoinFlip ref=&quot;kickoff&quot; color=&quot;primary&quot; :size=&quot;120&quot; :flip-on-click=&quot;false&quot;>
+    <template #heads><MIcon name=&quot;sports_soccer&quot; :size=&quot;48&quot; /><span class=&quot;text-label-large&quot;>Home</span></template>
+    <template #tails><MIcon name=&quot;flight&quot; :size=&quot;48&quot; /><span class=&quot;text-label-large&quot;>Away</span></template>
+  </MCoinFlip>
+  <MButton @click=&quot;kickoff?.flip()&quot;>Kick-off toss</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCoinFlip, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const kickoff = ref<InstanceType<typeof MCoinFlip>>()`">
       <div class="flex w-full flex-col items-center gap-4 pt-20">
         <MCoinFlip ref="kickoff" color="primary" :size="120" :flip-on-click="false">
           <template #heads><MIcon name="sports_soccer" :size="48" /><span class="text-label-large">Home</span></template>

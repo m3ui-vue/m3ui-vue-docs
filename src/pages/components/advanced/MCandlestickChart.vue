@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A seeded random walk, so the chart looks the same on every visit
 function rng(seed: number) {
@@ -80,23 +81,60 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCandlestickChart</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A candlestick (OHLC) chart for stocks, crypto, commodities or an exchange rate, in plain SVG with no chart
-      library: candles, volume, moving averages, the last price and a crosshair with the candle's values. Drag or swipe
-      to go back in time, Ctrl + wheel or pinch to zoom; with the chart focused, the arrow keys move the crosshair and
-      <kbd>+</kbd>/<kbd>-</kbd> zoom. It isn't part of the <code>/chart</code> entry, so it needs no chart.js.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCandlestickChart</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A candlestick (OHLC) chart for stocks, crypto, commodities or an exchange rate, in plain SVG with no chart
+        library: candles, volume, moving averages, the last price and a crosshair with the candle's values. Drag or swipe
+        to go back in time, Ctrl + wheel or pinch to zoom; with the chart focused, the arrow keys move the crosshair and
+        <kbd>+</kbd>/<kbd>-</kbd> zoom. It isn't part of the <code>/chart</code> entry, so it needs no chart.js.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Daily stock prices"
       description="A year of daily candles with 20 and 50 day moving averages. reset() brings the view back to the latest candles."
-      :code="`<MCandlestickChart ref=&quot;chart&quot; :data=&quot;candles&quot; :moving-averages=&quot;[20, 50]&quot; currency=&quot;USD&quot; />
-<MButton variant=&quot;text&quot; @click=&quot;chart.reset()&quot;>Latest</MButton>`"
-      :script="`const candles: Candle[] = [
-  { time: '2026-01-02', open: 182.1, high: 184.0, low: 181.2, close: 183.6, volume: 412000 },
-  …
-]`"
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-2&quot;>
+    <MSegmentedButton
+      v-model=&quot;ma&quot;
+      multi-select
+      :options=&quot;[{ value: '20', label: 'MA 20' }, { value: '50', label: 'MA 50' }, { value: '100', label: 'MA 100' }]&quot;
+    />
+    <MButton variant=&quot;text&quot; icon=&quot;last_page&quot; class=&quot;ms-auto&quot; @click=&quot;chart?.reset()&quot;>Latest</MButton>
+  </div>
+  <MCandlestickChart ref=&quot;chart&quot; :data=&quot;daily&quot; :moving-averages=&quot;ma.map(Number)&quot; currency=&quot;USD&quot; :height=&quot;360&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCandlestickChart, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { Candle } from '@m3ui-vue/m3ui-vue'
+
+// A seeded random walk, so the chart looks the same on every visit
+function rng(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+}
+function walk(count: number, start: number, periodMs: number, end: number, seed: number, vol = 0.02): Candle[] {
+  const r = rng(seed)
+  const out: Candle[] = []
+  let price = start
+  for (let i = 0; i < count; i++) {
+    const open = price
+    const close = Math.max(1, open * (1 + (r() - 0.48) * vol * 2))
+    const high = Math.max(open, close) * (1 + r() * vol * 0.6)
+    const low = Math.min(open, close) * (1 - r() * vol * 0.6)
+    out.push({ time: end - (count - 1 - i) * periodMs, open, high, low, close, volume: Math.round(2e5 + r() * 8e5 * (1 + Math.abs(close - open) / open * 40)) })
+    price = close
+  }
+  return out
+}
+
+// A year of daily candles up to today (yours would come from your API)
+const today = new Date()
+today.setHours(0, 0, 0, 0)
+const daily = walk(260, 182, 86_400_000, today.getTime(), 7)
+
+const chart = ref<InstanceType<typeof MCandlestickChart> | null>(null)
+const ma = ref<string[]>(['20', '50'])`"
     >
       <div class="flex w-full flex-col gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -114,11 +152,54 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Live feed"
       description="One-minute candles updated twice a second: replacing the last candle moves it, appending one starts the next minute. The view stays pinned to the latest while it's in view."
-      :code="`<MCandlestickChart :data=&quot;candles&quot; :decimals=&quot;1&quot; :visible=&quot;45&quot; :height=&quot;280&quot; />`"
-      :script="`socket.on('trade', (price) => {
-  const last = candles.value.at(-1)
-  candles.value = [...candles.value.slice(0, -1), { ...last, close: price, high: Math.max(last.high, price), low: Math.min(last.low, price) }]
-})`"
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <MCandlestickChart :data=&quot;live&quot; :decimals=&quot;1&quot; :visible=&quot;45&quot; :height=&quot;280&quot; />
+  <MButton variant=&quot;tonal&quot; :icon=&quot;running ? 'pause' : 'play_arrow'&quot; class=&quot;self-start&quot; @click=&quot;running = !running&quot;>
+    {{ running ? 'Pause feed' : 'Resume feed' }}
+  </MButton>
+</div>`"
+      :script="`import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { MButton, MCandlestickChart } from '@m3ui-vue/m3ui-vue'
+import type { Candle } from '@m3ui-vue/m3ui-vue'
+
+// A seeded random walk, so the chart looks the same on every visit
+function rng(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+}
+function walk(count: number, start: number, periodMs: number, end: number, seed: number, vol = 0.02): Candle[] {
+  const r = rng(seed)
+  const out: Candle[] = []
+  let price = start
+  for (let i = 0; i < count; i++) {
+    const open = price
+    const close = Math.max(1, open * (1 + (r() - 0.48) * vol * 2))
+    const high = Math.max(open, close) * (1 + r() * vol * 0.6)
+    const low = Math.min(open, close) * (1 - r() * vol * 0.6)
+    out.push({ time: end - (count - 1 - i) * periodMs, open, high, low, close, volume: Math.round(2e5 + r() * 8e5 * (1 + Math.abs(close - open) / open * 40)) })
+    price = close
+  }
+  return out
+}
+
+const live = ref<Candle[]>(walk(90, 64_200, 60_000, Math.floor(Date.now() / 60_000) * 60_000, 3, 0.003))
+const running = ref(true)
+let timer: ReturnType<typeof setInterval> | undefined
+const r = rng(11)
+// Stands in for a socket: each trade updates the last candle, or opens the next minute's
+function tick() {
+  const list = live.value
+  const last = list[list.length - 1]!
+  const now = Math.floor(Date.now() / 60_000) * 60_000
+  const price = last.close * (1 + (r() - 0.5) * 0.002)
+  if (now > (last.time as number)) {
+    live.value = [...list, { time: now, open: last.close, high: Math.max(last.close, price), low: Math.min(last.close, price), close: price, volume: 0 }]
+  } else {
+    const c = { ...last, close: price, high: Math.max(last.high, price), low: Math.min(last.low, price), volume: (last.volume ?? 0) + Math.round(r() * 3000) }
+    live.value = [...list.slice(0, -1), c]
+  }
+}
+onMounted(() => (timer = setInterval(() => running.value && tick(), 500)))
+onBeforeUnmount(() => clearInterval(timer))`"
     >
       <div class="flex w-full flex-col gap-2">
         <MCandlestickChart :data="live" :decimals="1" :visible="45" :height="280" />

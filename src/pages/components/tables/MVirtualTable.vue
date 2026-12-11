@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const virtualTableProps: PropDef[] = [
   { name: 'columns', type: 'VTableColumn[]', description: 'Column definitions — see the type below' },
@@ -75,17 +76,23 @@ const compactColumns: VTableColumn[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MVirtualTable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders only the rows currently in (or near) the viewport, so a table with thousands of rows stays smooth —
-      no pagination needed. Trade-off: no built-in search/filtering, sort is a client-side full-array sort.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MVirtualTable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders only the rows currently in (or near) the viewport, so a table with thousands of rows stays smooth —
+        no pagination needed. Trade-off: no built-in search/filtering, sort is a client-side full-array sort.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Virtual Table"
       description="Renders only visible rows for high-performance display of large datasets. This demo has 1,000 rows."
-      :code="`<MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; max-height=&quot;400px&quot; />`"
-      :script="`const columns = [
+      :code="`<div class=&quot;w-full&quot;>
+  <MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; max-height=&quot;400px&quot; />
+</div>`"
+      :script="`import { MVirtualTable, type VTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const columns: VTableColumn[] = [
   { key: 'id', label: 'ID', width: '80px', sortable: true },
   { key: 'name', label: 'Name', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
@@ -106,11 +113,24 @@ const rows = Array.from({ length: 1000 }, (_, i) => ({
     <ComponentDemo
       title="Sortable Columns"
       description="Click a sortable column header to sort the full 1,000-row array client-side."
-      :code="`<MVirtualTable
-  :columns=&quot;[{ key: 'name', label: 'Name', sortable: true }, { key: 'department', label: 'Department', sortable: true }]&quot;
-  :rows=&quot;rows&quot;
-  max-height=&quot;300px&quot;
-/>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MVirtualTable
+    :columns=&quot;[
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'department', label: 'Department', sortable: true },
+    ]&quot;
+    :rows=&quot;rows&quot;
+    max-height=&quot;300px&quot;
+  />
+</div>`"
+      :script="`import { MVirtualTable } from '@m3ui-vue/m3ui-vue'
+
+const rows = Array.from({ length: 1000 }, (_, i) => ({
+  id: i + 1,
+  name: \`User \${i + 1}\`,
+  email: \`user\${i + 1}@example.com\`,
+  department: ['Engineering', 'Design', 'Marketing', 'Sales'][i % 4],
+}))`"
     >
       <div class="w-full">
         <MVirtualTable
@@ -127,16 +147,35 @@ const rows = Array.from({ length: 1000 }, (_, i) => ({
     <ComponentDemo
       title="Custom Cell & Row Click"
       description="Use cell-<key> to render a column's value as something richer (chips here), and listen for row-click."
-      :code="`<MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; max-height=&quot;300px&quot; @row-click=&quot;onRowClick&quot;>
-  <template #cell-department=&quot;{ value }&quot;>
-    <MChip :tone=&quot;deptTone[value]&quot;>{{ value }}</MChip>
-  </template>
-</MVirtualTable>`"
-      :script="`const deptTone = {
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; max-height=&quot;300px&quot; @row-click=&quot;lastClickedUser = $event.name&quot;>
+    <template #cell-department=&quot;{ value }&quot;>
+      <MChip :tone=&quot;deptTone[value]&quot;>{{ value }}</MChip>
+    </template>
+  </MVirtualTable>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Last clicked: <strong v-if=&quot;lastClickedUser&quot; class=&quot;text-on-surface&quot;>{{ lastClickedUser }}</strong>
+    <span v-else class=&quot;text-outline&quot;>none yet</span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MVirtualTable, MChip, type VTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const columns: VTableColumn[] = [
+  { key: 'id', label: 'ID', width: '80px', sortable: true },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'department', label: 'Department' },
+]
+const rows = Array.from({ length: 1000 }, (_, i) => ({
+  id: i + 1,
+  name: \`User \${i + 1}\`,
+  email: \`user\${i + 1}@example.com\`,
+  department: ['Engineering', 'Design', 'Marketing', 'Sales'][i % 4],
+}))
+const lastClickedUser = ref<string | null>(null)
+const deptTone: Record<string, 'primary' | 'secondary' | 'success' | 'neutral'> = {
   Engineering: 'primary', Design: 'secondary', Marketing: 'success', Sales: 'neutral',
-}
-function onRowClick(row) {
-  lastClickedUser.value = row.name
 }`"
     >
       <div class="w-full space-y-3">
@@ -155,7 +194,22 @@ function onRowClick(row) {
     <ComponentDemo
       title="Row Height & Overscan"
       description="Tune rowHeight to match custom cell content, and overscan to render extra rows beyond the viewport (helps avoid blank flashes on fast scrolling)."
-      :code="`<MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :row-height=&quot;32&quot; :overscan=&quot;10&quot; max-height=&quot;260px&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MVirtualTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :row-height=&quot;32&quot; :overscan=&quot;10&quot; max-height=&quot;260px&quot; />
+</div>`"
+      :script="`import { MVirtualTable, type VTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = Array.from({ length: 1000 }, (_, i) => ({
+  id: i + 1,
+  name: \`User \${i + 1}\`,
+  email: \`user\${i + 1}@example.com\`,
+  department: ['Engineering', 'Design', 'Marketing', 'Sales'][i % 4],
+}))
+const columns: VTableColumn[] = [
+  { key: 'id', label: 'ID', width: '60px' },
+  { key: 'name', label: 'Name' },
+  { key: 'department', label: 'Department' },
+]`"
     >
       <div class="w-full">
         <MVirtualTable :columns="compactColumns" :rows="virtualRows" :row-height="32" :overscan="10" max-height="260px" />

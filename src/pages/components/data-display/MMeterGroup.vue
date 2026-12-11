@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const storage: MeterItem[] = [
   { label: 'Photos', value: 52.4, icon: 'photo_library' },
@@ -50,20 +51,32 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMeterGroup</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Several values sharing one bar, like a phone's storage screen. Each part is a segment with its own color,
-      separated by the same gap as M3's linear progress indicator, growing in on mount and sliding when the values
-      change. The legend lists each part with its value (and share); hovering a part highlights it in both places.
-      Screen readers get every part in one label.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMeterGroup</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Several values sharing one bar, like a phone's storage screen. Each part is a segment with its own color,
+        separated by the same gap as M3's linear progress indicator, growing in on mount and sliding when the values
+        change. The legend lists each part with its value (and share); hovering a part highlights it in both places.
+        Screen readers get every part in one label.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Storage"
       description="With max, the track shows what's left and the legend ends with it."
       :code="`<template>
-  <MMeterGroup :items=&quot;storage&quot; :max=&quot;128&quot; unit=&quot;GB&quot; label=&quot;Storage&quot; />
+  <MCard variant=&quot;filled&quot; class=&quot;w-full max-w-lg p-5&quot;>
+    <MMeterGroup :items=&quot;storage&quot; :max=&quot;128&quot; unit=&quot;GB&quot; :number-format=&quot;{ maximumFractionDigits: 1 }&quot; label=&quot;Storage&quot; />
+  </MCard>
 </template>`"
+      :script="`import { MMeterGroup, MCard } from '@m3ui-vue/m3ui-vue'
+import type { MeterItem } from '@m3ui-vue/m3ui-vue'
+
+const storage: MeterItem[] = [
+  { label: 'Photos', value: 52.4, icon: 'photo_library' },
+  { label: 'Apps', value: 28.1, icon: 'apps' },
+  { label: 'System', value: 17.6, icon: 'settings' },
+]`"
     >
       <MCard variant="filled" class="w-full max-w-lg p-5">
         <MMeterGroup :items="storage" :max="128" unit="GB" :number-format="{ maximumFractionDigits: 1 }" label="Storage" />
@@ -74,15 +87,25 @@ const props: PropDef[] = [
       title="Budget"
       description="Currency through numberFormat, shares with percent, and the segments sliding to new values."
       :code="`<template>
-  <MMeterGroup
-    :items=&quot;budget&quot;
-    :max=&quot;2000&quot;
-    :number-format=&quot;{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }&quot;
-    label=&quot;November&quot;
-    percent
-    size=&quot;lg&quot;
-  />
+  <div class=&quot;flex w-full max-w-lg flex-col gap-4&quot;>
+    <MMeterGroup :items=&quot;budget&quot; :max=&quot;2000&quot; :number-format=&quot;eur&quot; label=&quot;November&quot; percent size=&quot;lg&quot; />
+    <MButton variant=&quot;tonal&quot; icon=&quot;shuffle&quot; class=&quot;self-start&quot; @click=&quot;shuffle&quot;>New month</MButton>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MMeterGroup, MButton } from '@m3ui-vue/m3ui-vue'
+import type { MeterItem } from '@m3ui-vue/m3ui-vue'
+
+const budget = ref<MeterItem[]>([
+  { label: 'Rent', value: 950 },
+  { label: 'Food', value: 420 },
+  { label: 'Transport', value: 160 },
+  { label: 'Fun', value: 210 },
+])
+function shuffle() {
+  budget.value = budget.value.map((b) => ({ ...b, value: Math.round(b.value * (0.6 + Math.random() * 0.8)) }))
+}
+const eur = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const`"
     >
       <div class="flex w-full max-w-lg flex-col gap-4">
         <MMeterGroup :items="budget" :max="2000" :number-format="eur" label="November" percent size="lg" />
@@ -94,8 +117,18 @@ const props: PropDef[] = [
       title="Results"
       description="Without max the parts fill the bar; colors by role, thin bar, no header."
       :code="`<template>
-  <MMeterGroup :items=&quot;votes&quot; size=&quot;sm&quot; percent :summary=&quot;false&quot; />
+  <div class=&quot;w-full max-w-lg&quot;>
+    <MMeterGroup :items=&quot;votes&quot; size=&quot;sm&quot; percent :summary=&quot;false&quot; />
+  </div>
 </template>`"
+      :script="`import { MMeterGroup } from '@m3ui-vue/m3ui-vue'
+import type { MeterItem } from '@m3ui-vue/m3ui-vue'
+
+const votes: MeterItem[] = [
+  { label: 'Yes', value: 412, color: 'success' },
+  { label: 'No', value: 268, color: 'error' },
+  { label: 'Abstain', value: 64, color: 'outline' },
+]`"
     >
       <div class="w-full max-w-lg">
         <MMeterGroup :items="votes" size="sm" percent :summary="false" />

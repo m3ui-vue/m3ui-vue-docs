@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const barcodeProps: PropDef[] = [
   { name: 'value', type: 'string', description: 'Data to encode. Required — there is no default.' },
@@ -28,11 +29,13 @@ const barcodeSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBarcode</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders a barcode as inline SVG. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/barcode</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBarcode</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders a barcode as inline SVG. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/barcode</code> entry point.
+      </p>
+    </PageHeader>
 
     <MCard variant="outlined" class="mb-6 p-4">
       <div class="flex items-start gap-3">
@@ -67,6 +70,7 @@ const barcodeSlots: SlotDef[] = [
       description="displayValue hides the human-readable text entirely; margin controls the quiet zone in px, and fontSize scales the displayed text when it is shown."
       :code="`<MBarcode value=&quot;987654321098&quot; format=&quot;CODE128&quot; :display-value=&quot;false&quot; :height=&quot;50&quot; />
 <MBarcode value=&quot;987654321098&quot; format=&quot;CODE128&quot; :margin=&quot;24&quot; :font-size=&quot;28&quot; />`"
+      :script="`import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'`"
     >
       <div class="flex flex-wrap items-end gap-6">
         <div class="flex flex-col items-center gap-2">

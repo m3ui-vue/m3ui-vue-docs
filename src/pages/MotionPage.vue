@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MButton, MCard, MIcon, MSegmentedButton, motionDurations, motionEasings } from '@m3ui-vue/m3ui-vue'
-import SpringDemo from '@/components/demos/SpringDemo.vue'
 import SpringDragDemo from '@/components/demos/SpringDragDemo.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
+import StylesHero from '@/components/guide/styles/StylesHero.vue'
+import StyleSection from '@/components/guide/styles/StyleSection.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import SpringCompare from '@/components/guide/styles/SpringCompare.vue'
+import SpringToy from '@/components/guide/styles/SpringToy.vue'
+import StylesNext from '@/components/guide/styles/StylesNext.vue'
 
 // ── Easings ──────────────────────────────────────────────────────────────────────────────────────
 const appMotionCode = `// main.ts: one scheme for the whole app, as M3 recommends
@@ -38,14 +43,25 @@ const durationOptions: SegmentedOption[] = [
 const durationVar = (key: string) => `--duration-${key.replace(/([a-z])(\d)$/, '$1-$2').replace(/([A-Z])/g, '-$1').toLowerCase()}`
 
 const durationRows = Object.entries(motionDurations).map(([key, ms]) => ({ name: durationVar(key), key, ms }))
+const maxDuration = Math.max(...durationRows.map((d) => d.ms))
+const durationGroups = ['short', 'medium', 'long', 'extraLong'].map((g) => ({
+  label: g === 'extraLong' ? 'Extra long' : g[0]!.toUpperCase() + g.slice(1),
+  rows: durationRows.filter((d) => d.key.replace(/\d+$/, '') === g),
+}))
+
+/** An easing's curve as an SVG path in a 40×40 box (progress up, time right) */
+function curvePath(p: readonly number[]): string {
+  const [x1, y1, x2, y2] = p as [number, number, number, number]
+  const X = (v: number) => (v * 40).toFixed(1)
+  const Y = (v: number) => (40 - v * 40).toFixed(1)
+  return `M0,40 C${X(x1)},${Y(y1)} ${X(x2)},${Y(y2)} 40,0`
+}
 
 // ── Springs ──────────────────────────────────────────────────────────────────────────────────────
-const scheme = ref<'standard' | 'expressive'>('expressive')
 const schemeOptions: SegmentedOption[] = [
   { value: 'standard', label: 'Standard' },
   { value: 'expressive', label: 'Expressive' },
 ]
-const springOn = ref(false)
 
 // ── Examples ─────────────────────────────────────────────────────────────────────────────────────
 const openCard = ref<number | null>(null)
@@ -91,80 +107,105 @@ ease(0.5)                              // progress through the curve at half tim
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Motion</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's motion tokens, for animations of your own that should feel like the components': easing curves
-      and durations as Tailwind utilities and CSS variables, and the springs of the two motion schemes in JS.
-    </p>
+    <StylesHero>
+      <h1 class="mb-2 text-headline-large font-medium">Motion</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's motion tokens, for animations of your own that should feel like the components': easing curves
+        and durations as Tailwind utilities and CSS variables, and the springs of the two motion schemes in JS.
+      </p>
+      <template #art>
+        <SpringToy />
+      </template>
+    </StylesHero>
 
-    <h2 class="mb-4 text-headline-small font-medium">Easing</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Each curve is a <code>--ease-*</code> variable, so Tailwind gives you an <code>ease-*</code> class. Press play
-      to send each dot across with its curve.
-    </p>
-    <div class="mb-4 flex flex-wrap items-center gap-3">
-      <MButton :icon="played ? 'replay' : 'play_arrow'" @click="played = !played">{{ played ? 'Back' : 'Play' }}</MButton>
-      <MSegmentedButton v-model="duration" :options="durationOptions" density="compact" />
-    </div>
-    <MCard class="mb-10 overflow-hidden">
-      <div v-for="e in easings" :key="e.cls" class="border-b border-outline-variant px-4 py-3 last:border-b-0">
-        <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
-          <code class="text-label-medium text-primary">{{ e.cls }}</code>
-          <span class="text-label-small text-on-surface-variant">{{ e.use }} · cubic-bezier({{ motionEasings[e.key].join(', ') }})</span>
+    <StyleSection id="easing" toc="Easing" n="01" overline="Seven curves" shape="Arch" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">Easing</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Each curve is a <code>--ease-*</code> variable, so Tailwind gives you an <code>ease-*</code> class. Press play
+        to send each dot across with its curve.
+      </p>
+      <div class="rounded-[2.5rem] bg-surface-container p-2 sm:p-3">
+        <div class="flex flex-wrap items-center gap-3 px-3 pb-3 pt-2">
+          <MButton :icon="played ? 'replay' : 'play_arrow'" @click="played = !played">{{ played ? 'Back' : 'Play' }}</MButton>
+          <div class="max-w-full overflow-x-auto">
+            <MSegmentedButton v-model="duration" :options="durationOptions" density="compact" />
+          </div>
         </div>
-        <div class="relative h-6 rounded-full bg-surface-container-high">
-          <div
-            class="absolute top-0 h-6 w-6 rounded-full bg-primary transition-[left]"
-            :class="e.cls"
-            :style="{ left: played ? 'calc(100% - 24px)' : '0px', transitionDuration: `var(${durationVar(duration)})` }"
-          />
+        <div class="flex flex-col gap-1.5">
+          <div v-for="e in easings" :key="e.cls" class="flex min-w-0 items-center gap-3 rounded-[1.75rem] bg-surface p-3 sm:gap-4 sm:p-4">
+            <svg viewBox="-4 -4 48 48" class="h-12 w-12 shrink-0 rounded-[0.875rem] bg-tertiary-container" aria-hidden="true">
+              <path :d="curvePath(motionEasings[e.key])" fill="none" stroke="var(--color-on-tertiary-container)" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="min-w-0 flex-1">
+              <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+                <code class="text-label-medium text-primary">{{ e.cls }}</code>
+                <span class="text-label-small text-on-surface-variant">{{ e.use }} · cubic-bezier({{ motionEasings[e.key].join(', ') }})</span>
+              </div>
+              <div class="relative h-6 rounded-full bg-surface-container-high">
+                <div
+                  class="absolute top-0 h-6 w-6 rounded-full bg-primary transition-[left]"
+                  :class="e.cls"
+                  :style="{ left: played ? 'calc(100% - 24px)' : '0px', transitionDuration: `var(${durationVar(duration)})` }"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </MCard>
+    </StyleSection>
 
-    <h2 class="mb-4 text-headline-small font-medium">Duration</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Short for small changes (a switch, a ripple), medium for most transitions, long and extra-long for large
-      surfaces moving across the screen. Use them with Tailwind's <code>duration-(--duration-medium-2)</code>.
-    </p>
-    <MCard class="mb-10 overflow-hidden">
-      <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div v-for="d in durationRows" :key="d.name" class="flex items-center justify-between border-b border-outline-variant px-4 py-2 sm:odd:border-e">
-          <code class="text-label-medium text-primary">{{ d.name }}</code>
-          <span class="text-label-large text-on-surface-variant">{{ d.ms }}ms</span>
+    <StyleSection id="duration" toc="Duration" n="02" overline="50ms to 1s" shape="Pill" tone="primary">
+      <h2 class="mb-4 text-headline-small font-medium">Duration</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Short for small changes (a switch, a ripple), medium for most transitions, long and extra-long for large
+        surfaces moving across the screen. Use them with Tailwind's <code>duration-(--duration-medium-2)</code>.
+      </p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div v-for="g in durationGroups" :key="g.label" class="min-w-0 rounded-[2rem] bg-surface-container-low p-4 sm:p-5">
+          <span class="mb-3 block text-title-medium font-medium">{{ g.label }}</span>
+          <div class="flex flex-col gap-2.5">
+            <div v-for="d in g.rows" :key="d.name" class="min-w-0">
+              <div class="mb-1 flex items-baseline justify-between gap-3">
+                <code class="min-w-0 truncate text-label-medium text-primary">{{ d.name }}</code>
+                <span class="shrink-0 text-label-large text-on-surface-variant">{{ d.ms }}ms</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-surface-container-highest">
+                <div class="h-full rounded-full bg-primary" :style="{ width: `${(d.ms / maxDuration) * 100}%` }" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </MCard>
+    </StyleSection>
 
-    <h2 class="mb-4 text-headline-small font-medium">Springs</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Components move on springs, not curves: a spring can be retargeted mid-flight and keeps its speed. Spatial
-      springs move things, effects springs fade colors and opacity without overshooting. The Standard scheme is
-      calm; the Expressive one bounces. They're in <code>motionSprings</code>, ready for
-      <RouterLink to="/composables/usespring" class="text-primary underline">useSpring</RouterLink>.
-    </p>
-    <div class="mb-4 flex flex-wrap items-center gap-3">
-      <MButton :icon="springOn ? 'replay' : 'play_arrow'" @click="springOn = !springOn">{{ springOn ? 'Back' : 'Play' }}</MButton>
-      <MSegmentedButton v-model="scheme" :options="schemeOptions" density="compact" />
-    </div>
-    <MCard class="mb-10 overflow-hidden">
-      <SpringDemo :key="scheme" :scheme="scheme" :on="springOn" />
-    </MCard>
+    <StyleSection id="springs" toc="Springs" n="03" overline="Standard and Expressive" shape="SoftBurst" tone="secondary">
+      <h2 class="mb-4 text-headline-small font-medium">Springs</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Components move on springs, not curves: a spring can be retargeted mid-flight and keeps its speed. Spatial
+        springs move things, effects springs fade colors and opacity without overshooting. The Standard scheme is
+        calm; the Expressive one bounces. They're in <code>motionSprings</code>, ready for
+        <RouterLink to="/composables/usespring" class="text-primary underline">useSpring</RouterLink>.
+      </p>
+      <SpringCompare />
 
-    <h3 class="mb-2 text-title-medium font-medium">One scheme for the app, and reduced motion</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      M3 asks each product to pick one scheme. <code>createM3UI({ motionScheme: 'expressive' })</code> switches the
-      components that follow the app's scheme (sheets, drawers, menus, the time scroller, scroll reveals…) to the
-      Expressive springs; components that are Expressive by design, like the FAB menu and the loading indicator, keep
-      theirs. Every component also honors the device's "reduce motion" setting, and
-      <code>reducedMotion: 'always'</code> turns that on regardless, for an in-app setting. Both are attributes on
-      <code>&lt;html&gt;</code> (<code>data-m3-motion-scheme</code>, <code>data-m3-motion="reduce"</code>), so a
-      server-rendered page can set them too. <code>getMotionScheme()</code> and <code>shouldReduceMotion()</code> let
-      your own animations follow the same choices.
-    </p>
-    <MCodeEditor :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" class="mb-10" />
+      <h3 class="mb-2 text-title-medium font-medium">One scheme for the app, and reduced motion</h3>
+      <p class="mb-3 text-body-medium text-on-surface-variant">
+        M3 asks each product to pick one scheme. <code>createM3UI({ motionScheme: 'expressive' })</code> switches the
+        components that follow the app's scheme (sheets, drawers, menus, the time scroller, scroll reveals…) to the
+        Expressive springs; components that are Expressive by design, like the FAB menu and the loading indicator, keep
+        theirs. Every component also honors the device's "reduce motion" setting, and
+        <code>reducedMotion: 'always'</code> turns that on regardless, for an in-app setting. Both are attributes on
+        <code>&lt;html&gt;</code> (<code>data-m3-motion-scheme</code>, <code>data-m3-motion="reduce"</code>), so a
+        server-rendered page can set them too. <code>getMotionScheme()</code> and <code>shouldReduceMotion()</code> let
+        your own animations follow the same choices.
+      </p>
+      <GuideCode label="main.ts" icon="javascript">
+        <MCodeEditor :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
+      </GuideCode>
+    </StyleSection>
 
-    <h2 class="mb-4 text-headline-small font-medium">Examples</h2>
+    <StyleSection id="examples" toc="Examples" n="04" overline="Recipes" shape="Puffy" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">Examples</h2>
 
     <ComponentDemo
       title="Expand a card"
@@ -273,9 +314,20 @@ const { snap } = useSpring(
         <SpringDragDemo :key="dragScheme" :scheme="dragScheme" />
       </div>
     </ComponentDemo>
+    </StyleSection>
 
-    <h2 class="mb-4 mt-10 text-headline-small font-medium">Using them</h2>
-    <MCodeEditor :model-value="cssCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" class="mb-4" />
-    <MCodeEditor :model-value="jsCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
+    <StyleSection id="using-them" toc="Using them" n="05" overline="In CSS and JS" shape="Cookie6Sided" tone="primary">
+      <h2 class="mb-4 mt-10 text-headline-small font-medium">Using them</h2>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <GuideCode label="CSS" icon="css">
+          <MCodeEditor :model-value="cssCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
+        </GuideCode>
+        <GuideCode label="JavaScript" icon="javascript">
+          <MCodeEditor :model-value="jsCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
+        </GuideCode>
+      </div>
+    </StyleSection>
+
+    <StylesNext />
   </div>
 </template>

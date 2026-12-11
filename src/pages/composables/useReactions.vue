@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { react } = useReactions()
 
@@ -48,27 +49,32 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useReactions</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An emoji or an icon that pops up and floats away swaying, the way reactions rise over a live stream or a video
-      call. Tap again and again for a stream of them. Each one is animated by the browser's compositor, in a layer over
-      the page that ignores clicks and screen readers; with reduced motion they only fade in and out where they start.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useReactions</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An emoji or an icon that pops up and floats away swaying, the way reactions rise over a live stream or a video
+        call. Tap again and again for a stream of them. Each one is animated by the browser's compositor, in a layer over
+        the page that ignores clicks and screen readers; with reduced motion they only fade in and out where they start.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Emoji Reactions"
       description="Pass the click event and it floats up from the pointer."
-      :code="`<script setup>
-import { useReactions } from '@m3ui-vue/m3ui-vue'
-const { react } = useReactions()
-const emojis = ['💖', '👍', '🎉', '😂', '😮', '👏']
-</script>
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-1 rounded-full bg-surface-container px-3 py-1&quot;>
+  <button
+    v-for=&quot;e in emojis&quot;
+    :key=&quot;e&quot;
+    type=&quot;button&quot;
+    class=&quot;grid size-12 cursor-pointer place-items-center rounded-full text-2xl transition-transform hover:bg-on-surface/8 active:scale-90&quot;
+    :aria-label=&quot;\`React \${e}\`&quot;
+    @click=&quot;react($event, e)&quot;
+  >{{ e }}</button>
+</div>`"
+      :script="`import { useReactions } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <button v-for=&quot;e in emojis&quot; :key=&quot;e&quot; type=&quot;button&quot; class=&quot;size-12 rounded-full text-2xl&quot; @click=&quot;react($event, e)&quot;>
-    {{ e }}
-  </button>
-</template>`"
+const { react } = useReactions()
+const emojis = ['💖', '👍', '🎉', '😂', '😮', '👏']`"
     >
       <div class="flex flex-wrap justify-center gap-1 rounded-full bg-surface-container px-3 py-1">
         <button
@@ -85,14 +91,18 @@ const emojis = ['💖', '👍', '🎉', '😂', '😮', '👏']
     <ComponentDemo
       title="A Like Button"
       description="An icon floats from the button's center on every tap, filled and in its color."
-      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;favorite&quot; @click=&quot;like&quot;>{{ likes }}</MButton>
+      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;favorite&quot; @click=&quot;like&quot;>{{ likes }}</MButton>`"
+      :script="`import { ref } from 'vue'
+import { MButton, useReactions } from '@m3ui-vue/m3ui-vue'
 
-<script setup>
-function like(e) {
+const { react } = useReactions()
+
+// A like that counts and floats a heart on each tap
+const likes = ref(128)
+function like(e: MouseEvent) {
   likes.value++
-  react(e.currentTarget, { icon: 'favorite', color: '#e91e63' })
-}
-</script>`"
+  react(e.currentTarget as Element, { icon: 'favorite', color: '#e91e63' })
+}`"
     >
       <MButton variant="tonal" icon="favorite" @click="like">{{ likes }}</MButton>
     </ComponentDemo>
@@ -100,11 +110,17 @@ function like(e) {
     <ComponentDemo
       title="A Handful, and Bigger"
       description="count sends several at once, a little apart; size, distance, duration and sway shape how they float. An icon takes the primary color of the scheme it starts in."
-      :code="`<MButton @click=&quot;react($event, '👏', { count: 6 })&quot;>Applause</MButton>
-<MButton @click=&quot;react($event, '🚀', { size: 56, distance: 420, duration: 3000 })&quot;>To the moon</MButton>
-<MScheme seed=&quot;#3b8a5a&quot;>
-  <MButton @click=&quot;react($event, { icon: 'thumb_up' }, { count: 3 })&quot;>Agree</MButton>
-</MScheme>`"
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;react($event, '👏', { count: 6 })&quot;>👏 Applause</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;react($event, '🚀', { size: 56, distance: 420, duration: 3000 })&quot;>🚀 To the moon</MButton>
+  <MScheme seed=&quot;#3b8a5a&quot;>
+    <MButton icon=&quot;thumb_up&quot; @click=&quot;react($event, { icon: 'thumb_up' }, { count: 3 })&quot;>Agree</MButton>
+  </MScheme>
+  <MIconButton icon=&quot;star&quot; variant=&quot;tonal&quot; aria-label=&quot;Star&quot; @click=&quot;react($event, { icon: 'star', color: '#f5b400' }, { count: 4, sway: 40 })&quot; />
+</div>`"
+      :script="`import { MButton, MIconButton, MScheme, useReactions } from '@m3ui-vue/m3ui-vue'
+
+const { react } = useReactions()`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MButton variant="tonal" @click="react($event, '👏', { count: 6 })">👏 Applause</MButton>

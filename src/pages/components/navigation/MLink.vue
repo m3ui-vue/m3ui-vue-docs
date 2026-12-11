@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const linkProps: PropDef[] = [
   { name: 'to', type: 'string | RouteLocation', description: 'A vue-router location: a RouterLink with vue-router, an <a href> (string only) without it' },
@@ -27,21 +28,24 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MLink</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A text link that knows where it goes. With <code>to</code> it's a vue-router RouterLink (a plain
-      <code>&lt;a href&gt;</code> in an app without vue-router); with <code>href</code>, always an
-      <code>&lt;a&gt;</code>. Links to another site are spotted from the URL and handled for you:
-      <code>rel="noopener noreferrer"</code>, a new tab, the <code>open_in_new</code> icon, and a note for screen readers
-      that it opens a new tab. It stays inline, so a long link wraps with the text around it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MLink</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A text link that knows where it goes. With <code>to</code> it's a vue-router RouterLink (a plain
+        <code>&lt;a href&gt;</code> in an app without vue-router); with <code>href</code>, always an
+        <code>&lt;a&gt;</code>. Links to another site are spotted from the URL and handled for you:
+        <code>rel="noopener noreferrer"</code>, a new tab, the <code>open_in_new</code> icon, and a note for screen readers
+        that it opens a new tab. It stays inline, so a long link wraps with the text around it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="In running text"
       description="Internal links stay in the tab; the external one is detected from its URL. Underlined by default, so a link in a paragraph isn't told apart by color alone."
-      :code="`<p>
+      :code="`<p class=&quot;max-w-prose text-body-large&quot;>
   Read the <MLink to=&quot;/setup&quot;>setup guide</MLink>, then check the
-  <MLink href=&quot;https://m3.material.io&quot;>Material 3 guidelines</MLink> for the details.
+  <MLink href=&quot;https://m3.material.io&quot;>Material 3 guidelines</MLink> for the details behind each component,
+  or report a problem on <MLink href=&quot;https://github.com/m3ui-vue/m3ui-vue/issues&quot; icon=&quot;bug_report&quot;>GitHub</MLink>.
 </p>`"
     >
       <p class="max-w-prose text-body-large">
@@ -54,10 +58,12 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
     <ComponentDemo
       title="Downloads, icons and colors"
       description="download adds the attribute and its icon (a string names the saved file); newTab opens a same-site page in a new tab; color takes a role or inherit."
-      :code="`<MLink href=&quot;/report.csv&quot; download=&quot;sales-2026.csv&quot;>Sales report</MLink>
-<MLink href=&quot;/print/invoice/42&quot; new-tab icon=&quot;print&quot;>Printable invoice</MLink>
-<MLink to=&quot;/billing&quot; color=&quot;error&quot; icon=&quot;warning&quot;>Payment failed: update card</MLink>
-<MLink href=&quot;https://status.example.com&quot; color=&quot;inherit&quot; underline=&quot;hover&quot;>Status page</MLink>`"
+      :code="`<div class=&quot;flex flex-col items-start gap-3 text-body-large&quot;>
+  <MLink href=&quot;/favicon-192.png&quot; download=&quot;m3ui-logo.png&quot;>Download the logo</MLink>
+  <MLink href=&quot;/components&quot; new-tab icon=&quot;widgets&quot;>All components in a new tab</MLink>
+  <MLink to=&quot;/colors&quot; color=&quot;error&quot; icon=&quot;warning&quot;>Payment failed: update card</MLink>
+  <MLink href=&quot;https://status.example.com&quot; color=&quot;inherit&quot; underline=&quot;hover&quot;>Status page</MLink>
+</div>`"
     >
       <div class="flex flex-col items-start gap-3 text-body-large">
         <MLink href="/favicon-192.png" download="m3ui-logo.png">Download the logo</MLink>

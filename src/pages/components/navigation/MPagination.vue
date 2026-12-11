@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const paginationProps: PropDef[] = [
   { name: 'page', type: 'number', description: 'Current page (1-based)' },
@@ -29,17 +30,27 @@ const numberedPage2 = ref(1)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPagination</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Page navigation: previous/next with an automatically computed range label, or the page numbers themselves
-      (variant="pages"). Its texts (“1–10 of 25”, “Page 1 of 3” and the buttons’ labels) come from the app’s locale.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPagination</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Page navigation: previous/next with an automatically computed range label, or the page numbers themselves
+        (variant="pages"). Its texts (“1–10 of 25”, “Page 1 of 3” and the buttons’ labels) come from the app’s locale.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Pagination"
       description="Page navigation with automatic page range calculation."
-      :code="`<MPagination :page=&quot;page&quot; :per-page=&quot;10&quot; :total=&quot;87&quot; @update:page=&quot;page = $event&quot; />`"
-      :script="`const page = ref(1)`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MPagination :page=&quot;page&quot; :per-page=&quot;10&quot; :total=&quot;87&quot; @update:page=&quot;page = $event&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Page {{ page }} of {{ Math.ceil(87 / 10) }} — showing items {{ (page - 1) * 10 + 1 }}–{{ Math.min(page * 10, 87) }} of 87
+  </span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPagination } from '@m3ui-vue/m3ui-vue'
+
+const page = ref(1)`"
     >
       <div class="flex w-full flex-col items-center gap-4">
         <MPagination :page="page" :per-page="10" :total="87" @update:page="page = $event" />
@@ -52,9 +63,15 @@ const numberedPage2 = ref(1)
     <ComponentDemo
       title="Page numbers"
       description="variant=&quot;pages&quot; shows the first and last page, the current one with siblings on each side, and a gap (…) only where it hides two or more pages, so the bar keeps its width while you page through. showFirstLast adds jump-to-end buttons (in either variant); showRange adds the range label."
-      :code="`<MPagination v-model:page=&quot;page&quot; :per-page=&quot;10&quot; :total=&quot;200&quot; variant=&quot;pages&quot; />
-<MPagination v-model:page=&quot;page&quot; :per-page=&quot;25&quot; :total=&quot;1000&quot; variant=&quot;pages&quot; :siblings=&quot;2&quot; show-first-last show-range />`"
-      :script="`const page = ref(7)`"
+      :code="`<div class=&quot;flex w-full flex-col items-stretch gap-6&quot;>
+  <MPagination v-model:page=&quot;numberedPage&quot; :per-page=&quot;10&quot; :total=&quot;200&quot; variant=&quot;pages&quot; />
+  <MPagination v-model:page=&quot;numberedPage2&quot; :per-page=&quot;25&quot; :total=&quot;1000&quot; variant=&quot;pages&quot; :siblings=&quot;2&quot; show-first-last show-range />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPagination } from '@m3ui-vue/m3ui-vue'
+
+const numberedPage = ref(7)
+const numberedPage2 = ref(1)`"
     >
       <div class="flex w-full flex-col items-stretch gap-6">
         <MPagination v-model:page="numberedPage" :per-page="10" :total="200" variant="pages" />
@@ -66,6 +83,10 @@ const numberedPage2 = ref(1)
       title="Small Total"
       description="With a total smaller than perPage, there's only one page and both buttons stay disabled."
       :code="`<MPagination :page=&quot;page&quot; :per-page=&quot;10&quot; :total=&quot;4&quot; @update:page=&quot;page = $event&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MPagination } from '@m3ui-vue/m3ui-vue'
+
+const page = ref(1)`"
     >
       <MPagination :page="smallPage" :per-page="10" :total="4" @update:page="smallPage = $event" />
     </ComponentDemo>

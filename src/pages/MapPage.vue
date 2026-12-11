@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { iconMap } from '@/nav/sections'
+import PageHeader from '@/components/PageHeader.vue'
+import OverviewGrid from '@/components/OverviewGrid.vue'
 
 const components = [
   { name: 'MMap', description: 'A MapLibre map for any style, its view as a v-model, with M3 controls that follow the theme.' },
@@ -25,28 +25,15 @@ const components = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Map</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A MapLibre map and the components that go inside it: markers, popups, GeoJSON, controls, layer lists from the
-      style's conventions, identify, hover, measuring, filters and search. All from the /map entry point, with
-      maplibre-gl as an optional peer dependency.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Map</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A MapLibre map and the components that go inside it: markers, popups, GeoJSON, controls, layer lists from the
+        style's conventions, identify, hover, measuring, filters and search. All from the /map entry point, with
+        maplibre-gl as an optional peer dependency.
+      </p>
+    </PageHeader>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <router-link
-        v-for="c in components"
-        :key="c.name"
-        :to="`/components/map/${c.name.toLowerCase()}`"
-        class="no-underline"
-      >
-        <MCard clickable class="flex h-full flex-col gap-2 p-4">
-          <div class="flex items-center gap-2">
-            <MIcon :name="iconMap[c.name] ?? 'code'" :size="22" class="text-primary" />
-            <span class="text-title-medium font-medium">{{ c.name }}</span>
-          </div>
-          <p class="text-body-small text-on-surface-variant">{{ c.description }}</p>
-        </MCard>
-      </router-link>
-    </div>
+    <OverviewGrid :items="components" base="/components/map" />
   </div>
 </template>

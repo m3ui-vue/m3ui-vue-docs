@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const markdownSource = `# Hello World
 
@@ -68,28 +69,75 @@ const markdownProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMarkdown</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders markdown source as styled HTML — headings, lists, tables, blockquotes, links, and fenced code blocks
-      with optional syntax highlighting, line highlighting, and a copy button.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMarkdown</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders markdown source as styled HTML — headings, lists, tables, blockquotes, links, and fenced code blocks
+        with optional syntax highlighting, line highlighting, and a copy button.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Markdown Renderer"
       description="Render markdown content with syntax highlighting, lists, links, and more. Install highlight.js for code coloring."
-      :code="`<MMarkdown :source=&quot;source&quot; />`"
-      :script="`import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;p-6&quot;>
+    <MMarkdown :source=&quot;markdownSource&quot; />
+  </MCard>
+</div>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'
+import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
 
-const source = \`# Hello World
+const markdownSource = \`# Hello World
 
 This is **bold** and this is *italic*.
 
-\\\`\\\`\\\`ts copy {2}
-function greet(name: string): string {
-  return \\\\\`Hello, \\\${name}!\\\\\`
+- Item one
+- Item two
+- Item three
+
+## Syntax Highlighting
+
+\\\`\\\`\\\`typescript copy {3-5}
+interface User {
+  name: string
+  age: number
+  active: boolean
 }
+
+function greet(user: User): string {
+  // Return a personalized greeting
+  const prefix = user.active ? &quot;Welcome back&quot; : &quot;Hello&quot;
+  return \\\`\\\${prefix}, \\\${user.name}! You are \\\${user.age} years old.\\\`
+}
+
+const admin: User = { name: &quot;Alice&quot;, age: 30, active: true }
+console.log(greet(admin))
 \\\`\\\`\\\`
-\``"
+
+\\\`\\\`\\\`html copy {3}
+<template>
+  <div class=&quot;container&quot;>
+    <h1>{{ title }}</h1>
+    <MButton variant=&quot;filled&quot; @click=&quot;onClick&quot;>
+      Click me
+    </MButton>
+  </div>
+</template>
+\\\`\\\`\\\`
+
+> Add \\\\\\\`copy\\\\\\\` for a copy button, and \\\\\\\`{1,3-5}\\\\\\\` to highlight lines.
+
+## Table Example
+
+| Component | Category | Status |
+|-----------|----------|--------|
+| MButton | Actions | Stable |
+| MCard | Containers | Stable |
+| MMarkdown | Editors | Beta |
+| MDataTable | Data | Stable |
+
+[Visit Google](https://google.com)\``"
     >
       <div class="w-full">
         <MCard variant="outlined" class="p-6">
@@ -101,7 +149,20 @@ function greet(name: string): string {
     <ComponentDemo
       title="Breaks & Linkify"
       description="With linkify off, bare URLs render as plain text instead of links; breaks controls whether a single newline becomes a <br>."
-      :code="`<MMarkdown :source=&quot;source&quot; :linkify=&quot;false&quot; :breaks=&quot;true&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4 sm:flex-row&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full p-4&quot;>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>linkify: true (default)</p>
+    <MMarkdown :source=&quot;linkifySource&quot; :linkify=&quot;true&quot; :breaks=&quot;true&quot; />
+  </MCard>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full p-4&quot;>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>linkify: false</p>
+    <MMarkdown :source=&quot;linkifySource&quot; :linkify=&quot;false&quot; :breaks=&quot;true&quot; />
+  </MCard>
+</div>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'
+import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
+
+const linkifySource = \`Auto-linked when linkify is on: https://m3ui.dev\\nNot auto-linked when it's off.\\n\\nA line break here\\nbecomes a <br> when breaks is on.\``"
     >
       <div class="flex w-full flex-col gap-4 sm:flex-row">
         <MCard variant="outlined" class="w-full p-4">

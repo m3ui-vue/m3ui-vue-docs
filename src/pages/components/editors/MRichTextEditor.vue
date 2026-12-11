@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const richTextContent = ref('<p>This is <strong>bold</strong> and <em>italic</em> text.</p><p>Try editing this content!</p>')
 const richTextDisabledContent = ref('<p>This editor is <strong>disabled</strong> — the toolbar and content are not editable.</p>')
@@ -76,20 +77,24 @@ const richTextTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRichTextEditor</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A WYSIWYG editor built on tiptap, with a formatting toolbar covering text styles, lists, alignment,
-      links, and images.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRichTextEditor</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A WYSIWYG editor built on tiptap, with a formatting toolbar covering text styles, lists, alignment,
+        links, and images.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Rich Text Editor"
       description="WYSIWYG editor with formatting toolbar."
-      :code="`<MRichTextEditor v-model=&quot;content&quot; placeholder=&quot;Start writing...&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MRichTextEditor v-model=&quot;richTextContent&quot; placeholder=&quot;Start writing...&quot; />
+</div>`"
       :script="`import { ref } from 'vue'
 import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
 
-const content = ref('<p>Hello <strong>world</strong>!</p>')`"
+const richTextContent = ref('<p>This is <strong>bold</strong> and <em>italic</em> text.</p><p>Try editing this content!</p>')`"
     >
       <div class="w-full">
         <MRichTextEditor v-model="richTextContent" placeholder="Start writing..." />
@@ -99,13 +104,20 @@ const content = ref('<p>Hello <strong>world</strong>!</p>')`"
     <ComponentDemo
       title="Fill the height"
       description="With fill, the editor takes the height you give it (here flex-1 inside a fixed-height card, like a mail composer) and scrolls its text inside, keeping the toolbar in view. Without it the editor grows with its content from minHeight."
-      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex h-96 flex-col&quot;>
-  <div class=&quot;border-b border-outline-variant px-4 py-3&quot;>To: team@example.com</div>
-  <div class=&quot;border-b border-outline-variant px-4 py-3&quot;>Subject: Sync notes</div>
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex h-96 w-full flex-col overflow-hidden p-0&quot;>
+  <div class=&quot;border-b border-outline-variant px-4 py-3 text-body-large text-on-surface-variant&quot;>To: team@example.com</div>
+  <div class=&quot;border-b border-outline-variant px-4 py-3 text-body-large text-on-surface&quot;>Subject: Sync notes</div>
   <div class=&quot;flex min-h-0 flex-1 flex-col p-2&quot;>
-    <MRichTextEditor v-model=&quot;content&quot; fill class=&quot;flex-1&quot; />
+    <MRichTextEditor v-model=&quot;richTextFillContent&quot; fill class=&quot;flex-1&quot; />
   </div>
 </MCard>`"
+      :script="`import { ref } from 'vue'
+import { MCard } from '@m3ui-vue/m3ui-vue'
+import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
+
+const richTextFillContent = ref(
+  '<p>Hi team,</p><p>Here are the notes from today\\'s sync:</p><ul><li>The new onboarding ships on Monday</li><li>Design review moves to Thursday</li><li>Please update your tickets before Friday</li></ul><p>Keep typing below: the toolbar stays put and the text scrolls inside the editor, while the editor itself keeps the height of the card.</p><p>Thanks!</p>',
+)`"
     >
       <MCard variant="outlined" class="flex h-96 w-full flex-col overflow-hidden p-0">
         <div class="border-b border-outline-variant px-4 py-3 text-body-large text-on-surface-variant">To: team@example.com</div>
@@ -119,7 +131,13 @@ const content = ref('<p>Hello <strong>world</strong>!</p>')`"
     <ComponentDemo
       title="Disabled"
       description="With disabled, the toolbar disappears and the content becomes non-editable, shown at reduced opacity."
-      :code="`<MRichTextEditor v-model=&quot;content&quot; :disabled=&quot;true&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MRichTextEditor v-model=&quot;richTextDisabledContent&quot; :disabled=&quot;true&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
+
+const richTextDisabledContent = ref('<p>This editor is <strong>disabled</strong> — the toolbar and content are not editable.</p>')`"
     >
       <div class="w-full">
         <MRichTextEditor v-model="richTextDisabledContent" :disabled="true" />
@@ -129,14 +147,16 @@ const content = ref('<p>Hello <strong>world</strong>!</p>')`"
     <ComponentDemo
       title="Custom Labels (i18n)"
       description="Override any toolbar/dialog label via the labels prop, independent of the app-wide locale."
-      :code="`<MRichTextEditor v-model=&quot;content&quot; :labels=&quot;labels&quot; />`"
-      :script="`const labels = {
-  bold: 'Negrita',
-  italic: 'Cursiva',
-  underline: 'Subrayado',
-  link: 'Enlace',
-  image: 'Imagen',
-}`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MRichTextEditor
+    v-model=&quot;richTextEsContent&quot;
+    :labels=&quot;{ bold: 'Negrita', italic: 'Cursiva', underline: 'Subrayado', link: 'Enlace', image: 'Imagen' }&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
+
+const richTextEsContent = ref('<p>Editor con la barra de herramientas <strong>en español</strong>.</p>')`"
     >
       <div class="w-full">
         <MRichTextEditor

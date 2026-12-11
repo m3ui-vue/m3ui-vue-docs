@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const sideSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
@@ -40,27 +41,30 @@ const sideSheetDetached = ref(false)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSideSheet</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A modal side sheet: a panel that slides in from the end edge of the screen (the right, or the left in a
-      right-to-left page), with 16px corners on its inner edge. A finger or pen drags it closed from anywhere on
-      it, as Android's side sheet does, and a mouse from its inner edge (released past half its width, or flung faster than 500px/s), or tapping the scrim. Compose has no side sheet,
-      so its tokens and thresholds follow Material Components for Android.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSideSheet</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A modal side sheet: a panel that slides in from the end edge of the screen (the right, or the left in a
+        right-to-left page), with 16px corners on its inner edge. A finger or pen drags it closed from anywhere on
+        it, as Android's side sheet does, and a mouse from its inner edge (released past half its width, or flung faster than 500px/s), or tapping the scrim. Compose has no side sheet,
+        so its tokens and thresholds follow Material Components for Android.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Side Sheet"
       description="A panel that slides in from the right. Swipe it closed with a finger from anywhere on it, or drag its left edge with a mouse."
-      :code="`<script setup>
-const open = ref(false)
-<\/script>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Side Sheet</MButton>
+<MSideSheet v-model=&quot;open&quot; title=&quot;Details&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    This is a basic side sheet that slides in from the right side of the screen.
+    Swipe it to the right to dismiss it (with a mouse, from its left edge).
+  </p>
+</MSideSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSideSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open Side Sheet</MButton>
-  <MSideSheet v-model=&quot;open&quot; title=&quot;Details&quot;>
-    <p>Side sheet content goes here.</p>
-  </MSideSheet>
-</template>`"
+const open = ref(false)`"
     >
       <MButton @click="sideSheetOpen = true">Open Side Sheet</MButton>
       <MSideSheet v-model="sideSheetOpen" title="Details">
@@ -74,22 +78,21 @@ const open = ref(false)
     <ComponentDemo
       title="Wide Side Sheet with Form"
       description="Use the width prop to control the panel width. Supports actions and custom header slots."
-      :code="`<script setup>
-const open = ref(false)
-<\/script>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Wide Sheet</MButton>
+<MSideSheet v-model=&quot;open&quot; title=&quot;Edit Profile&quot; width=&quot;w-96&quot;>
+  <div class=&quot;space-y-4 text-body-medium text-on-surface-variant&quot;>
+    <p>This side sheet uses a wider panel (w-96) and includes action buttons in the footer.</p>
+    <p>You could place form fields, settings, or any detailed content here.</p>
+  </div>
+  <template #actions>
+    <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
+    <MButton @click=&quot;open = false&quot;>Save</MButton>
+  </template>
+</MSideSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSideSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open Wide Sheet</MButton>
-  <MSideSheet v-model=&quot;open&quot; title=&quot;Edit Profile&quot; width=&quot;w-96&quot;>
-    <div class=&quot;space-y-4&quot;>
-      <p>Form content goes here...</p>
-    </div>
-    <template #actions>
-      <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
-      <MButton @click=&quot;open = false&quot;>Save</MButton>
-    </template>
-  </MSideSheet>
-</template>`"
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sideSheetWide = true">Open Wide Sheet</MButton>
       <MSideSheet v-model="sideSheetWide" title="Edit Profile" width="w-96">
@@ -107,15 +110,23 @@ const open = ref(false)
     <ComponentDemo
       title="Custom Header"
       description="Use the header slot to replace the title text entirely — the close button is still rendered alongside it."
-      :code="`<MSideSheet v-model=&quot;open&quot;>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Sheet with Custom Header</MButton>
+<MSideSheet v-model=&quot;open&quot;>
   <template #header>
-    <div class=&quot;flex items-center gap-2&quot;>
+    <div class=&quot;flex items-center gap-2 text-on-surface&quot;>
       <MIcon name=&quot;filter_list&quot; :size=&quot;20&quot; />
       <span class=&quot;text-title-large&quot;>Filters</span>
     </div>
   </template>
-  <p>Filter controls go here.</p>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    The header slot replaces the default title text — useful when you need an icon or
+    other rich content next to the title.
+  </p>
 </MSideSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSideSheet, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sideSheetHeader = true">Open Sheet with Custom Header</MButton>
       <MSideSheet v-model="sideSheetHeader">
@@ -135,9 +146,16 @@ const open = ref(false)
     <ComponentDemo
       title="Detached"
       description="detached floats the sheet 16px from the screen edges with all four corners rounded."
-      :code="`<MSideSheet v-model=&quot;open&quot; title=&quot;Details&quot; detached>
-  <p>Side sheet content goes here.</p>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Detached Sheet</MButton>
+<MSideSheet v-model=&quot;open&quot; title=&quot;Details&quot; detached>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    A detached side sheet keeps a 16px margin from the edges of the screen.
+  </p>
 </MSideSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSideSheet } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sideSheetDetached = true">Open Detached Sheet</MButton>
       <MSideSheet v-model="sideSheetDetached" title="Details" detached>

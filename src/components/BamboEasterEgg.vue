@@ -1,62 +1,69 @@
 <script setup lang="ts">
-// Bambo, the easter egg (see useBambo.ts). He bounces in from the corner and types a line like he does in the terminal.
+// Bambo, the easter egg (see useBambo.ts). He bounces in from his corner and types a line like he does in the terminal.
 // While he's out he has a life of his own: every few seconds a random beat (a look to one side, a glance at the
-// pointer, a wink, a yawn, a whistle), and when nothing happens for a while he dozes off with floating z's. He reacts to
-// what's done on the page (theme, palette, direction, navigating, fast scrolling, copying, searching, selecting text,
-// clicking around, leaving the tab, resizing), says something else when clicked (confetti every five) and gets sleepier
-// each time he's woken. Escape or the close button sends him away; asleep for long, he leaves on his own.
+// pointer, a wink, a yawn, a whistle), and when nothing happens for a while he dozes off (as a Bun, with floating z's).
+// His body is an MShape that spring-morphs with his mood: Heart happy, SoftBurst surprised, Boom scared, Bun asleep.
+// He reacts to what's done on the page (theme, palette, direction, language, navigating, scrolling, copying,
+// searching, selecting, clicking, leaving the tab, resizing) and to people trying the component demos (bambo/demoWatch).
+// He can be dragged to any corner and stays there (also across visits); while the page scrolls he ducks out of the way,
+// only his eyes peeking over the screen edge or from under the top bar. He remembers you between visits
+// (bambo/memory), speaks the site's language (bambo/lines), and keeps secrets: the Konami code (party), typing
+// "dance", "sleep" or "achievements", a double click (he sneezes confetti), press and hold (his hidden achievements).
+// Escape or the close button sends him away; asleep for long, he leaves on his own.
+// Motion: the corner move and the duck are expressive springs (useSpring, rAF only while they settle), the morphs are
+// MShape's own; everything else is timers and short CSS animations, nothing runs per frame while he idles.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { MIconButton, MShape, fireConfetti, type ShapeName } from '@m3ui-vue/m3ui-vue'
+import { MIconButton, MShape, fireConfetti, motionSprings, palettes, shouldReduceMotion, useSpring, type ShapeName, type SpringSpec } from '@m3ui-vue/m3ui-vue'
+import BamboFace, { type Eyes, type Mouth } from '@/components/bambo/BamboFace.vue'
 import { bamboAwake, bamboFoundBy, bamboWakes, wakeBambo } from '@/composables/useBambo'
 import { spotlightOpen } from '@/composables/useSpotlightSearch'
+import { activeLocaleId } from '@/composables/useSiteLocale'
+import { siteDirection } from '@/composables/useSiteDirection'
+import { fill, trophyIds, trophyName, variants, type LineKey, type TrophyId } from '@/composables/bambo/lines'
+import { corners, earn, earned, memory, recordWake, save, setCorner, type Corner } from '@/composables/bambo/memory'
+import { watchDemos, type DemoHit } from '@/composables/bambo/demoWatch'
 
 const route = useRoute()
 const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]!
 const between = (a: number, b: number) => a + Math.random() * (b - a)
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = () => shouldReduceMotion()
+const reducedMotion = ref(false)
 
-// ---- What he says ----
+// ---- What he says, in the site's language ----
 
-function wakeLine(n: number): string {
-  if (n === 1)
-    return bamboFoundBy.value === 'logo'
-      ? "You found me! I'm Bambo. Nine clicks, one per bump. Very thorough."
-      : "You typed my name! I'm Bambo, I usually live in your terminal."
-  if (n === 9) return "Nine wakes, nine bumps. We're even now."
-  return pick(
-    n === 2
-      ? ['Hi again!', 'Back so soon?', 'Oh, hello! Missed me?']
-      : n === 3
-        ? ['You really like me, huh.', 'Third time. Is this a habit?', "Okay, okay, I'm up."]
-        : n < 7
-          ? ['Again? I was napping.', 'Five more minutes…', "Zzz… oh! It's you. Again.", '*yawn* What now?']
-          : ["I'm starting to think you need a friend.", 'At this point I should pay rent here.', 'Fine. I live here now.'],
-  )
+const said = ref('')
+/** A random variant of a line (not the one he just said), placeholders filled */
+function t(key: LineKey, vars?: Record<string, string | number>): string {
+  const all = variants(activeLocaleId.value, key)
+  const fresh = all.filter((l) => fill(l, vars) !== said.value)
+  return fill(pick(fresh.length ? fresh : all), vars)
+}
+const label = (key: LineKey) => variants(activeLocaleId.value, key)[0]!
+
+function wakeLine(n: number, firstEver: boolean, newDay: boolean): string {
+  if (firstEver) return t(bamboFoundBy.value === 'logo' ? 'hello_logo' : 'hello_keys')
+  if (memory.totalWakes === 9) return t('wake9')
+  if (n === 1 && newDay && memory.dayCount > 1) return t('back_day', { day: memory.dayCount })
+  if (n === 1 && memory.todayWakes > 1) return t('back_today', { n: memory.todayWakes })
+  return t(n <= 2 ? 'wake2' : n === 3 ? 'wake3' : n < 7 ? 'wake_few' : 'wake_many')
 }
 
 const page = computed(() => (route.meta.title as string | undefined)?.split(' · ')[0])
-const lines = computed(() => [
-  "I'm a cookie with nine bumps. Material calls me Cookie9Sided.",
-  'Every color you see here comes from one seed. Try another palette!',
-  'Psst: the dark mode switch is up there. I look great in the dark.',
-  'Did you know? There are 35 shapes like me, and I morph into any of them.',
-  "Springs, not curves: that's why everything here bounces a little.",
-  'My favorite component? MShape. For obvious reasons.',
-  'Have you tried pnpm create @m3ui-vue? I do the talking there.',
-  'I tested every button on this site. Twice.',
-  "Right to left, 10 languages, 40 palettes. I'm bilingual, at least.",
-  "If you find a bug, it wasn't me. Probably.",
-  'Fun fact: I was drawn with 360 points. Smooth, right?',
-  'Clicking me is fine. Clicking me a lot is better.',
-  bamboFoundBy.value === 'logo' ? 'Next time, try typing "bambo" anywhere.' : 'Another secret: click the logo nine times.',
-  ...(page.value && route.path !== '/' ? [`Reading about ${page.value}? Good pick.`, `${page.value}: one of my favorites. Don't tell the others.`] : []),
-])
+function chatter(): string {
+  const loc = activeLocaleId.value
+  const pool = [
+    ...variants(loc, 'facts'),
+    ...variants(loc, bamboFoundBy.value === 'logo' ? 'hint_keys' : 'hint_logo'),
+    ...(page.value && route.path !== '/' ? variants(loc, 'fact_page').map((l) => fill(l, { page: page.value! })) : []),
+  ]
+  return pick(pool.filter((l) => l !== said.value))
+}
 
 const text = ref('')
-const said = ref('')
 let typing: ReturnType<typeof setInterval> | undefined
 function say(line: string) {
+  panel.value = 'say'
   said.value = line
   text.value = ''
   clearInterval(typing)
@@ -72,23 +79,42 @@ function say(line: string) {
   }, 28)
 }
 
-// ---- His face ----
+// ---- His face, body shape and color ----
 
-type Eyes = 'open' | 'wide' | 'happy' | 'closed' | 'wink' | 'dizzy' | 'side'
-type Mouth = 'smile' | 'grin' | 'o' | 'flat' | 'sleep' | 'wavy'
+type Mood = 'calm' | 'happy' | 'excited' | 'surprised' | 'scared' | 'dizzy' | 'curious' | 'love'
+const moodShape: Record<Mood, ShapeName> = {
+  calm: 'Cookie9Sided',
+  happy: 'Heart',
+  love: 'Heart',
+  excited: 'Sunny',
+  surprised: 'SoftBurst',
+  scared: 'Boom',
+  dizzy: 'Puffy',
+  curious: 'Clover4Leaf',
+}
+type Tone = 'primary' | 'secondary' | 'tertiary'
 const face = reactive({ eyes: 'open' as Eyes, mouth: 'smile' as Mouth, x: 0, y: 0, blush: false })
+const shape = ref<ShapeName>('Cookie9Sided')
+const tone = ref<Tone>('primary')
 const asleep = ref(false)
 
-/** Sets the face (and where he looks, -1…1), then back to the resting face after `ms` */
+/** Sets the face (where he looks, -1…1; his mood's shape), then back to the resting face after `ms` */
 let faceTimer: ReturnType<typeof setTimeout> | undefined
-function express(eyes: Eyes, mouth: Mouth, look: [number, number] = [0, 0], ms = 1400, blush = false) {
+function express(eyes: Eyes, mouth: Mouth, look: [number, number] = [0, 0], ms = 1400, blush = false, mood: Mood = 'calm', color: Tone = mood === 'love' ? 'tertiary' : 'primary') {
   Object.assign(face, { eyes, mouth, x: look[0], y: look[1], blush })
+  if (!dancing.value) {
+    shape.value = moodShape[mood]
+    tone.value = color
+  }
   clearTimeout(faceTimer)
   if (ms > 0) faceTimer = setTimeout(rest, ms)
 }
 function rest() {
-  if (asleep.value) return
+  if (asleep.value || dancing.value) return
+  if (ducked.value) return peekFace()
   Object.assign(face, { eyes: 'open', mouth: 'smile', x: 0, y: 0, blush: false })
+  shape.value = 'Cookie9Sided'
+  tone.value = 'primary'
 }
 /** A little hop: restarts the animation without remounting him (on a wrapper whose class Vue never rewrites) */
 const hopper = ref<HTMLElement>()
@@ -100,18 +126,71 @@ function bounce() {
   el.classList.add('bambo-hop')
 }
 
-// His shape: Cookie9Sided, a happy morph when clicked, a heart with the confetti
-const shape = ref<ShapeName>('Cookie9Sided')
-let back: ReturnType<typeof setTimeout> | undefined
-function morph(to: ShapeName, ms = 700) {
-  shape.value = to
-  clearTimeout(back)
-  back = setTimeout(() => (shape.value = 'Cookie9Sided'), ms)
+// ---- Where he sits: a corner (dragged there, saved), springing between corners ----
+
+const corner = computed<Corner>(() => memory.corner)
+const isTop = computed(() => corner.value.startsWith('top'))
+const isStart = computed(() => corner.value.endsWith('start'))
+const rtl = computed(() => siteDirection.value === 'rtl')
+const barBottom = ref(64)
+function measureBar() {
+  const bar = [...document.querySelectorAll('header')].find((h) => !h.closest('main, [data-bambo]'))
+  barBottom.value = Math.min(160, Math.max(0, bar?.getBoundingClientRect().bottom ?? 64))
+}
+const rootClass = computed(() => [
+  isTop.value ? 'bambo-top' : 'bottom-6',
+  isStart.value ? 'start-6' : 'end-6',
+])
+const rootStyle = computed(() => {
+  // Which corner of the bubble it grows from (physical: transform-origin has no logical keywords)
+  const right = isStart.value === rtl.value
+  return {
+    zIndex: 450,
+    top: isTop.value ? `${barBottom.value + 16}px` : undefined,
+    '--bambo-origin': `${right ? '100%' : '0%'} ${isTop.value ? '0%' : '100%'}`,
+  }
+})
+// The bubble's corner nearest to him stays small, like a speech tail
+const tailClass = computed(() => (isTop.value ? (isStart.value ? 'rounded-ss-md' : 'rounded-se-md') : isStart.value ? 'rounded-es-md' : 'rounded-ee-md'))
+
+const mover = ref<HTMLElement>()
+const body = ref<HTMLElement>()
+const clipper = ref<HTMLElement>()
+const ducker = ref<HTMLElement>()
+
+// The whole of him (bubble included) is offset by a spring: a drag sets it directly, a drop springs it home
+const fly = reactive({ x: 0, y: 0 })
+const flySpring = useSpring(
+  () => [fly.x, fly.y],
+  ([x, y]) => {
+    if (mover.value) mover.value.style.transform = x || y ? `translate(${x}px, ${y}px)` : ''
+  },
+  motionSprings.expressive.defaultSpatial,
+)
+
+async function moveTo(next: Corner) {
+  const el = body.value
+  if (!el) return
+  const before = el.getBoundingClientRect()
+  const changed = next !== memory.corner
+  if (changed) setCorner(next)
+  measureBar()
+  await nextTick()
+  const after = el.getBoundingClientRect()
+  // FLIP: stay exactly where he is in the new layout, then spring to rest
+  fly.x += before.left - after.left
+  fly.y += before.top - after.top
+  flySpring.snap()
+  fly.x = 0
+  fly.y = 0
+  if (changed) {
+    award('moved')
+    if (corners.every((c) => memory.cornersVisited.includes(c))) award('corners')
+  }
 }
 
 // ---- Life: a random beat every few seconds, dozing off when nothing happens ----
 
-const body = ref<HTMLElement>()
 let pointer: { x: number; y: number } | null = null
 let lastActivity = Date.now()
 let lastTalk = Date.now()
@@ -133,9 +212,9 @@ const beats: [number, () => void][] = [
   [2, () => express('open', 'flat', [0, -1], 1200)],
   [3, () => pointer && express('open', 'smile', lookAt(pointer), 1600)],
   [1, () => express('wink', 'grin', [0, 0], 900)],
-  [1, () => express('happy', 'grin', [0, 0], 1200)],
+  [1, () => express('happy', 'grin', [0, 0], 1200, false, 'happy')],
   [1, () => express('closed', 'o', [0, -0.5], 1300)], // a yawn
-  [1, () => express('open', 'o', [0.6, -0.8], 1500)], // whistling
+  [1, () => express('open', 'o', [0.6, -0.8], 1500, false, 'curious')], // whistling
   [1, () => (Date.now() - lastActivity > 6000 ? doze() : express('open', 'flat', [-0.7, 0.6], 1100))],
   [2, () => {}],
 ]
@@ -150,6 +229,8 @@ function live() {
     if (asleep.value) {
       // Asleep for long: he goes back where he came from
       if (Date.now() - sleptAt > 45000) return close()
+    } else if (dancing.value || dragging.value || ducked.value || panel.value === 'trophies') {
+      // busy
     } else if (idle > 20000 && Date.now() - lastTalk > 8000) {
       doze()
     } else if (!reduced() || Math.random() < 0.3) {
@@ -165,88 +246,189 @@ function live() {
 
 function doze() {
   if (asleep.value) return
+  stopDance()
   asleep.value = true
   sleptAt = Date.now()
   clearTimeout(faceTimer)
   Object.assign(face, { eyes: 'closed', mouth: 'sleep', x: 0, y: 0.3, blush: false })
+  shape.value = 'Bun'
+  tone.value = 'secondary'
+  award('saw-sleep', 2500)
 }
 
-/** Woken by something: startled, then back to normal */
+/** Woken by something: startled (a Boom), then back to normal */
 function rouse(line?: string) {
   if (!asleep.value) return false
   asleep.value = false
-  express('wide', 'o', [0, 0], 1100)
+  express('wide', 'o', [0, 0], 1100, false, 'scared')
   bounce()
-  say(line ?? pick(["Huh?! I'm awake! I'm awake!", 'Wha—? I was just resting my eyes.', 'Zzz… huh? Oh, hi!']))
+  say(line ?? t('roused'))
   lastTalk = Date.now()
+  for (const id of untold.splice(0)) announce(id, 2600)
   return true
 }
 
 // ---- Reacting to what's done on the page ----
 
 const lastSaid: Record<string, number> = {}
+interface ReactOpts { cooldown?: number; look?: [number, number]; blush?: boolean; hop?: boolean; mood?: Mood }
 /** Says something about an event, at most every `cooldown` ms for that kind */
-function react(kind: string, line: string, eyes: Eyes, mouth: Mouth, opts: { cooldown?: number; look?: [number, number]; blush?: boolean; hop?: boolean } = {}) {
-  if (!bamboAwake.value) return
+function react(kind: string, line: string, eyes: Eyes, mouth: Mouth, opts: ReactOpts = {}): boolean {
+  if (!bamboAwake.value || dragging.value) return false
   const now = Date.now()
-  if (now - (lastSaid[kind] ?? 0) < (opts.cooldown ?? 6000)) return
+  if (now - (lastSaid[kind] ?? 0) < (opts.cooldown ?? 6000)) return false
   lastSaid[kind] = now
   lastActivity = now
-  if (rouse(asleep.value ? `Huh?! ${line}` : undefined)) return
+  if (rouse(asleep.value ? `${t('roused').split(/(?<=[!?.。！？])\s*/)[0]} ${line}` : undefined)) return true
   lastTalk = now
-  express(eyes, mouth, opts.look, 1800, opts.blush)
+  if (ducked.value) unduck(true)
+  express(eyes, mouth, opts.look, 1800, opts.blush, opts.mood)
   if (opts.hop) bounce()
   say(line)
+  return true
 }
 
 const html = document.documentElement
-const seen = { dark: html.classList.contains('dark'), palette: html.dataset.palette ?? '', dir: html.dir, lang: html.lang }
+const mountedAt = Date.now()
+const seen = { dark: html.classList.contains('dark'), palette: html.dataset.palette ?? '', dir: html.dir }
 const observer = new MutationObserver(() => {
-  const now = { dark: html.classList.contains('dark'), palette: html.dataset.palette ?? '', dir: html.dir, lang: html.lang }
+  const now = { dark: html.classList.contains('dark'), palette: html.dataset.palette ?? '', dir: html.dir }
   if (now.dark !== seen.dark)
-    react('theme', now.dark ? pick(['Ooh, lights off! Cozy.', 'Dark mode! I glow in the dark, you know.', 'Night mode. Shh, I might nap.']) : pick(['Lights on! My eyes!', 'Light mode. Bright and sunny.', 'Good morning!']), now.dark ? 'happy' : 'wide', now.dark ? 'grin' : 'o', { cooldown: 1500, hop: true })
-  else if (now.palette !== seen.palette)
-    react('palette', pick(['New color! How do I look?', 'Ooh, I feel brand new.', 'This one suits me.', 'Every component just changed with me. Neat, right?']), 'happy', 'grin', { cooldown: 1500, hop: true })
-  else if (now.dir !== seen.dir)
-    react('dir', now.dir === 'rtl' ? 'Right to left! Everything flipped, except me.' : 'Back to left to right.', 'wide', 'o', { cooldown: 1500 })
-  else if (now.lang !== seen.lang) react('lang', pick(['A new language! I only speak English, sorry.', 'Ooh, polyglot.']), 'open', 'smile', { cooldown: 1500 })
+    react('theme', t(now.dark ? 'theme_dark' : 'theme_light'), now.dark ? 'happy' : 'wide', now.dark ? 'grin' : 'o', { cooldown: 1500, hop: true, mood: now.dark ? 'happy' : 'surprised' })
+  else if (now.palette !== seen.palette) {
+    react('palette', t('palette'), 'happy', 'grin', { cooldown: 1500, hop: true, mood: 'excited' })
+    notePalette(now.palette || 'purple')
+  } else if (now.dir !== seen.dir) react('dir', t(now.dir === 'rtl' ? 'rtl' : 'ltr'), 'wide', 'o', { cooldown: 1500, mood: 'surprised' })
   Object.assign(seen, now)
+})
+
+/** Palettes picked on the site (the random one it starts with doesn't count): all of them earns a trophy */
+function notePalette(id: string) {
+  if (Date.now() - mountedAt < 2500 || !palettes.some((p) => p.id === id) || memory.palettes.includes(id)) return
+  memory.palettes.push(id)
+  save()
+  if (palettes.every((p) => memory.palettes.includes(p.id))) award('palettes-all')
+}
+
+watch(activeLocaleId, () => {
+  if (!bamboAwake.value) return
+  react('lang', t('lang'), 'happy', 'grin', { cooldown: 1500, hop: true, mood: 'love' })
+  award('polyglot')
 })
 
 watch(
   () => route.path,
   () => {
+    lastRouteAt = Date.now()
+    if (bamboAwake.value) {
+      memory.pages++
+      save()
+      if (memory.pages >= 10) award('tourist')
+    }
     const p = page.value
-    react('route', p ? pick([`${p}! Ooh, I like this one.`, `Off to ${p}. Lead the way.`, `${p}? Nice choice.`]) : pick(['Somewhere new!', 'Where are we going?']), 'open', 'smile', { cooldown: 4000, look: [-0.8, -0.6] })
+    react('route', p ? t('route', { page: p }) : t('route_none'), 'open', 'smile', { cooldown: 4000, look: [-0.8, -0.6] })
   },
 )
 
 watch(spotlightOpen, (open) => {
-  if (open) react('search', pick(['Looking for something? Try "shape".', 'Search away. I know where everything is.', 'Ooh, a search. Type fast!']), 'open', 'smile', { cooldown: 10000, look: [-0.6, -1] })
+  if (open) react('search', t('search'), 'open', 'smile', { cooldown: 10000, look: [-0.6, -1], mood: 'curious' })
 })
 
+// ---- Scrolling: he ducks out of the way, eyes peeking, and pops back up when it stops ----
+
+const ducked = ref(false)
+const duckY = ref(0)
+const duckSpec: SpringSpec = { ...motionSprings.expressive.defaultSpatial }
+const duckSpring = useSpring(
+  () => [duckY.value],
+  ([y]) => {
+    if (ducker.value) ducker.value.style.transform = y ? `translateY(${y}px)` : ''
+    if (!duckY.value && Math.abs(y!) < 0.5 && clipper.value) clipper.value.style.clipPath = ''
+  },
+  duckSpec,
+)
+function peekFace() {
+  Object.assign(face, { eyes: 'open', mouth: 'flat', x: 0, y: isTop.value ? 1 : -1, blush: false })
+  shape.value = 'Cookie9Sided'
+  tone.value = 'primary'
+}
+function duck() {
+  const el = body.value
+  if (ducked.value || !el || asleep.value || dragging.value || dancing.value) return
+  const r = el.getBoundingClientRect()
+  ducked.value = true
+  Object.assign(duckSpec, motionSprings.expressive.defaultSpatial)
+  if (isTop.value) {
+    measureBar()
+    // Up behind the top bar (clipped at its bottom edge), the eyes just below it
+    const c = clipper.value!.getBoundingClientRect()
+    const edge = barBottom.value - c.top
+    clipper.value!.style.clipPath = `polygon(-200% ${edge}px, 300% ${edge}px, 300% 300%, -200% 300%)`
+    duckY.value = barBottom.value - r.height * 0.3 - r.top
+  } else {
+    // Down past the bottom of the screen, only the top half (his eyes) showing
+    duckY.value = innerHeight - r.height * 0.55 - r.top
+  }
+  clearTimeout(faceTimer)
+  peekFace()
+}
+let dizzy = false
+function unduck(quiet = false) {
+  clearTimeout(duckTimer)
+  if (!ducked.value) return
+  ducked.value = false
+  Object.assign(duckSpec, motionSprings.expressive.fastSpatial)
+  duckY.value = 0
+  if (dizzy && !quiet) {
+    dizzy = false
+    react('scroll', t('scroll'), 'dizzy', 'wavy', { cooldown: 10000, mood: 'dizzy' })
+  } else rest()
+}
+
+let lastRouteAt = 0
 let scrolls: number[] = []
+let scrolled = 0
+let duckTimer: ReturnType<typeof setTimeout> | undefined
+const lastTop = new WeakMap<object, number>()
 function onScroll(e: Event) {
-  if ((e.target as Node | null) instanceof Node && body.value?.parentElement?.contains(e.target as Node)) return
+  const target = e.target
+  if (target instanceof Node && target !== document && document.querySelector('[data-bambo]')?.contains(target)) return
   lastActivity = Date.now()
+  // Only the page itself (the document or a page-sized scroller like <main>), not a code block or a carousel
+  const el = target === document ? document.scrollingElement : (target as Element)
+  if (!el || el.clientHeight < innerHeight * 0.5) return
+  const top = el.scrollTop
+  scrolled += Math.abs(top - (lastTop.get(el) ?? top))
+  lastTop.set(el, top)
   const now = Date.now()
   scrolls = scrolls.filter((t) => now - t < 500)
   scrolls.push(now)
   if (scrolls.length > 24) {
     scrolls = []
-    react('scroll', pick(['Whoa, slow down! I\'m getting dizzy.', 'Wheee! Too fast!', 'My bumps are spinning…']), 'dizzy', 'wavy', { cooldown: 10000 })
+    dizzy = true
   }
+  // Navigating scrolls the page back to the top: not a reason to hide
+  if (!bamboAwake.value || Date.now() - lastRouteAt < 700) {
+    scrolled = 0
+    return
+  }
+  if (scrolled > 80) duck()
+  clearTimeout(duckTimer)
+  duckTimer = setTimeout(() => {
+    scrolled = 0
+    unduck()
+  }, 1300)
 }
 
 function onCopy() {
-  react('copy', pick(['Copied! Paste it somewhere nice.', 'Ctrl+C, my favorite combo.', 'Take it, it\'s free. MIT license.']), 'happy', 'grin', { cooldown: 5000, hop: true })
+  react('copy', t('copy'), 'happy', 'grin', { cooldown: 5000, hop: true, mood: 'happy' })
 }
 
 let selectTimer: ReturnType<typeof setTimeout> | undefined
 function onSelection() {
   clearTimeout(selectTimer)
   selectTimer = setTimeout(() => {
-    if ((document.getSelection()?.toString().trim().length ?? 0) > 30) react('select', pick(['Highlighting? Very studious.', 'Taking notes? I like that.']), 'open', 'smile', { cooldown: 15000 })
+    if ((document.getSelection()?.toString().trim().length ?? 0) > 30) react('select', t('select'), 'open', 'smile', { cooldown: 15000, mood: 'curious' })
   }, 600)
 }
 
@@ -257,56 +439,333 @@ function onPointerMove(e: PointerEvent) {
 
 function onPointerDown(e: PointerEvent) {
   lastActivity = Date.now()
-  const t = e.target as HTMLElement | null
-  if (!t || body.value?.parentElement?.contains(t)) return
-  if (t.closest('button, [role="button"], [role="tab"], [role="switch"], input[type="checkbox"], input[type="radio"]') && Math.random() < 0.35)
-    react('click', pick(['Ooh, what does that do?', 'Click click!', 'Nice one.', 'Try it again, I wasn\'t looking.']), 'wide', 'smile', { cooldown: 8000, look: lookAt({ x: e.clientX, y: e.clientY }) })
+  const t0 = e.target as HTMLElement | null
+  // Page content is the demo watcher's; this is for the chrome around it (top bar, side nav)
+  if (!t0 || t0.closest('[data-bambo], main')) return
+  if (t0.closest('button, [role="button"], [role="tab"], [role="switch"], input[type="checkbox"], input[type="radio"]') && Math.random() < 0.35)
+    react('click', t('click'), 'wide', 'smile', { cooldown: 8000, look: lookAt({ x: e.clientX, y: e.clientY }) })
 }
 
 let hiddenAt = 0
 function onVisibility() {
   if (document.hidden) hiddenAt = Date.now()
-  else if (hiddenAt && Date.now() - hiddenAt > 3000) react('away', pick(['Welcome back! I kept your seat warm.', 'Where did you go? I waited.', 'You left! I counted my bumps. Still nine.']), 'happy', 'grin', { cooldown: 2000, hop: true })
+  else if (hiddenAt && Date.now() - hiddenAt > 3000) react('away', t('away'), 'happy', 'grin', { cooldown: 2000, hop: true, mood: 'love' })
 }
 
 let resizeTimer: ReturnType<typeof setTimeout> | undefined
 function onResize() {
   clearTimeout(resizeTimer)
-  resizeTimer = setTimeout(() => react('resize', pick(['Stretchy! Everything still fits.', 'Responsive! I adapt too.']), 'wide', 'grin', { cooldown: 10000 }), 300)
+  resizeTimer = setTimeout(() => {
+    measureBar()
+    react('resize', t('resize'), 'wide', 'grin', { cooldown: 10000, mood: 'excited' })
+  }, 300)
 }
 
 let hovered = false
 function onHover(on: boolean) {
   if (on === hovered) return
   hovered = on
-  if (!on) return rest()
-  if (asleep.value) return
+  if (!on) return dragging.value ? undefined : rest()
+  if (asleep.value || dragging.value || dancing.value) return
   express('happy', 'grin', [0, 0], 0, true)
   if (Date.now() - (lastSaid.hover ?? 0) > 20000 && Math.random() < 0.5) {
     lastSaid.hover = Date.now()
-    say(pick(['Hehe, that tickles.', 'Hi there!', "Don't be shy, click me."]))
+    say(t('hover'))
   }
 }
 
-// ---- Clicking him ----
+// ---- Component demos (bambo/demoWatch): he notices now and then, not every time ----
+
+interface Reaction { line: LineKey; eyes: Eyes; mouth: Mouth; mood?: Mood; hop?: boolean; chance: number }
+const demoReactions: Record<string, Reaction> = {}
+const def = (kinds: string[], r: Reaction) => kinds.forEach((k) => (demoReactions[k] = r))
+def(['switch-on', 'like', 'favorite'], { line: 'd_on', eyes: 'happy', mouth: 'grin', mood: 'happy', hop: true, chance: 0.8 })
+def(['checkbox-on', 'toggle-on', 'chip', 'checkbox'], { line: 'd_on', eyes: 'happy', mouth: 'smile', mood: 'excited', chance: 0.5 })
+def(['switch-off', 'checkbox-off', 'toggle-off', 'collapse'], { line: 'd_off', eyes: 'side', mouth: 'flat', chance: 0.4 })
+def(['pick', 'radio', 'tab', 'select', 'option', 'segment', 'button-group', 'menu-select', 'fab-menu-item', 'rail-select', 'locale-change'], { line: 'd_pick', eyes: 'open', mouth: 'smile', mood: 'curious', chance: 0.45 })
+def(['expand', 'rail-expand'], { line: 'd_expand', eyes: 'wide', mouth: 'o', mood: 'curious', chance: 0.6 })
+def(['dialog-open', 'sheet-open', 'menu-open', 'select-open', 'popup-open', 'drawer-open', 'fab-menu-open'], { line: 'd_open', eyes: 'wide', mouth: 'o', mood: 'surprised', hop: true, chance: 0.75 })
+def(['slider-max'], { line: 'd_max', eyes: 'star', mouth: 'grin', mood: 'excited', hop: true, chance: 0.9 })
+def(['slider-min'], { line: 'd_min', eyes: 'closed', mouth: 'flat', chance: 0.7 })
+def(['slider'], { line: 'd_slider', eyes: 'side', mouth: 'smile', chance: 0.25 })
+def(['carousel-swipe', 'carousel-move', 'swipe', 'page'], { line: 'd_swipe', eyes: 'side', mouth: 'grin', mood: 'excited', chance: 0.7 })
+def(['form-done', 'done', 'complete', 'date-pick', 'color-pick', 'drag-drop', 'loading-done', 'loading-full', 'upload-done', 'copy-install'], { line: 'd_done', eyes: 'happy', mouth: 'grin', mood: 'happy', hop: true, chance: 0.9 })
+def(['form-error', 'error'], { line: 'd_error', eyes: 'wide', mouth: 'o', mood: 'scared', chance: 0.8 })
+def(['button-press', 'press', 'fab', 'split-action', 'toolbar-action'], { line: 'd_press', eyes: 'wide', mouth: 'smile', mood: 'surprised', chance: 0.3 })
+def(['loading', 'progress'], { line: 'd_loading', eyes: 'side', mouth: 'o', mood: 'dizzy', chance: 0.7 })
+def(['palette', 'palette-change', 'seed-change', 'theme', 'theme-cycle', 'color'], { line: 'd_palette', eyes: 'happy', mouth: 'grin', mood: 'excited', hop: true, chance: 0.8 })
+def(['shape', 'shape-morph', 'morph'], { line: 'd_shape', eyes: 'wide', mouth: 'grin', hop: true, chance: 0.85 })
+def(['toast', 'snackbar', 'notification'], { line: 'd_toast', eyes: 'wide', mouth: 'o', mood: 'surprised', chance: 0.6 })
+def(['play', 'media', 'music'], { line: 'd_play', eyes: 'happy', mouth: 'tongue', mood: 'excited', chance: 0.6 })
+def(['rating', 'star'], { line: 'd_rating', eyes: 'star', mouth: 'grin', mood: 'love', chance: 0.7 })
+def(['text-typed', 'typing'], { line: 'd_type', eyes: 'side', mouth: 'smile', mood: 'curious', chance: 0.4 })
+const genericReaction: Reaction = { line: 'd_generic', eyes: 'open', mouth: 'smile', chance: 0.5 }
+
+let lastDemoTalk = 0
+function onDemo(hit: DemoHit) {
+  if (!bamboAwake.value || dragging.value || dancing.value) return
+  lastActivity = Date.now()
+  memory.demos++
+  save()
+  if (memory.demos >= 10) award('demos')
+  // Asleep, only a deliberate demo event (home tiles) may wake him
+  if (asleep.value && hit.source === 'auto') return
+  const r = demoReactions[hit.kind] ?? genericReaction
+  const event = hit.source === 'event'
+  if (Date.now() - lastDemoTalk < (event ? 5000 : 9000)) return
+  if (Math.random() > Math.min(1, r.chance * (event ? 1.3 : 1))) return
+  const look = hit.at ? lookAt(hit.at) : undefined
+  if (!react(`demo:${r.line}`, t(r.line), r.eyes, r.mouth, { cooldown: event ? 12000 : 25000, look, hop: r.hop, mood: r.mood })) return
+  lastDemoTalk = Date.now()
+  // A shape demo: he shows he can do it too
+  if (r.line === 'd_shape') {
+    const named = hit.shape && (shapeList as string[]).includes(hit.shape) ? (hit.shape as ShapeName) : pick(shapeList.filter((s) => s !== 'Cookie9Sided'))
+    setTimeout(() => {
+      if (!dancing.value && !asleep.value) shape.value = named
+    }, 500)
+  }
+}
+const shapeList: ShapeName[] = ['Sunny', 'VerySunny', 'Flower', 'Clover4Leaf', 'Clover8Leaf', 'Gem', 'Heart', 'Ghostish', 'SoftBurst', 'Puffy', 'Pentagon', 'Arch', 'Cookie12Sided', 'Bun', 'PixelCircle']
+
+// ---- Achievements: hidden, he only lists them when asked ----
+
+const trophyShape: Record<TrophyId, ShapeName> = {
+  'found-logo': 'Cookie9Sided', 'found-keys': 'Square', 'both-ways': 'Arch', 'wake-9': 'Cookie12Sided', 'saw-sleep': 'Bun',
+  'palettes-all': 'Flower', konami: 'Burst', words: 'Ghostish', sneeze: 'SoftBurst', moved: 'Arrow', corners: 'Cookie4Sided',
+  regular: 'Pill', loyal: 'Heart', 'night-owl': 'SemiCircle', demos: 'Gem', polyglot: 'Clover8Leaf', tourist: 'Diamond',
+  confetti: 'Sunny', curious: 'Clover4Leaf',
+}
+const panel = ref<'say' | 'trophies'>('say')
+const trophyList = computed(() => {
+  void activeLocaleId.value
+  const got = earned()
+  return {
+    got: got.map((id) => ({ id, name: trophyName(activeLocaleId.value, id), shape: trophyShape[id] })),
+    hidden: trophyIds.length - got.length,
+  }
+})
+const trophyTitle = computed(() => fill(label('trophies_title'), { n: trophyList.value.got.length, total: trophyIds.length }))
+
+let announceAt = 0
+/** Earned while he slept: told when he wakes up */
+const untold: TrophyId[] = []
+/** Earns an achievement; if he's out, he announces it once he's done talking */
+function award(id: TrophyId, delay = 2400) {
+  if (earn(id) && bamboAwake.value) announce(id, delay)
+}
+function announce(id: TrophyId, delay: number) {
+  announceAt = Math.max(Date.now() + delay, announceAt + 3200)
+  setTimeout(() => {
+    if (!bamboAwake.value || panel.value === 'trophies') return
+    if (asleep.value) return void untold.push(id)
+    express('star', 'grin', [0, 0], 2000, true, 'love')
+    bounce()
+    say(t('unlocked', { name: trophyName(activeLocaleId.value, id) }))
+    lastTalk = Date.now()
+    if (body.value) fireConfetti(body.value, { count: 30, shapes: [trophyShape[id]], velocity: 700, size: 11 })
+  }, announceAt - Date.now())
+}
+
+let trophiesTimer: ReturnType<typeof setTimeout> | undefined
+function showTrophies() {
+  if (!bamboAwake.value) return
+  lastActivity = lastTalk = Date.now()
+  if (asleep.value) asleep.value = false
+  earn('curious')
+  clearInterval(typing)
+  panel.value = 'trophies'
+  express('happy', 'grin', [0, 0], 1600, false, 'love')
+  bounce()
+  clearTimeout(trophiesTimer)
+  trophiesTimer = setTimeout(() => {
+    if (panel.value === 'trophies') panel.value = 'say'
+  }, 16000)
+}
+
+// ---- Secrets inside the secret: party, dance, sneeze ----
+
+const dancing = ref(false)
+let danceTimer: ReturnType<typeof setInterval> | undefined
+let danceEnd: ReturnType<typeof setTimeout> | undefined
+function dance(party: boolean) {
+  if (!bamboAwake.value) return
+  stopDance()
+  if (asleep.value) asleep.value = false
+  if (ducked.value) unduck(true)
+  lastActivity = lastTalk = Date.now()
+  clearTimeout(faceTimer)
+  Object.assign(face, { eyes: party ? 'star' : 'happy', mouth: party ? 'tongue' : 'grin', x: 0, y: 0, blush: true })
+  dancing.value = true
+  const seq: ShapeName[] = party
+    ? ['Sunny', 'Heart', 'Flower', 'Clover8Leaf', 'SoftBurst', 'Gem', 'Cookie12Sided', 'Burst', 'Puffy', 'Ghostish']
+    : ['Flower', 'Clover4Leaf', 'Sunny', 'Clover8Leaf']
+  const tones: Tone[] = party ? ['primary', 'tertiary', 'secondary'] : ['primary', 'tertiary']
+  let i = 0
+  const step = () => {
+    shape.value = seq[i % seq.length]!
+    tone.value = tones[i % tones.length]!
+    i++
+  }
+  step()
+  if (!reduced()) danceTimer = setInterval(step, party ? 380 : 480)
+  say(t(party ? 'party' : 'dance'))
+  if (party) fireConfetti(undefined, { from: 'top', duration: 3000, count: 45 })
+  danceEnd = setTimeout(stopDance, party ? 6500 : 3800)
+}
+function stopDance() {
+  clearInterval(danceTimer)
+  clearTimeout(danceEnd)
+  if (!dancing.value) return
+  dancing.value = false
+  face.blush = false
+  rest()
+}
+
+function sneeze() {
+  lastActivity = lastTalk = Date.now()
+  if (rouse()) return
+  stopDance()
+  clearTimeout(faceTimer)
+  Object.assign(face, { eyes: 'closed', mouth: 'o', x: 0, y: -0.4, blush: false })
+  shape.value = 'Puffy'
+  setTimeout(() => {
+    express('wide', 'grin', [0, 0], 1300, false, 'scared')
+    bounce()
+    say(t('sneeze'))
+    // Toward the middle of the screen: angle 0 is up, positive turns right
+    const h = (isStart.value ? 1 : -1) * (rtl.value ? -1 : 1)
+    if (body.value) fireConfetti(body.value, { count: 28, angle: isTop.value ? 180 - 40 * h : 40 * h, spread: 45, velocity: 620, size: 9 })
+    award('sneeze')
+  }, reduced() ? 0 : 380)
+}
+
+// ---- Touching him: tap (talk), double tap (sneeze), press and hold (achievements), drag (move) ----
+
+const dragging = ref(false)
+let press: { x: number; y: number; baseX: number; baseY: number; lastX: number; lastT: number; moved: boolean } | null = null
+let holdTimer: ReturnType<typeof setTimeout> | undefined
+let suppressClick = false
+
+function onBodyPointerDown(e: PointerEvent) {
+  if (e.button !== 0) return
+  suppressClick = false
+  press = { x: e.clientX, y: e.clientY, baseX: fly.x, baseY: fly.y, lastX: e.clientX, lastT: e.timeStamp, moved: false }
+  body.value?.setPointerCapture(e.pointerId)
+  clearTimeout(holdTimer)
+  holdTimer = setTimeout(() => {
+    if (!press || press.moved) return
+    press = null
+    suppressClick = true
+    if (panel.value !== 'trophies') showTrophies()
+  }, 550)
+}
+
+function onBodyPointerMove(e: PointerEvent) {
+  if (!press) return
+  const dx = e.clientX - press.x
+  const dy = e.clientY - press.y
+  if (!press.moved) {
+    if (Math.hypot(dx, dy) < 6) return
+    press.moved = true
+    clearTimeout(holdTimer)
+    startDrag()
+  }
+  fly.x = press.baseX + dx
+  fly.y = press.baseY + dy
+  flySpring.snap()
+  // He leans into the move
+  const dt = Math.max(1, e.timeStamp - press.lastT)
+  const tilt = Math.max(-18, Math.min(18, ((e.clientX - press.lastX) / dt) * 14))
+  press.lastX = e.clientX
+  press.lastT = e.timeStamp
+  if (mover.value && !reduced()) mover.value.style.rotate = `${tilt}deg`
+}
+
+function onBodyPointerUp(e: PointerEvent) {
+  clearTimeout(holdTimer)
+  const p = press
+  press = null
+  if (!p?.moved) return
+  suppressClick = true
+  dragging.value = false
+  if (mover.value) mover.value.style.rotate = ''
+  const left = e.clientX < innerWidth / 2
+  const next = `${e.clientY < innerHeight / 2 ? 'top' : 'bottom'}-${left === rtl.value ? 'end' : 'start'}` as Corner
+  const changed = next !== memory.corner
+  void moveTo(next)
+  express('happy', 'grin', [0, 0], 1600, false, 'happy')
+  if (changed) {
+    lastSaid.drop = 0
+    react('drop', t('drop'), 'happy', 'grin', { cooldown: 0, mood: 'happy' })
+  }
+}
+
+function startDrag() {
+  dragging.value = true
+  if (ducked.value) unduck(true)
+  if (asleep.value) asleep.value = false
+  stopDance()
+  lastActivity = lastTalk = Date.now()
+  clearTimeout(faceTimer)
+  Object.assign(face, { eyes: 'wide', mouth: 'o', x: 0, y: 0, blush: false })
+  shape.value = 'SoftBurst'
+  if (Date.now() - (lastSaid.drag ?? 0) > 8000) {
+    lastSaid.drag = Date.now()
+    say(t('drag'))
+  }
+}
+
+let lastTap = 0
+let tapTimer: ReturnType<typeof setTimeout> | undefined
+function onBodyClick(e: MouseEvent) {
+  if (suppressClick) {
+    suppressClick = false
+    return
+  }
+  if (e.detail === 0) return poke() // keyboard
+  const now = Date.now()
+  if (now - lastTap < 300) {
+    clearTimeout(tapTimer)
+    lastTap = 0
+    return sneeze()
+  }
+  lastTap = now
+  tapTimer = setTimeout(poke, 280)
+}
+
+function onBodyContextMenu(e: Event) {
+  e.preventDefault()
+  if (panel.value !== 'trophies') showTrophies()
+}
+
+/** Arrow keys on him move him to the corner that way */
+function onBodyKey(e: KeyboardEvent) {
+  const toEnd = e.key === 'ArrowRight' ? !rtl.value : e.key === 'ArrowLeft' ? rtl.value : null
+  const vert = e.key === 'ArrowUp' ? 'top' : e.key === 'ArrowDown' ? 'bottom' : null
+  if (toEnd === null && !vert) return
+  e.preventDefault()
+  e.stopPropagation()
+  const [v, h] = memory.corner.split('-') as [string, string]
+  void moveTo(`${vert ?? v}-${toEnd === null ? h : toEnd ? 'end' : 'start'}` as Corner)
+}
 
 let pokes = 0
 function poke() {
   lastActivity = Date.now()
   if (rouse()) return
+  if (panel.value === 'trophies') panel.value = 'say'
   pokes++
   lastTalk = Date.now()
   bounce()
   if (pokes % 5 === 0) {
-    morph('Heart', 1200)
-    express('happy', 'grin', [0, 0], 1400, true)
+    express('happy', 'grin', [0, 0], 1400, true, 'love')
     if (body.value) fireConfetti(body.value, { count: 60 })
-    say(pick(['Wheee!', 'Confetti! Built right into the library.', 'Party time!', 'You earned that.']))
+    say(t('confetti'))
+    award('confetti')
     return
   }
-  morph(pick<ShapeName>(['SoftBurst', 'Sunny', 'Flower', 'Clover8Leaf', 'Puffy']))
-  express(pick<Eyes>(['happy', 'wide', 'wink']), pick<Mouth>(['grin', 'o', 'smile']), [0, 0], 900)
-  say(pick(lines.value.filter((l) => l !== said.value)))
+  express(pick<Eyes>(['happy', 'wide', 'wink']), pick<Mouth>(['grin', 'o', 'smile']), [0, 0], 900, false, pick<Mood>(['excited', 'surprised', 'curious', 'happy']))
+  say(chatter())
 }
 
 function close() {
@@ -317,37 +776,82 @@ watch(bamboAwake, async (awake) => {
   clearInterval(typing)
   clearTimeout(lifeTimer)
   clearTimeout(faceTimer)
+  stopDance()
+  ducked.value = false
+  duckY.value = 0
+  fly.x = fly.y = 0
+  duckSpring.snap()
+  flySpring.snap()
+  untold.length = 0
   if (!awake) return
+  reducedMotion.value = reduced()
+  measureBar()
   pokes = 0
+  panel.value = 'say'
   asleep.value = false
   shape.value = 'Cookie9Sided'
+  tone.value = 'primary'
   Object.assign(face, { eyes: 'wide', mouth: 'o', x: 0, y: 0, blush: false })
   lastActivity = lastTalk = Date.now()
+  const { firstEver, newDay } = recordWake()
+  const line = wakeLine(bamboWakes.value, firstEver, newDay)
   await nextTick()
   // A beat after the bounce, then he talks
   setTimeout(() => {
-    express('happy', 'grin', [0, 0], 1500)
-    say(wakeLine(bamboWakes.value))
+    express('happy', 'grin', [0, 0], 1500, false, firstEver ? 'happy' : 'calm')
+    say(line)
   }, 450)
   live()
+  award(bamboFoundBy.value === 'logo' ? 'found-logo' : 'found-keys', 4500)
+  if (memory.trophies['found-logo'] && memory.trophies['found-keys']) award('both-ways', 4500)
+  if (memory.totalWakes >= 9) award('wake-9', 4500)
+  if (memory.dayCount >= 3) award('regular', 4500)
+  if (memory.dayCount >= 7) award('loyal', 4500)
+  if (new Date().getHours() < 5) award('night-owl', 4500)
 })
 
-// "bambo" typed anywhere outside a field
+// Typed outside fields: "bambo" wakes him; while he's out, "dance", "sleep", "achievements"; the Konami code parties
+const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']
 let typed = ''
+let keys: string[] = []
 function onKey(e: KeyboardEvent) {
   lastActivity = Date.now()
   if (e.key === 'Escape' && bamboAwake.value) return close()
-  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return
-  const t = e.target as HTMLElement | null
-  if (t?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), .cm-editor')) return
-  typed = (typed + e.key.toLowerCase()).slice(-5)
-  if (typed === 'bambo') {
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  const t0 = e.target as HTMLElement | null
+  if (t0?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), .cm-editor')) return
+  const key = e.key.toLowerCase()
+  keys = [...keys, key].slice(-KONAMI.length)
+  if (bamboAwake.value && keys.join() === KONAMI.join()) {
+    keys = []
+    award('konami', 7000)
+    return dance(true)
+  }
+  if (e.key.length !== 1) return
+  typed = (typed + key).slice(-12)
+  if (typed.endsWith('bambo')) {
     typed = ''
     if (bamboAwake.value) poke()
     else wakeBambo('keys')
+  } else if (!bamboAwake.value) {
+    // nothing else works while he's away
+  } else if (typed.endsWith('dance')) {
+    typed = ''
+    award('words', 4500)
+    dance(false)
+  } else if (typed.endsWith('sleep')) {
+    typed = ''
+    award('words', 4500)
+    stopDance()
+    react('sleep', t('sleep'), 'closed', 'smile', { cooldown: 0 })
+    setTimeout(doze, reduced() ? 600 : 1600)
+  } else if (typed.endsWith('achievements') || typed.endsWith('trophies')) {
+    typed = ''
+    showTrophies()
   }
 }
 
+let stopDemos: (() => void) | undefined
 onMounted(() => {
   window.addEventListener('keydown', onKey)
   window.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -357,7 +861,8 @@ onMounted(() => {
   document.addEventListener('copy', onCopy)
   document.addEventListener('selectionchange', onSelection)
   document.addEventListener('visibilitychange', onVisibility)
-  observer.observe(html, { attributes: true, attributeFilter: ['class', 'data-palette', 'dir', 'lang'] })
+  observer.observe(html, { attributes: true, attributeFilter: ['class', 'data-palette', 'dir'] })
+  stopDemos = watchDemos(onDemo)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
@@ -369,13 +874,13 @@ onBeforeUnmount(() => {
   document.removeEventListener('selectionchange', onSelection)
   document.removeEventListener('visibilitychange', onVisibility)
   observer.disconnect()
-  for (const t of [lifeTimer, faceTimer, back, selectTimer, resizeTimer]) clearTimeout(t)
+  stopDemos?.()
+  for (const x of [lifeTimer, faceTimer, selectTimer, resizeTimer, duckTimer, holdTimer, tapTimer, trophiesTimer, danceEnd]) clearTimeout(x)
   clearInterval(typing)
+  clearInterval(danceTimer)
 })
 
-// The eyes move a little further than the face, which gives the look some depth
-const faceShift = computed(() => `translate(${face.x * 3}px, ${face.y * 3}px)`)
-const eyeShift = computed(() => `translate(${face.x * 4}px, ${face.y * 3}px)`)
+const showBubble = computed(() => !asleep.value && !ducked.value)
 </script>
 
 <template>
@@ -383,63 +888,83 @@ const eyeShift = computed(() => `translate(${face.x * 4}px, ${face.y * 3}px)`)
     <Transition name="bambo">
       <div
         v-if="bamboAwake"
-        class="bambo fixed bottom-6 end-6 flex items-end gap-3"
-        style="z-index: 450"
+        data-bambo
+        class="bambo fixed"
+        :class="rootClass"
+        :style="rootStyle"
         role="status"
         aria-live="polite"
       >
-        <Transition name="bambo-bubble">
-          <div
-            v-if="!asleep"
-            class="bambo-bubble relative mb-14 w-64 max-w-[calc(100vw-9rem)] rounded-3xl rounded-ee-md bg-surface-container-highest px-4 pt-3 pb-4 text-on-surface shadow-elevation-3"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-label-large font-medium text-primary">Bambo</span>
-              <MIconButton icon="close" label="Let him sleep" size="xs" class="-me-2" @click="close" />
+        <div ref="mover" class="bambo-mover flex gap-3" :class="[isTop ? 'items-start' : 'items-end', isStart ? 'flex-row-reverse' : '']">
+          <Transition name="bambo-bubble">
+            <div
+              v-if="showBubble"
+              class="bambo-bubble relative max-w-[calc(100vw-9rem)] rounded-[28px] px-5 pt-3.5 pb-4 shadow-elevation-3"
+              :class="[
+                tailClass,
+                isTop ? 'mt-14' : 'mb-14',
+                panel === 'trophies' ? 'w-80 bg-tertiary-container text-on-tertiary-container' : 'w-64 bg-surface-container-highest text-on-surface',
+              ]"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 text-label-large font-medium" :class="panel === 'trophies' ? '' : 'text-primary'">
+                  <MShape :shape="panel === 'trophies' ? 'Heart' : 'Cookie9Sided'" class="size-4" :animate="!reducedMotion" />
+                  Bambo
+                </span>
+                <MIconButton icon="close" :label="label('ui_close')" size="xs" class="-me-2" @click="close" />
+              </div>
+              <p v-if="panel === 'say'" class="min-h-10 text-body-medium">{{ text }}<span v-if="text.length < said.length" class="bambo-caret">▌</span></p>
+              <div v-else class="bambo-trophies">
+                <p class="mb-2 text-title-small font-medium">{{ trophyTitle }}</p>
+                <ul v-if="trophyList.got.length" class="-mx-1 max-h-[min(18rem,50vh)] space-y-1 overflow-y-auto px-1">
+                  <li
+                    v-for="(tr, i) in trophyList.got"
+                    :key="tr.id"
+                    class="bambo-trophy flex items-center gap-3 rounded-2xl bg-surface/60 py-1.5 ps-1.5 pe-3 text-body-medium text-on-surface"
+                    :style="{ animationDelay: `${Math.min(i, 12) * 45}ms` }"
+                  >
+                    <MShape :shape="tr.shape" fill="var(--color-tertiary)" class="size-7 shrink-0" :animate="false" />
+                    <span>{{ tr.name }}</span>
+                  </li>
+                </ul>
+                <p v-else class="text-body-medium">{{ label('trophies_none') }}</p>
+                <p v-if="trophyList.hidden && trophyList.got.length" class="mt-2 flex items-center gap-2 text-body-small opacity-80">
+                  <span class="flex gap-0.5" aria-hidden="true">
+                    <MShape v-for="n in Math.min(3, trophyList.hidden)" :key="n" shape="Cookie9Sided" fill="currentColor" class="size-3.5 opacity-50" :animate="false" />
+                  </span>
+                  {{ fill(label('trophies_hidden'), { n: trophyList.hidden }) }}
+                </p>
+              </div>
             </div>
-            <p class="min-h-10 text-body-medium">{{ text }}<span v-if="text.length < said.length" class="bambo-caret">▌</span></p>
+          </Transition>
+          <div ref="clipper" class="relative shrink-0">
+            <div ref="ducker">
+              <div ref="hopper" class="relative">
+                <span v-if="asleep" class="bambo-zzz pointer-events-none absolute -top-6 end-0 text-title-large font-medium text-primary" aria-hidden="true">
+                  <span>z</span><span>z</span><span>Z</span>
+                </span>
+                <button
+                  ref="body"
+                  type="button"
+                  class="bambo-body relative block size-24 shrink-0 cursor-grab touch-none select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  :class="{ 'bambo-asleep': asleep, 'bambo-lifted': dragging, 'bambo-dance': dancing && !reducedMotion }"
+                  :aria-label="label(asleep ? 'ui_aria_asleep' : 'ui_aria_awake')"
+                  @click="onBodyClick"
+                  @pointerdown="onBodyPointerDown"
+                  @pointermove="onBodyPointerMove"
+                  @pointerup="onBodyPointerUp"
+                  @pointercancel="onBodyPointerUp"
+                  @contextmenu="onBodyContextMenu"
+                  @keydown="onBodyKey"
+                  @pointerenter="onHover(true)"
+                  @pointerleave="onHover(false)"
+                >
+                  <MShape :shape="shape" :fill="`var(--color-${tone})`" :speed="1.4" :animate="!reducedMotion" class="bambo-shape absolute inset-0 size-full drop-shadow-md" />
+                  <BamboFace v-bind="face" :ink="`var(--color-on-${tone})`" />
+                </button>
+              </div>
+            </div>
           </div>
-        </Transition>
-        <div ref="hopper" class="relative">
-          <span v-if="asleep" class="bambo-zzz pointer-events-none absolute -top-6 end-0 text-title-large font-medium text-primary" aria-hidden="true">
-            <span>z</span><span>z</span><span>Z</span>
-          </span>
-          <button
-            ref="body"
-            type="button"
-            class="bambo-body relative block size-24 shrink-0 cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            :class="{ 'bambo-asleep': asleep }"
-            :aria-label="asleep ? 'Bambo is asleep. Click to wake him' : 'Bambo. Click him'"
-            @click="poke"
-            @pointerenter="onHover(true)"
-            @pointerleave="onHover(false)"
-          >
-            <MShape :shape="shape" fill="var(--color-primary)" :speed="1.4" class="absolute inset-0 size-full drop-shadow-md" />
-            <svg class="bambo-face pointer-events-none absolute inset-0 size-full" viewBox="0 0 100 100" aria-hidden="true">
-              <g :style="{ transform: faceShift }" class="bambo-move" fill="var(--color-on-primary)" stroke="var(--color-on-primary)" stroke-width="3.5" stroke-linecap="round">
-                <g v-if="face.blush" fill="#ff7a9a" stroke="none" opacity="0.55">
-                  <ellipse cx="29" cy="57" rx="6" ry="3.5" />
-                  <ellipse cx="71" cy="57" rx="6" ry="3.5" />
-                </g>
-                <g :style="{ transform: eyeShift }" class="bambo-move">
-                  <template v-for="(cx, i) in [39, 61]" :key="cx">
-                    <ellipse v-if="face.eyes === 'open' || (face.eyes === 'wink' && i === 0)" class="bambo-eye" :cx="cx" cy="44" rx="4.5" ry="6.5" stroke="none" />
-                    <ellipse v-else-if="face.eyes === 'side'" :cx="cx" cy="45" rx="4.5" ry="5" stroke="none" />
-                    <ellipse v-else-if="face.eyes === 'wide'" :cx="cx" cy="43" rx="5.5" ry="8" stroke="none" />
-                    <path v-else-if="face.eyes === 'happy' || face.eyes === 'wink'" :d="`M${cx - 6} 46 Q${cx} 38 ${cx + 6} 46`" fill="none" />
-                    <path v-else-if="face.eyes === 'closed'" :d="`M${cx - 6} 44 Q${cx} 49 ${cx + 6} 44`" fill="none" />
-                    <path v-else-if="face.eyes === 'dizzy'" :d="`M${cx - 4.5} 39.5 L${cx + 4.5} 48.5 M${cx + 4.5} 39.5 L${cx - 4.5} 48.5`" fill="none" />
-                  </template>
-                </g>
-                <path v-if="face.mouth === 'smile'" d="M41 59 Q50 68 59 59" fill="none" />
-                <path v-else-if="face.mouth === 'grin'" d="M39 58 Q50 73 61 58 Z" stroke-linejoin="round" />
-                <ellipse v-else-if="face.mouth === 'o'" cx="50" cy="62" rx="4" ry="5" stroke="none" />
-                <path v-else-if="face.mouth === 'flat'" d="M44 62 L56 62" fill="none" />
-                <ellipse v-else-if="face.mouth === 'sleep'" cx="50" cy="62" rx="2.5" ry="2" stroke="none" />
-                <path v-else-if="face.mouth === 'wavy'" d="M40 62 Q45 57 50 62 Q55 67 60 62" fill="none" />
-              </g>
-            </svg>
-          </button>
         </div>
       </div>
     </Transition>
@@ -447,25 +972,24 @@ const eyeShift = computed(() => `translate(${face.x * 4}px, ${face.y * 3}px)`)
 </template>
 
 <style scoped>
-.bambo-move {
-  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
-}
-.bambo-eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bambo-blink 4.2s infinite;
-}
 .bambo-caret {
   animation: bambo-caret 0.8s steps(1) infinite;
   color: var(--color-primary);
 }
-@keyframes bambo-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
 @keyframes bambo-caret {
   50% { opacity: 0; }
 }
+
+/* His body takes his mood's color smoothly; pressed he squishes, dragged he's lifted */
+.bambo-shape :deep(path) { transition: fill 350ms cubic-bezier(0.2, 0, 0, 1); }
+.bambo-body {
+  transition: scale 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.bambo-body:active:not(.bambo-lifted) { scale: 0.92; transition-duration: 120ms; }
+.bambo-lifted { scale: 1.14; cursor: grabbing; }
+.bambo-lifted .bambo-shape { filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.25)); }
+.bambo-mover { transition: rotate 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 
 /* A little hop when something happens */
 .bambo-hop { animation: bambo-hop 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -474,6 +998,13 @@ const eyeShift = computed(() => `translate(${face.x * 4}px, ${face.y * 3}px)`)
   35% { transform: translateY(-14px) scale(1.04, 0.97); }
   70% { transform: translateY(0) scale(0.97, 1.03); }
   100% { transform: none; }
+}
+
+/* Dancing (typed "dance", the Konami code): rotate/translate, apart from the hop's transform and the lift's scale */
+.bambo-dance { animation: bambo-dance 380ms cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+@keyframes bambo-dance {
+  from { rotate: -12deg; translate: -4px 0; }
+  to { rotate: 12deg; translate: 4px -10px; }
 }
 
 /* Asleep: breathing slowly, the z's floating up one after another */
@@ -495,30 +1026,40 @@ const eyeShift = computed(() => `translate(${face.x * 4}px, ${face.y * 3}px)`)
   100% { transform: translate(calc(18px * var(--m3-dir, 1)), -34px) scale(1.1); opacity: 0; }
 }
 
-/* In: bounces up from below the corner, a little tilted, the bubble pops after him; out: sinks back */
+/* The achievement rows pop in one after another */
+.bambo-trophy { animation: bambo-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* In: bounces in from beyond his corner's edge, a little tilted, the bubble pops after him; out: sinks back */
 .bambo-enter-active .bambo-body { animation: bambo-in 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bambo-top.bambo-enter-active .bambo-body { animation-name: bambo-in-top; }
 .bambo-enter-active .bambo-bubble { animation: bambo-pop 380ms 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .bambo-leave-active { transition: transform 300ms cubic-bezier(0.3, 0, 0.8, 0.15), opacity 300ms; }
 .bambo-leave-to { transform: translateY(140%); opacity: 0; }
+.bambo-top.bambo-leave-to { transform: translateY(-140%); }
+.bambo-bubble { transform-origin: var(--bambo-origin, 100% 100%); }
 .bambo-bubble-enter-active { animation: bambo-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.bambo-bubble-leave-active { transition: transform 200ms, opacity 200ms; transform-origin: 100% 100%; }
+.bambo-bubble-leave-active { transition: transform 200ms, opacity 200ms; }
 .bambo-bubble-leave-to { transform: scale(0.8); opacity: 0; }
 @keyframes bambo-in {
   from { transform: translateY(160%) rotate(-25deg); }
   to { transform: none; }
 }
+@keyframes bambo-in-top {
+  from { transform: translateY(-160%) rotate(25deg); }
+  to { transform: none; }
+}
 @keyframes bambo-pop {
-  from { transform: scale(0.6); opacity: 0; transform-origin: 100% 100%; }
+  from { transform: scale(0.6); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bambo-enter-active .bambo-body,
   .bambo-enter-active .bambo-bubble,
   .bambo-bubble-enter-active,
+  .bambo-trophy,
   .bambo-hop,
   .bambo-asleep { animation-duration: 0.01s; animation-iteration-count: 1; }
-  .bambo-eye { animation: none; }
-  .bambo-move { transition: none; }
+  .bambo-body, .bambo-mover { transition: none; }
   .bambo-zzz > span { animation: none; opacity: 1; position: static; }
 }
 </style>

@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const chipProps: PropDef[] = [
   { name: 'tone', type: "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'info' | 'error' | CSS color", default: "'neutral'", description: 'Color tone or any CSS color string' },
@@ -44,44 +45,75 @@ function resetChips() {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MChip</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Compact elements for filters, input, or actions — named semantic tones or any CSS color, with
-      optional icon, click, selection, and removal support. With <code>type</code> it's one of Material 3's four
-      chips instead: assist, filter, input or suggestion.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MChip</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Compact elements for filters, input, or actions — named semantic tones or any CSS color, with
+        optional icon, click, selection, and removal support. With <code>type</code> it's one of Material 3's four
+        chips instead: assist, filter, input or suggestion.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Material 3 Chips"
       description="With type, MChip is one of Material 3's four chips. Assist chips start an action; suggestion chips offer one; filter chips toggle (v-model:selected) with a check that slides in; input chips hold something the user entered, with an avatar and a remove button. Assist, filter and suggestion chips also come elevated."
-      :code="`<!-- Assist -->
-<MChip type=&quot;assist&quot; icon=&quot;event&quot;>Add to calendar</MChip>
-<MChip type=&quot;assist&quot; icon=&quot;map&quot; elevated>Directions</MChip>
+      :code="`<div class=&quot;flex flex-col gap-5&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-large text-on-surface-variant&quot;>Assist</p>
+    <div class=&quot;flex flex-wrap gap-2&quot;>
+      <MChip type=&quot;assist&quot; icon=&quot;event&quot;>Add to calendar</MChip>
+      <MChip type=&quot;assist&quot; icon=&quot;map&quot; elevated>Directions</MChip>
+      <MChip type=&quot;assist&quot; icon=&quot;share&quot; disabled>Share</MChip>
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-large text-on-surface-variant&quot;>Filter</p>
+    <div class=&quot;flex flex-wrap gap-2&quot;>
+      <MChip v-for=&quot;(_, name) in filters&quot; :key=&quot;name&quot; v-model:selected=&quot;filters[name]&quot; type=&quot;filter&quot;>{{ name }}</MChip>
+      <MMenu align=&quot;start&quot;>
+        <template #trigger>
+          <MChip type=&quot;filter&quot; trailing-icon=&quot;arrow_drop_down&quot; elevated :selected=&quot;!!cuisine&quot;>{{ cuisine ?? 'Cuisine' }}</MChip>
+        </template>
+        <MMenuItem :selected=&quot;!cuisine&quot; @click=&quot;cuisine = null&quot;>Any</MMenuItem>
+        <MMenuItem v-for=&quot;c in cuisines&quot; :key=&quot;c&quot; :selected=&quot;cuisine === c&quot; @click=&quot;cuisine = c&quot;>{{ c }}</MMenuItem>
+      </MMenu>
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-large text-on-surface-variant&quot;>Input</p>
+    <div class=&quot;flex flex-wrap gap-2&quot;>
+      <MChip
+        v-for=&quot;p in people&quot;
+        :key=&quot;p&quot;
+        type=&quot;input&quot;
+        removable
+        :selected=&quot;pickedPerson === p&quot;
+        @click=&quot;pickedPerson = p&quot;
+        @remove=&quot;people = people.filter((x) => x !== p)&quot;
+      >
+        <template #avatar><MAvatar :name=&quot;p&quot; :size=&quot;24&quot; /></template>
+        {{ p }}
+      </MChip>
+      <MButton v-if=&quot;people.length < 3&quot; variant=&quot;text&quot; @click=&quot;people = ['Ana', 'Bruno', 'Carla']&quot;>Reset</MButton>
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-large text-on-surface-variant&quot;>Suggestion</p>
+    <div class=&quot;flex flex-wrap gap-2&quot;>
+      <MChip type=&quot;suggestion&quot;>Pasta</MChip>
+      <MChip type=&quot;suggestion&quot; elevated>Salads</MChip>
+      <MChip type=&quot;suggestion&quot; icon=&quot;local_pizza&quot;>Pizza</MChip>
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MChip, MButton, MAvatar, MMenu, MMenuItem } from '@m3ui-vue/m3ui-vue'
 
-<!-- Filter -->
-<MChip v-for=&quot;(on, name) in filters&quot; :key=&quot;name&quot; type=&quot;filter&quot; v-model:selected=&quot;filters[name]&quot;>{{ name }}</MChip>
-<MMenu>
-  <template #trigger>
-    <MChip type=&quot;filter&quot; trailing-icon=&quot;arrow_drop_down&quot; elevated :selected=&quot;!!cuisine&quot;>{{ cuisine ?? 'Cuisine' }}</MChip>
-  </template>
-  <MMenuItem :selected=&quot;!cuisine&quot; @click=&quot;cuisine = null&quot;>Any</MMenuItem>
-  <MMenuItem v-for=&quot;c in cuisines&quot; :key=&quot;c&quot; :selected=&quot;cuisine === c&quot; @click=&quot;cuisine = c&quot;>{{ c }}</MMenuItem>
-</MMenu>
-
-<!-- Input -->
-<MChip v-for=&quot;p in people&quot; :key=&quot;p&quot; type=&quot;input&quot; removable :selected=&quot;picked === p&quot; @click=&quot;picked = p&quot; @remove=&quot;people = people.filter(x => x !== p)&quot;>
-  <template #avatar><MAvatar :name=&quot;p&quot; :size=&quot;24&quot; /></template>
-  {{ p }}
-</MChip>
-
-<!-- Suggestion -->
-<MChip type=&quot;suggestion&quot;>Pasta</MChip>
-<MChip type=&quot;suggestion&quot; elevated>Salads</MChip>`"
-      :script="`const filters = ref({ Vegetarian: true, 'Gluten-free': false, Spicy: false, 'Under 30 min': true })
-const people = ref(['Ana', 'Bruno', 'Carla'])
-const picked = ref('Bruno')
+const filters = ref<Record<string, boolean>>({ Vegetarian: true, 'Gluten-free': false, Spicy: false, 'Under 30 min': true })
 const cuisine = ref<string | null>(null)
-const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
+const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']
+const people = ref(['Ana', 'Bruno', 'Carla'])
+const pickedPerson = ref('Bruno')`"
     >
       <div class="flex flex-col gap-5">
         <div>
@@ -149,6 +181,7 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
   <MChip tone=&quot;#e91e63&quot;>Custom</MChip>
   <MChip tone=&quot;rgb(0 150 136)&quot;>Any CSS color</MChip>
 </template>`"
+      :script="`import { MChip } from '@m3ui-vue/m3ui-vue'`"
     >
       <MChip>Neutral</MChip>
       <MChip tone="primary">Primary</MChip>
@@ -167,13 +200,16 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
       description="Clickable, selectable, and disabled chips. A selected chip's shape morphs into a full pill."
       :code="`<template>
   <MChip icon=&quot;code&quot;>With icon</MChip>
-  <MChip :clickable=&quot;true&quot; tone=&quot;primary&quot; @click=&quot;handleClick&quot;>Clickable</MChip>
-  <MChip :selected=&quot;selected&quot; :clickable=&quot;true&quot; tone=&quot;primary&quot; @click=&quot;selected = !selected&quot;>
-    Selectable
+  <MChip :clickable=&quot;true&quot; tone=&quot;primary&quot;>Clickable</MChip>
+  <MChip :selected=&quot;chipSelected&quot; :clickable=&quot;true&quot; tone=&quot;primary&quot; @click=&quot;chipSelected = !chipSelected&quot;>
+    {{ chipSelected ? 'Selected' : 'Unselected' }}
   </MChip>
   <MChip :disabled=&quot;true&quot;>Disabled</MChip>
 </template>`"
-      :script="`const selected = ref(true)`"
+      :script="`import { ref } from 'vue'
+import { MChip } from '@m3ui-vue/m3ui-vue'
+
+const chipSelected = ref(true)`"
     >
       <MChip icon="code">With icon</MChip>
       <MChip :clickable="true" tone="primary">Clickable</MChip>
@@ -188,19 +224,27 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
       description="Chips that can be dismissed via the remove event."
       :code="`<template>
   <MChip
-    v-for=&quot;chip in chips&quot;
+    v-for=&quot;chip in removableChips&quot;
     :key=&quot;chip&quot;
     :removable=&quot;true&quot;
     tone=&quot;primary&quot;
-    @remove=&quot;remove(chip)&quot;
+    @remove=&quot;removeChip(chip)&quot;
   >
     {{ chip }}
   </MChip>
+  <MButton v-if=&quot;removableChips.length === 0&quot; variant=&quot;text&quot; icon=&quot;refresh&quot; @click=&quot;resetChips&quot;>Reset</MButton>
 </template>`"
-      :script="`const chips = ref(['Vue', 'React', 'Svelte'])
+      :script="`import { ref } from 'vue'
+import { MChip, MButton } from '@m3ui-vue/m3ui-vue'
 
-function remove(label) {
-  chips.value = chips.value.filter(c => c !== label)
+const removableChips = ref(['Vue', 'React', 'Svelte'])
+
+function removeChip(label: string) {
+  removableChips.value = removableChips.value.filter((c) => c !== label)
+}
+
+function resetChips() {
+  removableChips.value = ['Vue', 'React', 'Svelte']
 }`"
     >
       <MChip

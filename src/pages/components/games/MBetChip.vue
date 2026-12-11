@@ -5,24 +5,10 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const values = [1, 5, 25, 100, 500, 1000, 5000]
 const chosen = ref(25)
-
-const rackCode = `<script setup lang="ts">
-const chosen = ref(25)
-<\/script>
-
-<template>
-  <div role="radiogroup" aria-label="Chip value" class="flex gap-2">
-    <MBetChip v-for="v in [1, 5, 25, 100, 500, 1000, 5000]" :key="v" :value="v" :selected="chosen === v" @click="chosen = v" />
-  </div>
-</template>`
-
-const stackCode = `<MBetChip :value="25" :stack="3" />
-<MBetChip :value="100" :stack="6" />
-<MBetChip :value="1500" :stack="10" color="tertiary" />
-<MBetChip :value="10" text="VIP" color="#00695c" :size="64" />`
 
 const props: PropDef[] = [
   { name: 'value', type: 'number', description: "The chip's value (its accessible name, and its color unless color is set)" },
@@ -38,14 +24,26 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBetChip</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A casino chip with its value, colored by denomination like most casinos, or by a role or color of yours. Pile
-      them with <code>stack</code>; as buttons with <code>selected</code> they make the rack where the player picks
-      what one tap bets on MRouletteTable.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBetChip</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A casino chip with its value, colored by denomination like most casinos, or by a role or color of yours. Pile
+        them with <code>stack</code>; as buttons with <code>selected</code> they make the rack where the player picks
+        what one tap bets on MRouletteTable.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Chip Rack" description="Pick the value to bet." :code="rackCode">
+    <ComponentDemo title="Chip Rack" description="Pick the value to bet." :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <div role=&quot;radiogroup&quot; aria-label=&quot;Chip value&quot; class=&quot;flex flex-wrap justify-center gap-2 pt-2&quot;>
+    <MBetChip v-for=&quot;v in values&quot; :key=&quot;v&quot; :value=&quot;v&quot; :selected=&quot;chosen === v&quot; @click=&quot;chosen = v&quot; />
+  </div>
+  <span class=&quot;text-body-medium&quot;>Betting {{ chosen }} per tap</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MBetChip } from '@m3ui-vue/m3ui-vue'
+
+const values = [1, 5, 25, 100, 500, 1000, 5000]
+const chosen = ref(25)`">
       <div class="flex w-full flex-col items-center gap-3">
         <div role="radiogroup" aria-label="Chip value" class="flex flex-wrap justify-center gap-2 pt-2">
           <MBetChip v-for="v in values" :key="v" :value="v" :selected="chosen === v" @click="chosen = v" />
@@ -54,7 +52,13 @@ const props: PropDef[] = [
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="Stacks, Colors and Text" :code="stackCode">
+    <ComponentDemo title="Stacks, Colors and Text" :code="`<div class=&quot;flex w-full items-end justify-center gap-4&quot;>
+  <MBetChip :value=&quot;25&quot; :stack=&quot;3&quot; />
+  <MBetChip :value=&quot;100&quot; :stack=&quot;6&quot; />
+  <MBetChip :value=&quot;1500&quot; :stack=&quot;10&quot; color=&quot;tertiary&quot; />
+  <MBetChip :value=&quot;10&quot; text=&quot;VIP&quot; color=&quot;#00695c&quot; :size=&quot;64&quot; />
+</div>`"
+      :script="`import { MBetChip } from '@m3ui-vue/m3ui-vue'`">
       <div class="flex w-full items-end justify-center gap-4">
         <MBetChip :value="25" :stack="3" />
         <MBetChip :value="100" :stack="6" />

@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const qrCodeProps: PropDef[] = [
   { name: 'value', type: 'string', description: 'Data to encode. Required — there is no default.' },
@@ -27,12 +28,14 @@ const qrCodeSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MQRCode</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders a QR code as inline SVG — crisp at any size, no canvas or image assets. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/qrcode</code> entry point,
-      so it never adds weight to the main bundle.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MQRCode</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders a QR code as inline SVG — crisp at any size, no canvas or image assets. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/qrcode</code> entry point,
+        so it never adds weight to the main bundle.
+      </p>
+    </PageHeader>
 
     <MCard variant="outlined" class="mb-6 p-4">
       <div class="flex items-start gap-3">
@@ -63,8 +66,17 @@ const qrCodeSlots: SlotDef[] = [
     <ComponentDemo
       title="Module style"
       description="moduleStyle controls the modules themselves, independently of rounded (which only affects the container). 'square' (default) is the classic scannable grid; 'dots' rounds each module — corners only round where a module isn't touching a neighbor, so connected blocks like the finder-pattern squares stay solid. Both scan identically."
-      :code="`<MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;160&quot; module-style=&quot;square&quot; />
-<MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;160&quot; module-style=&quot;dots&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;160&quot; module-style=&quot;square&quot; />
+    <span class=&quot;text-body-small text-on-surface-variant&quot;>square (default)</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;160&quot; module-style=&quot;dots&quot; />
+    <span class=&quot;text-body-small text-on-surface-variant&quot;>dots</span>
+  </div>
+</div>`"
+      :script="`import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <div class="flex flex-col items-center gap-2">
@@ -92,6 +104,7 @@ const qrCodeSlots: SlotDef[] = [
 <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;128&quot; module-style=&quot;dots&quot; />
 <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;200&quot; module-style=&quot;dots&quot; />
 <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;280&quot; module-style=&quot;dots&quot; />`"
+      :script="`import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'`"
     >
       <div class="flex w-full flex-col gap-6">
         <div class="flex flex-wrap items-end gap-6">
@@ -116,6 +129,7 @@ const qrCodeSlots: SlotDef[] = [
       description="color/background recolor the modules and backdrop, margin controls the quiet zone (in modules), and rounded toggles the container's own corner radius."
       :code="`<MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;140&quot; color=&quot;#1b6c3b&quot; background=&quot;#e8f5e9&quot; :margin=&quot;2&quot; />
 <MQRCode value=&quot;https://m3ui.dev&quot; :size=&quot;140&quot; color=&quot;#ffffff&quot; background=&quot;#1a1a2e&quot; :rounded=&quot;false&quot; />`"
+      :script="`import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <MQRCode value="https://m3ui.dev" :size="140" color="#1b6c3b" background="#e8f5e9" :margin="2" />

@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const subtitleProps: PropDef[] = [
   { name: 'size', type: "'large' | 'medium' | 'small'", default: "'large'", description: 'Subtitle size (maps to body-large/medium/small)' },
@@ -15,19 +16,24 @@ const subtitleProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSubtitle</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Secondary text component with muted color by default — a thin wrapper around <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MText</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSubtitle</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Secondary text component with muted color by default — a thin wrapper around <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MText</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Subtitle Sizes"
       description="Secondary text component with muted color by default."
       :code="`<template>
-  <MSubtitle size=&quot;large&quot;>Large Subtitle</MSubtitle>
-  <MSubtitle size=&quot;medium&quot;>Medium Subtitle</MSubtitle>
-  <MSubtitle size=&quot;small&quot;>Small Subtitle</MSubtitle>
+  <div class=&quot;w-full space-y-3&quot;>
+    <MSubtitle size=&quot;large&quot;>Large Subtitle</MSubtitle>
+    <MSubtitle size=&quot;medium&quot;>Medium Subtitle</MSubtitle>
+    <MSubtitle size=&quot;small&quot;>Small Subtitle</MSubtitle>
+  </div>
 </template>`"
+      :script="`import { MSubtitle } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-3">
         <MSubtitle size="large">Large Subtitle</MSubtitle>

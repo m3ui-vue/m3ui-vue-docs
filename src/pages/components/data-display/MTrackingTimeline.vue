@@ -13,6 +13,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A parcel: drag the sliders to move it along
 const at = (h: number) => new Date(Date.now() - h * 3_600_000)
@@ -65,23 +66,45 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTrackingTimeline</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An order's progress for deliveries, rides and shipments: the stage and the arrival time on top, a bar of stage
-      icons whose current leg fills as it goes, delayed and canceled states, and the stages with their times below.
-      Not an M3 spec component: built from <RouterLink to="/components/data-display/mtimeline" class="text-primary underline">MTimeline</RouterLink>,
-      MCollapse and M3's color roles.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTrackingTimeline</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An order's progress for deliveries, rides and shipments: the stage and the arrival time on top, a bar of stage
+        icons whose current leg fills as it goes, delayed and canceled states, and the stages with their times below.
+        Not an M3 spec component: built from <RouterLink to="/components/data-display/mtimeline" class="text-primary underline">MTimeline</RouterLink>,
+        MCollapse and M3's color roles.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A parcel"
       description="Move the stage and the current leg; open the details for the times."
-      :code="`<MTrackingTimeline :steps=&quot;steps&quot; :current=&quot;2&quot; :step-progress=&quot;0.6&quot; :eta=&quot;eta&quot; :status=&quot;status&quot; />`"
-      :script="`const steps = [
-  { label: 'Shipped', icon: 'inventory_2', time: shippedAt, description: 'Buenos Aires warehouse' },
-  { label: 'In transit', icon: 'local_shipping', time: hubAt, description: 'Rosario hub' },
-  { label: 'Out for delivery', icon: 'pin_drop', time: outAt, description: 'Córdoba' },
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+  <MTrackingTimeline :steps=&quot;parcel&quot; :current=&quot;current&quot; :step-progress=&quot;leg&quot; :eta=&quot;eta&quot; :status=&quot;status&quot; />
+  <MSlider v-model=&quot;current&quot; :min=&quot;0&quot; :max=&quot;3&quot; :step=&quot;1&quot; label=&quot;Stage&quot; show-value />
+  <MSlider v-model=&quot;leg&quot; :min=&quot;0&quot; :max=&quot;1&quot; :step=&quot;0.05&quot; label=&quot;Current leg&quot; show-value />
+  <MSegmentedButton v-model=&quot;status&quot; :options=&quot;statusOptions&quot; density=&quot;compact&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MSegmentedButton, MSlider, MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
+import type { TrackingStatus } from '@m3ui-vue/m3ui-vue'
+
+// A parcel: drag the sliders to move it along
+const at = (h: number) => new Date(Date.now() - h * 3_600_000)
+const parcel = [
+  { label: 'Shipped', icon: 'inventory_2', time: at(30), description: 'Buenos Aires warehouse' },
+  { label: 'In transit', icon: 'local_shipping', time: at(20), description: 'Rosario hub' },
+  { label: 'Out for delivery', icon: 'pin_drop', time: at(2), description: 'Córdoba' },
   { label: 'Delivered', icon: 'where_to_vote' },
+]
+const current = ref(2)
+const leg = ref(0.6)
+const status = ref<TrackingStatus>('active')
+const eta = computed(() => new Date(Date.now() + (1 - leg.value) * 95 * 60_000))
+const statusOptions = [
+  { value: 'active', label: 'On time' },
+  { value: 'delayed', label: 'Delayed' },
+  { value: 'canceled', label: 'Canceled' },
 ]`"
     >
       <div class="flex w-full max-w-md flex-col gap-4">
@@ -96,9 +119,14 @@ const types: TypeDef[] = [
       title="With a map"
       description="MMapRoute's progress drives the current leg; the courier goes in #extra."
       flush
-      :code="`<MTrackingTimeline :steps=&quot;steps&quot; :current=&quot;current&quot; :step-progress=&quot;progress&quot; :eta=&quot;eta&quot; :status=&quot;status&quot;>
+      :code="`<MTrackingTimeline :steps=&quot;steps&quot; :current=&quot;current&quot; :step-progress=&quot;stepProgress&quot; :eta=&quot;eta&quot; :status=&quot;status&quot; :message=&quot;message&quot;>
   <template #extra><!-- the courier, a call button --></template>
 </MTrackingTimeline>`"
+      :script="`import { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
+import type { TrackingStatus } from '@m3ui-vue/m3ui-vue'
+
+// Condensed: steps, current, stepProgress (from MMapRoute's progress), eta, status and message
+// come from the map demo's state (DeliveryTrackingDemo.vue in the docs repo)`"
     >
       <div class="p-4">
         <DeliveryTrackingDemo />

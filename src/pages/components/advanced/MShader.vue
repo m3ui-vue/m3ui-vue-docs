@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const plasmaCode = `void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec2 uv = fragCoord / iResolution.xy;
@@ -294,23 +295,27 @@ const shaderSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MShader</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A canvas container for hand-written shaders. Give it a GLSL fragment shader (Shadertoy-style — it
-      runs on WebGL2 and works everywhere) and, optionally, a WGSL fragment shader that runs on WebGPU
-      when the browser supports it. <code class="text-body-small">renderer="auto"</code> picks WebGPU
-      whenever both a <code class="text-body-small">wgsl</code> source and browser support are present,
-      otherwise it falls back to WebGL2 — so the same component works as a drop-in on old and new browsers alike.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MShader</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A canvas container for hand-written shaders. Give it a GLSL fragment shader (Shadertoy-style — it
+        runs on WebGL2 and works everywhere) and, optionally, a WGSL fragment shader that runs on WebGPU
+        when the browser supports it. <code class="text-body-small">renderer="auto"</code> picks WebGPU
+        whenever both a <code class="text-body-small">wgsl</code> source and browser support are present,
+        otherwise it falls back to WebGL2 — so the same component works as a drop-in on old and new browsers alike.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic: animated plasma (GLSL / WebGL2)"
       description="The classic Shadertoy starter shader — iTime, iResolution and a mainImage() function are all MShader needs."
       flush
-      :code="`<template>
-  <MShader :code=&quot;plasma&quot; class=&quot;h-72 w-full overflow-hidden rounded-xl&quot; />
-</template>`"
-      :script="`const plasma = \`void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+      :code="`<div class=&quot;h-72 w-full overflow-hidden rounded-xl&quot;>
+  <MShader :code=&quot;plasma&quot; />
+</div>`"
+      :script="`import { MShader } from '@m3ui-vue/m3ui-vue'
+
+const plasma = \`void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec2 uv = fragCoord / iResolution.xy;
   vec3 col = 0.5 + 0.5 * cos(iTime + uv.xyx + vec3(0.0, 2.0, 4.0));
   fragColor = vec4(col, 1.0);
@@ -325,19 +330,49 @@ const shaderSlots: SlotDef[] = [
       title="Advanced: raymarched scene, WGSL + WebGL2, custom uniforms, camera control"
       description="A full raymarched 3D scene — three orbiting metaballs over a reflective checkered floor, soft shadows, specular highlights and fresnel rim lighting — written twice, once in GLSL and once in WGSL, sharing two reactive custom uniforms. renderer='auto' runs the WGSL/WebGPU path when supported, otherwise the GLSL/WebGL2 path, with no change needed from the consumer."
       flush
-      :code="`<template>
-  <MShader
-    ref=&quot;shaderRef&quot;
-    :code=&quot;glsl&quot;
-    :wgsl=&quot;wgsl&quot;
-    :uniforms=&quot;{ uSpeed, uHue }&quot;
-    class=&quot;h-80 w-full overflow-hidden rounded-xl&quot;
-    @ready=&quot;renderer = $event&quot;
-  />
-</template>`"
-      :script="`const uSpeed = ref(1)     // custom uniform, float — animation &amp; orbit speed
+      :code="`<div class=&quot;w-full&quot;>
+  <div class=&quot;h-80 w-full overflow-hidden rounded-xl&quot;>
+    <MShader
+      ref=&quot;shaderRef&quot;
+      :code=&quot;glsl&quot;
+      :wgsl=&quot;wgsl&quot;
+      :uniforms=&quot;{ uSpeed, uHue }&quot;
+      @ready=&quot;onShaderReady&quot;
+    />
+  </div>
+  <div class=&quot;mt-4 flex flex-wrap items-center gap-4&quot;>
+    <MChip :tone=&quot;renderer === 'webgpu' ? 'tertiary' : 'primary'&quot;>
+      Renderer: {{ renderer ?? 'loading…' }}
+    </MChip>
+    <MButton size=&quot;sm&quot; variant=&quot;outlined&quot; @click=&quot;shaderRef?.pause()&quot;>Pause</MButton>
+    <MButton size=&quot;sm&quot; variant=&quot;outlined&quot; @click=&quot;shaderRef?.play()&quot;>Play</MButton>
+    <MButton size=&quot;sm&quot; variant=&quot;text&quot; @click=&quot;shaderRef?.restart()&quot;>Restart</MButton>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>Speed</span>
+      <MSlider v-model=&quot;uSpeed&quot; :min=&quot;0.1&quot; :max=&quot;3&quot; :step=&quot;0.1&quot; class=&quot;w-32&quot; />
+    </div>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>Hue</span>
+      <MSlider v-model=&quot;uHue&quot; :min=&quot;0&quot; :max=&quot;1&quot; :step=&quot;0.01&quot; class=&quot;w-32&quot; />
+    </div>
+  </div>
+  <p class=&quot;mt-3 text-body-small text-on-surface-variant&quot;>
+    Move the mouse over the canvas to orbit the camera — position feeds into
+    <code class=&quot;text-body-small&quot;>iMouse</code> (GLSL) / <code class=&quot;text-body-small&quot;>u.mouse</code>
+    (WGSL) in both shaders, on top of the automatic time-based rotation.
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MChip, MShader, MSlider } from '@m3ui-vue/m3ui-vue'
+
+const shaderRef = ref<InstanceType<typeof MShader> | null>(null)
+const renderer = ref<string | null>(null)
+const uSpeed = ref(1)     // custom uniform, float — animation & orbit speed
 const uHue = ref(0.62)   // custom uniform, float — material color theme
-const renderer = ref&lt;string | null&gt;(null)
+
+function onShaderReady(r: 'webgpu' | 'webgl') {
+  renderer.value = r
+}
 
 // GLSL: custom uniform types are inferred from the JS value (number -> float, etc.)
 const glsl = \`${sceneGlsl.replace(/`/g, '\\`')}\`
@@ -384,10 +419,22 @@ const wgsl = \`${sceneWgsl.replace(/`/g, '\\`')}\``"
       title="paused prop"
       description="paused freezes both the render loop and the shader clock from mount, as a declarative alternative to the exposed pause()/play() methods used above."
       flush
-      :code="`<template>
-  <MShader :code=&quot;plasma&quot; :paused=&quot;isPaused&quot; class=&quot;h-40 w-full overflow-hidden rounded-xl&quot; />
-  <MIconButton :icon=&quot;isPaused ? 'play_arrow' : 'pause'&quot; @click=&quot;isPaused = !isPaused&quot; />
-</template>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;h-40 w-full overflow-hidden rounded-xl&quot;>
+    <MShader :code=&quot;plasma&quot; :paused=&quot;isPaused&quot; />
+  </div>
+  <MIconButton :icon=&quot;isPaused ? 'play_arrow' : 'pause'&quot; variant=&quot;tonal&quot; :label=&quot;isPaused ? 'Play' : 'Pause'&quot; @click=&quot;isPaused = !isPaused&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIconButton, MShader } from '@m3ui-vue/m3ui-vue'
+
+const plasma = \`void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+  vec2 uv = fragCoord / iResolution.xy;
+  vec3 col = 0.5 + 0.5 * cos(iTime + uv.xyx + vec3(0.0, 2.0, 4.0));
+  fragColor = vec4(col, 1.0);
+}\`
+
+const isPaused = ref(false)`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="h-40 w-full overflow-hidden rounded-xl">
@@ -401,41 +448,50 @@ const wgsl = \`${sceneWgsl.replace(/`/g, '\\`')}\``"
       title="Real-world: animated hero background"
       description="The pattern for using MShader inside an actual layout: an absolutely-positioned wrapper behind the content (not a class override on MShader itself), a scrim for text contrast, and ordinary M3 components on top — including a couple of controls wired straight into the shader's own uniforms."
       flush
-      :code="`<template>
-  <div class=&quot;relative h-[420px] w-full overflow-hidden rounded-2xl&quot;>
-    <!-- background layer: MShader fills its own wrapper, positioned behind the content -->
-    <div class=&quot;absolute inset-0&quot;>
-      <MShader :code=&quot;swirl&quot; :uniforms=&quot;{ uSpeed: heroSpeed, uHue: heroHue }&quot; />
-    </div>
-    <!-- scrim for text legibility -->
-    <div class=&quot;pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20&quot;></div>
+      :code="`<div class=&quot;relative h-[420px] w-full overflow-hidden rounded-2xl&quot;>
+  <div class=&quot;absolute inset-0&quot;>
+    <MShader :code=&quot;swirl&quot; :uniforms=&quot;{ uSpeed: heroSpeed, uHue: heroHue }&quot; />
+  </div>
+  <div class=&quot;pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20&quot;></div>
 
-    <!-- ordinary app UI, composited on top -->
-    <div class=&quot;relative z-10 flex h-full flex-col items-center justify-center gap-4 px-8 text-center&quot;>
-      <span class=&quot;rounded-full bg-white/15 px-3 py-1 text-label-medium text-white ring-1 ring-white/25&quot;>Live shader background</span>
-      <h3 class=&quot;text-display-small font-semibold text-white drop-shadow-lg&quot;>Ship interfaces that feel alive</h3>
-      <p class=&quot;max-w-md text-body-large text-white/85&quot;>MShader drops in as a background layer, no different from an image or a video.</p>
-      <div class=&quot;flex flex-wrap items-center justify-center gap-3&quot;>
-        <MButton size=&quot;lg&quot;>Get started</MButton>
-        <MButton size=&quot;lg&quot; variant=&quot;elevated&quot;>View docs</MButton>
-      </div>
-    </div>
-
-    <!-- controls sit in a frosted panel, not directly on the image, so normal M3 theming keeps its contrast -->
-    <div class=&quot;absolute bottom-4 end-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 ps-4 shadow-elevation-2 backdrop-blur-sm&quot;>
-      <MSegmentedButton v-model=&quot;mode&quot; :options=&quot;modeOptions&quot; density=&quot;compact&quot; />
-      <MIconButton icon=&quot;shuffle&quot; variant=&quot;filled&quot; label=&quot;Shuffle colors&quot; @click=&quot;heroHue = Math.random()&quot; />
+  <div class=&quot;relative z-10 flex h-full flex-col items-center justify-center gap-4 px-8 text-center&quot;>
+    <span class=&quot;inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-label-medium text-white ring-1 ring-white/25 backdrop-blur-sm&quot;>
+      <MIcon name=&quot;auto_awesome&quot; :size=&quot;14&quot; />
+      Live shader background
+    </span>
+    <h3 class=&quot;text-display-small font-semibold text-white drop-shadow-lg&quot;>Ship interfaces that feel alive</h3>
+    <p class=&quot;max-w-md text-body-large text-white/85&quot;>
+      MShader drops in as a background layer, no different from an image or a video — everything
+      you see moving is a single fragment shader, reacting to the controls in the corner.
+    </p>
+    <div class=&quot;mt-1 flex flex-wrap items-center justify-center gap-3&quot;>
+      <MButton size=&quot;lg&quot;>Get started</MButton>
+      <MButton size=&quot;lg&quot; variant=&quot;elevated&quot;>View docs</MButton>
     </div>
   </div>
-</template>`"
-      :script="`const heroMode = ref<'calm' | 'energetic'>('calm')
+
+  <div class=&quot;absolute bottom-4 end-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 ps-4 shadow-elevation-2 backdrop-blur-sm&quot;>
+    <span class=&quot;hidden text-label-medium text-on-surface-variant sm:inline&quot;>Mood</span>
+    <MSegmentedButton v-model=&quot;heroMode&quot; :options=&quot;modeOptions&quot; density=&quot;compact&quot; />
+    <MIconButton icon=&quot;shuffle&quot; variant=&quot;filled&quot; label=&quot;Shuffle colors&quot; @click=&quot;shuffleHeroHue&quot; />
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MButton, MIcon, MIconButton, MSegmentedButton, MShader } from '@m3ui-vue/m3ui-vue'
+import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+const heroMode = ref<'calm' | 'energetic'>('calm')
 const heroSpeed = computed(() => (heroMode.value === 'calm' ? 0.4 : 1.6))
 const heroHue = ref(0.78)
-const modeOptions = [
+const modeOptions: SegmentedOption[] = [
   { value: 'calm', label: 'Calm' },
   { value: 'energetic', label: 'Energetic', icon: 'bolt' },
 ]
+function shuffleHeroHue() {
+  heroHue.value = Math.random()
+}
 
+// 2D domain-warped paint swirl: a handful of rotate-and-warp iterations feeding a cosine color palette
 const swirl = \`${swirlGlsl.replace(/`/g, '\\`')}\``"
     >
       <div class="relative h-[420px] w-full overflow-hidden rounded-2xl">

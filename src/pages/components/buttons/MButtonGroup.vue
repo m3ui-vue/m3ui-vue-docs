@@ -11,6 +11,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const buttonGroupProps: PropDef[] = [
   { name: 'modelValue', type: 'T | null | T[]', description: "Selected value (null when none), or values with multiSelect (v-model) — any type, typed after the options' values (MButtonGroup is generic over T)" },
@@ -141,19 +142,39 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MButtonGroup</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A set of buttons that share selection state — standard (separated) or connected (joined into one pill),
-      single or multi select, any value type. The shapes react as in Material 3 Expressive: in a standard group a
-      selected button squares off and the one you press grows a little, pushing its neighbors aside; in a
-      connected group the inner corners tighten while pressed and a selected button becomes a pill.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MButtonGroup</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A set of buttons that share selection state — standard (separated) or connected (joined into one pill),
+        single or multi select, any value type. The shapes react as in Material 3 Expressive: in a standard group a
+        selected button squares off and the one you press grows a little, pushing its neighbors aside; in a
+        connected group the inner corners tighten while pressed and a selected button becomes a pill.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
       description="Standard (separated with gaps) and connected (joined, replaces segmented button). Shape morphs on selection."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;standard&quot; />
-<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-4&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Standard</p>
+    <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;standard&quot; />
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Connected</p>
+    <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+  { value: 'justify', label: 'Justify', icon: 'format_align_justify' },
+]`"
     >
       <div class="flex flex-col gap-4">
         <div>
@@ -170,7 +191,26 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Multi Select"
       description="Allow multiple selections. With selection-required, at least one must remain selected."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :multi-select=&quot;true&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-4&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Multi select (standard)</p>
+    <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :multi-select=&quot;true&quot; variant=&quot;standard&quot; />
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Multi select (connected, selection required)</p>
+    <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :multi-select=&quot;true&quot; :selection-required=&quot;true&quot; variant=&quot;connected&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string[]>(['bold', 'italic'])
+const options = [
+  { value: 'bold', icon: 'format_bold' },
+  { value: 'italic', icon: 'format_italic' },
+  { value: 'underline', icon: 'format_underlined' },
+  { value: 'strike', icon: 'strikethrough_s' },
+]`"
     >
       <div class="flex flex-col gap-4">
         <div>
@@ -187,8 +227,25 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Button Styles"
       description="button-variant gives the buttons MToggleButton's styles: filled (default), tonal, outlined or elevated, each with its own unselected and selected colors. text is not M3 (there's no text toggle button): no container until selected, then a secondary-container fill."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; button-variant=&quot;tonal&quot; />
-<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; button-variant=&quot;outlined&quot; variant=&quot;connected&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-4&quot;>
+  <div v-for=&quot;bv in (['filled', 'tonal', 'outlined', 'elevated', 'text'] as const)&quot; :key=&quot;bv&quot;>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>{{ bv }}</p>
+    <div class=&quot;flex flex-wrap gap-6&quot;>
+      <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :button-variant=&quot;bv&quot; />
+      <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :button-variant=&quot;bv&quot; variant=&quot;connected&quot; />
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+  { value: 'justify', label: 'Justify', icon: 'format_align_justify' },
+]`"
     >
       <div class="flex flex-col gap-4">
         <div v-for="bv in (['filled', 'tonal', 'outlined', 'elevated', 'text'] as const)" :key="bv">
@@ -204,7 +261,21 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Overflow"
       description="With overflow, the options that don't fit go into a ⋮ menu (Compose's ButtonGroup overflowIndicator). Drag the frame's corner: the first options stay as buttons, the rest show in the menu by label and icon, and choosing one there selects it. The rows are plain, as Compose's (overflow-item-state shows each one's state)."
-      :code="`<MButtonGroup v-model=&quot;day&quot; :options=&quot;days&quot; overflow />`"
+      :code="`<div class=&quot;w-[520px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4&quot;>
+  <MButtonGroup v-model=&quot;day&quot; :options=&quot;days&quot; overflow />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const day = ref<string | null>('mon')
+const days = [
+  { value: 'mon', label: 'Monday', icon: 'work' },
+  { value: 'tue', label: 'Tuesday', icon: 'school' },
+  { value: 'wed', label: 'Wednesday', icon: 'fitness_center' },
+  { value: 'thu', label: 'Thursday', icon: 'restaurant' },
+  { value: 'fri', label: 'Friday', icon: 'local_bar' },
+  { value: 'sat', label: 'Saturday', icon: 'hiking' },
+]`"
     >
       <div class="w-[520px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
         <MButtonGroup v-model="bgDay" :options="bgDays" overflow />
@@ -214,31 +285,68 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Actions, Toggles and Custom Items"
       description="Like Compose's ButtonGroupScope, an option's kind makes it a plain action button (clickable, ButtonGroupSample: ten actions overflowing into the ⋮ menu), a toggle with its own checked state (toggleable), so one group mixes actions, toggles and a selection, or custom content with its own menu row (custom, ButtonGroupWithCustomItemSample with expanded-ratio 1). weight shares the row's room like Modifier.weight."
-      :code="`<!-- ButtonGroupSample -->
-<MButtonGroup :model-value=&quot;null&quot; overflow
-  :options=&quot;Array.from({ length: 10 }, (_, i) => ({ value: i, label: String(i), kind: 'clickable', onClick: () => {} }))&quot; />
+      :code="`<div class=&quot;flex flex-col gap-6&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Clickable items, overflowing</p>
+    <div class=&quot;w-[420px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4&quot;>
+      <MButtonGroup :model-value=&quot;null&quot; :options=&quot;bgActions&quot; overflow />
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Mixed, with weights ({{ bgActionLog || 'nothing clicked' }} · bold {{ bgBold }} · italic {{ bgItalic }} · {{ align }})</p>
+    <div class=&quot;w-[560px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4&quot;>
+      <MButtonGroup v-model=&quot;align&quot; :options=&quot;bgEditorItems&quot; />
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Custom items, expanded-ratio 1</p>
+    <div class=&quot;w-[420px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4&quot;>
+      <MButtonGroup :model-value=&quot;null&quot; :options=&quot;bgCustomItems&quot; :expanded-ratio=&quot;1&quot; overflow>
+        <template #custom-item=&quot;{ option }&quot;>
+          <MToggleButton v-model:checked=&quot;bgPlaceChecked[option.value as string]&quot; :icon=&quot;place(option.value).icon&quot; class=&quot;w-full&quot;>
+            {{ place(option.value).label }}
+          </MToggleButton>
+        </template>
+        <template #custom-menu-item=&quot;{ option, close }&quot;>
+          <MMenuItem :icon=&quot;place(option.value).icon&quot; @click=&quot;bgPlaceChecked[option.value as string] = !bgPlaceChecked[option.value as string]; close()&quot;>
+            {{ place(option.value).label }}
+          </MMenuItem>
+        </template>
+      </MButtonGroup>
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MButtonGroup, MToggleButton, MMenuItem, type ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 
-<!-- Mixed: an action, two weighted toggles, a selection -->
-<MButtonGroup v-model=&quot;align&quot; :options=&quot;[
-  { value: 'undo', icon: 'undo', ariaLabel: 'Undo', kind: 'clickable', onClick: undo },
-  { value: 'bold', label: 'Bold', icon: 'format_bold', kind: 'toggleable', checked: bold, onCheckedChange: (c) => (bold = c), weight: 1 },
-  { value: 'italic', label: 'Italic', icon: 'format_italic', kind: 'toggleable', checked: italic, onCheckedChange: (c) => (italic = c), weight: 1 },
+// Compose's ButtonGroupSample: plain action buttons that overflow into the ⋮ menu
+const bgActionLog = ref('')
+const bgActions: ButtonGroupOption<number>[] = Array.from({ length: 10 }, (_, i) => ({
+  value: i,
+  label: String(i),
+  kind: 'clickable',
+  onClick: () => { bgActionLog.value = \`Clicked \${i}\` },
+}))
+// One group mixing actions, toggles and a selection, with weights
+const align = ref<string | null>('left')
+const bgBold = ref(true)
+const bgItalic = ref(false)
+const bgEditorItems = computed<ButtonGroupOption<string>[]>(() => [
+  { value: 'undo', icon: 'undo', ariaLabel: 'Undo', kind: 'clickable', onClick: () => { bgActionLog.value = 'Undo' } },
+  { value: 'bold', label: 'Bold', icon: 'format_bold', kind: 'toggleable', checked: bgBold.value, onCheckedChange: (c) => { bgBold.value = c }, weight: 1 },
+  { value: 'italic', label: 'Italic', icon: 'format_italic', kind: 'toggleable', checked: bgItalic.value, onCheckedChange: (c) => { bgItalic.value = c }, weight: 1 },
   { value: 'left', icon: 'format_align_left', ariaLabel: 'Align left' },
   { value: 'center', icon: 'format_align_center', ariaLabel: 'Center' },
-]&quot; />
-
-<!-- ButtonGroupWithCustomItemSample -->
-<MButtonGroup :model-value=&quot;null&quot; :options=&quot;places.map((p) => ({ value: p.value, kind: 'custom', animateWidth: true }))&quot;
-  :expanded-ratio=&quot;1&quot; overflow>
-  <template #custom-item=&quot;{ option }&quot;>
-    <MToggleButton v-model:checked=&quot;checked[option.value]&quot; :icon=&quot;place(option.value).icon&quot; class=&quot;w-full&quot;>
-      {{ place(option.value).label }}
-    </MToggleButton>
-  </template>
-  <template #custom-menu-item=&quot;{ option, close }&quot;>
-    <MMenuItem :icon=&quot;place(option.value).icon&quot; @click=&quot;close()&quot;>{{ place(option.value).label }}</MMenuItem>
-  </template>
-</MButtonGroup>`"
+])
+// Compose's ButtonGroupWithCustomItemSample: custom toggle buttons, their own menu rows, expandedRatio = 1
+const bgPlaces = [
+  { value: 'work', label: 'Work', icon: 'work' },
+  { value: 'restaurant', label: 'Restaurant', icon: 'restaurant' },
+  { value: 'home', label: 'Home', icon: 'home' },
+]
+const bgPlaceChecked = ref<Record<string, boolean>>({ work: false, restaurant: false, home: false })
+const bgCustomItems: ButtonGroupOption<string>[] = bgPlaces.map((p) => ({ value: p.value, label: p.label, kind: 'custom', animateWidth: true }))
+const place = (v: unknown) => bgPlaces.find((p) => p.value === v)!`"
     >
       <div class="flex flex-col gap-6">
         <div>
@@ -276,7 +384,21 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Vertical"
       description="orientation=&quot;vertical&quot; stacks the buttons, as Compose's VerticalButtonGroupSample: connected ones sit 2dp apart with full corners at the top and bottom, and the selected one becomes a pill."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; orientation=&quot;vertical&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-start gap-8&quot;>
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; orientation=&quot;vertical&quot; />
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; orientation=&quot;vertical&quot; button-variant=&quot;tonal&quot; />
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; orientation=&quot;vertical&quot; button-variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+  { value: 'justify', label: 'Justify', icon: 'format_align_justify' },
+]`"
     >
       <div class="flex flex-wrap items-start gap-8">
         <MButtonGroup v-model="bgSingle" :options="bgOptions" variant="connected" orientation="vertical" />
@@ -288,7 +410,22 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Sizes"
       description="All five sizes, shown in connected variant."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; size=&quot;xs&quot; variant=&quot;connected&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-3&quot;>
+  <div v-for=&quot;sz in (['xs', 'sm', 'md', 'lg', 'xl'] as const)&quot; :key=&quot;sz&quot; class=&quot;flex items-center gap-4&quot;>
+    <span class=&quot;w-8 text-label-medium text-on-surface-variant&quot;>{{ sz }}</span>
+    <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; :size=&quot;sz&quot; variant=&quot;connected&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+  { value: 'justify', label: 'Justify', icon: 'format_align_justify' },
+]`"
     >
       <div class="flex flex-col gap-3">
         <div v-for="sz in (['xs', 'sm', 'md', 'lg', 'xl'] as const)" :key="sz" class="flex items-center gap-4">
@@ -301,7 +438,21 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Colors"
       description="Primary, secondary, and tertiary."
-      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; color=&quot;primary&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap gap-4&quot;>
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; color=&quot;primary&quot; variant=&quot;connected&quot; />
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; color=&quot;secondary&quot; variant=&quot;connected&quot; />
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; color=&quot;tertiary&quot; variant=&quot;connected&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+  { value: 'justify', label: 'Justify', icon: 'format_align_justify' },
+]`"
     >
       <div class="flex flex-wrap gap-4">
         <MButtonGroup v-model="bgSingle" :options="bgOptions" color="primary" variant="connected" />
@@ -313,16 +464,33 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
     <ComponentDemo
       title="Object Values"
       description="Values can be any type — objects, arrays, etc. Comparison uses deep equality (JSON.stringify)."
-      :code="`<script setup>
-const selected = ref({ level: 'medium', color: '#f59e0b' })
-const options = [
-  { value: { level: 'low', color: '#22c55e' }, label: 'Low' },
-  { value: { level: 'medium', color: '#f59e0b' }, label: 'Medium' },
-  { value: { level: 'high', color: '#ef4444' }, label: 'High' },
-]
-</script>
+      :code="`<div class=&quot;flex flex-col gap-3&quot;>
+  <MButtonGroup v-model=&quot;selected&quot; :options=&quot;options&quot; variant=&quot;connected&quot; :selection-required=&quot;true&quot; />
+  <div class=&quot;flex items-center gap-3 rounded-lg bg-surface-container-lowest px-4 py-3&quot;>
+    <span
+      v-if=&quot;selected&quot;
+      class=&quot;h-3 w-3 rounded-full&quot;
+      :style=&quot;{ backgroundColor: selected.color }&quot;
+    />
+    <span class=&quot;text-body-medium text-on-surface&quot;>
+      Priority: <strong>{{ selected?.level ?? 'none' }}</strong>
+    </span>
+    <span class=&quot;text-body-small text-on-surface-variant&quot;>
+      (value is an object: {{ JSON.stringify(selected) }})
+    </span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup, type ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 
-<MButtonGroup v-model=&quot;selected&quot; :options=&quot;options&quot; variant=&quot;connected&quot; />`"
+interface Priority { level: string; color: string }
+const selected = ref<Priority | null>({ level: 'medium', color: '#f59e0b' })
+const options: ButtonGroupOption<Priority>[] = [
+  { value: { level: 'low', color: '#22c55e' }, label: 'Low', icon: 'arrow_downward' },
+  { value: { level: 'medium', color: '#f59e0b' }, label: 'Medium', icon: 'remove' },
+  { value: { level: 'high', color: '#ef4444' }, label: 'High', icon: 'arrow_upward' },
+  { value: { level: 'critical', color: '#dc2626' }, label: 'Critical', icon: 'priority_high' },
+]`"
     >
       <div class="flex flex-col gap-3">
         <MButtonGroup v-model="selectedPriority" :options="priorityOptions" variant="connected" :selection-required="true" />
@@ -345,17 +513,69 @@ const options = [
     <ComponentDemo
       title="Practical Example"
       description="A file manager toolbar using button groups for view mode, sort order, and file type filters — driven entirely by v-model."
-      :code="`<script setup>
-const viewMode = ref('grid')
-const sortBy = ref('name')
-const fileFilters = ref(['images'])
-</script>
+      :code="`<div class=&quot;w-full rounded-xl bg-surface-container p-5&quot;>
+  <div class=&quot;mb-5 flex flex-wrap items-center gap-4&quot;>
+    <div class=&quot;flex flex-col gap-1.5&quot;>
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>View</span>
+      <MButtonGroup
+        v-model=&quot;viewMode&quot;
+        :options=&quot;[
+          { value: 'list', icon: 'view_list' },
+          { value: 'grid', icon: 'grid_view' },
+          { value: 'columns', icon: 'view_column' },
+        ]&quot;
+        variant=&quot;connected&quot;
+        :selection-required=&quot;true&quot;
+        size=&quot;xs&quot;
+      />
+    </div>
+    <div class=&quot;flex flex-col gap-1.5&quot;>
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>Sort by</span>
+      <MButtonGroup
+        v-model=&quot;sortBy&quot;
+        :options=&quot;[
+          { value: 'name', label: 'Name' },
+          { value: 'date', label: 'Date' },
+          { value: 'size', label: 'Size' },
+          { value: 'type', label: 'Type' },
+        ]&quot;
+        variant=&quot;connected&quot;
+        :selection-required=&quot;true&quot;
+        size=&quot;xs&quot;
+      />
+    </div>
+    <div class=&quot;flex flex-col gap-1.5&quot;>
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>Show</span>
+      <MButtonGroup
+        v-model=&quot;fileFilters&quot;
+        :options=&quot;[
+          { value: 'images', label: 'Images', icon: 'image' },
+          { value: 'docs', label: 'Docs', icon: 'description' },
+          { value: 'videos', label: 'Videos', icon: 'movie' },
+        ]&quot;
+        :multi-select=&quot;true&quot;
+        size=&quot;xs&quot;
+      />
+    </div>
+  </div>
 
-<template>
-  <MButtonGroup v-model=&quot;viewMode&quot; :options=&quot;viewOptions&quot; variant=&quot;connected&quot; :selection-required=&quot;true&quot; />
-  <MButtonGroup v-model=&quot;sortBy&quot; :options=&quot;sortOptions&quot; variant=&quot;connected&quot; :selection-required=&quot;true&quot; />
-  <MButtonGroup v-model=&quot;fileFilters&quot; :options=&quot;filterOptions&quot; :multi-select=&quot;true&quot; />
-</template>`"
+  <div class=&quot;rounded-lg bg-surface-container-lowest p-4&quot;>
+    <div class=&quot;flex items-center gap-2 text-body-small text-on-surface-variant&quot;>
+      <MIcon :name=&quot;viewMode === 'list' ? 'view_list' : viewMode === 'grid' ? 'grid_view' : 'view_column'&quot; :size=&quot;16&quot; />
+      <span>{{ viewMode }} view</span>
+      <span class=&quot;text-outline&quot;>·</span>
+      <span>sorted by {{ sortBy }}</span>
+      <span class=&quot;text-outline&quot;>·</span>
+      <span>showing: {{ (fileFilters as string[]).join(', ') || 'all' }}</span>
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const viewMode = ref<string | null>('grid')
+const sortBy = ref<string | null>('name')
+const fileFilters = ref<string[]>(['images'])`"
     >
       <div class="w-full rounded-xl bg-surface-container p-5">
         <div class="mb-5 flex flex-wrap items-center gap-4">

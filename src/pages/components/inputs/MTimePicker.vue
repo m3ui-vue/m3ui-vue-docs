@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string | null>(null)
 const timeVal = ref<string | null>(null)
@@ -54,20 +55,26 @@ const timePickerEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTimePicker</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A time field whose picker opens under it: M3's time picker, a clock dial with a keyboard toggle to typed hour
-      and minute (the same content as MTimePickerModal), in 24-hour or 12-hour format with AM/PM. OK sets the value,
-      Cancel or Escape leave it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTimePicker</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A time field whose picker opens under it: M3's time picker, a clock dial with a keyboard toggle to typed hour
+        and minute (the same content as MTimePickerModal), in 24-hour or 12-hour format with AM/PM. OK sets the value,
+        Cancel or Escape leave it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Time Picker"
       description="Pick the hour on the dial, then the minutes, and press OK. With use24h false the dial has AM/PM and the field shows a 12-hour time."
-      :code="`<template>
-  <MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; />
-  <MTimePicker v-model=&quot;time&quot; label=&quot;12h&quot; :use24h=&quot;false&quot; />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Time (24h)&quot; />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Time (12h)&quot; :use24h=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Time (24h)" />
@@ -78,9 +85,16 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Variants & Label Position"
       description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; variant=&quot;filled&quot; />
-<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; variant=&quot;filled&quot; tonal />
-<MTimePicker v-model=&quot;time&quot; label=&quot;Time&quot; label-position=&quot;above&quot; />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>(null)`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Filled" variant="filled" />
@@ -93,7 +107,13 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
-      :code="`<MTimePicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<string | null>(null)`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTimePicker v-model="tonalSel" label="Label" tonal />
@@ -103,7 +123,13 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Minute step"
       description="minuteStep controls the increment offered when picking minutes."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Appointment&quot; :minute-step=&quot;15&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-64&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Appointment&quot; :minute-step=&quot;15&quot; hint=&quot;15-minute increments&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>(null)`"
     >
       <div class="w-full sm:w-64">
         <MTimePicker v-model="timeStep" label="Appointment" :minute-step="15" hint="15-minute increments" />
@@ -113,8 +139,15 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Modal mode"
       description="With mode=&quot;modal&quot; the field opens the time picker as a dialog (clock dial and keyboard input) instead of the panel under it, titled by the label (or dialog-title); the value only changes on OK. Handy on small screens. With use24h false the dial has AM/PM."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Alarm&quot; mode=&quot;modal&quot; />
-<MTimePicker v-model=&quot;time&quot; label=&quot;Alarm (12h)&quot; mode=&quot;modal&quot; :use24h=&quot;false&quot; />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;timeVal&quot; label=&quot;Alarm&quot; mode=&quot;modal&quot; />
+  <MTimePicker v-model=&quot;modal12Val&quot; label=&quot;Alarm (12h)&quot; mode=&quot;modal&quot; :use24h=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const timeVal = ref<string | null>(null)
+const modal12Val = ref<string | null>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Alarm" mode="modal" />
@@ -125,8 +158,15 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Scroll wheels and keyboard input"
       description="picker=&quot;scroll&quot; puts MTimeScroll's wheels in the panel instead of the dial; display-mode=&quot;input&quot; opens straight on the typed hour and minute. Both reach the dialog of mode=&quot;modal&quot; too."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Wake up&quot; picker=&quot;scroll&quot; :use24h=&quot;false&quot; />
-<MTimePicker v-model=&quot;time&quot; label=&quot;Typed&quot; display-mode=&quot;input&quot; />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;scrollVal&quot; label=&quot;Wake up&quot; picker=&quot;scroll&quot; :use24h=&quot;false&quot; />
+  <MTimePicker v-model=&quot;typedVal&quot; label=&quot;Typed&quot; display-mode=&quot;input&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const scrollVal = ref<string | null>('07:30')
+const typedVal = ref<string | null>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="scrollVal" label="Wake up" picker="scroll" :use24h="false" />
@@ -137,8 +177,14 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Vibrant"
       description="M3 Expressive's vibrant time picker, as Compose's VibrantTimePickerDialog with TimePicker(shapes = TimePickerDefaults.shapes()): no headline, a surface-container surface, the dial and the hour / minute fields on surface-container-lowest with 16dp corners and the selected digits in primary. In the panel and in the dialog; works with picker scroll and the keyboard input too."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Dinner&quot; vibrant />
-<MTimePicker v-model=&quot;time&quot; label=&quot;Dinner&quot; mode=&quot;modal&quot; vibrant />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Dinner&quot; vibrant />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Dinner (dialog)&quot; mode=&quot;modal&quot; vibrant />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>('18:45')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="vibrantVal" label="Dinner" vibrant />
@@ -149,7 +195,13 @@ const timePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Landscape"
       description="In the dialog, the dial beside the time fields (Compose's TimePickerLayoutType.Horizontal), with AM/PM in a row under them. layout=&quot;auto&quot; picks it while the viewport is wider than tall: turn a phone sideways."
-      :code="`<MTimePicker v-model=&quot;time&quot; label=&quot;Meeting&quot; mode=&quot;modal&quot; layout=&quot;horizontal&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Meeting&quot; mode=&quot;modal&quot; layout=&quot;horizontal&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>('16:20')`"
     >
       <div class="w-full sm:w-80">
         <MTimePicker v-model="landscapeVal" label="Meeting" mode="modal" layout="horizontal" />

@@ -13,6 +13,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const kanbanProps: PropDef[] = [
   { name: 'modelValue', type: 'KanbanColumn[]', description: 'Columns with their cards (v-model). Required' },
@@ -130,12 +131,14 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MKanban</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A drag-and-drop board. Cards lift and follow the pointer, the others make room, and a dashed slot shows where
-      the card will land. Works with a mouse, a finger (long-press a card) and the keyboard; the board scrolls
-      sideways on its own when you drag near its edges.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MKanban</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A drag-and-drop board. Cards lift and follow the pointer, the others make room, and a dashed slot shows where
+        the card will land. Works with a mouse, a finger (long-press a card) and the keyboard; the board scrolls
+        sideways on its own when you drag near its edges.
+      </p>
+    </PageHeader>
 
     <MCard class="mb-6 flex items-start gap-3 p-4">
       <MIcon name="keyboard" :size="22" class="mt-0.5 shrink-0 text-primary" />
@@ -149,15 +152,19 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
     <ComponentDemo
       title="Basic"
       description="v-model the columns. Each card needs an id that's unique across the board; render it with the #card slot."
-      :code="`<MKanban v-model=&quot;columns&quot;>
+      :code="`<MKanban v-model=&quot;columns&quot; class=&quot;w-full&quot;>
   <template #card=&quot;{ card }&quot;>
-    <p class=&quot;text-body-medium&quot;>{{ card.title }}</p>
+    <p class=&quot;text-body-medium text-on-surface&quot;>{{ card.title }}</p>
   </template>
 </MKanban>`"
-      :script="`const columns = ref([
-  { id: 'todo', title: 'To do', color: 'primary', cards: [{ id: 1, title: 'Design system tokens' }] },
+      :script="`import { ref } from 'vue'
+import { MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+const columns = ref<KanbanColumn[]>([
+  { id: 'todo', title: 'To do', color: 'primary', cards: [{ id: 1, title: 'Design system tokens' }, { id: 2, title: 'Write unit tests' }, { id: 3, title: 'Plan the release' }] },
   { id: 'doing', title: 'In progress', color: 'tertiary', cards: [{ id: 4, title: 'Build components' }] },
-  { id: 'done', title: 'Done', color: 'success', cards: [] },
+  { id: 'done', title: 'Done', color: 'success', cards: [{ id: 5, title: 'Project setup' }, { id: 6, title: 'CI pipeline' }] },
 ])`"
     >
       <MKanban v-model="basic" class="w-full">
@@ -170,19 +177,55 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
     <ComponentDemo
       title="Project board"
       description="Richer cards with tags, a due date, comments and the owner. cardClick opens the card (here, a summary below the board). The dragging flag lets a card restyle itself while lifted."
-      :code="`<MKanban v-model=&quot;project&quot; @card-click=&quot;({ card }) => (opened = card)&quot;>
-  <template #card=&quot;{ card, dragging }&quot;>
-    <div class=&quot;flex flex-wrap gap-1.5&quot;>
-      <MChip v-for=&quot;tag in card.tags&quot; :key=&quot;tag&quot; :tone=&quot;tagTone[tag]&quot;>{{ tag }}</MChip>
-    </div>
-    <p class=&quot;mt-2 text-title-small&quot; :class=&quot;dragging &amp;&amp; 'text-primary'&quot;>{{ card.title }}</p>
-    <div class=&quot;mt-3 flex items-center gap-3 text-label-medium text-on-surface-variant&quot;>
-      <span class=&quot;flex items-center gap-1&quot;><MIcon name=&quot;schedule&quot; :size=&quot;16&quot; />{{ card.due }}</span>
-      <span class=&quot;flex items-center gap-1&quot;><MIcon name=&quot;chat_bubble&quot; :size=&quot;16&quot; />{{ card.comments }}</span>
-      <MAvatar :name=&quot;card.owner&quot; :size=&quot;24&quot; class=&quot;ml-auto&quot; />
-    </div>
-  </template>
-</MKanban>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MKanban v-model=&quot;project&quot; @card-click=&quot;({ card }) => (opened = card)&quot;>
+    <template #card=&quot;{ card, dragging }&quot;>
+      <div class=&quot;flex flex-wrap gap-1.5&quot;>
+        <MChip v-for=&quot;tag in card.tags&quot; :key=&quot;tag&quot; :tone=&quot;tagTone[tag]&quot;>{{ tag }}</MChip>
+      </div>
+      <p class=&quot;mt-2 text-title-small transition-colors&quot; :class=&quot;dragging ? 'text-primary' : 'text-on-surface'&quot;>{{ card.title }}</p>
+      <div class=&quot;mt-3 flex items-center gap-3 text-label-medium text-on-surface-variant&quot;>
+        <span class=&quot;flex items-center gap-1&quot; :class=&quot;card.urgent ? 'text-error' : ''&quot;>
+          <MIcon name=&quot;schedule&quot; :size=&quot;16&quot; />{{ card.due }}
+        </span>
+        <span class=&quot;flex items-center gap-1&quot;><MIcon name=&quot;chat_bubble&quot; :size=&quot;16&quot; />{{ card.comments }}</span>
+        <MAvatar :name=&quot;card.owner&quot; :size=&quot;24&quot; class=&quot;ms-auto&quot; />
+      </div>
+    </template>
+  </MKanban>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    <template v-if=&quot;opened&quot;>Opened: <strong class=&quot;text-on-surface&quot;>{{ opened.title }}</strong> · {{ opened.owner }} · due {{ opened.due }}</template>
+    <template v-else>Click a card (or press Enter on it) to open it.</template>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAvatar, MChip, MIcon, MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanCard, KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+const tagTone: Record<string, string> = { Design: 'tertiary', Frontend: 'primary', Backend: 'secondary', Bug: 'error' }
+const project = ref<KanbanColumn[]>([
+  {
+    id: 'backlog', title: 'Backlog', color: 'secondary',
+    cards: [
+      { id: 'p1', title: 'Dark mode for charts', tags: ['Design', 'Frontend'], due: 'Oct 28', comments: 2, owner: 'Ana Torres' },
+      { id: 'p2', title: 'Rate-limit the public API', tags: ['Backend'], due: 'Nov 4', comments: 0, owner: 'Marta Ruiz' },
+      { id: 'p3', title: 'Onboarding checklist', tags: ['Design'], due: 'Nov 10', comments: 5, owner: 'Sofía Lima' },
+    ],
+  },
+  {
+    id: 'progress', title: 'In progress', color: 'primary',
+    cards: [
+      { id: 'p4', title: 'Checkout crashes on Safari 17', tags: ['Bug', 'Frontend'], due: 'Today', comments: 8, owner: 'Luis Gómez', urgent: true },
+      { id: 'p5', title: 'Invoice PDF export', tags: ['Backend'], due: 'Oct 20', comments: 1, owner: 'Pablo Ortiz' },
+    ],
+  },
+  {
+    id: 'review', title: 'In review', color: 'tertiary',
+    cards: [{ id: 'p6', title: 'New pricing page', tags: ['Design', 'Frontend'], due: 'Oct 18', comments: 3, owner: 'Carla Vidal' }],
+  },
+  { id: 'shipped', title: 'Shipped', color: 'success', cards: [{ id: 'p7', title: 'Two-factor login', tags: ['Backend'], due: 'Oct 2', comments: 12, owner: 'Diego Pérez' }] },
+])
+const opened = ref<KanbanCard | null>(null)`"
     >
       <div class="flex w-full flex-col gap-3">
         <MKanban v-model="project" @card-click="({ card }) => (openedCard = card)">
@@ -210,11 +253,11 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
     <ComponentDemo
       title="Issue tracker"
       description="A Jira-style sprint board: issue type, key, priority, story points (difficulty) and assignee on each ticket, with points per column and sprint progress. Clicking a ticket opens an MSideSheet with its details, but its type, priority and story points are small menus that change the value right on the ticket, and clicking the key copies it (a span marked data-kanban-action): none of them open the sheet or start a drag. Changing the status there moves the ticket on the board with the same animation as a drag, and edits to assignee, priority or points show up on the card right away. The filters dim the tickets that don't match instead of hiding them, so dragging keeps working."
-      :code="`<MKanban v-model=&quot;board&quot; @card-click=&quot;({ card }) => openIssue(card)&quot;>
+      :code="`<MKanban v-model=&quot;board&quot; @card-click=&quot;openIssue&quot;>
   <template #column-header=&quot;{ column, count }&quot;>
     <h4 class=&quot;flex-1 text-label-large uppercase text-on-surface-variant&quot;>{{ column.title }}</h4>
     <span class=&quot;text-label-medium&quot;>{{ count }}</span>
-    <span class=&quot;rounded-full bg-surface-container-highest px-2 text-label-small&quot;>{{ points(column) }} pts</span>
+    <span class=&quot;rounded-full bg-surface-container-highest px-2 text-label-small&quot;>{{ columnPoints(column) }} pts</span>
   </template>
 
   <template #card=&quot;{ card, column }&quot;>
@@ -247,21 +290,39 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
 <MSideSheet v-model=&quot;open&quot; width=&quot;w-[460px]&quot;>
   <h2 class=&quot;text-headline-small&quot;>{{ selected.title }}</h2>
   <div class=&quot;grid grid-cols-2 gap-3&quot;>
-    <MSelect v-model=&quot;status&quot; :options=&quot;statusOptions&quot; label=&quot;Status&quot; />
-    <MSelect v-model=&quot;selected.assignee&quot; :options=&quot;people&quot; label=&quot;Assignee&quot; />
-    <MSelect v-model=&quot;selected.priority&quot; :options=&quot;priorities&quot; label=&quot;Priority&quot; />
-    <MSelect v-model=&quot;selected.points&quot; :options=&quot;points&quot; label=&quot;Story points&quot; />
+    <MSelect v-model=&quot;status&quot; :options=&quot;statusOptions&quot; label=&quot;Status&quot; variant=&quot;outlined&quot; />
+    <MSelect v-model=&quot;selected.type&quot; :options=&quot;typeOptions&quot; label=&quot;Type&quot; variant=&quot;outlined&quot; />
+    <MSelect v-model=&quot;selected.assignee&quot; :options=&quot;assigneeOptions&quot; label=&quot;Assignee&quot; variant=&quot;outlined&quot; />
+    <MSelect v-model=&quot;selected.priority&quot; :options=&quot;priorityOptions&quot; label=&quot;Priority&quot; variant=&quot;outlined&quot; />
+    <MSelect v-model=&quot;selected.points&quot; :options=&quot;pointOptions&quot; label=&quot;Story points&quot; variant=&quot;outlined&quot; class=&quot;col-span-2&quot; />
   </div>
   <!-- description, subtasks, details, comments... -->
 </MSideSheet>`"
-      :script="`// Status select: move the card between columns; MKanban animates it like a drag.
+      :script="`// Condensed from the demo's component (filters, subtasks and comments left out)
+import { computed, ref } from 'vue'
+import { MAvatar, MIcon, MKanban, MMenu, MMenuItem, MSelect, MSideSheet } from '@m3ui-vue/m3ui-vue'
+import type { KanbanCard, KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+const board = ref<KanbanColumn[]>([/* columns of issues */])
+const open = ref(false)
+const selectedId = ref<string | number | null>(null)
+const allCards = computed(() => board.value.flatMap((c) => c.cards))
+const selected = computed(() => allCards.value.find((c) => c.id === selectedId.value) ?? null)
+function openIssue({ card }: { card: KanbanCard }) {
+  selectedId.value = card.id
+  open.value = true
+}
+
+// Status select: move the card between columns; MKanban animates it like a drag.
 const status = computed({
-  get: () => board.value.find((c) => c.cards.includes(selected.value))?.id,
+  get: () => board.value.find((c) => c.cards.some((x) => x.id === selectedId.value))?.id,
   set: (to) => {
-    const from = board.value.find((c) => c.cards.includes(selected.value))
+    const from = board.value.find((c) => c.cards.some((x) => x.id === selectedId.value))
     const target = board.value.find((c) => c.id === to)
-    from.cards.splice(from.cards.indexOf(selected.value), 1)
-    target.cards.push(selected.value)
+    if (!from || !target || from === target) return
+    const i = from.cards.findIndex((x) => x.id === selectedId.value)
+    const [card] = from.cards.splice(i, 1)
+    target.cards.push(card!)
   },
 })`"
       flush
@@ -274,9 +335,20 @@ const status = computed({
     <ComponentDemo
       title="WIP limits"
       description="limit on a column shows the count as count/limit. It turns tertiary when the column is full and error when it goes over, without blocking the move."
-      :code="`const columns = ref([
-  { id: 'ready', title: 'Ready', cards: [...] },
-  { id: 'dev', title: 'Development', limit: 2, cards: [...] },
+      :code="`<MKanban v-model=&quot;columns&quot; class=&quot;w-full&quot;>
+  <template #card=&quot;{ card }&quot;>
+    <p class=&quot;text-body-medium text-on-surface&quot;>{{ card.title }}</p>
+  </template>
+</MKanban>`"
+      :script="`import { ref } from 'vue'
+import { MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+// limit: a column at its limit refuses more cards
+
+const columns = ref<KanbanColumn[]>([
+  { id: 'ready', title: 'Ready', cards: [{ id: 'w1', title: 'Search filters' }, { id: 'w2', title: 'Email digest' }, { id: 'w3', title: 'Audit log' }, { id: 'w4', title: 'SSO' }] },
+  { id: 'dev', title: 'Development', limit: 2, cards: [{ id: 'w5', title: 'Billing v2' }, { id: 'w6', title: 'Mobile push' }] },
   { id: 'qa', title: 'QA', limit: 1, cards: [] },
 ])`"
     >
@@ -290,24 +362,41 @@ const status = computed({
     <ComponentDemo
       title="Sales pipeline"
       description="#column-header replaces the default header: here each stage shows its deal count and total value, which update as deals move."
-      :code="`<MKanban v-model=&quot;pipeline&quot;>
-  <template #column-header=&quot;{ column, count }&quot;>
-    <div class=&quot;min-w-0 flex-1&quot;>
-      <h3 class=&quot;text-title-medium&quot;>{{ column.title }}</h3>
-      <p class=&quot;text-label-medium text-on-surface-variant&quot;>{{ count }} deals · {{ money(stageTotal(column)) }}</p>
-    </div>
-  </template>
-  <template #card=&quot;{ card }&quot;>
-    <div class=&quot;flex items-center gap-3&quot;>
-      <MAvatar :name=&quot;card.company&quot; :size=&quot;36&quot; />
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MKanban v-model=&quot;pipeline&quot;>
+    <template #column-header=&quot;{ column, count }&quot;>
+      <span v-if=&quot;column.color&quot; class=&quot;h-2.5 w-2.5 shrink-0 rounded-full&quot; :class=&quot;{ primary: 'bg-primary', secondary: 'bg-secondary', tertiary: 'bg-tertiary', success: 'bg-success', error: 'bg-error' }[column.color]&quot; />
       <div class=&quot;min-w-0 flex-1&quot;>
-        <p class=&quot;truncate text-title-small&quot;>{{ card.company }}</p>
-        <p class=&quot;truncate text-body-small text-on-surface-variant&quot;>{{ card.contact }}</p>
+        <h3 class=&quot;truncate text-title-medium text-on-surface&quot;>{{ column.title }}</h3>
+        <p class=&quot;text-label-medium text-on-surface-variant&quot;>{{ count }} {{ count === 1 ? 'deal' : 'deals' }} · {{ money(stageTotal(column)) }}</p>
       </div>
-      <span class=&quot;text-label-large text-primary&quot;>{{ money(card.amount) }}</span>
-    </div>
-  </template>
-</MKanban>`"
+    </template>
+    <template #card=&quot;{ card }&quot;>
+      <div class=&quot;flex items-center gap-3&quot;>
+        <MAvatar :name=&quot;card.company&quot; :size=&quot;36&quot; />
+        <div class=&quot;min-w-0 flex-1&quot;>
+          <p class=&quot;truncate text-title-small text-on-surface&quot;>{{ card.company }}</p>
+          <p class=&quot;truncate text-body-small text-on-surface-variant&quot;>{{ card.contact }}</p>
+        </div>
+        <span class=&quot;text-label-large text-primary&quot;>{{ money(card.amount) }}</span>
+      </div>
+    </template>
+  </MKanban>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>Won so far: <strong class=&quot;text-on-surface&quot;>{{ money(wonTotal) }}</strong></p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MAvatar, MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+const pipeline = ref<KanbanColumn[]>([
+  { id: 'lead', title: 'Leads', color: 'secondary', cards: [{ id: 's1', company: 'Northwind', amount: 12000, contact: 'Ana Torres' }, { id: 's2', company: 'Globex', amount: 4500, contact: 'Luis Gómez' }] },
+  { id: 'proposal', title: 'Proposal', color: 'tertiary', cards: [{ id: 's3', company: 'Initech', amount: 28000, contact: 'Marta Ruiz' }] },
+  { id: 'negotiation', title: 'Negotiation', color: 'primary', cards: [{ id: 's4', company: 'Umbrella', amount: 54000, contact: 'Diego Pérez' }, { id: 's5', company: 'Hooli', amount: 9800, contact: 'Sofía Lima' }] },
+  { id: 'won', title: 'Won', color: 'success', cards: [{ id: 's6', company: 'Stark Industries', amount: 76000, contact: 'Pablo Ortiz' }] },
+])
+const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+const stageTotal = (col: KanbanColumn) => col.cards.reduce((sum, c) => sum + (c.amount as number), 0)
+const wonTotal = computed(() => stageTotal(pipeline.value.find((c) => c.id === 'won')!))`"
     >
       <div class="flex w-full flex-col gap-3">
         <MKanban v-model="pipeline">
@@ -336,12 +425,30 @@ const status = computed({
     <ComponentDemo
       title="Add cards from the footer"
       description="#column-footer sits below each column's cards, a natural spot for an Add button."
-      :code="`<MKanban v-model=&quot;ideas&quot;>
-  <template #card=&quot;{ card }&quot;>{{ card.title }}</template>
+      :code="`<MKanban v-model=&quot;ideas&quot; class=&quot;w-full&quot;>
+  <template #card=&quot;{ card }&quot;>
+    <p class=&quot;text-body-medium text-on-surface&quot;>{{ card.title }}</p>
+  </template>
   <template #column-footer=&quot;{ column }&quot;>
     <MButton variant=&quot;text&quot; icon=&quot;add&quot; class=&quot;w-full&quot; @click=&quot;addCard(column)&quot;>Add card</MButton>
   </template>
 </MKanban>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+let nextIdea = 1
+const ideas = ref<KanbanColumn[]>([
+  { id: 'now', title: 'Now', color: 'error', cards: [{ id: 'i0', title: 'Fix the login copy' }] },
+  { id: 'next', title: 'Next', color: 'primary', cards: [] },
+  { id: 'later', title: 'Later', color: 'secondary', cards: [] },
+])
+const ideaPool = ['Weekly digest email', 'Keyboard shortcuts', 'CSV import', 'Team avatars', 'Offline drafts', 'Usage dashboard']
+function addCard(column: KanbanColumn) {
+  const col = ideas.value.find((c) => c.id === column.id)!
+  col.cards.push({ id: \`i\${nextIdea}\`, title: ideaPool[nextIdea % ideaPool.length] })
+  nextIdea++
+}`"
     >
       <MKanban v-model="ideas" class="w-full">
         <template #card="{ card }">
@@ -356,9 +463,36 @@ const status = computed({
     <ComponentDemo
       title="Saving moves"
       description="cardMove tells you which card went where, ready for a request to your API. The log shows what this board would send."
-      :code="`<MKanban v-model=&quot;orders&quot; @card-move=&quot;save&quot; />`"
-      :script="`function save({ cardId, toColumn, toIndex }) {
-  api.patch(\`/api/orders/\${cardId}\`, { status: toColumn, position: toIndex })
+      :code="`<div class=&quot;grid w-full gap-4 lg:grid-cols-[1fr_minmax(0,320px)]&quot;>
+  <MKanban v-model=&quot;orders&quot; @card-move=&quot;save&quot;>
+    <template #card=&quot;{ card }&quot;>
+      <div class=&quot;flex items-center gap-2&quot;>
+        <MIcon name=&quot;package_2&quot; :size=&quot;20&quot; class=&quot;text-on-surface-variant&quot; />
+        <span class=&quot;text-body-medium text-on-surface&quot;>{{ card.title }}</span>
+      </div>
+    </template>
+  </MKanban>
+  <div class=&quot;flex min-w-0 flex-col gap-2&quot;>
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>Requests</span>
+    <div class=&quot;min-h-32 rounded-xl bg-surface-container p-3 font-mono text-body-small text-on-surface&quot;>
+      <p v-for=&quot;(line, i) in log&quot; :key=&quot;i + line&quot; class=&quot;break-all&quot; :class=&quot;i ? 'text-on-surface-variant' : ''&quot;>{{ line }}</p>
+      <p v-if=&quot;!log.length&quot; class=&quot;text-on-surface-variant&quot;>Move an order to see the request.</p>
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, MKanban } from '@m3ui-vue/m3ui-vue'
+import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
+
+const log = ref<string[]>([])
+const orders = ref<KanbanColumn[]>([
+  { id: 'open', title: 'Open', cards: [{ id: 101, title: 'Order #101' }, { id: 102, title: 'Order #102' }] },
+  { id: 'packing', title: 'Packing', cards: [{ id: 103, title: 'Order #103' }] },
+  { id: 'sent', title: 'Sent', cards: [] },
+])
+function save(e: { cardId: string | number; fromColumn: string | number; toColumn: string | number; toIndex: number }) {
+  // Your request here (logged instead): api.patch(\`/api/orders/\${e.cardId}\`, { status: e.toColumn, position: e.toIndex })
+  log.value = [\`PATCH /api/orders/\${e.cardId}  {&quot;status&quot;:&quot;\${e.toColumn}&quot;,&quot;position&quot;:\${e.toIndex}}\`, ...log.value].slice(0, 4)
 }`"
     >
       <div class="grid w-full gap-4 lg:grid-cols-[1fr_minmax(0,320px)]">

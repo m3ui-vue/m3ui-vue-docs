@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const appBarProps: PropDef[] = [
   { name: 'color', type: "'surface' | 'primary' | 'secondary' | 'tertiary'", default: "'surface'", description: 'Background color' },
@@ -23,27 +24,48 @@ const appBarSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAppBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A simple, generic slot-based app bar with leading, default, and trailing areas — a lighter-weight
-      alternative to MTopAppBar for when you don't need its variant/title-row layouts. For Material 3's bottom
-      app bar, use <RouterLink to="/components/navigation/mbottomappbar" class="text-primary underline">MBottomAppBar</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAppBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A simple, generic slot-based app bar with leading, default, and trailing areas — a lighter-weight
+        alternative to MTopAppBar for when you don't need its variant/title-row layouts. For Material 3's bottom
+        app bar, use <RouterLink to="/components/navigation/mbottomappbar" class="text-primary underline">MBottomAppBar</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="App Bar"
       description="Simple slot-based app bar with leading, default, and trailing areas."
-      :code="`<template>
-  <MAppBar>
-    <template #leading>
-      <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
-    </template>
-    <span class=&quot;text-title-large&quot;>App Title</span>
-    <template #trailing>
-      <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
-    </template>
-  </MAppBar>
-</template>`"
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MAppBar>
+      <template #leading>
+        <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
+      </template>
+      <span class=&quot;text-title-large&quot;>My App</span>
+      <template #trailing>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MAppBar>
+  </MCard>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MAppBar color=&quot;primary&quot; :elevated=&quot;true&quot;>
+      <template #leading>
+        <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      </template>
+      <span class=&quot;text-title-large&quot;>Primary</span>
+    </MAppBar>
+  </MCard>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MAppBar color=&quot;tertiary&quot; :dense=&quot;true&quot;>
+      <template #leading>
+        <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      </template>
+      <span class=&quot;text-title-medium&quot;>Dense Tertiary</span>
+    </MAppBar>
+  </MCard>
+</div>`"
     >
       <div class="w-full space-y-4">
         <MCard variant="outlined" class="overflow-hidden">
@@ -80,15 +102,21 @@ const appBarSlots: SlotDef[] = [
     <ComponentDemo
       title="Bordered"
       description="Use the bordered prop to add a bottom border instead of elevation."
-      :code="`<MAppBar :bordered=&quot;true&quot;>
-  <template #leading>
-    <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
-  </template>
-  <span class=&quot;text-title-large&quot;>Details</span>
-  <template #trailing>
-    <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
-  </template>
-</MAppBar>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MAppBar :bordered=&quot;true&quot;>
+      <template #leading>
+        <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      </template>
+      <span class=&quot;text-title-large&quot;>Details</span>
+      <template #trailing>
+        <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MAppBar>
+    <div class=&quot;flex h-16 items-center justify-center text-body-medium text-on-surface-variant&quot;>Content below</div>
+  </MCard>
+</div>`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="overflow-hidden">

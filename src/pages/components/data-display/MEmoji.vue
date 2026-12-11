@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const emojiProps: PropDef[] = [
   { name: 'emoji', type: 'string', description: 'The emoji character to display — required' },
@@ -14,15 +15,22 @@ const emojiProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MEmoji</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders a single emoji character at a fixed pixel size, with optional accessible labeling.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MEmoji</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders a single emoji character at a fixed pixel size, with optional accessible labeling.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Emoji Display"
       description="Render an emoji at any size with accessible labeling."
-      :code="`<MEmoji emoji=&quot;🚀&quot; :size=&quot;48&quot; label=&quot;Rocket&quot; />`"
+      :code="`<div class=&quot;flex items-end gap-4&quot;>
+  <MEmoji emoji=&quot;😀&quot; :size=&quot;20&quot; />
+  <MEmoji emoji=&quot;🚀&quot; :size=&quot;32&quot; />
+  <MEmoji emoji=&quot;🎉&quot; :size=&quot;48&quot; />
+  <MEmoji emoji=&quot;🐶&quot; :size=&quot;64&quot; />
+</div>`"
       :script="`import { MEmoji } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex items-end gap-4">

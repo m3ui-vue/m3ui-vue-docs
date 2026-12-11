@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 
@@ -75,31 +76,64 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MProductConfigurator</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Picks the variant and extras of a product with the price updating live: the doneness, side and extras of a dish,
-      the size and color of a shirt, the drinks of a combo. A group is single choice, multiple choice with a min/max,
-      or a count per option, drawn as a list, chips or color swatches. <code>isAvailable</code> crosses out combinations
-      that don't exist, and the add button stays disabled until every group's rule is met.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MProductConfigurator</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Picks the variant and extras of a product with the price updating live: the doneness, side and extras of a dish,
+        the size and color of a shirt, the drinks of a combo. A group is single choice, multiple choice with a min/max,
+        or a count per option, drawn as a list, chips or color swatches. <code>isAvailable</code> crosses out combinations
+        that don't exist, and the add button stays disabled until every group's rule is met.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Restaurant dish"
       description="Required single choices, a side as chips with a surcharge, up to 3 extras (one sold out), and up to 3 dips counted per option."
-      :code="`<MProductConfigurator
-  v-model=&quot;selection&quot;
-  v-model:quantity=&quot;qty&quot;
-  :groups=&quot;[
-    { key: 'doneness', label: 'Doneness', required: true, options: [...] },
-    { key: 'side', label: 'Side', required: true, display: 'chips', options: [..., { value: 'sweet', label: 'Sweet potato', price: 1.5 }] },
-    { key: 'extras', label: 'Extras', type: 'multiple', max: 3, options: [{ value: 'bacon', label: 'Bacon', price: 2 }, ...] },
-    { key: 'sauces', label: 'Dips', type: 'quantity', max: 3, options: [...] },
-  ]&quot;
-  :base-price=&quot;11.9&quot;
-  currency=&quot;USD&quot;
-  action-label=&quot;Add to order&quot;
-  @add=&quot;addToCart&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md overflow-hidden&quot;>
+    <MProductConfigurator
+      v-model=&quot;selection&quot;
+      v-model:quantity=&quot;qty&quot;
+      class=&quot;p-4&quot;
+      :groups=&quot;burgerGroups&quot;
+      :base-price=&quot;11.9&quot;
+      currency=&quot;USD&quot;
+      action-label=&quot;Add to order&quot;
+      @add=&quot;(e) => toast.show(\`Added \${e.quantity} × Smash burger · $\${e.total.toFixed(2)}\`)&quot;
+    >
+      <template #header>
+        <div class=&quot;mb-2&quot;>
+          <h2 class=&quot;text-headline-small&quot;>Smash burger</h2>
+          <p class=&quot;text-body-medium text-on-surface-variant&quot;>Two beef patties, pickles, onion, house sauce · $11.90</p>
+        </div>
+      </template>
+    </MProductConfigurator>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MProductConfigurator, type ProductSelection, type ProductOptionGroup, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const burgerGroups: ProductOptionGroup[] = [
+  { key: 'doneness', label: 'Doneness', required: true, options: [
+    { value: 'rare', label: 'Rare' }, { value: 'medium', label: 'Medium' }, { value: 'well', label: 'Well done' },
+  ] },
+  { key: 'side', label: 'Side', required: true, display: 'chips', options: [
+    { value: 'fries', label: 'Fries' }, { value: 'salad', label: 'Salad' }, { value: 'sweet', label: 'Sweet potato', price: 1.5 },
+  ] },
+  { key: 'extras', label: 'Extras', type: 'multiple', max: 3, options: [
+    { value: 'bacon', label: 'Bacon', price: 2 },
+    { value: 'cheese', label: 'Cheddar', price: 1.2 },
+    { value: 'egg', label: 'Fried egg', price: 1.5 },
+    { value: 'jalapenos', label: 'Jalapeños', price: 0.8, description: 'Spicy' },
+    { value: 'truffle', label: 'Truffle mayo', price: 2.5, disabled: true },
+  ] },
+  { key: 'sauces', label: 'Dips', type: 'quantity', max: 3, options: [
+    { value: 'bbq', label: 'BBQ' }, { value: 'aioli', label: 'Garlic aioli', price: 0.5 }, { value: 'ketchup', label: 'Ketchup' },
+  ] },
+]
+const selection = ref<ProductSelection>({})
+const qty = ref(1)`"
     >
       <div class="flex w-full justify-center">
         <MCard variant="outlined" class="w-full max-w-md overflow-hidden">
@@ -127,21 +161,36 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Store variants with stock"
       description="Swatches for color and chips for size. isAvailable checks a stock table: picking Forest leaves only M and L, and picking XS crosses out the colors without it."
-      :code="`<MProductConfigurator
-  v-model=&quot;selection&quot;
-  :groups=&quot;[
-    { key: 'color', label: 'Color', required: true, display: 'swatches', options: [{ value: 'black', label: 'Black', color: '#1d1b20' }, ...] },
-    { key: 'size', label: 'Size', required: true, display: 'chips', options: [...] },
-  ]&quot;
-  :is-available=&quot;(group, option, sel) =>
-    group.key === 'size' && sel.color ? stock[sel.color].includes(option.value)
-    : group.key === 'color' && sel.size ? stock[option.value].includes(sel.size)
-    : true&quot;
-  :base-price=&quot;24&quot;
-  :quantity=&quot;null&quot;
-  currency=&quot;EUR&quot;
-  action-label=&quot;Add to bag&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+  <MProductConfigurator
+    v-model=&quot;shirt&quot;
+    class=&quot;w-full max-w-md&quot;
+    :groups=&quot;shirtGroups&quot;
+    :is-available=&quot;isAvailable&quot;
+    :base-price=&quot;24&quot;
+    :quantity=&quot;null&quot;
+    currency=&quot;EUR&quot;
+    action-label=&quot;Add to bag&quot;
+    @add=&quot;(e) => toast.show(\`\${e.selection.color} / \${e.selection.size} added\`)&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MProductConfigurator, type ProductSelection, type ProductOptionGroup, type ProductOption, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const colors: Record<string, string> = { black: '#1d1b20', sand: '#d8c3a5', forest: '#2f5d3a', sky: '#7fb3d5' }
+const shirtGroups: ProductOptionGroup[] = [
+  { key: 'color', label: 'Color', required: true, display: 'swatches', options: Object.entries(colors).map(([value, color]) => ({ value, label: value[0]!.toUpperCase() + value.slice(1), color })) },
+  { key: 'size', label: 'Size', required: true, display: 'chips', options: ['XS', 'S', 'M', 'L', 'XL'].map((s) => ({ value: s, label: s, price: s === 'XL' ? 3 : undefined })) },
+]
+// Stock: which sizes exist in each color
+const stock: Record<string, string[]> = { black: ['S', 'M', 'L', 'XL'], sand: ['XS', 'S', 'M'], forest: ['M', 'L'], sky: ['XS', 'S', 'M', 'L', 'XL'] }
+function isAvailable(group: ProductOptionGroup, option: ProductOption, sel: ProductSelection) {
+  if (group.key === 'size' &amp;&amp; typeof sel.color === 'string') return stock[sel.color]!.includes(option.value)
+  if (group.key === 'color' &amp;&amp; typeof sel.size === 'string') return stock[option.value]!.includes(sel.size)
+  return true
+}
+const shirt = ref<ProductSelection>({ color: 'black' })`"
     >
       <div class="flex w-full justify-center">
         <MProductConfigurator

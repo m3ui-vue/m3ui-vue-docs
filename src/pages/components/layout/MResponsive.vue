@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const responsiveProps: PropDef[] = [
   { name: 'show', type: "'sm-up' | 'md-up' | 'lg-up' | 'xl-up' | 'sm-down' | 'md-down' | 'lg-down' | 'xl-down'", description: 'Show content only at this breakpoint range' },
@@ -14,22 +15,44 @@ const responsiveProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MResponsive</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Shows or hides content at specific breakpoints using pure CSS (Tailwind's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">hidden</code>/<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">block</code> utilities) — no JS resize listener.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MResponsive</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Shows or hides content at specific breakpoints using pure CSS (Tailwind's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">hidden</code>/<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">block</code> utilities) — no JS resize listener.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Responsive Visibility"
       description="Show or hide elements at different breakpoints."
       :code="`<template>
-  <MResponsive show=&quot;md-up&quot;>
-    Visible on md screens and above
-  </MResponsive>
-  <MResponsive hide=&quot;lg-up&quot;>
-    Hidden on lg screens and above
-  </MResponsive>
+  <div class=&quot;w-full space-y-3&quot;>
+    <MResponsive show=&quot;sm-up&quot;>
+      <MBox surface=&quot;primary-container&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;text-body-small&quot;>
+        Visible on sm and up (hidden on xs)
+      </MBox>
+    </MResponsive>
+    <MResponsive show=&quot;md-up&quot;>
+      <MBox surface=&quot;secondary-container&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;text-body-small&quot;>
+        Visible on md and up
+      </MBox>
+    </MResponsive>
+    <MResponsive show=&quot;lg-up&quot;>
+      <MBox surface=&quot;tertiary-container&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;text-body-small&quot;>
+        Visible on lg and up
+      </MBox>
+    </MResponsive>
+    <MResponsive hide=&quot;md-up&quot;>
+      <MBox surface=&quot;container-high&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;text-body-small&quot;>
+        Hidden on md and up (mobile only)
+      </MBox>
+    </MResponsive>
+    <MBox surface=&quot;container&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;text-body-small text-on-surface-variant&quot;>
+      Resize the browser to see elements appear and disappear at different breakpoints.
+    </MBox>
+  </div>
 </template>`"
+      :script="`import { MResponsive, MBox } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-3">
         <MResponsive show="sm-up">

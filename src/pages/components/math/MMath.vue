@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tex = ref('\\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}')
 
@@ -26,12 +27,14 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMath</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      A formula typeset by KaTeX, inline in a sentence or as a block. Broken TeX shows its source in the error color,
-      with the message as a tooltip. Renders on the server too. From <code>/math-tex</code>, which needs
-      <code>katex</code>:
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMath</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        A formula typeset by KaTeX, inline in a sentence or as a block. Broken TeX shows its source in the error color,
+        with the message as a tooltip. Renders on the server too. From <code>/math-tex</code>, which needs
+        <code>katex</code>:
+      </p>
+    </PageHeader>
     <pre class="mb-8 overflow-x-auto rounded-lg bg-surface-container p-4 text-body-small"><code>pnpm add katex
 
 // main.ts
@@ -40,8 +43,11 @@ import 'katex/dist/katex.min.css'</code></pre>
     <ComponentDemo
       title="Inline and Display"
       description="Inline it follows the text's size and color; display centers it in display style, with an optional tag."
-      :code="`<p>The roots of <MMath tex=&quot;ax^2 + bx + c = 0&quot; /> are</p>
-<MMath display tag=&quot;1&quot; tex=&quot;x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}&quot; />`"
+      :code="`<div class=&quot;w-full text-body-large text-on-surface&quot;>
+  <p>The roots of <MMath tex=&quot;ax^2 + bx + c = 0&quot; /> are</p>
+  <MMath display tag=&quot;1&quot; tex=&quot;x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}&quot; />
+</div>`"
+      :script="`import { MMath } from '@m3ui-vue/m3ui-vue/math-tex'`"
     >
       <div class="w-full text-body-large text-on-surface">
         <p>The roots of <MMath tex="ax^2 + bx + c = 0" /> are</p>
@@ -52,7 +58,8 @@ import 'katex/dist/katex.min.css'</code></pre>
     <ComponentDemo
       title="From an Expression"
       description="expr takes what people type in a calculator and writes the TeX (mathToTeX)."
-      :code="`<MMath display expr=&quot;sin(x)^2 + sqrt(1 - x^2)/(2pi) + |x|&quot; />`"
+      :code="`<MMath display expr=&quot;sin(x)^2 + sqrt(1 - x^2)/(2pi) + |x|&quot; class=&quot;w-full&quot; />`"
+      :script="`import { MMath } from '@m3ui-vue/m3ui-vue/math-tex'`"
     >
       <MMath display expr="sin(x)^2 + sqrt(1 - x^2)/(2pi) + |x|" class="w-full" />
     </ComponentDemo>
@@ -60,8 +67,15 @@ import 'katex/dist/katex.min.css'</code></pre>
     <ComponentDemo
       title="Live TeX"
       description="Type TeX: an error keeps the source visible in the error color."
-      :code="`<MTextField v-model=&quot;tex&quot; label=&quot;TeX&quot; />
-<MMath :tex=&quot;tex&quot; display />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MTextField v-model=&quot;tex&quot; label=&quot;TeX&quot; class=&quot;font-mono&quot; />
+  <MMath :tex=&quot;tex&quot; display />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+import { MMath } from '@m3ui-vue/m3ui-vue/math-tex'
+
+const tex = ref('\\\\int_0^\\\\infty e^{-x^2}\\\\,dx = \\\\frac{\\\\sqrt{\\\\pi}}{2}')`"
     >
       <div class="flex w-full flex-col gap-3">
         <MTextField v-model="tex" label="TeX" class="font-mono" />
@@ -72,8 +86,11 @@ import 'katex/dist/katex.min.css'</code></pre>
     <ComponentDemo
       title="The v-math Directive"
       description="Typesets an element's own text, or the TeX it's given. .display for a block."
-      :code="`<span v-math>e^{i\\pi} + 1 = 0</span>
-<div v-math.display=&quot;'\\\\sum_{n=1}^{\\\\infty} \\\\frac{1}{n^2} = \\\\frac{\\\\pi^2}{6}'&quot; />`"
+      :code="`<div class=&quot;w-full text-body-large text-on-surface&quot;>
+  <p>Euler: <span v-math>e^{i\\pi} + 1 = 0</span></p>
+  <div v-math.display=&quot;'\\\\sum_{n=1}^{\\\\infty} \\\\frac{1}{n^2} = \\\\frac{\\\\pi^2}{6}'&quot; />
+</div>`"
+      :script="``"
     >
       <div class="w-full text-body-large text-on-surface">
         <p>Euler: <span v-math>e^{i\pi} + 1 = 0</span></p>

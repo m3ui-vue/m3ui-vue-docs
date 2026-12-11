@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tableProps: PropDef[] = [
   { name: 'columns', type: 'TableColumn[]', description: 'Column definitions: { key, label, sortable?, width?, align? }' },
@@ -119,30 +120,38 @@ function logAction(action: string, row: Record<string, any>) {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A simple, general-purpose data table — sortable columns, built-in search, pagination, and optional row
-      selection, with an escape hatch to delegate all three to your backend via serverSide.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A simple, general-purpose data table — sortable columns, built-in search, pagination, and optional row
+        selection, with an escape hatch to delegate all three to your backend via serverSide.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Table"
       description="A simple table with sortable columns and sample data."
-      :code="`<MTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; />`"
-      :script="`const columns = [
+      :code="`<div class=&quot;w-full&quot;>
+  <MTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :searchable=&quot;false&quot; />
+</div>`"
+      :script="`import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
   { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
   { key: 'name', label: 'Name', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'role', label: 'Role', sortable: true },
   { key: 'status', label: 'Status' },
 ]
-
 const rows = [
   { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
   { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
   { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
   { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
   { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
 ]`"
     >
       <div class="w-full">
@@ -153,7 +162,7 @@ const rows = [
     <ComponentDemo
       title="Sortable Columns"
       description="Click column headers to sort ascending or descending."
-      :code="`<template>
+      :code="`<div class=&quot;w-full&quot;>
   <MTable
     :columns=&quot;[
       { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
@@ -164,7 +173,19 @@ const rows = [
     :rows=&quot;rows&quot;
     :searchable=&quot;false&quot;
   />
-</template>`"
+</div>`"
+      :script="`import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]`"
     >
       <div class="w-full">
         <MTable
@@ -183,14 +204,33 @@ const rows = [
     <ComponentDemo
       title="With Search & Pagination"
       description="Built-in search filtering and paginated results."
-      :code="`<template>
+      :code="`<div class=&quot;w-full&quot;>
   <MTable
     :columns=&quot;columns&quot;
     :rows=&quot;rows&quot;
     :searchable=&quot;true&quot;
     :per-page=&quot;5&quot;
   />
-</template>`"
+</div>`"
+      :script="`import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]`"
     >
       <div class="w-full">
         <MTable
@@ -205,13 +245,53 @@ const rows = [
     <ComponentDemo
       title="Row Actions"
       description="Use the row-actions slot to render per-row buttons — this automatically adds a trailing actions column."
-      :code="`<MTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :searchable=&quot;false&quot;>
-  <template #row-actions=&quot;{ row }&quot;>
-    <MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; :size=&quot;28&quot; @click=&quot;logAction('Edited', row)&quot; />
-    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; :size=&quot;28&quot; @click=&quot;logAction('Deleted', row)&quot; />
-  </template>
-</MTable>`"
-      :script="`function logAction(action: string, row) {
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MTable :columns=&quot;columns.slice(0, 4)&quot; :rows=&quot;rows.slice(0, 4)&quot; :searchable=&quot;false&quot;>
+    <template #row-actions=&quot;{ row }&quot;>
+      <div class=&quot;flex justify-end gap-1&quot;>
+        <button
+          type=&quot;button&quot;
+          class=&quot;cursor-pointer rounded-full px-2 py-1 text-label-small text-primary transition-colors hover:bg-primary/8&quot;
+          @click=&quot;logAction('Edited', row)&quot;
+        >
+          Edit
+        </button>
+        <button
+          type=&quot;button&quot;
+          class=&quot;cursor-pointer rounded-full px-2 py-1 text-label-small text-error transition-colors hover:bg-error/8&quot;
+          @click=&quot;logAction('Deleted', row)&quot;
+        >
+          Delete
+        </button>
+      </div>
+    </template>
+  </MTable>
+  <p v-if=&quot;actionLog.length&quot; class=&quot;text-body-small text-on-surface-variant&quot;>
+    Last actions: {{ actionLog.join(' · ') }}
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const actionLog = ref<string[]>([])
+function logAction(action: string, row: Record<string, any>) {
   actionLog.value = [\`\${action}: \${row.name}\`, ...actionLog.value].slice(0, 3)
 }`"
     >
@@ -245,9 +325,40 @@ const rows = [
     <ComponentDemo
       title="Row Selection"
       description="Enable selectable to add checkboxes and drive selection via v-model. Only the checkbox toggles a row; clicking the row itself still emits row-click."
-      :code="`<MTable v-model=&quot;selected&quot; :columns=&quot;columns&quot; :rows=&quot;rows&quot; :selectable=&quot;true&quot; :searchable=&quot;false&quot; />
-<p>Selected: {{ selected.length }}</p>`"
-      :script="`const selected = ref([])`"
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MTable
+    v-model=&quot;selected&quot;
+    :columns=&quot;columns.slice(0, 4)&quot;
+    :rows=&quot;rows.slice(0, 5)&quot;
+    :selectable=&quot;true&quot;
+    :searchable=&quot;false&quot;
+  />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Selected: {{ selected.length }} row(s)
+    <span v-if=&quot;selected.length > 0&quot;>— {{ selected.map(r => r.name).join(', ') }}</span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const selected = ref<Record<string, any>[]>([])`"
     >
       <div class="w-full space-y-3">
         <MTable
@@ -267,8 +378,36 @@ const rows = [
     <ComponentDemo
       title="Checkboxes on hover"
       description="When selecting is a secondary action, checkboxes=&quot;hover&quot; keeps them out of the way: hover a row (or tab to it) to see its checkbox. Once a row is checked, every checkbox shows. On a touch screen they always show."
-      :code="`<MTable v-model=&quot;selected&quot; :columns=&quot;columns&quot; :rows=&quot;rows&quot; selectable checkboxes=&quot;hover&quot; :searchable=&quot;false&quot; />`"
-      :script="`const selected = ref([])`"
+      :code="`<MTable
+  v-model=&quot;selected&quot;
+  :columns=&quot;columns.slice(0, 4)&quot;
+  :rows=&quot;rows.slice(0, 5)&quot;
+  selectable
+  checkboxes=&quot;hover&quot;
+  :searchable=&quot;false&quot;
+  class=&quot;w-full&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const selected = ref<Record<string, any>[]>([])`"
     >
       <MTable
         v-model="hoverSelected"
@@ -284,15 +423,40 @@ const rows = [
     <ComponentDemo
       title="Select on Row Click"
       description="With select-on-row-click, clicking anywhere on a row toggles its selection, not just the checkbox. row-click is not emitted in this mode."
-      :code="`<MTable
-  v-model=&quot;selected&quot;
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  :selectable=&quot;true&quot;
-  :select-on-row-click=&quot;true&quot;
-  :searchable=&quot;false&quot;
-/>`"
-      :script="`const selected = ref([])`"
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MTable
+    v-model=&quot;selected&quot;
+    :columns=&quot;columns.slice(0, 4)&quot;
+    :rows=&quot;rows.slice(0, 5)&quot;
+    :selectable=&quot;true&quot;
+    :select-on-row-click=&quot;true&quot;
+    :searchable=&quot;false&quot;
+  />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Selected: {{ selected.length }} row(s)
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const selected = ref<Record<string, any>[]>([])`"
     >
       <div class="w-full space-y-3">
         <MTable
@@ -312,10 +476,34 @@ const rows = [
     <ComponentDemo
       title="Row Click"
       description="Clicking a row emits row-click with that row, also when selectable is on (selection then only happens through the checkbox, unless selectOnRowClick is set)."
-      :code="`<MTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :searchable=&quot;false&quot; @row-click=&quot;onRowClick&quot; />`"
-      :script="`function onRowClick(row) {
-  lastClickedRow.value = row.name
-}`"
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MTable :columns=&quot;columns.slice(0, 4)&quot; :rows=&quot;rows.slice(0, 5)&quot; :searchable=&quot;false&quot; @row-click=&quot;lastClickedRow = $event.name&quot; />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Last clicked: <strong v-if=&quot;lastClickedRow&quot; class=&quot;text-on-surface&quot;>{{ lastClickedRow }}</strong>
+    <span v-else class=&quot;text-outline&quot;>none yet</span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
+  { key: 'role', label: 'Role', sortable: true },
+  { key: 'status', label: 'Status' },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const lastClickedRow = ref('')`"
     >
       <div class="w-full space-y-3">
         <MTable :columns="columns.slice(0, 4)" :rows="rows.slice(0, 5)" :searchable="false" @row-click="lastClickedRow = $event.name" />
@@ -329,42 +517,56 @@ const rows = [
     <ComponentDemo
       title="Server-Side (Remote Data)"
       description="Set serverSide to delegate search, sort, and pagination to your backend. The table emits a fetch event with the current params — you handle the API call."
-      :code="`<MTable
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  :loading=&quot;loading&quot;
-  :server-side=&quot;true&quot;
-  :total=&quot;total&quot;
-  :page=&quot;page&quot;
-  :per-page=&quot;5&quot;
-  @fetch=&quot;onFetch&quot;
-  @update:page=&quot;page = $event&quot;
-/>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTable
+    :columns=&quot;[
+      { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'email', label: 'Email', sortable: true },
+      { key: 'role', label: 'Role', sortable: true },
+    ]&quot;
+    :rows=&quot;rows&quot;
+    :loading=&quot;loading&quot;
+    :server-side=&quot;true&quot;
+    :total=&quot;total&quot;
+    :page=&quot;page&quot;
+    :per-page=&quot;5&quot;
+    @fetch=&quot;onFetch&quot;
+    @update:page=&quot;page = $event&quot;
+  />
+</div>`"
       :script="`import { ref } from 'vue'
-import type { TableFetchParams } from '@m3ui-vue/m3ui-vue'
+import { MTable, type TableFetchParams } from '@m3ui-vue/m3ui-vue'
 
-const rows = ref([])
+const allUsers = Array.from({ length: 53 }, (_, i) => ({
+  id: i + 1,
+  name: ['Alice', 'Bob', 'Carol', 'David', 'Eva', 'Frank', 'Grace', 'Henry', 'Ivy', 'Jack'][i % 10] + ' ' + ['Johnson', 'Smith', 'White', 'Brown', 'Martinez', 'Lee', 'Kim', 'Davis', 'Wilson', 'Moore'][i % 10],
+  email: \`user\${i + 1}@example.com\`,
+  role: ['Admin', 'Editor', 'Viewer'][i % 3]!,
+}))
+const rows = ref<Record<string, any>[]>([])
 const total = ref(0)
 const page = ref(1)
 const loading = ref(false)
-
-async function onFetch(params: TableFetchParams) {
+function onFetch(params: TableFetchParams) {
   loading.value = true
-
-  // Replace with your real API call:
-  // const res = await fetch(\`/api/users?\${new URLSearchParams({
-  //   page: String(params.page),
-  //   per_page: String(params.perPage),
-  //   search: params.search,
-  //   sort: params.sortKey,
-  //   order: params.sortDir,
-  // })}\`)
-  // const data = await res.json()
-
-  rows.value = data.items
-  total.value = data.total
-  page.value = params.page
-  loading.value = false
+  setTimeout(() => {
+    let filtered = allUsers
+    if (params.search) {
+      const q = params.search.toLowerCase()
+      filtered = filtered.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
+    }
+    if (params.sortKey &amp;&amp; params.sortDir) {
+      const key = params.sortKey as keyof typeof allUsers[0]
+      const dir = params.sortDir === 'asc' ? 1 : -1
+      filtered = [...filtered].sort((a, b) => String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true }) * dir)
+    }
+    total.value = filtered.length
+    const start = (params.page - 1) * params.perPage
+    rows.value = filtered.slice(start, start + params.perPage)
+    page.value = params.page
+    loading.value = false
+  }, 500)
 }`"
     >
       <div class="w-full">

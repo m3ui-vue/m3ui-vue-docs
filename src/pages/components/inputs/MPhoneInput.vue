@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref('')
 const phone = ref<string | null>(null)
@@ -46,21 +47,30 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPhoneInput</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A phone number field with a country selector: flag, calling code and a searchable list of every country, named in
-      your app's language. The number is formatted as it's typed with the country's format and bound as E.164
-      (<code>+541123456789</code>), ready for an API or an SMS provider. Pasting a full international number
-      (<code>+34…</code>, <code>0034…</code>) switches the country. Not libphonenumber: masks for the countries used
-      most and E.164 length rules for the rest, in a few KB.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPhoneInput</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A phone number field with a country selector: flag, calling code and a searchable list of every country, named in
+        your app's language. The number is formatted as it's typed with the country's format and bound as E.164
+        (<code>+541123456789</code>), ready for an API or an SMS provider. Pasting a full international number
+        (<code>+34…</code>, <code>0034…</code>) switches the country. Not libphonenumber: masks for the countries used
+        most and E.164 length rules for the rest, in a few KB.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Phone Number"
       description="Starts on the region of your locale. Type a number, or paste one with its + code; v-model:country and v-model:valid follow along."
-      :code="`<template>
-  <MPhoneInput v-model=&quot;phone&quot; v-model:country=&quot;country&quot; v-model:valid=&quot;valid&quot; label=&quot;Phone&quot; />
-</template>`"
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-3&quot;>
+  <MPhoneInput v-model=&quot;phone&quot; v-model:country=&quot;country&quot; v-model:valid=&quot;valid&quot; label=&quot;Phone&quot; :preferred=&quot;['AR', 'MX', 'ES', 'US']&quot; />
+  <code class=&quot;text-body-small text-on-surface-variant&quot;>{{ phone ?? 'null' }} · {{ country }} · {{ valid ? 'valid' : 'incomplete' }}</code>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPhoneInput } from '@m3ui-vue/m3ui-vue'
+
+const phone = ref<string | null>(null)
+const country = ref<string>()
+const valid = ref(false)`"
     >
       <div class="flex w-full max-w-sm flex-col gap-3">
         <MPhoneInput v-model="phone" v-model:country="country" v-model:valid="valid" label="Phone" :preferred="['AR', 'MX', 'ES', 'US']" />
@@ -71,8 +81,14 @@ const props: PropDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MPhoneInput v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MPhoneInput v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MPhoneInput v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+  <MPhoneInput v-model=&quot;tonalSel&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPhoneInput } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref('')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MPhoneInput v-model="tonalSel" label="Label" tonal />
@@ -83,17 +99,15 @@ const props: PropDef[] = [
     <ComponentDemo
       title="Mobiles, Outlined, Restricted"
       description="Argentina's mobiles keep their 9. The second field only lists a few countries and is outlined; leave it incomplete to see the validation."
-      :code="`<template>
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-4&quot;>
   <MPhoneInput v-model=&quot;mobile&quot; label=&quot;Mobile&quot; />
-  <MPhoneInput
-    v-model=&quot;contact&quot;
-    label=&quot;Contact&quot;
-    variant=&quot;outlined&quot;
-    :countries=&quot;['AR', 'UY', 'CL', 'PY', 'BO']&quot;
-    hint=&quot;Southern Cone only&quot;
-    required
-  />
-</template>`"
+  <MPhoneInput v-model=&quot;contact&quot; label=&quot;Contact&quot; variant=&quot;outlined&quot; :countries=&quot;['AR', 'UY', 'CL', 'PY', 'BO']&quot; default-country=&quot;UY&quot; hint=&quot;Southern Cone only&quot; required />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPhoneInput } from '@m3ui-vue/m3ui-vue'
+
+const mobile = ref<string | null>('+5491123456789')
+const contact = ref<string | null>(null)`"
     >
       <div class="flex w-full max-w-sm flex-col gap-4">
         <MPhoneInput v-model="ar" label="Mobile" />

@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tiles = ref<HTMLElement[]>([])
 const run = ref(0)
@@ -26,21 +27,31 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useScrollReveal</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The engine behind v-reveal, for elements you hold in refs: a v-for of tiles, a section built in code. They fade in
-      on Material 3's springs as they scroll into view, cascading when several enter together. Off with reduced motion.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useScrollReveal</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The engine behind v-reveal, for elements you hold in refs: a v-for of tiles, a section built in code. They fade in
+        on Material 3's springs as they scroll into view, cascading when several enter together. Off with reduced motion.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A grid from a v-for ref"
       description="Scroll the grid into view, or replay it: the tiles grow in one after another."
-      :code="`<div v-for=&quot;n in 12&quot; :key=&quot;n&quot; ref=&quot;tiles&quot; class=&quot;h-20 rounded-xl bg-primary-container&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; class=&quot;self-start&quot; @click=&quot;tiles = []; run++&quot;>Replay</MButton>
+  <div :key=&quot;run&quot; class=&quot;grid grid-cols-3 gap-3 sm:grid-cols-6&quot;>
+    <div v-for=&quot;n in 12&quot; :key=&quot;n&quot; ref=&quot;tiles&quot; class=&quot;h-20 rounded-xl&quot; :class=&quot;colors[n % 3]&quot; />
+  </div>
+</div>`"
       :script="`import { ref } from 'vue'
-import { useScrollReveal } from '@m3ui-vue/m3ui-vue'
+import { MButton, useScrollReveal } from '@m3ui-vue/m3ui-vue'
 
 const tiles = ref<HTMLElement[]>([])
-useScrollReveal(tiles, { effect: 'scale', stagger: 40 })`"
+// Remounting the grid (its key) replays the reveal
+const run = ref(0)
+useScrollReveal(tiles, { effect: 'scale', stagger: 40 })
+const colors = ['bg-primary-container', 'bg-secondary-container', 'bg-tertiary-container']`"
     >
       <div class="flex w-full flex-col gap-3">
         <MButton variant="tonal" icon="replay" class="self-start" @click="tiles = []; run++">Replay</MButton>

@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const notif = useNotification()
 
@@ -55,11 +56,13 @@ const notificationApiTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useNotification</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Programmatic, imperative notifications — compact, squared-corner messages distinct from useToast's
-      pill-shaped snackbars, call it from anywhere in script, no component to mount.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useNotification</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Programmatic, imperative notifications — compact, squared-corner messages distinct from useToast's
+        pill-shaped snackbars, call it from anywhere in script, no component to mount.
+      </p>
+    </PageHeader>
 
     <MAlert type="info" class="mb-6">
       <strong>Zero setup required.</strong> useNotification() auto-mounts its renderer via <code>createApp</code> on first call.
@@ -69,16 +72,15 @@ const notificationApiTypes: TypeDef[] = [
     <ComponentDemo
       title="Notifications"
       description="Compact notifications with squared corners. Supports actions, close button, and auto-dismiss."
-      :code="`<script setup>
-import { useNotification } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;check_circle&quot; @click=&quot;notif.success('File saved')&quot;>Success</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;error&quot; color=&quot;error&quot; @click=&quot;notif.error('Upload failed')&quot;>Error</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;warning&quot; @click=&quot;notif.warning('Disk almost full')&quot;>Warning</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;info&quot; @click=&quot;notif.info('2 new messages')&quot;>Info</MButton>
+</div>`"
+      :script="`import { MButton, useNotification } from '@m3ui-vue/m3ui-vue'
 
-const notif = useNotification()
-
-notif.success('File saved')
-notif.error('Upload failed')
-notif.warning('Disk almost full')
-notif.info('2 new messages')
-<\/script>`"
+const notif = useNotification()`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" icon="check_circle" @click="notif.success('File saved')">Success</MButton>
@@ -91,13 +93,36 @@ notif.info('2 new messages')
     <ComponentDemo
       title="Notification Position"
       description="Control where notifications appear. Default is top-right."
-      :code="`<script setup>
-import { useNotification } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSegmentedButton
+    :model-value=&quot;notif.position.value&quot;
+    :options=&quot;[
+      { value: 'top-left', label: 'Top Left' },
+      { value: 'top-center', label: 'Top Center' },
+      { value: 'top-right', label: 'Top Right' },
+    ]&quot;
+    density=&quot;compact&quot;
+    @update:model-value=&quot;(v: string | number | (string | number)[]) => notif.position.value = v as NotificationPosition&quot;
+  />
+  <MSegmentedButton
+    :model-value=&quot;notif.position.value&quot;
+    :options=&quot;[
+      { value: 'bottom-left', label: 'Bottom Left' },
+      { value: 'bottom-center', label: 'Bottom Center' },
+      { value: 'bottom-right', label: 'Bottom Right' },
+    ]&quot;
+    density=&quot;compact&quot;
+    @update:model-value=&quot;(v: string | number | (string | number)[]) => notif.position.value = v as NotificationPosition&quot;
+  />
+  <MButton variant=&quot;tonal&quot; icon=&quot;notifications&quot; @click=&quot;notif.info(\`Notification at \${notif.position.value}\`)&quot;>
+    Show notification
+  </MButton>
+</div>`"
+      :script="`import { MButton, MSegmentedButton, useNotification } from '@m3ui-vue/m3ui-vue'
+import type { NotificationPosition } from '@m3ui-vue/m3ui-vue'
 
-const notif = useNotification()
-notif.position.value = 'top-left'
-notif.info('Appears at top left')
-<\/script>`"
+// Shared by every call site: setting it moves all notifications
+const notif = useNotification()`"
     >
       <div class="flex w-full flex-col items-center gap-4">
         <MSegmentedButton
@@ -129,15 +154,22 @@ notif.info('Appears at top left')
     <ComponentDemo
       title="Loading State"
       description="Same loading pattern as toasts — spinner while working, then update with result."
-      :code="`<script setup>
-import { useNotification } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;save&quot; @click=&quot;save('success')&quot;>Loading → Success</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;error&quot; color=&quot;error&quot; @click=&quot;save('error')&quot;>Loading → Error</MButton>
+</div>`"
+      :script="`import { MButton, useNotification } from '@m3ui-vue/m3ui-vue'
 
 const notif = useNotification()
 
-const id = notif.loading('Saving...')
-// after async work:
-notif.update(id, { message: 'Saved!', variant: 'success' })
-<\/script>`"
+function save(result: 'success' | 'error') {
+  const id = notif.loading('Saving changes...')
+  // Your async work here
+  setTimeout(() => {
+    if (result === 'success') notif.update(id, { message: 'Changes saved!', variant: 'success', loading: false })
+    else notif.update(id, { message: 'Save failed', variant: 'error', loading: false })
+  }, 2000)
+}`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" icon="save" @click="demoNotifLoading('success')">Loading → Success</MButton>
@@ -148,21 +180,14 @@ notif.update(id, { message: 'Saved!', variant: 'success' })
     <ComponentDemo
       title="With Actions"
       description="Add an action button to the notification. The close button is shown by default (closable: true) and can be hidden."
-      :code="`<script setup>
-import { useNotification } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;delete&quot; @click=&quot;notif.info('File deleted', { action: { label: 'Undo', onClick: () => notif.success('Restored!') }, duration: 5000 })&quot;>With Undo</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;system_update&quot; @click=&quot;notif.warning('Update available', { closable: false, action: { label: 'Install', onClick: () => notif.success('Installing...') }, duration: 6000 })&quot;>No close button</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;wifi_off&quot; color=&quot;error&quot; @click=&quot;notif.error('Connection lost', { action: { label: 'Retry', onClick: () => notif.info('Reconnecting...') }, duration: 0 })&quot;>Persistent + action</MButton>
+</div>`"
+      :script="`import { MButton, useNotification } from '@m3ui-vue/m3ui-vue'
 
-const notif = useNotification()
-
-notif.info('File deleted', {
-  action: { label: 'Undo', onClick: () => restore() },
-})
-
-// No close button
-notif.warning('Update available', {
-  closable: false,
-  action: { label: 'Install', onClick: () => install() },
-})
-<\/script>`"
+const notif = useNotification()`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" icon="delete" @click="notif.info('File deleted', { action: { label: 'Undo', onClick: () => notif.success('Restored!') }, duration: 5000 })">With Undo</MButton>

@@ -191,6 +191,9 @@ function guideMd(file, url) {
     `<MCodeEditor\\b${TAG_ATTRS}>`,
     `<ComponentDemo\\b${TAG_ATTRS}>([\\s\\S]*?)<\\/ComponentDemo>`,
     `<PropsTable\\b${TAG_ATTRS}>`,
+    // The guide pieces (src/components/guide/): step/section/tile headings, code and command blocks
+    `<(GuideStep|GuideSection|GuideTile)\\b${TAG_ATTRS}>`,
+    `<(GuideCode|GuideCommand)\\b${TAG_ATTRS}>`,
   ].join('|'), 'g')
   let title = ''
   // Sections that are only an interactive preview of this site ("Live Preview", "Try it") are skipped whole
@@ -225,6 +228,20 @@ function guideMd(file, url) {
       if (attr('title')) out.push(`### Example: ${inline(attr('title'))}`, '')
       if (attr('description')) out.push(inline(attr('description')), '')
       if (code) out.push('```vue', literal(code), '```', '')
+    } else if (m[9] != null) {
+      const title = m[10].match(/(?<![:\w-])title="([^"]*)"/)?.[1]
+      if (!title) continue
+      const level = Number(m[10].match(/(?<![\w-]):?level="(\d)"/)?.[1] ?? (m[9] === 'GuideTile' ? 3 : 2))
+      if (skipBelow && level > skipBelow) continue
+      skipBelow = 0
+      out.push(`${'#'.repeat(level)} ${inline(title)}`, '')
+    } else if (m[11] != null) {
+      if (skipBelow) continue
+      const name = m[12].match(/:code="(\w+)"/)?.[1]
+      const code = name ? scriptCode(script, name) : inline(m[12].match(/(?<![:\w-])code="([^"]*)"/)?.[1] ?? '')
+      if (!code) continue
+      const lang = m[11] === 'GuideCommand' ? 'bash' : (m[12].match(/(?<![:\w-])language="(\w+)"/)?.[1] ?? 'typescript')
+      out.push('```' + lang, code, '```', '')
     } else if (m[8] != null) {
       const rows = scriptArray(script, m[8].match(/:props="(\w+)"/)?.[1])
       if (rows?.length) {

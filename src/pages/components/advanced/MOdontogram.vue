@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const chart = ref<OdontogramValue>({
   18: { conditions: ['missing'] },
@@ -50,24 +51,51 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MOdontogram</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A dental chart. Every tooth has its five surfaces (mesial toward the midline, buccal toward the lips) and
-      whole-tooth conditions: missing, to extract, crown, root canal, implant. Pick a condition, then tap a surface or
-      a tooth's number; tapping again removes it. With the keyboard each tooth is one stop: arrows move, M / D / B / L
-      / O chart a surface, Enter a tooth condition, Delete clears.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MOdontogram</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A dental chart. Every tooth has its five surfaces (mesial toward the midline, buccal toward the lips) and
+        whole-tooth conditions: missing, to extract, crown, root canal, implant. Pick a condition, then tap a surface or
+        a tooth's number; tapping again removes it. With the keyboard each tooth is one stop: arrows move, M / D / B / L
+        / O chart a surface, Enter a tooth condition, Delete clears.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Adult chart"
       description="A charted patient. Switch to Universal numbering to see the same chart keyed 1–32 (the value is keyed by the numbering in use)."
-      :code="`<MOdontogram v-model=&quot;chart&quot; v-model:tool=&quot;tool&quot; :numbering=&quot;numbering&quot; @change=&quot;log&quot; />`"
-      :script="`const chart = ref<OdontogramValue>({
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MSegmentedButton
+    v-model=&quot;numbering&quot;
+    class=&quot;self-start&quot;
+    density=&quot;compact&quot;
+    :options=&quot;[{ value: 'fdi', label: 'FDI' }, { value: 'universal', label: 'Universal' }]&quot;
+  />
+  <MOdontogram
+    v-model=&quot;chart&quot;
+    v-model:tool=&quot;tool&quot;
+    :numbering=&quot;numbering&quot;
+    @change=&quot;(c) => log.unshift(\`\${c.tooth}\${c.surface ? ' ' + c.surface : ''} → \${c.condition ?? 'cleared'}\`)&quot;
+  />
+  <p v-if=&quot;log.length&quot; class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ log.slice(0, 3).join(' · ') }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MOdontogram, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { OdontogramValue } from '@m3ui-vue/m3ui-vue'
+
+const chart = ref<OdontogramValue>({
   18: { conditions: ['missing'] },
   16: { surfaces: { occlusal: 'filling', mesial: 'filling' } },
+  14: { surfaces: { distal: 'caries' } },
   11: { conditions: ['crown', 'rootCanal'] },
-  …
-})`"
+  26: { surfaces: { occlusal: 'caries', buccal: 'caries' } },
+  36: { conditions: ['implant', 'crown'] },
+  38: { conditions: ['extraction'] },
+  46: { surfaces: { occlusal: 'sealant' } },
+})
+const tool = ref('caries')
+const numbering = ref<'fdi' | 'universal'>('fdi')
+const log = ref<string[]>([])`"
     >
       <div class="flex w-full flex-col gap-3">
         <MSegmentedButton
@@ -89,7 +117,12 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Primary teeth"
       description="dentition=&quot;primary&quot; shows the 20 baby teeth, here with Universal letters A–T."
-      :code="`<MOdontogram v-model=&quot;chart&quot; dentition=&quot;primary&quot; numbering=&quot;universal&quot; />`"
+      :code="`<MOdontogram v-model=&quot;kid&quot; class=&quot;mx-auto w-full max-w-xl&quot; dentition=&quot;primary&quot; numbering=&quot;universal&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MOdontogram } from '@m3ui-vue/m3ui-vue'
+import type { OdontogramValue } from '@m3ui-vue/m3ui-vue'
+
+const kid = ref<OdontogramValue>({ C: { surfaces: { occlusal: 'caries' } }, S: { surfaces: { occlusal: 'filling' } } })`"
     >
       <MOdontogram v-model="kid" class="mx-auto w-full max-w-xl" dentition="primary" numbering="universal" />
     </ComponentDemo>

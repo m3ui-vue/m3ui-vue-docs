@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const more = ref(false)
 const log = ref<string[]>([])
@@ -24,24 +25,35 @@ const collapseEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCollapse</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Shows and hides its content with a height animation to the content's exact size, nothing to measure. While closed
-      the content is inert: no Tab stop inside it, hidden from screen readers. It's what
-      <RouterLink to="/components/feedback/mexpansionpanel" class="text-primary underline">MExpansionPanel</RouterLink>
-      opens with; use it for any "show more" of your own.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCollapse</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Shows and hides its content with a height animation to the content's exact size, nothing to measure. While closed
+        the content is inert: no Tab stop inside it, hidden from screen readers. It's what
+        <RouterLink to="/components/feedback/mexpansionpanel" class="text-primary underline">MExpansionPanel</RouterLink>
+        opens with; use it for any "show more" of your own.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Show more"
       description="A button of your own toggles it; the log shows after-open and after-close as each animation ends."
-      :code="`<MButton variant=&quot;text&quot; :icon=&quot;more ? 'expand_less' : 'expand_more'&quot; @click=&quot;more = !more&quot;>{{ more ? 'Less' : 'More' }}</MButton>
-<MCollapse :open=&quot;more&quot; @after-open=&quot;…&quot; @after-close=&quot;…&quot;>
-  <p>…</p>
-</MCollapse>`"
-      :script="`import { MCollapse } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full max-w-lg flex-col gap-2&quot;>
+  <p class=&quot;text-body-medium&quot;>Concrete slab poured on Monday; curing for seven days before the next floor.</p>
+  <MCollapse :open=&quot;more&quot; @after-open=&quot;log.unshift('after-open')&quot; @after-close=&quot;log.unshift('after-close')&quot;>
+    <div class=&quot;flex flex-col gap-2 pb-2 text-body-medium text-on-surface-variant&quot;>
+      <p>Formwork comes off on day seven. The pump truck is booked for the 4th; the scaffolding check is on the 2nd.</p>
+      <p>Windows arrive the week after. <a href=&quot;#&quot; class=&quot;text-primary underline&quot; @click.prevent>The order</a> is linked here (no Tab stop while closed).</p>
+    </div>
+  </MCollapse>
+  <MButton variant=&quot;text&quot; :icon=&quot;more ? 'expand_less' : 'expand_more'&quot; class=&quot;self-start&quot; @click=&quot;more = !more&quot;>{{ more ? 'Less' : 'More' }}</MButton>
+  <p class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ log.slice(0, 3).join(' · ') || 'events show here' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCollapse } from '@m3ui-vue/m3ui-vue'
 
-const more = ref(false)`"
+const more = ref(false)
+const log = ref<string[]>([])`"
     >
       <div class="flex w-full max-w-lg flex-col gap-2">
         <p class="text-body-medium">Concrete slab poured on Monday; curing for seven days before the next floor.</p>

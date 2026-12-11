@@ -3,6 +3,7 @@ import { onUnmounted, ref } from 'vue'
 import { MButton, MCard, haptic, setHapticHandler, type HapticType } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import PageHeader from '@/components/PageHeader.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
@@ -53,19 +54,48 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">haptic</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The haptic feedback components ask for: a long press that picks something up (v-long-press, MGantt,
-      MResourceTimeline, MFlow, MFloorPlan), a key tap (MPosKeypad), a refused drop. By default it's a short
-      <code>navigator.vibrate</code> pulse, which iOS doesn't have and some Android WebViews ignore; in a native shell, plug
-      in its haptics once with <code>setHapticHandler</code> and every component uses them.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">haptic</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The haptic feedback components ask for: a long press that picks something up (v-long-press, MGantt,
+        MResourceTimeline, MFlow, MFloorPlan), a key tap (MPosKeypad), a refused drop. By default it's a short
+        <code>navigator.vibrate</code> pulse, which iOS doesn't have and some Android WebViews ignore; in a native shell, plug
+        in its haptics once with <code>setHapticHandler</code> and every component uses them.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Each type"
       description="On an Android phone each button vibrates. Log the calls to see what a handler receives."
-      :code="`<MButton @click=&quot;haptic('longPress')&quot;>longPress</MButton>`"
-      :script="`import { haptic } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<div class=&quot;flex w-full max-w-xl flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton v-for=&quot;kind in kinds&quot; :key=&quot;kind&quot; variant=&quot;tonal&quot; @click=&quot;haptic(kind)&quot;>{{ kind }}</MButton>
+  </div>
+  <MButton variant=&quot;text&quot; class=&quot;self-start&quot; @click=&quot;toggleLog&quot;>{{ logging ? 'Stop logging' : 'Log calls' }}</MButton>
+  <MCard v-if=&quot;logging&quot; variant=&quot;filled&quot; class=&quot;min-h-20 p-3 font-mono text-body-small&quot;>
+    <p v-if=&quot;!log.length&quot; class=&quot;text-on-surface-variant&quot;>No calls yet</p>
+    <p v-for=&quot;(line, i) in log&quot; :key=&quot;i&quot; :class=&quot;i === 0 ? 'text-on-surface' : 'text-on-surface-variant'&quot;>{{ line }}</p>
+  </MCard>
+</div>`"
+      :script="`import { onUnmounted, ref } from 'vue'
+import { MButton, MCard, haptic, setHapticHandler, type HapticType } from '@m3ui-vue/m3ui-vue'
+
+const kinds: HapticType[] = ['longPress', 'keyboardTap', 'reject', 'confirm', 'segmentTick', 'toggleOn', 'toggleOff']
+const log = ref<string[]>([])
+const logging = ref(false)
+
+// Your own handler logs each call, then vibrates as the default does
+function toggleLog() {
+  logging.value = !logging.value
+  setHapticHandler(logging.value
+    ? (type) => {
+        log.value = [\`haptic('\${type}')\`, ...log.value].slice(0, 5)
+        navigator.vibrate?.(type === 'reject' ? 30 : 10)
+      }
+    : null)
+}
+// The handler is global: put the default back when leaving
+onUnmounted(() => setHapticHandler(null))`"
     >
       <div class="flex w-full max-w-xl flex-col gap-3">
         <div class="flex flex-wrap gap-2">

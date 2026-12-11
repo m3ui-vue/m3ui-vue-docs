@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { theme, isDark, cycle } = useTheme()
 
@@ -30,26 +31,30 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useTheme</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Light, dark or system color scheme. The choice is saved in localStorage and applied as the
-      <code>dark</code> class on <code>&lt;html&gt;</code>, which every component and token follows. Several apps on
-      one domain under different paths keep their own with <code>createM3UI({ storagePrefix })</code> (see
-      <RouterLink to="/composables/usecolorpalette" class="text-primary underline">useColorPalette</RouterLink>).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useTheme</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Light, dark or system color scheme. The choice is saved in localStorage and applied as the
+        <code>dark</code> class on <code>&lt;html&gt;</code>, which every component and token follows. Several apps on
+        one domain under different paths keep their own with <code>createM3UI({ storagePrefix })</code> (see
+        <RouterLink to="/composables/usecolorpalette" class="text-primary underline">useColorPalette</RouterLink>).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Choosing a scheme"
       description="theme is a ref: bind it to a control, or assign it. 'system' follows the operating system and updates live when it changes."
       :code="`<MSegmentedButton
-  v-model=&quot;theme&quot;
+  :model-value=&quot;theme&quot;
   :options=&quot;[
     { value: 'light', label: 'Light', icon: 'light_mode' },
     { value: 'dark', label: 'Dark', icon: 'dark_mode' },
     { value: 'system', label: 'System', icon: 'brightness_auto' },
   ]&quot;
+  @update:model-value=&quot;(v: string | number | (string | number)[]) => theme = v as Theme&quot;
 />`"
-      :script="`import { useTheme } from '@m3ui-vue/m3ui-vue'
+      :script="`import { MSegmentedButton, useTheme } from '@m3ui-vue/m3ui-vue'
+import type { Theme } from '@m3ui-vue/m3ui-vue'
 
 const { theme } = useTheme()`"
     >
@@ -67,14 +72,14 @@ const { theme } = useTheme()`"
     <ComponentDemo
       title="One toggle button"
       description="cycle() steps through the three schemes, for a compact app bar button. isDark says which one is showing, with system resolved."
-      :code="`<MIconButton
-  :icon=&quot;{ light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' }[theme]&quot;
-  label=&quot;Change theme&quot;
-  @click=&quot;cycle&quot;
-/>`"
-      :script="`import { useTheme } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex items-center gap-3&quot;>
+  <MIconButton :icon=&quot;themeIcon[theme]&quot; label=&quot;Change theme&quot; variant=&quot;tonal&quot; @click=&quot;cycle&quot; />
+  <span class=&quot;text-body-large&quot;>Current: <strong>{{ theme }}</strong> (showing {{ isDark ? 'dark' : 'light' }})</span>
+</div>`"
+      :script="`import { MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
 
-const { theme, isDark, cycle } = useTheme()`"
+const { theme, isDark, cycle } = useTheme()
+const themeIcon = { light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' } as const`"
     >
       <div class="flex items-center gap-3">
         <MIconButton :icon="themeIcon[theme]" label="Change theme" variant="tonal" @click="cycle" />
@@ -85,11 +90,13 @@ const { theme, isDark, cycle } = useTheme()`"
     <ComponentDemo
       title="Styling your own markup"
       description="Theme tokens switch by themselves. For anything else, Tailwind's dark: variant is wired to the same class."
-      :code="`<!-- tokens follow the scheme with no extra classes -->
-<div class=&quot;bg-surface-container text-on-surface&quot;>…</div>
-
-<!-- dark: for one-off differences -->
-<MIcon name=&quot;wb_sunny&quot; class=&quot;text-amber-500 dark:text-indigo-300&quot; />`"
+      :code="`<MCard variant=&quot;filled&quot; class=&quot;flex items-center gap-3 p-4&quot;>
+  <MIcon name=&quot;wb_sunny&quot; :size=&quot;28&quot; class=&quot;text-amber-500 dark:text-indigo-300&quot; />
+  <span class=&quot;text-body-large&quot;>This icon is amber in light mode and indigo in dark mode</span>
+</MCard>`"
+      :script="`// Tokens (bg-surface-container, text-on-surface…) follow the scheme with no extra classes;
+// dark: is for one-off differences
+import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <MCard variant="filled" class="flex items-center gap-3 p-4">
         <MIcon name="wb_sunny" :size="28" class="text-amber-500 dark:text-indigo-300" />

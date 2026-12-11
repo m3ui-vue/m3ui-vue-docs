@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A long chain of stages, wider than the canvas
 const stages = ['Source', 'Lint', 'Test', 'Build', 'Scan', 'Package', 'Stage', 'Smoke', 'Approve', 'Deploy', 'Verify', 'Notify']
@@ -28,24 +29,35 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFlowMinimap</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small overview of an MFlow: every node as a block, the part in view outlined. Click or drag in it to move the
-      view there; the wheel over it zooms. Put it in MFlow's default slot. From <code>/flow</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFlowMinimap</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small overview of an MFlow: every node as a block, the part in view outlined. Click or drag in it to move the
+        view there; the wheel over it zooms. Put it in MFlow's default slot. From <code>/flow</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Colored by Status"
       description="A pipeline longer than the canvas: the minimap colors each stage by its status with nodeColor (done, running, waiting)."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot;>
-  <MFlowMinimap position=&quot;top-right&quot; :node-color=&quot;statusColor&quot; />
-</MFlow>`"
-      :script="`const statusColor = (n: FlowNode) => ({
-  done: 'var(--color-primary)',
-  running: 'var(--color-tertiary)',
-  waiting: 'var(--color-outline-variant)',
-})[n.data.status]`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; :viewport=&quot;{ x: 24, y: 120, zoom: 0.9 }&quot; class=&quot;h-[360px] rounded-xl border border-outline-variant&quot;>
+    <MFlowMinimap position=&quot;top-right&quot; :node-color=&quot;statusColor&quot; />
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFlow, MFlowMinimap, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+// A long chain of stages, wider than the canvas
+const stages = ['Source', 'Lint', 'Test', 'Build', 'Scan', 'Package', 'Stage', 'Smoke', 'Approve', 'Deploy', 'Verify', 'Notify']
+const nodes = ref<FlowNode[]>(stages.map((label, i) => ({
+  id: \`s\${i}\`,
+  position: { x: i * 240, y: (i % 3) * 70 },
+  data: { label, icon: icons[i], status: i < 4 ? 'done' : i < 6 ? 'running' : 'waiting' },
+})))
+const edges = ref<FlowEdge[]>(stages.slice(1).map((_, i) => ({ id: \`e\${i}\`, source: \`s\${i}\`, target: \`s\${i + 1}\`, animated: i === 4 })))
+const statusColor = (n: FlowNode) => ({ done: 'var(--color-primary)', running: 'var(--color-tertiary)', waiting: 'var(--color-outline-variant)' })[(n.data as { status: string }).status]`"
     >
       <div class="p-4 sm:p-6">
         <MFlow v-model:nodes="nodes" v-model:edges="edges" :viewport="{ x: 24, y: 120, zoom: 0.9 }" class="h-[360px] rounded-xl border border-outline-variant">

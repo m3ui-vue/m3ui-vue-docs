@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const questions: QuizQuestion[] = [
   { id: 'ref', prompt: 'Which function makes a primitive value reactive in Vue 3?', options: ['reactive()', 'ref()', 'computed()', 'watch()'], answer: 1, explanation: 'reactive() only takes objects; ref() wraps any value in an object with .value.' },
@@ -50,24 +51,36 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MQuiz</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A quiz for a course, an onboarding or a training, one question at a time: single and multiple choice, true/false,
-      putting items in order, and typed answers that ignore case, accents and extra spaces. Questions can weigh more
-      points and carry an explanation. The results show the score, pass / fail and a review of every answer.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MQuiz</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A quiz for a course, an onboarding or a training, one question at a time: single and multiple choice, true/false,
+        putting items in order, and typed answers that ignore case, accents and extra spaces. Questions can weigh more
+        points and carry an explanation. The results show the score, pass / fail and a review of every answer.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Course quiz with instant feedback"
       description="Every question type, a 2-point question and a 70% pass mark."
-      :code="`<MQuiz :questions=&quot;questions&quot; :pass-score=&quot;70&quot; @finish=&quot;save&quot; />`"
-      :script="`const questions: QuizQuestion[] = [
-  { id: 'ref', prompt: 'Which function makes a primitive value reactive?', options: ['reactive()', 'ref()', …], answer: 1, explanation: '…' },
-  { id: 'hooks', type: 'multiple', prompt: 'Which are lifecycle hooks?', options: [...], answer: [0, 2, 3], points: 2 },
-  { id: 'sfc', type: 'truefalse', prompt: '…', answer: true },
-  { id: 'order', type: 'order', prompt: 'Order these…', options: ['setup()', 'onBeforeMount', 'onMounted', 'onBeforeUnmount'] },
-  { id: 'directive', type: 'text', prompt: '…', answer: ['for', 'v-for'] },
-]`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-xl p-5&quot;>
+    <MQuiz :questions=&quot;questions&quot; :pass-score=&quot;70&quot; @finish=&quot;(r) => (last = r)&quot; />
+  </MCard>
+  <p v-if=&quot;last&quot; class=&quot;font-mono text-body-small text-on-surface-variant&quot;>finish → score {{ last.score }}/{{ last.total }} · {{ last.percent }}% · passed {{ last.passed }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MQuiz } from '@m3ui-vue/m3ui-vue'
+import type { QuizQuestion, QuizResult } from '@m3ui-vue/m3ui-vue'
+
+const questions: QuizQuestion[] = [
+  { id: 'ref', prompt: 'Which function makes a primitive value reactive in Vue 3?', options: ['reactive()', 'ref()', 'computed()', 'watch()'], answer: 1, explanation: 'reactive() only takes objects; ref() wraps any value in an object with .value.' },
+  { id: 'hooks', type: 'multiple', prompt: 'Which of these are lifecycle hooks?', options: ['onMounted', 'onClicked', 'onUnmounted', 'onUpdated'], answer: [0, 2, 3], points: 2 },
+  { id: 'sfc', type: 'truefalse', prompt: 'A single-file component can have two script blocks.', answer: true, explanation: 'A plain script block next to script setup is how you export types or run module code once.' },
+  { id: 'order', type: 'order', prompt: 'Order these from first to last in a component’s life', options: ['setup()', 'onBeforeMount', 'onMounted', 'onBeforeUnmount'] },
+  { id: 'directive', type: 'text', prompt: 'Which directive renders an element once per item of a list? (without the v-)', answer: ['for', 'v-for'], explanation: 'v-for=&quot;item in items&quot;, always with a :key.' },
+]
+const last = ref<QuizResult | null>(null)`"
     >
       <div class="flex w-full flex-col items-center gap-3">
         <MCard variant="outlined" class="w-full max-w-xl p-5">
@@ -80,8 +93,24 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Timed exam, answers at the end"
       description="feedback=&quot;end&quot; moves on without revealing anything; a 60-second limit ends the quiz on its own. The timer starts when the quiz mounts, so mount it when the exam begins."
-      :code="`<MQuiz v-if=&quot;started&quot; :questions=&quot;questions&quot; feedback=&quot;end&quot; :time-limit=&quot;60&quot; :pass-score=&quot;100&quot; shuffle-options />
-<MButton v-else @click=&quot;started = true&quot;>Start exam</MButton>`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;mx-auto w-full max-w-xl p-5&quot;>
+  <MQuiz v-if=&quot;started&quot; :questions=&quot;questions&quot; feedback=&quot;end&quot; :time-limit=&quot;60&quot; :pass-score=&quot;100&quot; shuffle-options />
+  <div v-else class=&quot;flex flex-col items-center gap-3 py-6 text-center&quot;>
+    <p class=&quot;text-title-medium&quot;>Workplace questions · 3 questions · 1 minute</p>
+    <MButton icon=&quot;timer&quot; @click=&quot;started = true&quot;>Start exam</MButton>
+  </div>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCard, MQuiz } from '@m3ui-vue/m3ui-vue'
+import type { QuizQuestion } from '@m3ui-vue/m3ui-vue'
+
+const started = ref(false)
+
+const questions: QuizQuestion[] = [
+  { id: 1, prompt: 'A coworker is bleeding heavily. First thing to do?', options: ['Give them water', 'Apply firm pressure on the wound', 'Lift them to a chair'], answer: 1 },
+  { id: 2, type: 'truefalse', prompt: 'You should use the elevator during a fire evacuation.', answer: false },
+  { id: 3, prompt: 'Where is the assembly point?', options: ['Parking lot B', 'Main lobby', 'Rooftop'], answer: 0 },
+]`"
     >
       <MCard variant="outlined" class="mx-auto w-full max-w-xl p-5">
         <MQuiz v-if="examStarted" :questions="safety" feedback="end" :time-limit="60" :pass-score="100" shuffle-options />

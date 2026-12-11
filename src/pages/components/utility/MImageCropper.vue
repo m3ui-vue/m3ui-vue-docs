@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const photo = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80'
 
@@ -70,31 +71,53 @@ const methods: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MImageCropper</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Crop a picture: drag the frame to move it, its corners and edges to resize it (a rule-of-thirds grid shows
-      while you do), at a fixed aspect or free, square or round. Rotate a quarter turn at a time and flip; the frame
-      turns with the picture. The template ref exports the result as a canvas or a file. Arrow keys move the frame,
-      Shift + arrows resize it. Not an M3 spec component.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MImageCropper</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Crop a picture: drag the frame to move it, its corners and edges to resize it (a rule-of-thirds grid shows
+        while you do), at a fixed aspect or free, square or round. Rotate a quarter turn at a time and flip; the frame
+        turns with the picture. The template ref exports the result as a canvas or a file. Arrow keys move the frame,
+        Shift + arrows resize it. Not an M3 spec component.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Pick an aspect, drag the frame, then Crop to get the result as a Blob."
       flush
-      :code="`<MImageCropper
-  ref=&quot;cropper&quot;
-  v-model:crop=&quot;crop&quot;
-  v-model:aspect=&quot;aspect&quot;
-  v-model:rotation=&quot;rotation&quot;
-  :src=&quot;photo&quot;
-  :aspects=&quot;[{ label: '', value: null }, { label: '1:1', value: 1 }, { label: '4:3', value: 4 / 3 }, { label: '16:9', value: 16 / 9 }]&quot;
-  class=&quot;h-[420px]&quot;
-/>
-<MButton @click=&quot;apply&quot;>Crop</MButton>`"
-      :script="`const cropper = ref<InstanceType<typeof MImageCropper>>()
+      :code="`<div class=&quot;grid gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]&quot;>
+  <MImageCropper
+    ref=&quot;cropper&quot;
+    v-model:crop=&quot;crop&quot;
+    v-model:aspect=&quot;aspect&quot;
+    v-model:rotation=&quot;rotation&quot;
+    :src=&quot;photo&quot;
+    alt=&quot;Mountains at sunrise&quot;
+    :aspects=&quot;[{ label: '', value: null }, { label: '1:1', value: 1 }, { label: '4:3', value: 4 / 3 }, { label: '16:9', value: 16 / 9 }]&quot;
+    class=&quot;h-[420px]&quot;
+  />
+  <div class=&quot;flex flex-col gap-3&quot;>
+    <MButton icon=&quot;crop&quot; class=&quot;self-start&quot; @click=&quot;apply&quot;>Crop</MButton>
+    <code v-if=&quot;crop&quot; class=&quot;text-body-small text-on-surface-variant&quot;>{{ crop }} · {{ rotation }}°</code>
+    <img v-if=&quot;result&quot; :src=&quot;result&quot; alt=&quot;The cropped picture&quot; class=&quot;max-h-72 self-start rounded-md object-contain&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MImageCropper } from '@m3ui-vue/m3ui-vue'
+import type { CropRect } from '@m3ui-vue/m3ui-vue'
+
+const photo = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;q=80'
+
+// ── Basic ───────────────────────────────────────────────────────────────────────────────────────────────
+const crop = ref<CropRect | null>(null)
+const aspect = ref<number | null>(null)
+const rotation = ref<0 | 90 | 180 | 270>(0)
+const cropper = ref<InstanceType<typeof MImageCropper>>()
+const result = ref<string | null>(null)
 async function apply() {
   const blob = await cropper.value?.toBlob({ maxSize: 800 })
+  if (!blob) return
+  if (result.value) URL.revokeObjectURL(result.value)
   result.value = URL.createObjectURL(blob)
 }`"
     >
@@ -121,12 +144,31 @@ async function apply() {
       title="Avatar"
       description="A round frame at 1:1 over a file you pick; Save exports a 256 × 256 PNG, transparent outside the circle."
       flush
-      :code="`<MFileUpload accept=&quot;image/*&quot; @select=&quot;pick&quot; />
-<MImageCropper ref=&quot;cropper&quot; :src=&quot;file&quot; :aspect=&quot;1&quot; shape=&quot;circle&quot; guides=&quot;never&quot; class=&quot;h-80&quot; />
-<MButton @click=&quot;save&quot;>Save</MButton>`"
-      :script="`function pick(files: File[]) { file.value = files[0] }
+      :code="`<div class=&quot;grid gap-4 p-4 sm:p-6 md:grid-cols-2&quot;>
+  <div class=&quot;flex flex-col gap-3&quot;>
+    <MImageCropper ref=&quot;avatarCropper&quot; :src=&quot;file&quot; :aspect=&quot;1&quot; shape=&quot;circle&quot; guides=&quot;never&quot; alt=&quot;Your picture&quot; class=&quot;h-80&quot; />
+    <MFileUpload accept=&quot;image/*&quot; @select=&quot;pick&quot; />
+  </div>
+  <div class=&quot;flex flex-col items-center gap-4&quot;>
+    <img v-if=&quot;avatar&quot; :src=&quot;avatar&quot; alt=&quot;Your new avatar&quot; class=&quot;size-32 rounded-full bg-surface-container-highest&quot; />
+    <MAvatar v-else name=&quot;You&quot; :size=&quot;128&quot; />
+    <MButton icon=&quot;save&quot; @click=&quot;save&quot;>Save</MButton>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAvatar, MButton, MFileUpload, MImageCropper } from '@m3ui-vue/m3ui-vue'
+
+// ── Avatar ──────────────────────────────────────────────────────────────────────────────────────────────
+const file = ref<File | string>('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&amp;q=80')
+const avatarCropper = ref<InstanceType<typeof MImageCropper>>()
+const avatar = ref<string | undefined>()
+function pick(files: File[]) {
+  if (files[0]) file.value = files[0]
+}
 async function save() {
-  const blob = await cropper.value?.toBlob({ width: 256, height: 256 }) // PNG, round
+  const blob = await avatarCropper.value?.toBlob({ width: 256, height: 256 })
+  if (!blob) return
+  if (avatar.value) URL.revokeObjectURL(avatar.value)
   avatar.value = URL.createObjectURL(blob)
 }`"
     >

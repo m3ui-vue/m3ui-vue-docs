@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A restaurant's booking form, as a backend could send it
 const booking: FormSchema = {
@@ -87,31 +88,49 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFormRenderer</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders a form from a JSON schema: the library's own fields laid out in rows, their rules checked by
-      <RouterLink to="/components/inputs/mform" class="text-primary underline">MForm</RouterLink>, and fields that show only
-      when another field has some value. Write schemas by hand, send them from a backend, or design them with
-      <RouterLink to="/components/inputs/mformbuilder" class="text-primary underline">MFormBuilder</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFormRenderer</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders a form from a JSON schema: the library's own fields laid out in rows, their rules checked by
+        <RouterLink to="/components/inputs/mform" class="text-primary underline">MForm</RouterLink>, and fields that show only
+        when another field has some value. Write schemas by hand, send them from a backend, or design them with
+        <RouterLink to="/components/inputs/mformbuilder" class="text-primary underline">MFormBuilder</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="From a schema"
       description="Tick the birthday box: a field appears. Submit with something missing to see the rules."
-      :code="`<MFormRenderer v-model=&quot;values&quot; :schema=&quot;schema&quot; @submit=&quot;send&quot; />`"
-      :script="`const schema = {
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <MFormRenderer v-model=&quot;values&quot; :schema=&quot;schema&quot; class=&quot;w-full&quot; @submit=&quot;sent = $event&quot; />
+  <pre v-if=&quot;sent&quot; class=&quot;overflow-auto rounded-lg bg-surface-container p-3 font-mono text-body-small&quot;>{{ JSON.stringify(sent, null, 2) }}</pre>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFormRenderer, type FormSchema } from '@m3ui-vue/m3ui-vue'
+
+// A restaurant's schema form, as a backend could send it
+const schema: FormSchema = {
   title: 'Book a table',
+  description: 'We confirm by email within the hour.',
   submitLabel: 'Book',
+  resetLabel: 'Clear',
   fields: [
     { type: 'text', name: 'name', label: 'Name', required: true, width: 'half', icon: 'person' },
     { type: 'phone', name: 'phone', label: 'Phone', required: true, width: 'half' },
     { type: 'email', name: 'email', label: 'Email', required: true },
     { type: 'date', name: 'date', label: 'Day', required: true, width: 'third' },
-    // …
+    { type: 'time', name: 'time', label: 'Time', required: true, width: 'third' },
+    { type: 'number', name: 'guests', label: 'Guests', min: 1, max: 12, default: 2, width: 'third' },
+    { type: 'radio', name: 'zone', label: 'Where', options: [{ label: 'Inside', value: 'in' }, { label: 'Terrace', value: 'out' }], default: 'in' },
+    { type: 'heading', label: 'Anything special?' },
     { type: 'checkbox', name: 'birthday', label: 'It’s a birthday' },
-    { type: 'text', name: 'cake', label: 'Message on the cake', maxLength: 30, visibleWhen: { field: 'birthday', equals: true } },
+    { type: 'text', name: 'cake', label: 'Message on the cake', maxLength: 30, hint: 'Up to 30 letters', visibleWhen: { field: 'birthday', equals: true } },
+    { type: 'select', name: 'diet', label: 'Dietary needs', options: ['None', 'Vegetarian', 'Vegan', 'Gluten-free'], default: 'None' },
+    { type: 'textarea', name: 'notes', label: 'Notes', rows: 2 },
   ],
-}`"
+}
+const values = ref<Record<string, unknown>>({})
+const sent = ref<Record<string, unknown> | null>(null)`"
     >
       <div class="flex w-full flex-col gap-4">
         <MFormRenderer v-model="values" :schema="booking" class="w-full" @submit="sent = $event" />

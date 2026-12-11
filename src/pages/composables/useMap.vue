@@ -3,6 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapIdentify, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import PageHeader from '@/components/PageHeader.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import MapPinTool from '@/components/demos/MapPinTool.vue'
@@ -72,42 +73,66 @@ onReady((map) => {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useMap</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The map of the enclosing MMap, for controls, layers and tools of your own: MapLibre's Map and module, listeners
-      that clean up after themselves, a way to re-add your layers after a style change, and a shared flag for whichever
-      tool owns the map's clicks. The map components are built on it. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useMap</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The map of the enclosing MMap, for controls, layers and tools of your own: MapLibre's Map and module, listeners
+        that clean up after themselves, a way to re-add your layers after a style change, and a shared flag for whichever
+        tool owns the map's clicks. The map components are built on it. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A tool of your own"
       description="A drop-pins tool in the map's controls (it gets the M3 look and tooltips like the built-in ones). While it's on it owns the clicks through activeTool, so the identify of the sample layers waits; turn it off and clicking a district shows its data again."
-      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;orvianAdapter()&quot; class=&quot;h-96 rounded-xl&quot;>
+      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;adapter&quot; :center=&quot;[-64.19, -31.42]&quot; :zoom=&quot;12&quot; class=&quot;h-96 w-full rounded-xl&quot;>
   <MMapIdentify />
   <PinTool />
 </MMap>`"
-      :script="`// PinTool.vue
-import { ref } from 'vue'
-import { MMapControl, MMapMarker, useMap } from '@m3ui-vue/m3ui-vue/map'
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { MMap, MMapIdentify, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
+import PinTool from './PinTool.vue'
+// A style whose metadata follows the Orvian conventions (your layers, aliases, identify fields…)
+import { style } from './mapStyle'
 
-const { on, activeTool, map } = useMap()
-const pins = ref([])
-const active = () => activeTool.value === 'pins'
+const adapter = orvianAdapter()
 
-function toggle() {
-  activeTool.value = active() ? null : 'pins'
-  map.value.getCanvas().style.cursor = active() ? 'crosshair' : ''
-}
-
-on('click', (e) => {
-  if (active()) pins.value.push([e.lngLat.lng, e.lngLat.lat])
-})
-
-// <MMapControl position=&quot;top-left&quot;>
-//   <button title=&quot;Drop pins&quot; :aria-pressed=&quot;active()&quot; @click=&quot;toggle&quot;><MIcon name=&quot;add_location_alt&quot; /></button>
-// </MMapControl>
-// <MMapMarker v-for=&quot;(pin, i) in pins&quot; :key=&quot;i&quot; v-model:lng-lat=&quot;pins[i]&quot; draggable />`"
+// ---- PinTool.vue ----
+// <script setup lang=&quot;ts&quot;>
+// // A tool of your own on useMap(): while on it owns the map's clicks (activeTool), so MMapIdentify waits, and each
+// // click drops a pin. Its button goes among the map's controls with the M3 look.
+// import { ref } from 'vue'
+// import { MIcon } from '@m3ui-vue/m3ui-vue'
+// import { MMapControl, MMapMarker, useMap } from '@m3ui-vue/m3ui-vue/map'
+//
+// const { on, activeTool, map } = useMap()
+// const pins = ref<[number, number][]>([])
+// const active = () => activeTool.value === 'pins'
+//
+// function toggle() {
+//   activeTool.value = active() ? null : 'pins'
+//   if (map.value) map.value.getCanvas().style.cursor = active() ? 'crosshair' : ''
+// }
+//
+// on('click', (e) => {
+//   if (active()) pins.value.push([e.lngLat.lng, e.lngLat.lat])
+// })
+// <\/script>
+//
+// <template>
+//   <div class=&quot;hidden&quot;>
+//     <MMapControl position=&quot;top-left&quot;>
+//       <button type=&quot;button&quot; class=&quot;grid place-items-center&quot; title=&quot;Drop pins&quot; :aria-pressed=&quot;active()&quot; @click=&quot;toggle&quot;>
+//         <MIcon name=&quot;add_location_alt&quot; :size=&quot;20&quot; />
+//       </button>
+//       <button type=&quot;button&quot; class=&quot;grid place-items-center&quot; title=&quot;Remove the pins&quot; :disabled=&quot;!pins.length&quot; @click=&quot;pins = []&quot;>
+//         <MIcon name=&quot;location_off&quot; :size=&quot;20&quot; />
+//       </button>
+//     </MMapControl>
+//     <MMapMarker v-for=&quot;(pin, i) in pins&quot; :key=&quot;i&quot; v-model:lng-lat=&quot;pins[i]!&quot; draggable />
+//   </div>
+// </template>`"
     >
       <MMap :map-style="sampleStyle" :adapter="adapter" :center="[-64.19, -31.42]" :zoom="12" class="h-96 w-full rounded-xl">
         <MMapIdentify />

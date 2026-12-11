@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { iconMap } from '@/nav/sections'
+import PageHeader from '@/components/PageHeader.vue'
+import OverviewGrid from '@/components/OverviewGrid.vue'
 
 const components = [
   { name: 'MSpinWheel', description: 'A prize wheel that spins and stops on the slice you pass, or one picked by weight.' },
@@ -17,29 +17,16 @@ const components = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Games</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Wheels, roulette, slots, dice, coins, scratch cards, playing cards and chips for giveaways, gamification and
-      casino-style apps. Each one animates to a result you give it (from your server, for anything with money on it)
-      and only draws one itself, with crypto.getRandomValues, when you don't. Results are announced to screen readers
-      in the app's language. Weights and payouts are yours to set; each page has a note on showing the odds and on keeping real-money results on the server. From the main entry point, with no dependencies.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Games</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Wheels, roulette, slots, dice, coins, scratch cards, playing cards and chips for giveaways, gamification and
+        casino-style apps. Each one animates to a result you give it (from your server, for anything with money on it)
+        and only draws one itself, with crypto.getRandomValues, when you don't. Results are announced to screen readers
+        in the app's language. Weights and payouts are yours to set; each page has a note on showing the odds and on keeping real-money results on the server. From the main entry point, with no dependencies.
+      </p>
+    </PageHeader>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <router-link
-        v-for="c in components"
-        :key="c.name"
-        :to="`/components/games/${c.name.toLowerCase()}`"
-        class="no-underline"
-      >
-        <MCard clickable class="flex h-full flex-col gap-2 p-4">
-          <div class="flex items-center gap-2">
-            <MIcon :name="iconMap[c.name] ?? 'code'" :size="22" class="text-primary" />
-            <span class="text-title-medium font-medium">{{ c.name }}</span>
-          </div>
-          <p class="text-body-small text-on-surface-variant">{{ c.description }}</p>
-        </MCard>
-      </router-link>
-    </div>
+    <OverviewGrid :items="components" base="/components/games" />
   </div>
 </template>

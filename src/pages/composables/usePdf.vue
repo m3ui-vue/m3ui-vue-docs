@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pdf = usePdf('/pdf/pocket-gardens.pdf')
 
@@ -57,33 +58,56 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">usePdf</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Loads a PDF with pdf.js and exposes what a viewer needs: its pages and their sizes, the outline, metadata, a
-      text search over every page, thumbnails, download and print, and the password flow. MPdfViewer is built on
-      it; use it for a thumbnail grid, a search, or a viewer of your own. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/pdf</code> entry point, with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pdfjs-dist</code> installed.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">usePdf</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Loads a PDF with pdf.js and exposes what a viewer needs: its pages and their sizes, the outline, metadata, a
+        text search over every page, thumbnails, download and print, and the password flow. MPdfViewer is built on
+        it; use it for a thumbnail grid, a search, or a viewer of your own. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/pdf</code> entry point, with
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pdfjs-dist</code> installed.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Thumbnails and Search"
       description="Every page as a picture, and a search through the whole document with each match in context."
-      :code="`<img v-for=&quot;(url, i) in thumbs&quot; :key=&quot;i&quot; :src=&quot;url&quot; />
-<MSearchField v-model=&quot;query&quot; />
-<p v-for=&quot;m in results&quot;>Page {{ m.page }}: {{ m.context }}</p>`"
-      :script="`import { usePdf } from '@m3ui-vue/m3ui-vue/pdf'
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <p class=&quot;text-title-medium&quot;>{{ pdf.metadata.value.title }} · {{ pdf.numPages.value }} pages</p>
+  <div class=&quot;flex gap-3 overflow-x-auto pb-2&quot;>
+    <img v-for=&quot;(url, i) in thumbs&quot; :key=&quot;i&quot; :src=&quot;url&quot; :alt=&quot;\`Page \${i + 1}\`&quot; class=&quot;w-[110px] shrink-0 rounded-sm bg-white shadow-elevation-1&quot; />
+  </div>
+  <MSearchField v-model=&quot;query&quot; placeholder=&quot;Search the guide&quot; class=&quot;max-w-sm&quot; />
+  <ol class=&quot;flex flex-col gap-2&quot;>
+    <li v-for=&quot;m in results.slice(0, 8)&quot; :key=&quot;\`\${m.page}-\${m.index}\`&quot; class=&quot;rounded-lg bg-surface-container px-3 py-2 text-body-medium&quot;>
+      <span class=&quot;me-2 text-label-large text-primary&quot;>Page {{ m.page }}</span>{{ m.context }}
+    </li>
+    <li v-if=&quot;!results.length && query&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>No matches</li>
+  </ol>
+</div>`"
+      :script="`import { ref, watch } from 'vue'
+import { MSearchField } from '@m3ui-vue/m3ui-vue'
+import { usePdf, type PdfSearchMatch } from '@m3ui-vue/m3ui-vue/pdf'
 
 const pdf = usePdf('/pdf/pocket-gardens.pdf')
 
+// A thumbnail grid
 const thumbs = ref<string[]>([])
 watch(pdf.doc, async (d) => {
-  if (d) thumbs.value = await Promise.all(Array.from({ length: d.numPages }, (_, i) => pdf.thumbnail(i + 1, 110)))
-})
+  if (!d) return
+  thumbs.value = await Promise.all(Array.from({ length: d.numPages }, (_, i) => pdf.thumbnail(i + 1, 110)))
+}, { immediate: true })
 
+// A search over the whole document
 const query = ref('basil')
-const results = ref([])
-watch([query, pdf.doc], async ([q]) => (results.value = await pdf.search(q)))`"
+const results = ref<PdfSearchMatch[]>([])
+let ac: AbortController | null = null
+watch([query, pdf.doc], async ([q]) => {
+  ac?.abort()
+  ac = new AbortController()
+  const found = await pdf.search(q, { signal: ac.signal })
+  if (!ac.signal.aborted) results.value = found
+}, { immediate: true })`"
     >
       <div class="flex w-full flex-col gap-4">
         <p class="text-title-medium">{{ pdf.metadata.value.title }} · {{ pdf.numPages.value }} pages</p>

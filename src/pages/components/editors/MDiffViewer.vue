@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const original = ref(`import { ref } from 'vue'
 
@@ -85,19 +86,64 @@ const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', des
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDiffViewer</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      What changed between two texts: side by side or unified, changed words highlighted inside changed lines, line
-      numbers, counts, and long unchanged stretches folded. It has its own line and word diff, so it needs no editor or
-      extra dependency and renders on the server; diffLines() and diffWords() are exported too. Syntax highlighting
-      comes from your own highlighter, if you want it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDiffViewer</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        What changed between two texts: side by side or unified, changed words highlighted inside changed lines, line
+        numbers, counts, and long unchanged stretches folded. It has its own line and word diff, so it needs no editor or
+        extra dependency and renders on the server; diffLines() and diffWords() are exported too. Syntax highlighting
+        comes from your own highlighter, if you want it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A code review"
       description="A composable before and after: the folded rows open on click. Narrow, it switches to unified."
-      :code="`<MDiffViewer :original=&quot;before&quot; :modified=&quot;after&quot; original-label=&quot;useCart.js (main)&quot; modified-label=&quot;useCart.js (feature/qty)&quot; />`"
-      :script="`import { MDiffViewer } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<MDiffViewer :original=&quot;original&quot; :modified=&quot;modified&quot; original-label=&quot;useCart.js (main)&quot; modified-label=&quot;useCart.js (feature/qty)&quot; class=&quot;w-full&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MDiffViewer } from '@m3ui-vue/m3ui-vue'
+
+const original = ref(\`import { ref } from 'vue'
+
+export function useCart() {
+  const items = ref([])
+  const total = ref(0)
+
+  function add(item) {
+    items.value.push(item)
+    total.value += item.price
+  }
+
+  function remove(id) {
+    items.value = items.value.filter((i) => i.id !== id)
+  }
+
+  function clear() {
+    items.value = []
+  }
+
+  return { items, total, add, remove, clear }
+}\`)
+const modified = ref(\`import { computed, ref } from 'vue'
+
+export function useCart() {
+  const items = ref([])
+  const total = computed(() => items.value.reduce((sum, i) => sum + i.price * i.qty, 0))
+
+  function add(item, qty = 1) {
+    items.value.push({ ...item, qty })
+  }
+
+  function remove(id) {
+    items.value = items.value.filter((i) => i.id !== id)
+  }
+
+  function clear() {
+    items.value = []
+  }
+
+  return { items, total, add, remove, clear }
+}\`)`"
     >
       <MDiffViewer :original="original" :modified="modified" original-label="useCart.js (main)" modified-label="useCart.js (feature/qty)" class="w-full" />
     </ComponentDemo>
@@ -105,16 +151,59 @@ const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', des
     <ComponentDemo
       title="Syntax highlighting"
       description="Bring your own highlighter through highlight: it gets each whole text, so multi-line comments and strings stay right, and the changed words are marked over its colors. HTML from highlight.js, Prism or Shiki works as is; htmlToTokens() is exported for other uses."
-      :code="`<MDiffViewer :original=&quot;before&quot; :modified=&quot;after&quot; :highlight=&quot;highlight&quot; language=&quot;javascript&quot; />`"
-      :script="`import { MDiffViewer } from '@m3ui-vue/m3ui-vue'
-import hljs from 'highlight.js/lib/common'
+      :code="`<MDiffViewer :original=&quot;original&quot; :modified=&quot;modified&quot; :highlight=&quot;highlightJs&quot; language=&quot;javascript&quot; original-label=&quot;useCart.js (main)&quot; modified-label=&quot;useCart.js (feature/qty)&quot; class=&quot;w-full&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MDiffViewer } from '@m3ui-vue/m3ui-vue'
 
-const highlight = (code, language) => hljs.highlight(code, { language }).value
+const original = ref(\`import { ref } from 'vue'
 
-// Or Shiki, with its own theme colors:
-// const highlight = (code, lang) =>
-//   highlighter.codeToTokens(code, { lang, theme: 'github-dark' }).tokens
-//     .map((line) => line.map((t) => ({ text: t.content, style: \`color: \${t.color}\` })))`"
+export function useCart() {
+  const items = ref([])
+  const total = ref(0)
+
+  function add(item) {
+    items.value.push(item)
+    total.value += item.price
+  }
+
+  function remove(id) {
+    items.value = items.value.filter((i) => i.id !== id)
+  }
+
+  function clear() {
+    items.value = []
+  }
+
+  return { items, total, add, remove, clear }
+}\`)
+const modified = ref(\`import { computed, ref } from 'vue'
+
+export function useCart() {
+  const items = ref([])
+  const total = computed(() => items.value.reduce((sum, i) => sum + i.price * i.qty, 0))
+
+  function add(item, qty = 1) {
+    items.value.push({ ...item, qty })
+  }
+
+  function remove(id) {
+    items.value = items.value.filter((i) => i.id !== id)
+  }
+
+  function clear() {
+    items.value = []
+  }
+
+  return { items, total, add, remove, clear }
+}\`)
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+function highlightJs(code: string) {
+  return code.replace(/(\\/\\/.*$)|('[^']*'|\`[^\`]*\`)|(\\b\\d+\\b)|([A-Za-z_$][\\w$]*)(?=\\s*\\()|([A-Za-z_$][\\w$]*)|([^\\w'\`/]+|\\/)/gm,
+    (m, comment, str, num, fn, word) => {
+      const cls = comment ? 'comment' : str ? 'string' : num ? 'number' : fn && !KEYWORDS.test(fn) ? 'title function_' : (fn || word) && KEYWORDS.test(m) ? 'keyword' : ''
+      return cls ? \`<span class=&quot;hljs-\${cls}&quot;>\${esc(m)}</span>\` : esc(m)
+    })
+}`"
     >
       <MDiffViewer :original="original" :modified="modified" :highlight="highlightJs" language="javascript" original-label="useCart.js (main)" modified-label="useCart.js (feature/qty)" class="w-full" />
     </ComponentDemo>
@@ -122,7 +211,18 @@ const highlight = (code, language) => hljs.highlight(code, { language }).value
     <ComponentDemo
       title="Prose, live"
       description="Edit either version: the diff follows as you type. Unified, wrapped, without line numbers."
-      :code="`<MDiffViewer :original=&quot;v1&quot; :modified=&quot;v2&quot; mode=&quot;unified&quot; :toggle=&quot;false&quot; :line-numbers=&quot;false&quot; wrap />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;grid gap-3 md:grid-cols-2&quot;>
+    <MTextField v-model=&quot;v1&quot; label=&quot;Before&quot; multiline :rows=&quot;2&quot; />
+    <MTextField v-model=&quot;v2&quot; label=&quot;After&quot; multiline :rows=&quot;2&quot; />
+  </div>
+  <MDiffViewer :original=&quot;v1&quot; :modified=&quot;v2&quot; mode=&quot;unified&quot; :toggle=&quot;false&quot; :line-numbers=&quot;false&quot; wrap />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDiffViewer, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const v1 = ref('The quick brown fox jumps over the lazy dog.')
+const v2 = ref('The quick red fox leaps over the sleepy dog.')`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="grid gap-3 md:grid-cols-2">

@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const dnd = ref(false)
 const switchVal = ref(true)
@@ -40,21 +41,22 @@ const switchSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSwitch</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the
-      thumb across: on release it settles to the side it's closer to, or the side you flung it toward. From the
-      keyboard, Space or Enter toggles it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSwitch</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the
+        thumb across: on release it settles to the side it's closer to, or the side you flung it toward. From the
+        keyboard, Space or Enter toggles it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Switch"
       description="Toggle switches with labels."
-      :code="`<template>
-  <MSwitch v-model=&quot;val&quot; label=&quot;Notifications&quot; />
-  <MSwitch :model-value=&quot;false&quot; :disabled=&quot;true&quot; label=&quot;Disabled&quot; />
-</template>`"
-      :script="`import { MSwitch } from '@m3ui-vue/m3ui-vue'
+      :code="`<MSwitch v-model=&quot;val&quot; label=&quot;Notifications&quot; />
+<MSwitch :model-value=&quot;false&quot; :disabled=&quot;true&quot; label=&quot;Disabled&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MSwitch } from '@m3ui-vue/m3ui-vue'
 
 const val = ref(true)`"
     >
@@ -83,10 +85,11 @@ const val = ref(true)`"
     <ComponentDemo
       title="Without Icon"
       description="M3 officially has two Switch variants — with a check icon inside the thumb (the default here, for backwards compatibility) and without (actually Compose's own default — pass icon=false to match it)."
-      :code="`<template>
-  <MSwitch v-model=&quot;val&quot; :icon=&quot;false&quot; label=&quot;No icon&quot; />
-</template>`"
-      :script="`const val = ref(true)`"
+      :code="`<MSwitch v-model=&quot;val&quot; :icon=&quot;false&quot; label=&quot;No icon&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MSwitch } from '@m3ui-vue/m3ui-vue'
+
+const val = ref(true)`"
     >
       <MSwitch v-model="switchNoIconVal" :icon="false" label="No icon" />
     </ComponentDemo>
@@ -94,7 +97,7 @@ const val = ref(true)`"
     <ComponentDemo
       title="Thumb icons"
       description="Compose's thumbContent: checkedIcon and uncheckedIcon put any Material Symbol in the thumb (16dp, SwitchDefaults.IconSize). With an unchecked icon the thumb stays 24dp when off. For anything else, the #thumb slot gets { checked } and keeps the icon colors (on-primary-container on, surface-container-highest off)."
-      :code="`<template>
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
   <MSwitch v-model=&quot;wifi&quot; checked-icon=&quot;check&quot; unchecked-icon=&quot;close&quot; label=&quot;Wi-Fi&quot; />
   <MSwitch v-model=&quot;dark&quot; checked-icon=&quot;dark_mode&quot; unchecked-icon=&quot;light_mode&quot; label=&quot;Dark mode&quot; />
   <MSwitch v-model=&quot;lock&quot; label=&quot;Lock&quot;>
@@ -102,9 +105,12 @@ const val = ref(true)`"
       <MIcon :name=&quot;checked ? 'lock' : 'lock_open'&quot; :size=&quot;16&quot; filled />
     </template>
   </MSwitch>
-</template>`"
-      :script="`const wifi = ref(true)
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSwitch, MIcon } from '@m3ui-vue/m3ui-vue'
+
 const dark = ref(false)
+const wifi = ref(true)
 const lock = ref(false)`"
     >
       <div class="flex flex-wrap items-center gap-6">
@@ -122,6 +128,10 @@ const lock = ref(false)`"
       title="With description"
       description="description adds supporting text under the label, read by screen readers as the switch's description."
       :code="`<MSwitch v-model=&quot;dnd&quot; label=&quot;Do not disturb&quot; description=&quot;Silences calls and notifications&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MSwitch } from '@m3ui-vue/m3ui-vue'
+
+const dnd = ref(false)`"
     >
       <MSwitch v-model="dnd" label="Do not disturb" description="Silences calls and notifications" />
     </ComponentDemo>

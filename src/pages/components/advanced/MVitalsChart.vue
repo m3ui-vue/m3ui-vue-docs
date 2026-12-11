@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A day on the ward: readings every 4 hours, with a fever spike in the afternoon
 const start = new Date()
@@ -50,24 +51,44 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MVitalsChart</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A vitals flowsheet: one row per vital sign over a shared time axis. Each row has its normal range as a green
-      band, readings outside it in red, and the latest value with a High / Low tag. Blood pressure, or any pair reading,
-      is drawn as a bar from the lower to the upper value with a range per value. Hover (or focus it and use the
-      arrows) to move one crosshair over every row; the values beside them follow it. Plain SVG, no chart library.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MVitalsChart</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A vitals flowsheet: one row per vital sign over a shared time axis. Each row has its normal range as a green
+        band, readings outside it in red, and the latest value with a High / Low tag. Blood pressure, or any pair reading,
+        is drawn as a bar from the lower to the upper value with a range per value. Hover (or focus it and use the
+        arrows) to move one crosshair over every row; the values beside them follow it. Plain SVG, no chart library.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="24 hours on the ward"
       description="A fever in the afternoon pulls heart rate, temperature, blood pressure and breathing out of range and dips the SpO₂."
-      :code="`<MVitalsChart :series=&quot;[
-  { key: 'hr', label: 'Heart rate', unit: 'bpm', normal: [60, 100], data: [{ time, value: 78 }, …] },
-  { key: 'bp', label: 'Blood pressure', unit: 'mmHg', normal: [[90, 120], [60, 80]], data: [{ time, value: [118, 76] }, …] },
-  { key: 'spo2', label: 'SpO₂', unit: '%', normal: [95, 100], domain: [85, 100], data: […] },
-  { key: 'temp', label: 'Temperature', unit: '°C', decimals: 1, normal: [36.1, 37.2], data: […] },
-  { key: 'rr', label: 'Resp. rate', unit: '/min', normal: [12, 20], data: […] },
-]&quot; />`"
+      :code="`<MVitalsChart class=&quot;w-full&quot; :series=&quot;series&quot; />`"
+      :script="`import { MVitalsChart } from '@m3ui-vue/m3ui-vue'
+import type { VitalSeries } from '@m3ui-vue/m3ui-vue'
+
+// A day on the ward: readings every 4 hours, with a fever spike in the afternoon
+const start = new Date()
+start.setHours(start.getHours() - 24, 0, 0, 0)
+const at = (h: number) => start.getTime() + h * 3_600_000
+const hours = [0, 4, 8, 12, 16, 20, 24]
+const pick = (vals: number[]) => hours.map((h, i) => ({ time: at(h), value: vals[i]! }))
+
+const series: VitalSeries[] = [
+  { key: 'hr', label: 'Heart rate', unit: 'bpm', normal: [60, 100], data: pick([78, 74, 82, 96, 112, 104, 88]) },
+  {
+    key: 'bp',
+    label: 'Blood pressure',
+    unit: 'mmHg',
+    normal: [[90, 120], [60, 80]],
+    color: 'var(--color-tertiary)',
+    data: hours.map((h, i) => ({ time: at(h), value: [[118, 76], [122, 78], [116, 74], [128, 84], [134, 88], [124, 80], [119, 77]][i] as [number, number] })),
+  },
+  { key: 'spo2', label: 'SpO₂', unit: '%', normal: [95, 100], domain: [85, 100], data: pick([98, 97, 97, 96, 93, 95, 97]) },
+  { key: 'temp', label: 'Temperature', unit: '°C', decimals: 1, normal: [36.1, 37.2], color: 'var(--color-error)', data: pick([36.8, 36.6, 37.0, 37.9, 38.6, 38.1, 37.1]) },
+  { key: 'rr', label: 'Resp. rate', unit: '/min', normal: [12, 20], data: pick([16, 15, 16, 18, 22, 20, 17]) },
+]`"
     >
       <MVitalsChart class="w-full" :series="series" />
     </ComponentDemo>

@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
-
-const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
+import PageHeader from '@/components/PageHeader.vue'
+import GuideStep from '@/components/guide/GuideStep.vue'
+import GuideSection from '@/components/guide/GuideSection.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import GuideCommand from '@/components/guide/GuideCommand.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import RequirementsBand from '@/components/guide/integrations/RequirementsBand.vue'
 
 const installCode = `pnpm add @m3ui-vue/capacitor @m3ui-vue/m3ui-vue @capacitor/core @capacitor/app
 # optional, one per entry you use
@@ -114,84 +117,113 @@ const keyboard = useKeyboard()
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Capacitor: setup</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Make a phone app with M3UI Vue and Capacitor that behaves like a native one: edge to edge under the system bars
-      (the components keep clear of them), Android's back button closing what's open before leaving the page, the
-      bars' icons following the theme, real haptics, and the pieces apps need around that: an offline banner, the
-      share sheet, a splash that continues the native one, permission prompts and the keyboard.
-    </p>
-
-    <MCard class="mb-8 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <p class="text-body-medium text-on-surface">
-        Needs <strong>Capacitor 9</strong> and <strong>@m3ui-vue/m3ui-vue 1.16.0</strong>. The package and a
-        playground app (<code :class="code">pnpm -C playground dev</code>, or run it on a phone with
-        <code :class="code">cap run android</code>) live in
-        <a href="https://github.com/m3ui-vue/m3ui-vue-capacitor" class="text-primary underline">m3ui-vue/m3ui-vue-capacitor</a>.
-        In a browser everything does nothing, so the same build runs on the web.
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Capacitor: setup</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Make a phone app with M3UI Vue and Capacitor that behaves like a native one: edge to edge under the system bars
+        (the components keep clear of them), Android's back button closing what's open before leaving the page, the
+        bars' icons following the theme, real haptics, and the pieces apps need around that: an offline banner, the
+        share sheet, a splash that continues the native one, permission prompts and the keyboard.
       </p>
-    </MCard>
+    </PageHeader>
 
-    <h2 class="mb-4 text-headline-small font-medium">Install</h2>
-    <MCodeEditor :model-value="installCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" class="mb-10" />
+    <div class="flex flex-col gap-16">
+      <RequirementsBand
+        :needs="[{ name: 'Capacitor', version: '9' }, { name: '@m3ui-vue/m3ui-vue', version: '1.16.0' }]"
+        :repo="{ label: 'm3ui-vue/m3ui-vue-capacitor', href: 'https://github.com/m3ui-vue/m3ui-vue-capacitor' }"
+      >
+        <p class="sr-only">Needs <strong>Capacitor 9</strong> and <strong>@m3ui-vue/m3ui-vue 1.16.0</strong>.</p>
+        <p>
+          The package and a playground app (<code>pnpm -C playground dev</code>, or run it on a phone with
+          <code>cap run android</code>) live in
+          <a href="https://github.com/m3ui-vue/m3ui-vue-capacitor">m3ui-vue/m3ui-vue-capacitor</a>.
+        </p>
+        <p>In a browser everything does nothing, so the same build runs on the web.</p>
+      </RequirementsBand>
 
-    <h2 class="mb-4 text-headline-small font-medium">1. Edge to edge</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Let the page run under the status and navigation bars. The bars, rail, drawer, sheets, full-screen dialog and
-      search pad themselves by the
-      <RouterLink to="/getting-started/setup#safe-areas" class="text-primary underline">safe areas</RouterLink>, and
-      menus, lists, tooltips and centered dialogs stay inside them.
-    </p>
-    <MCodeEditor :model-value="viewportCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-3" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      Without <code :class="code">viewport-fit=cover</code> the bars take their own space, and Android paints them
-      with the native theme's window background, a fixed color that ignores the app's theme (it can't be changed from
-      the page). The package warns about it in development.
-    </p>
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Install" shape="Cookie9Sided" tone="primary" />
+        <GuideCommand :code="installCode" />
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">2. Your Vue app</h2>
-    <MCodeEditor :model-value="mainCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" class="mb-3" />
-    <PropsTable :props="options" class="mb-3" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      <code :class="code">&lt;html&gt;</code> gets <code :class="code">m3-native</code> and
-      <code :class="code">m3-android</code> / <code :class="code">m3-ios</code> for your own CSS; the package's
-      stylesheet uses them to drop the tap highlight, the overscroll glow and the long-press callout.
-    </p>
+      <div class="flex flex-col gap-4">
+        <GuideStep :n="1" title="Edge to edge">
+          <p>
+            Let the page run under the status and navigation bars. The bars, rail, drawer, sheets, full-screen dialog
+            and search pad themselves by the
+            <RouterLink to="/getting-started/setup#safe-areas">safe areas</RouterLink>, and menus, lists, tooltips and
+            centered dialogs stay inside them.
+          </p>
+          <GuideCode :code="viewportCode" language="html" label="index.html" icon="html" />
+          <GuideCallout tone="warning" icon="fullscreen_exit" title="Without viewport-fit=cover">
+            <p>
+              Without <code>viewport-fit=cover</code> the bars take their own space, and Android paints them with the
+              native theme's window background, a fixed color that ignores the app's theme (it can't be changed from
+              the page). The package warns about it in development.
+            </p>
+          </GuideCallout>
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">Offline banner and sharing</h2>
-    <MCodeEditor :model-value="networkCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" class="mb-10" />
+        <GuideStep :n="2" title="Your Vue app" last>
+          <GuideCode :code="mainCode" language="typescript" label="src/main.ts" icon="smartphone" />
+          <PropsTable :props="options" />
+          <p>
+            <code>&lt;html&gt;</code> gets <code>m3-native</code> and <code>m3-android</code> / <code>m3-ios</code> for
+            your own CSS; the package's stylesheet uses them to drop the tap highlight, the overscroll glow and the
+            long-press callout.
+          </p>
+        </GuideStep>
+      </div>
 
-    <h2 class="mb-4 text-headline-small font-medium">Splash</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      <RouterLink to="/components/feedback/msplash" class="text-primary underline">MSplash</RouterLink> takes over
-      from the native splash once it's painted and stays while the app loads its data.
-    </p>
-    <MCodeEditor :model-value="splashConfig" language="json" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-3" />
-    <MCodeEditor :model-value="splashCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-3" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      Give the native splash MSplash's background and logo: on Android, between the system's launch icon and your page,
-      Capacitor shows its own splash image (<code :class="code">res/drawable/splash</code>), and a different one
-      shows as a flash.
-    </p>
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Offline banner and sharing" overline="@m3ui-vue/capacitor/network · /share" shape="Clover4Leaf" tone="secondary" />
+        <GuideCode :code="networkCode" language="vue" label="RecipePage.vue" icon="wifi_off" />
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">Permissions</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Ask when the feature needs it, with
-      <RouterLink to="/components/feedback/mpermissionprompt" class="text-primary underline">MPermissionPrompt</RouterLink>
-      first. <code :class="code">ask()</code> answers true at once if it's granted; otherwise it explains, asks the
-      system on Continue, and, once it's denied for good (after two no's on Android, one on iOS), offers the settings.
-    </p>
-    <MCodeEditor :model-value="permissionCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="500px" class="mb-10" />
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Splash" overline="@m3ui-vue/capacitor/splash" shape="Sunny" tone="tertiary">
+          <p>
+            <RouterLink to="/components/feedback/msplash">MSplash</RouterLink> takes over from the native splash once
+            it's painted and stays while the app loads its data.
+          </p>
+        </GuideSection>
+        <GuideCode :code="splashConfig" language="json" label="capacitor.config.json" icon="data_object" />
+        <GuideCode :code="splashCode" language="vue" label="App.vue" icon="hourglass_top" />
+        <GuideCallout tone="tip" title="Match the native splash">
+          <p>
+            Give the native splash MSplash's background and logo: on Android, between the system's launch icon and
+            your page, Capacitor shows its own splash image (<code>res/drawable/splash</code>), and a different one
+            shows as a flash.
+          </p>
+        </GuideCallout>
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">Keyboard</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      With edge to edge the page shrinks above the keyboard by itself, so a composer at the bottom rides on top of it.
-      <code :class="code">useKeyboard()</code> is for what shouldn't: a navigation bar, a FAB.
-    </p>
-    <MCodeEditor :model-value="keyboardCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-10" />
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Permissions" overline="@m3ui-vue/capacitor" shape="Gem" tone="primary">
+          <p>
+            Ask when the feature needs it, with
+            <RouterLink to="/components/feedback/mpermissionprompt">MPermissionPrompt</RouterLink> first.
+            <code>ask()</code> answers true at once if it's granted; otherwise it explains, asks the system on
+            Continue, and, once it's denied for good (after two no's on Android, one on iOS), offers the settings.
+          </p>
+        </GuideSection>
+        <GuideCode :code="permissionCode" language="vue" label="ScanButton.vue" icon="photo_camera" />
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">What's in it</h2>
-    <PropsTable :props="exportsList" class="mb-4" />
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Keyboard" overline="@m3ui-vue/capacitor/keyboard" shape="Pill" tone="secondary">
+          <p>
+            With edge to edge the page shrinks above the keyboard by itself, so a composer at the bottom rides on top
+            of it. <code>useKeyboard()</code> is for what shouldn't: a navigation bar, a FAB.
+          </p>
+        </GuideSection>
+        <GuideCode :code="keyboardCode" language="vue" label="App.vue" icon="keyboard" />
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <GuideSection title="What's in it" shape="Cookie4Sided" tone="tertiary" />
+        <PropsTable :props="exportsList" />
+      </section>
+    </div>
   </div>
 </template>

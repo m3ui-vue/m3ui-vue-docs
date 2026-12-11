@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const card = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })
 const brand = ref('unknown')
@@ -67,13 +68,15 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCreditCardInput</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      Card payment fields: number, expiry, security code and optionally the cardholder's name, with a live card preview
-      that turns over while the security code is typed. The number is grouped the way its network prints it (4-6-5 for
-      American Express), the network is detected from the first digits, and every field is checked: length, Luhn
-      checksum, a future expiry and the code's length for that network.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCreditCardInput</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        Card payment fields: number, expiry, security code and optionally the cardholder's name, with a live card preview
+        that turns over while the security code is typed. The number is grouped the way its network prints it (4-6-5 for
+        American Express), the network is detected from the first digits, and every field is checked: length, Luhn
+        checksum, a future expiry and the code's length for that network.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-large text-on-surface-variant">
       It only collects and checks what is typed: it doesn't tokenize or send anything. Hand the value to your payment
       provider's SDK. The checks are also exported on their own: <code>detectCardBrand</code>, <code>luhnCheck</code>,
@@ -97,15 +100,32 @@ const card = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })`"
     <ComponentDemo
       title="Checkout form"
       description="validate() (through a template ref) shows every field's error and returns whether all are valid. errors shows messages from your server; a number ending in 0002 is &quot;declined&quot; here."
-      :code="`<MCreditCardInput ref=&quot;form&quot; v-model=&quot;card&quot; show-name variant=&quot;outlined&quot; :preview=&quot;false&quot; :errors=&quot;serverErrors&quot; />
-<MButton @click=&quot;pay&quot;>Pay $24.00</MButton>`"
-      :script="`const form = ref<InstanceType<typeof MCreditCardInput> | null>(null)
-const serverErrors = ref({})
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-4&quot;>
+  <MCreditCardInput ref=&quot;form&quot; v-model=&quot;card2&quot; show-name variant=&quot;outlined&quot; :preview=&quot;false&quot; :errors=&quot;serverErrors&quot; />
+  <MButton icon=&quot;lock&quot; @click=&quot;pay&quot;>Pay $24.00</MButton>
+  <p v-if=&quot;log&quot; class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ log }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCreditCardInput, MButton, type CreditCardValue } from '@m3ui-vue/m3ui-vue'
 
-async function pay() {
-  if (!form.value?.validate()) return
-  const res = await payments.charge(card.value)
-  if (res.declined) serverErrors.value = { number: 'Your card was declined' }
+const card = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })
+const card2 = ref<CreditCardValue>({ number: '', expiry: '', cvc: '', name: '' })
+const form = ref<InstanceType<typeof MCreditCardInput> | null>(null)
+const log = ref('')
+const serverErrors = ref<Record<string, string>>({})
+function pay() {
+  serverErrors.value = {}
+  if (!form.value?.validate()) {
+    log.value = 'validate() → false'
+    return
+  }
+  log.value = 'POST /api/payments { token: &quot;tok_…&quot; }'
+  if (card2.value.number.endsWith('0002')) {
+    setTimeout(() => {
+      serverErrors.value = { number: 'Your card was declined' }
+      log.value += ' → 402 declined'
+    }, 600)
+  }
 }`"
     >
       <div class="flex w-full max-w-sm flex-col gap-4">
@@ -118,11 +138,18 @@ async function pay() {
     <ComponentDemo
       title="Your own brand mark"
       description="The brand slot replaces the network name on the preview, e.g. with your own logos."
-      :code="`<MCreditCardInput v-model=&quot;card&quot;>
-  <template #brand=&quot;{ brand, name }&quot;>
-    <img v-if=&quot;brand !== 'unknown'&quot; :src=&quot;\`/cards/\${brand}.svg\`&quot; :alt=&quot;name&quot; class=&quot;h-8&quot; />
-  </template>
-</MCreditCardInput>`"
+      :code="`<div class=&quot;w-full max-w-sm&quot;>
+  <MCreditCardInput v-model=&quot;card&quot;>
+    <template #brand=&quot;{ brand: b, name }&quot;>
+      <span v-if=&quot;b !== 'unknown'&quot; class=&quot;rounded-full bg-on-primary px-3 py-1 text-label-large text-primary&quot;>{{ name }}</span>
+    </template>
+  </MCreditCardInput>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCreditCardInput, type CreditCardValue } from '@m3ui-vue/m3ui-vue'
+
+const brand = ref('unknown')
+const card = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })`"
     >
       <div class="w-full max-w-sm">
         <MCreditCardInput v-model="card3">

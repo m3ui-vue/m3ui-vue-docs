@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const statCardProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'Stat label text — required' },
@@ -27,20 +28,25 @@ const statLoading = ref(false)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MStatCard</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A compact metric card — title, value, optional icon, and a trend indicator, with a built-in
-      loading skeleton.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MStatCard</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A compact metric card — title, value, optional icon, and a trend indicator, with a built-in
+        loading skeleton.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Stat Cards"
       description="Display key metrics with trend indicators and icons."
       :code="`<template>
-  <MStatCard title=&quot;Revenue&quot; value=&quot;$12,450&quot; icon=&quot;payments&quot; :trend=&quot;12.5&quot; trend-label=&quot;vs last month&quot; />
-  <MStatCard title=&quot;Users&quot; value=&quot;1,234&quot; icon=&quot;group&quot; :trend=&quot;-3.2&quot; trend-label=&quot;vs last week&quot; color=&quot;secondary&quot; />
-  <MStatCard title=&quot;Errors&quot; value=&quot;23&quot; icon=&quot;error&quot; :trend=&quot;8&quot; color=&quot;error&quot; />
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3&quot;>
+    <MStatCard title=&quot;Revenue&quot; value=&quot;$12,450&quot; icon=&quot;payments&quot; :trend=&quot;12.5&quot; trend-label=&quot;vs last month&quot; />
+    <MStatCard title=&quot;Users&quot; value=&quot;1,234&quot; icon=&quot;group&quot; :trend=&quot;-3.2&quot; trend-label=&quot;vs last week&quot; color=&quot;secondary&quot; />
+    <MStatCard title=&quot;Errors&quot; value=&quot;23&quot; icon=&quot;error&quot; :trend=&quot;8&quot; color=&quot;error&quot; />
+  </div>
 </template>`"
+      :script="`import { MStatCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <MStatCard title="Revenue" value="$12,450" icon="payments" :trend="12.5" trend-label="vs last month" />
@@ -53,8 +59,19 @@ const statLoading = ref(false)
       title="Loading State"
       description="Stat card with a skeleton placeholder while data loads."
       :code="`<template>
-  <MStatCard title=&quot;Orders&quot; value=&quot;856&quot; icon=&quot;shopping_cart&quot; :loading=&quot;loading&quot; color=&quot;tertiary&quot; />
+  <div class=&quot;flex items-center gap-4&quot;>
+    <div class=&quot;w-64&quot;>
+      <MStatCard title=&quot;Orders&quot; value=&quot;856&quot; icon=&quot;shopping_cart&quot; :loading=&quot;statLoading&quot; color=&quot;tertiary&quot; />
+    </div>
+    <MButton variant=&quot;tonal&quot; @click=&quot;statLoading = !statLoading&quot;>
+      {{ statLoading ? 'Show' : 'Toggle Loading' }}
+    </MButton>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MStatCard, MButton } from '@m3ui-vue/m3ui-vue'
+
+const statLoading = ref(false)`"
     >
       <div class="flex items-center gap-4">
         <div class="w-64">
@@ -70,12 +87,15 @@ const statLoading = ref(false)
       title="Footer Slot"
       description="Use the #footer slot to append extra content next to the trend row — a link, a secondary metric, anything."
       :code="`<template>
-  <MStatCard title=&quot;Signups&quot; value=&quot;312&quot; icon=&quot;person_add&quot; :trend=&quot;5.4&quot;>
-    <template #footer>
-      <a href=&quot;#&quot; class=&quot;text-label-medium text-primary underline&quot;>View report</a>
-    </template>
-  </MStatCard>
+  <div class=&quot;w-64&quot;>
+    <MStatCard title=&quot;Signups&quot; value=&quot;312&quot; icon=&quot;person_add&quot; :trend=&quot;5.4&quot;>
+      <template #footer>
+        <a href=&quot;#&quot; class=&quot;text-label-medium text-primary underline&quot; @click.prevent>View report</a>
+      </template>
+    </MStatCard>
+  </div>
 </template>`"
+      :script="`import { MStatCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-64">
         <MStatCard title="Signups" value="312" icon="person_add" :trend="5.4">

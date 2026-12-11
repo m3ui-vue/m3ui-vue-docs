@@ -8,6 +8,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const items: ReceiptItem[] = [
   { name: 'Flat white', quantity: 2, price: 3.8 },
@@ -49,37 +50,54 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MReceipt</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A sales receipt in the look of a thermal printer ticket, 58 or 80 mm wide: lines with quantities, subtotal,
-      discounts and taxes, total, payments and change. All the math runs in cents, so <code>3 × 0.10</code> is
-      <code>0.30</code>, not <code>0.30000000000000004</code>. The exposed <code>print()</code> prints only the receipt,
-      sized to the paper, and <code>totals</code> gives the computed amounts.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MReceipt</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A sales receipt in the look of a thermal printer ticket, 58 or 80 mm wide: lines with quantities, subtotal,
+        discounts and taxes, total, payments and change. All the math runs in cents, so <code>3 × 0.10</code> is
+        <code>0.30</code>, not <code>0.30000000000000004</code>. The exposed <code>print()</code> prints only the receipt,
+        sized to the paper, and <code>totals</code> gives the computed amounts.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Café receipt"
       description="A percent discount, a tip, VAT already included in the prices, and cash with change. Print opens the browser's print dialog with just the ticket."
-      :code="`<MReceipt
-  ref=&quot;receipt&quot;
-  :items=&quot;items&quot;
-  :adjustments=&quot;[
-    { label: 'Loyalty card', percent: -10 },
-    { label: 'VAT incl.', percent: 21, included: true },
-    { label: 'Tip', amount: 3 },
-  ]&quot;
-  :payments=&quot;[{ method: 'Cash', amount: 40 }]&quot;
-  currency=&quot;EUR&quot;
-  number=&quot;A-0042&quot;
-  :date=&quot;new Date()&quot;
-  footer=&quot;Thanks for coming!&quot;
->
-  <template #header>
-    <div class=&quot;text-title-large font-bold&quot;>CAFÉ SOL</div>
-    <div class=&quot;text-body-small&quot;>Calle Mayor 12 · Madrid</div>
-  </template>
-</MReceipt>
-<MButton icon=&quot;print&quot; @click=&quot;receipt.print()&quot;>Print</MButton>`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MReceipt
+    ref=&quot;receipt&quot;
+    :items=&quot;items&quot;
+    :adjustments=&quot;adjustments&quot;
+    :payments=&quot;[{ method: 'Cash', amount: 40 }]&quot;
+    currency=&quot;EUR&quot;
+    number=&quot;A-0042&quot;
+    :date=&quot;new Date()&quot;
+    footer=&quot;Thanks for coming!&quot;
+  >
+    <template #header>
+      <MIcon name=&quot;local_cafe&quot; :size=&quot;32&quot; />
+      <div class=&quot;text-title-large font-bold&quot;>CAFÉ SOL</div>
+      <div class=&quot;text-body-small&quot;>Calle Mayor 12 · Madrid</div>
+    </template>
+  </MReceipt>
+  <MButton icon=&quot;print&quot; variant=&quot;tonal&quot; @click=&quot;receipt?.print()&quot;>Print</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MReceipt, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+import type { ReceiptItem, ReceiptAdjustment } from '@m3ui-vue/m3ui-vue'
+
+const items: ReceiptItem[] = [
+  { name: 'Flat white', quantity: 2, price: 3.8 },
+  { name: 'Almond croissant', price: 4.25, note: 'Warmed' },
+  { name: 'Avocado toast', price: 9.5 },
+  { name: 'Orange juice', quantity: 3, price: 2.9 },
+]
+const adjustments: ReceiptAdjustment[] = [
+  { label: 'Loyalty card', percent: -10 },
+  { label: 'VAT incl.', percent: 21, included: true },
+  { label: 'Tip', amount: 3 },
+]
+const receipt = ref<InstanceType<typeof MReceipt> | null>(null)`"
     >
       <div class="flex w-full flex-col items-center gap-4">
         <MReceipt
@@ -105,9 +123,26 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="58 mm, straight edges, card payment"
       description="paper=&quot;58mm&quot; is the narrow roll of small card terminals. A payment equal to the total shows no change."
-      :code="`<MReceipt :items=&quot;items&quot; paper=&quot;58mm&quot; edge=&quot;straight&quot; currency=&quot;USD&quot; :payments=&quot;[{ method: 'Visa •••• 4242', amount: 47.89 }]&quot;>
-  <template #footer>Returns within 30 days with this receipt</template>
-</MReceipt>`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+  <MReceipt
+    :items=&quot;shop&quot;
+    paper=&quot;58mm&quot;
+    edge=&quot;straight&quot;
+    currency=&quot;USD&quot;
+    :payments=&quot;[{ method: 'Visa •••• 4242', amount: 47.89 }]&quot;
+  >
+    <template #header><div class=&quot;text-title-medium font-bold&quot;>GADGET CORNER</div></template>
+    <template #footer>Returns within 30 days with this receipt</template>
+  </MReceipt>
+</div>`"
+      :script="`import { MReceipt } from '@m3ui-vue/m3ui-vue'
+import type { ReceiptItem } from '@m3ui-vue/m3ui-vue'
+
+const shop: ReceiptItem[] = [
+  { name: 'USB-C cable 2 m', price: 12.99 },
+  { name: 'Phone case', price: 19.9, note: 'SKU 4471-BLK' },
+  { name: 'Screen protector', quantity: 2, price: 7.5 },
+]`"
     >
       <div class="flex w-full justify-center">
         <MReceipt

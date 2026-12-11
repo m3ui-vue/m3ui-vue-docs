@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MAvatar, MChip, MIcon, MIconButton, MSegmentedButton, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
+import { MAvatar, MChip, MIconButton, MSegmentedButton, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
 import { MTitleBar } from '@m3ui-vue/electron'
 import '@m3ui-vue/electron/styles'
 import ComponentDemo from '@/components/ComponentDemo.vue'
@@ -8,6 +8,10 @@ import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import DesktopOnlyNote from '@/components/guide/integrations/DesktopOnlyNote.vue'
+import GuideBento from '@/components/guide/GuideBento.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
@@ -144,23 +148,25 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTitleBar</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      The window's title bar for an Electron app, in M3: it drags the window, maximizes on double-click and holds your
-      icon, menus, title and content next to the window's buttons. With native controls the system draws those
-      buttons and the bar recolors them on every theme and palette change; with custom controls it draws M3 buttons or
-      traffic lights itself (the mode is chosen in the main process, see
-      <RouterLink to="/integrations/electron" class="text-primary underline">Setup</RouterLink>).
-    </p>
-    <p class="mb-8 text-body-medium text-on-surface-variant">
-      Outside Electron it renders as a plain bar without window buttons, which is what the demos below show: the same
-      app also runs in a browser. Buttons, links and inputs inside it stay clickable; add
-      <code :class="code">data-no-drag</code> to anything else that should be.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTitleBar</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        The window's title bar for an Electron app, in M3: it drags the window, maximizes on double-click and holds your
+        icon, menus, title and content next to the window's buttons. With native controls the system draws those
+        buttons and the bar recolors them on every theme and palette change; with custom controls it draws M3 buttons or
+        traffic lights itself (the mode is chosen in the main process, see
+        <RouterLink to="/integrations/electron" class="text-primary underline">Setup</RouterLink>).
+      </p>
+      <p class="mb-8 text-body-medium text-on-surface-variant">
+        Outside Electron it renders as a plain bar without window buttons, which is what the demos below show: the same
+        app also runs in a browser. Buttons, links and inputs inside it stay clickable; add
+        <code :class="code">data-no-drag</code> to anything else that should be.
+      </p>
+    </PageHeader>
 
     <ComponentDemo title="Icon, Title and Color" description="An image or a Material Symbol as the icon; the bar takes any M3 role or CSS color." :code="basicCode">
       <div class="flex w-full flex-col gap-4">
-        <div class="overflow-hidden rounded-xl border border-outline-variant">
+        <div class="overflow-hidden rounded-[1.25rem] border border-outline-variant">
           <MTitleBar title="Notes" icon="/favicon-48.png" :color="color" :title-align="align" />
           <div class="h-20 bg-surface" />
         </div>
@@ -177,7 +183,7 @@ const slots: SlotDef[] = [
       :code="menusCode"
     >
       <div class="flex w-full flex-col gap-4">
-        <div class="overflow-hidden rounded-xl border border-outline-variant">
+        <div class="overflow-hidden rounded-[1.25rem] border border-outline-variant">
           <MTitleBar
             title="Notes"
             icon="edit_note"
@@ -200,22 +206,30 @@ const slots: SlotDef[] = [
       </div>
     </ComponentDemo>
 
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Shortcut texts are only hints: bind the keys yourself (a <code :class="code">keydown</code> listener, or
-      Electron's <code :class="code">Menu</code> accelerators). Each menu and item is documented on
-      <RouterLink to="/components/navigation/mmenubar" class="text-primary underline">MMenuBar</RouterLink>.
-    </p>
-    <p class="mb-8 text-body-medium text-on-surface-variant">
-      <strong>On macOS with native controls</strong> the menus go to the menu bar at the top of the screen, like
-      every Mac app's: the app menu (About, Hide, Quit) comes first, then a standard Edit menu (it's what makes ⌘C/⌘V
-      work in the page) unless yours is called Edit, then yours. The same <code :class="code">onSelect</code> and
-      <code :class="code">menu-select</code> run, and there the shortcuts are bound by the menu: don't bind those keys
-      yourself too. Native menus have no icons, and <code :class="code">selected</code> shows as a check. On Windows and
-      Linux the native mode has no system title bar to hold a menu, so they stay in the bar.
-    </p>
+    <div class="mb-14">
+      <GuideBento>
+        <GuideCallout tone="neutral" icon="keyboard" title="Shortcuts">
+          <p>
+          Shortcut texts are only hints: bind the keys yourself (a <code>keydown</code> listener, or
+          Electron's <code>Menu</code> accelerators). Each menu and item is documented on
+          <RouterLink to="/components/navigation/mmenubar">MMenuBar</RouterLink>.
+          </p>
+        </GuideCallout>
+        <GuideCallout tone="info" icon="menu" title="Native menus">
+          <p>
+          <strong>On macOS with native controls</strong> the menus go to the menu bar at the top of the screen, like
+          every Mac app's: the app menu (About, Hide, Quit) comes first, then a standard Edit menu (it's what makes ⌘C/⌘V
+          work in the page) unless yours is called Edit, then yours. The same <code>onSelect</code> and
+          <code>menu-select</code> run, and there the shortcuts are bound by the menu: don't bind those keys
+          yourself too. Native menus have no icons, and <code>selected</code> shows as a check. On Windows and
+          Linux the native mode has no system title bar to hold a menu, so they stay in the bar.
+          </p>
+        </GuideCallout>
+      </GuideBento>
+    </div>
 
     <ComponentDemo title="Your Own Content" description="#start goes after the icon and menus, #end before the window buttons. The centered title stays centered on the window." :code="slotsCode">
-      <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
+      <div class="w-full overflow-hidden rounded-[1.25rem] border border-outline-variant">
         <MTitleBar title="Inbox" title-align="center" icon="mail" color="surface-container">
           <template #start>
             <MIconButton icon="arrow_back" size="xs" label="Back" />
@@ -230,15 +244,12 @@ const slots: SlotDef[] = [
     </ComponentDemo>
 
     <ComponentDemo title="Custom Controls" description="Only in a frameless window (controls: 'custom'): which buttons, which side, M3 or traffic lights, or your own." :code="controlsCode">
-      <div class="flex w-full items-start gap-3 rounded-xl bg-surface-container p-4">
-        <MIcon name="desktop_windows" :size="22" class="mt-0.5 shrink-0 text-primary" />
-        <p class="text-body-medium">
+      <DesktopOnlyNote>
           Window buttons appear only inside Electron. Run the playground with
-          <code :class="code">pnpm dev:custom</code> from
-          <a href="https://github.com/m3ui-vue/m3ui-vue-electron" class="text-primary underline">m3ui-vue-electron</a>
+          <code>pnpm dev:custom</code> from
+          <a href="https://github.com/m3ui-vue/m3ui-vue-electron">m3ui-vue-electron</a>
           to try every option.
-        </p>
-      </div>
+      </DesktopOnlyNote>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

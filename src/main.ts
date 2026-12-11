@@ -19,5 +19,6 @@ app.use(router)
 setPdfWorker(pdfWorker)
 // maplibre-gl 6 runs its worker from its own file, which a bundler has to be told about (MMap)
 setMapWorker(mapWorker)
-app.use(createM3UI({ locale: siteLocale, themeColor: 'surface' }))
+// 2.0.0 is the Expressive release: the site wears Compose's expressive color scheme and the bouncier motion scheme
+app.use(createM3UI({ locale: siteLocale, themeColor: 'surface', colorScheme: 'expressive', motionScheme: 'expressive' }))
 app.mount('#app')

@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const maxHeight = ref(300)
 
@@ -28,19 +29,40 @@ const columnProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAppBarColumn</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      <RouterLink to="/components/navigation/mappbarrow" class="text-primary underline">MAppBarRow</RouterLink> stacked
-      top to bottom (M3 Expressive <code>AppBarColumn</code>), for a vertical toolbar: what doesn't fit the height goes
-      into a ⋯ menu. Same items, slots and events as MAppBarRow.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAppBarColumn</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        <RouterLink to="/components/navigation/mappbarrow" class="text-primary underline">MAppBarRow</RouterLink> stacked
+        top to bottom (M3 Expressive <code>AppBarColumn</code>), for a vertical toolbar: what doesn't fit the height goes
+        into a ⋯ menu. Same items, slots and events as MAppBarRow.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Vertical floating toolbar"
       description="A vertical floating toolbar sizes to its content, so give the column a max-height: lower it and the last tools move into the ⋯ menu."
-      :code="`<MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot;>
-  <MAppBarColumn :items=&quot;tools&quot; style=&quot;max-height: 260px&quot; />
-</MToolbar>`"
+      :code="`<div class=&quot;flex w-full items-start gap-8&quot;>
+  <MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot;>
+    <MAppBarColumn :items=&quot;tools&quot; :style=&quot;{ maxHeight: \`\${maxHeight}px\` }&quot; />
+  </MToolbar>
+  <div class=&quot;flex-1&quot;>
+    <p class=&quot;mb-2 text-label-large&quot;>Max height: {{ maxHeight }}px</p>
+    <MSlider v-model=&quot;maxHeight&quot; :min=&quot;96&quot; :max=&quot;320&quot; :step=&quot;8&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToolbar, MAppBarColumn, MSlider, type AppBarRowItem } from '@m3ui-vue/m3ui-vue'
+
+const maxHeight = ref(300)
+const tools: AppBarRowItem[] = [
+  { icon: 'edit', label: 'Draw' },
+  { icon: 'ink_eraser', label: 'Erase' },
+  { icon: 'shapes', label: 'Shapes' },
+  { icon: 'text_fields', label: 'Text' },
+  { icon: 'image', label: 'Image' },
+  { icon: 'undo', label: 'Undo' },
+  { icon: 'redo', label: 'Redo' },
+]`"
     >
       <div class="flex w-full items-start gap-8">
         <MToolbar variant="floating" orientation="vertical">

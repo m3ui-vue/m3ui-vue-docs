@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
 </script>
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRelative</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Wrapper that sets <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">position: relative</code> on a container.
-      Use it as the positioning parent for MAbsolute children.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRelative</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Wrapper that sets <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">position: relative</code> on a container.
+        Use it as the positioning parent for MAbsolute children.
+      </p>
+    </PageHeader>
 
     <MCard class="mb-8 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">No Props</p>

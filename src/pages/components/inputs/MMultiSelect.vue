@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string[]>(['apple'])
 const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
@@ -105,22 +106,41 @@ const keys: [string, string][] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMultiSelect</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Select multiple values with removable chips and an optional in-dropdown search.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMultiSelect</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Select multiple values with removable chips and an optional in-dropdown search.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Multi Select"
       description="Select multiple values with chips and search."
-      :code="`<template>
-  <MMultiSelect
-    v-model=&quot;values&quot;
-    :options=&quot;frameworks&quot;
-    label=&quot;Frameworks&quot;
-    :searchable=&quot;true&quot;
-  />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;values&quot; :options=&quot;frameworks&quot; label=&quot;Frameworks&quot; leading-icon=&quot;code&quot; />
+  <MMultiSelect v-model=&quot;values&quot; :options=&quot;frameworks&quot; label=&quot;Outlined&quot; variant=&quot;outlined&quot; leading-icon=&quot;code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const values = ref<unknown[]>([])
+const frameworks = [
+  { label: 'Vue', value: 'vue' },
+  { label: 'React', value: 'react' },
+  { label: 'Svelte', value: 'svelte' },
+  { label: 'Angular', value: 'angular' },
+  { label: 'Solid', value: 'solid' },
+  { label: 'Qwik', value: 'qwik' },
+  { label: 'Preact', value: 'preact' },
+  { label: 'Lit', value: 'lit' },
+  { label: 'Ember', value: 'ember' },
+  { label: 'Alpine.js', value: 'alpinejs' },
+  { label: 'Astro', value: 'astro' },
+  { label: 'Nuxt', value: 'nuxt' },
+  { label: 'Next.js', value: 'nextjs' },
+  { label: 'SvelteKit', value: 'sveltekit' },
+  { label: 'Remix', value: 'remix' },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Frameworks" leading-icon="code" />
@@ -131,8 +151,15 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MMultiSelect v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MMultiSelect v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; tonal />
+  <MMultiSelect v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<string[]>(['apple'])
+const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
@@ -143,17 +170,22 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Object Values"
       description="Values can be any type — objects, booleans, etc. Useful for permissions, roles, or complex data."
-      :code="`<MMultiSelect
-  v-model=&quot;selected&quot;
-  :options=&quot;[
-    { label: 'Read', value: { id: 1, scope: 'read' } },
-    { label: 'Write', value: { id: 2, scope: 'write' } },
-    { label: 'Delete', value: { id: 3, scope: 'delete' } },
-    { label: 'Admin', value: { id: 4, scope: 'admin' } },
-  ]&quot;
-  label=&quot;Permissions&quot;
-  variant=&quot;outlined&quot;
-/>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;selected&quot; :options=&quot;multiObjectOptions&quot; label=&quot;Permissions&quot; variant=&quot;outlined&quot; leading-icon=&quot;shield&quot; />
+  <div v-if=&quot;selected.length&quot; class=&quot;flex items-start text-body-medium text-on-surface-variant&quot;>
+    <code class=&quot;rounded bg-surface-container-high px-2 py-1 text-primary text-body-small&quot;>{{ JSON.stringify(selected, null, 2) }}</code>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const selected = ref<unknown[]>([])
+const multiObjectOptions = [
+  { label: 'Read', value: { id: 1, scope: 'read' } },
+  { label: 'Write', value: { id: 2, scope: 'write' } },
+  { label: 'Delete', value: { id: 3, scope: 'delete' } },
+  { label: 'Admin', value: { id: 4, scope: 'admin' } },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiObjectVal" :options="multiObjectOptions" label="Permissions" variant="outlined" leading-icon="shield" />
@@ -166,10 +198,32 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Clearable & Required"
       description="clearable resets all selections at once; required adds an asterisk to the label."
-      :code="`<MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Frameworks&quot; :clearable=&quot;true&quot; />`"
-      :script="`import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Filled&quot; :clearable=&quot;true&quot; leading-icon=&quot;code&quot; />
+  <MMultiSelect v-model=&quot;multiRequired&quot; :options=&quot;options&quot; label=&quot;Required&quot; :required=&quot;true&quot; variant=&quot;outlined&quot; leading-icon=&quot;code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
 
-const val = ref(['vue', 'svelte'])`"
+const options = [
+  { label: 'Vue', value: 'vue' },
+  { label: 'React', value: 'react' },
+  { label: 'Svelte', value: 'svelte' },
+  { label: 'Angular', value: 'angular' },
+  { label: 'Solid', value: 'solid' },
+  { label: 'Qwik', value: 'qwik' },
+  { label: 'Preact', value: 'preact' },
+  { label: 'Lit', value: 'lit' },
+  { label: 'Ember', value: 'ember' },
+  { label: 'Alpine.js', value: 'alpinejs' },
+  { label: 'Astro', value: 'astro' },
+  { label: 'Nuxt', value: 'nuxt' },
+  { label: 'Next.js', value: 'nextjs' },
+  { label: 'SvelteKit', value: 'sveltekit' },
+  { label: 'Remix', value: 'remix' },
+]
+const val = ref<unknown[]>(['vue', 'svelte'])
+const multiRequired = ref<unknown[]>([])`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiClearable" :options="multiOptions" label="Filled" :clearable="true" leading-icon="code" />
@@ -180,13 +234,31 @@ const val = ref(['vue', 'svelte'])`"
     <ComponentDemo
       title="Hide Selected"
       description="Already-picked options disappear from the dropdown."
-      :code="`<MMultiSelect
-  v-model=&quot;val&quot;
-  :options=&quot;options&quot;
-  label=&quot;Frameworks&quot;
-  :hide-selected=&quot;true&quot;
-  :clearable=&quot;true&quot;
-/>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Frameworks&quot; leading-icon=&quot;code&quot; :hide-selected=&quot;true&quot; :clearable=&quot;true&quot; />
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Outlined&quot; leading-icon=&quot;code&quot; variant=&quot;outlined&quot; :hide-selected=&quot;true&quot; :clearable=&quot;true&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const options = [
+  { label: 'Vue', value: 'vue' },
+  { label: 'React', value: 'react' },
+  { label: 'Svelte', value: 'svelte' },
+  { label: 'Angular', value: 'angular' },
+  { label: 'Solid', value: 'solid' },
+  { label: 'Qwik', value: 'qwik' },
+  { label: 'Preact', value: 'preact' },
+  { label: 'Lit', value: 'lit' },
+  { label: 'Ember', value: 'ember' },
+  { label: 'Alpine.js', value: 'alpinejs' },
+  { label: 'Astro', value: 'astro' },
+  { label: 'Nuxt', value: 'nuxt' },
+  { label: 'Next.js', value: 'nextjs' },
+  { label: 'SvelteKit', value: 'sveltekit' },
+  { label: 'Remix', value: 'remix' },
+]
+const val = ref<unknown[]>([])`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiHideVal" :options="multiOptions" label="Frameworks" leading-icon="code" :hide-selected="true" :clearable="true" />
@@ -197,7 +269,31 @@ const val = ref(['vue', 'svelte'])`"
     <ComponentDemo
       title="Modal mode"
       description="Opens the options in a dialog instead of a dropdown."
-      :code='`<MMultiSelect v-model="val" :options="options" label="Frameworks" mode="modal" />`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Filled&quot; mode=&quot;modal&quot; leading-icon=&quot;code&quot; />
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Outlined&quot; mode=&quot;modal&quot; variant=&quot;outlined&quot; leading-icon=&quot;code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<unknown[]>([])
+const options = [
+  { label: 'Vue', value: 'vue' },
+  { label: 'React', value: 'react' },
+  { label: 'Svelte', value: 'svelte' },
+  { label: 'Angular', value: 'angular' },
+  { label: 'Solid', value: 'solid' },
+  { label: 'Qwik', value: 'qwik' },
+  { label: 'Preact', value: 'preact' },
+  { label: 'Lit', value: 'lit' },
+  { label: 'Ember', value: 'ember' },
+  { label: 'Alpine.js', value: 'alpinejs' },
+  { label: 'Astro', value: 'astro' },
+  { label: 'Nuxt', value: 'nuxt' },
+  { label: 'Next.js', value: 'nextjs' },
+  { label: 'SvelteKit', value: 'sveltekit' },
+  { label: 'Remix', value: 'remix' },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Modal Filled" mode="modal" leading-icon="code" />

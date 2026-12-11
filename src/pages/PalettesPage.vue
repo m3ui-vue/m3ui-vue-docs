@@ -1,21 +1,39 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import {
-  MCard,
+  MChip,
   MColorPicker,
   generateScheme,
   schemeToCss,
   MButton,
+  MFab,
   MIcon,
+  MIconButton,
+  MScheme,
   MSegmentedButton,
+  MShape,
+  MSwitch,
+  shouldReduceMotion,
   useColorPalette,
   useTheme,
 } from '@m3ui-vue/m3ui-vue'
-import type { SegmentedOption, SchemeVariant } from '@m3ui-vue/m3ui-vue'
+import type { SegmentedOption, SchemeVariant, ShapeName } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import palettesCss from '@m3ui-vue/m3ui-vue/palettes?raw'
+import StylesHero from '@/components/guide/styles/StylesHero.vue'
+import StyleSection from '@/components/guide/styles/StyleSection.vue'
+import StyleStep from '@/components/guide/styles/StyleStep.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import SchemePoster from '@/components/guide/styles/SchemePoster.vue'
+import StylesNext from '@/components/guide/styles/StylesNext.vue'
 
 const { palette, palettes, set, seed, setSeed, contrast, activeContrast, setContrast } = useColorPalette()
+
+// The hero's poster names the palette in use
+const activeLabel = computed(() =>
+  palette.value === 'seed' ? 'Your seed color' : palettes.find((p) => p.id === palette.value)?.label ?? palette.value,
+)
 
 // ── Contrast levels ──────────────────────────────────────────────────────────
 const contrastLevelOptions: SegmentedOption[] = [
@@ -107,6 +125,13 @@ setSeed('#0b57d0')                       // generate and switch to it
 setSeed('#0b57d0', { variant: 'vibrant', contrast: 0.5 })
 set('teal')                              // a named palette again (the last choice wins)`
 const { theme } = useTheme()
+// Dark mode's mark: a sun, a moon-round circle, or half of each for "system"
+const themeShape = computed<ShapeName>(() => (theme.value === 'light' ? 'VerySunny' : theme.value === 'dark' ? 'Circle' : 'SemiCircle'))
+const demoSwitch = ref(true)
+
+function jump(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: shouldReduceMotion() ? 'auto' : 'smooth', block: 'start' })
+}
 
 // ── Built-in palette CSS copy ────────────────────────────────────────────────
 
@@ -292,404 +317,437 @@ const allTokens = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Color Palettes</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      M3UI ships with 40 pre-built color palettes (including a dedicated pure black-and-white Monochrome and 11 muted neutrals), each with light and dark variants.
-      Click any palette below to apply it — the entire page updates instantly.
-    </p>
+    <StylesHero>
+      <h1 class="mb-2 text-headline-large font-medium">Color Palettes</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        M3UI ships with 40 pre-built color palettes (including a dedicated pure black-and-white Monochrome and 11 muted neutrals), each with light and dark variants.
+        Click any palette below to apply it — the entire page updates instantly.
+      </p>
+      <template #actions>
+        <MButton icon="palette" @click="jump('available-palettes')">Browse palettes</MButton>
+        <MButton variant="outlined" icon="colorize" @click="jump('seed')">Use your own color</MButton>
+      </template>
+      <template #art>
+        <SchemePoster :title="activeLabel" :caption="theme === 'system' ? 'System' : theme === 'dark' ? 'Dark' : 'Light'" class="mx-auto w-full max-w-80" />
+      </template>
+    </StylesHero>
 
-    <!-- Palette grid -->
-    <h2 class="mb-4 text-headline-small font-medium">Available Palettes</h2>
-    <div class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
-      <div
-        v-for="p in palettes"
-        :key="p.id"
-        class="group relative rounded-xl border-2 transition-all hover:shadow-elevation-1"
-        :class="p.id === palette
-          ? 'border-primary bg-primary-container/30'
-          : 'border-outline-variant bg-surface-container'"
-      >
-        <button
-          type="button"
-          class="flex w-full cursor-pointer items-center gap-3 p-3 text-start"
-          @click="set(p.id)"
+    <!-- Palette grid: every tile paints itself with its own palette (MScheme) -->
+    <StyleSection id="available-palettes" toc="Available Palettes" n="01" overline="40 palettes, light and dark" shape="Flower" tone="primary">
+      <h2 class="mb-4 text-headline-small font-medium">Available Palettes</h2>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
+        <div
+          v-for="p in palettes"
+          :key="p.id"
+          class="palette-tile relative min-w-0 rounded-[1.75rem] p-1 transition-[background-color] duration-(--duration-short-4)"
+          :class="p.id === palette ? 'bg-primary' : 'bg-transparent'"
         >
-          <span
-            class="h-8 w-8 shrink-0 rounded-full shadow-sm"
-            :class="p.id === 'monochrome' ? 'bg-black dark:bg-white' : ''"
-            :style="p.id === 'monochrome' ? {} : { backgroundColor: p.seed }"
-          />
-          <div>
-            <span class="text-label-large font-medium">{{ p.label }}</span>
-            <span class="block text-label-small text-on-surface-variant">{{ p.id }}</span>
-          </div>
-        </button>
-        <!-- Copy CSS button -->
-        <button
-          type="button"
-          class="absolute end-2 top-2 flex items-center gap-1 rounded-lg bg-surface-container-high px-1.5 py-1 text-label-small text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100 hover:text-primary"
-          :title="`Copy CSS for ${p.label}`"
-          @click.stop="copyPaletteCSS(p.id)"
-        >
-          <MIcon :name="copiedPalette === p.id ? 'check' : 'content_copy'" :size="14" />
-          <span>{{ copiedPalette === p.id ? 'Copied' : 'CSS' }}</span>
-        </button>
+          <MScheme
+            as="button"
+            :palette="p.id"
+            type="button"
+            v-state-layer
+            class="relative flex w-full cursor-pointer flex-col gap-2 overflow-hidden rounded-[1.5rem] bg-surface-container p-2 text-start focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            :aria-pressed="p.id === palette"
+            @click="set(p.id)"
+          >
+            <span class="relative block aspect-[5/3] overflow-hidden rounded-[1.125rem] bg-primary-container" aria-hidden="true">
+              <span class="absolute -bottom-[30%] -start-[10%] aspect-square w-[62%] rounded-full bg-primary" />
+              <span class="absolute end-[10%] top-[14%] aspect-square w-[30%] rounded-[30%] bg-secondary" />
+              <span class="absolute bottom-[12%] end-[34%] aspect-square w-[17%] rounded-full bg-tertiary" />
+              <MIcon v-if="p.id === palette" name="check" :size="20" class="absolute start-2.5 top-2 text-on-primary-container" />
+            </span>
+            <span class="flex min-w-0 flex-col px-1.5 pb-1 pe-9">
+              <span class="truncate text-label-large font-medium">{{ p.label }}</span>
+              <span class="truncate font-mono text-label-small text-on-surface-variant">{{ p.id }}</span>
+            </span>
+          </MScheme>
+          <!-- Copy CSS: outside the tile's button, so it isn't a control inside a control -->
+          <span class="absolute bottom-2.5 end-2.5">
+            <MIconButton
+              :icon="copiedPalette === p.id ? 'check' : 'content_copy'"
+              :label="copiedPalette === p.id ? `Copied the CSS for ${p.label}` : `Copy CSS for ${p.label}`"
+              size="xs"
+              @click="copyPaletteCSS(p.id)"
+            />
+          </span>
+        </div>
       </div>
-    </div>
+    </StyleSection>
 
     <!-- Contrast -->
-    <h2 id="contrast" class="mb-2 text-headline-small font-medium">Contrast</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Material 3's contrast levels, as on Android's accessibility settings: medium and high push text, icons and
-      outlines further from their backgrounds, and turn containers into stronger mid-tone fills. Every palette has
-      them in light and dark, generated from the palette's own colors with Google's algorithm, so the hues stay the
-      same. <code>system</code> follows the device's "increase contrast" setting. A seed palette is regenerated at
-      the chosen level.
-    </p>
-    <MSegmentedButton v-model="contrastModel" :options="contrastLevelOptions" class="mb-4" />
-    <MCard variant="outlined" class="mb-4 p-5">
-      <p class="mb-1 text-title-medium text-on-surface">Weekend in Lisbon</p>
-      <p class="mb-4 text-body-medium text-on-surface-variant">Contrast in use: {{ activeContrast }}. Notice the secondary text, the outline and the containers.</p>
-      <div class="mb-4 flex flex-wrap gap-2">
-        <span class="rounded-md bg-primary-container px-3 py-1.5 text-label-large text-on-primary-container">Primary container</span>
-        <span class="rounded-md bg-secondary-container px-3 py-1.5 text-label-large text-on-secondary-container">Secondary container</span>
-        <span class="rounded-md bg-tertiary-container px-3 py-1.5 text-label-large text-on-tertiary-container">Tertiary container</span>
+    <StyleSection id="contrast" toc="Contrast" n="02" overline="Accessibility" shape="Sunny" tone="secondary">
+      <h2 class="mb-2 text-headline-small font-medium">Contrast</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Material 3's contrast levels, as on Android's accessibility settings: medium and high push text, icons and
+        outlines further from their backgrounds, and turn containers into stronger mid-tone fills. Every palette has
+        them in light and dark, generated from the palette's own colors with Google's algorithm, so the hues stay the
+        same. <code>system</code> follows the device's "increase contrast" setting. A seed palette is regenerated at
+        the chosen level.
+      </p>
+      <div class="rounded-[2.5rem] bg-secondary-container p-2 text-on-secondary-container sm:p-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4">
+          <span class="flex items-center gap-2 text-title-medium font-medium">
+            <MIcon name="contrast" />
+            Contrast level
+          </span>
+          <div class="max-w-full overflow-x-auto">
+            <MSegmentedButton v-model="contrastModel" :options="contrastLevelOptions" />
+          </div>
+        </div>
+        <div class="rounded-[2rem] bg-surface p-5 text-on-surface sm:p-7">
+          <span class="mb-1 block text-headline-small font-medium">Weekend in Lisbon</span>
+          <p class="mb-5 text-body-large text-on-surface-variant">Contrast in use: {{ activeContrast }}. Notice the secondary text, the outline and the containers.</p>
+          <div class="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <span class="rounded-[1.25rem] bg-primary-container px-4 py-4 text-label-large text-on-primary-container">Primary container</span>
+            <span class="rounded-[1.25rem] bg-secondary-container px-4 py-4 text-label-large text-on-secondary-container">Secondary container</span>
+            <span class="rounded-[1.25rem] bg-tertiary-container px-4 py-4 text-label-large text-on-tertiary-container">Tertiary container</span>
+          </div>
+          <div class="flex flex-wrap gap-2 border-t border-outline-variant pt-5">
+            <MButton>Book</MButton>
+            <MButton variant="tonal">Save</MButton>
+            <MButton variant="outlined">Share</MButton>
+            <MButton variant="text">Details</MButton>
+          </div>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <MButton>Book</MButton>
-        <MButton variant="tonal">Save</MButton>
-        <MButton variant="outlined">Share</MButton>
-        <MButton variant="text">Details</MButton>
+      <p class="mb-3 mt-8 text-body-medium text-on-surface-variant">
+        The built-in palettes' medium and high levels are a separate stylesheet, so apps that don't use them don't
+        load them:
+      </p>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <GuideCode label="main.css" icon="css">
+          <MCodeEditor :model-value="contrastImportCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
+        </GuideCode>
+        <GuideCode label="main.ts" icon="javascript">
+          <MCodeEditor :model-value="contrastApiCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
+        </GuideCode>
       </div>
-    </MCard>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      The built-in palettes' medium and high levels are a separate stylesheet, so apps that don't use them don't
-      load them:
-    </p>
-    <MCodeEditor :model-value="contrastImportCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-3" />
-    <MCodeEditor :model-value="contrastApiCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
+    </StyleSection>
 
     <!-- Expressive light scheme -->
-    <h2 id="expressive-scheme" class="mb-2 text-headline-small font-medium">Expressive Light Scheme</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Compose's <code>MaterialExpressiveTheme</code> defaults to <code>expressiveLightColorScheme()</code>: the
-      standard light scheme with text and icons on primary, secondary, tertiary and error containers at tone 30 of
-      their palette instead of tone 10, softer against the container. Those four roles are the only difference, and
-      there's no dark counterpart (Compose pairs it with the regular dark scheme). Opt in with
-      <code>colorScheme: 'expressive'</code>; it follows every built-in palette, applies in light mode at standard
-      contrast only, and leaves dark mode alone. It's not the seed variant <code>expressive</code> below, which picks
-      other hues for the whole scheme. Seed palettes already have tone 30 (Google's color library moved to it), so
-      the switch changes nothing for them. A custom palette follows it if its CSS defines the
-      <code>--color-on-*-fixed-variant</code> roles.
-    </p>
-    <MSegmentedButton :model-value="schemeStyle" :options="schemeStyleOptions" class="mb-4" @update:model-value="setSchemeStyle" />
-    <MCard variant="outlined" class="mb-4 p-5">
-      <p class="mb-4 text-body-medium text-on-surface-variant">Switch to light mode and a built-in palette, then compare the text on the containers.</p>
-      <div class="flex flex-wrap gap-2">
-        <span class="rounded-md bg-primary-container px-3 py-1.5 text-label-large text-on-primary-container">Primary container</span>
-        <span class="rounded-md bg-secondary-container px-3 py-1.5 text-label-large text-on-secondary-container">Secondary container</span>
-        <span class="rounded-md bg-tertiary-container px-3 py-1.5 text-label-large text-on-tertiary-container">Tertiary container</span>
-        <span class="rounded-md bg-error-container px-3 py-1.5 text-label-large text-on-error-container">Error container</span>
+    <StyleSection id="expressive-scheme" toc="Expressive Light Scheme" n="03" overline="M3 Expressive" shape="SoftBurst" tone="tertiary">
+      <h2 class="mb-2 text-headline-small font-medium">Expressive Light Scheme</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Compose's <code>MaterialExpressiveTheme</code> defaults to <code>expressiveLightColorScheme()</code>: the
+        standard light scheme with text and icons on primary, secondary, tertiary and error containers at tone 30 of
+        their palette instead of tone 10, softer against the container. Those four roles are the only difference, and
+        there's no dark counterpart (Compose pairs it with the regular dark scheme). Opt in with
+        <code>colorScheme: 'expressive'</code>; it follows every built-in palette, applies in light mode at standard
+        contrast only, and leaves dark mode alone. It's not the seed variant <code>expressive</code> below, which picks
+        other hues for the whole scheme. Seed palettes already have tone 30 (Google's color library moved to it), so
+        the switch changes nothing for those four roles there. A custom palette follows it if its CSS defines the
+        <code>--color-on-*-fixed-variant</code> roles. As a plus, since Compose has no such roles, the library's
+        success, warning and info colors follow it too: their <code>on-*-container</code> goes to tone 30 of their
+        own palette, in built-in and seed palettes alike.
+      </p>
+      <div class="rounded-[2.5rem] bg-surface-container-low p-4 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-body-large text-on-surface-variant">Switch to light mode and a built-in palette, then compare the text on the containers.</p>
+          <MSegmentedButton :model-value="schemeStyle" :options="schemeStyleOptions" @update:model-value="setSchemeStyle" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <span class="exp-tile col-span-2 row-span-2 bg-primary-container text-on-primary-container sm:min-h-52"><b>Aa</b>Primary container</span>
+          <span class="exp-tile bg-secondary-container text-on-secondary-container"><b>Aa</b>Secondary container</span>
+          <span class="exp-tile bg-tertiary-container text-on-tertiary-container"><b>Aa</b>Tertiary container</span>
+          <span class="exp-tile bg-error-container text-on-error-container"><b>Aa</b>Error container</span>
+          <span class="exp-tile bg-success-container text-on-success-container"><b>Aa</b>Success container</span>
+          <span class="exp-tile bg-warning-container text-on-warning-container"><b>Aa</b>Warning container</span>
+          <span class="exp-tile bg-info-container text-on-info-container"><b>Aa</b>Info container</span>
+        </div>
       </div>
-    </MCard>
-    <MCodeEditor :model-value="expressiveSchemeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
+      <GuideCode label="main.ts" icon="javascript" class="mt-4">
+        <MCodeEditor :model-value="expressiveSchemeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+      </GuideCode>
+    </StyleSection>
 
-    <h2 id="seed" class="mb-2 text-headline-small font-medium">Your Own Color</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Pick any color and the library generates the whole scheme from it, light and dark, with Google's own dynamic
-      color algorithm (the one Android uses to theme apps from your wallpaper). The variant changes how much the
-      seed spreads into the other colors; contrast raises the contrast between text and surfaces.
-    </p>
-    <MCard variant="outlined" class="mb-6 p-5">
-      <div class="flex flex-col gap-5">
-        <div class="flex flex-wrap items-end gap-4">
-          <div class="w-60">
+    <!-- Seed color -->
+    <StyleSection id="seed" toc="Your Own Color" n="04" overline="Dynamic color" shape="Cookie12Sided" tone="primary">
+      <h2 class="mb-2 text-headline-small font-medium">Your Own Color</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Pick any color and the library generates the whole scheme from it, light and dark, with Google's own dynamic
+        color algorithm (the one Android uses to theme apps from your wallpaper). The variant changes how much the
+        seed spreads into the other colors; contrast raises the contrast between text and surfaces.
+      </p>
+      <div class="grid gap-3 rounded-[2.5rem] bg-surface-container p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:p-4">
+        <div class="flex min-w-0 flex-col gap-6 rounded-[2rem] bg-surface p-5 sm:p-6">
+          <div class="w-full max-w-60">
             <MColorPicker v-model="seedColor" label="Seed color" :recent="false" @update:model-value="onSeedChange" />
           </div>
-          <MButton :icon="seedActive ? 'check' : 'palette'" :variant="seedActive ? 'tonal' : 'filled'" @click="applySeed">
-            {{ seedActive ? 'Applied to the site' : 'Apply to the site' }}
-          </MButton>
-          <MButton variant="text" :icon="copiedSeed ? 'check' : 'content_copy'" @click="copySeedCss">
-            {{ copiedSeed ? 'Copied' : 'Copy as CSS' }}
-          </MButton>
-        </div>
-        <div>
-          <p class="mb-2 text-label-large text-on-surface-variant">Variant</p>
-          <div class="overflow-x-auto">
-            <MSegmentedButton v-model="seedVariant" :options="variantOptions" density="compact" @update:model-value="onSeedChange" />
+          <div class="min-w-0">
+            <span class="mb-2 block text-label-large text-on-surface-variant">Variant</span>
+            <div class="overflow-x-auto pb-1">
+              <MSegmentedButton v-model="seedVariant" :options="variantOptions" density="compact" @update:model-value="onSeedChange" />
+            </div>
+          </div>
+          <div class="min-w-0">
+            <span class="mb-2 block text-label-large text-on-surface-variant">Contrast</span>
+            <div class="overflow-x-auto pb-1">
+              <MSegmentedButton v-model="seedContrast" :options="contrastOptions" density="compact" @update:model-value="onSeedChange" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <MButton :icon="seedActive ? 'check' : 'palette'" :variant="seedActive ? 'tonal' : 'filled'" @click="applySeed">
+              {{ seedActive ? 'Applied to the site' : 'Apply to the site' }}
+            </MButton>
+            <MButton variant="text" :icon="copiedSeed ? 'check' : 'content_copy'" @click="copySeedCss">
+              {{ copiedSeed ? 'Copied' : 'Copy as CSS' }}
+            </MButton>
           </div>
         </div>
-        <div>
-          <p class="mb-2 text-label-large text-on-surface-variant">Contrast</p>
-          <MSegmentedButton v-model="seedContrast" :options="contrastOptions" density="compact" @update:model-value="onSeedChange" />
+        <!-- The scheme the seed makes, before it's applied (MScheme paints just this preview) -->
+        <MScheme :seed="seedColor" :variant="seedVariant" :contrast="seedContrast" class="flex min-w-0 flex-col justify-center">
+          <SchemePoster title="Preview" :caption="seedActive ? 'Applied' : 'Not applied'" />
+        </MScheme>
+      </div>
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        <div class="min-w-0">
+          <h3 class="mb-2 text-title-medium font-medium">From the plugin</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="seedPluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+          </GuideCode>
+        </div>
+        <div class="min-w-0">
+          <h3 class="mb-2 text-title-medium font-medium">At runtime</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="seedRuntimeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+          </GuideCode>
         </div>
       </div>
-    </MCard>
-    <div class="mb-10 grid gap-4 lg:grid-cols-2">
-      <div>
-        <h3 class="mb-2 text-title-medium font-medium">From the plugin</h3>
-        <MCodeEditor :model-value="seedPluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
-      </div>
-      <div>
-        <h3 class="mb-2 text-title-medium font-medium">At runtime</h3>
-        <MCodeEditor :model-value="seedRuntimeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
-      </div>
-    </div>
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      A named <code>palette</code> wins over <code>seed</code> in <code>createM3UI</code>; at runtime the last
-      choice wins. The generated CSS is cached, so a returning visitor sees their colors without a flash, and the
-      generator (about 20 KB gzipped) only downloads for apps that use a seed. A custom palette with a
-      <code>seed</code> and no CSS of its own is generated the same way.
-    </p>
+      <GuideCallout tone="neutral" icon="bolt" class="mt-6">
+        <p>
+          A named <code>palette</code> wins over <code>seed</code> in <code>createM3UI</code>; at runtime the last
+          choice wins. The generated CSS is cached, so a returning visitor sees their colors without a flash, and the
+          generator (about 20 KB gzipped) only downloads for apps that use a seed. A custom palette with a
+          <code>seed</code> and no CSS of its own is generated the same way.
+        </p>
+      </GuideCallout>
+    </StyleSection>
 
     <!-- Color tokens preview -->
-    <h2 class="mb-4 text-headline-small font-medium">Color Tokens</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      Each palette defines a full set of M3 design tokens. They update automatically when you switch palettes.
-      Their CSS variables and Tailwind classes, and what each role is for, are on the
-      <RouterLink to="/styles/colors" class="text-primary underline">Colors</RouterLink> page.
-    </p>
-
-    <MCard class="mb-10 overflow-hidden">
-      <div v-for="group in allTokens" :key="group.group" class="border-b border-outline-variant last:border-b-0">
-        <p class="bg-surface-container px-4 py-2 text-label-large font-medium text-on-surface-variant">{{ group.group }}</p>
-        <div class="flex flex-wrap gap-0">
-          <div
-            v-for="token in group.tokens"
-            :key="token"
-            class="flex items-center gap-2 px-4 py-2"
-            style="min-width: 220px"
-          >
-            <span
-              class="h-7 w-7 shrink-0 rounded-full border border-outline-variant"
-              :style="{ backgroundColor: `var(--color-${token})` }"
-            />
-            <code class="text-label-medium text-on-surface-variant">{{ token }}</code>
+    <StyleSection id="color-tokens" toc="Color Tokens" n="05" overline="The scheme, role by role" shape="Clover4Leaf" tone="secondary">
+      <h2 class="mb-4 text-headline-small font-medium">Color Tokens</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        Each palette defines a full set of M3 design tokens. They update automatically when you switch palettes.
+        Their CSS variables and Tailwind classes, and what each role is for, are on the
+        <RouterLink to="/styles/colors" class="text-primary underline">Colors</RouterLink> page.
+      </p>
+      <div class="flex flex-col gap-3">
+        <div v-for="group in allTokens" :key="group.group" class="rounded-[2rem] bg-surface-container-low p-4 sm:p-5">
+          <span class="mb-3 block text-title-small font-medium text-on-surface-variant">{{ group.group }}</span>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-y-4">
+            <div v-for="token in group.tokens" :key="token" class="flex min-w-0 flex-col gap-1.5">
+              <span class="h-12 rounded-[1rem] border border-outline-variant" :style="{ backgroundColor: `var(--color-${token})` }" />
+              <code class="text-label-medium break-words text-on-surface-variant">{{ token }}</code>
+            </div>
           </div>
         </div>
       </div>
-    </MCard>
+    </StyleSection>
 
     <!-- Live demo -->
-    <h2 class="mb-4 text-headline-small font-medium">Live Preview</h2>
-    <MCard class="mb-10 p-6">
+    <StyleSection id="live-preview" toc="Live Preview" n="06" overline="Everything follows" shape="Puffy" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">Live Preview</h2>
       <p class="mb-4 text-body-medium text-on-surface-variant">
         These components react to the active palette in real time:
       </p>
-      <div class="flex flex-wrap items-center gap-3">
-        <MButton>Primary</MButton>
-        <MButton variant="tonal">Tonal</MButton>
-        <MButton variant="outlined">Outlined</MButton>
-        <MButton variant="elevated">Elevated</MButton>
-        <MButton color="error">Error</MButton>
+      <div class="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div class="flex min-w-0 flex-wrap content-center items-center gap-3 rounded-[2rem] bg-surface-container p-6">
+          <MButton>Primary</MButton>
+          <MButton variant="tonal">Tonal</MButton>
+          <MButton variant="outlined">Outlined</MButton>
+          <MButton variant="elevated">Elevated</MButton>
+          <MButton color="error">Error</MButton>
+        </div>
+        <div class="flex min-w-0 flex-wrap content-center items-center gap-3 rounded-[2rem] bg-tertiary-container p-6 text-on-tertiary-container">
+          <MSwitch v-model="demoSwitch" label="Sync" />
+          <MChip selected>Selected</MChip>
+          <MFab icon="edit" size="small" aria-label="Edit" />
+        </div>
       </div>
-    </MCard>
+    </StyleSection>
 
     <!-- Setup instructions -->
-    <h2 class="mb-4 text-headline-small font-medium">Setup</h2>
+    <StyleSection id="setup" toc="Setup" n="07" overline="In your app" shape="Cookie9Sided" tone="primary">
+      <h2 class="mb-4 text-headline-small font-medium">Setup</h2>
+      <div class="mt-8">
+        <StyleStep n="1">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Import the CSS</h3>
+          <GuideCode label="main.css" icon="css">
+            <MCodeEditor :model-value="installCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+          </GuideCode>
+        </StyleStep>
 
-    <h3 class="mb-2 text-title-medium font-medium">1. Import the CSS</h3>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="installCode"
-        language="css"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="200px"
-      />
-    </div>
+        <StyleStep n="2a" shape="Cookie6Sided">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2a. </span>Set palette via plugin</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            <code>palette</code> only seeds the <em>first visit</em> — once a user switches palettes (e.g. with
+            <code>set()</code>), that choice is persisted to <code>localStorage</code> and wins over
+            <code>palette</code> on every later boot.
+          </p>
+          <GuideCode label="main.ts" icon="javascript">
+            <MCodeEditor :model-value="pluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+          </GuideCode>
+          <p class="mb-3 mt-5 text-body-medium text-on-surface-variant">
+            To force a fixed palette that always wins regardless of what's stored, pass
+            <code>persistPalette: false</code>:
+          </p>
+          <GuideCode label="main.ts" icon="javascript">
+            <MCodeEditor :model-value="pluginFixedCode" language="typescript" :readonly="true" :line-numbers="false" min-height="80px" max-height="200px" />
+          </GuideCode>
+        </StyleStep>
 
-    <h3 class="mb-2 text-title-medium font-medium">2a. Set palette via plugin</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">palette</code> only seeds the
-      <em>first visit</em> — once a user switches palettes (e.g. with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">set()</code>), that choice is
-      persisted to <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">localStorage</code>
-      and wins over <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">palette</code> on
-      every later boot.
-    </p>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="pluginCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="200px"
-      />
-    </div>
+        <StyleStep n="2b" shape="Cookie6Sided">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2b. </span>Or switch at runtime</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="usageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+          </GuideCode>
+          <p class="mt-4 text-body-medium text-on-surface-variant">
+            Selection is persisted to <code>localStorage</code> by default. Toggle that at runtime with
+            <code>useColorPalette().setPersistPalette(true | false)</code>
+            — <code>set()</code> keeps applying the palette live either way, it's only the "remember it for next time" part that gets disabled.
+          </p>
+        </StyleStep>
 
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      To force a fixed palette that always wins regardless of what's stored, pass
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">persistPalette: false</code>:
-    </p>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="pluginFixedCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="80px"
-        max-height="200px"
-      />
-    </div>
-
-    <h3 class="mb-2 text-title-medium font-medium">2b. Or switch at runtime</h3>
-    <div class="mb-4">
-      <MCodeEditor
-        :model-value="usageCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="200px"
-      />
-    </div>
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      Selection is persisted to <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">localStorage</code>
-      by default. Toggle that at runtime with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useColorPalette().setPersistPalette(true | false)</code>
-      — <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">set()</code> keeps applying the palette live either way, it's only the "remember it for next time" part that gets disabled.
-    </p>
-
-    <h3 class="mb-2 text-title-medium font-medium">3. Color the browser bar on phones (optional)</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Phone browsers tint their address bar and the status bar with <code>&lt;meta name="theme-color"&gt;</code>.
-      With <code>themeColor</code>, the library keeps it in sync with a color of the active palette, through palette,
-      seed and dark mode changes. <code>'surface'</code> matches a top app bar, the way Material apps look on
-      Android; any color role works. This site uses it: switch the palette on your phone and watch the bar.
-      In a regular tab, Chrome and Samsung Internet on Android ignore it while the phone is in dark mode (they keep
-      their own dark bar); an installed app (Add to Home screen) still gets it.
-    </p>
-    <div class="mb-10">
-      <MCodeEditor
-        :model-value="themeColorCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="40px"
-        max-height="120px"
-      />
-    </div>
+        <StyleStep n="3" shape="Cookie7Sided" last>
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">3. </span>Color the browser bar on phones (optional)</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            Phone browsers tint their address bar and the status bar with <code>&lt;meta name="theme-color"&gt;</code>.
+            With <code>themeColor</code>, the library keeps it in sync with a color of the active palette, through palette,
+            seed and dark mode changes. <code>'surface'</code> matches a top app bar, the way Material apps look on
+            Android; any color role works. This site uses it: switch the palette on your phone and watch the bar.
+            In a regular tab, Chrome and Samsung Internet on Android ignore it while the phone is in dark mode (they keep
+            their own dark bar); an installed app (Add to Home screen) still gets it.
+          </p>
+          <GuideCode label="main.ts" icon="javascript">
+            <MCodeEditor :model-value="themeColorCode" language="typescript" :readonly="true" :line-numbers="false" min-height="40px" max-height="120px" />
+          </GuideCode>
+        </StyleStep>
+      </div>
+    </StyleSection>
 
     <!-- Custom palette -->
-    <h2 class="mb-4 text-headline-small font-medium">Custom Palette</h2>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      You can create your own palette by defining CSS custom properties under a
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">data-palette</code> attribute selector.
-      Define both light and dark variants. Use the
-      <a href="https://m3.material.io/theme-builder" target="_blank" class="text-primary underline">Material Theme Builder</a>
-      to generate tokens from a seed color.
-    </p>
-
-    <h3 class="mb-2 text-title-medium font-medium">1. Define the palette in your CSS</h3>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="customPaletteCode"
-        language="css"
-        :readonly="true"
-        :line-numbers="true"
-        min-height="200px"
-        max-height="500px"
-      />
-    </div>
-
-    <h3 class="mb-2 text-title-medium font-medium">2. Activate it</h3>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="customUsageCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="200px"
-      />
-    </div>
-
-    <h3 class="mb-2 text-title-medium font-medium">3. List it in your palette picker</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      A picker built from <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useColorPalette().palettes</code>
-      only knows the built-in palettes. Register yours with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">customPalettes</code> and it shows up there too
-      (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">seed</code> is the swatch color). An entry with
-      the ID of a built-in palette replaces it. It can also be the starting
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">palette</code>.
-    </p>
-    <div class="mb-6">
-      <MCodeEditor
-        :model-value="customListCode"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="240px"
-      />
-    </div>
-
-    <MCard class="mb-6 border-s-4 border-s-primary p-5">
-      <p class="text-body-medium text-on-surface-variant">
-        <strong class="text-on-surface">Tip:</strong> The palette ID in
-        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">[data-palette='brand']</code>
-        must match the string you pass to <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">set('brand')</code>.
-        You need at minimum the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">primary</code>,
-        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">surface</code>, and
-        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">outline</code> token groups
-        for components to render correctly.
+    <StyleSection id="custom-palette" toc="Custom Palette" n="08" overline="Bring your brand" shape="Gem" tone="secondary">
+      <h2 class="mb-4 text-headline-small font-medium">Custom Palette</h2>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        You can create your own palette by defining CSS custom properties under a
+        <code>data-palette</code> attribute selector.
+        Define both light and dark variants. Use the
+        <a href="https://m3.material.io/theme-builder" target="_blank" class="text-primary underline">Material Theme Builder</a>
+        to generate tokens from a seed color.
       </p>
-    </MCard>
+      <div class="mt-8">
+        <StyleStep n="1">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Define the palette in your CSS</h3>
+          <GuideCode label="main.css" icon="css">
+            <MCodeEditor :model-value="customPaletteCode" language="css" :readonly="true" :line-numbers="true" min-height="200px" max-height="500px" />
+          </GuideCode>
+        </StyleStep>
+        <StyleStep n="2" shape="Cookie6Sided">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2. </span>Activate it</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="customUsageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+          </GuideCode>
+        </StyleStep>
+        <StyleStep n="3" shape="Cookie7Sided" last>
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">3. </span>List it in your palette picker</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            A picker built from <code>useColorPalette().palettes</code>
+            only knows the built-in palettes. Register yours with
+            <code>customPalettes</code> and it shows up there too
+            (<code>seed</code> is the swatch color). An entry with
+            the ID of a built-in palette replaces it. It can also be the starting
+            <code>palette</code>.
+          </p>
+          <GuideCode label="main.ts" icon="javascript">
+            <MCodeEditor :model-value="customListCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+          </GuideCode>
+        </StyleStep>
+      </div>
+      <GuideCallout tone="tip" class="mt-8">
+        <p>
+          <strong>Tip:</strong> The palette ID in <code>[data-palette='brand']</code>
+          must match the string you pass to <code>set('brand')</code>.
+          You need at minimum the <code>primary</code>, <code>surface</code>, and <code>outline</code> token groups
+          for components to render correctly.
+        </p>
+      </GuideCallout>
+    </StyleSection>
 
     <!-- Dark mode -->
-    <h2 class="mb-4 mt-14 text-headline-small font-medium">Dark Mode</h2>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      Every palette includes both light and dark variants. The
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useTheme()</code>
-      composable manages the current theme and persists it to localStorage.
-    </p>
+    <StyleSection id="dark-mode" toc="Dark Mode" n="09" overline="Light, dark or the system's" shape="SemiCircle" tone="tertiary">
+      <h2 class="mb-4 mt-14 text-headline-small font-medium">Dark Mode</h2>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        Every palette includes both light and dark variants. The
+        <code>useTheme()</code>
+        composable manages the current theme and persists it to localStorage.
+      </p>
 
-    <h3 class="mb-3 text-title-medium font-medium">Try it</h3>
-    <div class="mb-6 flex items-center gap-4">
-      <MSegmentedButton v-model="theme" :options="themeOptions" />
-      <span class="text-body-medium text-on-surface-variant">
-        Current: <strong class="text-on-surface">{{ theme }}</strong>
-      </span>
-    </div>
-
-    <h3 class="mb-2 text-title-medium font-medium">Usage</h3>
-    <MCodeEditor
-      :model-value="darkModeCode"
-      language="typescript"
-      :readonly="true"
-      :line-numbers="false"
-      min-height="50px"
-      max-height="250px"
-      class="mb-6"
-    />
-
-    <MCard class="mb-6 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <div>
-        <p class="text-body-medium text-on-surface-variant">
-          <strong class="text-on-surface">How it works:</strong>
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useTheme()</code>
-          toggles the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">.dark</code> class on
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;html&gt;</code>.
-          All M3 color tokens automatically switch to their dark variants &mdash; no extra CSS needed.
-          The <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">system</code> option
-          follows the user's OS preference via
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">prefers-color-scheme</code>.
-        </p>
+      <div class="grid items-center gap-6 rounded-[2.5rem] bg-inverse-surface p-6 text-inverse-on-surface sm:grid-cols-[auto_minmax(0,1fr)] sm:p-8">
+        <MShape :shape="themeShape" fill="var(--color-inverse-primary)" class="mx-auto h-28 w-28 sm:h-36 sm:w-36" aria-hidden="true" />
+        <div class="min-w-0">
+          <h3 class="mb-3 text-title-medium font-medium" style="margin-top: 0">Try it</h3>
+          <div class="theme-try flex flex-wrap items-center gap-4">
+            <div class="max-w-full overflow-x-auto rounded-full bg-surface p-1 text-on-surface">
+              <MSegmentedButton v-model="theme" :options="themeOptions" />
+            </div>
+            <span class="text-body-large">
+              Current: <strong>{{ theme }}</strong>
+            </span>
+          </div>
+        </div>
       </div>
-    </MCard>
 
-    <h3 class="mb-2 text-title-medium font-medium">In your templates</h3>
-    <MCodeEditor
-      :model-value="darkModeCssCode"
-      language="html"
-      :readonly="true"
-      :line-numbers="false"
-      min-height="50px"
-      max-height="200px"
-    />
+      <h3 class="mb-2 text-title-medium font-medium">Usage</h3>
+      <GuideCode>
+        <MCodeEditor :model-value="darkModeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
+      </GuideCode>
+
+      <GuideCallout tone="info" icon="info" class="mt-6">
+        <p>
+          <strong>How it works:</strong>
+          <code>useTheme()</code>
+          toggles the <code>.dark</code> class on
+          <code>&lt;html&gt;</code>.
+          All M3 color tokens automatically switch to their dark variants &mdash; no extra CSS needed.
+          The <code>system</code> option
+          follows the user's OS preference via
+          <code>prefers-color-scheme</code>.
+        </p>
+      </GuideCallout>
+
+      <h3 class="mb-2 text-title-medium font-medium">In your templates</h3>
+      <GuideCode>
+        <MCodeEditor :model-value="darkModeCssCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
+      </GuideCode>
+    </StyleSection>
+
+    <StylesNext />
   </div>
 </template>
+
+<style scoped>
+.exp-tile {
+  display: flex;
+  min-width: 0;
+  min-height: 6.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  font-size: var(--text-label-large);
+  line-height: var(--text-label-large--line-height);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.exp-tile b {
+  font-size: var(--text-headline-medium);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.col-span-2.exp-tile b {
+  font-size: var(--text-display-medium);
+}
+</style>

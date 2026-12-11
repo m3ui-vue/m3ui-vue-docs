@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const carouselProps: PropDef[] = [
   { name: 'items', type: 'T[]', description: 'Items to render, required. CarouselItem by default; any type with an #item slot' },
@@ -94,20 +95,41 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCarousel</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The Material 3 carousel, with its four layouts. Items keep one size and are laid out side by
-      side; as you scroll, each one is masked down to the space it has, so items grow as they reach
-      the focal position and shrink as they leave. Drag it (touch or mouse), scroll it with a
-      trackpad or a horizontal wheel, or focus it and use the arrow keys. For fixed-width slides
-      with arrows and autoplay, see
-      <router-link to="/components/data-display/msimplecarousel" class="text-primary underline">MSimpleCarousel</router-link>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCarousel</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The Material 3 carousel, with its four layouts. Items keep one size and are laid out side by
+        side; as you scroll, each one is masked down to the space it has, so items grow as they reach
+        the focal position and shrink as they leave. Drag it (touch or mouse), scroll it with a
+        trackpad or a horizontal wheel, or focus it and use the arrow keys. For fixed-width slides
+        with arrows and autoplay, see
+        <router-link to="/components/data-display/msimplecarousel" class="text-primary underline">MSimpleCarousel</router-link>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Multi-browse"
       description="Large, medium and small items at once, for browsing many items such as photos. The arrangement is chosen from the width and itemSize. contentPadding lets items scroll under the edges of a carousel that runs edge to edge."
-      :code="`<MCarousel :items=&quot;items&quot; :content-padding=&quot;16&quot; label=&quot;Landscapes&quot; />`"
+      :code="`<div class=&quot;w-full max-w-xl&quot;>
+  <MCarousel :items=&quot;multiBrowseItems&quot; :content-padding=&quot;16&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const multiBrowseItems = copy()`"
     >
       <div class="w-full max-w-xl">
         <MCarousel :items="multiBrowseItems" :content-padding="16" label="Landscapes" />
@@ -117,14 +139,24 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Label and sublabel"
       description="An item's optional sublabel adds a second line under its label. Both follow the visible part of the item and fade out together as it shrinks."
-      :code="`<MCarousel
-  :items=&quot;[
-    { src: 'paris.jpg', label: 'Paris', sublabel: 'France' },
-    { src: 'tokyo.jpg', label: 'Tokyo', sublabel: 'Japan' },
-  ]&quot;
-  :content-padding=&quot;16&quot;
-  label=&quot;Destinations&quot;
-/>`"
+      :code="`<div class=&quot;w-full max-w-xl&quot;>
+  <MCarousel :items=&quot;sublabelItems&quot; :content-padding=&quot;16&quot; label=&quot;Destinations&quot; />
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+
+interface Place { src: string; city: string; country: string }
+const places: Place[] = [
+  { src: photo('1502602898657-3e91760cbb34'), city: 'Paris', country: 'France' },
+  { src: photo('1540959733332-eab4deabeeaf'), city: 'Tokyo', country: 'Japan' },
+  { src: photo('1518548419970-58e3b4079ab2'), city: 'Bali', country: 'Indonesia' },
+  { src: photo('1533105079780-92b9be482077'), city: 'Santorini', country: 'Greece' },
+  { src: photo('1496442226666-8d4d0e62e6e9'), city: 'New York', country: 'United States' },
+]
+
+const sublabelItems: CarouselItem[] = places.map((p) => ({ src: p.src, label: p.city, sublabel: p.country }))`"
     >
       <div class="w-full max-w-xl">
         <MCarousel :items="sublabelItems" :content-padding="16" label="Destinations" />
@@ -134,7 +166,34 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Fling behavior"
       description="What a quick swipe does. single-advance (the default, as in Compose) moves at most one item per fling; multi-browse lets it glide as far as the swipe's speed carries it and then snaps to an item; no-snap glides and stops wherever it lands (the default for uncontained)."
-      :code="`<MCarousel :items=&quot;items&quot; fling-behavior=&quot;multi-browse&quot; :content-padding=&quot;16&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-xl flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;flingMode&quot; :options=&quot;flingModes&quot; />
+  <MCarousel :items=&quot;flingItems&quot; :fling-behavior=&quot;flingMode&quot; :content-padding=&quot;16&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCarousel, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem, CarouselFlingBehavior, SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const flingItems = copy()
+const flingMode = ref<CarouselFlingBehavior>('multi-browse')
+const flingModes: SegmentedOption<CarouselFlingBehavior>[] = [
+  { value: 'single-advance', label: 'single-advance' },
+  { value: 'multi-browse', label: 'multi-browse' },
+  { value: 'no-snap', label: 'no-snap' },
+]`"
     >
       <div class="flex w-full max-w-xl flex-col gap-3">
         <MSegmentedButton v-model="flingMode" :options="flingModes" />
@@ -145,7 +204,26 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Uncontained"
       description="Items keep their size and the last visible one is cut off at the edge. Scrolling is free, with no snapping."
-      :code="`<MCarousel variant=&quot;uncontained&quot; :items=&quot;items&quot; :item-size=&quot;220&quot; :content-padding=&quot;16&quot; />`"
+      :code="`<div class=&quot;w-full max-w-xl&quot;>
+  <MCarousel variant=&quot;uncontained&quot; :items=&quot;uncontainedItems&quot; :item-size=&quot;220&quot; :content-padding=&quot;16&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const uncontainedItems = copy()`"
     >
       <div class="w-full max-w-xl">
         <MCarousel variant="uncontained" :items="uncontainedItems" :item-size="220" :content-padding="16" label="Landscapes" />
@@ -155,7 +233,26 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Hero"
       description="One large item in the center with a small one on each side, to spotlight content. Without itemSize the large item takes all the space the small ones leave."
-      :code="`<MCarousel variant=&quot;hero&quot; :items=&quot;items&quot; height=&quot;280px&quot; />`"
+      :code="`<div class=&quot;w-full max-w-xl&quot;>
+  <MCarousel variant=&quot;hero&quot; :items=&quot;heroItems&quot; height=&quot;280px&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const heroItems = copy()`"
     >
       <div class="w-full max-w-xl">
         <MCarousel variant="hero" :items="heroItems" height="280px" label="Landscapes" />
@@ -165,7 +262,26 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Full-screen"
       description="One item filling the carousel, usually scrolling vertically, for immersive content like stories or reels. Give it a height."
-      :code="`<MCarousel variant=&quot;full-screen&quot; orientation=&quot;vertical&quot; :items=&quot;items&quot; height=&quot;480px&quot; />`"
+      :code="`<div class=&quot;w-full max-w-xs&quot;>
+  <MCarousel variant=&quot;full-screen&quot; orientation=&quot;vertical&quot; :items=&quot;fullScreenItems&quot; height=&quot;480px&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const fullScreenItems = copy()`"
     >
       <div class="w-full max-w-xs">
         <MCarousel variant="full-screen" orientation="vertical" :items="fullScreenItems" height="480px" label="Landscapes" />
@@ -175,18 +291,32 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Custom Content"
       description="The #item slot fills each item's full box, and the carousel masks it. Each item carries Compose's CarouselItemDrawInfo as CSS variables: --m3-carousel-mask-start and --m3-carousel-mask-size (the visible part), --m3-carousel-min-size and --m3-carousel-max-size, plus --m3-carousel-reveal, 0 at the smallest size and 1 at the largest (unitless, so CSS can fade or scale by it). This caption is pinned to the visible left edge and fades as the item shrinks, as Compose's fading carousel sample."
-      :code="`<MCarousel :items=&quot;places&quot; :item-size=&quot;240&quot; height=&quot;260px&quot;>
-  <template #item=&quot;{ item }&quot;>
-    <img :src=&quot;item.src&quot; :alt=&quot;item.city&quot; class=&quot;size-full object-cover&quot; draggable=&quot;false&quot; />
-    <div
-      class=&quot;absolute top-3 rounded-lg bg-surface-container px-3 py-1.5&quot;
-      style=&quot;inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px); opacity: var(--m3-carousel-reveal)&quot;
-    >
-      <p class=&quot;text-title-small text-on-surface&quot;>{{ item.city }}</p>
-      <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ item.country }}</p>
-    </div>
-  </template>
-</MCarousel>`"
+      :code="`<div class=&quot;w-full max-w-xl&quot;>
+  <MCarousel :items=&quot;places&quot; :item-size=&quot;240&quot; height=&quot;260px&quot; label=&quot;Destinations&quot;>
+    <template #item=&quot;{ item }&quot;>
+      <img :src=&quot;item.src&quot; :alt=&quot;item.city&quot; class=&quot;size-full object-cover&quot; draggable=&quot;false&quot; />
+      <div
+        class=&quot;absolute top-3 whitespace-nowrap rounded-lg bg-surface-container px-3 py-1.5&quot;
+        style=&quot;inset-inline-start: calc(var(--m3-carousel-mask-start) + 12px); opacity: var(--m3-carousel-reveal)&quot;
+      >
+        <p class=&quot;text-title-small text-on-surface&quot;>{{ item.city }}</p>
+        <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ item.country }}</p>
+      </div>
+    </template>
+  </MCarousel>
+</div>`"
+      :script="`import { MCarousel } from '@m3ui-vue/m3ui-vue'
+
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+
+interface Place { src: string; city: string; country: string }
+const places: Place[] = [
+  { src: photo('1502602898657-3e91760cbb34'), city: 'Paris', country: 'France' },
+  { src: photo('1540959733332-eab4deabeeaf'), city: 'Tokyo', country: 'Japan' },
+  { src: photo('1518548419970-58e3b4079ab2'), city: 'Bali', country: 'Indonesia' },
+  { src: photo('1533105079780-92b9be482077'), city: 'Santorini', country: 'Greece' },
+  { src: photo('1496442226666-8d4d0e62e6e9'), city: 'New York', country: 'United States' },
+]`"
     >
       <div class="w-full max-w-xl">
         <MCarousel :items="places" :item-size="240" height="260px" label="Destinations">
@@ -207,13 +337,36 @@ const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number,
     <ComponentDemo
       title="Controlled"
       description="v-model follows the current item as you scroll, and setting it scrolls there. next(), prev() and scrollToItem(index) are available through a template ref."
-      :code="`<MIconButton icon=&quot;chevron_left&quot; label=&quot;Previous&quot; @click=&quot;carousel.prev()&quot; />
-<span>{{ current + 1 }} / {{ items.length }}</span>
-<MIconButton icon=&quot;chevron_right&quot; label=&quot;Next&quot; @click=&quot;carousel.next()&quot; />
+      :code="`<div class=&quot;flex w-full max-w-xl flex-col gap-3&quot;>
+  <div class=&quot;flex items-center gap-2&quot;>
+    <MIconButton icon=&quot;chevron_left&quot; label=&quot;Previous&quot; @click=&quot;controlled?.prev()&quot; />
+    <span class=&quot;min-w-14 text-center text-body-medium text-on-surface-variant&quot;>{{ current + 1 }} / {{ controlledItems.length }}</span>
+    <MIconButton icon=&quot;chevron_right&quot; label=&quot;Next&quot; @click=&quot;controlled?.next()&quot; />
+  </div>
+  <MCarousel ref=&quot;controlled&quot; v-model=&quot;current&quot; :items=&quot;controlledItems&quot; label=&quot;Landscapes&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCarousel, MIconButton } from '@m3ui-vue/m3ui-vue'
+import type { CarouselItem } from '@m3ui-vue/m3ui-vue'
 
-<MCarousel ref=&quot;carousel&quot; v-model=&quot;current&quot; :items=&quot;items&quot; />`"
-      :script="`const current = ref(0)
-const carousel = ref()`"
+const photo = (id: string) => \`https://images.unsplash.com/photo-\${id}?w=800&amp;h=900&amp;fit=crop\`
+const photos = [
+  { src: photo('1506905925346-21bda4d32df4'), label: 'Mountain Vista' },
+  { src: photo('1507525428034-b723cf961d3e'), label: 'Tropical Beach' },
+  { src: photo('1519681393784-d120267933ba'), label: 'Starry Night' },
+  { src: photo('1472214103451-9374bd1c798e'), label: 'Green Valley' },
+  { src: photo('1518791841217-8f162f1e1131'), label: 'Curious Cat' },
+  { src: photo('1501785888041-af3ef285b470'), label: 'Lake Morning' },
+  { src: photo('1470071459604-3b5ec3a7fe05'), label: 'Misty Hills' },
+  { src: photo('1441974231531-c6227db76b6e'), label: 'Forest Path' },
+]
+const copy = (): CarouselItem[] => photos.map((p) => ({ ...p }))
+
+const controlledItems = copy()
+
+const current = ref(0)
+// MCarousel is generic, so InstanceType<typeof MCarousel> doesn't work: type what's exposed.
+const controlled = ref<{ next(): void; prev(): void; scrollToItem(index: number, animate?: boolean): void; focus(): void } | null>(null)`"
     >
       <div class="flex w-full max-w-xl flex-col gap-3">
         <div class="flex items-center gap-2">

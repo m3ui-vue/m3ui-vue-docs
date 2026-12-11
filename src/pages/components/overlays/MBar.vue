@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const barProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'Window title text' },
@@ -51,25 +52,41 @@ function logBarAction(action: string) {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBar</h1>
-    <p class="mb-8 max-w-3xl text-body-large text-on-surface-variant">
-      A draggable Electron title bar for frameless windows (<code class="rounded bg-surface-container px-1 py-0.5 text-body-small">frame: false</code>).
-      Sets <code class="rounded bg-surface-container px-1 py-0.5 text-body-small">-webkit-app-region: drag</code> on itself and carves out
-      <code class="rounded bg-surface-container px-1 py-0.5 text-body-small">no-drag</code> around the icon, controls, and slot content, so those stay
-      clickable. It can't touch the real OS window — minimize/maximize/close just emit events for your app to forward over IPC.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBar</h1>
+      <p class="mb-8 max-w-3xl text-body-large text-on-surface-variant">
+        A draggable Electron title bar for frameless windows (<code class="rounded bg-surface-container px-1 py-0.5 text-body-small">frame: false</code>).
+        Sets <code class="rounded bg-surface-container px-1 py-0.5 text-body-small">-webkit-app-region: drag</code> on itself and carves out
+        <code class="rounded bg-surface-container px-1 py-0.5 text-body-small">no-drag</code> around the icon, controls, and slot content, so those stay
+        clickable. It can't touch the real OS window — minimize/maximize/close just emit events for your app to forward over IPC.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Windows / Linux"
       description="Icon + title on the left, drawn minimize/maximize/close on the right — the default look, matching Windows 11 and most Linux desktops."
-      :code="`<MBar
-  title=&quot;My App&quot;
-  icon=&quot;terminal&quot;
-  :maximized=&quot;isMaximized&quot;
-  @minimize=&quot;api.minimize()&quot;
-  @maximize=&quot;api.toggleMaximize()&quot;
-  @close=&quot;api.close()&quot;
-/>`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2&quot;>
+  <MBar
+    title=&quot;My App&quot;
+    icon=&quot;terminal&quot;
+    :maximized=&quot;isMaximized&quot;
+    @minimize=&quot;logBarAction('minimize')&quot;
+    @maximize=&quot;isMaximized = !isMaximized; logBarAction('maximize/restore')&quot;
+    @close=&quot;logBarAction('close')&quot;
+  />
+  <div class=&quot;flex h-40 items-center justify-center bg-surface-container-low text-body-medium text-on-surface-variant&quot;>
+    Window content goes here
+  </div>
+</div>
+<p class=&quot;mt-2 text-label-medium text-on-surface-variant&quot;>Last action: <span class=&quot;font-medium text-on-surface&quot;>{{ barLastAction }}</span></p>`"
+      :script="`import { ref } from 'vue'
+import { MBar } from '@m3ui-vue/m3ui-vue'
+
+const isMaximized = ref(false)
+const barLastAction = ref('—')
+function logBarAction(action: string) {
+  barLastAction.value = action
+}`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2">
         <MBar
@@ -107,15 +124,41 @@ function logBarAction(action: string) {
     <ComponentDemo
       title="Editor-style, with tabs"
       description="The default slot holds extra draggable-adjacent content (here, tabs) between the title and the trailing area — a common pattern in code editors. #trailing adds action buttons before the window controls."
-      :code="`<MBar title=&quot;project&quot; icon=&quot;code&quot; :maximized=&quot;true&quot;>
-  <div class=&quot;flex h-full items-center gap-1 px-2&quot;>
-    <span class=&quot;rounded-t bg-surface px-3 py-1 text-label-small&quot;>index.ts</span>
-    <span class=&quot;rounded-t px-3 py-1 text-label-small text-on-surface-variant&quot;>App.vue</span>
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2&quot;>
+  <MBar
+    title=&quot;my-project&quot;
+    icon=&quot;code&quot;
+    :maximized=&quot;barEditorMaximized&quot;
+    @minimize=&quot;logBarAction('minimize')&quot;
+    @maximize=&quot;barEditorMaximized = !barEditorMaximized; logBarAction('maximize/restore')&quot;
+    @close=&quot;logBarAction('close')&quot;
+  >
+    <div class=&quot;flex h-full items-center gap-1 px-2&quot;>
+      <span class=&quot;rounded-t bg-surface px-3 py-1 text-label-small text-on-surface&quot;>index.ts</span>
+      <span class=&quot;rounded-t px-3 py-1 text-label-small text-on-surface-variant&quot;>App.vue</span>
+      <span class=&quot;rounded-t px-3 py-1 text-label-small text-on-surface-variant&quot;>style.css</span>
+    </div>
+    <template #trailing>
+      <button class=&quot;m3-docs-bar-btn&quot; type=&quot;button&quot;>
+        <MIcon name=&quot;search&quot; :size=&quot;16&quot; class=&quot;text-on-surface-variant&quot; />
+      </button>
+      <button class=&quot;m3-docs-bar-btn&quot; type=&quot;button&quot;>
+        <MIcon name=&quot;more_vert&quot; :size=&quot;16&quot; class=&quot;text-on-surface-variant&quot; />
+      </button>
+    </template>
+  </MBar>
+  <div class=&quot;flex h-40 items-center justify-center bg-surface-container-low font-mono text-body-small text-on-surface-variant&quot;>
+    const app = createApp(App)
   </div>
-  <template #trailing>
-    <button class=&quot;...&quot;><MIcon name=&quot;search&quot; :size=&quot;16&quot; /></button>
-  </template>
-</MBar>`"
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MBar, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const barEditorMaximized = ref(true)
+const barLastAction = ref('—')
+function logBarAction(action: string) {
+  barLastAction.value = action
+}`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2">
         <MBar
@@ -149,7 +192,19 @@ function logBarAction(action: string) {
     <ComponentDemo
       title="Granular controls & fixed size"
       description="minimizable/maximizable/closable toggle each button independently — e.g. a fixed-size about/settings window with no maximize button."
-      :code="`<MBar title=&quot;About&quot; icon=&quot;info&quot; :maximizable=&quot;false&quot; />`"
+      :code="`<div class=&quot;w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2&quot;>
+  <MBar title=&quot;About&quot; icon=&quot;info&quot; :maximizable=&quot;false&quot; @close=&quot;logBarAction('close')&quot; />
+  <div class=&quot;flex h-28 items-center justify-center bg-surface-container-low text-body-medium text-on-surface-variant&quot;>
+    Fixed-size dialog
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MBar } from '@m3ui-vue/m3ui-vue'
+
+const barLastAction = ref('—')
+function logBarAction(action: string) {
+  barLastAction.value = action
+}`"
     >
       <div class="w-full max-w-sm overflow-hidden rounded-xl border border-outline-variant shadow-elevation-2">
         <MBar title="About" icon="info" :maximizable="false" @close="logBarAction('close')" />
@@ -162,24 +217,62 @@ function logBarAction(action: string) {
     <ComponentDemo
       title="Complete Example"
       description="Everything together: an image icon (a data URI here — point it at your own asset, e.g. /logo.png), tabs in the default slot, trailing action buttons, and fully wired controls, over a small app layout to sell the illusion of a real window."
-      :code="`<MBar
-  :icon=&quot;logoUrl&quot;
-  title=&quot;Studio&quot;
-  :maximized=&quot;isMaximized&quot;
-  @minimize=&quot;api.minimize()&quot;
-  @maximize=&quot;isMaximized = !isMaximized; api.toggleMaximize()&quot;
-  @close=&quot;api.close()&quot;
-&gt;
-  &lt;div class=&quot;flex h-full items-center gap-1 px-2&quot;&gt;
-    &lt;span class=&quot;...&quot;&gt;Design&lt;/span&gt;
-    &lt;span class=&quot;...&quot;&gt;Code&lt;/span&gt;
-    &lt;span class=&quot;...&quot;&gt;Preview&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;template #trailing&gt;
-    &lt;button&gt;&lt;MIcon name=&quot;notifications&quot; /&gt;&lt;/button&gt;
-    &lt;button&gt;&lt;MIcon name=&quot;settings&quot; /&gt;&lt;/button&gt;
-  &lt;/template&gt;
-&lt;/MBar&gt;`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-3&quot;>
+  <MBar
+    :icon=&quot;logoUrl&quot;
+    title=&quot;Studio&quot;
+    :maximized=&quot;isMaximized&quot;
+    @minimize=&quot;logBarAction('minimize')&quot;
+    @maximize=&quot;isMaximized = !isMaximized; logBarAction('maximize/restore')&quot;
+    @close=&quot;logBarAction('close')&quot;
+  >
+    <div class=&quot;flex h-full items-center gap-1 px-2&quot;>
+      <span class=&quot;rounded-t bg-surface px-3 py-1 text-label-small text-on-surface&quot;>Design</span>
+      <span class=&quot;rounded-t px-3 py-1 text-label-small text-on-surface-variant&quot;>Code</span>
+      <span class=&quot;rounded-t px-3 py-1 text-label-small text-on-surface-variant&quot;>Preview</span>
+    </div>
+    <template #trailing>
+      <button class=&quot;m3-docs-bar-btn&quot; type=&quot;button&quot;>
+        <MBadge :count=&quot;3&quot;>
+          <MIcon name=&quot;notifications&quot; :size=&quot;16&quot; class=&quot;text-on-surface-variant&quot; />
+        </MBadge>
+      </button>
+      <button class=&quot;m3-docs-bar-btn&quot; type=&quot;button&quot;>
+        <MIcon name=&quot;settings&quot; :size=&quot;16&quot; class=&quot;text-on-surface-variant&quot; />
+      </button>
+    </template>
+  </MBar>
+
+  <div class=&quot;flex h-56 bg-surface&quot;>
+    <div class=&quot;w-40 shrink-0 space-y-1 border-e border-outline-variant bg-surface-container-low p-3&quot;>
+      <div class=&quot;flex items-center gap-2 rounded-lg bg-secondary-container px-2 py-1.5 text-label-medium text-on-secondary-container&quot;>
+        <MIcon name=&quot;dashboard&quot; :size=&quot;16&quot; /> Dashboard
+      </div>
+      <div class=&quot;flex items-center gap-2 rounded-lg px-2 py-1.5 text-label-medium text-on-surface-variant&quot;>
+        <MIcon name=&quot;layers&quot; :size=&quot;16&quot; /> Layers
+      </div>
+      <div class=&quot;flex items-center gap-2 rounded-lg px-2 py-1.5 text-label-medium text-on-surface-variant&quot;>
+        <MIcon name=&quot;palette&quot; :size=&quot;16&quot; /> Assets
+      </div>
+    </div>
+    <div class=&quot;flex flex-1 items-center justify-center p-4&quot;>
+      <div class=&quot;grid grid-cols-3 gap-3&quot;>
+        <div v-for=&quot;i in 6&quot; :key=&quot;i&quot; class=&quot;h-14 w-20 rounded-lg bg-surface-container&quot; />
+      </div>
+    </div>
+  </div>
+</div>
+<p class=&quot;mt-2 text-label-medium text-on-surface-variant&quot;>Last action: <span class=&quot;font-medium text-on-surface&quot;>{{ barLastAction }}</span></p>`"
+      :script="`import { ref } from 'vue'
+import { MBar, MBadge, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const barLastAction = ref('—')
+const isMaximized = ref(true)
+// Stand-in app logo — a real app would point \`icon\` at its own asset (e.g. \`/logo.png\`).
+const logoUrl = &quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236750A4'/%3E%3Ctext x='12' y='16.5' font-size='12' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E&quot;
+function logBarAction(action: string) {
+  barLastAction.value = action
+}`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant shadow-elevation-3">
         <MBar

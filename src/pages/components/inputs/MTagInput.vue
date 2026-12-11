@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string[]>(['vue'])
 const tags = ref<string[]>(['Vue', 'TypeScript'])
@@ -53,21 +54,24 @@ const tagInputEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTagInput</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTagInput</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Tag Input"
       description="Type and press Enter or comma to add tags. Backspace removes the last tag."
-      :code="`<MTagInput
-  v-model=&quot;tags&quot;
-  label=&quot;Skills&quot;
-  leading-icon=&quot;sell&quot;
-  placeholder=&quot;Add a skill...&quot;
-/>`"
-      :script="`const tags = ref(['Vue', 'TypeScript'])`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTagInput v-model=&quot;tags&quot; label=&quot;Skills&quot; leading-icon=&quot;sell&quot; placeholder=&quot;Add a skill...&quot; />
+  <MTagInput v-model=&quot;tags&quot; label=&quot;Skills (outlined)&quot; leading-icon=&quot;sell&quot; variant=&quot;outlined&quot; :clearable=&quot;true&quot; placeholder=&quot;Add a skill...&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTagInput } from '@m3ui-vue/m3ui-vue'
+
+const tags = ref<string[]>(['Vue', 'TypeScript'])`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTagInput v-model="tags" label="Skills" leading-icon="sell" placeholder="Add a skill..." />
@@ -78,8 +82,14 @@ const tagInputEvents: EventDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MTagInput v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MTagInput v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MTagInput v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+  <MTagInput v-model=&quot;tonalSel&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTagInput } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<string[]>(['vue'])`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTagInput v-model="tonalSel" label="Label" tonal />
@@ -90,8 +100,15 @@ const tagInputEvents: EventDef[] = [
     <ComponentDemo
       title="Max tags & Required"
       description="maxTags caps how many tags can be added; required adds an asterisk to the label."
-      :code="`<MTagInput v-model=&quot;tags&quot; label=&quot;Up to 3&quot; :max-tags=&quot;3&quot; />
-<MTagInput v-model=&quot;tags&quot; label=&quot;Required&quot; :required=&quot;true&quot; />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTagInput v-model=&quot;tagsMax&quot; label=&quot;Up to 3 tags&quot; :max-tags=&quot;3&quot; leading-icon=&quot;sell&quot; hint=&quot;Tag input stops accepting new tags at 3&quot; />
+  <MTagInput v-model=&quot;tagsRequired&quot; label=&quot;Required&quot; :required=&quot;true&quot; variant=&quot;outlined&quot; leading-icon=&quot;sell&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTagInput } from '@m3ui-vue/m3ui-vue'
+
+const tagsMax = ref<string[]>(['Vue'])
+const tagsRequired = ref<string[]>([])`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTagInput v-model="tagsMax" label="Up to 3 tags" :max-tags="3" leading-icon="sell" hint="Tag input stops accepting new tags at 3" />
@@ -102,12 +119,18 @@ const tagInputEvents: EventDef[] = [
     <ComponentDemo
       title="Debounce"
       description="Debounce tag changes. Tags appear instantly but @debounced fires after the user stops adding/removing."
-      :code='`<MTagInput
-  v-model=&quot;tags&quot;
-  label=&quot;Skills&quot;
-  :debounce=&quot;500&quot;
-  @debounced=&quot;saveTags&quot;
-/>`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTagInput v-model=&quot;tags&quot; label=&quot;Skills (500ms)&quot; leading-icon=&quot;sell&quot; placeholder=&quot;Add a skill...&quot; :debounce=&quot;500&quot; @debounced=&quot;onTagsDebounced&quot; />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ tagsDebounceLog || 'Add/remove tags — @debounced fires after 500ms' }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTagInput } from '@m3ui-vue/m3ui-vue'
+
+const tags = ref<string[]>(['Vue'])
+const tagsDebounceLog = ref('')
+function onTagsDebounced(v: string[]) { tagsDebounceLog.value = \`@debounced: [\${v.join(', ')}]\` }`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTagInput v-model="tagsDebounce" label="Skills (500ms)" leading-icon="sell" placeholder="Add a skill..." :debounce="500" @debounced="onTagsDebounced" />

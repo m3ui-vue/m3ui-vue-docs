@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
+import { MShape } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import InlineCode from '@/components/InlineCode.vue'
+import StylesHero from '@/components/guide/styles/StylesHero.vue'
+import StyleSection from '@/components/guide/styles/StyleSection.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import ColorMap from '@/components/guide/styles/ColorMap.vue'
+import StylesNext from '@/components/guide/styles/StylesNext.vue'
 
 interface Role { name: string; use: string }
 
@@ -132,6 +138,17 @@ const groups: { group: string; note?: string; roles: Role[] }[] = [
   },
 ]
 
+// Every role with its group, for the map's inspector
+const allRoles = groups.flatMap((g) => g.roles.map((r) => ({ ...r, group: g.group })))
+
+// The hero: four fills holding the text that belongs on them
+const heroPairs = [
+  { role: 'primary', shape: 'Circle', label: 'on-primary' },
+  { role: 'secondary-container', shape: 'Square', label: 'on-secondary-container' },
+  { role: 'tertiary', shape: 'Cookie4Sided', label: 'on-tertiary' },
+  { role: 'error-container', shape: 'Pill', label: 'on-error-container' },
+] as const
+
 const utilities = ['bg', 'text', 'border', 'outline', 'ring', 'divide', 'fill', 'stroke', 'from / via / to', 'caret', 'accent', 'decoration', 'shadow']
 
 const tailwindCode = `<div class="rounded-xl bg-primary-container p-4 text-on-primary-container">
@@ -161,80 +178,117 @@ const primary = getComputedStyle(document.documentElement)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Colors</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Every Material 3 color role is a CSS variable, <code>--color-&lt;role&gt;</code>, and a Tailwind color of the same
-      name, so <code>bg-primary</code>, <code>text-on-surface-variant</code> or <code>border-outline</code> work in your
-      own markup. They follow the active palette and dark mode by themselves.
-    </p>
-
-    <h2 class="mb-4 text-headline-small font-medium">Using them</h2>
-    <div class="mb-6 grid gap-4 lg:grid-cols-2">
-      <div>
-        <h3 class="mb-2 text-title-medium font-medium">Tailwind utilities</h3>
-        <MCodeEditor :model-value="tailwindCode" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
-      </div>
-      <div>
-        <h3 class="mb-2 text-title-medium font-medium">Plain CSS</h3>
-        <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
-      </div>
-    </div>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Tailwind v4 makes each <code>--color-*</code> variable of the theme a color for every color utility:
-    </p>
-    <div class="mb-6 flex flex-wrap gap-2">
-      <span
-        v-for="u in utilities"
-        :key="u"
-        class="rounded-md bg-surface-container-high px-2 py-0.5 font-['Roboto_Mono'] text-body-small text-primary"
-      >{{ u }}-*</span>
-    </div>
-    <MCard class="mb-6 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <p class="text-body-medium text-on-surface-variant">
-        <strong class="text-on-surface">Pair a fill with its on- role:</strong> text on <code>primary-container</code> is
-        <code>on-primary-container</code>, text on any surface is <code>on-surface</code> or <code>on-surface-variant</code>.
-        Every palette keeps those pairs readable, in light and dark.
+    <StylesHero>
+      <h1 class="mb-2 text-headline-large font-medium">Colors</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Every Material 3 color role is a CSS variable, <code>--color-&lt;role&gt;</code>, and a Tailwind color of the same
+        name, so <code>bg-primary</code>, <code>text-on-surface-variant</code> or <code>border-outline</code> work in your
+        own markup. They follow the active palette and dark mode by themselves.
       </p>
-    </MCard>
-    <h3 class="mb-2 text-title-medium font-medium">From JavaScript</h3>
-    <MCodeEditor :model-value="jsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" class="mb-10" />
-
-    <h2 class="mb-4 text-headline-small font-medium">All color roles</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      The swatches show the active palette. Click a variable or a class to copy it.
-    </p>
-
-    <MCard class="mb-10 overflow-hidden">
-      <div v-for="g in groups" :key="g.group" class="border-b border-outline-variant last:border-b-0">
-        <div class="bg-surface-container px-4 py-2">
-          <p class="text-label-large font-medium text-on-surface-variant">{{ g.group }}</p>
-          <p v-if="g.note" class="text-body-small text-on-surface-variant">{{ g.note }}</p>
+      <template #art>
+        <div class="mx-auto grid w-full max-w-80 grid-cols-2 gap-2" aria-hidden="true">
+          <MShape v-for="h in heroPairs" :key="h.role" :shape="h.shape" :animate="false" class="aspect-square w-full">
+            <span
+              class="grid h-full w-full place-items-center p-4 text-center text-label-medium font-medium [overflow-wrap:anywhere]"
+              :style="{ background: `var(--color-${h.role})`, color: `var(--color-${h.label})` }"
+            >{{ h.label }}</span>
+          </MShape>
         </div>
-        <div
-          v-for="r in g.roles"
-          :key="r.name"
-          class="flex items-start gap-3 border-t border-outline-variant/50 px-4 py-3 first:border-t-0"
-        >
-          <span class="mt-0.5 h-8 w-8 shrink-0 rounded-full border border-outline-variant" :style="{ backgroundColor: `var(--color-${r.name})` }" />
-          <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span class="text-label-large">{{ r.name }}</span>
-              <span class="text-body-small text-on-surface-variant">{{ r.use }}</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <InlineCode :code="`--color-${r.name}`" />
-              <InlineCode :code="`bg-${r.name}`" />
-              <InlineCode :code="`text-${r.name}`" />
+      </template>
+    </StylesHero>
+
+    <StyleSection id="color-map" toc="Color map" n="01" overline="The scheme at a glance" shape="Clover4Leaf" tone="secondary">
+      <h2>Color map</h2>
+      <p>
+        The roles of the active palette laid out by family: each accent over its container, the status colors, the
+        surfaces from dim to bright and from the lowest container to the highest, then inverse, outline and fixed.
+        Pick a block to see what it's for, the text that goes on it and its names.
+      </p>
+      <ColorMap :roles="allRoles" />
+    </StyleSection>
+
+    <StyleSection id="using-them" toc="Using them" n="02" overline="In your markup" shape="Cookie6Sided" tone="primary">
+      <h2 class="mb-4 text-headline-small font-medium">Using them</h2>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="min-w-0">
+          <h3 class="mb-2 text-title-medium font-medium">Tailwind utilities</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="tailwindCode" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
+          </GuideCode>
+        </div>
+        <div class="min-w-0">
+          <h3 class="mb-2 text-title-medium font-medium">Plain CSS</h3>
+          <GuideCode>
+            <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
+          </GuideCode>
+        </div>
+      </div>
+      <div class="mt-6 rounded-[2rem] bg-surface-container-low p-5 sm:p-6">
+        <p class="mb-3 text-body-large text-on-surface-variant">
+          Tailwind v4 makes each <code>--color-*</code> variable of the theme a color for every color utility:
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span
+            v-for="u in utilities"
+            :key="u"
+            class="rounded-full bg-secondary-container px-3 py-1 font-mono text-label-large text-on-secondary-container"
+          >{{ u }}-*</span>
+        </div>
+      </div>
+      <GuideCallout tone="info" icon="info" class="mt-4">
+        <p>
+          <strong>Pair a fill with its on- role:</strong> text on <code>primary-container</code> is
+          <code>on-primary-container</code>, text on any surface is <code>on-surface</code> or <code>on-surface-variant</code>.
+          Every palette keeps those pairs readable, in light and dark.
+        </p>
+      </GuideCallout>
+      <h3 class="mb-2 text-title-medium font-medium">From JavaScript</h3>
+      <GuideCode>
+        <MCodeEditor :model-value="jsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+      </GuideCode>
+    </StyleSection>
+
+    <StyleSection id="all-color-roles" toc="All color roles" n="03" overline="Reference" shape="PixelCircle" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">All color roles</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        The swatches show the active palette. Click a variable or a class to copy it.
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <div v-for="g in groups" :key="g.group" class="overflow-hidden rounded-[2rem] bg-surface-container-low">
+          <div class="flex flex-col gap-1 px-5 pb-2 pt-4 sm:px-6">
+            <span class="text-title-large font-medium text-on-surface">{{ g.group }}</span>
+            <span v-if="g.note" class="max-w-[72ch] text-body-medium text-on-surface-variant">{{ g.note }}</span>
+          </div>
+          <div class="grid gap-1 p-2 md:grid-cols-2">
+            <div
+              v-for="r in g.roles"
+              :key="r.name"
+              class="flex min-w-0 items-start gap-3 rounded-[1.5rem] bg-surface px-4 py-3"
+            >
+              <span class="mt-0.5 h-11 w-11 shrink-0 rounded-[0.875rem] border border-outline-variant" :style="{ backgroundColor: `var(--color-${r.name})` }" />
+              <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                <div class="flex min-w-0 flex-col">
+                  <span class="text-label-large [overflow-wrap:anywhere]">{{ r.name }}</span>
+                  <span class="text-body-small text-on-surface-variant">{{ r.use }}</span>
+                </div>
+                <div class="flex min-w-0 flex-wrap gap-1.5">
+                  <InlineCode :code="`--color-${r.name}`" />
+                  <InlineCode :code="`bg-${r.name}`" />
+                  <InlineCode :code="`text-${r.name}`" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </MCard>
 
-    <p class="text-body-medium text-on-surface-variant">
-      Picking or building a palette, and writing your own, is on the
-      <RouterLink to="/styles/palettes" class="text-primary underline">Palettes</RouterLink> page.
-    </p>
+      <p class="mt-8 text-body-medium text-on-surface-variant">
+        Picking or building a palette, and writing your own, is on the
+        <RouterLink to="/styles/palettes" class="text-primary underline">Palettes</RouterLink> page.
+      </p>
+    </StyleSection>
+
+    <StylesNext />
   </div>
 </template>

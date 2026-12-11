@@ -6,6 +6,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const sampleData = {
   name: 'm3ui-vue',
@@ -35,18 +36,24 @@ const jsonViewerTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MJsonViewer</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A read-only, recursively expandable tree view for inspecting JSON-compatible data.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MJsonViewer</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A read-only, recursively expandable tree view for inspecting JSON-compatible data.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="JSON Viewer"
       description="Read-only tree view for inspecting JSON data with expand/collapse."
-      :code="`<MJsonViewer :data=&quot;data&quot; root-name=&quot;package&quot; :expand-depth=&quot;2&quot; />`"
-      :script="`import { MJsonViewer } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>
+    <MJsonViewer :data=&quot;sampleData&quot; root-name=&quot;package&quot; :expand-depth=&quot;2&quot; />
+  </MCard>
+</div>`"
+      :script="`import { MCard, MJsonViewer } from '@m3ui-vue/m3ui-vue'
 
-const data = {
+const sampleData = {
   name: 'm3ui-vue',
   version: '0.1.4',
   dependencies: { vue: '^3.5.0', tailwindcss: '^4.0.0' },
@@ -63,8 +70,24 @@ const data = {
     <ComponentDemo
       title="Custom Labels"
       description="Override the collapsed-node unit text via the labels prop, independent of the app-wide locale."
-      :code="`<MJsonViewer :data=&quot;data&quot; root-name=&quot;paquete&quot; :expand-depth=&quot;0&quot; :labels=&quot;labels&quot; />`"
-      :script="`const labels = { elements: 'elementos', fields: 'campos' }`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>
+    <MJsonViewer
+      :data=&quot;sampleData&quot;
+      root-name=&quot;paquete&quot;
+      :expand-depth=&quot;0&quot;
+      :labels=&quot;{ elements: 'elementos', fields: 'campos' }&quot;
+    />
+  </MCard>
+</div>`"
+      :script="`import { MCard, MJsonViewer } from '@m3ui-vue/m3ui-vue'
+
+const sampleData = {
+  name: 'm3ui-vue',
+  version: '0.1.4',
+  dependencies: { vue: '^3.5.0', tailwindcss: '^4.0.0' },
+  features: ['dark mode', 'material 3', 'tree-shaking'],
+}`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="p-4">

@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const showDateRangePicker = ref(false)
 const dateRangeModalVal = ref<DateRange>({ start: null, end: null })
@@ -26,7 +27,7 @@ const dateRangePickerModalProps: PropDef[] = [
   { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the header's toggle between picking and typing (Compose's showModeToggle)" },
   { name: 'locale', type: 'string', description: "Locale for month/day names. Falls back to the app's configured locale (createM3UI({ locale })) — same pattern as MRelativeTime" },
   { name: 'title', type: 'string', default: "'Select range'", description: 'Dialog title' },
-  { name: 'fullscreen', type: 'boolean', default: 'true', description: "Fill the screen (Compose's DateRangePickerSample, fillMaxSize); false: a centered 360px dialog at most 568dp tall" },
+  { name: 'fullscreen', type: "boolean | 'auto'", default: "'auto'", description: "'auto': full screen on phones, a dialog on wider windows (full screen while the window's shorter side is at most 480px, MDC-Android MaterialDatePicker's rule for range pickers), switching live on resize without losing the selection. true always fills the screen (Compose's DateRangePickerSample, fillMaxSize); false always opens a centered 360px dialog at most 568dp tall" },
   { name: 'confirmText', type: 'string', description: "The confirm button's text — defaults to the current locale's 'Save'" },
 ]
 
@@ -39,7 +40,9 @@ const dateRangePickerModalEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerModal</h1>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerModal</h1>
+    </PageHeader>
     <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
       MDateRangePickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MDateRangePicker</code> with <code class="font-mono">mode="modal"</code>, or <code class="font-mono">MDateRangePickerInline</code> inside an <code class="font-mono">MDialog</code> instead.
     </MAlert>
@@ -52,11 +55,19 @@ const dateRangePickerModalEvents: EventDef[] = [
 
     <ComponentDemo
       title="Date Range Picker Modal"
-      description="Modal date range picker. Select start and end dates within a dialog with range highlighting. The weekdays stay on top while the months scroll under them."
-      :code="`<template>
+      description="Modal date range picker. Select start and end dates within a dialog with range highlighting. The weekdays stay on top while the months scroll under them. Full screen on phones, a dialog on wider windows: resize the window while it's open to see it switch."
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
   <MButton @click=&quot;show = true&quot;>Pick range</MButton>
-  <MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; />
-</template>`"
+  <span v-if=&quot;range.start&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>
+    {{ range.start }} → {{ range.end ?? '...' }}
+  </span>
+</div>
+<MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDateRangePickerModal, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showDateRangePicker = true">Pick range</MButton>
@@ -70,10 +81,18 @@ const dateRangePickerModalEvents: EventDef[] = [
     <ComponentDemo
       title="Typing the range"
       description="display-mode=&quot;input&quot; opens it on Compose's DateRangeInput: a start and an end field in the locale's order. An end before the start (or a start after the end) shows &quot;Invalid date range input&quot; and isn't taken."
-      :code="`<template>
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
   <MButton @click=&quot;show = true&quot;>Type a range</MButton>
-  <MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />
-</template>`"
+  <span v-if=&quot;range.start&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>
+    {{ range.start }} → {{ range.end ?? '...' }}
+  </span>
+</div>
+<MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDateRangePickerModal, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showTypedRange = true">Type a range</MButton>

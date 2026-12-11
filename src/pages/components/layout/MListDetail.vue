@@ -10,6 +10,7 @@ import AdaptiveFrame from '@/components/demos/AdaptiveFrame.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const ldProps: PropDef[] = [
   { name: 'showDetail', type: 'boolean', default: 'false', description: 'Whether the detail is the current destination (v-model:showDetail). With one pane it decides which pane shows; with two, both always show' },
@@ -77,39 +78,74 @@ function openMail(id: number) {
   readIds.value = new Set(readIds.value).add(id)
 }
 
-const inboxCode = `<MListDetail
-  v-model:show-detail="open"
-  v-model:show-extra="tasksOpen"
-  resizable
-  resize-key="inbox"
-  class="h-dvh"
->
-  <template #list>
-    <MListItem
-      v-for="m in mails"
-      :key="m.id"
-      :title="m.from"
-      :subtitle="m.subject"
-      :avatar-name="m.from"
-      :active="m.id === selectedId"
-      clickable
-      @click="selectedId = m.id; open = true"
-    />
+const inboxCode = `<MListDetail v-model:show-detail="mailOpen" v-model:show-extra="tasksOpen" resizable resize-key="docs-inbox" class="h-full bg-surface-container">
+  <template #list="{ twoPane }">
+    <div class="flex h-full flex-col bg-surface-container">
+      <div class="flex items-center gap-2 px-4 pt-4 pb-2">
+        <span class="flex-1 text-title-large text-on-surface">Inbox</span>
+        <MIconButton icon="search" label="Search" />
+      </div>
+      <div class="flex-1 px-2 pb-2">
+        <div
+          v-for="m in mails"
+          :key="m.id"
+          class="mb-1 cursor-pointer rounded-xl px-3 py-3 transition-colors"
+          :class="twoPane && m.id === selectedMail ? 'bg-secondary-container' : 'bg-surface-container-lowest hover:bg-surface-container-high'"
+          @click="openMail(m.id)"
+        >
+          <div class="flex items-start gap-3">
+            <MAvatar :name="m.from" :size="40" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="flex-1 truncate text-body-large"
+                  :class="m.unread && !readIds.has(m.id) ? 'font-semibold text-on-surface' : 'text-on-surface-variant'"
+                >{{ m.from }}</span>
+                <span class="shrink-0 text-label-small text-on-surface-variant">{{ m.time }}</span>
+              </div>
+              <p class="truncate text-body-medium text-on-surface">{{ m.subject }}</p>
+              <p class="truncate text-body-small text-on-surface-variant">{{ m.preview }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </template>
-
   <template #detail="{ twoPane, back }">
-    <header class="flex items-center gap-2">
-      <!-- Back only matters when the detail replaced the list -->
-      <MIconButton v-if="!twoPane" icon="arrow_back" label="Back" @click="back" />
-      <h2>{{ mail.subject }}</h2>
-    </header>
-    <p>{{ mail.body }}</p>
+    <div v-if="mail" class="@container flex flex-col bg-surface-container-lowest" :class="twoPane ? 'my-2 me-2 min-h-[calc(100%-1rem)] rounded-2xl' : 'min-h-full'">
+      <div class="flex h-16 shrink-0 items-center gap-1 px-1">
+        <MIconButton v-if="!twoPane" icon="arrow_back" label="Back" @click="back" />
+        <span class="flex-1" />
+        <MIconButton v-model:checked="tasksOpen" icon="task_alt" label="Tasks" />
+        <MIconButton icon="archive" label="Archive" />
+        <MIconButton icon="delete" label="Delete" />
+        <MIconButton icon="more_vert" label="More" />
+      </div>
+      <div class="px-4 pt-2 pb-8 @lg:px-6">
+        <h2 class="mb-4 text-headline-small text-on-surface">{{ mail.subject }}</h2>
+        <MChip class="mb-6">{{ mail.label }}</MChip>
+        <div class="mb-8 flex items-center gap-3">
+          <MAvatar :name="mail.from" :size="40" />
+          <div class="min-w-0 flex-1">
+            <p class="text-title-small text-on-surface">{{ mail.from }}</p>
+            <p class="text-body-small text-on-surface-variant">to me · {{ mail.time }}</p>
+          </div>
+          <MIconButton icon="reply" label="Reply" variant="tonal" />
+        </div>
+        <p class="whitespace-pre-line text-body-large text-on-surface">{{ mail.body }}</p>
+      </div>
+    </div>
   </template>
-
-  <!-- A third pane: beside both from 1200px, in the list's place at 840px, alone on phones -->
-  <template #extra="{ close }">
-    <MIconButton icon="close" label="Close" @click="close" />
-    <MCheckbox v-for="t in tasks" :key="t.id" v-model="t.done" :label="t.text" />
+  <template #extra="{ twoPane, close }">
+    <div class="flex flex-col bg-surface-container-lowest" :class="twoPane ? 'my-2 me-2 min-h-[calc(100%-1rem)] rounded-2xl' : 'min-h-full'">
+      <div class="flex h-16 shrink-0 items-center gap-1 ps-4 pe-1">
+        <span class="flex-1 text-title-large text-on-surface">Tasks</span>
+        <MIconButton icon="close" label="Close" @click="close" />
+      </div>
+      <div class="px-2 pb-4">
+        <MCheckbox v-for="t in tasks" :key="t.id" v-model="t.done" :label="t.text" class="px-2 py-1" />
+      </div>
+    </div>
   </template>
 </MListDetail>`
 
@@ -166,47 +202,105 @@ const contactAlign = ref<'center' | 'bottom'>('center')
 const contactAlways = ref(false)
 const contactResize = ref(false)
 const contact = computed(() => contacts.find((c) => c.id === contactId.value)!)
-const levitateCode = `<MListDetail
-  v-model:show-detail="open"
-  detail-adapt="levitate"
-  levitate-height="320px"
->
-  <template #list>
-    <MListItem v-for="c in contacts" :key="c.id" :title="c.name" clickable @click="id = c.id; open = true" />
-  </template>
-  <template #detail="{ levitated, back }">
-    <!-- On one pane it floats over the list; the scrim or Escape dismisses it -->
-    <MIconButton v-if="levitated" icon="close" label="Close" @click="back" />
-    <h2>{{ contact.name }}</h2>
-  </template>
-</MListDetail>
-
-<!-- A bottom sheet the user resizes by dragging its handle, also with two panes -->
+const levitateCode = `<div class="mb-3 flex gap-2">
+  <MChip clickable :selected="contactAlign === 'center'" @click="contactAlign = 'center'">Centered</MChip>
+  <MChip clickable :selected="contactAlign === 'bottom'" @click="contactAlign = 'bottom'">Bottom sheet</MChip>
+  <MChip clickable :selected="contactAlways" @click="contactAlways = !contactAlways">Two panes too</MChip>
+  <MChip clickable :selected="contactResize" @click="contactResize = !contactResize">Resizable</MChip>
+</div>
 <MListDetail
+  v-model:show-detail="contactOpen"
   detail-adapt="levitate"
-  detail-levitate-when="always"
-  levitate-align="bottom"
-  levitate-width="100%"
-  levitate-height="50%"
-  levitate-resize="bottom"
-/>`
+  :levitate-align="contactAlign"
+  :levitate-width="contactAlign === 'bottom' ? '100%' : undefined"
+  :levitate-height="contactAlign === 'bottom' ? '50%' : '320px'"
+  :detail-levitate-when="contactAlways ? 'always' : 'single-pane'"
+  :levitate-resize="contactResize ? 'bottom' : undefined"
+  class="h-full bg-surface"
+>
+  <template #list="{ twoPane }">
+    <div class="py-2">
+      <p class="px-4 pt-2 pb-3 text-title-large text-on-surface">Contacts</p>
+      <MListItem
+        v-for="c in contacts"
+        :key="c.id"
+        :title="c.name"
+        :subtitle="c.role"
+        :avatar-name="c.name"
+        :active="twoPane && c.id === contactId"
+        clickable
+        @click="contactId = c.id; contactOpen = true"
+      />
+    </div>
+  </template>
+  <template #detail="{ twoPane, levitated, back }">
+    <div class="flex h-full flex-col p-4" :class="twoPane && !levitated ? 'border-s border-outline-variant' : ''">
+      <div class="mb-4 flex items-center gap-3">
+        <MAvatar :name="contact.name" :size="56" />
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-title-large text-on-surface">{{ contact.name }}</p>
+          <p class="text-body-medium text-on-surface-variant">{{ contact.role }}</p>
+        </div>
+        <MIconButton v-if="levitated" icon="close" label="Close" @click="back" />
+      </div>
+      <MListItem :title="contact.phone" subtitle="Mobile" icon="call" />
+      <MListItem :title="contact.email" subtitle="Email" icon="mail" />
+    </div>
+  </template>
+</MListDetail>`
 </script>
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MListDetail</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's list-detail layout: a list of items and the details of the selected one. When there's room
-      (840px and up, the expanded width class) both panes sit side by side; on smaller screens only one shows,
-      the detail sliding in over the list when you open an item and back out on <code>back()</code>. It measures
-      its own width, so it adapts inside a column or a dialog too. Both panes stay mounted, so the list keeps its
-      scroll position. It has no default size: give it a height so each pane scrolls on its own.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MListDetail</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's list-detail layout: a list of items and the details of the selected one. When there's room
+        (840px and up, the expanded width class) both panes sit side by side; on smaller screens only one shows,
+        the detail sliding in over the list when you open an item and back out on <code>back()</code>. It measures
+        its own width, so it adapts inside a column or a dialog too. Both panes stay mounted, so the list keeps its
+        scroll position. It has no default size: give it a height so each pane scrolls on its own.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Inbox"
       description="A mail client. On Phone the message opens over the list with a back arrow; on Desktop the list stays on the left and the open message is highlighted. Unread mails turn read when opened. With resizable, drag the handle between the panes (or tap it, or focus it and use the arrow keys): it settles to 360px, 412px, half, or hides a pane. The Tasks button opens an extra pane on Tablet and Phone; on Desktop it's always beside the other two (no resize handle with three panes)."
       :code="inboxCode"
+      :script="`import { computed, ref } from 'vue'
+import { MListDetail, MIconButton, MAvatar, MChip, MCheckbox } from '@m3ui-vue/m3ui-vue'
+
+// Inbox
+const mails = [
+  { id: 1, from: 'Ana Torres', subject: 'Design review moved to Thursday', preview: 'Hi team, the design review for the checkout flow is moving to Thursday at 10:00…', time: '9:41', unread: true, label: 'Work',
+    body: 'Hi team,\\n\\nThe design review for the checkout flow is moving to Thursday at 10:00, since half of us are at the offsite on Wednesday.\\n\\nPlease bring the latest prototypes and any open questions about the payment step. I\\'ll send the agenda tomorrow.\\n\\nThanks,\\nAna' },
+  { id: 2, from: 'Luis Gómez', subject: 'Release notes draft', preview: 'Here is the draft for 2.4. Can you check the part about the new filters?', time: '8:15', unread: true, label: 'Work',
+    body: 'Here is the draft for 2.4. Can you check the part about the new filters? I\\'m not sure the wording about saved searches is clear enough for people who never used them.\\n\\nLuis' },
+  { id: 3, from: 'Airline', subject: 'Your boarding pass for MAD → LIS', preview: 'Check-in is open. Your seat is 14C, boarding starts at 07:20.', time: 'Yesterday', unread: false, label: 'Travel',
+    body: 'Check-in is open for your flight from Madrid to Lisbon.\\n\\nSeat: 14C\\nBoarding: 07:20, gate K42\\n\\nHave a good trip!' },
+  { id: 4, from: 'Marta Ruiz', subject: 'Dinner on Saturday?', preview: 'We were thinking of trying the new place near the park. Are you in?', time: 'Mon', unread: false, label: 'Personal',
+    body: 'We were thinking of trying the new place near the park on Saturday around 21:00. Are you in? Bring Pablo if he\\'s around.' },
+  { id: 5, from: 'Bank', subject: 'Your monthly statement is ready', preview: 'Your statement for September is now available in the app.', time: 'Oct 1', unread: false, label: 'Finance',
+    body: 'Your statement for September is now available in the app and online banking.' },
+  { id: 6, from: 'Sofía Lima', subject: 'Roadmap Q4', preview: 'I put together a first version of the roadmap, feedback welcome before Friday.', time: 'Sep 29', unread: false, label: 'Work',
+    body: 'I put together a first version of the Q4 roadmap. Feedback welcome before Friday, especially on the mobile items.' },
+]
+const selectedMail = ref<number | null>(1)
+const mailOpen = ref(false)
+const tasksOpen = ref(false)
+const tasks = ref([
+  { id: 1, text: 'Send the checkout prototypes', done: false },
+  { id: 2, text: 'Review the 2.4 release notes', done: true },
+  { id: 3, text: 'Book the airport taxi', done: false },
+  { id: 4, text: 'Reply about Saturday dinner', done: false },
+])
+const readIds = ref(new Set<number>())
+const mail = computed(() => mails.find((m) => m.id === selectedMail.value))
+function openMail(id: number) {
+  selectedMail.value = id
+  mailOpen.value = true
+  readIds.value = new Set(readIds.value).add(id)
+}`"
     >
       <AdaptiveFrame height="560px" initial="desktop">
         <MListDetail v-model:show-detail="mailOpen" v-model:show-extra="tasksOpen" resizable resize-key="docs-inbox" class="h-full bg-surface-container">
@@ -285,24 +379,84 @@ const levitateCode = `<MListDetail
     <ComponentDemo
       title="Settings"
       description="A settings screen: sections on the left, their options on the right. On Phone a section opens as its own page; the switches keep their values whichever layout you're in."
-      :code="`<MListDetail v-model:show-detail=&quot;open&quot; list-width=&quot;300px&quot;>
-  <template #list>
-    <MListItem
-      v-for=&quot;s in sections&quot;
-      :key=&quot;s.id&quot;
-      :title=&quot;s.label&quot;
-      :subtitle=&quot;s.desc&quot;
-      :icon=&quot;s.icon&quot;
-      :active=&quot;s.id === section&quot;
-      clickable
-      @click=&quot;section = s.id; open = true&quot;
-    />
+      :code="`<MListDetail v-model:show-detail=&quot;settingsOpen&quot; list-width=&quot;300px&quot; class=&quot;h-full&quot;>
+  <template #list=&quot;{ twoPane }&quot;>
+    <div class=&quot;py-2&quot;>
+      <p class=&quot;px-4 pt-2 pb-3 text-title-large text-on-surface&quot;>Settings</p>
+      <MListItem
+        v-for=&quot;s in sections&quot;
+        :key=&quot;s.id&quot;
+        :title=&quot;s.label&quot;
+        :subtitle=&quot;s.desc&quot;
+        :icon=&quot;s.icon&quot;
+        :active=&quot;twoPane &amp;&amp; s.id === section&quot;
+        :trailing-icon=&quot;twoPane ? undefined : 'chevron_right'&quot;
+        clickable
+        @click=&quot;section = s.id; settingsOpen = true&quot;
+      />
+    </div>
   </template>
   <template #detail=&quot;{ twoPane, back }&quot;>
-    <MIconButton v-if=&quot;!twoPane&quot; icon=&quot;arrow_back&quot; label=&quot;Back&quot; @click=&quot;back&quot; />
-    <MSwitch v-for=&quot;p in prefsOf(section)&quot; :key=&quot;p.key&quot; v-model=&quot;prefs[p.key]&quot; :label=&quot;p.label&quot; />
+    <div class=&quot;h-full py-2&quot; :class=&quot;twoPane ? 'border-s border-outline-variant' : ''&quot;>
+      <div class=&quot;flex items-center gap-2 px-2 pt-1 pb-2&quot; :class=&quot;twoPane ? 'ps-4' : ''&quot;>
+        <MIconButton v-if=&quot;!twoPane&quot; icon=&quot;arrow_back&quot; label=&quot;Back&quot; @click=&quot;back&quot; />
+        <MIcon :name=&quot;currentSection.icon&quot; class=&quot;text-primary&quot; />
+        <span class=&quot;text-title-large text-on-surface&quot;>{{ currentSection.label }}</span>
+      </div>
+      <template v-for=&quot;(p, i) in sectionPrefs[section]&quot; :key=&quot;p.key&quot;>
+        <MDivider v-if=&quot;i&quot; class=&quot;mx-4&quot; />
+        <div class=&quot;flex items-center gap-4 px-4 py-3&quot;>
+          <div class=&quot;min-w-0 flex-1&quot;>
+            <p class=&quot;text-body-large text-on-surface&quot;>{{ p.label }}</p>
+            <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ p.hint }}</p>
+          </div>
+          <MSwitch v-model=&quot;prefs[p.key]!&quot; :aria-label=&quot;p.label&quot; />
+        </div>
+      </template>
+    </div>
   </template>
 </MListDetail>`"
+      :script="`import { computed, ref } from 'vue'
+import { MListDetail, MListItem, MIconButton, MIcon, MSwitch, MDivider } from '@m3ui-vue/m3ui-vue'
+
+// Settings
+const sections = [
+  { id: 'notifications', label: 'Notifications', icon: 'notifications', desc: 'Push, email, sounds' },
+  { id: 'privacy', label: 'Privacy', icon: 'lock', desc: 'Profile visibility, data' },
+  { id: 'display', label: 'Display', icon: 'brightness_6', desc: 'Theme, text size' },
+  { id: 'storage', label: 'Storage', icon: 'storage', desc: '12.4 GB of 64 GB used' },
+]
+const section = ref('notifications')
+const settingsOpen = ref(false)
+const prefs = ref<Record<string, boolean>>({
+  push: true, email: false, sounds: true, digest: true,
+  publicProfile: false, activity: true, analytics: false,
+  dark: false, largeText: false, reduceMotion: false,
+  autoClean: true, offline: false,
+})
+const sectionPrefs: Record<string, { key: string; label: string; hint: string }[]> = {
+  notifications: [
+    { key: 'push', label: 'Push notifications', hint: 'Messages and mentions' },
+    { key: 'email', label: 'Email notifications', hint: 'A copy of every notification' },
+    { key: 'sounds', label: 'Sounds', hint: 'Play a sound for new messages' },
+    { key: 'digest', label: 'Weekly digest', hint: 'A summary every Monday' },
+  ],
+  privacy: [
+    { key: 'publicProfile', label: 'Public profile', hint: 'Anyone can see your profile' },
+    { key: 'activity', label: 'Show activity status', hint: 'Others see when you\\'re online' },
+    { key: 'analytics', label: 'Share usage data', hint: 'Helps improve the app' },
+  ],
+  display: [
+    { key: 'dark', label: 'Dark theme', hint: 'Easier on the eyes at night' },
+    { key: 'largeText', label: 'Large text', hint: 'Bigger body text everywhere' },
+    { key: 'reduceMotion', label: 'Reduce motion', hint: 'Fewer animations' },
+  ],
+  storage: [
+    { key: 'autoClean', label: 'Clean up automatically', hint: 'Remove cached files after 30 days' },
+    { key: 'offline', label: 'Offline mode', hint: 'Keep recent items on this device' },
+  ],
+}
+const currentSection = computed(() => sections.find((s) => s.id === section.value)!)`"
     >
       <AdaptiveFrame height="440px" initial="tablet">
         <MListDetail v-model:show-detail="settingsOpen" list-width="300px" class="h-full">
@@ -349,6 +503,23 @@ const levitateCode = `<MListDetail
       title="Levitated detail"
       description="With detail-adapt='levitate', a one-pane layout (Phone, Tablet) doesn't replace the list with the detail: the detail floats over it, fading in over a scrim (M3's levitate adapt strategy). Click the scrim or press Escape to dismiss it. Switch the alignment to make it a bottom sheet. On Desktop both panes sit side by side as usual, unless Two panes too is on (detail-levitate-when='always'): then the list fills the layout and the detail floats over it there as well. With Resizable (levitate-resize), drag the handle at the top of the pane to resize it, from 48px to the whole layout, or click it to go expanded, collapsed and back."
       :code="levitateCode"
+      :script="`import { computed, ref } from 'vue'
+import { MListDetail, MListItem, MIconButton, MAvatar, MChip } from '@m3ui-vue/m3ui-vue'
+
+// Contacts (levitate)
+const contacts = [
+  { id: 1, name: 'Ana Torres', role: 'Product designer', phone: '+34 612 345 678', email: 'ana@example.com' },
+  { id: 2, name: 'Luis Gómez', role: 'Engineering manager', phone: '+34 622 111 222', email: 'luis@example.com' },
+  { id: 3, name: 'Marta Ruiz', role: 'Photographer', phone: '+351 912 000 111', email: 'marta@example.com' },
+  { id: 4, name: 'Sofía Lima', role: 'Product owner', phone: '+34 633 444 555', email: 'sofia@example.com' },
+  { id: 5, name: 'Pablo Ortega', role: 'Data analyst', phone: '+34 644 777 888', email: 'pablo@example.com' },
+]
+const contactId = ref(1)
+const contactOpen = ref(false)
+const contactAlign = ref<'center' | 'bottom'>('center')
+const contactAlways = ref(false)
+const contactResize = ref(false)
+const contact = computed(() => contacts.find((c) => c.id === contactId.value)!)`"
     >
       <div class="mb-3 flex gap-2">
         <MChip clickable :selected="contactAlign === 'center'" @click="contactAlign = 'center'">Centered</MChip>

@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const segmentedProps: PropDef[] = [
   { name: 'modelValue', type: 'V | V[]', description: "Selected value, or values with multiSelect (v-model); typed after the options' values (MSegmentedButton is generic over V extends string | number)" },
@@ -46,24 +47,29 @@ const segmentedMulti = ref<string[]>(['bold'])
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSegmentedButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A row of joined segments for choosing between a small set of related options — single or multi select.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSegmentedButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A row of joined segments for choosing between a small set of related options — single or multi select.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Single Select"
       description="Only one segment can be active at a time. Segments share the width equally; the selected one shows a check that springs in while its label slides aside to stay centered."
-      :code="`<template>
-  <MSegmentedButton
-    v-model=&quot;value&quot;
-    :options=&quot;[
-      { value: 'day', label: 'Day' },
-      { value: 'week', label: 'Week' },
-      { value: 'month', label: 'Month' },
-    ]&quot;
-  />
-</template>`"
+      :code="`<MSegmentedButton
+  v-model=&quot;segmentedValue&quot;
+  :options=&quot;[
+    { value: 'day', label: 'Day' },
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+  ]&quot;
+/>
+<span class=&quot;text-body-medium text-on-surface-variant&quot;>Selected: {{ segmentedValue }}</span>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+
+const segmentedValue = ref('day')`"
     >
       <MSegmentedButton
         v-model="segmentedValue"
@@ -79,17 +85,20 @@ const segmentedMulti = ref<string[]>(['bold'])
     <ComponentDemo
       title="Multi Select"
       description="Multiple segments can be active simultaneously. With an icon, the icon and the check crossfade."
-      :code="`<template>
-  <MSegmentedButton
-    v-model=&quot;values&quot;
-    :options=&quot;[
-      { value: 'bold', label: 'Bold', icon: 'format_bold' },
-      { value: 'italic', label: 'Italic', icon: 'format_italic' },
-      { value: 'underline', label: 'Underline', icon: 'format_underlined' },
-    ]&quot;
-    :multi-select=&quot;true&quot;
-  />
-</template>`"
+      :code="`<MSegmentedButton
+  v-model=&quot;values&quot;
+  :options=&quot;[
+    { value: 'bold', label: 'Bold', icon: 'format_bold' },
+    { value: 'italic', label: 'Italic', icon: 'format_italic' },
+    { value: 'underline', label: 'Underline', icon: 'format_underlined' },
+  ]&quot;
+  :multi-select=&quot;true&quot;
+/>
+<span class=&quot;text-body-medium text-on-surface-variant&quot;>Selected: {{ values.join(', ') }}</span>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+
+const values = ref<string[]>(['bold'])`"
     >
       <MSegmentedButton
         v-model="segmentedMulti"

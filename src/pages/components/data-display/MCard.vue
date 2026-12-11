@@ -9,6 +9,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import { ref } from 'vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const cardProps: PropDef[] = [
   { name: 'variant', type: "'elevated' | 'filled' | 'outlined'", default: "'elevated'", description: 'Card surface style' },
@@ -40,20 +41,34 @@ const lastAction = ref('none')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCard</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A flexible surface for grouping related content — three variants following the M3 elevation system,
-      with optional header image, structured title/subtitle, and action buttons.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCard</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A flexible surface for grouping related content — three variants following the M3 elevation system,
+        with optional header image, structured title/subtitle, and action buttons.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
       description="Three card surface styles following the M3 elevation system."
       :code="`<template>
-  <MCard variant=&quot;elevated&quot; class=&quot;p-6&quot;>Elevated</MCard>
-  <MCard variant=&quot;filled&quot; class=&quot;p-6&quot;>Filled</MCard>
-  <MCard variant=&quot;outlined&quot; class=&quot;p-6&quot;>Outlined</MCard>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+    <MCard variant=&quot;elevated&quot; class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Elevated</h3>
+      <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>Shadow-based elevation</p>
+    </MCard>
+    <MCard variant=&quot;filled&quot; class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Filled</h3>
+      <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>Tinted background</p>
+    </MCard>
+    <MCard variant=&quot;outlined&quot; class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Outlined</h3>
+      <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>Border-based</p>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-3">
         <MCard variant="elevated" class="p-6">
@@ -75,10 +90,18 @@ const lastAction = ref('none')
       title="Clickable"
       description="Cards with hover/press elevation (varies by variant, per M3 Compose: elevated lifts to Level 2 on hover, filled to Level 1, outlined stays flat) plus an M3 state layer (8% hover, 10% on keyboard focus and press), same as MButton/MListItem. Also Tab-focusable and activatable with Enter/Space, with a focus ring (or border color, for outlined) on keyboard focus — try tabbing to one instead of clicking."
       :code="`<template>
-  <MCard :clickable=&quot;true&quot; class=&quot;p-6&quot;>
-    Click me — I have hover feedback
-  </MCard>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+    <MCard :clickable=&quot;true&quot; class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Clickable elevated</h3>
+      <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>Hover/press to see the elevation change + state layer</p>
+    </MCard>
+    <MCard :clickable=&quot;true&quot; variant=&quot;outlined&quot; class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Clickable outlined</h3>
+      <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>No shadow on hover (M3), only the state layer</p>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard :clickable="true" class="p-6">
@@ -96,13 +119,20 @@ const lastAction = ref('none')
       title="Clickable with actions inside"
       description="A whole card that opens something, with its own buttons. Pressing or clicking a button (or a link, a field, or anything marked data-card-action) doesn't press or click the card; Enter on a focused button activates the button, not the card."
       :code="`<template>
-  <MCard clickable title=&quot;Mountain cabin&quot; subtitle=&quot;2 guests · 1 bedroom&quot; @click=&quot;open&quot;>
-    <template #actions>
-      <MButton variant=&quot;text&quot; @click=&quot;share&quot;>Share</MButton>
-      <MButton variant=&quot;tonal&quot; @click=&quot;book&quot;>Book</MButton>
-    </template>
-  </MCard>
+  <div class=&quot;flex w-full flex-col gap-3&quot;>
+    <MCard clickable title=&quot;Mountain cabin&quot; subtitle=&quot;2 guests · 1 bedroom&quot; class=&quot;w-72&quot; @click=&quot;lastAction = 'Card opened'&quot;>
+      <template #actions>
+        <MButton variant=&quot;text&quot; @click=&quot;lastAction = 'Shared'&quot;>Share</MButton>
+        <MButton variant=&quot;tonal&quot; @click=&quot;lastAction = 'Booked'&quot;>Book</MButton>
+      </template>
+    </MCard>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>Last action: {{ lastAction }}</p>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MButton } from '@m3ui-vue/m3ui-vue'
+
+const lastAction = ref('none')`"
     >
       <div class="flex w-full flex-col gap-3">
         <MCard clickable title="Mountain cabin" subtitle="2 guests · 1 bedroom" class="w-72" @click="lastAction = 'Card opened'">
@@ -119,10 +149,19 @@ const lastAction = ref('none')
       title="Dragged"
       description="The M3 dragged state: elevated lifts to Level 4, filled and outlined to Level 3, with the 16% dragged state layer. MCard doesn't drag by itself: set dragged from your drag code (e.g. MDragDropList's dragging slot value)."
       :code="`<template>
-  <MCard variant=&quot;elevated&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Elevated</MCard>
-  <MCard variant=&quot;filled&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Filled</MCard>
-  <MCard variant=&quot;outlined&quot; :dragged=&quot;dragging&quot; class=&quot;p-6&quot;>Outlined</MCard>
+  <div class=&quot;flex w-full flex-col gap-4&quot;>
+    <MButton variant=&quot;tonal&quot; class=&quot;self-start&quot; @click=&quot;draggedCard = !draggedCard&quot;>{{ draggedCard ? 'Drop' : 'Lift' }}</MButton>
+    <div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+      <MCard variant=&quot;elevated&quot; :dragged=&quot;draggedCard&quot; class=&quot;p-6&quot;>Elevated</MCard>
+      <MCard variant=&quot;filled&quot; :dragged=&quot;draggedCard&quot; class=&quot;p-6&quot;>Filled</MCard>
+      <MCard variant=&quot;outlined&quot; :dragged=&quot;draggedCard&quot; class=&quot;p-6&quot;>Outlined</MCard>
+    </div>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MButton } from '@m3ui-vue/m3ui-vue'
+
+const draggedCard = ref(false)`"
     >
       <div class="flex w-full flex-col gap-4">
         <MButton variant="tonal" class="self-start" @click="draggedCard = !draggedCard">{{ draggedCard ? 'Drop' : 'Lift' }}</MButton>
@@ -138,13 +177,26 @@ const lastAction = ref('none')
       title="Disabled"
       description="The disabled prop uses each variant's own M3 disabled color, opaque as in Compose (elevated swaps to plain surface and keeps its Level 1 shadow, filled to surface-variant at 38% over its own container, outlined dims only its border), with the content at 38% — and, combined with clickable, blocks all interaction (mouse, keyboard focus, and the hover/press state layer)."
       :code="`<template>
-  <MCard variant=&quot;elevated&quot; disabled class=&quot;p-6&quot;>Disabled elevated</MCard>
-  <MCard variant=&quot;filled&quot; disabled class=&quot;p-6&quot;>Disabled filled</MCard>
-  <MCard variant=&quot;outlined&quot; disabled class=&quot;p-6&quot;>Disabled outlined</MCard>
-  <MCard variant=&quot;elevated&quot; :clickable=&quot;true&quot; disabled class=&quot;p-6&quot;>
-    Disabled + clickable — no hover/press/focus at all
-  </MCard>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+    <MCard variant=&quot;elevated&quot; disabled class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Disabled elevated</h3>
+      <p class=&quot;mt-1 text-body-medium&quot;>Plain surface, keeps its Level 1 shadow</p>
+    </MCard>
+    <MCard variant=&quot;filled&quot; disabled class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Disabled filled</h3>
+      <p class=&quot;mt-1 text-body-medium&quot;>Surface-variant at 38% over its container</p>
+    </MCard>
+    <MCard variant=&quot;outlined&quot; disabled class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Disabled outlined</h3>
+      <p class=&quot;mt-1 text-body-medium&quot;>Background stays put, only the border dims (12%)</p>
+    </MCard>
+    <MCard variant=&quot;elevated&quot; :clickable=&quot;true&quot; disabled class=&quot;p-6&quot;>
+      <h3 class=&quot;text-title-medium font-medium&quot;>Disabled + clickable</h3>
+      <p class=&quot;mt-1 text-body-medium&quot;>No hover, press, or keyboard focus at all</p>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard variant="elevated" disabled class="p-6">
@@ -170,17 +222,22 @@ const lastAction = ref('none')
       title="With Image"
       description="Full-bleed header image via the image prop or media slot."
       :code="`<template>
-  <MCard
-    image=&quot;https://picsum.photos/seed/m3ui/400/200&quot;
-    image-alt=&quot;Landscape&quot;
-    class=&quot;w-72&quot;
-  >
-    <div class=&quot;p-4&quot;>
-      <h3>Card Title</h3>
-      <p>Card description here.</p>
-    </div>
-  </MCard>
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard image=&quot;https://picsum.photos/seed/m3ui-a/400/200&quot; image-alt=&quot;Photo&quot; class=&quot;w-72&quot;>
+      <div class=&quot;p-4&quot;>
+        <h3 class=&quot;text-title-medium font-medium&quot;>Mountain View</h3>
+        <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>A beautiful landscape</p>
+      </div>
+    </MCard>
+    <MCard image=&quot;https://picsum.photos/seed/m3ui-b/400/200&quot; image-alt=&quot;Photo&quot; variant=&quot;outlined&quot; class=&quot;w-72&quot;>
+      <div class=&quot;p-4&quot;>
+        <h3 class=&quot;text-title-medium font-medium&quot;>Ocean Breeze</h3>
+        <p class=&quot;mt-1 text-body-medium text-on-surface-variant&quot;>Outlined variant with image</p>
+      </div>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard image="https://picsum.photos/seed/m3ui-a/400/200" image-alt="Photo" class="w-72">
@@ -202,12 +259,20 @@ const lastAction = ref('none')
       title="Title & Subtitle"
       description="Use the title and subtitle props for structured text headers."
       :code="`<template>
-  <MCard title=&quot;Card Title&quot; subtitle=&quot;Supporting text goes here&quot; class=&quot;w-72&quot;>
-    <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
-      Card content using title and subtitle props for a structured layout.
-    </p>
-  </MCard>
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard title=&quot;Card Title&quot; subtitle=&quot;Supporting text goes here&quot; class=&quot;w-72&quot;>
+      <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
+        Card content using title and subtitle props for a structured layout.
+      </p>
+    </MCard>
+    <MCard title=&quot;Title Only&quot; class=&quot;w-72&quot;>
+      <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
+        A card with just a title, no subtitle.
+      </p>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard title="Card Title" subtitle="Supporting text goes here" class="w-72">
@@ -227,21 +292,38 @@ const lastAction = ref('none')
       title="Header Slot"
       description="Use the #header slot for custom layouts like an avatar with text."
       :code="`<template>
-  <MCard class=&quot;w-72&quot;>
-    <template #header>
-      <div class=&quot;flex items-center gap-3&quot;>
-        <MAvatar name=&quot;Alice Brown&quot; :size=&quot;40&quot; />
-        <div>
-          <h3 class=&quot;text-title-medium font-medium&quot;>Alice Brown</h3>
-          <p class=&quot;text-body-small text-on-surface-variant&quot;>Product Designer</p>
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard class=&quot;w-72&quot;>
+      <template #header>
+        <div class=&quot;flex items-center gap-3&quot;>
+          <MAvatar name=&quot;Alice Brown&quot; :size=&quot;40&quot; />
+          <div>
+            <h3 class=&quot;text-title-medium font-medium&quot;>Alice Brown</h3>
+            <p class=&quot;text-body-small text-on-surface-variant&quot;>Product Designer</p>
+          </div>
         </div>
-      </div>
-    </template>
-    <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
-      Custom header with avatar and role information.
-    </p>
-  </MCard>
+      </template>
+      <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
+        Custom header with avatar and role information.
+      </p>
+    </MCard>
+    <MCard variant=&quot;outlined&quot; class=&quot;w-72&quot;>
+      <template #header>
+        <div class=&quot;flex items-center gap-3&quot;>
+          <MAvatar name=&quot;Carlos Diaz&quot; :size=&quot;40&quot; />
+          <div>
+            <h3 class=&quot;text-title-medium font-medium&quot;>Carlos Diaz</h3>
+            <p class=&quot;text-body-small text-on-surface-variant&quot;>Engineer</p>
+          </div>
+        </div>
+      </template>
+      <p class=&quot;px-4 pb-4 text-body-medium text-on-surface-variant&quot;>
+        Outlined variant with custom header slot.
+      </p>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard, MAvatar } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard class="w-72">
@@ -279,16 +361,19 @@ const lastAction = ref('none')
       title="Actions"
       description="Use the #actions slot for bottom-aligned buttons."
       :code="`<template>
-  <MCard title=&quot;Confirm Action&quot; subtitle=&quot;This action cannot be undone.&quot; class=&quot;w-72&quot;>
-    <p class=&quot;px-4 pb-2 text-body-medium text-on-surface-variant&quot;>
-      Are you sure you want to proceed?
-    </p>
-    <template #actions>
-      <MButton variant=&quot;text&quot;>Cancel</MButton>
-      <MButton>Confirm</MButton>
-    </template>
-  </MCard>
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard title=&quot;Confirm Action&quot; subtitle=&quot;This action cannot be undone.&quot; class=&quot;w-72&quot;>
+      <p class=&quot;px-4 pb-2 text-body-medium text-on-surface-variant&quot;>
+        Are you sure you want to proceed?
+      </p>
+      <template #actions>
+        <MButton variant=&quot;text&quot;>Cancel</MButton>
+        <MButton>Confirm</MButton>
+      </template>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard title="Confirm Action" subtitle="This action cannot be undone." class="w-72">
@@ -307,22 +392,41 @@ const lastAction = ref('none')
       title="Complete Card"
       description="Image, title, subtitle, content, and action buttons combined."
       :code="`<template>
-  <MCard
-    image=&quot;https://picsum.photos/seed/m3ui-card/400/200&quot;
-    image-alt=&quot;Landscape&quot;
-    title=&quot;Mountain Adventure&quot;
-    subtitle=&quot;Explore the great outdoors&quot;
-    class=&quot;w-72&quot;
-  >
-    <p class=&quot;px-4 pb-2 text-body-medium text-on-surface-variant&quot;>
-      An unforgettable hiking experience through scenic mountain trails.
-    </p>
-    <template #actions>
-      <MButton variant=&quot;text&quot;>Learn More</MButton>
-      <MButton>Book Now</MButton>
-    </template>
-  </MCard>
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard
+      image=&quot;https://picsum.photos/seed/m3ui-card/400/200&quot;
+      image-alt=&quot;Mountain landscape&quot;
+      title=&quot;Mountain Adventure&quot;
+      subtitle=&quot;Explore the great outdoors&quot;
+      class=&quot;w-72&quot;
+    >
+      <p class=&quot;px-4 pb-2 text-body-medium text-on-surface-variant&quot;>
+        An unforgettable hiking experience through scenic mountain trails.
+      </p>
+      <template #actions>
+        <MButton variant=&quot;text&quot;>Learn More</MButton>
+        <MButton>Book Now</MButton>
+      </template>
+    </MCard>
+    <MCard
+      image=&quot;https://picsum.photos/seed/m3ui-card2/400/200&quot;
+      image-alt=&quot;Ocean view&quot;
+      title=&quot;Beach Getaway&quot;
+      subtitle=&quot;Relax by the sea&quot;
+      variant=&quot;outlined&quot;
+      class=&quot;w-72&quot;
+    >
+      <p class=&quot;px-4 pb-2 text-body-medium text-on-surface-variant&quot;>
+        A perfect weekend escape with sun, sand, and waves.
+      </p>
+      <template #actions>
+        <MButton variant=&quot;text&quot;>Details</MButton>
+        <MButton variant=&quot;tonal&quot;>Reserve</MButton>
+      </template>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MCard, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard

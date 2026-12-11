@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const week = [12, 18, 15, 22, 19, 27, 24]
 
@@ -76,21 +77,28 @@ const sparkEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSparkline</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small trend chart, drawn as SVG with no chart library: a line, an area or bars, for next to a number in a
-      stat card, a table or a list. It fills its box (size it with classes), and when the data changes the shape
-      springs to the new values. Screen readers hear a summary of the data instead of the drawing.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSparkline</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small trend chart, drawn as SVG with no chart library: a line, an area or bars, for next to a number in a
+        stat card, a table or a list. It fills its box (size it with classes), and when the data changes the shape
+        springs to the new values. Screen readers hear a summary of the data instead of the drawing.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Types"
       description="The same week as a line, an area and bars."
       :code="`<template>
-  <MSparkline :data=&quot;week&quot; />
-  <MSparkline :data=&quot;week&quot; type=&quot;area&quot; color=&quot;tertiary&quot; />
-  <MSparkline :data=&quot;week&quot; type=&quot;bar&quot; color=&quot;secondary&quot; />
+  <div class=&quot;flex flex-wrap items-center justify-center gap-8&quot;>
+    <div class=&quot;flex flex-col items-center gap-2&quot;><MSparkline :data=&quot;week&quot; class=&quot;h-12 w-36&quot; /><span class=&quot;text-label-medium text-on-surface-variant&quot;>line</span></div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;><MSparkline :data=&quot;week&quot; type=&quot;area&quot; color=&quot;tertiary&quot; class=&quot;h-12 w-36&quot; /><span class=&quot;text-label-medium text-on-surface-variant&quot;>area</span></div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;><MSparkline :data=&quot;week&quot; type=&quot;bar&quot; color=&quot;secondary&quot; class=&quot;h-12 w-36&quot; /><span class=&quot;text-label-medium text-on-surface-variant&quot;>bar</span></div>
+  </div>
 </template>`"
+      :script="`import { MSparkline } from '@m3ui-vue/m3ui-vue'
+
+const week = [12, 18, 15, 22, 19, 27, 24]`"
     >
       <div class="flex flex-wrap items-center justify-center gap-8">
         <div class="flex flex-col items-center gap-2"><MSparkline :data="week" class="h-12 w-36" /><span class="text-label-medium text-on-surface-variant">line</span></div>
@@ -103,12 +111,54 @@ const sparkEvents: EventDef[] = [
       title="Live Stat Cards"
       description="With MAnimatedNumber: a new point every two seconds, the line springs along and the number rolls."
       :code="`<template>
-  <MCard>
-    <span>Visitors</span>
-    <MAnimatedNumber :value=&quot;last(visitors)&quot; class=&quot;text-headline-medium&quot; />
-    <MSparkline :data=&quot;visitors&quot; type=&quot;area&quot; class=&quot;h-12 w-full&quot; />
-  </MCard>
+  <div class=&quot;grid w-full gap-3 sm:grid-cols-3&quot;>
+    <MCard v-for=&quot;card in [
+      { title: 'Visitors', data: visitors, format: {}, color: 'primary' },
+      { title: 'Revenue', data: revenue, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, color: 'tertiary' },
+      { title: 'Errors', data: errors, format: {}, color: 'error' },
+    ]&quot; :key=&quot;card.title&quot; variant=&quot;filled&quot; class=&quot;flex flex-col gap-1 p-4&quot;>
+      <span class=&quot;text-label-large text-on-surface-variant&quot;>{{ card.title }}</span>
+      <div class=&quot;flex items-baseline gap-2&quot;>
+        <MAnimatedNumber :value=&quot;last(card.data)&quot; :format=&quot;card.format&quot; locale=&quot;en&quot; class=&quot;text-headline-medium&quot; />
+        <MAnimatedNumber
+          :value=&quot;change(card.data)&quot;
+          :format=&quot;{ style: 'percent', signDisplay: 'always', maximumFractionDigits: 1 }&quot;
+          locale=&quot;en&quot;
+          class=&quot;text-label-large&quot;
+          :class=&quot;(change(card.data) >= 0) === (card.title !== 'Errors') ? 'text-success' : 'text-error'&quot;
+        />
+      </div>
+      <MSparkline :data=&quot;card.data&quot; type=&quot;area&quot; :color=&quot;card.color&quot; class=&quot;mt-2 h-12 w-full&quot; />
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { MSparkline, MAnimatedNumber, MCard } from '@m3ui-vue/m3ui-vue'
+
+// Live stat cards: a new point every two seconds
+function walk(start: number, n: number, drift: number) {
+  const out = [start]
+  for (let i = 1; i < n; i++) out.push(Math.max(1, out[i - 1]! + (Math.random() - 0.45) * drift))
+  return out.map((v) => Math.round(v))
+}
+const visitors = ref(walk(820, 16, 90))
+const revenue = ref(walk(3200, 16, 300))
+const errors = ref(walk(14, 16, 6))
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => {
+    const push = (r: typeof visitors, drift: number) => {
+      const last = r.value[r.value.length - 1]!
+      r.value = [...r.value.slice(1), Math.max(1, Math.round(last + (Math.random() - 0.45) * drift))]
+    }
+    push(visitors, 90)
+    push(revenue, 300)
+    push(errors, 6)
+  }, 2000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+const last = (a: number[]) => a[a.length - 1]!
+const change = (a: number[]) => (last(a) - a[0]!) / a[0]!`"
     >
       <div class="grid w-full gap-3 sm:grid-cols-3">
         <MCard v-for="card in [
@@ -136,8 +186,46 @@ const sparkEvents: EventDef[] = [
       title="In a List"
       description="A watchlist: each line in green or red against yesterday's close, drawn as a dashed baseline."
       :code="`<template>
-  <MSparkline :data=&quot;stock.data&quot; :baseline=&quot;stock.close&quot; :color=&quot;up ? 'success' : 'error'&quot; />
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md divide-y divide-outline-variant&quot;>
+    <div v-for=&quot;s in stocks&quot; :key=&quot;s.symbol&quot; class=&quot;flex items-center gap-4 px-4 py-3&quot;>
+      <span class=&quot;w-16 text-title-medium&quot;>{{ s.symbol }}</span>
+      <MSparkline :data=&quot;s.data&quot; :baseline=&quot;s.close&quot; :color=&quot;last(s.data) >= s.close ? 'success' : 'error'&quot; :show-last=&quot;false&quot; class=&quot;h-8 flex-1&quot; />
+      <div class=&quot;w-20 text-end&quot;>
+        <p class=&quot;text-body-large tabular-nums&quot;>{{ last(s.data).toFixed(2) }}</p>
+        <p class=&quot;text-label-small tabular-nums&quot; :class=&quot;last(s.data) >= s.close ? 'text-success' : 'text-error'&quot;>
+          {{ ((last(s.data) - s.close) / s.close * 100).toFixed(2) }}%
+        </p>
+      </div>
+    </div>
+  </MCard>
 </template>`"
+      :script="`import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { MSparkline, MCard } from '@m3ui-vue/m3ui-vue'
+
+const visitors = ref(walk(820, 16, 90))
+const revenue = ref(walk(3200, 16, 300))
+const errors = ref(walk(14, 16, 6))
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => {
+    const push = (r: typeof visitors, drift: number) => {
+      const last = r.value[r.value.length - 1]!
+      r.value = [...r.value.slice(1), Math.max(1, Math.round(last + (Math.random() - 0.45) * drift))]
+    }
+    push(visitors, 90)
+    push(revenue, 300)
+    push(errors, 6)
+  }, 2000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+const last = (a: number[]) => a[a.length - 1]!
+
+// A watchlist: each line against yesterday's close
+const stocks = [
+  { symbol: 'ACME', close: 184.3, data: [184.3, 185.1, 184.6, 186.9, 188.2, 187.4, 189.8, 191.2] },
+  { symbol: 'GLOBX', close: 72.5, data: [72.5, 71.8, 72.1, 70.4, 69.9, 70.6, 68.7, 68.1] },
+  { symbol: 'NOVA', close: 12.04, data: [12.04, 12.3, 11.9, 12.4, 12.1, 12.6, 12.5, 12.8] },
+]`"
     >
       <MCard variant="outlined" class="w-full max-w-md divide-y divide-outline-variant">
         <div v-for="s in stocks" :key="s.symbol" class="flex items-center gap-4 px-4 py-3">
@@ -157,9 +245,32 @@ const sparkEvents: EventDef[] = [
       title="Interactive"
       description="Hover the chart: hover gives the index under the pointer, here shown with MAnimatedNumber."
       :code="`<template>
-  <MAnimatedNumber :value=&quot;month[hovered ?? month.length - 1]&quot; />
-  <MSparkline :data=&quot;month&quot; interactive @hover=&quot;hovered = $event&quot; />
+  <div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+    <MSegmentedButton v-model=&quot;type&quot; :options=&quot;typeOptions&quot; class=&quot;self-center&quot; />
+    <div class=&quot;flex items-baseline gap-2&quot;>
+      <MAnimatedNumber :value=&quot;shownValue&quot; class=&quot;text-display-small&quot; />
+      <span class=&quot;text-body-medium text-on-surface-variant&quot;>
+        {{ hovered === null ? 'sign-ups today' : \`sign-ups on day \${hovered + 1}\` }}
+      </span>
+      <MIcon name=&quot;trending_up&quot; label=&quot;Trending up&quot; class=&quot;ms-auto text-success&quot; />
+    </div>
+    <MSparkline :data=&quot;month&quot; :type=&quot;type&quot; interactive class=&quot;h-24 w-full&quot; @hover=&quot;hovered = $event&quot; />
+  </div>
 </template>`"
+      :script="`import { computed, ref } from 'vue'
+import { MSparkline, MAnimatedNumber, MIcon, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+
+// Interactive: hover a day
+const month = [42, 38, 51, 47, 55, 61, 58, 64, 59, 66, 72, 69, 75, 81]
+const hovered = ref<number | null>(null)
+const shownValue = computed(() => month[hovered.value ?? month.length - 1]!)
+
+const type = ref<'line' | 'area' | 'bar'>('area')
+const typeOptions = [
+  { value: 'line', label: 'Line' },
+  { value: 'area', label: 'Area' },
+  { value: 'bar', label: 'Bar' },
+]`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <MSegmentedButton v-model="type" :options="typeOptions" class="self-center" />

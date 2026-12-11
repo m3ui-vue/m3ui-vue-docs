@@ -9,6 +9,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const ptrItems = ref(Array.from({ length: 14 }, (_, i) => `Item ${i + 1}`))
 const ptrRefreshing = ref(false)
@@ -143,11 +144,13 @@ const pullToRefreshSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPullToRefresh</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Wraps its own scrollable container and fires a refresh event when the user pulls past a threshold at
-      the very top of the scroll.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPullToRefresh</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Wraps its own scrollable container and fires a refresh event when the user pulls past a threshold at
+        the very top of the scroll.
+      </p>
+    </PageHeader>
 
     <MCard class="mb-6 flex items-start gap-3 p-4">
       <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
@@ -173,26 +176,27 @@ const pullToRefreshSlots: SlotDef[] = [
     <ComponentDemo
       title="Pull to refresh"
       description="Wraps its own scrollable container. With the list at the top, drag down past the threshold and release to fire @refresh. Try it below."
-      :code="`<template>
-  <MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;handleRefresh&quot; class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;>
-    <ul class=&quot;divide-y divide-outline-variant&quot;>
-      <li v-for=&quot;item in items&quot; :key=&quot;item&quot; class=&quot;px-4 py-3 text-body-medium&quot;>{{ item }}</li>
-    </ul>
-  </MPullToRefresh>
-</template>
+      :code="`<MPullToRefresh
+  :refreshing=&quot;refreshing&quot;
+  @refresh=&quot;handleRefresh&quot;
+  class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+>
+  <ul class=&quot;divide-y divide-outline-variant&quot;>
+    <li v-for=&quot;item in items&quot; :key=&quot;item&quot; class=&quot;px-4 py-3 text-body-medium&quot;>{{ item }}</li>
+  </ul>
+</MPullToRefresh>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh } from '@m3ui-vue/m3ui-vue'
 
-<script setup>
-const items = ref([...])
+const items = ref(Array.from({ length: 14 }, (_, i) => \`Item \${i + 1}\`))
 const refreshing = ref(false)
 function handleRefresh() {
   refreshing.value = true
-  fetchLatest().then((newItems) => {
-    items.value = newItems
+  setTimeout(() => {
+    items.value = [\`New item · \${new Date().toLocaleTimeString()}\`, ...items.value]
     refreshing.value = false
-  })
-}
-<\/script>`"
-      :script="`import { MPullToRefresh } from '@m3ui-vue/m3ui-vue'`"
+  }, 1500)
+}`"
     >
       <MPullToRefresh
         :refreshing="ptrRefreshing"
@@ -208,7 +212,11 @@ function handleRefresh() {
     <ComponentDemo
       title="Inbox"
       description="A typical use: a list of MListItem inside a fixed-height pane. Each refresh prepends two new messages."
-      :code="`<MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;refreshInbox&quot; class=&quot;h-80 w-full max-w-md rounded-xl bg-surface-container-low&quot;>
+      :code="`<MPullToRefresh
+  :refreshing=&quot;refreshing&quot;
+  @refresh=&quot;refreshInbox&quot;
+  class=&quot;h-80 w-full max-w-md rounded-xl bg-surface-container-low&quot;
+>
   <MList>
     <MListItem
       v-for=&quot;mail in inbox&quot;
@@ -220,15 +228,24 @@ function handleRefresh() {
     />
   </MList>
 </MPullToRefresh>`"
-      :script="`import { MPullToRefresh, MList, MListItem } from '@m3ui-vue/m3ui-vue'
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
-const inbox = ref([...])
+const senders = ['Ana Torres', 'Luis Gómez', 'Marta Ruiz', 'Diego Pérez', 'Sofía Lima', 'Pablo Ortiz', 'Carla Vidal', 'Jorge Molina']
+const subjects = ['Weekly sync notes', 'Invoice #2048', 'Design review', 'Lunch on Friday?', 'Release checklist', 'Re: API changes', 'Trip photos', 'Contract draft']
+let mailSeq = 0
+function makeMail() {
+  const i = mailSeq++
+  return { id: i, from: senders[i % senders.length]!, subject: subjects[(i * 3) % subjects.length]! }
+}
+const inbox = ref(Array.from({ length: 8 }, makeMail))
 const refreshing = ref(false)
-async function refreshInbox() {
+function refreshInbox() {
   refreshing.value = true
-  const fresh = await fetchNewMail()
-  inbox.value = [...fresh, ...inbox.value]
-  refreshing.value = false
+  setTimeout(() => {
+    inbox.value = [makeMail(), makeMail(), ...inbox.value]
+    refreshing.value = false
+  }, 1200)
 }`"
     >
       <MPullToRefresh
@@ -252,12 +269,40 @@ async function refreshInbox() {
     <ComponentDemo
       title="Indicator variants"
       description="variant picks the indicator, each one a Compose original. loading (the default) is the M3 Expressive contained loading indicator: its shape morphs as you pull and it keeps turning past the threshold. arrow is the baseline indicator: a raised surface-container-high circle whose arc and arrow grow and turn with the pull, turning solid at the threshold, then a spinner. scale is the same one also growing from nothing as it comes down. linear is a progress bar across the top that fills with the pull."
-      :code="`<MSegmentedButton v-model=&quot;variant&quot; :options=&quot;options&quot; />
-<MPullToRefresh :variant=&quot;variant&quot; :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-64 ...&quot;>
-  ...
-</MPullToRefresh>`"
-      :script="`const variant = ref('arrow')
-const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, label: v }))`"
+      :code="`<div class=&quot;flex w-full flex-col items-start gap-3&quot;>
+  <MSegmentedButton v-model=&quot;variant&quot; :options=&quot;options&quot; />
+  <MPullToRefresh
+    :variant=&quot;variant&quot;
+    :refreshing=&quot;refreshing&quot;
+    @refresh=&quot;onRefresh&quot;
+    class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+  >
+    <ul class=&quot;divide-y divide-outline-variant&quot;>
+      <li v-for=&quot;n in 12&quot; :key=&quot;n&quot; class=&quot;px-4 py-3 text-body-medium&quot;>Item {{ n }}</li>
+    </ul>
+  </MPullToRefresh>
+  <span class=&quot;text-label-medium text-on-surface-variant&quot;>Refreshed {{ count }} times</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+
+type PtrVariant = 'loading' | 'arrow' | 'scale' | 'linear'
+const variant = ref<PtrVariant>('arrow')
+const options = [
+  { value: 'loading' as const, label: 'loading' },
+  { value: 'arrow' as const, label: 'arrow' },
+  { value: 'scale' as const, label: 'scale' },
+  { value: 'linear' as const, label: 'linear' },
+]
+const refreshing = ref(false)
+const count = ref(0)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => {
+    count.value++
+    refreshing.value = false
+  }, 1500)
+}`"
     >
       <div class="flex w-full flex-col items-start gap-3">
         <MSegmentedButton v-model="variant" :options="variantOptions" />
@@ -278,13 +323,27 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Custom indicator"
       description="The #indicator slot replaces the indicator and still slides down with the pull. It gets progress (the pull as a fraction of the threshold, up to 2) and refreshing. This is Compose's custom indicator sample: a determinate MCircleProgressBar that fills with the pull, indeterminate while refreshing."
-      :code="`<MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-64 ...&quot;>
+      :code="`<MPullToRefresh
+  :refreshing=&quot;refreshing&quot;
+  @refresh=&quot;onRefresh&quot;
+  class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+>
   <template #indicator=&quot;{ progress, refreshing }&quot;>
     <MCircleProgressBar v-if=&quot;refreshing&quot; variant=&quot;circle&quot; indeterminate track-color=&quot;transparent&quot; />
     <MCircleProgressBar v-else variant=&quot;circle&quot; :value=&quot;progress * 100&quot; track-color=&quot;transparent&quot; />
   </template>
-  ...
+  <ul class=&quot;divide-y divide-outline-variant&quot;>
+    <li v-for=&quot;n in 12&quot; :key=&quot;n&quot; class=&quot;px-4 py-3 text-body-medium&quot;>Item {{ n }}</li>
+  </ul>
 </MPullToRefresh>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
+
+const refreshing = ref(false)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => (refreshing.value = false), 1500)
+}`"
     >
       <MPullToRefresh
         :refreshing="customRefreshing"
@@ -304,16 +363,34 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Color, size and threshold"
       description="color picks the indicator's M3 role, size its diameter, and threshold how far the indicator has to come down (the finger travels twice that, as in Compose). This one triggers with a shorter 60px pull (120px of finger, against the default 80/160) and shows a smaller tertiary indicator."
-      :code="`<MPullToRefresh
-  :refreshing=&quot;refreshing&quot;
-  color=&quot;tertiary&quot;
-  :size=&quot;40&quot;
-  :threshold=&quot;60&quot;
-  @refresh=&quot;onRefresh&quot;
-  class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
->
-  ...
-</MPullToRefresh>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <MPullToRefresh
+    :refreshing=&quot;refreshing&quot;
+    color=&quot;tertiary&quot;
+    :size=&quot;40&quot;
+    :threshold=&quot;60&quot;
+    @refresh=&quot;onRefresh&quot;
+    class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+  >
+    <ul class=&quot;divide-y divide-outline-variant&quot;>
+      <li v-for=&quot;item in items&quot; :key=&quot;item&quot; class=&quot;px-4 py-3 text-body-medium&quot;>{{ item }}</li>
+    </ul>
+  </MPullToRefresh>
+  <span class=&quot;text-label-medium text-on-surface-variant&quot;>Refreshed {{ count }} times</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh } from '@m3ui-vue/m3ui-vue'
+
+const items = Array.from({ length: 12 }, (_, i) => \`Item \${i + 1}\`)
+const refreshing = ref(false)
+const count = ref(0)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => {
+    count.value++
+    refreshing.value = false
+  }, 1200)
+}`"
     >
       <div class="flex w-full flex-col gap-2">
         <MPullToRefresh
@@ -335,10 +412,37 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Disabled"
       description="disabled turns the gesture off and the container keeps scrolling normally. Toggle it and try pulling."
-      :code="`<MSwitch v-model=&quot;enabled&quot; label=&quot;Pull to refresh&quot; />
-<MPullToRefresh :disabled=&quot;!enabled&quot; :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-48 ...&quot;>
-  ...
-</MPullToRefresh>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-4&quot;>
+    <MSwitch v-model=&quot;enabled&quot; label=&quot;Pull to refresh&quot; />
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>
+      {{ lastRefresh ? \`Last refresh: \${lastRefresh}\` : 'Not refreshed yet' }}
+    </span>
+  </div>
+  <MPullToRefresh
+    :disabled=&quot;!enabled&quot;
+    :refreshing=&quot;refreshing&quot;
+    @refresh=&quot;onRefresh&quot;
+    class=&quot;h-48 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+  >
+    <ul class=&quot;divide-y divide-outline-variant&quot;>
+      <li v-for=&quot;n in 10&quot; :key=&quot;n&quot; class=&quot;px-4 py-3 text-body-medium&quot;>Item {{ n }}</li>
+    </ul>
+  </MPullToRefresh>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MSwitch } from '@m3ui-vue/m3ui-vue'
+
+const enabled = ref(true)
+const refreshing = ref(false)
+const lastRefresh = ref<string | null>(null)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => {
+    lastRefresh.value = new Date().toLocaleTimeString()
+    refreshing.value = false
+  }, 1000)
+}`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="flex flex-wrap items-center gap-4">
@@ -363,9 +467,27 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Short content"
       description="The pull still works when the content doesn't fill the container and there's nothing to scroll, such as an empty or nearly empty list. Each refresh adds one item."
-      :code="`<MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-56 ...&quot;>
-  <ul>...one item...</ul>
+      :code="`<MPullToRefresh
+  :refreshing=&quot;refreshing&quot;
+  @refresh=&quot;onRefresh&quot;
+  class=&quot;h-56 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+>
+  <ul class=&quot;divide-y divide-outline-variant&quot;>
+    <li v-for=&quot;item in items&quot; :key=&quot;item&quot; class=&quot;px-4 py-3 text-body-medium&quot;>{{ item }}</li>
+  </ul>
 </MPullToRefresh>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh } from '@m3ui-vue/m3ui-vue'
+
+const items = ref(['Only item'])
+const refreshing = ref(false)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => {
+    items.value = [...items.value, \`Item \${items.value.length + 1}\`]
+    refreshing.value = false
+  }, 1000)
+}`"
     >
       <MPullToRefresh
         :refreshing="shortRefreshing"
@@ -381,10 +503,31 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Programmatic refresh"
       description="Setting refreshing to true without a drag also shows the indicator, so a refresh button and the pull gesture can share the same state. Pulling is ignored while a refresh is in progress."
-      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;refresh&quot; :disabled=&quot;refreshing&quot; @click=&quot;onRefresh&quot;>Sync</MButton>
-<MPullToRefresh :refreshing=&quot;refreshing&quot; @refresh=&quot;onRefresh&quot; class=&quot;h-64 ...&quot;>
-  ...
-</MPullToRefresh>`"
+      :code="`<div class=&quot;flex w-full flex-col items-start gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;refresh&quot; :disabled=&quot;refreshing&quot; @click=&quot;onRefresh&quot;>Sync</MButton>
+  <MPullToRefresh
+    :refreshing=&quot;refreshing&quot;
+    @refresh=&quot;onRefresh&quot;
+    class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+  >
+    <ul class=&quot;divide-y divide-outline-variant&quot;>
+      <li v-for=&quot;item in items&quot; :key=&quot;item&quot; class=&quot;px-4 py-3 text-body-medium&quot;>{{ item }}</li>
+    </ul>
+  </MPullToRefresh>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MButton } from '@m3ui-vue/m3ui-vue'
+
+const items = ref(Array.from({ length: 10 }, (_, i) => \`Row \${i + 1}\`))
+const refreshing = ref(false)
+function onRefresh() {
+  if (refreshing.value) return
+  refreshing.value = true
+  setTimeout(() => {
+    items.value = [\`Synced · \${new Date().toLocaleTimeString()}\`, ...items.value]
+    refreshing.value = false
+  }, 1500)
+}`"
     >
       <div class="flex w-full flex-col items-start gap-3">
         <MButton variant="tonal" icon="refresh" :disabled="progRefreshing" @click="refreshProg">Sync</MButton>
@@ -403,15 +546,55 @@ const options = ['loading', 'arrow', 'scale', 'linear'].map((v) => ({ value: v, 
     <ComponentDemo
       title="Scrolling from code and KeepAlive"
       description="A template ref exposes scrollEl (the element that scrolls) and scrollTo(), e.g. for a back-to-top button or a 'new posts' pill. Inside a KeepAlive it keeps its scroll position on its own: scroll News down, switch to Saved and back."
-      :code="`<MSegmentedButton v-model=&quot;tab&quot; :options=&quot;tabs&quot; />
-<MButton variant=&quot;tonal&quot; icon=&quot;vertical_align_top&quot; @click=&quot;pull?.scrollTo({ top: 0, behavior: 'smooth' })&quot;>
-  Back to top
-</MButton>
-<KeepAlive>
-  <MPullToRefresh v-if=&quot;tab === 'news'&quot; key=&quot;news&quot; ref=&quot;pull&quot; ...>...</MPullToRefresh>
-  <MPullToRefresh v-else key=&quot;saved&quot; ...>...</MPullToRefresh>
-</KeepAlive>`"
-      :script="`const pull = ref<InstanceType<typeof MPullToRefresh>>()`"
+      :code="`<div class=&quot;flex w-full flex-col items-start gap-3&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton v-model=&quot;tab&quot; :options=&quot;tabs&quot; />
+    <MButton
+      variant=&quot;tonal&quot;
+      icon=&quot;vertical_align_top&quot;
+      :disabled=&quot;tab !== 'news'&quot;
+      @click=&quot;pull?.scrollTo({ top: 0, behavior: 'smooth' })&quot;
+    >
+      Back to top
+    </MButton>
+  </div>
+  <KeepAlive>
+    <MPullToRefresh
+      v-if=&quot;tab === 'news'&quot;
+      key=&quot;news&quot;
+      ref=&quot;pull&quot;
+      :refreshing=&quot;refreshing&quot;
+      @refresh=&quot;onRefresh&quot;
+      class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+    >
+      <ul class=&quot;divide-y divide-outline-variant&quot;>
+        <li v-for=&quot;n in 40&quot; :key=&quot;n&quot; class=&quot;px-4 py-3 text-body-medium&quot;>Story {{ n }}</li>
+      </ul>
+    </MPullToRefresh>
+    <MPullToRefresh
+      v-else
+      key=&quot;saved&quot;
+      :refreshing=&quot;refreshing&quot;
+      @refresh=&quot;onRefresh&quot;
+      class=&quot;h-64 w-full max-w-sm rounded-lg border border-outline-variant&quot;
+    >
+      <ul class=&quot;divide-y divide-outline-variant&quot;>
+        <li v-for=&quot;n in 20&quot; :key=&quot;n&quot; class=&quot;px-4 py-3 text-body-medium&quot;>Saved {{ n }}</li>
+      </ul>
+    </MPullToRefresh>
+  </KeepAlive>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPullToRefresh, MSegmentedButton, MButton } from '@m3ui-vue/m3ui-vue'
+
+const tab = ref<'news' | 'saved'>('news')
+const tabs = [{ value: 'news' as const, label: 'News' }, { value: 'saved' as const, label: 'Saved' }]
+const pull = ref<InstanceType<typeof MPullToRefresh>>()
+const refreshing = ref(false)
+function onRefresh() {
+  refreshing.value = true
+  setTimeout(() => (refreshing.value = false), 1000)
+}`"
     >
       <div class="flex w-full flex-col items-start gap-3">
         <div class="flex flex-wrap items-center gap-3">

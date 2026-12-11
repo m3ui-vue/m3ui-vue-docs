@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const wheel = ref<InstanceType<typeof MRoulette>>()
 const variant = ref<'european' | 'american'>('european')
@@ -21,25 +22,6 @@ async function spin() {
 }
 
 const fixed = ref<InstanceType<typeof MRoulette>>()
-
-const basicCode = `<script setup lang="ts">
-const wheel = ref<InstanceType<typeof MRoulette>>()
-const history = ref<RouletteNumber[]>([])
-
-async function spin() {
-  const n = await wheel.value!.spin() // random, or spin(server.number)
-  history.value = [n, ...history.value].slice(0, 10)
-}
-<\/script>
-
-<template>
-  <MRoulette ref="wheel" :variant="variant" />
-  <MButton @click="spin">Spin</MButton>
-</template>`
-
-const fixedCode = `<!-- The ball lands on 17, whatever the wheel's angle -->
-<MRoulette ref="wheel" :size="240" :colors="{ red: 'var(--color-error)', green: 'var(--color-tertiary)' }" />
-<MButton @click="wheel.spin(17)">Land on 17</MButton>`
 
 const props: PropDef[] = [
   { name: 'variant', type: "'european' | 'american'", default: "'european'", description: 'Single zero (37 pockets) or double zero (38), in the real pocket order' },
@@ -57,16 +39,47 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRoulette</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A roulette wheel, European or American, with the pockets in the real order. The wheel turns one way and the ball
-      the other; the ball drops off the track, bounces on the frets, lands in its pocket and rides it while the wheel
-      slows down. <code>spin(number)</code> lands it where you say (from your server for real bets);
-      <code>spin()</code> draws a pocket with <code>crypto.getRandomValues</code>. Pair it with MRouletteTable and
-      <code>settleRoulette()</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRoulette</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A roulette wheel, European or American, with the pockets in the real order. The wheel turns one way and the ball
+        the other; the ball drops off the track, bounces on the frets, lands in its pocket and rides it while the wheel
+        slows down. <code>spin(number)</code> lands it where you say (from your server for real bets);
+        <code>spin()</code> draws a pocket with <code>crypto.getRandomValues</code>. Pair it with MRouletteTable and
+        <code>settleRoulette()</code>.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Wheel and History" description="Switch variants; the last ten numbers show below." :code="basicCode">
+    <ComponentDemo title="Wheel and History" description="Switch variants; the last ten numbers show below." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSegmentedButton
+    v-model=&quot;variant&quot;
+    :options=&quot;[{ value: 'european', label: 'European', disabled: spinning }, { value: 'american', label: 'American', disabled: spinning }]&quot;
+  />
+  <MRoulette ref=&quot;wheel&quot; :variant=&quot;variant&quot; />
+  <MButton icon=&quot;casino&quot; :disabled=&quot;spinning&quot; @click=&quot;spin&quot;>Spin</MButton>
+  <div class=&quot;flex flex-wrap justify-center gap-1.5&quot;>
+    <span
+      v-for=&quot;(n, i) in history&quot;
+      :key=&quot;i&quot;
+      class=&quot;flex size-8 items-center justify-center rounded-full text-label-large font-medium text-white&quot;
+      :style=&quot;{ background: { red: '#c62828', black: '#212121', green: '#1b7a3d' }[rouletteColor(n)] }&quot;
+    >{{ n }}</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRoulette, MButton, MSegmentedButton, rouletteColor } from '@m3ui-vue/m3ui-vue'
+import type { RouletteNumber } from '@m3ui-vue/m3ui-vue'
+
+const wheel = ref<InstanceType<typeof MRoulette>>()
+const variant = ref<'european' | 'american'>('european')
+const history = ref<RouletteNumber[]>([])
+const spinning = ref(false)
+async function spin() {
+  spinning.value = true
+  const n = await wheel.value!.spin()
+  history.value = [n, ...history.value].slice(0, 10)
+  spinning.value = false
+}`">
       <div class="flex w-full flex-col items-center gap-4">
         <MSegmentedButton
           v-model="variant"
@@ -85,7 +98,18 @@ const events: EventDef[] = [
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="A Number You Choose, Theme Colors" description="spin(17) always lands on 17. Pockets in the palette's error and tertiary." :code="fixedCode">
+    <ComponentDemo title="A Number You Choose, Theme Colors" description="spin(17) always lands on 17. Pockets in the palette's error and tertiary." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MRoulette ref=&quot;fixed&quot; :size=&quot;240&quot; :colors=&quot;{ red: 'var(--color-error)', green: 'var(--color-tertiary)' }&quot; />
+  <div class=&quot;flex gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; @click=&quot;fixed?.spin(17)&quot;>Land on 17</MButton>
+    <MButton variant=&quot;text&quot; @click=&quot;fixed?.reset()&quot;>Reset</MButton>
+  </div>
+  <MChip icon=&quot;hearing&quot;>Screen readers hear “17 Black”</MChip>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRoulette, MButton, MChip } from '@m3ui-vue/m3ui-vue'
+
+const fixed = ref<InstanceType<typeof MRoulette>>()`">
       <div class="flex w-full flex-col items-center gap-4">
         <MRoulette ref="fixed" :size="240" :colors="{ red: 'var(--color-error)', green: 'var(--color-tertiary)' }" />
         <div class="flex gap-2">

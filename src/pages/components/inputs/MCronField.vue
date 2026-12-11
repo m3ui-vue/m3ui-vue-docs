@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // First demo: a scheduled job
 const backup = ref('0 2 * * *')
@@ -49,21 +50,37 @@ const helpers = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCronField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A cron expression editor that nobody needs to remember cron for: controls for the common schedules, the expression
-      itself for anything else, a sentence saying what it means in the app's language and the next times it runs.
-      Day and month names come from the browser, in the locale's language. When both day fields are set, a day matching
-      either runs, as crontab does.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCronField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A cron expression editor that nobody needs to remember cron for: controls for the common schedules, the expression
+        itself for anything else, a sentence saying what it means in the app's language and the next times it runs.
+        Day and month names come from the browser, in the locale's language. When both day fields are set, a day matching
+        either runs, as crontab does.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A scheduled job"
       description="A nightly backup, daily at 2:00. Switch to Weekly and pick days, or to Custom and type any expression; the sentence and the next runs follow."
-      :code="`<MCronField v-model=&quot;backup&quot; label=&quot;Backup schedule&quot; />`"
-      :script="`import { MCronField } from '@m3ui-vue/m3ui-vue'
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-lg flex-col gap-4 p-4&quot;>
+  <div class=&quot;flex items-center gap-3&quot;>
+    <span class=&quot;flex-1 text-title-medium&quot;>Nightly backup</span>
+    <MSwitch v-model=&quot;enabled&quot; aria-label=&quot;Enabled&quot; />
+  </div>
+  <MCronField v-model=&quot;backup&quot; label=&quot;Backup schedule&quot; :disabled=&quot;!enabled&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>
+    v-model: <code class=&quot;text-primary&quot;>{{ backup }}</code><template v-if=&quot;nextBackup &amp;&amp; enabled&quot;> · next: {{ fmt.format(nextBackup) }}</template>
+  </p>
+</MCard>`"
+      :script="`import { ref, computed } from 'vue'
+import { MCard, MSwitch, MCronField, nextCronRuns, useLocale } from '@m3ui-vue/m3ui-vue'
 
-const backup = ref('0 2 * * *')`"
+const backup = ref('0 2 * * *')
+const enabled = ref(true)
+const t = useLocale()
+const fmt = computed(() => new Intl.DateTimeFormat(t.lang || undefined, { dateStyle: 'medium', timeStyle: 'short' }))
+const nextBackup = computed(() => nextCronRuns(backup.value, 1)[0])`"
     >
       <MCard variant="outlined" class="flex w-full max-w-lg flex-col gap-4 p-4">
         <div class="flex items-center gap-3">
@@ -80,14 +97,26 @@ const backup = ref('0 2 * * *')`"
     <ComponentDemo
       title="Without the builder, and the helpers"
       description="builder off leaves the expression and its sentence. Below, describeCron() on a few expressions, in this site's language: switch it in the top bar."
-      :code="`<MCronField v-model=&quot;expression&quot; :builder=&quot;false&quot; :next-runs=&quot;0&quot; variant=&quot;outlined&quot; />
-
-<li v-for=&quot;e in samples&quot;>{{ e }}: {{ describeCron(e, useLocale()) }}</li>`"
-      :script="`import { describeCron, nextCronRuns, useLocale } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full max-w-2xl flex-col gap-4&quot;>
+  <MCronField v-model=&quot;plain&quot; :builder=&quot;false&quot; :next-runs=&quot;0&quot; variant=&quot;outlined&quot; class=&quot;max-w-sm&quot; />
+  <div class=&quot;overflow-x-auto rounded-xl border border-outline-variant&quot;>
+    <table class=&quot;w-full text-start text-body-medium&quot;>
+      <tbody>
+        <tr v-for=&quot;d in described&quot; :key=&quot;d.expression&quot; class=&quot;border-b border-outline-variant last:border-b-0&quot;>
+          <td class=&quot;whitespace-nowrap px-4 py-2 font-mono text-primary&quot;>{{ d.expression }}</td>
+          <td class=&quot;px-4 py-2 text-on-surface-variant first-letter:uppercase&quot;>{{ d.text }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MCronField, describeCron, useLocale } from '@m3ui-vue/m3ui-vue'
 
 const t = useLocale()
-describeCron('0 9 * * 1-5', t) // 'At 9:00 AM, Monday to Friday'
-nextCronRuns('0 9 * * 1-5', 3) // [Date, Date, Date]`"
+const plain = ref('30 8 * * 1-5')
+const samples = ['*/5 * * * *', '0 * * * *', '0 9 * * 1-5', '30 8,18 * * 0,6', '0 0 1 * *', '0 12 1 * 5', '15 3 1 */3 *', '@weekly']
+const described = computed(() => samples.map((e) => ({ expression: e, text: describeCron(e, t) ?? '' })))`"
     >
       <div class="flex w-full max-w-2xl flex-col gap-4">
         <MCronField v-model="plain" :builder="false" :next-runs="0" variant="outlined" class="max-w-sm" />

@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Custom content demo
 const loved = ref(false)
@@ -54,41 +55,24 @@ const chatBubbleSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MChatBubble</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A chat message bubble — sender name, avatar, timestamp, and read status, for left (received)
-      or right (sent) messages.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MChatBubble</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A chat message bubble — sender name, avatar, timestamp, and read status, for left (received)
+        or right (sent) messages.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Chat Conversation"
       description="Chat message bubbles with sender names, avatars, timestamps, and read status. Left side for received messages, right for sent."
-      :code="`<MChatBubble
-  text=&quot;Hey! How's the project going?&quot;
-  sender=&quot;Alex&quot;
-  avatar=&quot;Alex&quot;
-  time=&quot;10:32&quot;
-  side=&quot;left&quot;
-/>
-<MChatBubble
-  text=&quot;Almost done, finishing the UI components.&quot;
-  time=&quot;10:33&quot;
-  side=&quot;right&quot;
-  status=&quot;read&quot;
-/>
-<MChatBubble
-  text=&quot;Nice! Can you show me a preview?&quot;
-  sender=&quot;Alex&quot;
-  avatar=&quot;Alex&quot;
-  time=&quot;10:34&quot;
-  side=&quot;left&quot;
-/>
-<MChatBubble
-  text=&quot;Sure, give me 5 minutes 👍&quot;
-  time=&quot;10:35&quot;
-  side=&quot;right&quot;
-  status=&quot;delivered&quot;
-/>`"
+      :code="`<div class=&quot;mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4&quot;>
+  <MChatBubble text=&quot;Hey! How's the project going? I saw the repo had some new commits this morning and wanted to check in.&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:32&quot; side=&quot;left&quot; />
+  <MChatBubble text=&quot;Almost done! I've been working on the input components — autocomplete, tag input, and multi-select are all ready. Just polishing some edge cases with the icon alignment.&quot; time=&quot;10:33&quot; side=&quot;right&quot; status=&quot;read&quot; />
+  <MChatBubble text=&quot;Nice! Can you show me a preview? I'd love to see how the chat bubble component turned out, especially with the different color variants.&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:34&quot; side=&quot;left&quot; />
+  <MChatBubble text=&quot;Sure, give me 5 minutes 👍&quot; time=&quot;10:35&quot; side=&quot;right&quot; status=&quot;delivered&quot; />
+</div>`"
+      :script="`import { MChatBubble } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4">
         <MChatBubble text="Hey! How's the project going? I saw the repo had some new commits this morning and wanted to check in." sender="Alex" avatar="Alex" time="10:32" side="left" />
@@ -101,17 +85,63 @@ const chatBubbleSlots: SlotDef[] = [
     <ComponentDemo
       title="Typing & recording indicator"
       description="typing='text' shows bouncing dots and typing='audio' a mic with a moving waveform, in place of the message. Mount it while the other person is typing or recording, and swap it for the real message when it arrives. Try the buttons below."
-      :code="`<MChatBubble v-if=&quot;alexTyping&quot; :typing=&quot;alexTyping&quot; avatar=&quot;Alex&quot; />
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;keyboard&quot; :disabled=&quot;!!alexTyping&quot; @click=&quot;simulate('text')&quot;>Alex types</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;mic&quot; :disabled=&quot;!!alexTyping&quot; @click=&quot;simulate('audio')&quot;>Alex records audio</MButton>
+  </div>
+  <div class=&quot;mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4&quot;>
+    <template v-for=&quot;m in live&quot; :key=&quot;m.id&quot;>
+      <MChatBubble v-if=&quot;m.text&quot; :side=&quot;m.side&quot; :text=&quot;m.text&quot; :time=&quot;m.time&quot; :avatar=&quot;m.side === 'left' ? 'Alex' : undefined&quot; :status=&quot;m.side === 'right' ? 'read' : undefined&quot; />
+      <MChatBubble v-else side=&quot;left&quot; avatar=&quot;Alex&quot; :time=&quot;m.time&quot;>
+        <div class=&quot;flex items-center gap-2&quot;>
+          <MIcon name=&quot;play_arrow&quot; :size=&quot;22&quot; class=&quot;text-primary&quot; style=&quot;font-variation-settings: 'FILL' 1&quot; />
+          <span class=&quot;flex h-4 items-center gap-[3px]&quot;>
+            <span v-for=&quot;(h, i) in [40, 70, 55, 90, 65, 35, 80, 50, 60, 30, 75, 45]&quot; :key=&quot;i&quot; class=&quot;w-[3px] rounded-full bg-on-surface-variant/60&quot; :style=&quot;{ height: \`\${h}%\` }&quot; />
+          </span>
+          <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ m.voice }}</span>
+        </div>
+      </MChatBubble>
+    </template>
+    <MChatBubble v-if=&quot;alexTyping&quot; :typing=&quot;alexTyping&quot; avatar=&quot;Alex&quot; />
+  </div>
+  <div class=&quot;flex flex-wrap items-end gap-6&quot;>
+    <div class=&quot;flex flex-col gap-1&quot;>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>typing=&quot;text&quot;</span>
+      <MChatBubble typing=&quot;text&quot; avatar=&quot;Alex&quot; />
+    </div>
+    <div class=&quot;flex flex-col gap-1&quot;>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>typing=&quot;audio&quot;</span>
+      <MChatBubble typing=&quot;audio&quot; avatar=&quot;Alex&quot; />
+    </div>
+    <div class=&quot;flex flex-col gap-1&quot;>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>color=&quot;tertiary&quot;</span>
+      <MChatBubble typing=&quot;audio&quot; avatar=&quot;Alex&quot; color=&quot;tertiary&quot; />
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MChatBubble, MIcon, MButton } from '@m3ui-vue/m3ui-vue'
 
-<!-- static -->
-<MChatBubble typing=&quot;text&quot; avatar=&quot;Alex&quot; />
-<MChatBubble typing=&quot;audio&quot; avatar=&quot;Alex&quot; />`"
-      :script="`// e.g. from your realtime channel
-socket.on('typing', ({ kind }) => (alexTyping.value = kind)) // 'text' | 'audio'
-socket.on('message', (msg) => {
-  alexTyping.value = null
-  messages.value.push(msg)
-})`"
+// Typing indicator demo: Alex types or records, then the message lands
+type LiveMsg = { id: number; side: 'left' | 'right'; text?: string; voice?: string; time: string }
+let liveSeq = 0
+const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+const live = ref<LiveMsg[]>([{ id: liveSeq++, side: 'right', text: 'Are you coming tonight?', time: nowTime() }])
+const alexTyping = ref<'text' | 'audio' | null>(null)
+const replies = ['Yes! On my way 🚗', 'Running 10 min late, sorry', 'Save me a seat 😄']
+function simulate(kind: 'text' | 'audio') {
+  if (alexTyping.value) return
+  alexTyping.value = kind
+  setTimeout(() => {
+    live.value.push(
+      kind === 'text'
+        ? { id: liveSeq++, side: 'left', text: replies[liveSeq % replies.length], time: nowTime() }
+        : { id: liveSeq++, side: 'left', voice: '0:07', time: nowTime() },
+    )
+    alexTyping.value = null
+  }, kind === 'text' ? 2200 : 3200)
+}`"
     >
       <div class="flex w-full flex-col gap-4">
         <div class="flex flex-wrap gap-2">
@@ -153,9 +183,13 @@ socket.on('message', (msg) => {
     <ComponentDemo
       title="Colors & Status"
       description="Change the bubble color with the color prop. Status indicators show sent, delivered, and read states."
-      :code="`<MChatBubble text=&quot;Primary bubble&quot; side=&quot;right&quot; color=&quot;primary&quot; status=&quot;read&quot; time=&quot;now&quot; />
-<MChatBubble text=&quot;Secondary bubble&quot; side=&quot;right&quot; color=&quot;secondary&quot; status=&quot;delivered&quot; time=&quot;now&quot; />
-<MChatBubble text=&quot;Tertiary bubble&quot; side=&quot;right&quot; color=&quot;tertiary&quot; status=&quot;sent&quot; time=&quot;now&quot; />`"
+      :code="`<div class=&quot;mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4&quot;>
+  <MChatBubble text=&quot;Primary bubble (read)&quot; side=&quot;right&quot; color=&quot;primary&quot; status=&quot;read&quot; time=&quot;now&quot; />
+  <MChatBubble text=&quot;Secondary bubble (delivered)&quot; side=&quot;right&quot; color=&quot;secondary&quot; status=&quot;delivered&quot; time=&quot;now&quot; />
+  <MChatBubble text=&quot;Tertiary bubble (sent)&quot; side=&quot;right&quot; color=&quot;tertiary&quot; status=&quot;sent&quot; time=&quot;now&quot; />
+  <MChatBubble text=&quot;Received message — always uses surface colors&quot; sender=&quot;Bot&quot; avatar=&quot;Bot&quot; side=&quot;left&quot; time=&quot;now&quot; />
+</div>`"
+      :script="`import { MChatBubble } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4">
         <MChatBubble text="Primary bubble (read)" side="right" color="primary" status="read" time="now" />
@@ -168,9 +202,14 @@ socket.on('message', (msg) => {
     <ComponentDemo
       title="Without Tail"
       description="Set tail to false for a fully rounded bubble — useful for consecutive messages from the same sender."
-      :code="`<MChatBubble text=&quot;First message&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:30&quot; />
-<MChatBubble text=&quot;Second message&quot; :tail=&quot;false&quot; time=&quot;10:30&quot; />
-<MChatBubble text=&quot;Third message&quot; :tail=&quot;false&quot; time=&quot;10:31&quot; />`"
+      :code="`<div class=&quot;mx-auto w-full max-w-md space-y-1 rounded-xl bg-surface-container-low p-4&quot;>
+  <MChatBubble text=&quot;First message from Alex&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:30&quot; />
+  <MChatBubble text=&quot;Followed by another one&quot; :tail=&quot;false&quot; time=&quot;10:30&quot; side=&quot;left&quot; />
+  <MChatBubble text=&quot;And a third&quot; :tail=&quot;false&quot; time=&quot;10:31&quot; side=&quot;left&quot; />
+  <MChatBubble text=&quot;Got it!&quot; time=&quot;10:32&quot; side=&quot;right&quot; status=&quot;read&quot; />
+  <MChatBubble text=&quot;Will reply soon&quot; :tail=&quot;false&quot; time=&quot;10:32&quot; side=&quot;right&quot; status=&quot;read&quot; />
+</div>`"
+      :script="`import { MChatBubble } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-md space-y-1 rounded-xl bg-surface-container-low p-4">
         <MChatBubble text="First message from Alex" sender="Alex" avatar="Alex" time="10:30" />
@@ -184,23 +223,12 @@ socket.on('message', (msg) => {
     <ComponentDemo
       title="Max Width"
       description="Control the maximum bubble width with the maxWidth prop. Accepts px, %, or CSS variables for responsive control."
-      :code="`<MChatBubble
-  text=&quot;This bubble is limited to 200px max width, so longer text will wrap earlier.&quot;
-  max-width=&quot;200px&quot;
-  side=&quot;right&quot;
-  time=&quot;now&quot;
-  status=&quot;read&quot;
-/>
-<MChatBubble
-  text=&quot;This one uses the default 320px max width, giving more room for longer messages before wrapping.&quot;
-  side=&quot;left&quot;
-  sender=&quot;Alex&quot;
-  time=&quot;now&quot;
-/>
-<!-- Responsive via CSS variable -->
-<div class=&quot;[--chat-w:240px] md:[--chat-w:320px]&quot;>
-  <MChatBubble text=&quot;Responsive width&quot; max-width=&quot;var(--chat-w)&quot; />
+      :code="`<div class=&quot;mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4&quot;>
+  <MChatBubble text=&quot;Narrow bubble (200px). Long text wraps much earlier than the default.&quot; max-width=&quot;200px&quot; side=&quot;right&quot; time=&quot;now&quot; status=&quot;read&quot; />
+  <MChatBubble text=&quot;Default width (320px). This gives more room for longer messages before they start wrapping to a new line.&quot; side=&quot;left&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;now&quot; />
+  <MChatBubble text=&quot;Wide bubble (400px). Plenty of space — only very long messages will wrap at this width.&quot; max-width=&quot;400px&quot; side=&quot;right&quot; time=&quot;now&quot; status=&quot;delivered&quot; />
 </div>`"
+      :script="`import { MChatBubble } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4">
         <MChatBubble text="Narrow bubble (200px). Long text wraps much earlier than the default." max-width="200px" side="right" time="now" status="read" />
@@ -212,27 +240,49 @@ socket.on('message', (msg) => {
     <ComponentDemo
       title="Custom Content"
       description="Use the default slot to put anything inside the bubble — images, cards, buttons, or any custom layout."
-      :code="`<MChatBubble side=&quot;left&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:40&quot;>
-  <p class=&quot;text-body-medium&quot;>Check out this photo from the trip!</p>
-  <img src=&quot;...&quot; class=&quot;mt-2 rounded-lg&quot; />
-</MChatBubble>
+      :code="`<div class=&quot;mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4&quot;>
+  <MChatBubble side=&quot;left&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:40&quot;>
+    <p class=&quot;text-body-medium&quot;>Check out this view from the office! 🏔️</p>
+    <div class=&quot;mt-2 flex h-32 items-center justify-center rounded-lg bg-on-surface/10&quot;>
+      <MIcon name=&quot;image&quot; :size=&quot;32&quot; class=&quot;text-on-surface-variant/40&quot; />
+    </div>
+  </MChatBubble>
+  <MChatBubble side=&quot;right&quot; time=&quot;10:41&quot; status=&quot;read&quot; max-width=&quot;360px&quot;>
+    <p class=&quot;text-body-medium&quot;>That looks amazing! 🤩</p>
+    <div class=&quot;-mx-1 mt-2 flex gap-1.5 border-t border-on-primary/20 pt-2&quot;>
+      <button
+        type=&quot;button&quot;
+        class=&quot;flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-on-primary/12 px-3 py-1.5 text-label-large text-on-primary transition-colors hover:bg-on-primary/20 focus-visible:outline-2 focus-visible:outline-on-primary active:bg-on-primary/24&quot;
+        :aria-pressed=&quot;loved&quot;
+        @click=&quot;loved = !loved&quot;
+      >
+        <MIcon name=&quot;favorite&quot; :size=&quot;18&quot; :style=&quot;{ fontVariationSettings: \`'FILL' \${loved ? 1 : 0}\` }&quot; />
+        {{ loved ? 'Loved' : 'Love it' }}
+      </button>
+      <button
+        type=&quot;button&quot;
+        class=&quot;flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-on-primary/12 px-3 py-1.5 text-label-large text-on-primary transition-colors hover:bg-on-primary/20 focus-visible:outline-2 focus-visible:outline-on-primary active:bg-on-primary/24&quot;
+        :aria-pressed=&quot;saved&quot;
+        @click=&quot;saved = !saved&quot;
+      >
+        <MIcon name=&quot;bookmark&quot; :size=&quot;18&quot; :style=&quot;{ fontVariationSettings: \`'FILL' \${saved ? 1 : 0}\` }&quot; />
+        {{ saved ? 'Saved' : 'Save' }}
+      </button>
+    </div>
+  </MChatBubble>
+  <MChatBubble side=&quot;left&quot; sender=&quot;Alex&quot; avatar=&quot;Alex&quot; time=&quot;10:42&quot; :tail=&quot;false&quot;>
+    <div class=&quot;rounded-lg bg-on-surface/10 p-3&quot;>
+      <p class=&quot;text-label-small font-medium&quot;>📎 project-specs.pdf</p>
+      <p class=&quot;text-label-small text-on-surface-variant&quot;>2.4 MB — PDF Document</p>
+    </div>
+  </MChatBubble>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MChatBubble, MIcon } from '@m3ui-vue/m3ui-vue'
 
-<MChatBubble side=&quot;right&quot; time=&quot;10:41&quot; status=&quot;read&quot; max-width=&quot;360px&quot;>
-  <p class=&quot;text-body-medium&quot;>That looks amazing! 🤩</p>
-  <!-- Tint actions with the bubble's own on-color so they read as part of it -->
-  <div class=&quot;-mx-1 mt-2 flex gap-1.5 border-t border-on-primary/20 pt-2&quot;>
-    <button
-      type=&quot;button&quot;
-      class=&quot;flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-on-primary/12 px-3 py-1.5 text-label-large text-on-primary transition-colors hover:bg-on-primary/20 active:bg-on-primary/24 focus-visible:outline-2 focus-visible:outline-on-primary&quot;
-      :aria-pressed=&quot;loved&quot;
-      @click=&quot;loved = !loved&quot;
-    >
-      <MIcon name=&quot;favorite&quot; :size=&quot;18&quot; :style=&quot;{ fontVariationSettings: \`'FILL' \${loved ? 1 : 0}\` }&quot; />
-      {{ loved ? 'Loved' : 'Love it' }}
-    </button>
-    <!-- Save button: same classes, bookmark icon -->
-  </div>
-</MChatBubble>`"
+// Custom content demo
+const loved = ref(false)
+const saved = ref(false)`"
     >
       <div class="mx-auto w-full max-w-md space-y-2 rounded-xl bg-surface-container-low p-4">
         <MChatBubble side="left" sender="Alex" avatar="Alex" time="10:40">

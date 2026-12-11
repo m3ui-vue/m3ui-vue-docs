@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const snackbars = useSnackbarHost()
 const lastResult = ref('')
@@ -43,31 +44,42 @@ const optionProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSnackbarHost</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      M3 snackbars without <code>MScaffold</code> (Compose's <code>SnackbarHost</code> and
-      <code>SnackbarHostState</code>). <code>useSnackbarHost()</code> makes a queue that any code can call
-      <code>showSnackbar()</code> on; it waits for the snackbar before it and resolves with how its own closed.
-      <code>MSnackbarHost</code> shows them one at a time, fading and scaling in and out, and closes each after its
-      duration. Like Compose's, the host places nothing: put it where snackbars go, e.g.
-      <code>class="fixed inset-x-0 bottom-0 z-300"</code>. Made at module level, one queue serves the whole app;
-      made in a component, what's left is dismissed when it unmounts. <code>MScaffold</code> uses this same host, and
-      takes a queue too (<code>snackbar-host-state</code>). For the colored toasts (success, warning, error) see
-      <code>useToast()</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSnackbarHost</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        M3 snackbars without <code>MScaffold</code> (Compose's <code>SnackbarHost</code> and
+        <code>SnackbarHostState</code>). <code>useSnackbarHost()</code> makes a queue that any code can call
+        <code>showSnackbar()</code> on; it waits for the snackbar before it and resolves with how its own closed.
+        <code>MSnackbarHost</code> shows them one at a time, fading and scaling in and out, and closes each after its
+        duration. Like Compose's, the host places nothing: put it where snackbars go, e.g.
+        <code>class="fixed inset-x-0 bottom-0 z-300"</code>. Made at module level, one queue serves the whole app;
+        made in a component, what's left is dismissed when it unmounts. <code>MScaffold</code> uses this same host, and
+        takes a queue too (<code>snackbar-host-state</code>). For the colored toasts (success, warning, error) see
+        <code>useToast()</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Anywhere"
       description="Press the buttons: each snackbar waits for the one before it. Undo resolves the promise with 'action'."
-      :code="`<MSnackbarHost :state=&quot;snackbars&quot; class=&quot;fixed inset-x-0 bottom-0 z-300&quot; />`"
-      :script="`import { MSnackbarHost, useSnackbarHost } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;relative flex h-72 w-full max-w-[480px] flex-col gap-3 overflow-hidden rounded-3xl border border-outline-variant p-4&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;archive&quot; @click=&quot;archive&quot;>Archive</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;check&quot; @click=&quot;snackbars.showSnackbar('Saved')&quot;>Short</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;notifications&quot; @click=&quot;snackbars.showSnackbar('Sync is paused', { withDismissAction: true, duration: 'long' })&quot;>With close</MButton>
+  </div>
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>Last result: {{ lastResult || '—' }}</p>
+  <MSnackbarHost :state=&quot;snackbars&quot; class=&quot;absolute inset-x-0 bottom-0&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSnackbarHost, useSnackbarHost } from '@m3ui-vue/m3ui-vue'
 
 // In a shared module (snackbars.ts) for one queue for the whole app
 const snackbars = useSnackbarHost()
-
+const lastResult = ref('')
 async function archive() {
   const result = await snackbars.showSnackbar('Conversation archived', { actionLabel: 'Undo' })
-  if (result === 'action') restore()
+  lastResult.value = result
 }`"
     >
       <div class="relative flex h-72 w-full max-w-[480px] flex-col gap-3 overflow-hidden rounded-3xl border border-outline-variant p-4">

@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { at, shifts, staff } from '@/components/demos/ganttSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 // ── Shifts ──────────────────────────────────────────────────────────────────────────────────────────────
 const events = ref<TimelineEvent[]>(shifts())
@@ -96,39 +97,50 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MResourceTimeline</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      One row per person, table, room or machine, with their bookings along a timeline that zooms from hours to
-      months: who works when, which table is taken, what a machine is doing. Drag a booking along its row to move
-      it, onto another row to hand it over, or by its ends to resize it. Overlaps stack in lanes and show as
-      conflicts past the resource's capacity. Not an M3 spec component. From <code>/gantt</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MResourceTimeline</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        One row per person, table, room or machine, with their bookings along a timeline that zooms from hours to
+        months: who works when, which table is taken, what a machine is doing. Drag a booking along its row to move
+        it, onto another row to hand it over, or by its ends to resize it. Overlaps stack in lanes and show as
+        conflicts past the resource's capacity. Not an M3 spec component. From <code>/gantt</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Staff Shifts"
       description="A restaurant's week, grouped by team. Leo's double booking on Wednesday shows as a conflict; with Prevent, a drop that makes one springs back. Drag across empty time to add a shift."
       flush
-      :code="`<MResourceTimeline
-  v-model:events=&quot;events&quot;
-  :resources=&quot;staff&quot;
-  :overlap=&quot;overlap&quot;
-  :creatable=&quot;creatable&quot;
-  :work-hours=&quot;[8, 24]&quot;
-  @create=&quot;create&quot;
->
-  <MGanttControls :scales=&quot;['hour', 'day', 'week']&quot; />
-</MResourceTimeline>`"
-      :script="`const staff: TimelineResource[] = [
-  { id: 'ana', name: 'Ana Ruiz', subtitle: 'Head chef', group: 'Kitchen', color: 'tertiary' },
-  { id: 'mia', name: 'Mia Sol', subtitle: 'Floor manager', group: 'Floor' },
-  // …
-]
-const events = ref<TimelineEvent[]>([
-  { id: 'a1', resourceId: 'ana', start: '2026-03-02T09:00', end: '2026-03-02T17:00', title: 'Morning' },
-  // …
-])
-function create({ resourceId, start, end }) {
-  events.value = [...events.value, { id: crypto.randomUUID(), resourceId, start, end, title: 'New shift' }]
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-x-6 gap-y-2 text-body-medium&quot;>
+    <MSegmentedButton v-model=&quot;overlap&quot; density=&quot;compact&quot; :options=&quot;[{ value: 'stack', label: 'Stack' }, { value: 'prevent', label: 'Prevent' }]&quot; />
+    <label class=&quot;flex items-center gap-2&quot;><MSwitch v-model=&quot;creatable&quot; /> Drag to add</label>
+  </div>
+  <MResourceTimeline
+    v-model:events=&quot;events&quot;
+    :resources=&quot;staff&quot;
+    :overlap=&quot;overlap&quot;
+    :creatable=&quot;creatable&quot;
+    :work-hours=&quot;[8, 24]&quot;
+    :start=&quot;at(0, '06:00')&quot;
+    class=&quot;h-[520px] border border-outline-variant&quot;
+    @create=&quot;create&quot;
+  >
+    <MGanttControls :scales=&quot;['hour', 'day', 'week']&quot; />
+  </MResourceTimeline>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton, MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MGanttControls, MResourceTimeline, type TimelineEvent } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { at, shifts, staff } from './ganttSamples'
+
+const events = ref<TimelineEvent[]>(shifts())
+const overlap = ref<'stack' | 'prevent'>('stack')
+const creatable = ref(true)
+let n = 0
+function create(e: { resourceId: string; start: string; end: string }) {
+  events.value = [...events.value, { id: \`new\${++n}\`, title: 'New shift', ...e }]
 }`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
@@ -155,16 +167,33 @@ function create({ resourceId, start, end }) {
       title="Table Bookings"
       description="Tables as resources with icons; the bar seats three groups at once (capacity: 3). The #event slot draws each booking."
       flush
-      :code="`<MResourceTimeline v-model:events=&quot;bookings&quot; :resources=&quot;tables&quot; :px-per-day=&quot;1200&quot; :snap=&quot;30&quot;>
-  <template #event=&quot;{ event }&quot;>
-    <span class=&quot;truncate text-label-large&quot;>{{ event.title }}</span>
-    <span class=&quot;ml-auto shrink-0 text-label-small opacity-80&quot;>{{ event.subtitle }}</span>
-  </template>
-</MResourceTimeline>`"
-      :script="`const tables: TimelineResource[] = [
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MResourceTimeline v-model:events=&quot;bookings&quot; :resources=&quot;tables&quot; :px-per-day=&quot;1200&quot; :snap=&quot;30&quot; :start=&quot;at(0, '11:00')&quot; class=&quot;h-[360px] border border-outline-variant&quot;>
+    <template #event=&quot;{ event }&quot;>
+      <span class=&quot;truncate text-label-large&quot;>{{ event.title }}</span>
+      <span class=&quot;ms-auto shrink-0 text-label-small opacity-80&quot;>{{ event.subtitle }}</span>
+    </template>
+  </MResourceTimeline>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MResourceTimeline, type TimelineEvent } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { at } from './ganttSamples'
+
+const tables: TimelineResource[] = [
   { id: 't1', name: 'Table 1', subtitle: '2 seats', icon: 'table_restaurant', group: 'Terrace' },
+  { id: 't2', name: 'Table 2', subtitle: '4 seats', icon: 'table_restaurant', group: 'Terrace' },
+  { id: 't3', name: 'Table 3', subtitle: '6 seats', icon: 'table_restaurant', group: 'Inside' },
   { id: 'bar', name: 'Bar', subtitle: '8 stools', icon: 'local_bar', group: 'Inside', capacity: 3 },
-]`"
+]
+const bookings = ref<TimelineEvent[]>([
+  { id: 'b1', resourceId: 't1', start: at(0, '12:30'), end: at(0, '14:00'), title: 'Gómez', subtitle: '2 people', color: 'tertiary' },
+  { id: 'b2', resourceId: 't2', start: at(0, '13:00'), end: at(0, '14:30'), title: 'Ito', subtitle: '4 people' },
+  { id: 'b3', resourceId: 't3', start: at(0, '20:00'), end: at(0, '22:30'), title: 'Birthday', subtitle: '6 people', color: 'secondary' },
+  { id: 'b4', resourceId: 'bar', start: at(0, '19:00'), end: at(0, '21:00'), title: 'Walk-in' },
+  { id: 'b5', resourceId: 'bar', start: at(0, '19:30'), end: at(0, '20:30'), title: 'Walk-in' },
+  { id: 'b6', resourceId: 't2', start: at(0, '20:00'), end: at(0, '21:30'), title: 'Moreau', subtitle: '3 people' },
+])`"
     >
       <div class="p-4 sm:p-6">
         <MResourceTimeline v-model:events="bookings" :resources="tables" :px-per-day="1200" :snap="30" :start="at(0, '11:00')" class="h-[360px] border border-outline-variant">

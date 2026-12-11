@@ -5,6 +5,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { activeLocaleId, localeOptions, setSiteLocale } from '@/composables/useSiteLocale'
+import PageHeader from '@/components/PageHeader.vue'
 
 const locale = useLocale()
 
@@ -27,22 +28,53 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useLocale</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The library's built-in strings in the app's language, the same ones its components show. Use it in your own
-      components so a "Cancel" you write matches the one in MConfirmDialog, in every language the app supports.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useLocale</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The library's built-in strings in the app's language, the same ones its components show. Use it in your own
+        components so a "Cancel" you write matches the one in MConfirmDialog, in every language the app supports.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="In your own component"
       description="Switch the language: the strings come from the locale given to createM3UI(), and change live when it's a ref."
-      :code="`<MButton variant=&quot;text&quot;>{{ locale.cancel }}</MButton>
-<MButton>{{ locale.confirm }}</MButton>
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <MSegmentedButton
+    :model-value=&quot;activeLocaleId&quot;
+    :options=&quot;localeOptions.map((l) => ({ value: l.id, label: l.label }))&quot;
+    density=&quot;compact&quot;
+    @update:model-value=&quot;(v: string | number | (string | number)[]) => setLocale(String(v))&quot;
+  />
+  <MCard variant=&quot;outlined&quot; class=&quot;flex flex-col gap-4 p-4&quot;>
+    <p class=&quot;text-body-large&quot;>{{ new Intl.DateTimeFormat(locale.lang, { dateStyle: 'full' }).format(new Date()) }}</p>
+    <div class=&quot;flex justify-end gap-2&quot;>
+      <MButton variant=&quot;text&quot;>{{ locale.cancel }}</MButton>
+      <MButton>{{ locale.confirm }}</MButton>
+    </div>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCard, MSegmentedButton, useLocale } from '@m3ui-vue/m3ui-vue'
+import type { M3Locale } from '@m3ui-vue/m3ui-vue'
+import { deLocale, esLocale, frLocale, ptLocale } from '@m3ui-vue/m3ui-vue/locales'
+// The ref main.ts passes to createM3UI({ locale: appLocale })
+import { appLocale } from './appLocale'
 
-<p>{{ new Intl.DateTimeFormat(locale.lang, { dateStyle: 'full' }).format(new Date()) }}</p>`"
-      :script="`import { useLocale } from '@m3ui-vue/m3ui-vue'
+const locale = useLocale()
 
-const locale = useLocale()`"
+const localeOptions: { id: string; label: string; locale: Partial<M3Locale> }[] = [
+  { id: 'en', label: 'English', locale: {} },
+  { id: 'es', label: 'Español', locale: esLocale },
+  { id: 'fr', label: 'Français', locale: frLocale },
+  { id: 'pt', label: 'Português', locale: ptLocale },
+  { id: 'de', label: 'Deutsch', locale: deLocale },
+]
+const activeLocaleId = ref('en')
+function setLocale(id: string) {
+  activeLocaleId.value = id
+  appLocale.value = localeOptions.find((l) => l.id === id)!.locale
+}`"
     >
       <div class="flex w-full flex-col gap-4">
         <MSegmentedButton

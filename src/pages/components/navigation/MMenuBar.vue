@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import { computed, ref } from 'vue'
 import { MMenuBar, MChip, MSegmentedButton, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
@@ -115,17 +116,68 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMenuBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A desktop-style menu bar (File, Edit, View…) built from MMenu: each title opens its menu, and while one is open,
-      hovering another title or pressing ←/→ moves to it. Menus are data: items with icons, shortcut hints, checks,
-      dividers and submenus. Keyboard: ←/→ between titles, ↓ or Enter to open, Esc to close and return to the title.
-      It's what MTitleBar (<RouterLink to="/integrations/electron/mtitlebar" class="text-primary underline">Electron</RouterLink>,
-      <RouterLink to="/integrations/tauri/mtitlebar" class="text-primary underline">Tauri</RouterLink>) renders for its
-      <code>menus</code> prop.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMenuBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A desktop-style menu bar (File, Edit, View…) built from MMenu: each title opens its menu, and while one is open,
+        hovering another title or pressing ←/→ moves to it. Menus are data: items with icons, shortcut hints, checks,
+        dividers and submenus. Keyboard: ←/→ between titles, ↓ or Enter to open, Esc to close and return to the title.
+        It's what MTitleBar (<RouterLink to="/integrations/electron/mtitlebar" class="text-primary underline">Electron</RouterLink>,
+        <RouterLink to="/integrations/tauri/mtitlebar" class="text-primary underline">Tauri</RouterLink>) renders for its
+        <code>menus</code> prop.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Menu Bar" description="Open File, then slide over the other titles. Word wrap toggles, View picks one." :code="basicCode">
+    <ComponentDemo title="Menu Bar" description="Open File, then slide over the other titles. Word wrap toggles, View picks one." :code="`<div class=&quot;flex w-full flex-col items-start gap-4&quot;>
+  <div class=&quot;w-full rounded-xl bg-surface-container px-2 py-1&quot;>
+    <MMenuBar :menus=&quot;menus&quot; :speed=&quot;Number(speed)&quot; @select=&quot;(item) => (last = item.label ?? '')&quot; />
+  </div>
+  <MSegmentedButton v-model=&quot;speed&quot; :options=&quot;speeds&quot; />
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MChip icon=&quot;touch_app&quot;>Last: {{ last || '—' }}</MChip>
+    <MChip icon=&quot;wrap_text&quot;>Wrap: {{ wrap ? 'on' : 'off' }}</MChip>
+    <MChip icon=&quot;zoom_in&quot;>Zoom: {{ zoom }}</MChip>
+  </div>
+</div>`" :script="`import { computed, ref } from 'vue'
+import { MMenuBar, MSegmentedButton, MChip, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
+
+const last = ref('')
+const speed = ref('1.5')
+const speeds = [
+  { value: '1', label: '1×' },
+  { value: '1.5', label: '1.5×' },
+  { value: '2', label: '2×' },
+]
+const wrap = ref(true)
+const zoom = ref('100%')
+const menus = computed<MenuBarMenu[]>(() => [
+  {
+    label: 'File',
+    items: [
+      { label: 'New', icon: 'add', shortcut: 'Ctrl+N' },
+      { label: 'Open…', icon: 'folder_open', shortcut: 'Ctrl+O' },
+      { label: 'Open recent', icon: 'history', children: [{ label: 'notes.md' }, { label: 'todo.txt' }, { divider: true }, { label: 'Clear list' }] },
+      { divider: true },
+      { label: 'Save', icon: 'save', shortcut: 'Ctrl+S' },
+      { label: 'Delete file', icon: 'delete', danger: true },
+    ],
+  },
+  {
+    label: 'Edit',
+    items: [
+      { label: 'Undo', icon: 'undo', shortcut: 'Ctrl+Z' },
+      { label: 'Redo', icon: 'redo', shortcut: 'Ctrl+Shift+Z', disabled: true },
+      { divider: true },
+      { label: 'Word wrap', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) },
+    ],
+  },
+  {
+    label: 'View',
+    items: ['75%', '100%', '125%'].map((z) => ({ label: z, selected: zoom.value === z, onSelect: () => (zoom.value = z) })),
+  },
+  { label: 'Tools', disabled: true, items: [] },
+  { label: 'Help', items: [{ label: 'About', icon: 'info' }] },
+])`">
       <div class="flex w-full flex-col items-start gap-4">
         <div class="w-full rounded-xl bg-surface-container px-2 py-1">
           <MMenuBar :menus="menus" :speed="Number(speed)" @select="(item) => (last = item.label ?? '')" />

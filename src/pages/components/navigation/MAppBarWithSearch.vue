@@ -9,6 +9,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'modelValue', type: 'string', default: "''", description: 'Search query (v-model)' },
@@ -61,24 +62,34 @@ const scrollEl = ref<HTMLElement | null>(null)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAppBarWithSearch</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's top app bar with a search bar in place of the title: a navigation icon, the search bar and
-      actions in one row. The search expands like
-      <RouterLink to="/components/navigation/msearchbar" class="text-primary underline">MSearchBar</RouterLink>
-      (full screen by default). With <code>transparent</code> it's the top search bar, only the search field
-      over the content. It can darken as content scrolls under it, and hide while you scroll down.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAppBarWithSearch</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's top app bar with a search bar in place of the title: a navigation icon, the search bar and
+        actions in one row. The search expands like
+        <RouterLink to="/components/navigation/msearchbar" class="text-primary underline">MSearchBar</RouterLink>
+        (full screen by default). With <code>transparent</code> it's the top search bar, only the search field
+        over the content. It can darken as content scrolls under it, and hide while you scroll down.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="App Bar with Search"
       description="Tap the search bar: it expands to a full screen search, here the contained one. Results filter as you type."
-      :code="`<MAppBarWithSearch v-model=&quot;query&quot; navigation-icon=&quot;menu&quot; search-variant=&quot;fullscreen-contained&quot; placeholder=&quot;Search recipes&quot;>
-  <template #actions>
-    <MAvatar fallback=&quot;AL&quot; :size=&quot;32&quot; />
-  </template>
-  <MListItem v-for=&quot;r in results&quot; :key=&quot;r&quot; :title=&quot;r&quot; icon=&quot;restaurant&quot; />
-</MAppBarWithSearch>`"
+      :code="`<div class=&quot;w-full max-w-md overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MAppBarWithSearch v-model=&quot;query&quot; navigation-icon=&quot;menu&quot; search-variant=&quot;fullscreen-contained&quot; placeholder=&quot;Search recipes&quot;>
+    <template #actions>
+      <MAvatar fallback=&quot;AL&quot; :size=&quot;32&quot; />
+    </template>
+    <MListItem v-for=&quot;r in results&quot; :key=&quot;r&quot; :title=&quot;r&quot; icon=&quot;restaurant&quot; />
+  </MAppBarWithSearch>
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MAppBarWithSearch, MAvatar, MListItem } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const recipes = ['Apple pie', 'Banana bread', 'Carrot cake', 'Chocolate chip cookies', 'Lemon tart', 'Pumpkin soup', 'Ratatouille', 'Tiramisu']
+const results = computed(() => recipes.filter((r) => r.toLowerCase().includes(query.value.toLowerCase())))`"
     >
       <div class="w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">
         <MAppBarWithSearch v-model="query" navigation-icon="menu" search-variant="fullscreen-contained" placeholder="Search recipes">
@@ -93,15 +104,40 @@ const scrollEl = ref<HTMLElement | null>(null)
     <ComponentDemo
       title="Scrolling"
       description="Scroll the list. The app bar turns surface-container and the search bar darker once content is under them; with enter-always the bar hides while you scroll down and comes back on any scroll up. The top search bar has no container of its own, so only the field floats over the list."
-      :code="`<div ref=&quot;scrollEl&quot; class=&quot;h-[420px] overflow-y-auto&quot;>
-  <MAppBarWithSearch
-    navigation-icon=&quot;menu&quot;
-    scroll-behavior=&quot;${behavior}&quot;
-    :scroll-target=&quot;scrollEl&quot;${transparent ? '\n    transparent' : ''}
-  />
-  <!-- the list -->
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;behavior&quot; :options=&quot;behaviorOptions&quot; density=&quot;compact&quot; />
+  <MSegmentedButton v-model=&quot;barStyle&quot; :options=&quot;styleOptions&quot; density=&quot;compact&quot; />
+  <div ref=&quot;scrollEl&quot; class=&quot;h-[420px] overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+    <MAppBarWithSearch
+      :key=&quot;\`\${behavior}-\${transparent}\`&quot;
+      navigation-icon=&quot;menu&quot;
+      :scroll-behavior=&quot;behavior&quot;
+      :scroll-target=&quot;scrollEl&quot;
+      :transparent=&quot;transparent&quot;
+    >
+      <template #actions>
+        <MIconButton icon=&quot;mic&quot; label=&quot;Voice search&quot; />
+      </template>
+    </MAppBarWithSearch>
+    <MListItem v-for=&quot;n in 30&quot; :key=&quot;n&quot; :title=&quot;\`Recipe \${n}\`&quot; subtitle=&quot;30 min&quot; icon=&quot;restaurant&quot; />
+  </div>
 </div>`"
-      :script="`const scrollEl = ref<HTMLElement | null>(null)`"
+      :script="`import { ref, computed } from 'vue'
+import { MSegmentedButton, MAppBarWithSearch, MIconButton, MListItem, type SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+type Behavior = 'pinned' | 'enter-always'
+const behavior = ref<Behavior>('enter-always')
+const behaviorOptions: SegmentedOption[] = [
+  { value: 'pinned', label: 'Pinned' },
+  { value: 'enter-always', label: 'Enter always' },
+]
+const barStyle = ref<'app' | 'top'>('app')
+const transparent = computed(() => barStyle.value === 'top')
+const styleOptions: SegmentedOption[] = [
+  { value: 'app', label: 'App bar' },
+  { value: 'top', label: 'Top search bar' },
+]
+const scrollEl = ref<HTMLElement | null>(null)`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <MSegmentedButton v-model="behavior" :options="behaviorOptions" density="compact" />

@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const alertVisible = ref(true)
 
@@ -31,20 +32,25 @@ const alertSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAlert</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An inline banner for contextual status messages — info, success, warning, or error.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAlert</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An inline banner for contextual status messages — info, success, warning, or error.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Types"
       description="Four alert variants for different contexts."
       :code="`<template>
-  <MAlert type=&quot;info&quot; title=&quot;Info&quot;>Informational message.</MAlert>
-  <MAlert type=&quot;success&quot; title=&quot;Success&quot;>Operation completed.</MAlert>
-  <MAlert type=&quot;warning&quot; title=&quot;Warning&quot;>Check your input.</MAlert>
-  <MAlert type=&quot;error&quot; title=&quot;Error&quot;>Something went wrong.</MAlert>
+  <div class=&quot;w-full space-y-3&quot;>
+    <MAlert type=&quot;info&quot; title=&quot;Info&quot;>This is an informational message.</MAlert>
+    <MAlert type=&quot;success&quot; title=&quot;Success&quot;>Operation completed successfully.</MAlert>
+    <MAlert type=&quot;warning&quot; title=&quot;Warning&quot;>Please check your input.</MAlert>
+    <MAlert type=&quot;error&quot; title=&quot;Error&quot;>Something went wrong.</MAlert>
+  </div>
 </template>`"
+      :script="`import { MAlert } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-3">
         <MAlert type="info" title="Info">This is an informational message.</MAlert>
@@ -57,17 +63,14 @@ const alertSlots: SlotDef[] = [
     <ComponentDemo
       title="Closeable"
       description="Alerts with a dismiss button. Use v-if to toggle visibility and @close to handle dismissal."
-      :code="`<MAlert
-    v-if=&quot;visible&quot;
-    type=&quot;info&quot;
-    title=&quot;Heads up&quot;
-    :closeable=&quot;true&quot;
-    @close=&quot;visible = false&quot;
-  >
-    You can close this alert.
-  </MAlert>
-  <MButton v-else @click=&quot;visible = true&quot;>Show alert</MButton>`"
-      :script="`const visible = ref(true)`"
+      :code="`<MAlert v-if=&quot;visible&quot; type=&quot;info&quot; title=&quot;Heads up&quot; :closeable=&quot;true&quot; @close=&quot;visible = false&quot;>
+  Click the X to dismiss this alert, then use the button to bring it back.
+</MAlert>
+<MButton v-else variant=&quot;tonal&quot; icon=&quot;visibility&quot; @click=&quot;visible = true&quot;>Show alert again</MButton>`"
+      :script="`import { ref } from 'vue'
+import { MAlert, MButton } from '@m3ui-vue/m3ui-vue'
+
+const visible = ref(true)`"
     >
       <div class="w-full">
         <MAlert v-if="alertVisible" type="info" title="Heads up" :closeable="true" @close="alertVisible = false">
@@ -87,6 +90,7 @@ const alertSlots: SlotDef[] = [
     <MButton variant=&quot;text&quot;>Dismiss</MButton>
   </template>
 </MAlert>`"
+      :script="`import { MAlert, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MAlert type="warning" title="Storage almost full">

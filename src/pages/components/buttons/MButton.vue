@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const buttonProps: PropDef[] = [
   { name: 'variant', type: "'filled' | 'tonal' | 'outlined' | 'text' | 'elevated'", default: "'filled'", description: 'Visual style of the button' },
@@ -17,6 +18,9 @@ const buttonProps: PropDef[] = [
   { name: 'shape', type: "'rounded' | 'squared'", default: "'rounded'", description: 'Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)' },
   { name: 'morph', type: 'boolean', default: 'false', description: "M3 Expressive's press morph (Compose's shapes = ButtonDefaults.shapes()): the corners close to the tier's pressed shape while pressed (8px xs/sm, 12px md, 16px lg/xl) and open back, on a spring without bounce" },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
+  { name: 'href', type: 'string', description: 'A URL: renders an <a href> with the same look and state layer, for external links. Disabled, it is a disabled button with no href. A web plus, not in Compose' },
+  { name: 'target', type: 'string', description: "With href: the link's target ('_blank' for a new tab)" },
+  { name: 'rel', type: 'string', description: "With href: the link's rel. Defaults to 'noopener noreferrer' when target is '_blank'" },
   { name: 'contentColor', type: 'string', description: "Label and icon color, over what the variant and color give: an M3 role (on-surface for a neutral text button, on-primary-container…) or any CSS color (#000 on a white filled button). Disabled buttons keep their own" },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
 ]
@@ -24,10 +28,12 @@ const buttonProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The standard M3 button — five variants, five expressive size tiers, and either color.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The standard M3 button — five variants, five expressive size tiers, and either color.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
@@ -112,10 +118,17 @@ const buttonProps: PropDef[] = [
     <ComponentDemo
       title="Content Color"
       description="contentColor sets the label and icon color over what the variant gives: on-surface for neutral text buttons (a menu bar, a toolbar), or a dark label on a light custom color, which otherwise gets white."
-      :code="`<MButton variant=&quot;text&quot; content-color=&quot;on-surface&quot;>File</MButton>
-<MButton variant=&quot;text&quot; content-color=&quot;on-surface&quot;>Edit</MButton>
-<MButton color=&quot;#fff&quot; content-color=&quot;#000&quot;>Subscribe</MButton>
-<MButton color=&quot;#ffd54f&quot; content-color=&quot;#3e2723&quot; icon=&quot;bolt&quot;>Boost</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <div class=&quot;flex rounded-lg bg-surface-container px-1&quot;>
+    <MButton variant=&quot;text&quot; size=&quot;xs&quot; content-color=&quot;on-surface&quot;>File</MButton>
+    <MButton variant=&quot;text&quot; size=&quot;xs&quot; content-color=&quot;on-surface&quot;>Edit</MButton>
+    <MButton variant=&quot;text&quot; size=&quot;xs&quot; content-color=&quot;on-surface&quot;>View</MButton>
+  </div>
+  <div class=&quot;flex items-center gap-3 rounded-2xl bg-neutral-900 p-3&quot;>
+    <MButton size=&quot;xs&quot; color=&quot;#fff&quot; content-color=&quot;#000&quot;>Subscribe</MButton>
+    <MButton size=&quot;xs&quot; color=&quot;#ffd54f&quot; content-color=&quot;#3e2723&quot; icon=&quot;bolt&quot;>Boost</MButton>
+  </div>
+</div>`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <div class="flex rounded-lg bg-surface-container px-1">
@@ -147,11 +160,13 @@ const buttonProps: PropDef[] = [
     <ComponentDemo
       title="Sizes"
       description="Five sizes following M3 spec. Default is sm (40px). xs and sm still take 48px of height in the layout, the button centered in it (M3's minimum interactive size, Compose's minimumInteractiveComponentSize); on a touch screen that box takes the tap. A margin utility on the button, or --m3-min-interactive-size: 0px on a container, turns it off."
-      :code="`<MButton size=&quot;xs&quot;>Extra Small</MButton>
-<MButton size=&quot;sm&quot;>Small</MButton>
-<MButton size=&quot;md&quot;>Medium</MButton>
-<MButton size=&quot;lg&quot;>Large</MButton>
-<MButton size=&quot;xl&quot;>Extra Large</MButton>`"
+      :code="`<div class=&quot;flex flex-col items-start gap-3&quot;>
+  <MButton size=&quot;xs&quot; icon=&quot;add&quot;>Extra Small</MButton>
+  <MButton size=&quot;sm&quot; icon=&quot;add&quot;>Small</MButton>
+  <MButton size=&quot;md&quot; icon=&quot;add&quot;>Medium</MButton>
+  <MButton size=&quot;lg&quot; icon=&quot;add&quot;>Large</MButton>
+  <MButton size=&quot;xl&quot; icon=&quot;add&quot;>Extra Large</MButton>
+</div>`"
     >
       <div class="flex flex-col items-start gap-3">
         <MButton size="xs" icon="add">Extra Small</MButton>
@@ -165,8 +180,14 @@ const buttonProps: PropDef[] = [
     <ComponentDemo
       title="Shape"
       description="Rounded (pill, default) or squared shape — the squared corner radius scales with size (12px xs/sm, 16px md, 28px lg/xl), matching each M3 size tier's own ContainerShapeSquare token."
-      :code="`<MButton shape=&quot;rounded&quot;>Rounded</MButton>
-<MButton shape=&quot;squared&quot;>Squared</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton shape=&quot;rounded&quot; icon=&quot;add&quot;>Rounded</MButton>
+  <MButton shape=&quot;squared&quot; icon=&quot;add&quot;>Squared</MButton>
+  <MButton shape=&quot;rounded&quot; variant=&quot;outlined&quot; icon=&quot;edit&quot;>Rounded</MButton>
+  <MButton shape=&quot;squared&quot; variant=&quot;outlined&quot; icon=&quot;edit&quot;>Squared</MButton>
+  <MButton shape=&quot;rounded&quot; variant=&quot;tonal&quot; icon=&quot;star&quot;>Rounded</MButton>
+  <MButton shape=&quot;squared&quot; variant=&quot;tonal&quot; icon=&quot;star&quot;>Squared</MButton>
+</div>`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton shape="rounded" icon="add">Rounded</MButton>
@@ -181,9 +202,12 @@ const buttonProps: PropDef[] = [
     <ComponentDemo
       title="Press morph (Expressive)"
       description="With morph, the corners close to the size tier's pressed shape while the button is held (mouse, touch, or Enter / Space) and open back when released, as Compose's Button with shapes = ButtonDefaults.shapes(). Hold one to see it."
-      :code="`<MButton morph>Small</MButton>
-<MButton morph size=&quot;md&quot; shape=&quot;squared&quot;>Medium</MButton>
-<MButton morph size=&quot;lg&quot; variant=&quot;tonal&quot;>Large</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton morph size=&quot;xs&quot;>Extra small</MButton>
+  <MButton morph icon=&quot;add&quot;>Small</MButton>
+  <MButton morph size=&quot;md&quot; shape=&quot;squared&quot; variant=&quot;tonal&quot;>Medium</MButton>
+  <MButton morph size=&quot;lg&quot; variant=&quot;outlined&quot;>Large</MButton>
+</div>`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton morph size="xs">Extra small</MButton>

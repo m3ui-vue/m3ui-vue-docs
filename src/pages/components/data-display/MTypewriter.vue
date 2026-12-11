@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const once = ref<InstanceType<typeof MTypewriter>>()
 
@@ -25,22 +26,25 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTypewriter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Text that types itself out and, with several phrases, erases and types the next in a loop, behind a blinking
-      caret. Only the end that differs is erased, it counts emoji and accented letters as one keystroke, starts when it
-      scrolls into view, and with reduced motion swaps whole phrases. Screen readers get every phrase once instead of
-      each keystroke.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTypewriter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Text that types itself out and, with several phrases, erases and types the next in a loop, behind a blinking
+        caret. Only the end that differs is erased, it counts emoji and accented letters as one keystroke, starts when it
+        scrolls into view, and with reduced motion swaps whole phrases. Screen readers get every phrase once instead of
+        each keystroke.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Hero"
       description="Phrases sharing a start keep it: only “faster”, “prettier”, “accessible” are erased and typed."
       :code="`<template>
-  <h2 class=&quot;text-display-small&quot;>
+  <h2 class=&quot;text-display-small font-medium&quot;>
     <MTypewriter :text=&quot;['Build faster apps', 'Build prettier apps', 'Build accessible apps']&quot; />
   </h2>
 </template>`"
+      :script="`import { MTypewriter } from '@m3ui-vue/m3ui-vue'`"
     >
       <h2 class="text-display-small font-medium">
         <MTypewriter :text="['Build faster apps', 'Build prettier apps', 'Build accessible apps']" />
@@ -53,9 +57,10 @@ const props: PropDef[] = [
       :code="`<template>
   <p class=&quot;text-headline-medium&quot;>
     Made for
-    <MTypewriter :text=&quot;['restaurants', 'clinics', 'schools', 'shops 🛍️']&quot; class=&quot;text-primary&quot; />
+    <MTypewriter :text=&quot;['restaurants', 'clinics', 'schools', 'shops 🛍️']&quot; class=&quot;font-medium text-primary&quot; />
   </p>
 </template>`"
+      :script="`import { MTypewriter } from '@m3ui-vue/m3ui-vue'`"
     >
       <p class="text-headline-medium">
         Made for
@@ -67,11 +72,19 @@ const props: PropDef[] = [
       title="Once, Like a Terminal"
       description="loop off types every phrase and stops on the last; restart() starts over. A custom caret through #cursor."
       :code="`<template>
-  <MTypewriter ref=&quot;term&quot; :text=&quot;['npm i @m3ui-vue/m3ui-vue', 'added 1 package in 2s ✔']&quot; :loop=&quot;false&quot; :type-speed=&quot;40&quot;>
-    <template #cursor>█</template>
-  </MTypewriter>
-  <MButton @click=&quot;term.restart()&quot;>Replay</MButton>
+  <div class=&quot;flex w-full flex-col gap-3&quot;>
+    <div class=&quot;rounded-md bg-inverse-surface p-4 font-mono text-body-medium text-inverse-on-surface&quot;>
+      $ <MTypewriter ref=&quot;once&quot; :text=&quot;['npm i @m3ui-vue/m3ui-vue', 'added 1 package in 2s ✔']&quot; :loop=&quot;false&quot; :type-speed=&quot;40&quot;>
+        <template #cursor>█</template>
+      </MTypewriter>
+    </div>
+    <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; class=&quot;self-start&quot; @click=&quot;once?.restart()&quot;>Replay</MButton>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MTypewriter, MButton } from '@m3ui-vue/m3ui-vue'
+
+const once = ref<InstanceType<typeof MTypewriter>>()`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="rounded-md bg-inverse-surface p-4 font-mono text-body-medium text-inverse-on-surface">

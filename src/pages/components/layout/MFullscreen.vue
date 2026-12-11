@@ -3,6 +3,7 @@ import { MCard } from '@m3ui-vue/m3ui-vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const fullscreenProps: PropDef[] = [
   { name: 'fixed', type: 'boolean', default: 'true', description: 'Use position: fixed to fill the viewport instead of the parent element' },
@@ -12,11 +13,13 @@ const fullscreenProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFullscreen</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Fills the entire viewport (or parent when <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">fixed=false</code>).
-      Useful for loading screens, splash pages, or modal backdrops.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFullscreen</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Fills the entire viewport (or parent when <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">fixed=false</code>).
+        Useful for loading screens, splash pages, or modal backdrops.
+      </p>
+    </PageHeader>
 
     <MCard class="overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Usage</p>

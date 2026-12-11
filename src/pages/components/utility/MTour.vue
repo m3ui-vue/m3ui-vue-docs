@@ -12,6 +12,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tourProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Show/hide the tour (v-model)' },
@@ -76,24 +77,35 @@ const customSteps: TourStep[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTour</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A guided, step-by-step walkthrough that highlights a page element per step with an auto-positioned tooltip
-      and a dimming scrim, or, interactive, a ring over the element while the page stays usable.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTour</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A guided, step-by-step walkthrough that highlights a page element per step with an auto-positioned tooltip
+        and a dimming scrim, or, interactive, a ring over the element while the page stays usable.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Guided Tour"
       description="Step-by-step walkthrough that highlights elements on the page. The tooltip auto-flips placement when it would run off-screen."
       :code="`<template>
-  <MButton @click=&quot;open = true&quot;>Start Tour</MButton>
-  <MTour v-model=&quot;open&quot; :steps=&quot;steps&quot; />
+  <div class=&quot;mb-4 flex items-center gap-4&quot;>
+    <MButton id=&quot;tour-target-1&quot; variant=&quot;tonal&quot; icon=&quot;flag&quot;>Start</MButton>
+    <MButton id=&quot;tour-target-2&quot; variant=&quot;outlined&quot; icon=&quot;explore&quot;>Features</MButton>
+    <MButton id=&quot;tour-target-3&quot; variant=&quot;outlined&quot; icon=&quot;check_circle&quot;>Finish</MButton>
+  </div>
+  <MButton @click=&quot;tourOpen = true&quot;>Start Tour</MButton>
+  <MTour v-model=&quot;tourOpen&quot; :steps=&quot;tourSteps&quot; />
 </template>`"
-      :script="`const open = ref(false)
-const steps = [
-  { target: '#step-1', title: 'Welcome', content: 'Start here.', placement: 'bottom' },
-  { target: '#step-2', title: 'Features', content: 'Explore features.', placement: 'bottom' },
-  { target: '#step-3', title: 'Done!', content: 'Tour complete.', placement: 'left' },
+      :script="`import { ref } from 'vue'
+import { MTour, MButton } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
+
+const tourOpen = ref(false)
+const tourSteps: TourStep[] = [
+  { target: '#tour-target-1', title: 'Welcome', content: 'This is the first step of the tour.', placement: 'bottom' },
+  { target: '#tour-target-2', title: 'Features', content: 'Here you can explore the features.', placement: 'bottom' },
+  { target: '#tour-target-3', title: 'Done!', content: 'You have completed the tour.', placement: 'left' },
 ]`"
     >
       <div class="w-full">
@@ -111,18 +123,31 @@ const steps = [
       title="Custom Labels & finish Event"
       description="prevLabel/nextLabel/finishLabel override the button text (handy for localization); finish fires once, when the user completes the last step."
       :code="`<template>
+  <div class=&quot;mb-4 flex items-center gap-4&quot;>
+    <MButton id=&quot;tour-custom-1&quot; variant=&quot;tonal&quot; icon=&quot;looks_one&quot;>Paso 1</MButton>
+    <MButton id=&quot;tour-custom-2&quot; variant=&quot;outlined&quot; icon=&quot;looks_two&quot;>Paso 2</MButton>
+  </div>
+  <MButton @click=&quot;customTourOpen = true&quot;>Iniciar tour</MButton>
+  <span class=&quot;ms-3 text-body-small text-on-surface-variant&quot;>Completado: {{ finishCount }} vez/veces</span>
   <MTour
-    v-model=&quot;open&quot;
-    :steps=&quot;steps&quot;
+    v-model=&quot;customTourOpen&quot;
+    :steps=&quot;customSteps&quot;
     prev-label=&quot;Atrás&quot;
     next-label=&quot;Siguiente&quot;
     finish-label=&quot;Listo&quot;
-    @finish=&quot;onFinish&quot;
+    @finish=&quot;finishCount++&quot;
   />
 </template>`"
-      :script="`function onFinish() {
-  finishCount.value++
-}`"
+      :script="`import { ref } from 'vue'
+import { MTour, MButton } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
+
+const finishCount = ref(0)
+const customTourOpen = ref(false)
+const customSteps: TourStep[] = [
+  { target: '#tour-custom-1', title: 'Paso 1', content: 'Etiquetas de botón personalizadas.', placement: 'bottom' },
+  { target: '#tour-custom-2', title: 'Paso 2', content: 'Se cierra al pulsar &quot;Listo&quot;.', placement: 'bottom' },
+]`"
     >
       <div class="w-full">
         <div class="mb-4 flex items-center gap-4">
@@ -146,23 +171,33 @@ const steps = [
       title="Interactive, Driven by the Page"
       description="interactive leaves the page usable (no scrim; a ring follows the target as it moves), and v-model:step lets the page decide the step: here, the first thing not done yet, so the tour moves on as you do each one and skips what you did ahead of time. The actions slot swaps the buttons; a step without a target sits on its placement side of the screen."
       :code="`<template>
-  <MTextField id=&quot;name&quot; v-model=&quot;name&quot; label=&quot;Name&quot; />
-  <MSwitch id=&quot;alerts&quot; v-model=&quot;alerts&quot; label=&quot;Alerts&quot; />
-  <MTour v-model=&quot;open&quot; :step=&quot;step&quot; :steps=&quot;steps&quot; interactive>
-    <template #actions=&quot;{ isLast, close }&quot;>
-      <div class=&quot;flex justify-end&quot;>
-        <MButton v-if=&quot;isLast&quot; @click=&quot;close&quot;>Done</MButton>
-      </div>
-    </template>
-  </MTour>
+  <div class=&quot;flex w-full flex-wrap items-center gap-4&quot;>
+    <MTextField id=&quot;tour-guide-name&quot; v-model=&quot;guideName&quot; label=&quot;Name&quot; class=&quot;w-56&quot; />
+    <MSwitch id=&quot;tour-guide-alerts&quot; v-model=&quot;guideAlerts&quot; label=&quot;Alerts&quot; />
+    <MButton @click=&quot;guideOpen = true&quot;>Start the guide</MButton>
+    <MTour v-model=&quot;guideOpen&quot; :step=&quot;guideStep&quot; :steps=&quot;guideSteps&quot; interactive>
+      <template #actions=&quot;{ isLast, close }&quot;>
+        <div class=&quot;flex justify-end&quot;>
+          <MButton v-if=&quot;isLast&quot; @click=&quot;close&quot;>Done</MButton>
+        </div>
+      </template>
+    </MTour>
+  </div>
 </template>`"
-      :script="`const steps = [
-  { target: '#name', title: 'Your name', content: 'Type it in.', placement: 'bottom' },
-  { target: '#alerts', title: 'Alerts', content: 'Turn them on.', placement: 'bottom' },
-  { title: 'All set', content: 'Checked against the page.', placement: 'bottom' },
+      :script="`import { computed, ref } from 'vue'
+import { MTour, MButton, MSwitch, MTextField } from '@m3ui-vue/m3ui-vue'
+import type { TourStep } from '@m3ui-vue/m3ui-vue'
+
+// Interactive: the tour moves on when you've done what a step asks, and skips what you did ahead of time
+const guideOpen = ref(false)
+const guideName = ref('')
+const guideAlerts = ref(false)
+const guideSteps: TourStep[] = [
+  { target: '#tour-guide-name', title: 'Your name', content: 'Type it in: the tour moves on by itself.', placement: 'bottom' },
+  { target: '#tour-guide-alerts', title: 'Alerts', content: 'Turn them on.', placement: 'bottom' },
+  { title: 'All set', content: 'Every step was checked against the page, not clicked through.', placement: 'bottom' },
 ]
-// The first step not done yet
-const step = computed(() => (!name.value.trim() ? 0 : !alerts.value ? 1 : 2))`"
+const guideStep = computed(() => (!guideName.value.trim() ? 0 : !guideAlerts.value ? 1 : 2))`"
     >
       <div class="flex w-full flex-wrap items-center gap-4">
         <MTextField id="tour-guide-name" v-model="guideName" label="Name" class="w-56" />

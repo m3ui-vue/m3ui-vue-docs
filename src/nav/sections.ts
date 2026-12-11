@@ -1,4 +1,4 @@
-import type { DrawerSection, DrawerItem, SpotlightResult } from '@m3ui-vue/m3ui-vue'
+import type { DrawerSection, DrawerItem, SpotlightResult, ShapeName } from '@m3ui-vue/m3ui-vue'
 import { examples } from '@/examples/registry'
 
 export const iconMap: Record<string, string> = {
@@ -266,3 +266,26 @@ export const searchIndex: SpotlightResult[] = sections.flatMap((section) =>
     return [own, ...children]
   }),
 )
+
+// Presentation only: how the shell groups the `sections` above into the navigation rail's destinations (each
+// rail item opens a panel with its sections). `titles` are section titles; a page belongs to the group whose
+// sections hold it. `shape` is the MaterialShapes outline behind the group's icon in the panel header.
+export interface NavGroup {
+  id: string
+  label: string
+  icon: string
+  shape: ShapeName
+  titles: string[]
+  /** Where a click on the rail item goes when the panel is docked */
+  landing: string
+}
+
+export const navGroups: NavGroup[] = [
+  { id: 'home', label: 'Home', icon: 'home', shape: 'Cookie9Sided', titles: ['Overview', 'More'], landing: '/' },
+  { id: 'start', label: 'Start', icon: 'rocket_launch', shape: 'Arch', titles: ['Getting Started', 'Guides', 'Integrations'], landing: '/getting-started/create' },
+  { id: 'components', label: 'Components', icon: 'widgets', shape: 'Clover4Leaf', titles: ['Components'], landing: '/components/buttons' },
+  { id: 'composables', label: 'Composables', icon: 'function', shape: 'Cookie6Sided', titles: ['Composables'], landing: '/composables' },
+  { id: 'directives', label: 'Directives', icon: 'bolt', shape: 'SoftBurst', titles: ['Directives'], landing: '/directives' },
+  { id: 'styles', label: 'Styles', icon: 'palette', shape: 'Flower', titles: ['Styles'], landing: '/styles/palettes' },
+  { id: 'examples', label: 'Examples', icon: 'design_services', shape: 'Gem', titles: ['Examples'], landing: '/examples' },
+]

@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 function notifyClick(label: string) {
@@ -52,18 +53,25 @@ const menuKeys: [string, string][] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MContextMenu</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A right-click context menu composed with MMenuItem — same item/divider/submenu building blocks as
-      MMenu, but positioned at the cursor instead of anchored to a trigger element.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MContextMenu</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A right-click context menu composed with MMenuItem — same item/divider/submenu building blocks as
+        MMenu, but positioned at the cursor instead of anchored to a trigger element.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Context Menu"
       description="Right-click menu composed with MMenuItem — same pattern as MMenu. Every leaf item fires a toast on click, so you can confirm the click actually landed (this used to fail on touch inside a submenu)."
       :code="`<MContextMenu>
   <template #trigger>
-    <div>Right-click anywhere here</div>
+    <div
+      class=&quot;flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10&quot;
+    >
+      <MIcon name=&quot;mouse&quot; :size=&quot;20&quot; class=&quot;me-2&quot; />
+      Right-click anywhere in this area
+    </div>
   </template>
 
   <MMenuItem icon=&quot;content_cut&quot; shortcut=&quot;Ctrl+X&quot; @click=&quot;notifyClick('Cut')&quot;>Cut</MMenuItem>
@@ -75,14 +83,24 @@ const menuKeys: [string, string][] = [
     <template #children>
       <MMenuItem icon=&quot;image&quot; @click=&quot;notifyClick('Image')&quot;>Image</MMenuItem>
       <MMenuItem icon=&quot;videocam&quot; @click=&quot;notifyClick('Video')&quot;>Video</MMenuItem>
+      <MMenuItem icon=&quot;link&quot; @click=&quot;notifyClick('Link')&quot;>Link</MMenuItem>
       <MMenuDivider />
       <MMenuItem icon=&quot;code&quot;>
         Code
         <template #children>
           <MMenuItem @click=&quot;notifyClick('JavaScript')&quot;>JavaScript</MMenuItem>
           <MMenuItem @click=&quot;notifyClick('TypeScript')&quot;>TypeScript</MMenuItem>
+          <MMenuItem @click=&quot;notifyClick('Python')&quot;>Python</MMenuItem>
         </template>
       </MMenuItem>
+    </template>
+  </MMenuItem>
+  <MMenuItem icon=&quot;transform&quot;>
+    Transform
+    <template #children>
+      <MMenuItem @click=&quot;notifyClick('Uppercase')&quot;>Uppercase</MMenuItem>
+      <MMenuItem @click=&quot;notifyClick('Lowercase')&quot;>Lowercase</MMenuItem>
+      <MMenuItem @click=&quot;notifyClick('Title Case')&quot;>Title Case</MMenuItem>
     </template>
   </MMenuItem>
   <MMenuDivider />
@@ -90,6 +108,12 @@ const menuKeys: [string, string][] = [
   <MMenuDivider />
   <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MContextMenu>`"
+      :script="`import { MContextMenu, MIcon, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MContextMenu>
         <template #trigger>
@@ -142,14 +166,28 @@ const menuKeys: [string, string][] = [
       description="variant=&quot;expressive&quot; switches M3's baseline square-ish 4dp corners for its rounder 16dp 'vertical menu' styling. &lt;MMenuDivider gap /&gt; (instead of a plain &lt;MMenuDivider /&gt;) splits the panel into independently-rounded group boxes with a visible gap between them."
       :code="`<MContextMenu variant=&quot;expressive&quot;>
   <template #trigger>
-    <div>Right-click anywhere here</div>
+    <div
+      class=&quot;flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10&quot;
+    >
+      <MIcon name=&quot;mouse&quot; :size=&quot;20&quot; class=&quot;me-2&quot; />
+      Right-click anywhere in this area
+    </div>
   </template>
 
-  <MMenuItem icon=&quot;content_cut&quot;>Cut</MMenuItem>
-  <MMenuItem icon=&quot;content_copy&quot;>Copy</MMenuItem>
+  <MMenuItem icon=&quot;content_cut&quot; shortcut=&quot;Ctrl+X&quot; @click=&quot;notifyClick('Cut')&quot;>Cut</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; shortcut=&quot;Ctrl+C&quot; @click=&quot;notifyClick('Copy')&quot;>Copy</MMenuItem>
   <MMenuDivider gap />
-  <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
+  <MMenuItem icon=&quot;share&quot; @click=&quot;notifyClick('Share')&quot;>Share</MMenuItem>
+  <MMenuItem icon=&quot;download&quot; @click=&quot;notifyClick('Download')&quot;>Download</MMenuItem>
+  <MMenuDivider gap />
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MContextMenu>`"
+      :script="`import { MContextMenu, MIcon, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MContextMenu variant="expressive">
         <template #trigger>
@@ -176,18 +214,40 @@ const menuKeys: [string, string][] = [
       description="submenuMode=&quot;push&quot; swaps the panel's own content for the submenu plus a back header instead of a hover flyout — no positioning math, no hover required, so it holds up on long-press context menus on touch devices. Every leaf item fires a toast on click, so you can confirm the click actually landed."
       :code="`<MContextMenu submenu-mode=&quot;push&quot;>
   <template #trigger>
-    <div>Right-click anywhere here</div>
+    <div
+      class=&quot;flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10&quot;
+    >
+      <MIcon name=&quot;mouse&quot; :size=&quot;20&quot; class=&quot;me-2&quot; />
+      Right-click anywhere in this area
+    </div>
   </template>
 
-  <MMenuItem icon=&quot;content_cut&quot; @click=&quot;notifyClick('Cut')&quot;>Cut</MMenuItem>
+  <MMenuItem icon=&quot;content_cut&quot; shortcut=&quot;Ctrl+X&quot; @click=&quot;notifyClick('Cut')&quot;>Cut</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; shortcut=&quot;Ctrl+C&quot; @click=&quot;notifyClick('Copy')&quot;>Copy</MMenuItem>
+  <MMenuDivider />
   <MMenuItem icon=&quot;add&quot;>
     Insert
     <template #children>
       <MMenuItem icon=&quot;image&quot; @click=&quot;notifyClick('Image')&quot;>Image</MMenuItem>
       <MMenuItem icon=&quot;videocam&quot; @click=&quot;notifyClick('Video')&quot;>Video</MMenuItem>
+      <MMenuItem icon=&quot;code&quot;>
+        Code
+        <template #children>
+          <MMenuItem @click=&quot;notifyClick('JavaScript')&quot;>JavaScript</MMenuItem>
+          <MMenuItem @click=&quot;notifyClick('TypeScript')&quot;>TypeScript</MMenuItem>
+        </template>
+      </MMenuItem>
     </template>
   </MMenuItem>
+  <MMenuDivider />
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MContextMenu>`"
+      :script="`import { MContextMenu, MIcon, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MContextMenu submenu-mode="push">
         <template #trigger>

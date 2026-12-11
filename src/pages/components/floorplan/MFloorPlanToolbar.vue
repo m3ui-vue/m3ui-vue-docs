@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const plan = ref<InstanceType<typeof MFloorPlan>>()
 const tables = ref<FloorTable[]>([
@@ -32,27 +33,43 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFloorPlanToolbar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The toolbar to arrange an MFloorPlan: move, draw a wall, drag out a zone, add a table from your presets or decor
-      of any kind, duplicate, delete, undo and redo. Give it the plan's template ref, or put it in the plan's
-      <code>#overlay</code> slot. A toolbar of your own is a few lines with <code>useFloorPlan()</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFloorPlanToolbar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The toolbar to arrange an MFloorPlan: move, draw a wall, drag out a zone, add a table from your presets or decor
+        of any kind, duplicate, delete, undo and redo. Give it the plan's template ref, or put it in the plan's
+        <code>#overlay</code> slot. A toolbar of your own is a few lines with <code>useFloorPlan()</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Presets of Your Own"
       description="A stool and a booth next to the usual tables, only some decor, and a Fit button of your own in the end slot."
       flush
-      :code="`<MFloorPlanToolbar
-  :plan=&quot;plan&quot;
-  :tables=&quot;[
-    { shape: 'round', seats: 4 },
-    { name: 'Stool', shape: 'round', seats: 1, width: 40 },
-    { name: 'Booth', shape: 'rect', seats: 4, width: 140, height: 70 },
-  ]&quot;
-  :decor=&quot;['door', 'window', 'plant', 'label']&quot;
-/>
-<MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; v-model:areas=&quot;areas&quot; v-model:walls=&quot;walls&quot; v-model:decor=&quot;decor&quot; editable />`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MFloorPlanToolbar
+    :plan=&quot;plan&quot;
+    :tables=&quot;[{ shape: 'round', seats: 4 }, { name: 'Stool', shape: 'round', seats: 1, width: 40 }, { name: 'Booth', shape: 'rect', seats: 4, width: 140, height: 70 }]&quot;
+    :decor=&quot;['door', 'window', 'plant', 'label']&quot;
+    class=&quot;self-start&quot;
+  >
+    <template #end>
+      <MTooltip text=&quot;Clear the selection&quot; placement=&quot;top&quot;><MIconButton icon=&quot;deselect&quot; label=&quot;Clear the selection&quot; @click=&quot;plan && (plan.context.selection.value = [], plan.context.picked.value = null)&quot; /></MTooltip>
+    </template>
+  </MFloorPlanToolbar>
+  <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; v-model:areas=&quot;areas&quot; v-model:walls=&quot;walls&quot; v-model:decor=&quot;decor&quot; editable :grid=&quot;20&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, MFloorPlanToolbar, MIconButton, MTooltip, type FloorArea, type FloorDecor, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const tables = ref<FloorTable[]>([
+  { id: 1, label: '1', x: 200, y: 200, shape: 'round', seats: 4 },
+  { id: 2, label: '2', x: 420, y: 200, shape: 'square', seats: 4 },
+])
+const areas = ref<FloorArea[]>([{ id: 'z', label: 'Hall', x: 80, y: 80, width: 500, height: 300 }])
+const walls = ref<FloorWall[]>([{ id: 'w', points: [[40, 40], [960, 40], [960, 560]] }])
+const decor = ref<FloorDecor[]>([{ id: 'p', kind: 'plant', x: 700, y: 400 }])`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <MFloorPlanToolbar

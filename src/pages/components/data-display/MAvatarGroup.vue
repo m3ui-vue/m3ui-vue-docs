@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'items', type: 'AvatarGroupItem[]', description: 'The people, the one in front first' },
@@ -52,19 +53,38 @@ const shownMore = ref('')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAvatarGroup</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A stack of overlapping avatars for the people on something: a document's editors, a chat's members, who's
-      here now. Each can carry a presence dot, the rest fold into "+N", and hovering or tabbing into the stack
-      spreads it out; every avatar names its person in a tooltip.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAvatarGroup</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A stack of overlapping avatars for the people on something: a document's editors, a chat's members, who's
+        here now. Each can carry a presence dot, the rest fold into "+N", and hovering or tabbing into the stack
+        spreads it out; every avatar names its person in a tooltip.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Sizes and overflow"
       description="Hover a stack to spread it. Press +N to see who it stands for."
-      :code="`<MAvatarGroup :items=&quot;team&quot; />
-<MAvatarGroup :items=&quot;team&quot; :max=&quot;3&quot; :size=&quot;32&quot; />
-<MAvatarGroup :items=&quot;team&quot; :max=&quot;6&quot; :size=&quot;56&quot; @more=&quot;show&quot; />`"
+      :code="`<div class=&quot;flex flex-col items-start gap-6&quot;>
+  <MAvatarGroup :items=&quot;team&quot; @more=&quot;(rest) => (shownMore = rest.map((r) => r.name).join(', '))&quot; />
+  <MAvatarGroup :items=&quot;team&quot; :max=&quot;3&quot; :size=&quot;32&quot; @more=&quot;(rest) => (shownMore = rest.map((r) => r.name).join(', '))&quot; />
+  <MAvatarGroup :items=&quot;team&quot; :max=&quot;6&quot; :size=&quot;56&quot; @more=&quot;(rest) => (shownMore = rest.map((r) => r.name).join(', '))&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ shownMore ? \`And: \${shownMore}\` : 'Press a +N' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAvatarGroup } from '@m3ui-vue/m3ui-vue'
+import type { AvatarGroupItem } from '@m3ui-vue/m3ui-vue'
+
+const team: AvatarGroupItem[] = [
+  { name: 'Ana Torres', status: 'online' },
+  { name: 'Luis Gómez', status: 'online' },
+  { name: 'Marta Ruiz', status: 'away' },
+  { name: 'Sofía Lima', status: 'busy' },
+  { name: 'Pablo Díaz' },
+  { name: 'Eva Flores' },
+  { name: 'Carlos Vega' },
+]
+const shownMore = ref('')`"
     >
       <div class="flex flex-col items-start gap-6">
         <MAvatarGroup :items="team" @more="(rest) => (shownMore = rest.map((r) => r.name).join(', '))" />
@@ -77,9 +97,25 @@ const shownMore = ref('')
     <ComponentDemo
       title="On a colored surface"
       description="Set ring-color to the surface behind the stack so the rings cut cleanly."
-      :code="`<MCard variant=&quot;filled&quot;>
-  <MAvatarGroup :items=&quot;team&quot; ring-color=&quot;var(--color-surface-container-highest)&quot; />
+      :code="`<MCard variant=&quot;filled&quot; class=&quot;flex items-center gap-4 p-4&quot;>
+  <div class=&quot;flex-1&quot;>
+    <p class=&quot;text-title-medium&quot;>Q4 roadmap</p>
+    <p class=&quot;text-body-small text-on-surface-variant&quot;>Edited 5 minutes ago</p>
+  </div>
+  <MAvatarGroup :items=&quot;team&quot; :max=&quot;4&quot; :size=&quot;32&quot; ring-color=&quot;var(--color-surface-container-highest)&quot; />
 </MCard>`"
+      :script="`import { MAvatarGroup, MCard } from '@m3ui-vue/m3ui-vue'
+import type { AvatarGroupItem } from '@m3ui-vue/m3ui-vue'
+
+const team: AvatarGroupItem[] = [
+  { name: 'Ana Torres', status: 'online' },
+  { name: 'Luis Gómez', status: 'online' },
+  { name: 'Marta Ruiz', status: 'away' },
+  { name: 'Sofía Lima', status: 'busy' },
+  { name: 'Pablo Díaz' },
+  { name: 'Eva Flores' },
+  { name: 'Carlos Vega' },
+]`"
     >
       <MCard variant="filled" class="flex items-center gap-4 p-4">
         <div class="flex-1">

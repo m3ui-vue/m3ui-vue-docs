@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'modelValue', type: 'Reaction[]', default: '[]', description: 'The reactions (v-model). With v-model it counts for you' },
@@ -45,18 +46,35 @@ const lastReact = ref('')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MReactions</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Emoji reactions under a post, a comment or a message: a chip per emoji with its count, filled while you're
-      one of the people who reacted, and a button with quick reactions plus the full emoji picker. Pressing a chip
-      or picking an emoji toggles your reaction. (For reactions that float up over a video call, see
-      <code>useReactions</code>.)
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MReactions</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Emoji reactions under a post, a comment or a message: a chip per emoji with its count, filled while you're
+        one of the people who reacted, and a button with quick reactions plus the full emoji picker. Pressing a chip
+        or picking an emoji toggles your reaction. (For reactions that float up over a video call, see
+        <code>useReactions</code>.)
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="On a post"
       description="Press a chip to add or take back your reaction; the add button opens the picker."
-      :code="`<MReactions v-model=&quot;reactions&quot; @react=&quot;(emoji, on) => api.react(postId, emoji, on)&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <p class=&quot;text-body-large&quot;>We shipped 1.10 🚀 Thanks everyone for the feedback!</p>
+  <MReactions v-model=&quot;post&quot; @react=&quot;(e, on) => (lastReact = \`\${on ? 'Reacted' : 'Took back'} \${e}\`)&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ lastReact || 'react event: —' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MReactions } from '@m3ui-vue/m3ui-vue'
+import type { Reaction } from '@m3ui-vue/m3ui-vue'
+
+const post = ref<Reaction[]>([
+  { emoji: '🎉', count: 12, label: 'Ana, Luis and 10 more' },
+  { emoji: '❤️', count: 5, reacted: true, label: 'You, Marta and 3 more' },
+  { emoji: '👀', count: 2 },
+])
+
+const lastReact = ref('')`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <p class="text-body-large">We shipped 1.10 🚀 Thanks everyone for the feedback!</p>
@@ -68,8 +86,15 @@ const lastReact = ref('')
     <ComponentDemo
       title="In a chat"
       description="size=&quot;small&quot; for chat bubbles."
-      :code="`<MChatBubble ... />
-<MReactions v-model=&quot;reactions&quot; size=&quot;small&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col items-start gap-1&quot;>
+  <MChatBubble text=&quot;Did you see the new release? The wavy progress is so smooth&quot; />
+  <MReactions v-model=&quot;message&quot; size=&quot;small&quot; class=&quot;ms-2&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MReactions, MChatBubble } from '@m3ui-vue/m3ui-vue'
+import type { Reaction } from '@m3ui-vue/m3ui-vue'
+
+const message = ref<Reaction[]>([{ emoji: '😂', count: 2 }])`"
     >
       <div class="flex w-full max-w-sm flex-col items-start gap-1">
         <MChatBubble text="Did you see the new release? The wavy progress is so smooth" />

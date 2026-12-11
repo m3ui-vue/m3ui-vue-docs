@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import { computed, ref } from 'vue'
 import { MRouletteTable, MRoulette, MBetChip, MButton, MSegmentedButton, settleRoulette } from '@m3ui-vue/m3ui-vue'
 import type { RouletteBet, RouletteNumber } from '@m3ui-vue/m3ui-vue'
@@ -103,16 +104,77 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRouletteTable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The roulette betting layout. Tap a number, the line between two (split), the corner of four, a column's bottom
-      edge (street) or between two (line), or any outside box, and a chip of <code>chipValue</code> lands there. Right
-      click or long press takes one back. Bets are a <code>v-model</code> of <code>RouletteBet</code>, which
-      <code>settleRoulette()</code> pays out at the standard rates. <code>highlight</code> lights the winning number
-      and every bet covering it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRouletteTable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The roulette betting layout. Tap a number, the line between two (split), the corner of four, a column's bottom
+        edge (street) or between two (line), or any outside box, and a chip of <code>chipValue</code> lands there. Right
+        click or long press takes one back. Bets are a <code>v-model</code> of <code>RouletteBet</code>, which
+        <code>settleRoulette()</code> pays out at the standard rates. <code>highlight</code> lights the winning number
+        and every bet covering it.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="A Full Round" description="Pick a chip, place bets, spin. Play money: balance starts at 1000." :code="code">
+    <ComponentDemo title="A Full Round" description="Pick a chip, place bets, spin. Play money: balance starts at 1000." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSegmentedButton v-model=&quot;orientation&quot; :options=&quot;[{ value: 'horizontal', label: 'Horizontal' }, { value: 'vertical', label: 'Vertical' }]&quot; />
+  <div class=&quot;flex flex-wrap items-center justify-center gap-6&quot;>
+    <MRoulette ref=&quot;wheel&quot; :size=&quot;200&quot; />
+    <div class=&quot;flex flex-col gap-2 text-body-medium&quot;>
+      <span>Balance: <b>{{ balance }}</b></span>
+      <span>On the table: <b>{{ staked }}</b></span>
+      <span v-if=&quot;message&quot; class=&quot;font-medium text-primary&quot;>{{ message }}</span>
+    </div>
+  </div>
+  <div class=&quot;flex gap-2&quot; role=&quot;radiogroup&quot; aria-label=&quot;Chip value&quot;>
+    <MBetChip v-for=&quot;v in denominations&quot; :key=&quot;v&quot; :value=&quot;v&quot; :selected=&quot;chip === v&quot; :size=&quot;44&quot; @click=&quot;chip = v&quot; />
+  </div>
+  <MRouletteTable
+    v-model=&quot;bets&quot;
+    :chip-value=&quot;chip&quot;
+    :highlight=&quot;result&quot;
+    :disabled=&quot;spinning || result !== null&quot;
+    :orientation=&quot;orientation&quot;
+    :class=&quot;orientation === 'vertical' ? 'w-56' : 'w-full max-w-3xl'&quot;
+  />
+  <div class=&quot;flex gap-2&quot;>
+    <MButton v-if=&quot;result === null&quot; icon=&quot;casino&quot; :disabled=&quot;spinning || !bets.length&quot; @click=&quot;play&quot;>Spin</MButton>
+    <MButton v-else icon=&quot;refresh&quot; @click=&quot;next&quot;>New round</MButton>
+    <MButton variant=&quot;text&quot; :disabled=&quot;spinning || result !== null || !bets.length&quot; @click=&quot;bets = []&quot;>Clear bets</MButton>
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MRouletteTable, MRoulette, MBetChip, MButton, MSegmentedButton, settleRoulette } from '@m3ui-vue/m3ui-vue'
+import type { RouletteBet, RouletteNumber } from '@m3ui-vue/m3ui-vue'
+
+const denominations = [1, 5, 25, 100, 500]
+const chip = ref(5)
+const bets = ref<RouletteBet[]>([])
+const balance = ref(1000)
+const staked = computed(() => bets.value.reduce((s, b) => s + b.amount, 0))
+const wheel = ref<InstanceType<typeof MRoulette>>()
+const spinning = ref(false)
+const result = ref<RouletteNumber | null>(null)
+const message = ref('')
+const orientation = ref<'horizontal' | 'vertical'>('horizontal')
+async function play() {
+  if (!bets.value.length) return
+  spinning.value = true
+  result.value = null
+  message.value = ''
+  balance.value -= staked.value
+  const n = await wheel.value!.spin()
+  const r = settleRoulette(bets.value, n)
+  balance.value += r.returned
+  result.value = n
+  message.value = !r.returned ? \`\${n}: no luck (−\${r.staked})\`
+    : \`\${n}: \${r.winners.length} winning bet\${r.winners.length > 1 ? 's' : ''} pay \${r.returned} (net \${r.net >= 0 ? '+' : '−'}\${Math.abs(r.net)})\`
+  spinning.value = false
+}
+function next() {
+  result.value = null
+  message.value = ''
+  bets.value = []
+}`">
       <div class="flex w-full flex-col items-center gap-4">
         <MSegmentedButton v-model="orientation" :options="[{ value: 'horizontal', label: 'Horizontal' }, { value: 'vertical', label: 'Vertical' }]" />
         <div class="flex flex-wrap items-center justify-center gap-6">

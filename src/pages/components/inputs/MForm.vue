@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import { ref } from 'vue'
 import { MForm, MTextField, MButton, MSelect, MMultiSelect, MMultiAutocomplete, MSlider, MDatePicker, MTimePicker, MPhoneInput, MNumberField, MTagInput, MCountrySelect, MCheckbox, MRadioGroup, MSwitch, MRating, MFileUpload, MSignaturePad, required, email, minLength, sameAs, min, maxLength, type ValidationRule } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
@@ -172,31 +173,40 @@ async function save() {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MForm</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A form that validates the fields inside it. Each field checks its own <code>rules</code>; the form validates them all
-      on submit, shows every error and focuses the first one, and only emits <code>submit</code> when everything passes.
-      Built-in rules take their messages from the locale. Errors from a server or a validation library plug in too.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MForm</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A form that validates the fields inside it. Each field checks its own <code>rules</code>; the form validates them all
+        on submit, shows every error and focuses the first one, and only emits <code>submit</code> when everything passes.
+        Built-in rules take their messages from the locale. Errors from a server or a validation library plug in too.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Rules"
       description="Errors show when you leave a field and update live after that. Submit shows them all and focuses the first one."
-      :code="`<template>
-  <MForm @submit=&quot;onSubmit&quot; @invalid=&quot;onInvalid&quot;>
-    <MTextField v-model=&quot;form.name&quot; name=&quot;name&quot; label=&quot;Name&quot; required />
-    <MTextField v-model=&quot;form.email&quot; name=&quot;email&quot; label=&quot;Email&quot; type=&quot;email&quot; :rules=&quot;[required(), email()]&quot; />
-    <MTextField v-model=&quot;form.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; :rules=&quot;[required(), minLength(8)]&quot; />
-    <MTextField v-model=&quot;form.confirm&quot; name=&quot;confirm&quot; label=&quot;Confirm password&quot; type=&quot;password&quot; :rules=&quot;[required(), sameAs('password')]&quot; />
+      :code="`<MForm class=&quot;flex w-full max-w-md flex-col gap-4&quot; @submit=&quot;onSignup&quot; @invalid=&quot;onSignupInvalid&quot;>
+  <MTextField v-model=&quot;form.name&quot; name=&quot;name&quot; label=&quot;Name&quot; required />
+  <MTextField v-model=&quot;form.email&quot; name=&quot;email&quot; label=&quot;Email&quot; type=&quot;email&quot; :rules=&quot;[required(), email()]&quot; />
+  <MTextField v-model=&quot;form.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; :rules=&quot;[required(), minLength(8)]&quot; />
+  <MTextField v-model=&quot;form.confirm&quot; name=&quot;confirm&quot; label=&quot;Confirm password&quot; type=&quot;password&quot; :rules=&quot;[required(), sameAs('password')]&quot; />
+  <div class=&quot;flex justify-end gap-2&quot;>
     <MButton type=&quot;reset&quot; variant=&quot;text&quot;>Reset</MButton>
     <MButton type=&quot;submit&quot;>Create account</MButton>
-  </MForm>
-</template>`"
-      :script="`import { MForm, MTextField, MButton, required, email, minLength, sameAs } from '@m3ui-vue/m3ui-vue'
+  </div>
+  <p v-if=&quot;signupLog&quot; class=&quot;font-mono text-body-small text-on-surface-variant break-all&quot;>{{ signupLog }}</p>
+</MForm>`"
+      :script="`import { ref } from 'vue'
+import { MForm, MTextField, MButton, email, required, minLength, sameAs } from '@m3ui-vue/m3ui-vue'
 
 const form = ref({ name: '', email: '', password: '', confirm: '' })
-function onSubmit(values) { /* every field is valid */ }
-function onInvalid(errors) { /* { email: 'Enter a valid email address', ... } */ }`"
+const signupLog = ref('')
+function onSignup(values: Record<string, unknown>) {
+  signupLog.value = \`@submit \${JSON.stringify({ ...values, password: '•••', confirm: '•••' })}\`
+}
+function onSignupInvalid(errors: Record<string, string>) {
+  signupLog.value = \`@invalid \${JSON.stringify(errors)}\`
+}`"
     >
       <MForm class="flex w-full max-w-md flex-col gap-4" @submit="onSignup" @invalid="onSignupInvalid">
         <MTextField v-model="signup.name" name="name" label="Name" required />
@@ -214,18 +224,26 @@ function onInvalid(errors) { /* { email: 'Enter a valid email address', ... } */
     <ComponentDemo
       title="Any form field"
       description="Selects, pickers, phone, number and tags validate the same way. Opening a picker's popup isn't leaving the field; the phone's own length check blocks submit too."
-      :code="`<template>
-  <MForm @submit=&quot;book&quot;>
-    <MSelect v-model=&quot;form.room&quot; name=&quot;room&quot; label=&quot;Room&quot; :options=&quot;rooms&quot; required />
-    <MDatePicker v-model=&quot;form.date&quot; name=&quot;date&quot; label=&quot;Check-in&quot; required />
-    <MTimePicker v-model=&quot;form.time&quot; name=&quot;time&quot; label=&quot;Arrival&quot; />
-    <MNumberField v-model=&quot;form.guests&quot; name=&quot;guests&quot; label=&quot;Guests&quot; :rules=&quot;[required(), min(1)]&quot; />
-    <MPhoneInput v-model=&quot;form.phone&quot; name=&quot;phone&quot; label=&quot;Phone&quot; required />
-    <MCountrySelect v-model=&quot;form.country&quot; name=&quot;country&quot; required />
-    <MTagInput v-model=&quot;form.tags&quot; name=&quot;tags&quot; label=&quot;Requests&quot; :rules=&quot;[maxLength(3)]&quot; />
+      :code="`<MForm class=&quot;flex w-full max-w-md flex-col gap-4&quot; @submit=&quot;(v: unknown) => (bookingLog = \`@submit \${JSON.stringify(v)}\`)&quot; @invalid=&quot;(e: unknown) => (bookingLog = \`@invalid \${JSON.stringify(e)}\`)&quot;>
+  <MSelect v-model=&quot;form.room&quot; name=&quot;room&quot; label=&quot;Room&quot; :options=&quot;rooms&quot; required />
+  <MDatePicker v-model=&quot;form.date&quot; name=&quot;date&quot; label=&quot;Check-in&quot; required />
+  <MTimePicker v-model=&quot;form.time&quot; name=&quot;time&quot; label=&quot;Arrival&quot; />
+  <MNumberField v-model=&quot;form.guests&quot; name=&quot;guests&quot; label=&quot;Guests&quot; :rules=&quot;[required(), min(1)]&quot; />
+  <MPhoneInput v-model=&quot;form.phone&quot; name=&quot;phone&quot; label=&quot;Phone&quot; required />
+  <MCountrySelect v-model=&quot;form.country&quot; name=&quot;country&quot; required />
+  <MTagInput v-model=&quot;form.tags&quot; name=&quot;tags&quot; label=&quot;Requests&quot; :rules=&quot;[maxLength(3)]&quot; hint=&quot;Up to 3&quot; />
+  <div class=&quot;flex justify-end gap-2&quot;>
+    <MButton type=&quot;reset&quot; variant=&quot;text&quot;>Reset</MButton>
     <MButton type=&quot;submit&quot;>Book</MButton>
-  </MForm>
-</template>`"
+  </div>
+  <p v-if=&quot;bookingLog&quot; class=&quot;font-mono text-body-small text-on-surface-variant break-all&quot;>{{ bookingLog }}</p>
+</MForm>`"
+      :script="`import { ref } from 'vue'
+import { MForm, MSelect, MDatePicker, MTimePicker, MNumberField, MPhoneInput, MCountrySelect, MTagInput, MButton, required, min, maxLength } from '@m3ui-vue/m3ui-vue'
+
+const form = ref({ room: undefined as unknown, date: null as string | null, time: null as string | null, guests: null as number | null, phone: null as string | null, country: null as string | null, tags: [] as string[] })
+const rooms = [{ value: 'single', label: 'Single' }, { value: 'double', label: 'Double' }, { value: 'suite', label: 'Suite' }]
+const bookingLog = ref('')`"
     >
       <MForm class="flex w-full max-w-md flex-col gap-4" @submit="(v: unknown) => (bookingLog = `@submit ${JSON.stringify(v)}`)" @invalid="(e: unknown) => (bookingLog = `@invalid ${JSON.stringify(e)}`)">
         <MSelect v-model="booking.room" name="room" label="Room" :options="rooms" required />
@@ -246,17 +264,25 @@ function onInvalid(errors) { /* { email: 'Enter a valid email address', ... } */
     <ComponentDemo
       title="Choices, files and signatures"
       description="Checkbox, radio group, switch, rating, file upload and signature pad validate too. Only the checkbox has an M3 error color; on the rest the message says so."
-      :code="`<template>
-  <MForm @submit=&quot;send&quot;>
-    <MRadioGroup v-model=&quot;form.plan&quot; name=&quot;plan&quot; label=&quot;Plan&quot; :options=&quot;plans&quot; direction=&quot;row&quot; required />
-    <MRating v-model=&quot;form.rating&quot; name=&quot;rating&quot; required />
-    <MFileUpload v-model=&quot;form.files&quot; name=&quot;files&quot; accept=&quot;image/*&quot; multiple :rules=&quot;[required(), maxLength(2)]&quot; />
-    <MSignaturePad name=&quot;signature&quot; :width=&quot;320&quot; :height=&quot;120&quot; class=&quot;self-start&quot; required />
-    <MSwitch v-model=&quot;form.news&quot; name=&quot;news&quot; label=&quot;Send me news&quot; />
-    <MCheckbox v-model=&quot;form.terms&quot; name=&quot;terms&quot; label=&quot;I accept the terms&quot; required />
+      :code="`<MForm class=&quot;flex w-full max-w-md flex-col gap-4&quot; @submit=&quot;(v: any) => (choicesLog = \`@submit \${JSON.stringify({ ...v, signature: v.signature ? 'data:image/png…' : null, files: v.files?.length })}\`)&quot; @invalid=&quot;(e: unknown) => (choicesLog = \`@invalid \${JSON.stringify(e)}\`)&quot;>
+  <MRadioGroup v-model=&quot;form.plan&quot; name=&quot;plan&quot; label=&quot;Plan&quot; :options=&quot;plans&quot; direction=&quot;row&quot; required />
+  <MRating v-model=&quot;form.rating&quot; name=&quot;rating&quot; required />
+  <MFileUpload v-model=&quot;form.files&quot; name=&quot;files&quot; accept=&quot;image/*&quot; multiple :rules=&quot;[required(), maxLength(2)]&quot; />
+  <MSignaturePad name=&quot;signature&quot; :width=&quot;320&quot; :height=&quot;120&quot; class=&quot;self-start&quot; required />
+  <MSwitch v-model=&quot;form.news&quot; name=&quot;news&quot; label=&quot;Send me news&quot; />
+  <MCheckbox v-model=&quot;form.terms&quot; name=&quot;terms&quot; label=&quot;I accept the terms&quot; required />
+  <div class=&quot;flex justify-end gap-2&quot;>
+    <MButton type=&quot;reset&quot; variant=&quot;text&quot;>Reset</MButton>
     <MButton type=&quot;submit&quot;>Send</MButton>
-  </MForm>
-</template>`"
+  </div>
+  <p v-if=&quot;choicesLog&quot; class=&quot;font-mono text-body-small text-on-surface-variant break-all&quot;>{{ choicesLog }}</p>
+</MForm>`"
+      :script="`import { ref } from 'vue'
+import { MForm, MRadioGroup, MRating, MFileUpload, MSignaturePad, MSwitch, MCheckbox, MButton, required, maxLength } from '@m3ui-vue/m3ui-vue'
+
+const form = ref({ plan: null as string | null, rating: 0, terms: false, news: false, files: [] as any[] })
+const plans = [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }, { value: 'team', label: 'Team' }]
+const choicesLog = ref('')`"
     >
       <MForm class="flex w-full max-w-md flex-col gap-4" @submit="(v: any) => (choicesLog = `@submit ${JSON.stringify({ ...v, signature: v.signature ? 'data:image/png…' : null, files: v.files?.length })}`)" @invalid="(e: unknown) => (choicesLog = `@invalid ${JSON.stringify(e)}`)">
         <MRadioGroup v-model="signup2.plan" name="plan" label="Plan" :options="plans" direction="row" required />
@@ -276,19 +302,28 @@ function onInvalid(errors) { /* { email: 'Enter a valid email address', ... } */
     <ComponentDemo
       title="Server errors"
       description="Pass the server's errors by field name. Try submitting with taken@m3ui.dev: the error hides as soon as you edit the email, and a new response shows it again (keepErrors keeps it)."
-      :code="`<template>
-  <MForm :errors=&quot;serverErrors&quot; @submit=&quot;send&quot;>
-    <MTextField v-model=&quot;login.email&quot; name=&quot;email&quot; label=&quot;Email&quot; :rules=&quot;[required(), email()]&quot; />
-    <MTextField v-model=&quot;login.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; required />
+      :code="`<MForm class=&quot;flex w-full max-w-md flex-col gap-4&quot; :errors=&quot;serverErrors&quot; @submit=&quot;onLogin&quot;>
+  <MTextField v-model=&quot;login.email&quot; name=&quot;email&quot; label=&quot;Email&quot; :rules=&quot;[required(), email()]&quot; />
+  <MTextField v-model=&quot;login.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; required />
+  <div class=&quot;flex justify-end&quot;>
     <MButton type=&quot;submit&quot; :loading=&quot;sending&quot;>Sign up</MButton>
-  </MForm>
-</template>`"
-      :script="`const serverErrors = ref({})
+  </div>
+</MForm>`"
+      :script="`import { ref } from 'vue'
+import { MForm, MTextField, MButton, email, required } from '@m3ui-vue/m3ui-vue'
 
-async function send(values) {
+const login = ref({ email: 'taken@m3ui.dev', password: '' })
+const serverErrors = ref<Record<string, string>>({})
+const sending = ref(false)
+function onLogin() {
+  sending.value = true
   serverErrors.value = {}
-  const res = await fetch('/api/signup', { method: 'POST', body: JSON.stringify(values) })
-  if (res.status === 422) serverErrors.value = (await res.json()).errors // { email: 'This email is already registered' }
+  setTimeout(() => {
+    sending.value = false
+    serverErrors.value = login.value.email === 'taken@m3ui.dev'
+      ? { email: 'This email is already registered' }
+      : {}
+  }, 700)
 }`"
     >
       <MForm class="flex w-full max-w-md flex-col gap-4" :errors="serverErrors" @submit="onLogin">
@@ -303,10 +338,16 @@ async function send(values) {
     <ComponentDemo
       title="Async rules, checked while typing"
       description="A rule may return a promise; only the latest check counts. validateOn=&quot;input&quot; shows the result without waiting for blur, and validateDebounce waits until typing stops, so the check runs once, not per key. Try admin."
-      :code="`<template>
+      :code="`<div class=&quot;w-full max-w-md&quot;>
   <MTextField v-model=&quot;username&quot; label=&quot;Username&quot; validate-on=&quot;input&quot; :validate-debounce=&quot;300&quot; :rules=&quot;[minLength(3), available]&quot; />
-</template>`"
-      :script="`const available = async (v) => !(await isTaken(v)) || \`&quot;\${v}&quot; is taken\``"
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField, minLength, type ValidationRule } from '@m3ui-vue/m3ui-vue'
+
+const username = ref('')
+const takenNames = ['admin', 'root', 'material']
+const available: ValidationRule<string> = (v) =>
+  new Promise((resolve) => setTimeout(() => resolve(!takenNames.includes(v.toLowerCase()) || \`&quot;\${v}&quot; is taken\`), 400))`"
     >
       <div class="w-full max-w-md">
         <MTextField v-model="username" label="Username" validate-on="input" :validate-debounce="300" :rules="[minLength(3), available]" />
@@ -316,14 +357,25 @@ async function send(values) {
     <ComponentDemo
       title="Disabled"
       description="disabled turns off every control inside, through a native fieldset: they look, read and behave disabled, the ones that aren't native controls (slider thumbs, chips) included."
-      :code="`<MForm :disabled=&quot;locked&quot;>
-  <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
-  <MSelect v-model=&quot;fruit&quot; label=&quot;Fruit&quot; :options=&quot;fruits&quot; />
-  <MMultiSelect v-model=&quot;tags&quot; label=&quot;Tags&quot; :options=&quot;tags&quot; clearable />
-  <MMultiAutocomplete v-model=&quot;people&quot; label=&quot;People&quot; :options=&quot;people&quot; clearable />
-  <MSlider v-model=&quot;volume&quot; label=&quot;Volume&quot; />
-  <MSlider v-model=&quot;range&quot; variant=&quot;range&quot; label=&quot;Range&quot; />
-</MForm>`"
+      :code="`<div class=&quot;w-full max-w-md space-y-4&quot;>
+  <MSwitch v-model=&quot;locked&quot; label=&quot;Disabled&quot; />
+  <MForm :disabled=&quot;locked&quot; class=&quot;space-y-4&quot;>
+    <MTextField v-model=&quot;dis.name&quot; label=&quot;Name&quot; />
+    <MSelect v-model=&quot;dis.fruit&quot; label=&quot;Fruit&quot; :options=&quot;fruits&quot; />
+    <MMultiSelect v-model=&quot;dis.tags&quot; label=&quot;Tags&quot; :options=&quot;tagOptions&quot; clearable />
+    <MMultiAutocomplete v-model=&quot;dis.people&quot; label=&quot;People&quot; :options=&quot;peopleOptions&quot; clearable />
+    <MSlider v-model=&quot;dis.volume&quot; label=&quot;Volume&quot; />
+    <MSlider v-model=&quot;dis.range&quot; variant=&quot;range&quot; label=&quot;Range&quot; />
+  </MForm>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSwitch, MForm, MTextField, MSelect, MMultiSelect, MMultiAutocomplete, MSlider } from '@m3ui-vue/m3ui-vue'
+
+const locked = ref(true)
+const dis = ref({ name: 'Ada', fruit: 'apple', tags: ['vue', 'ts'], people: [1], volume: 40, range: [20, 70] as [number, number] })
+const fruits = [{ label: 'Apple', value: 'apple' }, { label: 'Pear', value: 'pear' }]
+const tagOptions = [{ label: 'Vue', value: 'vue' }, { label: 'TypeScript', value: 'ts' }, { label: 'Tailwind', value: 'tw' }]
+const peopleOptions = [{ label: 'Ada Lovelace', value: 1 }, { label: 'Alan Turing', value: 2 }]`"
     >
       <div class="w-full max-w-md space-y-4">
         <MSwitch v-model="formDisabled" label="Disabled" />

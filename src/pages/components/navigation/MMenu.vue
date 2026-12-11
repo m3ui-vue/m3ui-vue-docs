@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { MenuItemData } from '@m3ui-vue/m3ui-vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 function notifyClick(label: string) {
@@ -131,26 +132,36 @@ const menuKeys: [string, string][] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMenu</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A trigger-based dropdown menu, composed with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMenuItem</code>
-      and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMenuDivider</code>. Items support unlimited-depth nested submenus via the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#children</code> slot.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMenu</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A trigger-based dropdown menu, composed with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMenuItem</code>
+        and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMenuDivider</code>. Items support unlimited-depth nested submenus via the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#children</code> slot.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Dropdown Menu"
       description="Trigger-based dropdown with menu items. Uses slots for trigger and content."
-      :code="`<template>
-  <MMenu>
-    <template #trigger>
-      <MButton variant=&quot;outlined&quot;>Options</MButton>
-    </template>
-    <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
-    <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
-    <MMenuItem icon=&quot;delete&quot;>Delete</MMenuItem>
-  </MMenu>
-</template>`"
+      :code="`<MMenu align=&quot;start&quot;>
+  <template #trigger>
+    <MButton variant=&quot;outlined&quot; icon=&quot;expand_more&quot;>Options</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
+  <MMenuItem icon=&quot;share&quot;>Share</MMenuItem>
+  <MMenuItem icon=&quot;delete&quot;>Delete</MMenuItem>
+</MMenu>
+
+<MMenu align=&quot;start&quot;>
+  <template #trigger>
+    <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; variant=&quot;tonal&quot; />
+  </template>
+  <MMenuItem icon=&quot;person&quot;>Profile</MMenuItem>
+  <MMenuItem icon=&quot;settings&quot;>Settings</MMenuItem>
+  <MMenuItem icon=&quot;logout&quot;>Log out</MMenuItem>
+</MMenu>`"
     >
       <MMenu align="start">
         <template #trigger>
@@ -177,9 +188,10 @@ const menuKeys: [string, string][] = [
       description="offset moves the panel from its usual place by [x, y] px, like Compose's DropdownMenu(offset = DpOffset(x, y)): here 16px toward the end and 8px down. x follows the reading direction."
       :code="`<MMenu align=&quot;start&quot; :offset=&quot;[16, 8]&quot;>
   <template #trigger>
-    <MButton variant=&quot;outlined&quot;>Offset menu</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;expand_more&quot;>Offset menu</MButton>
   </template>
   <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
   <MMenuItem icon=&quot;delete&quot;>Delete</MMenuItem>
 </MMenu>`"
     >
@@ -198,17 +210,48 @@ const menuKeys: [string, string][] = [
       description="Menu items can have nested children via the #children slot. Hover (or tap — every leaf item here fires a toast on click, so you can confirm the click actually landed) to expand — supports unlimited nesting depth."
       :code="`<MMenu>
   <template #trigger>
-    <MButton>Open</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;menu&quot;>Menu with subs</MButton>
   </template>
   <MMenuItem icon=&quot;file_open&quot; @click=&quot;notifyClick('Open')&quot;>Open</MMenuItem>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
   <MMenuItem icon=&quot;share&quot;>
     Share
     <template #children>
       <MMenuItem icon=&quot;email&quot; @click=&quot;notifyClick('Email')&quot;>Email</MMenuItem>
       <MMenuItem icon=&quot;link&quot; @click=&quot;notifyClick('Copy link')&quot;>Copy link</MMenuItem>
+      <MMenuItem icon=&quot;chat&quot;>
+        Social
+        <template #children>
+          <MMenuItem icon=&quot;flutter_dash&quot; @click=&quot;notifyClick('Twitter')&quot;>Twitter</MMenuItem>
+          <MMenuItem icon=&quot;public&quot; @click=&quot;notifyClick('Facebook')&quot;>Facebook</MMenuItem>
+          <MMenuItem icon=&quot;code&quot; @click=&quot;notifyClick('LinkedIn')&quot;>LinkedIn</MMenuItem>
+        </template>
+      </MMenuItem>
     </template>
   </MMenuItem>
+  <MMenuItem icon=&quot;drive_file_move&quot;>
+    Move to
+    <template #children>
+      <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Documents')&quot;>Documents</MMenuItem>
+      <MMenuItem icon=&quot;folder&quot;>
+        Projects
+        <template #children>
+          <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Frontend')&quot;>Frontend</MMenuItem>
+          <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Backend')&quot;>Backend</MMenuItem>
+          <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Design')&quot;>Design</MMenuItem>
+        </template>
+      </MMenuItem>
+      <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Archive')&quot;>Archive</MMenuItem>
+    </template>
+  </MMenuItem>
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MMenu>`"
+      :script="`import { MMenu, MButton, MMenuItem, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MMenu>
         <template #trigger>
@@ -253,12 +296,13 @@ const menuKeys: [string, string][] = [
     <ComponentDemo
       title="Keyboard Shortcuts and Danger Items"
       description="MMenuItem's shortcut prop shows a right-aligned hint; danger switches to error-colored text for destructive actions."
-      :code="`<MMenu>
+      :code="`<MMenu align=&quot;start&quot;>
   <template #trigger>
-    <MButton variant=&quot;outlined&quot;>Edit</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;edit&quot;>Edit</MButton>
   </template>
   <MMenuItem icon=&quot;content_cut&quot; shortcut=&quot;Ctrl+X&quot;>Cut</MMenuItem>
   <MMenuItem icon=&quot;content_copy&quot; shortcut=&quot;Ctrl+C&quot;>Copy</MMenuItem>
+  <MMenuItem icon=&quot;content_paste&quot; shortcut=&quot;Ctrl+V&quot;>Paste</MMenuItem>
   <MMenuDivider />
   <MMenuItem icon=&quot;delete&quot; shortcut=&quot;Del&quot; danger>Delete</MMenuItem>
 </MMenu>`"
@@ -278,21 +322,26 @@ const menuKeys: [string, string][] = [
     <ComponentDemo
       title="Custom Icons"
       description="The #icon slot replaces the leading icon with anything that fits its 20px box, keeping the icon's color: a rotated MIcon, a color swatch, an avatar."
-      :code="`<MMenuItem icon=&quot;flip&quot;>Flip horizontal</MMenuItem>
-<MMenuItem>
-  <template #icon><MIcon name=&quot;flip&quot; :size=&quot;20&quot; class=&quot;rotate-90&quot; /></template>
-  Flip vertical
-</MMenuItem>
-<MMenuDivider />
-<MMenuItem v-for=&quot;c in colors&quot; :key=&quot;c.name&quot;>
-  <template #icon><span class=&quot;size-4 rounded-full&quot; :style=&quot;{ background: c.value }&quot; /></template>
-  {{ c.name }}
-</MMenuItem>
-<MMenuDivider />
-<MMenuItem>
-  <template #icon><MAvatar name=&quot;Ana Torres&quot; :size=&quot;20&quot; /></template>
-  Share with Ana
-</MMenuItem>`"
+      :code="`<MMenu align=&quot;start&quot;>
+  <template #trigger>
+    <MButton variant=&quot;outlined&quot; icon=&quot;palette&quot;>Format</MButton>
+  </template>
+  <MMenuItem icon=&quot;flip&quot;>Flip horizontal</MMenuItem>
+  <MMenuItem>
+    <template #icon><MIcon name=&quot;flip&quot; :size=&quot;20&quot; class=&quot;rotate-90&quot; /></template>
+    Flip vertical
+  </MMenuItem>
+  <MMenuDivider />
+  <MMenuItem v-for=&quot;c in [{ name: 'Tomato', value: '#e5533d' }, { name: 'Sage', value: '#7fa37a' }, { name: 'Ocean', value: '#2f7fc1' }]&quot; :key=&quot;c.name&quot;>
+    <template #icon><span class=&quot;size-4 rounded-full&quot; :style=&quot;{ background: c.value }&quot; /></template>
+    {{ c.name }}
+  </MMenuItem>
+  <MMenuDivider />
+  <MMenuItem>
+    <template #icon><MAvatar name=&quot;Ana Torres&quot; :size=&quot;20&quot; /></template>
+    Share with Ana
+  </MMenuItem>
+</MMenu>`"
     >
       <MMenu align="start">
         <template #trigger>
@@ -319,41 +368,54 @@ const menuKeys: [string, string][] = [
     <ComponentDemo
       title="Standard vs. Expressive"
       description="variant=&quot;expressive&quot; switches M3's baseline square-ish 4dp corners for its rounder 16dp 'vertical menu' styling. Combine with &lt;MMenuDivider gap /&gt; (instead of a plain &lt;MMenuDivider /&gt;) to split the panel into independently-rounded group boxes with a visible gap, rather than an in-line divider line. Flyout submenus take the same variant, gap groups included (hover Share)."
-      :code="`<!-- Standard (default) -->
-<MMenu>
-  <template #trigger><MButton>Standard</MButton></template>
-  <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
-  <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
+      :code="`<MMenu align=&quot;start&quot;>
+  <template #trigger>
+    <MButton variant=&quot;outlined&quot;>Standard</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; @click=&quot;notifyClick('Duplicate')&quot;>Duplicate</MMenuItem>
+  <MMenuItem icon=&quot;share&quot; @click=&quot;notifyClick('Share')&quot;>Share</MMenuItem>
   <MMenuDivider />
-  <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MMenu>
 
-<!-- Expressive, single rounded group (plain divider) -->
-<MMenu variant=&quot;expressive&quot;>
-  <template #trigger><MButton>Expressive</MButton></template>
-  <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
-  <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
+<MMenu align=&quot;start&quot; variant=&quot;expressive&quot;>
+  <template #trigger>
+    <MButton variant=&quot;tonal&quot;>Expressive</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; @click=&quot;notifyClick('Duplicate')&quot;>Duplicate</MMenuItem>
+  <MMenuItem icon=&quot;share&quot; @click=&quot;notifyClick('Share')&quot;>Share</MMenuItem>
   <MMenuDivider />
-  <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MMenu>
 
-<!-- Expressive, split into rounded groups; flyout submenus follow the variant -->
-<MMenu variant=&quot;expressive&quot;>
-  <template #trigger><MButton>Expressive (grouped)</MButton></template>
-  <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
+<MMenu align=&quot;start&quot; variant=&quot;expressive&quot;>
+  <template #trigger>
+    <MButton variant=&quot;tonal&quot; icon=&quot;dashboard&quot;>Expressive (grouped)</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; @click=&quot;notifyClick('Duplicate')&quot;>Duplicate</MMenuItem>
   <MMenuDivider gap />
   <MMenuItem icon=&quot;share&quot;>
     Share
     <template #children>
-      <MMenuItem icon=&quot;link&quot;>Copy link</MMenuItem>
-      <MMenuItem icon=&quot;mail&quot;>Email</MMenuItem>
+      <MMenuItem icon=&quot;link&quot; @click=&quot;notifyClick('Copy link')&quot;>Copy link</MMenuItem>
+      <MMenuItem icon=&quot;mail&quot; @click=&quot;notifyClick('Email')&quot;>Email</MMenuItem>
       <MMenuDivider gap />
-      <MMenuItem icon=&quot;qr_code&quot;>QR code</MMenuItem>
+      <MMenuItem icon=&quot;qr_code&quot; @click=&quot;notifyClick('QR code')&quot;>QR code</MMenuItem>
     </template>
   </MMenuItem>
+  <MMenuItem icon=&quot;download&quot; @click=&quot;notifyClick('Download')&quot;>Download</MMenuItem>
   <MMenuDivider gap />
-  <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MMenu>`"
+      :script="`import { MMenu, MButton, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MMenu align="start">
         <template #trigger>
@@ -402,24 +464,55 @@ const menuKeys: [string, string][] = [
     <ComponentDemo
       title="Vibrant"
       description="color=&quot;vibrant&quot; is M3's tertiary-based menu color scheme: a tertiary-container panel, the selected or checked item on solid tertiary, and the leading icon turning tertiary on hover. Vibrant menus stand out more, so use them sparingly. Works with both variants, grouped panels and submenus."
-      :code="`<MMenu variant=&quot;expressive&quot; color=&quot;vibrant&quot;>
-  <template #trigger><MButton>View</MButton></template>
-  <MMenuItem v-for=&quot;v in views&quot; :key=&quot;v.id&quot; :icon=&quot;v.icon&quot;
-    :selected=&quot;view === v.id&quot; @click=&quot;view = v.id&quot;>{{ v.label }}</MMenuItem>
+      :code="`<MMenu align=&quot;start&quot; color=&quot;vibrant&quot;>
+  <template #trigger>
+    <MButton variant=&quot;outlined&quot;>Vibrant</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;content_copy&quot; shortcut=&quot;Ctrl+D&quot; @click=&quot;notifyClick('Duplicate')&quot;>Duplicate</MMenuItem>
+  <MMenuItem icon=&quot;lock&quot; disabled>Locked</MMenuItem>
+  <MMenuDivider />
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
+</MMenu>
+
+<MMenu align=&quot;start&quot; variant=&quot;expressive&quot; color=&quot;vibrant&quot;>
+  <template #trigger>
+    <MButton variant=&quot;tonal&quot; icon=&quot;tune&quot;>Vibrant (grouped)</MButton>
+  </template>
+  <MMenuItem
+    v-for=&quot;v in vibrantViews&quot;
+    :key=&quot;v.id&quot;
+    :icon=&quot;v.icon&quot;
+    :selected=&quot;vibrantView === v.id&quot;
+    @click=&quot;vibrantView = v.id&quot;
+  >{{ v.label }}</MMenuItem>
   <MMenuDivider gap />
   <MMenuItem icon=&quot;sort&quot;>
     Sort by
     <template #children>
-      <MMenuItem>Name</MMenuItem>
-      <MMenuItem>Date</MMenuItem>
+      <MMenuItem @click=&quot;notifyClick('Name')&quot;>Name</MMenuItem>
+      <MMenuItem @click=&quot;notifyClick('Date')&quot;>Date</MMenuItem>
       <MMenuDivider gap />
-      <MMenuItem icon=&quot;arrow_upward&quot;>Ascending</MMenuItem>
-      <MMenuItem icon=&quot;arrow_downward&quot;>Descending</MMenuItem>
+      <MMenuItem icon=&quot;arrow_upward&quot; @click=&quot;notifyClick('Ascending')&quot;>Ascending</MMenuItem>
+      <MMenuItem icon=&quot;arrow_downward&quot; @click=&quot;notifyClick('Descending')&quot;>Descending</MMenuItem>
     </template>
   </MMenuItem>
-  <MMenuItem icon=&quot;settings&quot; shortcut=&quot;Ctrl+,&quot;>Settings</MMenuItem>
+  <MMenuItem icon=&quot;settings&quot; shortcut=&quot;Ctrl+,&quot; @click=&quot;notifyClick('Settings')&quot;>Settings</MMenuItem>
   <MMenuItem icon=&quot;lock&quot; disabled>Locked</MMenuItem>
 </MMenu>`"
+      :script="`import { ref } from 'vue'
+import { MMenu, MButton, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}
+const vibrantView = ref('grid')
+const vibrantViews = [
+  { id: 'list', label: 'List', icon: 'view_list' },
+  { id: 'grid', label: 'Grid', icon: 'grid_view' },
+  { id: 'gallery', label: 'Gallery', icon: 'photo_library' },
+]`"
     >
       <MMenu align="start" color="vibrant">
         <template #trigger>
@@ -464,17 +557,41 @@ const menuKeys: [string, string][] = [
       description="submenuMode=&quot;push&quot; replaces the menu's own content with the submenu plus a back header instead of a hover flyout — no positioning math, no hover required, so it works reliably with touch. Tap an item with children to drill in, tap the back row (or Escape) to go up one level. Every leaf item fires a toast on click, so you can confirm the click actually landed."
       :code="`<MMenu submenu-mode=&quot;push&quot;>
   <template #trigger>
-    <MButton>Open</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;menu&quot;>Menu with subs</MButton>
   </template>
   <MMenuItem icon=&quot;file_open&quot; @click=&quot;notifyClick('Open')&quot;>Open</MMenuItem>
+  <MMenuItem icon=&quot;edit&quot; @click=&quot;notifyClick('Edit')&quot;>Edit</MMenuItem>
   <MMenuItem icon=&quot;share&quot;>
     Share
     <template #children>
       <MMenuItem icon=&quot;email&quot; @click=&quot;notifyClick('Email')&quot;>Email</MMenuItem>
       <MMenuItem icon=&quot;link&quot; @click=&quot;notifyClick('Copy link')&quot;>Copy link</MMenuItem>
+      <MMenuItem icon=&quot;chat&quot;>
+        Social
+        <template #children>
+          <MMenuItem icon=&quot;flutter_dash&quot; @click=&quot;notifyClick('Twitter')&quot;>Twitter</MMenuItem>
+          <MMenuItem icon=&quot;public&quot; @click=&quot;notifyClick('Facebook')&quot;>Facebook</MMenuItem>
+          <MMenuItem icon=&quot;code&quot; @click=&quot;notifyClick('LinkedIn')&quot;>LinkedIn</MMenuItem>
+        </template>
+      </MMenuItem>
     </template>
   </MMenuItem>
+  <MMenuItem icon=&quot;drive_file_move&quot;>
+    Move to
+    <template #children>
+      <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Documents')&quot;>Documents</MMenuItem>
+      <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Projects')&quot;>Projects</MMenuItem>
+      <MMenuItem icon=&quot;folder&quot; @click=&quot;notifyClick('Archive')&quot;>Archive</MMenuItem>
+    </template>
+  </MMenuItem>
+  <MMenuItem icon=&quot;delete&quot; danger @click=&quot;notifyClick('Delete')&quot;>Delete</MMenuItem>
 </MMenu>`"
+      :script="`import { MMenu, MButton, MMenuItem, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}`"
     >
       <MMenu submenu-mode="push">
         <template #trigger>
@@ -512,15 +629,20 @@ const menuKeys: [string, string][] = [
     <ComponentDemo
       title="From data"
       description="items builds the menu from an array instead of slot content: items, submenus (children), links (to, href), dividers (divider: 'gap' splits an expressive menu into groups) and groups ({ title, group: [...] }, an MMenuGroup: a title over a divider, its own box in an expressive menu). Choosing an entry calls its onSelect and emits select with it."
-      :code="`<MMenu variant=&quot;expressive&quot; :items=&quot;items&quot; @select=&quot;(item) => toast.show(item.label)&quot;>
+      :code="`<MMenu variant=&quot;expressive&quot; :items=&quot;items&quot; @select=&quot;(item) => notifyClick(item.label ?? '')&quot;>
   <template #trigger>
     <MButton variant=&quot;tonal&quot; icon=&quot;folder&quot;>File</MButton>
   </template>
-</MMenu>
+</MMenu>`"
+      :script="`import { MMenu, MButton, type MenuItemData, useToast } from '@m3ui-vue/m3ui-vue'
 
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}
 const items: MenuItemData[] = [
   { label: 'New file', icon: 'note_add', shortcut: 'Ctrl+N', id: 'new' },
-  { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf' }, { label: 'notes.md' }] },
+  { label: 'Open recent', icon: 'history', children: [{ label: 'report.pdf', id: 'r1' }, { label: 'notes.md', id: 'r2' }] },
   {
     title: 'More',
     group: [
@@ -560,7 +682,14 @@ const items: MenuItemData[] = [
       <MIconButton icon=&quot;add&quot; variant=&quot;tonal&quot; label=&quot;Zoom in&quot; @click=&quot;zoom += 10&quot; />
     </div>
   </MMenuGroup>
-</MMenu>`"
+</MMenu>
+<span class=&quot;ms-3 text-body-small text-on-surface-variant&quot;>sort: {{ sort }} · text: {{ style.join(', ') || 'none' }} · zoom: {{ zoom }}%</span>`"
+      :script="`import { ref } from 'vue'
+import { MMenu, MButton, MMenuGroup, MMenuItem, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const sort = ref('name')
+const style = ref<string[]>(['bold'])
+const zoom = ref(100)`"
     >
       <MMenu variant="expressive">
         <template #trigger>
@@ -589,26 +718,32 @@ const items: MenuItemData[] = [
     <ComponentDemo
       title="Selectable and Checkable Items"
       description="selected makes an item one choice of several, checked (v-model:checked) an on/off setting, as M3 Expressive's SelectableDropdownMenuItem and CheckableDropdownMenuItem: the item takes the tertiary container, rounds its corners and slides a check in. Checked items keep the menu open; selected ones close it."
-      :code="`<MMenu variant=&quot;expressive&quot;>
-  <template #trigger>
-    <MButton icon=&quot;tune&quot;>View</MButton>
-  </template>
-  <MMenuItem
-    v-for=&quot;o in sortOptions&quot;
-    :key=&quot;o.value&quot;
-    :selected=&quot;sortBy === o.value&quot;
-    @click=&quot;sortBy = o.value&quot;
-  >
-    {{ o.label }}
-  </MMenuItem>
-  <MMenuDivider gap />
-  <MMenuItem v-model:checked=&quot;showHidden&quot;>Hidden files</MMenuItem>
-  <MMenuItem v-model:checked=&quot;showExtensions&quot;>File extensions</MMenuItem>
-  <MMenuItem v-model:checked=&quot;showPreview&quot; icon=&quot;view_sidebar&quot;>
-    Preview pane
-  </MMenuItem>
-</MMenu>`"
-      :script="`const sortBy = ref('date')
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <MMenu align=&quot;start&quot; variant=&quot;expressive&quot;>
+    <template #trigger>
+      <MButton variant=&quot;outlined&quot; icon=&quot;tune&quot;>View</MButton>
+    </template>
+    <MMenuItem
+      v-for=&quot;o in sortOptions&quot;
+      :key=&quot;o.value&quot;
+      :selected=&quot;sortBy === o.value&quot;
+      @click=&quot;sortBy = o.value&quot;
+    >
+      {{ o.label }}
+    </MMenuItem>
+    <MMenuDivider gap />
+    <MMenuItem v-model:checked=&quot;showHidden&quot;>Hidden files</MMenuItem>
+    <MMenuItem v-model:checked=&quot;showExtensions&quot;>File extensions</MMenuItem>
+    <MMenuItem v-model:checked=&quot;showPreview&quot; icon=&quot;view_sidebar&quot;>Preview pane</MMenuItem>
+  </MMenu>
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Sort: {{ sortBy }} · hidden {{ showHidden ? 'on' : 'off' }} · extensions {{ showExtensions ? 'on' : 'off' }} · preview {{ showPreview ? 'on' : 'off' }}
+  </span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMenu, MButton, MMenuItem, MMenuDivider } from '@m3ui-vue/m3ui-vue'
+
+const sortBy = ref('date')
 const sortOptions = [
   { value: 'name', label: 'Name' },
   { value: 'date', label: 'Date modified' },
@@ -645,13 +780,14 @@ const showPreview = ref(true)`"
     <ComponentDemo
       title="Persistent Items (keepOpen)"
       description="Set keepOpen on a checkable/toggle item so the menu stays open after it's clicked — useful for multi-select pickers like column visibility."
-      :code="`<MMenu>
+      :code="`<MMenu align=&quot;start&quot;>
   <template #trigger>
-    <MButton>Columns</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;view_column&quot;>Columns</MButton>
   </template>
   <MMenuItem icon=&quot;check_box&quot; keep-open>Name</MMenuItem>
   <MMenuItem icon=&quot;check_box&quot; keep-open>Email</MMenuItem>
   <MMenuItem icon=&quot;check_box_outline_blank&quot; keep-open>Phone</MMenuItem>
+  <MMenuItem icon=&quot;check_box&quot; keep-open>Status</MMenuItem>
 </MMenu>`"
     >
       <MMenu align="start">
@@ -668,9 +804,9 @@ const showPreview = ref(true)`"
     <ComponentDemo
       title="Persistent Items inside Submenus"
       description="keepOpen works the same way inside a #children submenu — picking several options across different categories doesn't close the menu (or collapse the submenu) after each tap, so you can filter across multiple groups in one go."
-      :code="`<MMenu>
+      :code="`<MMenu align=&quot;start&quot;>
   <template #trigger>
-    <MButton icon=&quot;filter_list&quot;>Filters</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;filter_list&quot;>Filters</MButton>
   </template>
   <MMenuItem icon=&quot;category&quot;>
     Category
@@ -689,23 +825,62 @@ const showPreview = ref(true)`"
       >
         Clothing
       </MMenuItem>
+      <MMenuItem
+        :icon=&quot;filters.books ? 'check_box' : 'check_box_outline_blank'&quot;
+        keep-open
+        @click=&quot;toggleFilter('books')&quot;
+      >
+        Books
+      </MMenuItem>
     </template>
   </MMenuItem>
   <MMenuItem icon=&quot;attach_money&quot;>
     Price range
     <template #children>
       <MMenuItem
+        :icon=&quot;filters.under25 ? 'check_box' : 'check_box_outline_blank'&quot;
+        keep-open
+        @click=&quot;toggleFilter('under25')&quot;
+      >
+        Under $25
+      </MMenuItem>
+      <MMenuItem
         :icon=&quot;filters.mid ? 'check_box' : 'check_box_outline_blank'&quot;
         keep-open
         @click=&quot;toggleFilter('mid')&quot;
       >
-        \\$25 - \\$100
+        $25 - $100
+      </MMenuItem>
+      <MMenuItem
+        :icon=&quot;filters.over100 ? 'check_box' : 'check_box_outline_blank'&quot;
+        keep-open
+        @click=&quot;toggleFilter('over100')&quot;
+      >
+        Over $100
       </MMenuItem>
     </template>
   </MMenuItem>
   <MMenuDivider />
-  <MMenuItem icon=&quot;clear&quot;>Clear filters</MMenuItem>
+  <MMenuItem icon=&quot;clear&quot; @click=&quot;notifyClick('Clear filters')&quot;>Clear filters</MMenuItem>
 </MMenu>`"
+      :script="`import { reactive } from 'vue'
+import { MMenu, MButton, MMenuItem, MMenuDivider, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+function notifyClick(label: string) {
+  toast.success(\`Clicked: \${label}\`)
+}
+const filters = reactive({
+  electronics: true,
+  clothing: false,
+  books: false,
+  under25: false,
+  mid: true,
+  over100: false,
+})
+function toggleFilter(key: keyof typeof filters) {
+  filters[key] = !filters[key]
+}`"
     >
       <MMenu align="start">
         <template #trigger>

@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import { launchPlan } from '@/components/demos/ganttSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tasks = ref<GanttTask[]>(launchPlan())
 const gantt = ref<InstanceType<typeof MGantt>>()
@@ -35,24 +36,41 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MGanttControls</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A toolbar for an MGantt or an MResourceTimeline: show / hide the task list (MGantt), the zoom as named scales,
-      zoom in and out, fit everything, today, fold and unfold, undo and redo. Put it in their default slot. With a
-      finger its buttons are 48 px. From <code>/gantt</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MGanttControls</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A toolbar for an MGantt or an MResourceTimeline: show / hide the task list (MGantt), the zoom as named scales,
+        zoom in and out, fit everything, today, fold and unfold, undo and redo. Put it in their default slot. With a
+        finger its buttons are 48 px. From <code>/gantt</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="With Controls of Your Own"
       description="The end slot holds an Add button calling the chart's addTasks()."
       flush
-      :code="`<MGantt ref=&quot;gantt&quot; v-model:tasks=&quot;tasks&quot;>
-  <MGanttControls :scales=&quot;['week', 'month']&quot;>
-    <template #end>
-      <MIconButton icon=&quot;add&quot; label=&quot;Add a task&quot; variant=&quot;filled&quot; @click=&quot;add&quot; />
-    </template>
-  </MGanttControls>
-</MGantt>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MGantt ref=&quot;gantt&quot; v-model:tasks=&quot;tasks&quot; scale=&quot;week&quot; class=&quot;h-[380px] border border-outline-variant&quot;>
+    <MGanttControls :scales=&quot;['week', 'month']&quot;>
+      <template #end>
+        <MIconButton icon=&quot;add&quot; label=&quot;Add a task&quot; variant=&quot;filled&quot; @click=&quot;add&quot; />
+      </template>
+    </MGanttControls>
+  </MGantt>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MGantt, MGanttControls, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { launchPlan } from './ganttSamples'
+
+const tasks = ref<GanttTask[]>(launchPlan())
+const gantt = ref<InstanceType<typeof MGantt>>()
+let n = 0
+function add() {
+  const last = tasks.value.at(-1)!
+  gantt.value?.addTasks({ id: \`n\${++n}\`, name: \`New task \${n}\`, start: last.end ?? last.start, end: last.end ?? last.start })
+}`"
     >
       <div class="p-4 sm:p-6">
         <MGantt ref="gantt" v-model:tasks="tasks" scale="week" class="h-[380px] border border-outline-variant">

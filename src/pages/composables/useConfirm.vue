@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { confirm } = useConfirm()
 const toast = useToast()
@@ -62,28 +63,36 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useConfirm</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      “Are you sure?” as one line of code: <code>await confirm({ … })</code> opens an MConfirmDialog and resolves
-      <code>true</code> or <code>false</code>. Nothing to place in your template and no v-model to wire: like
-      <code>useToast</code>, the dialog mounts itself the first time it's needed, with your app's locale.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useConfirm</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        “Are you sure?” as one line of code: <code>await confirm({ … })</code> opens an MConfirmDialog and resolves
+        <code>true</code> or <code>false</code>. Nothing to place in your template and no v-model to wire: like
+        <code>useToast</code>, the dialog mounts itself the first time it's needed, with your app's locale.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Confirm a destructive action"
       description="danger paints the confirm button in the error color."
-      :code="`import { useConfirm } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MButton color=&quot;error&quot; variant=&quot;tonal&quot; icon=&quot;delete&quot; @click=&quot;deleteProject&quot;>Delete project</MButton>
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ result }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, useConfirm } from '@m3ui-vue/m3ui-vue'
 
 const { confirm } = useConfirm()
+const result = ref('')
 
 async function deleteProject() {
   const ok = await confirm({
     title: 'Delete project?',
-    message: 'Website redesign and its 24 files will be deleted for everyone.',
+    message: '“Website redesign” and its 24 files will be deleted for everyone.',
     confirmLabel: 'Delete',
     danger: true,
   })
-  if (ok) await api.deleteProject()
+  result.value = ok ? 'Confirmed: deleted' : 'Cancelled'
 }`"
     >
       <div class="flex flex-wrap items-center gap-4">
@@ -95,19 +104,28 @@ async function deleteProject() {
     <ComponentDemo
       title="Doing the work in the dialog"
       description="With onConfirm the dialog stays open while the work runs, its button spinning; if it throws, the dialog stays for another try. Try Publish above: the first attempt fails on purpose."
-      :code="`const ok = await confirm({
-  title: 'Publish changes?',
-  message: 'Everyone with the link will see the new version.',
-  confirmLabel: 'Publish',
-  onConfirm: async () => {
-    try {
-      await api.publish()
-    } catch (e) {
-      toast.error('Network error, try again')
-      throw e // keeps the dialog open
-    }
-  },
-})`"
+      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;publish&quot; @click=&quot;publish&quot;>Publish</MButton>`"
+      :script="`import { MButton, useConfirm, useToast } from '@m3ui-vue/m3ui-vue'
+
+const { confirm } = useConfirm()
+const toast = useToast()
+
+let attempts = 0
+async function publish() {
+  await confirm({
+    title: 'Publish changes?',
+    message: 'Everyone with the link will see the new version.',
+    confirmLabel: 'Publish',
+    onConfirm: async () => {
+      await new Promise((r) => setTimeout(r, 1200)) // your request here
+      // The first try fails, to show the dialog staying open
+      if (attempts++ % 2 === 0) {
+        toast.error('Network error, try again')
+        throw new Error('offline') // throwing keeps the dialog open
+      }
+    },
+  })
+}`"
     >
       <MButton variant="tonal" icon="publish" @click="publish">Publish</MButton>
     </ComponentDemo>

@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const cash = ref('')
 const cashLog = ref('')
@@ -58,28 +59,40 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPosKeypad</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A large touch keypad for a point of sale, a kiosk or a cash drawer: amounts, quantities, a waiter's PIN. It shows
-      the value formatted (with a currency when one is given), can enter amounts cash-register style, offers quick-amount
-      chips and, given the amount due, shows what's left to pay or the change to give back. Holding delete clears
-      everything, and with the keypad focused the physical keyboard works too (digits, <code>.</code>/<code>,</code>,
-      Backspace, Escape, Enter).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPosKeypad</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A large touch keypad for a point of sale, a kiosk or a cash drawer: amounts, quantities, a waiter's PIN. It shows
+        the value formatted (with a currency when one is given), can enter amounts cash-register style, offers quick-amount
+        chips and, given the amount due, shows what's left to pay or the change to give back. Holding delete clears
+        everything, and with the keypad focused the physical keyboard works too (digits, <code>.</code>/<code>,</code>,
+        Backspace, Escape, Enter).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Cash payment"
       description="With due, the display shows what's still missing and, once covered, the change. Quick amounts set the value in one tap; Charge stays disabled until the amount covers the total."
-      :code="`<MPosKeypad
-  v-model=&quot;received&quot;
-  currency=&quot;USD&quot;
-  :due=&quot;37.40&quot;
-  :quick-amounts=&quot;[40, 50, 100]&quot;
-  action-label=&quot;Charge&quot;
-  action-icon=&quot;payments&quot;
-  @submit=&quot;charge&quot;
-/>`"
-      :script="`const received = ref('')`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+<MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-xs p-4&quot;>
+  <p class=&quot;mb-2 text-title-small text-on-surface-variant&quot;>Table 7 · Total $37.40</p>
+  <MPosKeypad
+    v-model=&quot;received&quot;
+    currency=&quot;USD&quot;
+    :due=&quot;37.4&quot;
+    :quick-amounts=&quot;[40, 50, 100]&quot;
+    action-label=&quot;Charge&quot;
+    action-icon=&quot;payments&quot;
+    @submit=&quot;cashLog = \`POST /api/tables/7/pay { cash: \${$event} }\`&quot;
+  />
+  <p v-if=&quot;cashLog&quot; class=&quot;mt-3 font-mono text-body-small text-on-surface-variant&quot;>{{ cashLog }}</p>
+</MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MPosKeypad } from '@m3ui-vue/m3ui-vue'
+
+const received = ref('')
+const cashLog = ref('')`"
     >
       <div class="flex w-full justify-center">
       <MCard variant="outlined" class="w-full max-w-xs p-4">
@@ -101,7 +114,13 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Cash register entry"
       description="entry=&quot;shift&quot; fills from the right like a register: 1, 2, 5, 0 is 12.50, and the bottom-left key is 00."
-      :code="`<MPosKeypad v-model=&quot;amount&quot; entry=&quot;shift&quot; currency=&quot;EUR&quot; :max=&quot;9999&quot; />`"
+      :code="`<div class=&quot;mx-auto w-full max-w-xs&quot;>
+  <MPosKeypad v-model=&quot;amount&quot; entry=&quot;shift&quot; currency=&quot;EUR&quot; :max=&quot;9999&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPosKeypad } from '@m3ui-vue/m3ui-vue'
+
+const amount = ref('')`"
     >
       <div class="mx-auto w-full max-w-xs">
         <MPosKeypad v-model="shiftAmount" entry="shift" currency="EUR" :max="9999" />
@@ -111,13 +130,30 @@ const events: EventDef[] = [
     <ComponentDemo
       title="PIN and quantity"
       description="mode=&quot;pin&quot; shows dots and keeps leading zeros; with maxLength it submits on its own when full. mode=&quot;integer&quot; is for quantities, here with a custom display."
-      :code="`<MPosKeypad v-model=&quot;pin&quot; mode=&quot;pin&quot; :max-length=&quot;4&quot; @submit=&quot;checkPin&quot; />
+      :code="`<div class=&quot;grid w-full gap-8 sm:grid-cols-2&quot;>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ pinMsg }}</p>
+    <MPosKeypad v-model=&quot;pin&quot; mode=&quot;pin&quot; :max-length=&quot;4&quot; class=&quot;w-full max-w-xs&quot; @submit=&quot;checkPin&quot; />
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>Quantity of Margherita pizza</p>
+    <MPosKeypad v-model=&quot;qty&quot; mode=&quot;integer&quot; :max=&quot;99&quot; class=&quot;w-full max-w-xs&quot;>
+      <template #display=&quot;{ amount }&quot;>
+        <span class=&quot;text-display-small text-on-surface&quot;>× {{ amount }}</span>
+      </template>
+    </MPosKeypad>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPosKeypad } from '@m3ui-vue/m3ui-vue'
 
-<MPosKeypad v-model=&quot;qty&quot; mode=&quot;integer&quot; :max=&quot;99&quot;>
-  <template #display=&quot;{ amount }&quot;>
-    <span class=&quot;text-display-small&quot;>× {{ amount }}</span>
-  </template>
-</MPosKeypad>`"
+const pin = ref('')
+const pinMsg = ref('Enter your 4-digit waiter PIN (try 1234)')
+function checkPin(v: string) {
+  pinMsg.value = v === '1234' ? 'Welcome back, Sam' : 'Wrong PIN'
+  setTimeout(() => (pin.value = ''), 500)
+}
+const qty = ref('1')`"
     >
       <div class="grid w-full gap-8 sm:grid-cols-2">
         <div class="flex flex-col items-center gap-2">

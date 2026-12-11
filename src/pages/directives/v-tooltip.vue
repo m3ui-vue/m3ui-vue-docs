@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const placements = ['top', 'right', 'bottom', 'left'] as const
 const enabled = ref(true)
@@ -34,21 +35,25 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-tooltip</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      MTooltip's plain tooltip on any element, without wrapping it in a component: a short label for an icon
-      button, a truncated name, a control that needs a hint. Same look and the same behavior as MTooltip.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-tooltip</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        MTooltip's plain tooltip on any element, without wrapping it in a component: a short label for an icon
+        button, a truncated name, a control that needs a hint. Same look and the same behavior as MTooltip.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Hover with the mouse, tab to them with the keyboard, or long-press them on a phone (the press doesn't click the button)."
-      :code="`<MIconButton v-tooltip=&quot;'Archive'&quot; icon=&quot;archive&quot; label=&quot;Archive&quot; />
-<MIconButton v-tooltip=&quot;'Mark as unread'&quot; icon=&quot;mark_email_unread&quot; label=&quot;Mark as unread&quot; />
-<MIconButton v-tooltip=&quot;'Delete'&quot; icon=&quot;delete&quot; label=&quot;Delete&quot; />`"
+      :code="`<div class=&quot;flex items-center gap-2&quot;>
+  <MIconButton v-tooltip=&quot;'Archive'&quot; icon=&quot;archive&quot; label=&quot;Archive&quot; />
+  <MIconButton v-tooltip=&quot;'Mark as unread'&quot; icon=&quot;mark_email_unread&quot; label=&quot;Mark as unread&quot; />
+  <MIconButton v-tooltip=&quot;'Delete'&quot; icon=&quot;delete&quot; label=&quot;Delete&quot; />
+</div>`"
       :script="`// With createM3UI() installed, v-tooltip is already registered.
 // Without the plugin, import it: a vTooltip variable becomes v-tooltip in the template.
-import { vTooltip } from '@m3ui-vue/m3ui-vue'`"
+import { MIconButton, vTooltip } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex items-center gap-2">
         <MIconButton v-tooltip="'Archive'" icon="archive" label="Archive" />
@@ -60,8 +65,19 @@ import { vTooltip } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Placement and delay"
       description="An options object sets the side and the hover delay."
-      :code="`<MButton v-tooltip=&quot;{ text: 'On top', placement: 'top' }&quot; variant=&quot;tonal&quot;>top</MButton>
-<MButton v-tooltip=&quot;{ text: 'On the right', placement: 'right', delay: 0 }&quot; variant=&quot;tonal&quot;>right</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3 py-8&quot;>
+  <MButton
+    v-for=&quot;p in placements&quot;
+    :key=&quot;p&quot;
+    v-tooltip=&quot;{ text: \`Shown \${p === 'top' || p === 'bottom' ? 'on the' : 'to the'} \${p}\`, placement: p, delay: 0 }&quot;
+    variant=&quot;tonal&quot;
+  >
+    {{ p }}
+  </MButton>
+</div>`"
+      :script="`import { MButton, vTooltip } from '@m3ui-vue/m3ui-vue'
+
+const placements = ['top', 'right', 'bottom', 'left'] as const`"
     >
       <div class="flex flex-wrap items-center gap-3 py-8">
         <MButton
@@ -78,8 +94,20 @@ import { vTooltip } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Caret"
       description="{ caret: true } adds a caret pointing at the element, as Compose's caretShape (TooltipDefaults.caretSize, 16×8dp). Under the element's middle above or below it, halfway down beside it; it moves with the tooltip when there's no room on its side."
-      :code="`<MButton v-tooltip=&quot;{ text: 'On top', placement: 'top', caret: true }&quot; variant=&quot;tonal&quot;>top</MButton>
-<MButton v-tooltip=&quot;{ text: 'Bigger caret', caret: { width: 24, height: 12 } }&quot; variant=&quot;tonal&quot;>custom</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3 py-8&quot;>
+  <MButton
+    v-for=&quot;p in placements&quot;
+    :key=&quot;p&quot;
+    v-tooltip=&quot;{ text: \`Shown \${p === 'top' || p === 'bottom' ? 'on the' : 'to the'} \${p}\`, placement: p, delay: 0, caret: true }&quot;
+    variant=&quot;tonal&quot;
+  >
+    {{ p }}
+  </MButton>
+  <MButton v-tooltip=&quot;{ text: 'Bigger caret', delay: 0, caret: { width: 24, height: 12 } }&quot; variant=&quot;tonal&quot;>custom</MButton>
+</div>`"
+      :script="`import { MButton, vTooltip } from '@m3ui-vue/m3ui-vue'
+
+const placements = ['top', 'right', 'bottom', 'left'] as const`"
     >
       <div class="flex flex-wrap items-center gap-3 py-8">
         <MButton
@@ -97,11 +125,16 @@ import { vTooltip } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Reactive text, and turning it off"
       description="The text follows its binding (even while it shows), and { disabled } turns it off."
-      :code="`<MTextField v-model=&quot;label&quot; label=&quot;Tooltip text&quot; />
-<MSwitch v-model=&quot;enabled&quot; />
-
-<MIconButton v-tooltip=&quot;{ text: label, disabled: !enabled }&quot; icon=&quot;info&quot; label=&quot;Info&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MTextField v-model=&quot;label&quot; label=&quot;Tooltip text&quot; class=&quot;w-56&quot; />
+  <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+    <MSwitch v-model=&quot;enabled&quot; />
+    Enabled
+  </label>
+  <MIconButton v-tooltip=&quot;{ text: label, disabled: !enabled, delay: 200 }&quot; icon=&quot;info&quot; label=&quot;Info&quot; variant=&quot;tonal&quot; />
+</div>`"
       :script="`import { ref } from 'vue'
+import { MIconButton, MSwitch, MTextField, vTooltip } from '@m3ui-vue/m3ui-vue'
 
 const label = ref('Archive')
 const enabled = ref(true)`"

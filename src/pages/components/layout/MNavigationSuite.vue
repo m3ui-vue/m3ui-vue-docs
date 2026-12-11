@@ -13,6 +13,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const suiteProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Selected destination (v-model)' },
@@ -21,6 +22,10 @@ const suiteProps: PropDef[] = [
   { name: 'visible', type: 'boolean', default: 'true', description: "Shows or hides the navigation: the rail slides out past its edge, the bar slides down, on M3's DefaultSpatial spring, and the content takes the space (Compose's NavigationSuiteScaffoldState hide()/show()). For full-screen content or hiding on scroll" },
   { name: 'fabAlign', type: "'start' | 'center' | 'end'", default: "'end'", description: "Where #fab floats above the bar (Compose's primaryActionContentHorizontalAlignment)" },
   { name: 'railAlignment', type: "'top' | 'center' | 'bottom'", default: "'top'", description: "Vertical alignment of the rail's items without a section of their own (Compose's navigationItemVerticalArrangement)" },
+  { name: 'fillSelected', type: 'boolean', default: 'false', description: "Draws the selected item's icon filled (the Material Symbols FILL axis, eased in over 200ms) instead of naming a second selectedIcon, in whichever navigation is shown. A plus, not in Compose. An item's selectedIcon wins; an item's own fillSelected overrides this" },
+  { name: 'containerColor', type: 'string', default: "'surface'", description: "Background of the scaffold behind the content (NavigationSuiteScaffold's containerColor): an M3 role or any CSS color" },
+  { name: 'contentColor', type: 'string', description: "Content color of the scaffold (contentColor). Defaults to the role that goes on containerColor" },
+  { name: 'colors', type: 'NavigationSuiteColors', description: "The navigations' colors (Compose's NavigationSuiteColors): shortNavigationBar/navigationBar/navigationRail/navigationDrawer + ContainerColor/ContentColor, each passed to that component's containerColor/contentColor" },
   { name: 'expanded', type: 'boolean', default: 'false', description: "Expands the rail (v-model:expanded), e.g. from a menu button in #menu: labels beside the icons. In the layout by default (the content gives way); over the content with modal" },
   { name: 'modal', type: 'boolean', default: 'false', description: "The expanded rail opens as a panel over the content, with a scrim, instead of pushing it (MNavigationRail's modal): the collapsed rail stays put, so nothing reflows. An extension: Compose's NavigationSuiteScaffold has no modal rail" },
   { name: 'railDivider', type: 'boolean', default: 'true', description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none." },
@@ -44,7 +49,8 @@ const suiteTypes: TypeDef[] = [
       { name: 'value', type: 'string | number', required: true, description: 'Unique identifier, used in modelValue' },
       { name: 'label', type: 'string', required: true, description: 'Destination name' },
       { name: 'icon', type: 'string', required: true, description: 'Material Symbol' },
-      { name: 'selectedIcon', type: 'string', description: 'Icon while selected, e.g. a filled glyph (where the navigation in use supports it; the rail does)' },
+      { name: 'selectedIcon', type: 'string', description: "Icon while selected, e.g. a filled glyph (Compose's samples swap to a filled icon)" },
+      { name: 'fillSelected', type: 'boolean', description: "Overrides the suite's fillSelected for this item (a plus, not in Compose)" },
       { name: 'section', type: "'top' | 'center' | 'bottom'", description: "Where the item sits in a rail: top, center or bottom, all at once (MNavigationRail's section). The bars ignore it" },
       { name: 'badge', type: 'number', description: 'Count badge on the icon' },
       { name: 'badgeDot', type: 'boolean', description: 'Small dot badge on the icon' },
@@ -119,33 +125,95 @@ const menuModeOptions: SegmentedOption<'layout' | 'modal'>[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MNavigationSuite</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      One navigation that adapts to the space, after Material 3's <code>NavigationSuiteScaffold</code>: a short
-      navigation bar at the bottom on phones, the same bar with icons beside labels on a phone in landscape,
-      and a navigation rail on the side from tablets up. Give it your destinations and your content; it picks
-      MShortNavigationBar or MNavigationRail by its own size (see useWindowSizeClass) and swaps them without
-      remounting the content. It has no default size, so give it the app's height, e.g. <code>class="h-dvh"</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MNavigationSuite</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        One navigation that adapts to the space, after Material 3's <code>NavigationSuiteScaffold</code>: a short
+        navigation bar at the bottom on phones, the same bar with icons beside labels on a phone in landscape,
+        and a navigation rail on the side from tablets up. Give it your destinations and your content; it picks
+        MShortNavigationBar or MNavigationRail by its own size (see useWindowSizeClass) and swaps them without
+        remounting the content. It has no default size, so give it the app's height, e.g. <code>class="h-dvh"</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Adaptive navigation"
       description="A travel app with four screens. Switch the frame between Phone, Tablet and Desktop (or drag its corner): the bottom bar becomes a rail, the FAB moves into the rail's header, and the screen you're on (its selected chip, removed items) stays as it was."
-      :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; class=&quot;h-dvh&quot;>
-  <main class=&quot;p-4&quot;>
-    <!-- your page -->
-  </main>
+      :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; class=&quot;h-full&quot;>
+  <template #default=&quot;{ layout }&quot;>
+    <div class=&quot;p-4&quot;>
+      <div class=&quot;mb-4 flex items-center gap-2&quot;>
+        <p class=&quot;flex-1 text-headline-small capitalize text-on-surface&quot;>{{ current }}</p>
+        <MChip icon=&quot;devices&quot;>{{ layout }}</MChip>
+      </div>
+
+      <div v-if=&quot;current === 'home'&quot; class=&quot;grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3&quot;>
+        <MCard v-for=&quot;c in cards&quot; :key=&quot;c.title&quot; variant=&quot;filled&quot; class=&quot;flex flex-col gap-3 p-4&quot;>
+          <MIcon :name=&quot;c.icon&quot; class=&quot;text-primary&quot; />
+          <span class=&quot;text-title-small text-on-surface&quot;>{{ c.title }}</span>
+        </MCard>
+      </div>
+
+      <div v-else-if=&quot;current === 'explore'&quot;>
+        <div class=&quot;mb-4 flex flex-wrap gap-2&quot;>
+          <MChip clickable v-for=&quot;t in exploreTags&quot; :key=&quot;t&quot; :selected=&quot;t === exploreTag&quot; @click=&quot;exploreTag = t&quot;>{{ t }}</MChip>
+        </div>
+        <div class=&quot;grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3&quot;>
+          <div v-for=&quot;n in 4&quot; :key=&quot;n&quot; class=&quot;overflow-hidden rounded-2xl bg-surface-container&quot;>
+            <div class=&quot;flex h-24 items-center justify-center bg-gradient-to-br from-tertiary-container to-primary-container&quot;>
+              <MIcon name=&quot;landscape&quot; :size=&quot;36&quot; class=&quot;text-on-tertiary-container&quot; />
+            </div>
+            <div class=&quot;p-3&quot;>
+              <p class=&quot;text-title-small text-on-surface&quot;>{{ exploreTag }} spot #{{ n }}</p>
+              <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ 2 + n }} km away · 4.{{ 9 - n }} ★</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else-if=&quot;current === 'saved'&quot; class=&quot;rounded-2xl bg-surface-container-low py-1&quot;>
+        <MListItem v-for=&quot;item in saved&quot; :key=&quot;item.title&quot; :title=&quot;item.title&quot; :subtitle=&quot;item.subtitle&quot; :icon=&quot;item.icon&quot;>
+          <template #trailing>
+            <MIconButton icon=&quot;close&quot; label=&quot;Remove&quot; @click=&quot;saved.splice(saved.indexOf(item), 1)&quot; />
+          </template>
+        </MListItem>
+        <p v-if=&quot;!saved.length&quot; class=&quot;p-6 text-center text-body-medium text-on-surface-variant&quot;>Nothing saved yet</p>
+      </div>
+
+      <div v-else class=&quot;flex flex-col items-center gap-3 py-6 text-center&quot;>
+        <MAvatar name=&quot;Alex Rivera&quot; :size=&quot;80&quot; />
+        <p class=&quot;text-title-large text-on-surface&quot;>Alex Rivera</p>
+        <p class=&quot;text-body-medium text-on-surface-variant&quot;>12 trips · 48 reviews</p>
+      </div>
+    </div>
+  </template>
   <template #fab>
-    <MFab icon=&quot;edit&quot; />
+    <MFab icon=&quot;edit&quot; size=&quot;small&quot; color=&quot;tertiary&quot; />
   </template>
 </MNavigationSuite>`"
-      :script="`const items = [
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite, MFab, MCard, MIcon, MChip, MAvatar, MListItem, MIconButton } from '@m3ui-vue/m3ui-vue'
+import type { NavigationSuiteItem } from '@m3ui-vue/m3ui-vue'
+
+const items: NavigationSuiteItem[] = [
   { value: 'home', label: 'Home', icon: 'home' },
   { value: 'explore', label: 'Explore', icon: 'explore' },
   { value: 'saved', label: 'Saved', icon: 'bookmark', badge: 3 },
   { value: 'profile', label: 'Profile', icon: 'person' },
 ]
-const current = ref('home')`"
+const current = ref<string | number>('home')
+const cards = Array.from({ length: 8 }, (_, i) => ({
+  title: ['Weekend in Lisbon', 'Mountain cabins', 'City food tour', 'Coastal road trip', 'Museum pass', 'Night market', 'Lake kayaking', 'Rooftop concerts'][i]!,
+  icon: ['flight', 'cabin', 'restaurant', 'directions_car', 'museum', 'storefront', 'kayaking', 'music_note'][i]!,
+}))
+
+const exploreTags = ['Beaches', 'Hiking', 'Food', 'Museums', 'Nightlife', 'Family']
+const exploreTag = ref('Hiking')
+const saved = ref([
+  { title: 'Weekend in Lisbon', subtitle: '3 nights · from $420', icon: 'flight' },
+  { title: 'Lake kayaking', subtitle: 'Half day · $65', icon: 'kayaking' },
+  { title: 'Night market', subtitle: 'Fridays · free', icon: 'storefront' },
+])`"
     >
       <AdaptiveFrame height="520px" initial="phone">
         <MNavigationSuite v-model="current" :items="items" class="h-full">
@@ -206,7 +274,39 @@ const current = ref('home')`"
     <ComponentDemo
       title="Forcing a navigation"
       description="layout overrides the automatic choice, for example an expanded rail with labels on large screens, or the landscape bar. bar-classic, rail-classic and drawer are the older navigation types Compose still offers, for apps that want the old look; the automatic choice never picks them."
-      :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; layout=&quot;rail-expanded&quot; />`"
+      :code="`<div class=&quot;flex w-full min-w-0 flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;forced&quot; :options=&quot;forcedOptions&quot; />
+  <div class=&quot;h-80 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <MNavigationSuite v-model=&quot;current2&quot; :items=&quot;items&quot; :layout=&quot;forced&quot; class=&quot;h-full&quot;>
+      <div class=&quot;flex h-full items-center justify-center p-4&quot;>
+        <p class=&quot;text-title-medium capitalize text-on-surface-variant&quot;>{{ current2 }}</p>
+      </div>
+    </MNavigationSuite>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { NavigationSuiteItem, NavigationSuiteLayout, SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+const items: NavigationSuiteItem[] = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'saved', label: 'Saved', icon: 'bookmark', badge: 3 },
+  { value: 'profile', label: 'Profile', icon: 'person' },
+]
+
+const forced = ref<NavigationSuiteLayout>('rail-expanded')
+const forcedOptions: SegmentedOption<NavigationSuiteLayout>[] = [
+  { value: 'bar', label: 'bar' },
+  { value: 'bar-medium', label: 'bar-medium' },
+  { value: 'rail', label: 'rail' },
+  { value: 'rail-expanded', label: 'rail-expanded' },
+  { value: 'bar-classic', label: 'bar-classic' },
+  { value: 'rail-classic', label: 'rail-classic' },
+  { value: 'drawer', label: 'drawer' },
+]
+
+const current2 = ref<string | number>('explore')`"
     >
       <div class="flex w-full min-w-0 flex-col gap-3">
         <MSegmentedButton v-model="forced" :options="forcedOptions" />
@@ -223,10 +323,45 @@ const current = ref('home')`"
     <ComponentDemo
       title="Hiding the navigation"
       description="visible=false slides the navigation away (the rail toward its edge, the bar down) on M3's DefaultSpatial spring while the content takes its space, as Compose's NavigationSuiteScaffoldState does; true brings it back. fabAlign places the FAB above the bar at the start, center or end."
-      :code="`<MNavigationSuite v-model=&quot;current&quot; :items=&quot;items&quot; :visible=&quot;visible&quot; fab-align=&quot;center&quot;>
-  <template #fab><MFab icon=&quot;add&quot; /></template>
-  ...
-</MNavigationSuite>`"
+      :code="`<div class=&quot;flex w-full min-w-0 flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MButton variant=&quot;tonal&quot; @click=&quot;navVisible = !navVisible&quot;>{{ navVisible ? 'Hide' : 'Show' }} navigation</MButton>
+    <MSegmentedButton v-model=&quot;visibleLayout&quot; :options=&quot;visibleLayoutOptions&quot; />
+    <MSegmentedButton v-model=&quot;fabAlign&quot; :options=&quot;fabAlignOptions&quot; />
+  </div>
+  <div class=&quot;h-80 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <MNavigationSuite v-model=&quot;current5&quot; :items=&quot;items&quot; :layout=&quot;visibleLayout&quot; :visible=&quot;navVisible&quot; :fab-align=&quot;fabAlign&quot; class=&quot;h-full&quot;>
+      <template #fab><MFab icon=&quot;add&quot; size=&quot;small&quot; /></template>
+      <div class=&quot;flex h-full items-center justify-center bg-surface-container p-4&quot;>
+        <p class=&quot;text-title-medium capitalize text-on-surface-variant&quot;>{{ current5 }}</p>
+      </div>
+    </MNavigationSuite>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite, MFab, MSegmentedButton, MButton } from '@m3ui-vue/m3ui-vue'
+import type { NavigationSuiteItem, NavigationSuiteLayout, SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+const items: NavigationSuiteItem[] = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'saved', label: 'Saved', icon: 'bookmark', badge: 3 },
+  { value: 'profile', label: 'Profile', icon: 'person' },
+]
+
+const navVisible = ref(true)
+const fabAlign = ref<'start' | 'center' | 'end'>('end')
+const fabAlignOptions: SegmentedOption<'start' | 'center' | 'end'>[] = [
+  { value: 'start', label: 'start' },
+  { value: 'center', label: 'center' },
+  { value: 'end', label: 'end' },
+]
+const visibleLayout = ref<NavigationSuiteLayout>('rail')
+const visibleLayoutOptions: SegmentedOption<NavigationSuiteLayout>[] = [
+  { value: 'rail', label: 'rail' },
+  { value: 'bar', label: 'bar' },
+]
+const current5 = ref<string | number>('home')`"
     >
       <div class="flex w-full min-w-0 flex-col gap-3">
         <div class="flex flex-wrap items-center gap-3">
@@ -248,21 +383,52 @@ const current = ref('home')`"
     <ComponentDemo
       title="Menu button and modal rail"
       description="A menu button in #menu expands the rail through v-model:expanded. By default the content gives way to it; with modal the expanded rail opens over the content with a scrim (closing on the scrim, Escape or a pick), so nothing reflows. Narrow the frame to Phone with it open and it closes as the bar takes over."
-      :code="`<MNavigationSuite v-model=&quot;current&quot; v-model:expanded=&quot;expanded&quot; :items=&quot;items&quot; modal class=&quot;h-dvh&quot;>
-  <main class=&quot;p-4&quot;>
-    <!-- your page -->
-  </main>
-  <!-- the slot props say whether this copy sits in an expanded rail:
-       with modal, the collapsed rail and the panel each render one -->
-  <template #menu=&quot;{ expanded: wide }&quot;>
-    <MIconButton :icon=&quot;wide ? 'menu_open' : 'menu'&quot; label=&quot;Menu&quot; @click=&quot;expanded = !expanded&quot; />
-  </template>
-  <template #fab=&quot;{ expanded: wide }&quot;>
-    <MFab icon=&quot;edit&quot; label=&quot;New trip&quot; :expanded=&quot;wide&quot; />
-  </template>
-</MNavigationSuite>`"
-      :script="`const current = ref('home')
-const expanded = ref(false)`"
+      :code="`<div class=&quot;flex w-full min-w-0 flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;menuMode&quot; :options=&quot;menuModeOptions&quot; />
+  <MNavigationSuite
+    v-model=&quot;current4&quot;
+    v-model:expanded=&quot;menuExpanded&quot;
+    :items=&quot;items&quot;
+    :modal=&quot;menuMode === 'modal'&quot;
+    class=&quot;h-full&quot;
+  >
+    <div class=&quot;grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 p-4&quot;>
+      <MCard v-for=&quot;c in cards&quot; :key=&quot;c.title&quot; variant=&quot;filled&quot; class=&quot;flex flex-col gap-3 p-4&quot;>
+        <MIcon :name=&quot;c.icon&quot; class=&quot;text-primary&quot; />
+        <span class=&quot;text-title-small text-on-surface&quot;>{{ c.title }}</span>
+      </MCard>
+    </div>
+    <template #menu=&quot;{ expanded: wide }&quot;>
+      <MIconButton :icon=&quot;wide ? 'menu_open' : 'menu'&quot; label=&quot;Menu&quot; @click=&quot;menuExpanded = !menuExpanded&quot; />
+    </template>
+    <template #fab=&quot;{ expanded: wide }&quot;>
+      <MFab icon=&quot;edit&quot; label=&quot;New trip&quot; :expanded=&quot;wide&quot; />
+    </template>
+  </MNavigationSuite>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite, MFab, MCard, MIcon, MSegmentedButton, MIconButton } from '@m3ui-vue/m3ui-vue'
+import type { NavigationSuiteItem, SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+const items: NavigationSuiteItem[] = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'saved', label: 'Saved', icon: 'bookmark', badge: 3 },
+  { value: 'profile', label: 'Profile', icon: 'person' },
+]
+
+const cards = Array.from({ length: 8 }, (_, i) => ({
+  title: ['Weekend in Lisbon', 'Mountain cabins', 'City food tour', 'Coastal road trip', 'Museum pass', 'Night market', 'Lake kayaking', 'Rooftop concerts'][i]!,
+  icon: ['flight', 'cabin', 'restaurant', 'directions_car', 'museum', 'storefront', 'kayaking', 'music_note'][i]!,
+}))
+
+const current4 = ref<string | number>('home')
+const menuExpanded = ref(false)
+const menuMode = ref<'layout' | 'modal'>('modal')
+const menuModeOptions: SegmentedOption<'layout' | 'modal'>[] = [
+  { value: 'layout', label: 'In the layout' },
+  { value: 'modal', label: 'Modal' },
+]`"
     >
       <div class="flex w-full min-w-0 flex-col gap-3">
         <MSegmentedButton v-model="menuMode" :options="menuModeOptions" />
@@ -294,15 +460,25 @@ const expanded = ref(false)`"
     <ComponentDemo
       title="Links and vue-router"
       description="Give items a to and they become real links: RouterLink with vue-router (as here: these go to the other adaptive layout pages), a plain <a href> without it. Middle-click opens them in a new tab. Bind :model-value to the current route (with item values matching route names) so the right item stays selected on reloads and back/forward."
-      :code="`<MNavigationSuite :model-value=&quot;route.name&quot; :items=&quot;items&quot; class=&quot;h-dvh&quot;>
-  <RouterView />
-</MNavigationSuite>`"
-      :script="`const route = useRoute()
-const items = [
-  { value: 'home', label: 'Home', icon: 'home', to: { name: 'home' } },
-  { value: 'orders', label: 'Orders', icon: 'receipt_long', to: '/orders' },
-  { value: 'settings', label: 'Settings', icon: 'settings', to: '/settings' },
-]`"
+      :code="`<div class=&quot;h-64 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MNavigationSuite v-model=&quot;current3&quot; :items=&quot;linkItems&quot; layout=&quot;rail&quot; class=&quot;h-full&quot;>
+    <div class=&quot;flex h-full items-center justify-center p-4 text-center&quot;>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>Each destination is a link to another docs page.</p>
+    </div>
+  </MNavigationSuite>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite } from '@m3ui-vue/m3ui-vue'
+import type { NavigationSuiteItem } from '@m3ui-vue/m3ui-vue'
+
+// Links: real docs routes, so clicking one navigates
+const linkItems: NavigationSuiteItem[] = [
+  { value: 'suite', label: 'Suite', icon: 'responsive_layout', to: '/components/layout/mnavigationsuite' },
+  { value: 'list', label: 'List-detail', icon: 'view_list', to: '/components/layout/mlistdetail' },
+  { value: 'pane', label: 'Supporting', icon: 'view_column_2', to: '/components/layout/msupportingpane' },
+  { value: 'sizes', label: 'Sizes', icon: 'devices', to: '/components/layout/usewindowsizeclass' },
+]
+const current3 = ref<string | number>('suite')`"
     >
       <div class="h-64 w-full overflow-hidden rounded-xl border border-outline-variant">
         <MNavigationSuite v-model="current3" :items="linkItems" layout="rail" class="h-full">

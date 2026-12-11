@@ -8,6 +8,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const searchBarProps: PropDef[] = [
   { name: 'modelValue', type: 'string', default: "''", description: 'Search query (v-model)' },
@@ -21,12 +22,14 @@ const searchBarProps: PropDef[] = [
   { name: 'clearable', type: 'boolean', default: 'true', description: 'Shows a clear (×) button once there is a query' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the collapsed bar' },
   { name: 'safeArea', type: 'boolean', default: 'true', description: 'Full-screen variants: pads the expanded view by the safe areas (notch, status and gesture bars) when the page draws under them' },
+  { name: 'trigger', type: 'boolean', default: 'false', description: "The collapsed bar only opens a search you draw yourself (a command palette): a button with the bar's look, state layer and focus ring, emitting click on a click, Enter or Space; it never expands or takes typing. Shows modelValue, else the placeholder. A plus, not in Compose" },
 ]
 
 const searchBarEvents = [
   { name: 'update:modelValue', payload: 'string', description: 'Emitted on every input change — powers v-model' },
   { name: 'update:expanded', payload: 'boolean', description: 'Emitted when the expanded state changes — powers v-model:expanded' },
   { name: 'search', payload: 'string', description: 'Emitted when Enter is pressed in the input, with the current query' },
+  { name: 'click', payload: 'MouseEvent', description: 'With trigger: the bar was clicked (or Enter/Space pressed on it)' },
 ]
 
 const searchBarSlots: SlotDef[] = [
@@ -38,15 +41,18 @@ const searchBarSlots: SlotDef[] = [
 const searchBarQuery = ref('')
 const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']
 const submittedQuery = ref('')
+const triggerOpened = ref(0)
 </script>
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSearchBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A collapsed search field that expands into a docked panel or a fullscreen overlay, with results shown
-      below the input.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSearchBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A collapsed search field that expands into a docked panel or a fullscreen overlay, with results shown
+        below the input.
+      </p>
+    </PageHeader>
     <p class="-mt-6 mb-8 text-body-medium text-on-surface-variant">
       To filter a list or a grid in place, without a results view, use
       <RouterLink to="/components/inputs/msearchfield" class="text-primary underline">MSearchField</RouterLink>.
@@ -55,15 +61,22 @@ const submittedQuery = ref('')
     <ComponentDemo
       title="Docked (default)"
       description="Click to expand: the panel grows down out of the bar, with results shown underneath. Escape, clicking outside, or scrolling away collapses it; ArrowDown in the input moves to the first focusable result."
-      :code="`<template>
+      :code="`<div class=&quot;w-full max-w-md&quot;>
   <MSearchBar v-model=&quot;query&quot;>
-    <div v-for=&quot;result in results&quot; :key=&quot;result&quot; class=&quot;px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8 cursor-pointer&quot;>
+    <div
+      v-for=&quot;result in searchBarResults.filter(r => r.toLowerCase().includes(query.toLowerCase()))&quot;
+      :key=&quot;result&quot;
+      class=&quot;cursor-pointer px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8&quot;
+    >
       {{ result }}
     </div>
   </MSearchBar>
-</template>`"
-      :script="`const query = ref('')
-const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     >
       <div class="w-full max-w-md">
         <MSearchBar v-model="searchBarQuery">
@@ -81,15 +94,23 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     <ComponentDemo
       title="Docked with gap"
       description="variant=&quot;docked-gap&quot; is Material 3 Expressive's docked search for medium and large screens: the bar stays as it is and the results open in their own dropdown (12px corners) 2px below it, over a scrim that collapses the search when clicked. The dropdown slides down as it fades in."
-      :code="`<template>
+      :code="`<div class=&quot;w-full max-w-md&quot;>
   <MSearchBar v-model=&quot;query&quot; variant=&quot;docked-gap&quot;>
-    <button v-for=&quot;result in results&quot; :key=&quot;result&quot; class=&quot;block w-full px-4 py-3 text-start text-body-large text-on-surface hover:bg-on-surface/8&quot;>
+    <button
+      v-for=&quot;result in searchBarResults.filter(r => r.toLowerCase().includes(query.toLowerCase()))&quot;
+      :key=&quot;result&quot;
+      type=&quot;button&quot;
+      class=&quot;block w-full px-4 py-3 text-start text-body-large text-on-surface hover:bg-on-surface/8&quot;
+    >
       {{ result }}
     </button>
   </MSearchBar>
-</template>`"
-      :script="`const query = ref('')
-const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     >
       <div class="w-full max-w-md">
         <MSearchBar v-model="searchBarQuery" variant="docked-gap">
@@ -108,7 +129,15 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     <ComponentDemo
       title="Search Event"
       description="Pressing Enter emits search with the current query — use it to submit rather than reacting to every keystroke via v-model."
-      :code="`<MSearchBar v-model=&quot;query&quot; @search=&quot;submitted = $event&quot; />`"
+      :code="`<div class=&quot;w-full max-w-md space-y-2&quot;>
+  <MSearchBar v-model=&quot;query&quot; @search=&quot;submitted = $event&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>Last submitted: {{ submitted || '(none yet — press Enter in the field)' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const submitted = ref('')`"
     >
       <div class="w-full max-w-md space-y-2">
         <MSearchBar v-model="searchBarQuery" @search="submittedQuery = $event" />
@@ -117,11 +146,34 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     </ComponentDemo>
 
     <ComponentDemo
+      title="As a trigger"
+      description="trigger makes the collapsed bar a button that opens a search you draw yourself, a command palette or a spotlight: it keeps the pill, gets a state layer and a focus ring, and emits click on a click, Enter or Space instead of expanding. A plus, not in Compose."
+      :code="`<div class=&quot;w-full max-w-md space-y-2&quot;>
+  <MSearchBar trigger placeholder=&quot;Search components&quot; @click=&quot;opened++&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>Opened {{ opened }} times</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+// Open your own command palette here
+const opened = ref(0)`"
+    >
+      <div class="w-full max-w-md space-y-2">
+        <MSearchBar trigger placeholder="Search components" @click="triggerOpened++" />
+        <p class="text-body-small text-on-surface-variant">Opened {{ triggerOpened }} times</p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Icon position and text alignment"
       description="iconPosition moves the leading icon to the end of the collapsed bar; textAlign centers the input/placeholder text (an iOS-style look) instead of the M3-standard start alignment."
-      :code="`<template>
+      :code="`<div class=&quot;w-full max-w-md&quot;>
   <MSearchBar v-model=&quot;query&quot; icon-position=&quot;end&quot; text-align=&quot;center&quot; placeholder=&quot;Search&quot; />
-</template>`"
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')`"
     >
       <div class="w-full max-w-md">
         <MSearchBar v-model="searchBarQuery" icon-position="end" text-align="center" placeholder="Search" />
@@ -131,9 +183,22 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     <ComponentDemo
       title="Fullscreen"
       description="variant=&quot;fullscreen&quot; takes over the whole viewport when expanded, matching M3's mobile search pattern: the bar grows into the screen, its corners straightening as the input row rises to a taller header with a back button."
-      :code="`<template>
-  <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen&quot; />
-</template>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen&quot;>
+    <div
+      v-for=&quot;result in searchBarResults.filter(r => r.toLowerCase().includes(query.toLowerCase()))&quot;
+      :key=&quot;result&quot;
+      class=&quot;cursor-pointer px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8&quot;
+    >
+      {{ result }}
+    </div>
+  </MSearchBar>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     >
       <div class="w-full max-w-md">
         <MSearchBar v-model="searchBarQuery" variant="fullscreen">
@@ -151,9 +216,22 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     <ComponentDemo
       title="Fullscreen, contained"
       description="variant=&quot;fullscreen-contained&quot; is Material 3 Expressive's contained full-screen search: the screen fades to surface-container-low while the input keeps its pill shape and widens up to the top, with no divider above the results."
-      :code="`<template>
-  <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen-contained&quot; />
-</template>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MSearchBar v-model=&quot;query&quot; variant=&quot;fullscreen-contained&quot;>
+    <div
+      v-for=&quot;result in searchBarResults.filter(r => r.toLowerCase().includes(query.toLowerCase()))&quot;
+      :key=&quot;result&quot;
+      class=&quot;cursor-pointer px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8&quot;
+    >
+      {{ result }}
+    </div>
+  </MSearchBar>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchBar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     >
       <div class="w-full max-w-md">
         <MSearchBar v-model="searchBarQuery" variant="fullscreen-contained">
@@ -171,15 +249,31 @@ const results = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     <ComponentDemo
       title="Inside a top app bar"
       description="MSearchBar is a plain standalone component — drop it in MTopAppBar's #title slot for a quick 'search bar embedded in the app bar' layout. For Material 3's own app bar with search (flat search bar, scroll colors, hide on scroll), use MAppBarWithSearch."
-      :code="`<template>
-  <MTopAppBar navigation-icon=&quot;menu&quot;>
-    <template #title>
-      <MSearchBar v-model=&quot;query&quot; class=&quot;max-w-md&quot;>
-        <div v-for=&quot;result in results&quot; :key=&quot;result&quot;>{{ result }}</div>
-      </MSearchBar>
-    </template>
-  </MTopAppBar>
-</template>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot;>
+    <MTopAppBar navigation-icon=&quot;menu&quot;>
+      <template #title>
+        <MSearchBar v-model=&quot;query&quot; class=&quot;max-w-md&quot;>
+          <div
+            v-for=&quot;result in searchBarResults.filter(r => r.toLowerCase().includes(query.toLowerCase()))&quot;
+            :key=&quot;result&quot;
+            class=&quot;cursor-pointer px-4 py-3 text-body-large text-on-surface hover:bg-on-surface/8&quot;
+          >
+            {{ result }}
+          </div>
+        </MSearchBar>
+      </template>
+      <template #actions>
+        <MAvatar fallback=&quot;AL&quot; :size=&quot;32&quot; />
+      </template>
+    </MTopAppBar>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MTopAppBar, MSearchBar, MAvatar } from '@m3ui-vue/m3ui-vue'
+
+const query = ref('')
+const searchBarResults = ['Apple pie', 'Apple juice', 'Apple watch', 'Applesauce']`"
     >
       <div class="w-full">
         <MCard variant="outlined">

@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const windowProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Visible state (v-model)' },
@@ -109,32 +110,42 @@ const playlist = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MWindow</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A floating, draggable, resizable window — the building block for a desktop-style multi-window UI
-      inside your app. Drag from the title bar, resize from any edge or corner, minimize to just the
-      title bar, maximize (or double-click the title bar) to fill its container, and click any window to bring
-      it to front. The window in front shows a stronger title bar and elevation, the others step back.
-      Material 3 has no window component, so this one is built from M3 pieces: surface tones, elevation
-      levels, 32dp icon buttons with state layers, and standard motion.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MWindow</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A floating, draggable, resizable window — the building block for a desktop-style multi-window UI
+        inside your app. Drag from the title bar, resize from any edge or corner, minimize to just the
+        title bar, maximize (or double-click the title bar) to fill its container, and click any window to bring
+        it to front. The window in front shows a stronger title bar and elevation, the others step back.
+        Material 3 has no window component, so this one is built from M3 pieces: surface tones, elevation
+        levels, 32dp icon buttons with state layers, and standard motion.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Draggable Window"
       description="A floating window that can be dragged from the title bar, resized from edges and corners, and minimized to the title bar only."
-      :code="`<MButton @click=&quot;open = true&quot;>Open Window</MButton>
-<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;My Window&quot;
-  icon=&quot;terminal&quot;
-  width=&quot;420px&quot;
-  height=&quot;280px&quot;
->
-  <div class=&quot;p-4&quot;>
-    <p>Drag the title bar to move. Resize from any edge or corner.</p>
-  </div>
-</MWindow>`"
-      :script="`const open = ref(true)`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4&quot; @click=&quot;open = true&quot;>Open Window</MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;My Window&quot;
+    icon=&quot;terminal&quot;
+    width=&quot;420px&quot;
+    height=&quot;250px&quot;
+    :x=&quot;20&quot;
+    :y=&quot;20&quot;
+  >
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>Drag the title bar to move this window around.</p>
+      <p class=&quot;mt-2&quot;>Resize from any edge or corner. Click minimize to collapse to the title bar.</p>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(true)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <MButton v-if="!windowBasic" variant="tonal" class="absolute start-4 top-4" @click="windowBasic = true">Open Window</MButton>
@@ -158,12 +169,29 @@ const playlist = [
     <ComponentDemo
       title="Custom Header & Actions"
       description="Use the #actions slot to add extra buttons, or #header to fully customize the title bar."
-      :code="`<MWindow v-model=&quot;open&quot; title=&quot;Settings&quot; icon=&quot;settings&quot;>
-  <template #actions>
-    <MIconButton icon=&quot;push_pin&quot; size=&quot;xs&quot; label=&quot;Pin&quot; />
-  </template>
-  <div class=&quot;p-4&quot;>Window content...</div>
-</MWindow>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4&quot; @click=&quot;open = true&quot;>Open Window</MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;Settings&quot;
+    icon=&quot;settings&quot;
+    width=&quot;380px&quot;
+    height=&quot;260px&quot;
+    :x=&quot;30&quot;
+    :y=&quot;30&quot;
+  >
+    <template #actions>
+      <MIconButton icon=&quot;push_pin&quot; size=&quot;xs&quot; label=&quot;Pin&quot; />
+    </template>
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>This window has a custom action button (pin) in the title bar alongside the default minimize and close buttons.</p>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <MButton v-if="!windowCustom" variant="tonal" class="absolute start-4 top-4" @click="windowCustom = true">Open Window</MButton>
@@ -189,12 +217,43 @@ const playlist = [
     <ComponentDemo
       title="Multiple Windows"
       description="Open multiple windows — clicking or dragging a window brings it to the front automatically."
-      :code="`<MWindow v-model=&quot;win1&quot; title=&quot;Notes&quot; icon=&quot;edit_note&quot; :x=&quot;20&quot; :y=&quot;20&quot;>
-  <div class=&quot;p-4&quot;>First window</div>
-</MWindow>
-<MWindow v-model=&quot;win2&quot; title=&quot;Calculator&quot; icon=&quot;calculate&quot; :x=&quot;120&quot; :y=&quot;60&quot;>
-  <div class=&quot;p-4&quot;>Second window</div>
-</MWindow>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <div class=&quot;absolute start-4 top-4 flex gap-2&quot;>
+    <MButton v-if=&quot;!win1&quot; variant=&quot;tonal&quot; size=&quot;small&quot; @click=&quot;win1 = true&quot;>Notes</MButton>
+    <MButton v-if=&quot;!win2&quot; variant=&quot;tonal&quot; size=&quot;small&quot; @click=&quot;win2 = true&quot;>Calculator</MButton>
+  </div>
+  <MWindow
+    v-model=&quot;win1&quot;
+    title=&quot;Notes&quot;
+    icon=&quot;edit_note&quot;
+    width=&quot;350px&quot;
+    height=&quot;220px&quot;
+    :x=&quot;10&quot;
+    :y=&quot;10&quot;
+  >
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>First window. Click the other window to bring it to front.</p>
+    </div>
+  </MWindow>
+  <MWindow
+    v-model=&quot;win2&quot;
+    title=&quot;Calculator&quot;
+    icon=&quot;calculate&quot;
+    width=&quot;320px&quot;
+    height=&quot;200px&quot;
+    :x=&quot;140&quot;
+    :y=&quot;70&quot;
+  >
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>Second window. Drag, resize, minimize — all independent.</p>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow } from '@m3ui-vue/m3ui-vue'
+
+const win1 = ref(false)
+const win2 = ref(false)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <div class="absolute start-4 top-4 flex gap-2">
@@ -233,12 +292,28 @@ const playlist = [
     <ComponentDemo
       title="Reset Position"
       description="With resetPosition, the window returns to its initial position, size, and state every time it reopens."
-      :code="`<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;Reset Demo&quot;
-  icon=&quot;restart_alt&quot;
-  :reset-position=&quot;true&quot;
-/>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4&quot; @click=&quot;open = true&quot;>Open Window</MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;Reset Demo&quot;
+    icon=&quot;restart_alt&quot;
+    width=&quot;360px&quot;
+    height=&quot;220px&quot;
+    :x=&quot;30&quot;
+    :y=&quot;30&quot;
+    :reset-position=&quot;true&quot;
+  >
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>Move, resize, or minimize this window, then close it.</p>
+      <p class=&quot;mt-2&quot;>When you reopen it, it returns to its original position and size.</p>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <MButton v-if="!windowReset" variant="tonal" class="absolute start-4 top-4" @click="windowReset = true">Open Window</MButton>
@@ -263,17 +338,31 @@ const playlist = [
     <ComponentDemo
       title="Size Constraints"
       description="Use maxWidth and maxHeight to limit how large the window can grow. The window also auto-clamps to its container — try resizing your browser."
-      :code="`<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;Constrained&quot;
-  icon=&quot;aspect_ratio&quot;
-  width=&quot;300px&quot;
-  height=&quot;200px&quot;
-  :min-width=&quot;200&quot;
-  :min-height=&quot;150&quot;
-  :max-width=&quot;500&quot;
-  :max-height=&quot;300&quot;
-/>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4&quot; @click=&quot;open = true&quot;>Open Window</MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;Constrained&quot;
+    icon=&quot;aspect_ratio&quot;
+    width=&quot;300px&quot;
+    height=&quot;200px&quot;
+    :min-width=&quot;200&quot;
+    :min-height=&quot;150&quot;
+    :max-width=&quot;500&quot;
+    :max-height=&quot;300&quot;
+    :x=&quot;20&quot;
+    :y=&quot;20&quot;
+  >
+    <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>
+      <p>This window can't shrink below 200×150 or grow beyond 500×300.</p>
+      <p class=&quot;mt-2&quot;>It also auto-clamps to the container boundaries on resize.</p>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <MButton v-if="!windowConstrained" variant="tonal" class="absolute start-4 top-4" @click="windowConstrained = true">Open Window</MButton>
@@ -302,33 +391,71 @@ const playlist = [
       title="Desktop with a taskbar"
       description="Three apps on a small desktop, with snap and offscreen on: windows can be pushed partly off the edges, like on a desktop. The window in front has the stronger title bar and shadow; click or drag another one to bring it forward. Drag one to the top or a side to snap it. Close one and reopen it from the taskbar, where a dot marks the open apps."
       flush
-      :code="`<div class=&quot;relative h-[460px]&quot;>
+      :code="`<div class=&quot;relative h-[460px] w-full overflow-hidden rounded-b-md bg-gradient-to-br from-primary-container/40 via-surface-container-low to-tertiary-container/40&quot;>
   <MWindow
     v-for=&quot;app in apps&quot;
     :key=&quot;app.id&quot;
-    v-model=&quot;open[app.id]&quot;
-    snap
-    offscreen
+    v-model=&quot;open[app.id]!&quot;
     :title=&quot;app.title&quot;
     :icon=&quot;app.icon&quot;
+    :width=&quot;app.w&quot;
+    :height=&quot;app.h&quot;
     :x=&quot;app.x&quot;
     :y=&quot;app.y&quot;
+    :reset-position=&quot;true&quot;
+    snap
+    offscreen
   >
-    <component :is=&quot;app.view&quot; />
+    <div v-if=&quot;app.id === 'files'&quot; class=&quot;p-2&quot;>
+      <div v-for=&quot;f in files&quot; :key=&quot;f.name&quot; class=&quot;flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-on-surface/5&quot;>
+        <MIcon :name=&quot;f.icon&quot; :size=&quot;20&quot; :class=&quot;f.icon === 'folder' ? 'text-primary' : 'text-on-surface-variant'&quot; />
+        <span class=&quot;flex-1 truncate text-body-medium text-on-surface&quot;>{{ f.name }}</span>
+        <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ f.meta }}</span>
+      </div>
+    </div>
+    <pre v-else-if=&quot;app.id === 'terminal'&quot; class=&quot;m-0 h-full bg-inverse-surface p-3 font-mono text-body-small text-inverse-on-surface&quot;>{{ terminalLines.join('\\n') }}</pre>
+    <textarea
+      v-else
+      v-model=&quot;notesText&quot;
+      aria-label=&quot;Notes&quot;
+      class=&quot;block h-full w-full resize-none bg-tertiary-container/30 p-3 text-body-medium text-on-surface outline-none&quot;
+    />
   </MWindow>
 
-  <!-- Taskbar -->
-  <nav class=&quot;absolute inset-x-0 bottom-0 flex justify-center gap-1 p-2&quot;>
-    <MIconButton
-      v-for=&quot;app in apps&quot;
-      :key=&quot;app.id&quot;
-      :icon=&quot;app.icon&quot;
-      :label=&quot;app.title&quot;
-      :variant=&quot;open[app.id] ? 'tonal' : 'standard'&quot;
-      @click=&quot;open[app.id] = true&quot;
-    />
+  <nav class=&quot;absolute inset-x-0 bottom-0 flex justify-center&quot;>
+    <div class=&quot;m-2 flex gap-1 rounded-full bg-surface-container-high p-1.5 shadow-elevation-2&quot;>
+      <div v-for=&quot;app in apps&quot; :key=&quot;app.id&quot; class=&quot;relative&quot;>
+        <MIconButton
+          :icon=&quot;app.icon&quot;
+          :label=&quot;app.title&quot;
+          :variant=&quot;open[app.id] ? 'tonal' : 'standard'&quot;
+          @click=&quot;open[app.id] = true&quot;
+        />
+        <span
+          v-if=&quot;open[app.id]&quot;
+          class=&quot;absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary&quot;
+        />
+      </div>
+    </div>
   </nav>
 </div>`"
+      :script="`import { ref } from 'vue'
+import { MWindow, MIcon, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const apps = [
+  { id: 'files', title: 'Files', icon: 'folder', x: 16, y: 16, w: '320px', h: '220px' },
+  { id: 'terminal', title: 'Terminal', icon: 'terminal', x: 200, y: 60, w: '360px', h: '200px' },
+  { id: 'notes', title: 'Notes', icon: 'sticky_note_2', x: 90, y: 150, w: '280px', h: '190px' },
+]
+const open = ref<Record<string, boolean>>({ files: true, terminal: true, notes: true })
+const files = [
+  { name: 'Design', icon: 'folder', meta: '12 items' },
+  { name: 'Invoices', icon: 'folder', meta: '48 items' },
+  { name: 'roadmap.pdf', icon: 'picture_as_pdf', meta: '2.4 MB' },
+  { name: 'logo.svg', icon: 'image', meta: '18 KB' },
+]
+const terminalLines = ['$ pnpm build', 'vite v6 building for production...', '✓ 412 modules transformed.', '✓ built in 1.84s', '$ _']
+const notesText = ref('Ideas for the launch:\\n- Short demo video\\n- Update the docs\\n- Email beta users')`"
     >
       <div class="relative h-[460px] w-full overflow-hidden rounded-b-md bg-gradient-to-br from-primary-container/40 via-surface-container-low to-tertiary-container/40">
         <MWindow
@@ -384,11 +511,39 @@ const playlist = [
       title="Snap to edges"
       description="With snap, dragging a window by its title bar to the top edge of the container previews a maximize, and to the left or right edge previews that half, like GNOME; pushed into a top corner, the side wins. Let go to snap; drag it away to get its previous size back. With offscreen, a window can also be parked partly off an edge. Put these two side by side."
       flush
-      :code="`<!-- The container clips what goes off its edges -->
-<div class=&quot;relative h-[420px] overflow-hidden&quot;>
-  <MWindow v-model=&quot;mail&quot; title=&quot;Mail&quot; icon=&quot;mail&quot; snap offscreen />
-  <MWindow v-model=&quot;calendar&quot; title=&quot;Calendar&quot; icon=&quot;calendar_month&quot; snap offscreen />
+      :code="`<div class=&quot;relative h-[420px] w-full overflow-hidden rounded-b-md bg-surface-container-low&quot;>
+  <div class=&quot;pointer-events-none absolute inset-x-0 top-2 flex justify-center&quot;>
+    <span class=&quot;flex items-center gap-1 rounded-full bg-surface-container-high px-3 py-1 text-label-medium text-on-surface-variant&quot;>
+      <MIcon name=&quot;drag_pan&quot; :size=&quot;16&quot; />
+      Drag a title bar to the top or a side
+    </span>
+  </div>
+  <MButton v-if=&quot;!mail || !calendar&quot; variant=&quot;tonal&quot; class=&quot;absolute bottom-4 start-4&quot; @click=&quot;mail = true; calendar = true&quot;>Reopen</MButton>
+  <MWindow v-model=&quot;mail&quot; title=&quot;Mail&quot; icon=&quot;mail&quot; width=&quot;300px&quot; height=&quot;220px&quot; :x=&quot;40&quot; :y=&quot;60&quot; snap offscreen :reset-position=&quot;true&quot;>
+    <div class=&quot;p-2&quot;>
+      <div v-for=&quot;m in ['Design review moved', 'Release notes draft', 'Your boarding pass']&quot; :key=&quot;m&quot; class=&quot;flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-on-surface/5&quot;>
+        <MAvatar :name=&quot;m&quot; :size=&quot;28&quot; />
+        <span class=&quot;truncate text-body-medium text-on-surface&quot;>{{ m }}</span>
+      </div>
+    </div>
+  </MWindow>
+  <MWindow v-model=&quot;calendar&quot; title=&quot;Calendar&quot; icon=&quot;calendar_month&quot; width=&quot;300px&quot; height=&quot;220px&quot; :x=&quot;380&quot; :y=&quot;120&quot; snap offscreen :reset-position=&quot;true&quot;>
+    <div class=&quot;grid grid-cols-7 gap-1 p-3 text-center text-label-medium&quot;>
+      <span v-for=&quot;(d, i) in ['M', 'T', 'W', 'T', 'F', 'S', 'S']&quot; :key=&quot;'h' + i&quot; class=&quot;text-on-surface-variant&quot;>{{ d }}</span>
+      <span
+        v-for=&quot;n in 28&quot;
+        :key=&quot;n&quot;
+        class=&quot;rounded-full py-1&quot;
+        :class=&quot;n === 14 ? 'bg-primary text-on-primary' : 'text-on-surface'&quot;
+      >{{ n }}</span>
+    </div>
+  </MWindow>
 </div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, MButton, MWindow, MAvatar } from '@m3ui-vue/m3ui-vue'
+
+const mail = ref(true)
+const calendar = ref(true)`"
     >
       <div class="relative h-[420px] w-full overflow-hidden rounded-b-md bg-surface-container-low">
         <div class="pointer-events-none absolute inset-x-0 top-2 flex justify-center">
@@ -424,20 +579,58 @@ const playlist = [
       title="Maximize to focus"
       description="Maximize with the button or by double-clicking the title bar: the window fills its container and loses its rounded corners, then restores to where it was. Dragging the title bar of a maximized window also restores it, right under the pointer. The maximize event lets the content adapt, here showing the file list only when there's room."
       flush
-      :code="`<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;Editor — App.vue&quot;
-  icon=&quot;code&quot;
-  @maximize=&quot;maximized = $event&quot;
->
-  <div class=&quot;flex h-full&quot;>
-    <aside v-if=&quot;maximized&quot; class=&quot;w-44 border-e border-outline-variant&quot;>
-      <!-- file list -->
-    </aside>
-    <pre class=&quot;flex-1&quot;>...</pre>
-  </div>
-</MWindow>`"
-      :script="`const maximized = ref(false)`"
+      :code="`<div class=&quot;relative h-[420px] w-full overflow-hidden rounded-b-md bg-surface-container-low&quot;>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; icon=&quot;code&quot; class=&quot;absolute start-4 top-4&quot; @click=&quot;open = true&quot;>Open editor</MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    :title=&quot;\`Editor — \${editorFile}\`&quot;
+    icon=&quot;code&quot;
+    width=&quot;420px&quot;
+    height=&quot;260px&quot;
+    :x=&quot;40&quot;
+    :y=&quot;40&quot;
+    @maximize=&quot;maximized = $event&quot;
+  >
+    <div class=&quot;flex h-full&quot;>
+      <aside v-if=&quot;maximized&quot; class=&quot;w-44 shrink-0 border-e border-outline-variant p-2&quot;>
+        <p class=&quot;px-2 pb-2 text-label-medium text-on-surface-variant&quot;>Files</p>
+        <button
+          v-for=&quot;f in editorFiles&quot;
+          :key=&quot;f&quot;
+          type=&quot;button&quot;
+          class=&quot;flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-start text-body-medium&quot;
+          :class=&quot;f === editorFile ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface hover:bg-on-surface/5'&quot;
+          @click=&quot;editorFile = f&quot;
+        >
+          <MIcon name=&quot;description&quot; :size=&quot;18&quot; />
+          {{ f }}
+        </button>
+      </aside>
+      <div class=&quot;flex min-w-0 flex-1 flex-col&quot;>
+        <pre class=&quot;m-0 flex-1 overflow-auto p-4 font-mono text-body-small text-on-surface&quot;><span class=&quot;text-tertiary&quot;>&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;</span>
+<span class=&quot;text-primary&quot;>import</span> { ref } <span class=&quot;text-primary&quot;>from</span> 'vue'
+
+<span class=&quot;text-primary&quot;>const</span> count = ref(0)
+<span class=&quot;text-tertiary&quot;>&amp;lt;/script&amp;gt;</span>
+
+<span class=&quot;text-tertiary&quot;>&amp;lt;template&amp;gt;</span>
+  &amp;lt;MButton @click=&quot;count++&quot;&amp;gt;Clicked {{ '{' }}{{ '{' }} count {{ '}' }}{{ '}' }}&amp;lt;/MButton&amp;gt;
+<span class=&quot;text-tertiary&quot;>&amp;lt;/template&amp;gt;</span></pre>
+        <div class=&quot;flex items-center gap-2 border-t border-outline-variant px-3 py-1.5 text-label-small text-on-surface-variant&quot;>
+          <MIcon :name=&quot;maximized ? 'close_fullscreen' : 'open_in_full'&quot; :size=&quot;14&quot; />
+          {{ maximized ? 'Maximized: file list shown' : 'Double-click the title bar to maximize' }}
+        </div>
+      </div>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const maximized = ref(false)
+const editorFiles = ['App.vue', 'main.ts', 'router.ts', 'store.ts']
+const editorFile = ref('App.vue')`"
     >
       <div class="relative h-[420px] w-full overflow-hidden rounded-b-md bg-surface-container-low">
         <MButton v-if="!windowEditor" variant="tonal" icon="code" class="absolute start-4 top-4" @click="windowEditor = true">Open editor</MButton>
@@ -490,20 +683,52 @@ const playlist = [
       title="Picture-in-picture"
       description="A small floating video that keeps playing while you read: fixed size, no maximize or minimize, only close. It opens in the bottom-right corner (an out-of-range x/y is clamped to the container); drag it anywhere."
       flush
-      :code="`<MWindow
-  v-model=&quot;pip&quot;
-  title=&quot;Live: Keynote&quot;
-  icon=&quot;live_tv&quot;
-  width=&quot;300px&quot;
-  height=&quot;210px&quot;
-  :x=&quot;9999&quot;
-  :y=&quot;9999&quot;
-  :resizable=&quot;false&quot;
-  :maximizable=&quot;false&quot;
-  :minimizable=&quot;false&quot;
->
-  <video src=&quot;...&quot; autoplay />
-</MWindow>`"
+      :code="`<div class=&quot;relative h-[360px] w-full overflow-hidden rounded-b-md bg-surface-container-low&quot;>
+  <div class=&quot;space-y-3 p-6&quot;>
+    <div class=&quot;h-4 w-1/3 rounded-full bg-on-surface/10&quot; />
+    <div class=&quot;h-3 w-3/4 rounded-full bg-on-surface/8&quot; />
+    <div class=&quot;h-3 w-2/3 rounded-full bg-on-surface/8&quot; />
+    <div class=&quot;h-3 w-1/2 rounded-full bg-on-surface/8&quot; />
+    <MButton v-if=&quot;!pip&quot; variant=&quot;tonal&quot; icon=&quot;picture_in_picture_alt&quot; @click=&quot;pip = true&quot;>Watch in a small window</MButton>
+  </div>
+  <MWindow
+    v-model=&quot;pip&quot;
+    title=&quot;Live: Keynote&quot;
+    icon=&quot;live_tv&quot;
+    width=&quot;300px&quot;
+    height=&quot;210px&quot;
+    :x=&quot;9999&quot;
+    :y=&quot;9999&quot;
+    :resizable=&quot;false&quot;
+    :maximizable=&quot;false&quot;
+    :minimizable=&quot;false&quot;
+  >
+    <template #actions>
+      <span class=&quot;me-1 rounded-full bg-error px-2 py-0.5 text-label-small font-medium text-on-error&quot;>LIVE</span>
+    </template>
+    <div class=&quot;relative flex h-full items-center justify-center bg-gradient-to-br from-inverse-surface to-primary&quot;>
+      <MIcon name=&quot;podium&quot; :size=&quot;56&quot; class=&quot;text-inverse-on-surface/70&quot; />
+      <div class=&quot;absolute inset-x-0 bottom-0 flex items-center gap-2 bg-scrim/40 px-2 py-1&quot;>
+        <button
+          type=&quot;button&quot;
+          class=&quot;flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-inverse-on-surface hover:bg-inverse-on-surface/10&quot;
+          :aria-label=&quot;pipPlaying ? 'Pause' : 'Play'&quot;
+          @click=&quot;pipPlaying = !pipPlaying&quot;
+        >
+          <MIcon :name=&quot;pipPlaying ? 'pause' : 'play_arrow'&quot; :size=&quot;20&quot; />
+        </button>
+        <MProgressBar :value=&quot;62&quot; class=&quot;flex-1&quot; />
+        <span class=&quot;text-label-small text-inverse-on-surface&quot;>42:10</span>
+      </div>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MWindow, MIcon, MProgressBar } from '@m3ui-vue/m3ui-vue'
+
+// Picture-in-picture
+const pip = ref(false)
+const pipPlaying = ref(true)`"
     >
       <div class="relative h-[360px] w-full overflow-hidden rounded-b-md bg-surface-container-low">
         <div class="space-y-3 p-6">
@@ -551,56 +776,80 @@ const playlist = [
       title="Chat App"
       description="A more elaborate example showing a functional chat window with messages, input, and status indicators."
       flush
-      :code="`<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;Chat — Alex&quot;
-  icon=&quot;chat&quot;
-  width=&quot;380px&quot;
-  height=&quot;420px&quot;
-  :reset-position=&quot;true&quot;
->
-  <template #actions>
-    <MBadge :dot=&quot;true&quot; color=&quot;success&quot;>
-      <MAvatar name=&quot;Alex&quot; :size=&quot;24&quot; />
-    </MBadge>
-  </template>
-  <div class=&quot;flex h-full flex-col&quot;>
-    <div class=&quot;flex-1 space-y-2 overflow-y-auto p-3&quot;>
-      <MChatBubble
-        v-for=&quot;msg in messages&quot;
-        :text=&quot;msg.text&quot;
-        :time=&quot;msg.time&quot;
-        :side=&quot;msg.from === 'me' ? 'right' : 'left'&quot;
-        :sender=&quot;msg.from !== 'me' ? 'Alex' : undefined&quot;
-        :status=&quot;msg.from === 'me' ? 'read' : undefined&quot;
-      />
-    </div>
-    <div class=&quot;flex items-center gap-2 border-t border-outline-variant p-2&quot;>
-      <input
-        v-model=&quot;input&quot;
-        placeholder=&quot;Type a message...&quot;
-        class=&quot;flex-1 rounded-full bg-surface-container-high px-4 py-2 text-body-medium outline-none&quot;
-        @keydown.enter=&quot;send&quot;
-      />
-      <button
-        class=&quot;flex h-9 w-9 items-center justify-center rounded-full bg-primary text-on-primary&quot;
-        @click=&quot;send&quot;
-      >
-        <MIcon name=&quot;send&quot; :size=&quot;18&quot; />
-      </button>
+      :code="`<div class=&quot;relative h-[500px] w-full overflow-hidden rounded-b-md bg-surface-container-low&quot;>
+  <div class=&quot;absolute inset-0 flex items-center justify-center&quot;>
+    <div class=&quot;text-center text-on-surface-variant&quot;>
+      <MIcon name=&quot;desktop_windows&quot; :size=&quot;48&quot; class=&quot;mb-2 opacity-20&quot; />
+      <p class=&quot;text-body-medium opacity-40&quot;>Desktop workspace</p>
     </div>
   </div>
-</MWindow>`"
-      :script="`const open = ref(false)
-const input = ref('')
-const messages = ref([
-  { from: 'them', text: 'Hey! How\\'s the project going?', time: '10:32' },
-  { from: 'me', text: 'Almost done, just finishing the UI.', time: '10:33' },
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4 z-10&quot; @click=&quot;open = true&quot;>
+    <MBadge :count=&quot;1&quot; color=&quot;error&quot;>
+      <MIcon name=&quot;chat&quot; :size=&quot;18&quot; />
+    </MBadge>
+    <span class=&quot;ms-2&quot;>Open Chat</span>
+  </MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;Chat — Alex&quot;
+    icon=&quot;chat&quot;
+    width=&quot;380px&quot;
+    height=&quot;420px&quot;
+    :x=&quot;40&quot;
+    :y=&quot;20&quot;
+    :reset-position=&quot;true&quot;
+  >
+    <template #actions>
+      <MBadge :dot=&quot;true&quot; color=&quot;success&quot;>
+        <MAvatar name=&quot;Alex&quot; :size=&quot;24&quot; />
+      </MBadge>
+    </template>
+    <div class=&quot;flex h-full flex-col&quot;>
+      <div class=&quot;flex-1 space-y-2 overflow-y-auto p-3&quot;>
+        <MChatBubble
+          v-for=&quot;(msg, i) in chatMessages&quot;
+          :key=&quot;i&quot;
+          :text=&quot;msg.text&quot;
+          :time=&quot;msg.time&quot;
+          :side=&quot;msg.from === 'me' ? 'right' : 'left'&quot;
+          :sender=&quot;msg.from !== 'me' ? msg.name : undefined&quot;
+          :status=&quot;msg.from === 'me' ? 'read' : undefined&quot;
+          :max-width=&quot;'70%'&quot;
+        />
+      </div>
+      <div class=&quot;flex items-center gap-2 border-t border-outline-variant p-2&quot;>
+        <input
+          v-model=&quot;chatInput&quot;
+          type=&quot;text&quot;
+          placeholder=&quot;Type a message...&quot;
+          class=&quot;flex-1 rounded-full bg-surface-container-high px-4 py-2 text-body-medium text-on-surface outline-none placeholder:text-on-surface-variant&quot;
+          @keydown.enter=&quot;sendChat&quot;
+        />
+        <button
+          class=&quot;flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-on-primary transition-colors hover:bg-primary/90&quot;
+          @click=&quot;sendChat&quot;
+        >
+          <MIcon name=&quot;send&quot; :size=&quot;18&quot; />
+        </button>
+      </div>
+    </div>
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, MButton, MBadge, MWindow, MAvatar, MChatBubble } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const chatMessages = ref([
+  { from: 'them', name: 'Alex', text: 'Hey! How\\'s the project going?', time: '10:32' },
+  { from: 'me', name: 'You', text: 'Almost done, just finishing the UI components.', time: '10:33' },
+  { from: 'them', name: 'Alex', text: 'Nice! Can you show me a preview?', time: '10:34' },
 ])
-function send() {
-  if (!input.value.trim()) return
-  messages.value.push({ from: 'me', text: input.value, time: '...' })
-  input.value = ''
+const chatInput = ref('')
+function sendChat() {
+  if (!chatInput.value.trim()) return
+  const now = new Date()
+  chatMessages.value.push({ from: 'me', name: 'You', text: chatInput.value, time: \`\${now.getHours()}:\${String(now.getMinutes()).padStart(2, '0')}\` })
+  chatInput.value = ''
 }`"
     >
       <div class="relative h-[500px] w-full overflow-hidden rounded-b-md bg-surface-container-low">
@@ -668,63 +917,110 @@ function send() {
       title="Music Player"
       description="A floating music player with album art, playlist, playback controls, and a progress bar — all inside a draggable, resizable window."
       flush
-      :code="`<MWindow
-  v-model=&quot;open&quot;
-  title=&quot;Now Playing&quot;
-  icon=&quot;headphones&quot;
-  width=&quot;360px&quot;
-  height=&quot;440px&quot;
-  :reset-position=&quot;true&quot;
->
-  <div class=&quot;flex h-full flex-col&quot;>
-    &lt;!-- Album art + controls --&gt;
-    <div class=&quot;relative bg-gradient-to-br from-primary/20 via-tertiary/10 to-secondary/20 px-5 py-4&quot;>
-      <div class=&quot;flex items-center gap-4&quot;>
-        <div class=&quot;flex h-16 w-16 items-center justify-center rounded-xl bg-primary/15&quot;>
-          <MIcon name=&quot;music_note&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
+      :code="`<div class=&quot;relative h-[520px] w-full overflow-hidden rounded-b-md bg-surface-container-low&quot;>
+  <div class=&quot;absolute inset-0 flex items-center justify-center&quot;>
+    <div class=&quot;text-center text-on-surface-variant&quot;>
+      <MIcon name=&quot;desktop_windows&quot; :size=&quot;48&quot; class=&quot;mb-2 opacity-20&quot; />
+      <p class=&quot;text-body-medium opacity-40&quot;>Desktop workspace</p>
+    </div>
+  </div>
+  <MButton v-if=&quot;!open&quot; variant=&quot;tonal&quot; class=&quot;absolute start-4 top-4 z-10&quot; @click=&quot;open = true&quot;>
+    <MIcon name=&quot;headphones&quot; :size=&quot;18&quot; />
+    <span class=&quot;ms-2&quot;>Open Player</span>
+  </MButton>
+  <MWindow
+    v-model=&quot;open&quot;
+    title=&quot;Now Playing&quot;
+    icon=&quot;headphones&quot;
+    width=&quot;360px&quot;
+    height=&quot;440px&quot;
+    :x=&quot;30&quot;
+    :y=&quot;20&quot;
+    :reset-position=&quot;true&quot;
+  >
+    <div class=&quot;flex h-full flex-col&quot;>
+      <!-- Album art + info -->
+      <div class=&quot;relative bg-gradient-to-br from-primary/20 via-tertiary/10 to-secondary/20 px-5 py-4&quot;>
+        <div class=&quot;flex items-center gap-4&quot;>
+          <div class=&quot;flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-primary/15 shadow-elevation-1&quot;>
+            <MIcon name=&quot;music_note&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
+          </div>
+          <div class=&quot;min-w-0 flex-1&quot;>
+            <p class=&quot;truncate text-title-medium font-medium text-on-surface&quot;>Midnight City</p>
+            <p class=&quot;text-body-small text-on-surface-variant&quot;>M83 — Hurry Up, We're Dreaming</p>
+            <div class=&quot;mt-1.5 flex items-center gap-2&quot;>
+              <span class=&quot;text-label-small text-on-surface-variant&quot;>1:24</span>
+              <MProgressBar :value=&quot;playerProgress&quot; class=&quot;flex-1&quot; />
+              <span class=&quot;text-label-small text-on-surface-variant&quot;>4:03</span>
+            </div>
+          </div>
         </div>
-        <div class=&quot;min-w-0 flex-1&quot;>
-          <p class=&quot;text-title-medium font-medium&quot;>Midnight City</p>
-          <p class=&quot;text-body-small text-on-surface-variant&quot;>M83</p>
-          <div class=&quot;mt-1.5 flex items-center gap-2&quot;>
-            <span class=&quot;text-label-small&quot;>1:24</span>
-            <MProgressBar :value=&quot;35&quot; class=&quot;flex-1&quot; />
-            <span class=&quot;text-label-small&quot;>4:03</span>
+        <!-- Controls -->
+        <div class=&quot;mt-3 flex items-center justify-center gap-1&quot;>
+          <button class=&quot;flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8&quot;>
+            <MIcon name=&quot;shuffle&quot; :size=&quot;20&quot; />
+          </button>
+          <button class=&quot;flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8&quot;>
+            <MIcon name=&quot;skip_previous&quot; :size=&quot;24&quot; />
+          </button>
+          <button
+            class=&quot;flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-elevation-1 transition-colors hover:bg-primary/90&quot;
+            @click=&quot;playerPlaying = !playerPlaying&quot;
+          >
+            <MIcon :name=&quot;playerPlaying ? 'pause' : 'play_arrow'&quot; :size=&quot;28&quot; />
+          </button>
+          <button class=&quot;flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8&quot;>
+            <MIcon name=&quot;skip_next&quot; :size=&quot;24&quot; />
+          </button>
+          <button class=&quot;flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8&quot;>
+            <MIcon name=&quot;repeat&quot; :size=&quot;20&quot; />
+          </button>
+        </div>
+      </div>
+
+      <MDivider />
+
+      <!-- Playlist -->
+      <div class=&quot;flex-1 overflow-y-auto&quot;>
+        <div class=&quot;px-2 py-1&quot;>
+          <p class=&quot;px-3 py-2 text-label-medium font-medium text-on-surface-variant&quot;>Up Next</p>
+          <div
+            v-for=&quot;(track, i) in playlist&quot;
+            :key=&quot;i&quot;
+            class=&quot;flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-on-surface/5&quot;
+            :class=&quot;track.active ? 'bg-primary/8' : ''&quot;
+          >
+            <div
+              class=&quot;flex h-8 w-8 shrink-0 items-center justify-center rounded-full&quot;
+              :class=&quot;track.active ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant'&quot;
+            >
+              <MIcon :name=&quot;track.active ? 'equalizer' : 'music_note'&quot; :size=&quot;16&quot; />
+            </div>
+            <div class=&quot;min-w-0 flex-1&quot;>
+              <p class=&quot;truncate text-body-medium&quot; :class=&quot;track.active ? 'font-medium text-primary' : 'text-on-surface'&quot;>{{ track.title }}</p>
+              <p class=&quot;text-label-small text-on-surface-variant&quot;>{{ track.artist }}</p>
+            </div>
+            <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ track.duration }}</span>
           </div>
         </div>
       </div>
-      <div class=&quot;mt-3 flex items-center justify-center gap-1&quot;>
-        <MIconButton icon=&quot;shuffle&quot; />
-        <MIconButton icon=&quot;skip_previous&quot; />
-        <button class=&quot;h-12 w-12 rounded-full bg-primary text-on-primary&quot; @click=&quot;playing = !playing&quot;>
-          <MIcon :name=&quot;playing ? 'pause' : 'play_arrow'&quot; :size=&quot;28&quot; />
-        </button>
-        <MIconButton icon=&quot;skip_next&quot; />
-        <MIconButton icon=&quot;repeat&quot; />
+
+      <!-- Volume -->
+      <div class=&quot;flex items-center gap-2 border-t border-outline-variant px-4 py-2&quot;>
+        <MIcon name=&quot;volume_down&quot; :size=&quot;18&quot; class=&quot;text-on-surface-variant&quot; />
+        <MProgressBar :value=&quot;playerVolume&quot; class=&quot;flex-1&quot; />
+        <MIcon name=&quot;volume_up&quot; :size=&quot;18&quot; class=&quot;text-on-surface-variant&quot; />
       </div>
     </div>
-    <MDivider />
-    &lt;!-- Playlist --&gt;
-    <div class=&quot;flex-1 overflow-y-auto px-2 py-1&quot;>
-      <div v-for=&quot;track in playlist&quot; class=&quot;flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-on-surface/5&quot;>
-        <MIcon :name=&quot;track.active ? 'equalizer' : 'music_note'&quot; :size=&quot;16&quot; />
-        <div class=&quot;flex-1&quot;>
-          <p class=&quot;text-body-medium&quot;>{{ track.title }}</p>
-          <p class=&quot;text-label-small text-on-surface-variant&quot;>{{ track.artist }}</p>
-        </div>
-        <span class=&quot;text-label-small&quot;>{{ track.duration }}</span>
-      </div>
-    </div>
-    &lt;!-- Volume --&gt;
-    <div class=&quot;flex items-center gap-2 border-t border-outline-variant px-4 py-2&quot;>
-      <MIcon name=&quot;volume_down&quot; :size=&quot;18&quot; />
-      <MProgressBar :value=&quot;75&quot; class=&quot;flex-1&quot; />
-      <MIcon name=&quot;volume_up&quot; :size=&quot;18&quot; />
-    </div>
-  </div>
-</MWindow>`"
-      :script="`const open = ref(false)
-const playing = ref(false)
+  </MWindow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, MButton, MWindow, MProgressBar, MDivider } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const playerPlaying = ref(false)
+const playerProgress = ref(35)
+const playerVolume = ref(75)
 const playlist = [
   { title: 'Midnight City', artist: 'M83', duration: '4:03', active: true },
   { title: 'Digital Love', artist: 'Daft Punk', duration: '4:58', active: false },

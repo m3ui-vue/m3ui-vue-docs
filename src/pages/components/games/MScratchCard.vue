@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const card = ref<InstanceType<typeof MScratchCard>>()
 const progress = ref(0)
@@ -43,14 +44,32 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MScratchCard</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A scratch-off cover over any content. Scratch with a finger or the mouse; past <code>threshold</code> the rest
-      fades away and <code>revealed</code> fires. Size it with a class. Keyboard and screen-reader users get a Reveal
-      button instead (Tab to it), and the content stays hidden from them until then.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MScratchCard</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A scratch-off cover over any content. Scratch with a finger or the mouse; past <code>threshold</code> the rest
+        fades away and <code>revealed</code> fires. Size it with a class. Keyboard and screen-reader users get a Reveal
+        button instead (Tab to it), and the content stays hidden from them until then.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Coupon" description="Scratch the card; confetti when it's revealed." :code="code">
+    <ComponentDemo title="Coupon" description="Scratch the card; confetti when it's revealed." :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MScratchCard ref=&quot;card&quot; class=&quot;h-44 w-72&quot; cover-color=&quot;secondary&quot; @progress=&quot;progress = $event&quot; @revealed=&quot;fire()&quot;>
+    <div class=&quot;flex h-full flex-col items-center justify-center gap-1 bg-tertiary-container text-on-tertiary-container&quot;>
+      <MIcon name=&quot;redeem&quot; :size=&quot;32&quot; />
+      <span class=&quot;text-display-small font-medium&quot;>20% OFF</span>
+      <code class=&quot;text-label-large&quot;>SPRING-20</code>
+    </div>
+  </MScratchCard>
+  <span class=&quot;text-body-small text-on-surface-variant&quot;>{{ Math.round(progress * 100) }}% scratched</span>
+  <MButton variant=&quot;tonal&quot; icon=&quot;refresh&quot; @click=&quot;card?.reset(); progress = 0&quot;>New card</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScratchCard, MButton, MIcon, useConfetti } from '@m3ui-vue/m3ui-vue'
+
+const card = ref<InstanceType<typeof MScratchCard>>()
+const progress = ref(0)
+const { fire } = useConfetti()`">
       <div class="flex w-full flex-col items-center gap-3">
         <MScratchCard ref="card" class="h-44 w-72" cover-color="secondary" @progress="progress = $event" @revealed="fire()">
           <div class="flex h-full flex-col items-center justify-center gap-1 bg-tertiary-container text-on-tertiary-container">

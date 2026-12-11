@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const centerProps: PropDef[] = [
   { name: 'inline', type: 'boolean', default: 'false', description: 'Use inline-flex instead of flex' },
@@ -12,19 +13,22 @@ const centerProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCenter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Centers its children both horizontally and vertically.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCenter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Centers its children both horizontally and vertically.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Center Content"
       description="Centers its children both horizontally and vertically."
       :code="`<template>
-  <MCenter class=&quot;h-40&quot;>
+  <MCenter class=&quot;h-40 rounded-xl border border-outline-variant&quot;>
     <MSpinner />
   </MCenter>
 </template>`"
+      :script="`import { MCenter, MSpinner } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MCenter class="h-40 rounded-xl border border-outline-variant">

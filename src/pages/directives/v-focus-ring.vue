@@ -8,6 +8,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tiles = [
   { icon: 'photo_library', label: 'Photos' },
@@ -49,31 +50,42 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-focus-ring</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The Material 3 focus indicator on any element of your own: a 3dp ring in the secondary color, 2dp outside
-      the element and following its corners. It shows on keyboard focus only, never on a click or a tap, and wins
-      over an <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">outline-none</code> class
-      on the same element.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-focus-ring</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The Material 3 focus indicator on any element of your own: a 3dp ring in the secondary color, 2dp outside
+        the element and following its corners. It shows on keyboard focus only, never on a click or a tap, and wins
+        over an <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">outline-none</code> class
+        on the same element.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Press Tab to move through the tiles; clicking them shows no ring."
-      :code="`<div
-  v-for=&quot;tile in tiles&quot;
-  :key=&quot;tile.label&quot;
-  v-focus-ring
-  v-state-layer
-  tabindex=&quot;0&quot;
-  class=&quot;rounded-2xl bg-surface-container p-4 outline-none&quot;
->
-  <MIcon :name=&quot;tile.icon&quot; />
-  {{ tile.label }}
+      :code="`<div class=&quot;grid w-full grid-cols-2 gap-3 sm:grid-cols-4&quot;>
+  <div
+    v-for=&quot;tile in tiles&quot;
+    :key=&quot;tile.label&quot;
+    v-focus-ring
+    v-state-layer
+    tabindex=&quot;0&quot;
+    class=&quot;flex cursor-pointer select-none flex-col items-center gap-2 rounded-2xl bg-surface-container p-4 text-label-large outline-none&quot;
+  >
+    <MIcon :name=&quot;tile.icon&quot; class=&quot;text-primary&quot; />
+    {{ tile.label }}
+  </div>
 </div>`"
-      :script="`// With createM3UI() installed, v-focus-ring is already registered.
-// Without the plugin, import it: a vFocusRing variable becomes v-focus-ring in the template.
-import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
+      :script="`// With createM3UI() installed, v-focus-ring and v-state-layer are already registered.
+// Without the plugin, import them: a vFocusRing variable becomes v-focus-ring in the template.
+import { MIcon, vFocusRing, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+const tiles = [
+  { icon: 'photo_library', label: 'Photos' },
+  { icon: 'music_note', label: 'Music' },
+  { icon: 'movie', label: 'Videos' },
+  { icon: 'description', label: 'Documents' },
+]`"
     >
       <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         <div
@@ -93,8 +105,25 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Color"
       description="Pass a CSS color or a theme token."
-      :code="`<button v-focus-ring=&quot;'var(--color-tertiary)'&quot;>Tertiary</button>
-<button v-focus-ring=&quot;{ color: '#e91e63' }&quot;>Pink</button>`"
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <button
+    v-for=&quot;s in swatches&quot;
+    :key=&quot;s.label&quot;
+    v-focus-ring=&quot;s.value&quot;
+    type=&quot;button&quot;
+    class=&quot;rounded-full border border-outline-variant px-4 py-2 text-label-large outline-none&quot;
+  >
+    {{ s.label }}
+  </button>
+</div>`"
+      :script="`import { vFocusRing } from '@m3ui-vue/m3ui-vue'
+
+const swatches = [
+  { label: 'Secondary (default)', value: undefined },
+  { label: 'Primary', value: 'var(--color-primary)' },
+  { label: 'Tertiary', value: 'var(--color-tertiary)' },
+  { label: 'Pink', value: '#e91e63' },
+]`"
     >
       <div class="flex flex-wrap gap-3">
         <button
@@ -112,13 +141,33 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Inset and within"
       description="In a list that clips its rows (overflow-hidden), inset draws the ring inside each row so it isn't cut. With within, the card shows the ring while its link or field has keyboard focus."
-      :code="`<ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
-  <li v-for=&quot;…&quot; v-focus-ring=&quot;{ inset: true }&quot; tabindex=&quot;0&quot;>…</li>
-</ul>
-
-<div v-focus-ring=&quot;{ within: true }&quot; class=&quot;rounded-xl&quot;>
-  <a href=&quot;#&quot; class=&quot;outline-none&quot;>Read more</a>
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
+    <li
+      v-for=&quot;tile in tiles.slice(0, 3)&quot;
+      :key=&quot;tile.label&quot;
+      v-focus-ring=&quot;{ inset: true }&quot;
+      v-state-layer
+      tabindex=&quot;0&quot;
+      class=&quot;flex cursor-pointer select-none items-center gap-4 px-4 py-3 outline-none&quot;
+    >
+      <MIcon :name=&quot;tile.icon&quot; class=&quot;text-on-surface-variant&quot; />
+      <span class=&quot;text-body-large&quot;>{{ tile.label }}</span>
+    </li>
+  </ul>
+  <div v-focus-ring=&quot;{ within: true }&quot; class=&quot;flex flex-col gap-2 rounded-xl border border-outline-variant p-4&quot;>
+    <p class=&quot;text-title-medium&quot;>Storage almost full</p>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>You've used 92% of your space.</p>
+    <a href=&quot;#&quot; class=&quot;self-start text-label-large text-primary outline-none&quot; @click.prevent>Manage storage</a>
+  </div>
 </div>`"
+      :script="`import { MIcon, vFocusRing, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+const tiles = [
+  { icon: 'photo_library', label: 'Photos' },
+  { icon: 'music_note', label: 'Music' },
+  { icon: 'movie', label: 'Videos' },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <ul class="overflow-hidden rounded-xl bg-surface-container">
@@ -146,16 +195,29 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
       id="inset-focus-ring"
       title="Inset focus ring (Compose)"
       description="createM3UI({ focusRing: 'inset' }) switches the whole app to Compose's inset focus ring (RippleDefaults.InsetFocusRingThemeConfiguration): a 2dp secondary stroke at the edge over a 3dp onSecondary one, drawn inside the element and following its shape, growing in with the FastSpatial spring, in place of the focus state layer. v-focus-ring and every component follow it. data-m3-focus=&quot;inset&quot; on any element does the same for what's inside it, as here: press Tab through the row."
-      :code="`// main.ts: the whole app
-app.use(createM3UI({ focusRing: 'inset' }))
-
-<!-- or only part of the page -->
-<div data-m3-focus=&quot;inset&quot;>
-  <div v-focus-ring tabindex=&quot;0&quot; class=&quot;rounded-2xl bg-surface-container p-4&quot;>Photos</div>
+      :code="`<div data-m3-focus=&quot;inset&quot; class=&quot;flex w-full flex-wrap items-center gap-4&quot;>
+  <div
+    v-focus-ring
+    v-state-layer
+    tabindex=&quot;0&quot;
+    class=&quot;flex cursor-pointer select-none flex-col items-center gap-2 rounded-2xl bg-surface-container p-4 text-label-large outline-none&quot;
+  >
+    <MIcon name=&quot;photo_library&quot; class=&quot;text-primary&quot; />
+    Photos
+  </div>
   <MButton>Save</MButton>
+  <MButton variant=&quot;outlined&quot;>Cancel</MButton>
   <MCheckbox v-model=&quot;checked&quot; label=&quot;Checkbox&quot; />
   <MSwitch v-model=&quot;on&quot; />
 </div>`"
+      :script="`// main.ts: the inset ring for the whole app
+//   app.use(createM3UI({ focusRing: 'inset' }))
+// or only part of the page, with data-m3-focus=&quot;inset&quot; as in the template
+import { ref } from 'vue'
+import { MButton, MCheckbox, MIcon, MSwitch, vFocusRing, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+const checked = ref(true)
+const on = ref(false)`"
     >
       <div data-m3-focus="inset" class="flex w-full flex-wrap items-center gap-4">
         <div

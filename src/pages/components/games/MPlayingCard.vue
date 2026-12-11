@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const suits: CardSuit[] = ['spades', 'hearts', 'diamonds', 'clubs']
 const ranks: CardRank[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
@@ -39,35 +40,6 @@ function toggle(id: number) {
 
 const flipped = ref(true)
 
-const allCode = `<MPlayingCard v-for="r in ranks" :key="r" :rank="r" suit="hearts" :width="72" />
-<MPlayingCard rank="joker" :width="72" />`
-
-const handCode = `<script setup lang="ts">
-const hand = ref([{ id: 1, rank: 'Q', suit: 'hearts', down: true }, /* … */])
-const picked = ref(new Set<number>())
-<\/script>
-
-<template>
-  <TransitionGroup name="deal" tag="div" class="flex gap-2">
-    <MPlayingCard
-      v-for="c in hand"
-      :key="c.id"
-      :rank="c.rank"
-      :suit="c.suit"
-      :face-down="c.down"
-      :selected="picked.has(c.id)"
-      @click="toggle(c.id)"
-    />
-  </TransitionGroup>
-</template>`
-
-const backCode = `<MPlayingCard rank="K" suit="spades" :face-down="flipped" back-color="tertiary" @click="flipped = !flipped" />
-<MPlayingCard rank="K" suit="spades" :face-down="flipped" @click="flipped = !flipped">
-  <template #back>
-    <div class="flex h-full items-center justify-center bg-inverse-surface text-inverse-on-surface">ACME</div>
-  </template>
-</MPlayingCard>`
-
 const props: PropDef[] = [
   { name: 'rank', type: "'A' | '2' … '10' | 'J' | 'Q' | 'K' | 'joker'", description: 'The rank' },
   { name: 'suit', type: "'spades' | 'hearts' | 'diamonds' | 'clubs'", default: "'spades'", description: 'Ignored for the joker' },
@@ -84,22 +56,75 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPlayingCard</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A French-suited playing card: corner indices, pips laid out as on a real deck, a big suit on the ace, a framed
-      letter on the court cards and a joker. <code>faceDown</code> turns it over with a 3D flip, the back is a pattern
-      in a role color or anything through <code>#back</code>, and <code>selected</code> lifts it for picking cards
-      from a hand. Screen readers hear “Queen of hearts” (“Reina de corazones”, “Herz-Dame”…).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPlayingCard</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A French-suited playing card: corner indices, pips laid out as on a real deck, a big suit on the ace, a framed
+        letter on the court cards and a joker. <code>faceDown</code> turns it over with a 3D flip, the back is a pattern
+        in a role color or anything through <code>#back</code>, and <code>selected</code> lifts it for picking cards
+        from a hand. Screen readers hear “Queen of hearts” (“Reina de corazones”, “Herz-Dame”…).
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="The Whole Suit" description="Pip layouts for 2–10, the ace, the court cards and the joker." :code="allCode">
+    <ComponentDemo title="The Whole Suit" description="Pip layouts for 2–10, the ace, the court cards and the joker." :code="`<div class=&quot;flex w-full flex-wrap justify-center gap-2&quot;>
+  <MPlayingCard v-for=&quot;r in ranks&quot; :key=&quot;r&quot; :rank=&quot;r&quot; suit=&quot;hearts&quot; :width=&quot;72&quot; />
+  <MPlayingCard rank=&quot;joker&quot; :width=&quot;72&quot; />
+</div>`"
+      :script="`import { MPlayingCard } from '@m3ui-vue/m3ui-vue'
+
+const ranks: CardRank[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']`">
       <div class="flex w-full flex-wrap justify-center gap-2">
         <MPlayingCard v-for="r in ranks" :key="r" :rank="r" suit="hearts" :width="72" />
         <MPlayingCard rank="joker" :width="72" />
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="A Hand" description="Dealt face down, turned up one by one; tap cards to pick the ones to keep." :code="handCode">
+    <ComponentDemo title="A Hand" description="Dealt face down, turned up one by one; tap cards to pick the ones to keep." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <div class=&quot;flex flex-wrap justify-center gap-2 pt-3&quot;>
+    <MPlayingCard
+      v-for=&quot;c in hand&quot;
+      :key=&quot;c.id&quot;
+      :rank=&quot;c.rank&quot;
+      :suit=&quot;c.suit&quot;
+      :face-down=&quot;c.down&quot;
+      :selected=&quot;picked.has(c.id)&quot;
+      @click=&quot;toggle(c.id)&quot;
+    />
+  </div>
+  <MButton icon=&quot;style&quot; @click=&quot;deal&quot;>Deal again</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPlayingCard, MButton } from '@m3ui-vue/m3ui-vue'
+import type { CardRank, CardSuit } from '@m3ui-vue/m3ui-vue'
+
+const suits: CardSuit[] = ['spades', 'hearts', 'diamonds', 'clubs']
+const ranks: CardRank[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
+interface Card { id: number; rank: CardRank; suit: CardSuit; down: boolean }
+let next = 0
+const shuffled = () => {
+  const deck = suits.flatMap((suit) => ranks.map((rank) => ({ rank, suit })))
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[deck[i], deck[j]] = [deck[j]!, deck[i]!]
+  }
+  return deck
+}
+let deck = shuffled()
+const hand = ref<Card[]>([])
+const picked = ref(new Set<number>())
+function deal() {
+  if (deck.length < 5) deck = shuffled()
+  picked.value = new Set()
+  hand.value = deck.splice(0, 5).map((c) => ({ ...c, id: next++, down: true }))
+  hand.value.forEach((c, i) => setTimeout(() => (c.down = false), 250 + i * 120))
+}
+deal()
+function toggle(id: number) {
+  const s = new Set(picked.value)
+  if (s.has(id)) s.delete(id)
+  else s.add(id)
+  picked.value = s
+}`">
       <div class="flex w-full flex-col items-center gap-4">
         <div class="flex flex-wrap justify-center gap-2 pt-3">
           <MPlayingCard
@@ -116,7 +141,18 @@ const props: PropDef[] = [
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="Backs" description="Tap to flip. A role color, or your own design through #back." :code="backCode">
+    <ComponentDemo title="Backs" description="Tap to flip. A role color, or your own design through #back." :code="`<div class=&quot;flex w-full justify-center gap-4&quot;>
+  <MPlayingCard rank=&quot;K&quot; suit=&quot;spades&quot; :face-down=&quot;flipped&quot; back-color=&quot;tertiary&quot; @click=&quot;flipped = !flipped&quot; />
+  <MPlayingCard rank=&quot;K&quot; suit=&quot;spades&quot; :face-down=&quot;flipped&quot; @click=&quot;flipped = !flipped&quot;>
+    <template #back>
+      <div class=&quot;flex h-full items-center justify-center bg-inverse-surface text-title-large font-semibold tracking-widest text-inverse-on-surface&quot;>ACME</div>
+    </template>
+  </MPlayingCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPlayingCard } from '@m3ui-vue/m3ui-vue'
+
+const flipped = ref(true)`">
       <div class="flex w-full justify-center gap-4">
         <MPlayingCard rank="K" suit="spades" :face-down="flipped" back-color="tertiary" @click="flipped = !flipped" />
         <MPlayingCard rank="K" suit="spades" :face-down="flipped" @click="flipped = !flipped">

@@ -11,6 +11,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import { tracks } from '@/components/demos/mediaSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A queue with shuffle and repeat
 function useQueue() {
@@ -89,14 +90,16 @@ const audioSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAudioPlayer</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      An audio player in two sizes: <code>mini</code>, a port of Media3's MiniController (artwork, title, previous,
-      play and next on an elevated card with a thin progress line), and <code>standard</code>, a full player with
-      the seek bar, shuffle, repeat, speed and volume. It plays a file in a hidden audio element and takes the lock
-      screen's media controls while it plays; the queue stays yours. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAudioPlayer</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        An audio player in two sizes: <code>mini</code>, a port of Media3's MiniController (artwork, title, previous,
+        play and next on an elevated card with a thin progress line), and <code>standard</code>, a full player with
+        the seek bar, shuffle, repeat, speed and volume. It plays a file in a hidden audio element and takes the lock
+        screen's media controls while it plays; the queue stays yours. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-small text-on-surface-variant">
       Music by Kevin MacLeod (incompetech.com), CC BY 3.0, played from Wikimedia Commons.
     </p>
@@ -105,26 +108,64 @@ const audioSlots: SlotDef[] = [
       title="Standard"
       description="A queue of your own: shuffle and repeat show once bound; previous and next stay in place, disabled when there's none. The #actions slot here holds a like button."
       :code="`<MAudioPlayer
-  v-model:playing=&quot;playing&quot;
-  v-model:shuffle=&quot;shuffle&quot;
-  v-model:repeat=&quot;repeat&quot;
-  :src=&quot;track.src&quot;
-  :title=&quot;track.title&quot;
-  :artist=&quot;track.artist&quot;
-  :artwork=&quot;track.artwork&quot;
-  :has-previous=&quot;pos > 0&quot;
-  :has-next=&quot;hasNext&quot;
+  v-model:playing=&quot;full.playing.value&quot;
+  :shuffle=&quot;full.shuffle.value&quot;
+  v-model:repeat=&quot;full.repeat.value&quot;
+  :src=&quot;full.track.value.src&quot;
+  :title=&quot;full.track.value.title&quot;
+  :artist=&quot;full.track.value.artist&quot;
+  :artwork=&quot;full.track.value.artwork&quot;
+  :has-previous=&quot;full.pos.value > 0&quot;
+  :has-next=&quot;full.hasNext.value&quot;
   :speeds=&quot;[0.75, 1, 1.25, 1.5]&quot;
   seek-bar=&quot;wavy&quot;
-  @previous=&quot;previous&quot;
-  @next=&quot;next&quot;
-  @ended=&quot;onEnded&quot;
+  class=&quot;mx-auto w-full max-w-md&quot;
+  @update:shuffle=&quot;full.setShuffle&quot;
+  @previous=&quot;full.previous&quot;
+  @next=&quot;full.next&quot;
+  @ended=&quot;full.onEnded&quot;
 >
   <template #actions>
-    <MIconButton icon=&quot;favorite&quot; label=&quot;Like&quot; :checked=&quot;liked&quot; @update:checked=&quot;liked = $event&quot; />
+    <MIconButton icon=&quot;favorite&quot; label=&quot;Like&quot; :checked=&quot;liked.has(full.track.value.title)&quot; @update:checked=&quot;toggleLike(full.track.value.title)&quot; />
   </template>
 </MAudioPlayer>`"
-      :script="`import { MAudioPlayer } from '@m3ui-vue/m3ui-vue/media'`"
+      :script="`import { computed, ref } from 'vue'
+import { MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MAudioPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { tracks } from './mediaSamples'
+
+// A queue with shuffle and repeat
+function useQueue() {
+  const order = ref(tracks.map((_, i) => i))
+  const pos = ref(0)
+  const shuffle = ref(false)
+  const repeat = ref<'off' | 'all' | 'one'>('off')
+  const playing = ref(false)
+  const track = computed(() => tracks[order.value[pos.value]!]!)
+  const hasNext = computed(() => repeat.value === 'all' || pos.value < order.value.length - 1)
+  function next() {
+    pos.value = (pos.value + 1) % order.value.length
+  }
+  function previous() {
+    pos.value = Math.max(0, pos.value - 1)
+  }
+  function onEnded() {
+    if (hasNext.value) next()
+  }
+  function setShuffle(on: boolean) {
+    const current = order.value[pos.value]!
+    const rest = tracks.map((_, i) => i).filter((i) => i !== current)
+    if (on) rest.sort(() => Math.random() - 0.5)
+    order.value = on ? [current, ...rest] : tracks.map((_, i) => i)
+    pos.value = order.value.indexOf(current)
+    shuffle.value = on
+  }
+  return { pos, shuffle, repeat, playing, track, hasNext, next, previous, onEnded, setShuffle }
+}
+const full = useQueue()
+const liked = ref(new Set<string>())
+const toggleLike = (title: string) => (liked.value.has(title) ? liked.value.delete(title) : liked.value.add(title))`"
     >
       <MAudioPlayer
         v-model:playing="full.playing.value"
@@ -153,18 +194,58 @@ const audioSlots: SlotDef[] = [
     <ComponentDemo
       title="Mini"
       description="Media3's MiniController: a click outside its buttons emits click, to open your full player."
-      :code="`<MAudioPlayer
-  variant=&quot;mini&quot;
-  :src=&quot;track.src&quot;
-  :title=&quot;track.title&quot;
-  :artist=&quot;track.artist&quot;
-  :artwork=&quot;track.artwork&quot;
-  :has-previous=&quot;pos > 0&quot;
-  :has-next=&quot;hasNext&quot;
-  @previous=&quot;previous&quot;
-  @next=&quot;next&quot;
-  @click=&quot;openNowPlaying&quot;
-/>`"
+      :code="`<div class=&quot;mx-auto flex w-full max-w-md flex-col gap-3&quot;>
+  <MAudioPlayer
+    v-model:playing=&quot;mini.playing.value&quot;
+    variant=&quot;mini&quot;
+    :src=&quot;mini.track.value.src&quot;
+    :title=&quot;mini.track.value.title&quot;
+    :artist=&quot;mini.track.value.artist&quot;
+    :artwork=&quot;mini.track.value.artwork&quot;
+    :has-previous=&quot;mini.pos.value > 0&quot;
+    :has-next=&quot;mini.hasNext.value&quot;
+    @previous=&quot;mini.previous&quot;
+    @next=&quot;mini.next&quot;
+    @ended=&quot;mini.onEnded&quot;
+    @click=&quot;lastClick = \`Open \${mini.track.value.title}\`&quot;
+  />
+  <p class=&quot;text-center text-body-small text-on-surface-variant&quot;>{{ lastClick || 'Click the card' }}</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MAudioPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { tracks } from './mediaSamples'
+
+// A queue with shuffle and repeat
+function useQueue() {
+  const order = ref(tracks.map((_, i) => i))
+  const pos = ref(0)
+  const shuffle = ref(false)
+  const repeat = ref<'off' | 'all' | 'one'>('off')
+  const playing = ref(false)
+  const track = computed(() => tracks[order.value[pos.value]!]!)
+  const hasNext = computed(() => repeat.value === 'all' || pos.value < order.value.length - 1)
+  function next() {
+    pos.value = (pos.value + 1) % order.value.length
+  }
+  function previous() {
+    pos.value = Math.max(0, pos.value - 1)
+  }
+  function onEnded() {
+    if (hasNext.value) next()
+  }
+  function setShuffle(on: boolean) {
+    const current = order.value[pos.value]!
+    const rest = tracks.map((_, i) => i).filter((i) => i !== current)
+    if (on) rest.sort(() => Math.random() - 0.5)
+    order.value = on ? [current, ...rest] : tracks.map((_, i) => i)
+    pos.value = order.value.indexOf(current)
+    shuffle.value = on
+  }
+  return { pos, shuffle, repeat, playing, track, hasNext, next, previous, onEnded, setShuffle }
+}
+const mini = useQueue()
+const lastClick = ref('')`"
     >
       <div class="mx-auto flex w-full max-w-md flex-col gap-3">
         <MAudioPlayer

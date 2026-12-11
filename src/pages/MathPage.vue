@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { iconMap } from '@/nav/sections'
+import PageHeader from '@/components/PageHeader.vue'
+import OverviewGrid from '@/components/OverviewGrid.vue'
 
 const components = [
   { name: 'MFunctionPlot', description: 'Curves y = f(x), parametric and polar on a grid you pan and pinch: tracing, roots and extremes, areas with their integral, tangents, draggable points.', entry: '/math' },
@@ -12,34 +12,16 @@ const components = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Math</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      Formulas, plots and matrices for teaching apps, calculators and notebooks. Expressions are read by a parser of
-      the library's own (<code>2x^2 - sin(x)/3</code>, <code>√(1-x²)</code>, <code>|x| + 3!</code>): no
-      <code>eval</code>, no dependency; the same parser evaluates, plots, differentiates and writes TeX
-      (<router-link to="/composables/usemathexpr">useMathExpr</router-link>).
-    </p>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Two entry points: <code>/math</code> (plotter, matrix, parser) needs nothing; <code>/math-tex</code> (typeset
-      formulas) needs <code>katex</code> and its stylesheet, <code>import 'katex/dist/katex.min.css'</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Math</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        Formulas, plots and matrices for teaching apps, calculators and notebooks. Expressions are read by a parser of
+        the library's own (<code>2x^2 - sin(x)/3</code>, <code>√(1-x²)</code>, <code>|x| + 3!</code>): no
+        <code>eval</code>, no dependency; the same parser evaluates, plots, differentiates and writes TeX
+        (<router-link to="/composables/usemathexpr">useMathExpr</router-link>).
+      </p>
+    </PageHeader>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <router-link
-        v-for="c in components"
-        :key="c.name"
-        :to="`/components/math/${c.name.toLowerCase()}`"
-        class="no-underline"
-      >
-        <MCard clickable class="flex h-full flex-col gap-2 p-4">
-          <div class="flex items-center gap-2">
-            <MIcon :name="iconMap[c.name] ?? 'code'" :size="22" class="text-primary" />
-            <span class="text-title-medium font-medium">{{ c.name }}</span>
-            <code class="ms-auto text-label-small text-on-surface-variant">{{ c.entry }}</code>
-          </div>
-          <p class="text-body-small text-on-surface-variant">{{ c.description }}</p>
-        </MCard>
-      </router-link>
-    </div>
+    <OverviewGrid :items="components" base="/components/math" />
   </div>
 </template>

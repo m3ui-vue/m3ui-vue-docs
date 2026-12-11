@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A year of made-up activity: busier on weekdays, quieter in the holidays, with streaks
 function iso(d: Date) {
@@ -66,20 +67,50 @@ const props: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCalendarHeatmap</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Activity per day as a grid of weeks, each day tinted by how much happened: commits, workouts, orders, habits.
-      Month and weekday names come from <code>Intl</code> in your app's language. Hover or focus a day for its value;
-      arrow keys move by day (up/down) and by week (left/right), Enter or a click selects it. When it doesn't fit, it
-      scrolls sideways, starting at the latest week.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCalendarHeatmap</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Activity per day as a grid of weeks, each day tinted by how much happened: commits, workouts, orders, habits.
+        Month and weekday names come from <code>Intl</code> in your app's language. Hover or focus a day for its value;
+        arrow keys move by day (up/down) and by week (left/right), Enter or a click selects it. When it doesn't fit, it
+        scrolls sideways, starting at the latest week.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A Year of Activity"
       description="The default: the last 53 weeks up to today, five tints of primary relative to the busiest day."
       :code="`<template>
-  <MCalendarHeatmap :data=&quot;contributions&quot; label=&quot;Contributions&quot; />
+  <div class=&quot;flex w-full flex-col gap-2&quot;>
+    <span class=&quot;text-title-small&quot;>{{ total.toLocaleString() }} contributions in the last year</span>
+    <MCalendarHeatmap :data=&quot;commits&quot; label=&quot;Contributions&quot; />
+  </div>
 </template>`"
+      :script="`import { MCalendarHeatmap } from '@m3ui-vue/m3ui-vue'
+
+// A year of made-up activity: busier on weekdays, quieter in the holidays, with streaks
+function iso(d: Date) {
+  return \`\${d.getFullYear()}-\${String(d.getMonth() + 1).padStart(2, '0')}-\${String(d.getDate()).padStart(2, '0')}\`
+}
+function seeded(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+}
+function activity(days: number, seed: number, weekdayBias = true) {
+  const rand = seeded(seed)
+  const out: Record<string, number> = {}
+  const today = new Date()
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i)
+    const weekend = d.getDay() === 0 || d.getDay() === 6
+    const r = rand()
+    if (r < (weekdayBias &amp;&amp; weekend ? 0.6 : 0.25)) continue
+    out[iso(d)] = Math.round(r * r * (weekdayBias &amp;&amp; weekend ? 4 : 12))
+  }
+  return out
+}
+const commits = activity(371, 7)
+
+const total = Object.values(commits).reduce((a, b) => a + b, 0)`"
     >
       <div class="flex w-full flex-col gap-2">
         <span class="text-title-small">{{ total.toLocaleString() }} contributions in the last year</span>
@@ -91,8 +122,48 @@ const props: PropDef[] = [
       title="Selection and Color"
       description="v-model holds the selected day (outlined); select also gives its value and level. color takes any M3 role or CSS color."
       :code="`<template>
-  <MCalendarHeatmap v-model=&quot;day&quot; :data=&quot;contributions&quot; color=&quot;tertiary&quot; />
+  <div class=&quot;flex w-full flex-col gap-3&quot;>
+    <MSegmentedButton v-model=&quot;color&quot; :options=&quot;colors&quot; />
+    <MCalendarHeatmap v-model=&quot;selected&quot; :data=&quot;commits&quot; :color=&quot;color&quot; label=&quot;Contributions&quot; />
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ selectedText }}</span>
+  </div>
 </template>`"
+      :script="`import { computed, ref } from 'vue'
+import { MCalendarHeatmap, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+
+// A year of made-up activity: busier on weekdays, quieter in the holidays, with streaks
+function iso(d: Date) {
+  return \`\${d.getFullYear()}-\${String(d.getMonth() + 1).padStart(2, '0')}-\${String(d.getDate()).padStart(2, '0')}\`
+}
+function seeded(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+}
+function activity(days: number, seed: number, weekdayBias = true) {
+  const rand = seeded(seed)
+  const out: Record<string, number> = {}
+  const today = new Date()
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i)
+    const weekend = d.getDay() === 0 || d.getDay() === 6
+    const r = rand()
+    if (r < (weekdayBias &amp;&amp; weekend ? 0.6 : 0.25)) continue
+    out[iso(d)] = Math.round(r * r * (weekdayBias &amp;&amp; weekend ? 4 : 12))
+  }
+  return out
+}
+const commits = activity(371, 7)
+
+const selected = ref<string | null>(null)
+const color = ref('primary')
+const colors = [
+  { value: 'primary', label: 'Primary' },
+  { value: 'tertiary', label: 'Tertiary' },
+  { value: 'success', label: 'Success' },
+  { value: 'error', label: 'Error' },
+]
+const selectedText = computed(() =>
+  selected.value ? \`\${commits[selected.value] ?? 0} contributions on \${new Date(selected.value + 'T00:00:00').toDateString()}\` : 'Click a day',
+)`"
     >
       <div class="flex w-full flex-col gap-3">
         <MSegmentedButton v-model="color" :options="colors" />
@@ -105,17 +176,45 @@ const props: PropDef[] = [
       title="Habit Tracker"
       description="A shorter range in a card: 17 weeks, bigger squares, Sunday first, three tints and a custom tooltip."
       :code="`<template>
-  <MCalendarHeatmap
-    :data=&quot;workouts&quot;
-    :weeks=&quot;17&quot;
-    :cell-size=&quot;18&quot;
-    :gap=&quot;4&quot;
-    :week-start=&quot;0&quot;
-    :levels=&quot;3&quot;
-    color=&quot;success&quot;
-    :format-tooltip=&quot;(d) => d.value ? \`\${d.value} workouts\` : 'Rest day'&quot;
-  />
+  <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>
+    <div class=&quot;mb-3 text-title-medium&quot;>Workouts</div>
+    <MCalendarHeatmap
+      :data=&quot;workouts&quot;
+      :weeks=&quot;17&quot;
+      :cell-size=&quot;18&quot;
+      :gap=&quot;4&quot;
+      :week-start=&quot;0&quot;
+      :levels=&quot;3&quot;
+      color=&quot;success&quot;
+      :format-tooltip=&quot;(d) => (d.value ? \`\${d.value} workouts\` : 'Rest day')&quot;
+      label=&quot;Workouts&quot;
+    />
+  </MCard>
 </template>`"
+      :script="`import { MCalendarHeatmap, MCard } from '@m3ui-vue/m3ui-vue'
+
+// A year of made-up activity: busier on weekdays, quieter in the holidays, with streaks
+function iso(d: Date) {
+  return \`\${d.getFullYear()}-\${String(d.getMonth() + 1).padStart(2, '0')}-\${String(d.getDate()).padStart(2, '0')}\`
+}
+function seeded(seed: number) {
+  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+}
+function activity(days: number, seed: number, weekdayBias = true) {
+  const rand = seeded(seed)
+  const out: Record<string, number> = {}
+  const today = new Date()
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i)
+    const weekend = d.getDay() === 0 || d.getDay() === 6
+    const r = rand()
+    if (r < (weekdayBias &amp;&amp; weekend ? 0.6 : 0.25)) continue
+    out[iso(d)] = Math.round(r * r * (weekdayBias &amp;&amp; weekend ? 4 : 12))
+  }
+  return out
+}
+
+const workouts = activity(120, 42, false)`"
     >
       <MCard variant="outlined" class="p-4">
         <div class="mb-3 text-title-medium">Workouts</div>

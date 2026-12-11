@@ -6,6 +6,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import AdaptiveFrame from '@/components/demos/AdaptiveFrame.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const win = useWindowSizeClass()
 
@@ -48,18 +49,28 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useWindowSizeClass</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3 window size classes as reactive values. Instead of one mobile/desktop breakpoint, M3 sorts
-      the available width into five classes and the height into three, and adaptive layouts decide by class:
-      how many panes fit, which navigation to show. Breakpoints are the ones from Android's
-      <code>WindowSizeClass</code>. MNavigationSuite, MListDetail and MSupportingPane are built on it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useWindowSizeClass</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3 window size classes as reactive values. Instead of one mobile/desktop breakpoint, M3 sorts
+        the available width into five classes and the height into three, and adaptive layouts decide by class:
+        how many panes fit, which navigation to show. Breakpoints are the ones from Android's
+        <code>WindowSizeClass</code>. MNavigationSuite, MListDetail and MSupportingPane are built on it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Browser window"
       description="With no argument it tracks the window. Resize your browser to see it change."
-      :code="`const { width, widthClass, heightClass } = useWindowSizeClass()`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-2&quot;>
+  <MChip icon=&quot;width&quot; tone=&quot;primary&quot;>{{ win.widthClass.value }} width</MChip>
+  <MChip icon=&quot;height&quot; tone=&quot;secondary&quot;>{{ win.heightClass.value }} height</MChip>
+  <span class=&quot;text-body-medium tabular-nums text-on-surface-variant&quot;>{{ win.width.value }} × {{ win.height.value }}px</span>
+</div>`"
+      :script="`import { MChip, useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
+
+// No argument: the browser window
+const win = useWindowSizeClass()`"
     >
       <div class="flex flex-wrap items-center gap-2">
         <MChip icon="width" tone="primary">{{ win.widthClass.value }} width</MChip>
@@ -71,17 +82,19 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="An element's own size"
       description="Pass an element to classify the space a component actually gets, for example a column, a dialog or a resizable panel. The adaptive layout components do this, so they work anywhere, not only full screen."
-      :code="`<script setup>
-const card = ref()
-const { widthClass } = useWindowSizeClass(card)
-</script>
+      :code="`<!-- Resize its container (here a resizable frame) -->
+<div ref=&quot;box&quot; class=&quot;flex h-full flex-col items-center justify-center gap-2 bg-surface-container-low p-4 text-center&quot;>
+  <p class=&quot;text-headline-small text-on-surface&quot;>{{ widthClass }}</p>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    {{ widthClass === 'compact' ? 'One column, bottom navigation' : widthClass === 'medium' ? 'One column, navigation rail' : 'Two panes side by side' }}
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <div ref=&quot;card&quot;>
-    <Compact v-if=&quot;widthClass === 'compact'&quot; />
-    <Wide v-else />
-  </div>
-</template>`"
+// With an element: its own size, through a ResizeObserver
+const box = ref<HTMLElement>()
+const { widthClass } = useWindowSizeClass(box)`"
     >
       <AdaptiveFrame height="200px" initial="tablet">
         <div ref="box" class="flex h-full flex-col items-center justify-center gap-2 bg-surface-container-low p-4 text-center">

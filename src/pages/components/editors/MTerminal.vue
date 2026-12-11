@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const terminalLines = ['$ npm install @m3ui-vue/m3ui-vue', 'added 42 packages in 3.2s', '$ echo "Ready!"', 'Ready!']
 
@@ -55,10 +56,12 @@ const terminalEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTerminal</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A terminal emulator built on xterm.js — pre-filled static output, or fully interactive keyboard input.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTerminal</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A terminal emulator built on xterm.js — pre-filled static output, or fully interactive keyboard input.
+      </p>
+    </PageHeader>
 
     <MCard variant="outlined" class="mb-6 p-4">
       <div class="flex items-start gap-3">
@@ -77,15 +80,12 @@ const terminalEvents: EventDef[] = [
     <ComponentDemo
       title="Terminal"
       description="Terminal emulator with pre-filled output lines."
-      :code="`<MTerminal :lines=&quot;lines&quot; :readonly=&quot;true&quot; title=&quot;Installation&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTerminal :lines=&quot;terminalLines&quot; :readonly=&quot;true&quot; title=&quot;Installation&quot; min-height=&quot;200px&quot; />
+</div>`"
       :script="`import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 
-const lines = [
-  '$ npm install @m3ui-vue/m3ui-vue',
-  'added 42 packages in 3.2s',
-  '$ echo &quot;Ready!&quot;',
-  'Ready!',
-]`"
+const terminalLines = ['$ npm install @m3ui-vue/m3ui-vue', 'added 42 packages in 3.2s', '$ echo &quot;Ready!&quot;', 'Ready!']`"
     >
       <div class="w-full">
         <MTerminal :lines="terminalLines" :readonly="true" title="Installation" min-height="200px" />
@@ -95,32 +95,34 @@ const lines = [
     <ComponentDemo
       title="Interactive Terminal"
       description="Terminal that accepts real keyboard input — click inside and try typing a command. Uses a template ref to call the instance methods below (write/writeln/clear) from the line event handler."
-      :code="`<MTerminal
-  ref=&quot;terminalRef&quot;
-  :lines=&quot;welcomeLines&quot;
-  :readonly=&quot;false&quot;
-  title=&quot;Interactive&quot;
-  @line=&quot;onLine&quot;
-/>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTerminal
+    ref=&quot;interactiveTerminalRef&quot;
+    :lines=&quot;interactiveWelcome&quot;
+    :readonly=&quot;false&quot;
+    title=&quot;Interactive&quot;
+    min-height=&quot;240px&quot;
+    @line=&quot;runTerminalCommand&quot;
+  />
+</div>`"
       :script="`import { ref } from 'vue'
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 
-const terminalRef = ref<InstanceType<typeof MTerminal>>()
-const prompt = 'guest@m3ui-vue:~$ '
-const welcomeLines = [
-  'M3UI interactive terminal — try: help, echo &lt;text&gt;, date, whoami, clear',
-  prompt,
+const interactiveTerminalRef = ref<InstanceType<typeof MTerminal>>()
+const interactivePrompt = 'guest@m3ui-vue:~$ '
+const interactiveWelcome = [
+  'M3UI interactive terminal — try: help, echo <text>, date, whoami, clear',
+  interactivePrompt,
 ]
-
-function onLine(input: string) {
-  const term = terminalRef.value
+function runTerminalCommand(input: string) {
+  const term = interactiveTerminalRef.value
   if (!term) return
   const cmd = input.trim()
 
   if (cmd === 'clear') {
     term.clear()
   } else if (cmd === 'help') {
-    term.writeln('Available commands: help, echo &lt;text&gt;, date, whoami, clear')
+    term.writeln('Available commands: help, echo <text>, date, whoami, clear')
   } else if (cmd.startsWith('echo ')) {
     term.writeln(cmd.slice(5))
   } else if (cmd === 'date') {
@@ -131,7 +133,7 @@ function onLine(input: string) {
     term.writeln(\`command not found: \${cmd}\`)
   }
 
-  term.write(prompt)
+  term.write(interactivePrompt)
 }`"
     >
       <div class="w-full">

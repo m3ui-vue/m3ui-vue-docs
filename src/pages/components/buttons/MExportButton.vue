@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const exportButtonProps: PropDef[] = [
   { name: 'data', type: 'Record<string, unknown>[]', description: 'Array of objects to export' },
@@ -41,20 +42,32 @@ function onExported({ format, filename }: { format: string; filename: string }) 
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MExportButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Serializes the data prop and triggers a real browser download — no dependencies.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MExportButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Serializes the data prop and triggers a real browser download — no dependencies.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Export to CSV / JSON"
       description="CSV fields are escaped (commas, quotes, newlines)."
-      :code="`<MExportButton :data=&quot;rows&quot; filename=&quot;users&quot; />
-<MExportButton :data=&quot;rows&quot; filename=&quot;users&quot; format=&quot;json&quot; variant=&quot;tonal&quot;>Export JSON</MExportButton>`"
-      :script="`const rows = [
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <MExportButton :data=&quot;rows&quot; filename=&quot;users&quot; @exported=&quot;onExported&quot; />
+  <MExportButton :data=&quot;rows&quot; filename=&quot;users&quot; format=&quot;json&quot; variant=&quot;tonal&quot;>Export JSON</MExportButton>
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ exportLog }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MExportButton } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
   { name: 'Ada Lovelace', role: 'Engineer' },
   { name: 'Grace Hopper', role: 'Admiral' },
-]`"
+]
+const exportLog = ref('')
+function onExported({ format, filename }: { format: string; filename: string }) {
+  exportLog.value = \`@exported: \${format} → \${filename}\`
+}`"
     >
       <div class="flex items-center gap-4">
         <MExportButton :data="exportRows" filename="users" @exported="onExported" />

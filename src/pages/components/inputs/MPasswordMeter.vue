@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pwMeterWeak = ref('abc')
 const pwMeterStrong = ref('Sup3r$ecure!')
@@ -25,21 +26,31 @@ const passwordMeterEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPasswordMeter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A password strength bar. Scores length + character variety (0-4) and emits <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">score</code> so you can gate a submit button on it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPasswordMeter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A password strength bar. Scores length + character variety (0-4) and emits <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">score</code> so you can gate a submit button on it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Password strength"
       description="Pair with MTextField type=&quot;password&quot;."
-      :code="`<MTextField v-model=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; />
-<MPasswordMeter :value=&quot;password&quot; @score=&quot;onScore&quot; />`"
-      :script="`const password = ref('')
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <div class=&quot;flex flex-col gap-2&quot;>
+    <MTextField v-model=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; />
+    <MPasswordMeter :value=&quot;password&quot; />
+  </div>
+  <div class=&quot;flex flex-col gap-2&quot;>
+    <MTextField v-model=&quot;pwMeterStrong&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; variant=&quot;outlined&quot; />
+    <MPasswordMeter :value=&quot;pwMeterStrong&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField, MPasswordMeter } from '@m3ui-vue/m3ui-vue'
 
-function onScore(score: number) {
-  // -1 (empty) to 4 (strongest) — e.g. disable submit while score < 2
-}`"
+const password = ref('abc')
+const pwMeterStrong = ref('Sup3r$ecure!')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <div class="flex flex-col gap-2">
@@ -56,7 +67,14 @@ function onScore(score: number) {
     <ComponentDemo
       title="Custom minLength & labels"
       description="Tune the 'long enough' threshold and the label set — e.g. a stricter policy that requires 12+ characters."
-      :code="`<MPasswordMeter :value=&quot;password&quot; :min-length=&quot;12&quot; :labels=&quot;['Too short', 'Weak', 'Okay', 'Strong', 'Excellent']&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-2 w-full sm:w-80&quot;>
+  <MTextField v-model=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; variant=&quot;outlined&quot; />
+  <MPasswordMeter :value=&quot;password&quot; :min-length=&quot;12&quot; :labels=&quot;['Too short', 'Weak', 'Okay', 'Strong', 'Excellent']&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField, MPasswordMeter } from '@m3ui-vue/m3ui-vue'
+
+const password = ref('short1')`"
     >
       <div class="flex flex-col gap-2 w-full sm:w-80">
         <MTextField v-model="pwMeterCustom" label="Password" type="password" leading-icon="lock" variant="outlined" />

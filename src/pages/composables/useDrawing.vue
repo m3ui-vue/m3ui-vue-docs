@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import DrawSideRail from '@/components/demos/DrawSideRail.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const items = ref<DrawItem[]>([])
 
@@ -22,25 +23,33 @@ const api: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useDrawing</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The enclosing MDrawCanvas' state and actions, from a component in its default slot: the toolbar and the layers
-      panel are built on it, and so can your own. Outside it, the canvas' template ref exposes the actions. From
-      <code>/draw</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useDrawing</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The enclosing MDrawCanvas' state and actions, from a component in its default slot: the toolbar and the layers
+        panel are built on it, and so can your own. Outside it, the canvas' template ref exposes the actions. From
+        <code>/draw</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A Side Rail of Your Own"
       description="A vertical rail with a few tools, a size slider and a page counter, instead of MDrawToolbar."
       flush
-      :code="`<MDrawCanvas v-model=&quot;items&quot; mode=&quot;pages&quot; :page-size=&quot;{ width: 420, height: 594 }&quot;>
-  <DrawSideRail />
-</MDrawCanvas>`"
-      :script="`// DrawSideRail.vue
-import { useDrawing } from '@m3ui-vue/m3ui-vue/draw'
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MDrawCanvas v-model=&quot;items&quot; mode=&quot;pages&quot; :page-size=&quot;{ width: 420, height: 594 }&quot; background=&quot;grid&quot; class=&quot;h-[540px] rounded-xl&quot;>
+    <DrawSideRail />
+  </MDrawCanvas>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDrawCanvas, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
+import DrawSideRail from './DrawSideRail.vue'
 
-const draw = useDrawing()
-// draw.tool.value = 'brush', draw.size.value = 12, draw.addPage(), draw.undo()…`"
+const items = ref<DrawItem[]>([])
+
+// DrawSideRail.vue, in the canvas' default slot:
+//   const draw = useDrawing()   // from '@m3ui-vue/m3ui-vue/draw'
+//   draw.tool.value = 'brush', draw.size.value = 12, draw.addPage(), draw.undo()…`"
     >
       <div class="p-4 sm:p-6">
         <MDrawCanvas v-model="items" mode="pages" :page-size="{ width: 420, height: 594 }" background="grid" class="h-[540px] rounded-xl">

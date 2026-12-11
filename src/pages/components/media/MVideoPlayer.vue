@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { bunnyChapters, films, hlsStream, sintelTracks } from '@/components/demos/mediaSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 const [bunny, sintel] = films as [typeof films[0], typeof films[0], typeof films[0]]
 
@@ -100,16 +101,18 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MVideoPlayer</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      A video player, ported from Media3's Material 3 player for Compose (androidx/media): controls on top, centered on
-      the picture (previous, back, a large play that squares off while playing, forward, next) and at the bottom (the seek bar, volume, subtitles,
-      settings, picture in picture and full screen), hidden while playing. On touch, a tap shows them, a double tap
-      on either side skips (taps add up) and a long press plays at 2×. With a mouse, a click plays or pauses and a
-      double click goes full screen. Keys: Space/K, J/L, arrows, F, M, C, 0–9, &lt; and &gt;. It takes the lock
-      screen's media controls while it plays. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MVideoPlayer</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        A video player, ported from Media3's Material 3 player for Compose (androidx/media): controls on top, centered on
+        the picture (previous, back, a large play that squares off while playing, forward, next) and at the bottom (the seek bar, volume, subtitles,
+        settings, picture in picture and full screen), hidden while playing. On touch, a tap shows them, a double tap
+        on either side skips (taps add up) and a long press plays at 2×. With a mouse, a click plays or pauses and a
+        double click goes full screen. Keys: Space/K, J/L, arrows, F, M, C, 0–9, &lt; and &gt;. It takes the lock
+        screen's media controls while it plays. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-small text-on-surface-variant">
       The films are Blender Foundation open movies (CC BY 3.0, blender.org), played from Wikimedia Commons.
     </p>
@@ -118,14 +121,14 @@ const types: TypeDef[] = [
       title="Basic"
       description="A file, a poster and chapters on the seek bar. Hover the bar for the chapter titles."
       flush
-      :code="`<MVideoPlayer
-  :src=&quot;film.src&quot;
-  :poster=&quot;film.poster&quot;
-  title=&quot;Big Buck Bunny&quot;
-  :chapters=&quot;[{ start: 0, title: 'Opening' }, { start: 75, title: 'Morning in the meadow' }, …]&quot;
-  class=&quot;rounded-xl&quot;
-/>`"
-      :script="`import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MVideoPlayer :src=&quot;bunny.src&quot; :poster=&quot;bunny.poster&quot; :title=&quot;bunny.title&quot; :chapters=&quot;bunnyChapters&quot; class=&quot;mx-auto max-w-3xl rounded-xl&quot; />
+</div>`"
+      :script="`import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { bunnyChapters, films } from './mediaSamples'
+
+const [bunny, sintel] = films as [typeof films[0], typeof films[0], typeof films[0]]`"
     >
       <div class="p-4 sm:p-6">
         <MVideoPlayer :src="bunny.src" :poster="bunny.poster" :title="bunny.title" :chapters="bunnyChapters" class="mx-auto max-w-3xl rounded-xl" />
@@ -136,17 +139,14 @@ const types: TypeDef[] = [
       title="Subtitles"
       description="WebVTT tracks: the CC button (or C) turns them on and off, and the settings menu picks the language. Tracks from another site need crossorigin."
       flush
-      :code="`<MVideoPlayer
-  :src=&quot;sintel.src&quot;
-  :poster=&quot;sintel.poster&quot;
-  title=&quot;Sintel&quot;
-  :tracks=&quot;[
-    { src: '/subs/sintel-en.vtt', srclang: 'en', label: 'English', default: true },
-    { src: '/subs/sintel-es.vtt', srclang: 'es', label: 'Español' },
-  ]&quot;
-  crossorigin=&quot;anonymous&quot;
-  :current-time=&quot;105&quot;
-/>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MVideoPlayer :src=&quot;sintel.src&quot; :poster=&quot;sintel.poster&quot; :title=&quot;sintel.title&quot; :tracks=&quot;sintelTracks&quot; crossorigin=&quot;anonymous&quot; :current-time=&quot;105&quot; class=&quot;mx-auto max-w-3xl rounded-xl&quot; />
+</div>`"
+      :script="`import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { films, sintelTracks } from './mediaSamples'
+
+const [bunny, sintel] = films as [typeof films[0], typeof films[0], typeof films[0]]`"
     >
       <div class="p-4 sm:p-6">
         <MVideoPlayer :src="sintel.src" :poster="sintel.poster" :title="sintel.title" :tracks="sintelTracks" crossorigin="anonymous" :current-time="105" class="mx-auto max-w-3xl rounded-xl" />
@@ -157,19 +157,29 @@ const types: TypeDef[] = [
       title="A Playlist"
       description="has-previous and has-next add the outer center buttons (and the lock screen's); the queue is yours. A new src keeps playing when bound with v-model:playing."
       flush
-      :code="`<MVideoPlayer
-  v-model:playing=&quot;playing&quot;
-  :src=&quot;film.src&quot;
-  :poster=&quot;film.poster&quot;
-  :title=&quot;film.title&quot;
-  :has-previous=&quot;index > 0&quot;
-  :has-next=&quot;index < films.length - 1&quot;
-  @previous=&quot;index--&quot;
-  @next=&quot;index++&quot;
-  @ended=&quot;index < films.length - 1 && index++&quot;
-/>`"
-      :script="`const index = ref(0)
-const film = computed(() => films[index.value])
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MVideoPlayer
+    v-model:playing=&quot;playing&quot;
+    :src=&quot;film.src&quot;
+    :poster=&quot;film.poster&quot;
+    :title=&quot;film.title&quot;
+    :has-previous=&quot;index > 0&quot;
+    :has-next=&quot;index < films.length - 1&quot;
+    class=&quot;mx-auto w-full max-w-3xl rounded-xl&quot;
+    @previous=&quot;index--&quot;
+    @next=&quot;index++&quot;
+    @ended=&quot;index < films.length - 1 && index++&quot;
+  />
+  <p class=&quot;text-center text-body-medium text-on-surface-variant&quot;>{{ index + 1 }} / {{ films.length }} · {{ film.title }}</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { films } from './mediaSamples'
+
+// Playlist
+const index = ref(0)
+const film = computed(() => films[index.value]!)
 const playing = ref(false)`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
@@ -193,20 +203,33 @@ const playing = ref(false)`"
       title="Up Next and Extra Settings"
       description="The #end slot covers the video when it ends; #settings adds items to the gear menu. Seek near the end to see it."
       flush
-      :code="`<MVideoPlayer :src=&quot;film.src&quot; :poster=&quot;film.poster&quot; :loop=&quot;loopAll&quot; @ended=&quot;…&quot;>
-  <template #settings>
-    <MMenuItem v-model:checked=&quot;loopAll&quot; icon=&quot;repeat&quot;>Loop</MMenuItem>
-  </template>
-  <template #end=&quot;{ replay }&quot;>
-    <div class=&quot;flex h-full flex-col items-center justify-center gap-3 bg-scrim/70 text-white&quot;>
-      <p class=&quot;text-title-medium&quot;>Up next: {{ next.title }}</p>
-      <div class=&quot;flex gap-2&quot;>
-        <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; @click=&quot;replay&quot;>Replay</MButton>
-        <MButton icon=&quot;skip_next&quot; @click=&quot;playNext&quot;>Play next</MButton>
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MVideoPlayer :src=&quot;endFilm.src&quot; :poster=&quot;endFilm.poster&quot; :title=&quot;endFilm.title&quot; :loop=&quot;loopAll&quot; :current-time=&quot;endFilm.duration - 8&quot; class=&quot;mx-auto max-w-3xl rounded-xl&quot;>
+    <template #settings>
+      <MMenuItem v-model:checked=&quot;loopAll&quot; icon=&quot;repeat&quot;>Loop</MMenuItem>
+    </template>
+    <template #end=&quot;{ replay }&quot;>
+      <div class=&quot;flex h-full flex-col items-center justify-center gap-3 bg-scrim/70 p-4 text-center text-white&quot;>
+        <p class=&quot;text-title-medium&quot;>Up next: {{ films[upNextIndex]!.title }}</p>
+        <div class=&quot;flex gap-2&quot;>
+          <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; @click=&quot;replay&quot;>Replay</MButton>
+          <MButton icon=&quot;skip_next&quot; @click=&quot;endIndex = upNextIndex&quot;>Play next</MButton>
+        </div>
       </div>
-    </div>
-  </template>
-</MVideoPlayer>`"
+    </template>
+  </MVideoPlayer>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MButton, MMenuItem } from '@m3ui-vue/m3ui-vue'
+import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { films } from './mediaSamples'
+
+// Up next, in the #end slot
+const upNextIndex = computed(() => (endIndex.value + 1) % films.length)
+const endIndex = ref(1)
+const endFilm = computed(() => films[endIndex.value]!)
+const loopAll = ref(false)`"
     >
       <div class="p-4 sm:p-6">
         <MVideoPlayer :src="endFilm.src" :poster="endFilm.poster" :title="endFilm.title" :loop="loopAll" :current-time="endFilm.duration - 8" class="mx-auto max-w-3xl rounded-xl">
@@ -230,14 +253,20 @@ const playing = ref(false)`"
       title="Anything That Plays: #media"
       description="Without a file, the player runs a clock of duration seconds and passes its time to #media: a canvas, a shader or, here, an SVG. Play, pause, seek, speed and the gestures all work on it."
       flush
-      :code="`<MVideoPlayer :duration=&quot;60&quot; title=&quot;Orbits&quot;>
-  <template #media=&quot;{ time }&quot;>
-    <svg viewBox=&quot;0 0 320 180&quot; class=&quot;h-full w-full bg-surface-container-highest&quot;>
-      <circle v-for=&quot;i in 4&quot; :key=&quot;i&quot; v-bind=&quot;orbit(time, i)&quot; :r=&quot;14 - i * 2&quot; class=&quot;fill-primary&quot; />
-    </svg>
-  </template>
-</MVideoPlayer>`"
-      :script="`const orbit = (t: number, i: number) => {
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MVideoPlayer :duration=&quot;60&quot; title=&quot;Orbits&quot; class=&quot;mx-auto max-w-3xl rounded-xl&quot;>
+    <template #media=&quot;{ time }&quot;>
+      <svg viewBox=&quot;0 0 320 180&quot; class=&quot;h-full w-full bg-surface-container-highest&quot;>
+        <circle v-for=&quot;i in 4&quot; :key=&quot;i&quot; v-bind=&quot;orbit(time, i)&quot; :r=&quot;14 - i * 2&quot; class=&quot;fill-primary&quot; :fill-opacity=&quot;1 - i * 0.15&quot; />
+        <text x=&quot;12&quot; y=&quot;168&quot; class=&quot;fill-on-surface-variant text-[10px]&quot;>{{ time.toFixed(1) }}s</text>
+      </svg>
+    </template>
+  </MVideoPlayer>
+</div>`"
+      :script="`import { MVideoPlayer } from '@m3ui-vue/m3ui-vue/media'
+
+// #media: a scene drawn from the player's time
+const orbit = (t: number, i: number) => {
   const a = t * (0.6 + i * 0.25) + i * 2.1
   return { cx: 160 + Math.cos(a) * (40 + i * 22), cy: 90 + Math.sin(a) * (24 + i * 13) }
 }`"
@@ -258,10 +287,15 @@ const playing = ref(false)`"
       title="HLS"
       description="An .m3u8 stream plays natively where the browser can (Safari, some Chrome versions); elsewhere the hls prop loads hls.js, which also adds a quality menu."
       flush
-      :code="`<MVideoPlayer
-  src=&quot;https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8&quot;
-  :hls=&quot;() => import('hls.js')&quot;
-/>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MVideoPlayer :src=&quot;hlsStream&quot; :hls=&quot;loadHls&quot; title=&quot;HLS test stream&quot; class=&quot;mx-auto max-w-3xl rounded-xl&quot; />
+</div>`"
+      :script="`import { MVideoPlayer, type HlsModule } from '@m3ui-vue/m3ui-vue/media'
+// Sample media: the docs' tracks and films (title, artist, src, cover…)
+import { hlsStream } from './mediaSamples'
+
+// HLS: hls.js straight from a CDN, so the docs don't depend on it (an app would \`import('hls.js')\`)
+const loadHls = () => import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/+esm') as Promise<HlsModule>`"
     >
       <div class="p-4 sm:p-6">
         <MVideoPlayer :src="hlsStream" :hls="loadHls" title="HLS test stream" class="mx-auto max-w-3xl rounded-xl" />

@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const spinnerProps: PropDef[] = [
   { name: 'size', type: 'number', default: '20', description: 'Size in px' },
@@ -14,19 +15,40 @@ const spinnerProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSpinner</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small circular loading spinner — a standard ring, or the M3 Expressive wavy variant. For a larger,
-      shape-morphing loading affordance, see MLoadingIndicator.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSpinner</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small circular loading spinner — a standard ring, or the M3 Expressive wavy variant. For a larger,
+        shape-morphing loading affordance, see MLoadingIndicator.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Spinners"
       description="Standard and wavy loading spinners in different sizes."
       :code="`<template>
-  <MSpinner :size=&quot;20&quot; />
-  <MSpinner :size=&quot;32&quot; />
-  <MSpinner :size=&quot;32&quot; :wavy=&quot;true&quot; />
+  <div class=&quot;flex items-center gap-6&quot;>
+    <div class=&quot;flex flex-col items-center gap-2&quot;>
+      <MSpinner :size=&quot;20&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>20px</span>
+    </div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;>
+      <MSpinner :size=&quot;32&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>32px</span>
+    </div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;>
+      <MSpinner :size=&quot;48&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>48px</span>
+    </div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;>
+      <MSpinner :size=&quot;32&quot; :wavy=&quot;true&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>wavy</span>
+    </div>
+    <div class=&quot;flex flex-col items-center gap-2&quot;>
+      <MSpinner :size=&quot;48&quot; :wavy=&quot;true&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>wavy 48</span>
+    </div>
+  </div>
 </template>`"
       :script="`import { MSpinner } from '@m3ui-vue/m3ui-vue'`"
     >
@@ -57,10 +79,11 @@ const spinnerProps: PropDef[] = [
     <ComponentDemo
       title="Inside a button"
       description="A common pattern — swap in a spinner sized to match the surrounding text while an action is pending. (MButton's own loading prop already does this for you — shown here for the raw building block.)"
-      :code="`<button class=&quot;inline-flex items-center gap-2&quot; disabled>
+      :code="`<button type=&quot;button&quot; class=&quot;inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-label-large text-on-primary opacity-70&quot; disabled>
   <MSpinner :size=&quot;16&quot; />
   Saving...
 </button>`"
+      :script="`import { MSpinner } from '@m3ui-vue/m3ui-vue'`"
     >
       <button type="button" class="inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-label-large text-on-primary opacity-70" disabled>
         <MSpinner :size="16" />

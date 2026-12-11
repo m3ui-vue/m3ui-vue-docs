@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const country = ref<string | null>('AR')
 const shipping = ref<string | null>(null)
@@ -27,23 +28,30 @@ const selectEvents: EventDef[] = [{ name: 'update:modelValue', payload: 'string 
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCountrySelect</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A country picker: every country, named in the app's language by the browser (Intl.DisplayNames), with its flag,
-      searchable as you type. The v-model is the ISO code. Built on
-      <RouterLink to="/components/inputs/mautocomplete" class="text-primary underline">MAutocomplete</RouterLink>, with the same
-      country list as <RouterLink to="/components/inputs/mphoneinput" class="text-primary underline">MPhoneInput</RouterLink>.
-      Switch the components' language in the top bar to see the names change.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCountrySelect</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A country picker: every country, named in the app's language by the browser (Intl.DisplayNames), with its flag,
+        searchable as you type. The v-model is the ISO code. Built on
+        <RouterLink to="/components/inputs/mautocomplete" class="text-primary underline">MAutocomplete</RouterLink>, with the same
+        country list as <RouterLink to="/components/inputs/mphoneinput" class="text-primary underline">MPhoneInput</RouterLink>.
+        Switch the components' language in the top bar to see the names change.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Every country, a few first"
       description="Type to search; the ones in preferred come first. Below, an outlined one limited to the Southern Cone, without flags."
-      :code="`<MCountrySelect v-model=&quot;country&quot; :preferred=&quot;['AR', 'UY', 'CL']&quot; clearable />
-<MCountrySelect v-model=&quot;shipping&quot; :only=&quot;['AR', 'BR', 'CL', 'PY', 'UY']&quot; :flags=&quot;false&quot; label=&quot;Ships to&quot; variant=&quot;outlined&quot; />`"
-      :script="`import { MCountrySelect } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-4&quot;>
+  <MCountrySelect v-model=&quot;country&quot; :preferred=&quot;['AR', 'UY', 'CL']&quot; clearable />
+  <MCountrySelect v-model=&quot;shipping&quot; :only=&quot;['AR', 'BR', 'CL', 'PY', 'UY']&quot; :flags=&quot;false&quot; label=&quot;Ships to&quot; variant=&quot;outlined&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>v-model: <code class=&quot;text-primary&quot;>{{ JSON.stringify(country) }}</code>, <code class=&quot;text-primary&quot;>{{ JSON.stringify(shipping) }}</code></p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCountrySelect } from '@m3ui-vue/m3ui-vue'
 
-const country = ref('AR')`"
+const country = ref<string | null>('AR')
+const shipping = ref<string | null>(null)`"
     >
       <div class="flex w-full max-w-sm flex-col gap-4">
         <MCountrySelect v-model="country" :preferred="['AR', 'UY', 'CL']" clearable />

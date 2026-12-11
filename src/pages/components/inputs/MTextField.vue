@@ -10,6 +10,7 @@ import LongContentFields from '@/components/demos/LongContentFields.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const textFilled = ref('')
 const textOutlined = ref('')
@@ -109,18 +110,25 @@ const leadingQuery = ref('')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTextField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The standard single- or multi-line text input, filled or outlined, with floating label.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTextField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The standard single- or multi-line text input, filled or outlined, with floating label.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
       description="Filled and outlined styles."
-      :code="`<template>
-  <MTextField v-model=&quot;value&quot; label=&quot;Filled&quot; />
-  <MTextField v-model=&quot;value&quot; label=&quot;Outlined&quot; variant=&quot;outlined&quot; />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;textFilled&quot; label=&quot;Filled&quot; />
+  <MTextField v-model=&quot;textOutlined&quot; label=&quot;Outlined&quot; variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const textFilled = ref('')
+const textOutlined = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Filled" />
@@ -131,16 +139,23 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Leading content"
       description="The #leading slot puts anything in the leading icon's place: an avatar, an icon button that opens a menu. Up to 48dp wide it takes the icon's place; wider content is measured and the text and label move past it; every field (selects, autocompletes, number, mask, tags) has it."
-      :code="`<MTextField v-model=&quot;to&quot; label=&quot;To&quot;>
-  <template #leading>
-    <img src=&quot;/ana.jpg&quot; alt=&quot;&quot; class=&quot;size-8 rounded-full&quot; />
-  </template>
-</MTextField>
-<MTextField v-model=&quot;query&quot; label=&quot;Search&quot; variant=&quot;outlined&quot;>
-  <template #leading>
-    <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
-  </template>
-</MTextField>`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;to&quot; label=&quot;To&quot;>
+    <template #leading>
+      <span class=&quot;flex size-8 items-center justify-center rounded-full bg-tertiary-container text-label-large text-on-tertiary-container&quot;>A</span>
+    </template>
+  </MTextField>
+  <MTextField v-model=&quot;query&quot; label=&quot;Search&quot; variant=&quot;outlined&quot;>
+    <template #leading>
+      <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
+    </template>
+  </MTextField>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const to = ref('')
+const query = ref('')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTextField v-model="leadingTo" label="To">
@@ -159,10 +174,23 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives filled and outlined fields M3 Expressive's look (Compose's roundedShape and tonalColors(), the Expressive samples of Google's M3 catalog): rounded 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box. Focus doesn't turn them primary: only the caret, and the outlined border's width."
-      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; tonal />
-<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
-<MTextField v-model=&quot;name&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; leading-icon-filled clearable tonal />
-<MTextField v-model=&quot;user&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;tonalFilled&quot; label=&quot;Label&quot; tonal />
+  <MTextField v-model=&quot;tonalOutlined&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+  <MTextField v-model=&quot;tonalIcons&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; leading-icon-filled clearable tonal />
+  <MTextField v-model=&quot;tonalIcons&quot; label=&quot;Label&quot; leading-icon=&quot;favorite&quot; leading-icon-filled clearable variant=&quot;outlined&quot; tonal />
+  <MTextField v-model=&quot;tonalError&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; tonal />
+  <MTextField v-model=&quot;tonalError&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; variant=&quot;outlined&quot; tonal />
+  <MTextField model-value=&quot;Disabled&quot; label=&quot;Label&quot; disabled tonal />
+  <MTextField model-value=&quot;Disabled&quot; label=&quot;Label&quot; disabled variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const tonalFilled = ref('')
+const tonalOutlined = ref('')
+const tonalIcons = ref('Ada')
+const tonalError = ref('way too long a name')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTextField v-model="tonalFilled" label="Label" tonal />
@@ -179,8 +207,23 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Label Position"
       description="label-position and label-always-minimized are Compose's TextFieldLabelPosition (the Expressive samples' checkbox &quot;Show placeholder even when unfocused&quot;): the label inside the box, cut into the outlined border, or above the box; always minimized, the placeholder shows next to it while the field is empty."
-      :code="`<MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; tonal label-always-minimized />
-<MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; variant=&quot;outlined&quot; label-position=&quot;above&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-2xl flex-col gap-4&quot;>
+  <MCheckbox v-model=&quot;lpMin&quot; label=&quot;Show placeholder even when unfocused&quot; />
+  <div class=&quot;grid grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; tonal :label-always-minimized=&quot;lpMin&quot; />
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; variant=&quot;outlined&quot; tonal :label-always-minimized=&quot;lpMin&quot; />
+    <MTextField v-model=&quot;lpSite&quot; label=&quot;Website&quot; placeholder=&quot;google.com&quot; :label-always-minimized=&quot;lpMin&quot; />
+    <MTextField v-model=&quot;lpSite&quot; label=&quot;Website&quot; placeholder=&quot;google.com&quot; variant=&quot;outlined&quot; :label-always-minimized=&quot;lpMin&quot; />
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; label-position=&quot;above&quot; />
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; placeholder=&quot;example@gmail.com&quot; variant=&quot;outlined&quot; label-position=&quot;above&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCheckbox, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const email = ref('')
+const lpSite = ref('')
+const lpMin = ref(false)`"
     >
       <div class="flex w-full max-w-2xl flex-col gap-4">
         <MCheckbox v-model="lpMin" label="Show placeholder even when unfocused" />
@@ -198,9 +241,25 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Label Alignment"
       description="label-alignment and label-expanded-alignment are Compose's TextFieldLabelPosition minimizedAlignment and expandedAlignment (Above(alignment) for a label above the box): where the label sits while it's small, and while it rests large in the empty field. The label slides from one place to the other as it floats, as Compose's does (the tonal field and the outlined one with an icon below: empty them, then focus them). On the outlined border the small label is aligned between the 16dp paddings, a leading icon or not, its cutout following it."
-      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-alignment=&quot;center&quot; label-expanded-alignment=&quot;center&quot; />
-<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; variant=&quot;outlined&quot; label-alignment=&quot;center&quot; />
-<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-position=&quot;above&quot; label-alignment=&quot;center&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-2xl flex-col gap-4&quot;>
+  <MSegmentedButton
+    v-model=&quot;laAlign&quot;
+    :options=&quot;[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }]&quot;
+  />
+  <div class=&quot;grid grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; :label-alignment=&quot;laAlign&quot; :label-expanded-alignment=&quot;laAlign&quot; />
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; variant=&quot;outlined&quot; :label-alignment=&quot;laAlign&quot; :label-expanded-alignment=&quot;laAlign&quot; />
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; tonal :label-alignment=&quot;laAlign&quot; />
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; variant=&quot;outlined&quot; leading-icon=&quot;person&quot; :label-alignment=&quot;laAlign&quot; />
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; label-position=&quot;above&quot; :label-alignment=&quot;laAlign&quot; />
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; placeholder=&quot;Ada Lovelace&quot; variant=&quot;outlined&quot; label-always-minimized :label-alignment=&quot;laAlign&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const name = ref('')
+const laAlign = ref<'start' | 'center' | 'end'>('center')`"
     >
       <div class="flex w-full max-w-2xl flex-col gap-4">
         <MSegmentedButton
@@ -221,8 +280,21 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Prefix & Suffix"
       description="prefix and suffix are Compose's: text around the value that shows while the field is focused or has a value, fading in on FastEffects (always shown with label-always-minimized, as in the Expressive samples). The placeholder fades in too."
-      :code="`<MTextField v-model=&quot;site&quot; label=&quot;Label&quot; prefix=&quot;www.&quot; suffix=&quot;.com&quot; placeholder=&quot;google&quot; tonal />
-<MTextField v-model=&quot;price&quot; label=&quot;Price&quot; prefix=&quot;$&quot; suffix=&quot;USD&quot; variant=&quot;outlined&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-2xl flex-col gap-4&quot;>
+  <MCheckbox v-model=&quot;affixMin&quot; label=&quot;Show placeholder even when unfocused&quot; />
+  <div class=&quot;grid grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+    <MTextField v-model=&quot;affixSite&quot; label=&quot;Label&quot; prefix=&quot;www.&quot; suffix=&quot;.com&quot; placeholder=&quot;google&quot; tonal :label-always-minimized=&quot;affixMin&quot; />
+    <MTextField v-model=&quot;affixSite&quot; label=&quot;Label&quot; prefix=&quot;www.&quot; suffix=&quot;.com&quot; placeholder=&quot;google&quot; variant=&quot;outlined&quot; tonal :label-always-minimized=&quot;affixMin&quot; />
+    <MTextField v-model=&quot;affixPrice&quot; label=&quot;Price&quot; prefix=&quot;$&quot; suffix=&quot;USD&quot; :label-always-minimized=&quot;affixMin&quot; />
+    <MTextField v-model=&quot;affixPrice&quot; label=&quot;Price&quot; prefix=&quot;$&quot; suffix=&quot;USD&quot; leading-icon=&quot;sell&quot; clearable variant=&quot;outlined&quot; :label-always-minimized=&quot;affixMin&quot; />
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCheckbox, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const affixSite = ref('')
+const affixPrice = ref('')
+const affixMin = ref(false)`"
     >
       <div class="flex w-full max-w-2xl flex-col gap-4">
         <MCheckbox v-model="affixMin" label="Show placeholder even when unfocused" />
@@ -238,10 +310,19 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Connected Fields"
       description="MTextFieldGroup stacks fields into one block, as Compose's ExpressiveConnectedTextFieldsSample draws them: 2dp apart, 12dp outer corners, 4dp where two fields meet. A field showing a message below it (an error) breaks the block there. Not an M3 component of its own (in Compose each field's shape is set by hand); meant for tonal fields."
-      :code="`<MTextFieldGroup>
-  <MTextField v-model=&quot;first&quot; label=&quot;First name&quot; tonal />
-  <MTextField v-model=&quot;last&quot; label=&quot;Last name&quot; tonal />
-</MTextFieldGroup>`"
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-4&quot;>
+  <MTextFieldGroup>
+    <MTextField v-model=&quot;first&quot; :label=&quot;firstErr ? 'First name*' : 'First name'&quot; :error=&quot;firstErr ? 'Text is invalid' : undefined&quot; tonal />
+    <MTextField v-model=&quot;last&quot; label=&quot;Last name&quot; tonal />
+  </MTextFieldGroup>
+  <MCheckbox v-model=&quot;firstErr&quot; label=&quot;Show first name error&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextFieldGroup, MTextField, MCheckbox } from '@m3ui-vue/m3ui-vue'
+
+const first = ref('')
+const last = ref('')
+const firstErr = ref(false)`"
     >
       <div class="flex w-full max-w-sm flex-col gap-4">
         <MTextFieldGroup>
@@ -255,11 +336,18 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Density"
       description="M3 has a single 56px text field; comfortable (48px) and compact (40px) are for dense forms, toolbars and table filters."
-      :code="`<template>
-  <MTextField v-model=&quot;value&quot; label=&quot;Default&quot; />
-  <MTextField v-model=&quot;value&quot; label=&quot;Comfortable&quot; density=&quot;comfortable&quot; />
-  <MTextField v-model=&quot;value&quot; label=&quot;Compact&quot; density=&quot;compact&quot; leading-icon=&quot;search&quot; clearable />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Default&quot; />
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Comfortable&quot; density=&quot;comfortable&quot; />
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Compact&quot; density=&quot;compact&quot; leading-icon=&quot;search&quot; clearable />
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Default&quot; variant=&quot;outlined&quot; />
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Comfortable&quot; variant=&quot;outlined&quot; density=&quot;comfortable&quot; />
+  <MTextField v-model=&quot;densityValue&quot; label=&quot;Compact&quot; variant=&quot;outlined&quot; density=&quot;compact&quot; leading-icon=&quot;search&quot; clearable />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const densityValue = ref('Ada Lovelace')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-3">
         <MTextField v-model="densityValue" label="Default" />
@@ -274,10 +362,15 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Icons & Types"
       description="Leading icons and different input types."
-      :code="`<template>
-  <MTextField v-model=&quot;val&quot; label=&quot;Email&quot; type=&quot;email&quot; leading-icon=&quot;mail&quot; />
-  <MTextField v-model=&quot;val&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;textFilled&quot; label=&quot;Email&quot; type=&quot;email&quot; leading-icon=&quot;mail&quot; hint=&quot;We'll never share your email&quot; />
+  <MTextField v-model=&quot;textPassword&quot; label=&quot;Password&quot; type=&quot;password&quot; leading-icon=&quot;lock&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const textFilled = ref('')
+const textPassword = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textFilled" label="Email" type="email" leading-icon="mail" hint="We'll never share your email" />
@@ -288,11 +381,18 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Password"
       description="Compose's SecureTextField: revealable adds the eye toggle from its sample (Show password / Hide password, with a tooltip), bound with v-model:password-visible if you need its state. obfuscation=&quot;reveal-last-typed&quot; shows each character typed for 1.5s, as Android does (TextObfuscationMode.RevealLastTyped); on the web it's an approximation (a text input showing bullets), so password managers may not fill it."
-      :code="`<template>
-  <MTextField v-model=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; revealable />
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+  <MTextField v-model=&quot;pwReveal&quot; label=&quot;Password&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot; revealable />
   <MTextField v-model=&quot;pin&quot; label=&quot;Reveal last typed&quot; type=&quot;password&quot; obfuscation=&quot;reveal-last-typed&quot; revealable />
-  <MTextField v-model=&quot;password&quot; v-model:password-visible=&quot;shown&quot; label=&quot;Outlined&quot; type=&quot;password&quot; variant=&quot;outlined&quot; revealable />
-</template>`"
+  <MTextField v-model=&quot;pwOutlined&quot; v-model:password-visible=&quot;shown&quot; label=&quot;Outlined&quot; type=&quot;password&quot; variant=&quot;outlined&quot; autocomplete=&quot;new-password&quot; revealable :hint=&quot;shown ? 'Shown' : 'Hidden'&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const pwReveal = ref('')
+const pin = ref('')
+const pwOutlined = ref('')
+const shown = ref(false)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-3">
         <MTextField v-model="pwReveal" label="Password" type="password" autocomplete="new-password" revealable />
@@ -304,12 +404,21 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="States"
       description="Error, disabled, required, and multiline."
-      :code="`<template>
-  <MTextField v-model=&quot;val&quot; label=&quot;Username&quot; :error=&quot;true&quot; error-label=&quot;Already taken&quot; />
-  <MTextField v-model=&quot;val&quot; label=&quot;Disabled&quot; :disabled=&quot;true&quot; />
-  <MTextField v-model=&quot;val&quot; label=&quot;Full name&quot; :required=&quot;true&quot; />
-  <MTextField v-model=&quot;val&quot; label=&quot;Bio&quot; :multiline=&quot;true&quot; :rows=&quot;3&quot; />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;textError&quot; label=&quot;Username&quot; :error=&quot;true&quot; error-label=&quot;Already taken&quot; />
+  <MTextField model-value=&quot;Can't edit this&quot; label=&quot;Disabled&quot; :disabled=&quot;true&quot; />
+  <MTextField v-model=&quot;textRequired&quot; label=&quot;Full name&quot; :required=&quot;true&quot; />
+</div>
+<div class=&quot;mt-4 grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;textMultiline&quot; label=&quot;Bio&quot; :multiline=&quot;true&quot; :rows=&quot;3&quot; leading-icon=&quot;edit_note&quot; />
+  <MTextField v-model=&quot;textMultiline&quot; label=&quot;Bio&quot; :multiline=&quot;true&quot; :rows=&quot;3&quot; leading-icon=&quot;edit_note&quot; variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const textMultiline = ref('')
+const textError = ref('bad value')
+const textRequired = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField v-model="textError" label="Username" :error="true" error-label="Already taken" />
@@ -325,8 +434,15 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Auto-growing"
       description="With autoGrow a multiline field starts at rows and grows with the text up to maxRows, then scrolls, with no drag handle. For your own bare textarea (a chat composer), the useAutoGrow composable does the same."
-      :code="`<MTextField v-model=&quot;text&quot; label=&quot;Message&quot; multiline auto-grow :rows=&quot;1&quot; :max-rows=&quot;6&quot; />
-<MTextField v-model=&quot;text&quot; label=&quot;Description&quot; multiline auto-grow :rows=&quot;2&quot; variant=&quot;outlined&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+  <MTextField v-model=&quot;textGrow&quot; label=&quot;Message&quot; multiline auto-grow :rows=&quot;1&quot; :max-rows=&quot;6&quot; hint=&quot;1 to 6 rows, then it scrolls&quot; />
+  <MTextField v-model=&quot;textGrowOutlined&quot; label=&quot;Description&quot; multiline auto-grow :rows=&quot;2&quot; variant=&quot;outlined&quot; hint=&quot;From 2 rows, no limit&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const textGrow = ref('')
+const textGrowOutlined = ref('')`"
     >
       <div class="flex w-full max-w-md flex-col gap-4">
         <MTextField v-model="textGrow" label="Message" multiline auto-grow :rows="1" :max-rows="6" hint="1 to 6 rows, then it scrolls" />
@@ -337,8 +453,12 @@ const leadingQuery = ref('')
     <ComponentDemo
       title="Clearable"
       description="Add a clear button that appears when the field has a value."
-      :code="`<MTextField v-model=&quot;text&quot; label=&quot;Search&quot; leading-icon=&quot;search&quot; :clearable=&quot;true&quot; />`"
-      :script="`import { MTextField } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField v-model=&quot;text&quot; label=&quot;Search&quot; leading-icon=&quot;search&quot; :clearable=&quot;true&quot; />
+  <MTextField v-model=&quot;text&quot; label=&quot;Outlined&quot; leading-icon=&quot;search&quot; :clearable=&quot;true&quot; variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
 
 const text = ref('Hello world')`"
     >
@@ -351,11 +471,17 @@ const text = ref('Hello world')`"
     <ComponentDemo
       title="Trailing Slot"
       description="The trailing slot replaces the built-in clear button with any custom content — e.g. a character counter or an action icon."
-      :code="`<MTextField v-model=&quot;text&quot; label=&quot;Tweet&quot; :multiline=&quot;true&quot;>
-  <template #trailing>
-    <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ text.length }}/280</span>
-  </template>
-</MTextField>`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MTextField v-model=&quot;text&quot; label=&quot;Tweet&quot; variant=&quot;outlined&quot;>
+    <template #trailing>
+      <span class=&quot;pe-1 text-label-small text-on-surface-variant&quot;>{{ text.length }}/280</span>
+    </template>
+  </MTextField>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const text = ref('Hello')`"
     >
       <div class="w-full sm:w-80">
         <MTextField v-model="textTrailing" label="Tweet" variant="outlined">
@@ -369,21 +495,28 @@ const text = ref('Hello world')`"
     <ComponentDemo
       title="Debounce"
       description="v-model updates immediately, but the @debounced event only fires after the user stops typing. Useful for search inputs that trigger API calls."
-      :code='`<MTextField
-  v-model=&quot;search&quot;
-  label=&quot;Search API&quot;
-  leading-icon=&quot;search&quot;
-  :debounce=&quot;500&quot;
-  @debounced=&quot;fetchResults&quot;
-/>`'
-      :script='`import { MTextField } from &apos;@m3ui-vue/m3ui-vue&apos;
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MTextField
+    v-model=&quot;search&quot;
+    label=&quot;Search (500ms debounce)&quot;
+    leading-icon=&quot;search&quot;
+    :debounce=&quot;500&quot;
+    @debounced=&quot;onDebounced&quot;
+  />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+      {{ debounceLog || 'Type something — @debounced fires after 500ms of inactivity' }}
+    </p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
 
-const search = ref(&apos;&apos;)
-
-function fetchResults(value: string) {
-  // Only fires after 500ms of inactivity
-  api.search(value)
-}`'
+const search = ref('')
+const debounceLog = ref('')
+function onDebounced(v: string) {
+  debounceLog.value = \`@debounced at \${new Date().toLocaleTimeString()}: &quot;\${v}&quot;\`
+}`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTextField
@@ -404,7 +537,7 @@ function fetchResults(value: string) {
     <ComponentDemo
       title="Native attributes"
       description="Attributes that aren't props (inputmode, enterkeyhint, maxlength, pattern, readonly, aria-*, an id, native listeners like @keydown) go on the input itself; class, style and data-* stay on the field's box. Same in every text-like field, the selects (on their trigger) and the checkbox, radio and switch. On a phone this one opens the numeric keypad with a Next key."
-      :code='`<MTextField
+      :code="`<MTextField
   v-model=&quot;code&quot;
   label=&quot;Verification code&quot;
   placeholder=&quot;6 digits&quot;
@@ -412,8 +545,12 @@ function fetchResults(value: string) {
   enterkeyhint=&quot;next&quot;
   maxlength=&quot;6&quot;
   autocomplete=&quot;one-time-code&quot;
-  class=&quot;max-w-xs&quot;
-/>`'
+  class=&quot;w-full max-w-xs&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+
+const code = ref('')`"
     >
       <MTextField
         v-model="textCode"
@@ -430,13 +567,29 @@ function fetchResults(value: string) {
     <ComponentDemo
       title="Long content in a narrow field"
       description="Every field at once, 200px or 360px wide, with a long value, label and placeholder. Values in a fixed-height field stay on one line and end in an ellipsis (hover shows the whole value); native inputs scroll; chips and multiline grow downward. Nothing runs over the label, the border or the icons, in either variant, disabled or in error."
-      :code='`<div style=&quot;width: 200px&quot;>
-  <MSelect v-model=&quot;status&quot; label=&quot;Estado de cumplimiento&quot; :options=&quot;options&quot; clearable />
-  <MTextField v-model=&quot;text&quot; label=&quot;Descripción&quot; leading-icon=&quot;description&quot; clearable />
-  <MMultiSelect v-model=&quot;statuses&quot; label=&quot;Estados&quot; :options=&quot;options&quot; clearable />
-  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Período&quot; />
+      :code="`<!-- Condensed: the demo renders every field this way, at 200px or 360px -->
+<div class=&quot;flex flex-col gap-4&quot; style=&quot;width: 200px&quot;>
+  <MTextField v-model=&quot;text&quot; :label=&quot;LABEL&quot; leading-icon=&quot;description&quot; clearable hint=&quot;Una ayuda larga que también tiene que caber debajo del campo&quot; />
+  <MSelect v-model=&quot;select&quot; :label=&quot;LABEL&quot; :options=&quot;options&quot; leading-icon=&quot;rule&quot; clearable />
+  <MMultiSelect v-model=&quot;multi&quot; :label=&quot;LABEL&quot; :options=&quot;options&quot; leading-icon=&quot;checklist&quot; clearable />
+  <MDateRangePicker v-model=&quot;range&quot; :label=&quot;LABEL&quot; />
   <!-- …and every other field -->
-</div>`'
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, MMultiSelect, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const LONG = 'No cumple, pendientes y en proceso (P, EP)'
+const LABEL = 'Estado de cumplimiento del contrato vigente'
+const options = [
+  { value: 'nc', label: LONG },
+  { value: 'ok', label: 'Cumple' },
+  { value: 'p', label: 'Pendiente de revisión por el área de calidad y auditoría externa' },
+]
+
+const text = ref('Una descripción bastante más larga que el campo que la contiene')
+const select = ref<string | null>('nc')
+const multi = ref(['nc', 'p', 'ok'])
+const range = ref({ start: '2026-11-01', end: '2027-02-28' })`"
     >
       <LongContentFields />
     </ComponentDemo>

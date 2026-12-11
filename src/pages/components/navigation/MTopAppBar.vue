@@ -10,6 +10,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const topAppBarProps: PropDef[] = [
   { name: 'collapsedHeight', type: 'number', default: '64', description: "Height in px of a medium/large bar's top row, the bar's height once collapsed (Compose's collapsedHeight)" },
@@ -74,24 +75,28 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTopAppBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A top app bar in four M3 layouts — center-aligned, small, medium, and large — with a leading
-      navigation icon and trailing actions. Medium and large can be Material 3 Expressive's flexible bars,
-      with a subtitle, and any of them can react to scrolling: change color, hide, or collapse to the small bar.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTopAppBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A top app bar in four M3 layouts — center-aligned, small, medium, and large — with a leading
+        navigation icon and trailing actions. Medium and large can be Material 3 Expressive's flexible bars,
+        with a subtitle, and any of them can react to scrolling: change color, hide, or collapse to the small bar.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
       description="Four top app bar layouts: center-aligned, small, medium, and large. Medium/large are 112dp/152dp two-row layouts with the title below the top row."
-      :code="`<template>
-  <MTopAppBar title=&quot;My App&quot; variant=&quot;small&quot; navigation-icon=&quot;menu&quot;>
-    <template #actions>
-      <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
-      <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
-    </template>
-  </MTopAppBar>
-</template>`"
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MCard v-for=&quot;v in (['center', 'small', 'medium', 'large'] as const)&quot; :key=&quot;v&quot; variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar :title=&quot;\`\${v.charAt(0).toUpperCase() + v.slice(1)} variant\`&quot; :variant=&quot;v&quot; navigation-icon=&quot;menu&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MTopAppBar>
+  </MCard>
+</div>`"
     >
       <div class="w-full space-y-4">
         <MCard v-for="v in (['center', 'small', 'medium', 'large'] as const)" :key="v" variant="outlined" class="overflow-hidden">
@@ -108,8 +113,25 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Flexible Medium and Large"
       description="Material 3 Expressive's flexible bars: a bigger title, an optional subtitle, and start or centered titles."
-      :code="`<MTopAppBar variant=&quot;medium&quot; flexible title=&quot;Inbox&quot; subtitle=&quot;3 unread&quot; navigation-icon=&quot;menu&quot; />
-<MTopAppBar variant=&quot;large&quot; flexible title=&quot;Photos&quot; subtitle=&quot;Last week&quot; title-alignment=&quot;center&quot; navigation-icon=&quot;arrow_back&quot; />`"
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar variant=&quot;medium&quot; flexible title=&quot;Inbox&quot; subtitle=&quot;3 unread&quot; navigation-icon=&quot;menu&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+      </template>
+    </MTopAppBar>
+  </MCard>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar variant=&quot;large&quot; flexible title=&quot;Photos&quot; subtitle=&quot;Last week&quot; title-alignment=&quot;center&quot; navigation-icon=&quot;arrow_back&quot; navigation-label=&quot;Back&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MTopAppBar>
+  </MCard>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar title=&quot;Inbox&quot; subtitle=&quot;3 unread&quot; navigation-icon=&quot;menu&quot; />
+  </MCard>
+</div>`"
     >
       <div class="w-full space-y-4">
         <MCard variant="outlined" class="overflow-hidden">
@@ -135,19 +157,53 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Scroll Behaviors"
       description="Scroll the list. Pinned stays and changes color; enter-always hides while you scroll down (a medium/large bar collapses to the small one) and comes back as soon as you scroll up; exit-until-collapsed shrinks with the content and expands only at the top. With enter-always and exit-until-collapsed you can also drag the bar itself, by finger or mouse, to collapse or expand it; let go and it flings and snaps like a scroll (dragResize). The bar is the first child of the scrolling element."
-      :code="`<div ref=&quot;scrollEl&quot; class=&quot;h-[480px] overflow-y-auto&quot;>
-  <MTopAppBar
-    variant=&quot;${scrollVariant}&quot;
-    flexible
-    title=&quot;Inbox&quot;
-    subtitle=&quot;24 messages&quot;
-    navigation-icon=&quot;menu&quot;
-    scroll-behavior=&quot;${behavior}&quot;
-    :scroll-target=&quot;scrollEl&quot;
-  />
-  <!-- the list -->
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;behavior&quot; :options=&quot;behaviorOptions&quot; density=&quot;compact&quot; />
+  <MSegmentedButton v-model=&quot;scrollVariant&quot; :options=&quot;scrollVariantOptions&quot; density=&quot;compact&quot; />
+  <div ref=&quot;scrollEl&quot; class=&quot;h-[480px] overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+    <MTopAppBar
+      :key=&quot;\`\${behavior}-\${scrollVariant}\`&quot;
+      :variant=&quot;scrollVariant&quot;
+      flexible
+      title=&quot;Inbox&quot;
+      subtitle=&quot;24 messages&quot;
+      navigation-icon=&quot;menu&quot;
+      :scroll-behavior=&quot;behavior&quot;
+      :scroll-target=&quot;scrollEl&quot;
+    >
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+      </template>
+    </MTopAppBar>
+    <div
+      v-for=&quot;m in mails&quot;
+      :key=&quot;m.subject&quot;
+      class=&quot;border-b border-outline-variant px-4 py-3&quot;
+    >
+      <p class=&quot;text-title-small text-on-surface&quot;>{{ m.from }}</p>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ m.subject }}</p>
+    </div>
+  </div>
 </div>`"
-      :script="`const scrollEl = ref<HTMLElement | null>(null)`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton, MTopAppBar, MIconButton, type SegmentedOption } from '@m3ui-vue/m3ui-vue'
+
+type Behavior = 'pinned' | 'enter-always' | 'exit-until-collapsed'
+const behavior = ref<Behavior>('exit-until-collapsed')
+const behaviorOptions: SegmentedOption[] = [
+  { value: 'pinned', label: 'Pinned' },
+  { value: 'enter-always', label: 'Enter always' },
+  { value: 'exit-until-collapsed', label: 'Exit until collapsed' },
+]
+type ScrollVariant = 'small' | 'medium' | 'large'
+const scrollVariant = ref<ScrollVariant>('medium')
+const scrollVariantOptions: SegmentedOption[] = [
+  { value: 'small', label: 'Small' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'large', label: 'Large' },
+]
+const scrollEl = ref<HTMLElement | null>(null)
+const mails = Array.from({ length: 24 }, (_, i) => ({ from: ['Ana', 'Bruno', 'Carla', 'Diego'][i % 4], subject: \`Message \${i + 1}\` }))`"
     >
       <div class="flex w-full max-w-sm flex-col gap-3">
         <MSegmentedButton v-model="behavior" :options="behaviorOptions" density="compact" />
@@ -182,16 +238,28 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Custom Heights and Titles"
       description="collapsed-height and expanded-height set a medium/large bar's heights (Compose's TwoRowsTopAppBar), and #title / #subtitle get { expanded } so the big row and the collapsed one can say different things. Scroll the list."
-      :code="`<MTopAppBar
-  variant=&quot;large&quot;
-  :collapsed-height=&quot;56&quot;
-  :expanded-height=&quot;200&quot;
-  scroll-behavior=&quot;exit-until-collapsed&quot;
-  :scroll-target=&quot;scrollEl&quot;
-  navigation-icon=&quot;arrow_back&quot;
->
-  <template #title=&quot;{ expanded }&quot;>{{ expanded ? 'Good morning, Ana' : 'Home' }}</template>
-</MTopAppBar>`"
+      :code="`<div ref=&quot;scrollEl&quot; class=&quot;h-[420px] w-full max-w-sm overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+  <MTopAppBar
+    variant=&quot;large&quot;
+    :collapsed-height=&quot;56&quot;
+    :expanded-height=&quot;200&quot;
+    scroll-behavior=&quot;exit-until-collapsed&quot;
+    :scroll-target=&quot;scrollEl&quot;
+    navigation-icon=&quot;arrow_back&quot;
+    navigation-label=&quot;Back&quot;
+  >
+    <template #title=&quot;{ expanded }&quot;>{{ expanded ? 'Good morning, Ana' : 'Home' }}</template>
+  </MTopAppBar>
+  <div v-for=&quot;m in mails&quot; :key=&quot;m.subject&quot; class=&quot;border-b border-outline-variant px-4 py-3&quot;>
+    <p class=&quot;text-title-small text-on-surface&quot;>{{ m.from }}</p>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ m.subject }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTopAppBar } from '@m3ui-vue/m3ui-vue'
+
+const scrollEl = ref<HTMLElement | null>(null)
+const mails = Array.from({ length: 24 }, (_, i) => ({ from: ['Ana', 'Bruno', 'Carla', 'Diego'][i % 4], subject: \`Message \${i + 1}\` }))`"
     >
       <div ref="customScrollEl" class="h-[420px] w-full max-w-sm overflow-y-auto rounded-xl border border-outline-variant bg-surface">
         <MTopAppBar
@@ -215,10 +283,17 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Reversed List (Chat)"
       description="A chat list that starts at its newest message (flex-direction: column-reverse) works with enter-always too, as Compose's EnterAlwaysTopAppBarWithReverseScrolling: the bar takes the scrolled color away from the newest message, hides as you scroll toward it and comes back as you scroll to older ones."
-      :code="`<MTopAppBar title=&quot;Ana&quot; scroll-behavior=&quot;enter-always&quot; :scroll-target=&quot;list&quot; />
-<div ref=&quot;list&quot; class=&quot;flex flex-col-reverse overflow-y-auto&quot;>
-  <!-- newest message first -->
+      :code="`<div class=&quot;flex h-[420px] w-full max-w-sm flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface&quot;>
+  <MTopAppBar title=&quot;Ana&quot; navigation-icon=&quot;arrow_back&quot; navigation-label=&quot;Back&quot; scroll-behavior=&quot;enter-always&quot; :scroll-target=&quot;list&quot; :safe-area=&quot;false&quot; />
+  <div ref=&quot;list&quot; class=&quot;flex min-h-0 flex-1 flex-col-reverse gap-2 overflow-y-auto p-3&quot;>
+    <div v-for=&quot;m in chat&quot; :key=&quot;m.id&quot; class=&quot;max-w-[75%] rounded-2xl px-3 py-2 text-body-medium&quot; :class=&quot;m.mine ? 'self-end bg-primary-container text-on-primary-container' : 'self-start bg-surface-container-high text-on-surface'&quot;>{{ m.text }}</div>
+  </div>
 </div>`"
+      :script="`import { ref } from 'vue'
+import { MTopAppBar } from '@m3ui-vue/m3ui-vue'
+
+const list = ref<HTMLElement | null>(null)
+const chat = Array.from({ length: 40 }, (_, i) => ({ id: i, mine: i % 3 === 0, text: \`Message \${40 - i}\` }))`"
     >
       <div class="flex h-[420px] w-full max-w-sm flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface">
         <MTopAppBar title="Ana" navigation-icon="arrow_back" navigation-label="Back" scroll-behavior="enter-always" :scroll-target="chatEl" :safe-area="false" />
@@ -231,13 +306,29 @@ const adaptiveActions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Adaptive Actions"
       description="Put an MAppBarRow in #actions (Compose's SimpleTopAppBarWithAdaptiveActions): the actions that don't fit go into a ⋮ menu by their label. As in Compose, the actions are laid out first and the title takes what's left, so cap them with max-item-count: M3 asks for 3 at most in a compact width and 5 elsewhere (useWindowSizeClass). Drag the frame's corner."
-      :code="`<MTopAppBar title=&quot;Inbox&quot; navigation-icon=&quot;arrow_back&quot;>
-  <template #actions>
-    <MAppBarRow :items=&quot;actions&quot; :max-item-count=&quot;widthClass === 'compact' ? 3 : 5&quot; />
-  </template>
-</MTopAppBar>
+      :code="`<div class=&quot;w-full&quot;>
+  <div ref=&quot;adaptiveFrame&quot; class=&quot;overflow-hidden rounded-xl border border-outline-variant&quot; style=&quot;resize: horizontal; width: 680px; min-width: 220px; max-width: 100%&quot;>
+    <MTopAppBar title=&quot;Inbox&quot; navigation-icon=&quot;arrow_back&quot; navigation-label=&quot;Back&quot;>
+      <template #actions><MAppBarRow :items=&quot;actions&quot; :max-item-count=&quot;adaptiveMax&quot; /></template>
+    </MTopAppBar>
+  </div>
+  <p class=&quot;mt-2 text-body-small text-on-surface-variant&quot;>Drag the frame's bottom-right corner to resize it.</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MTopAppBar, MAppBarRow, type AppBarRowItem, useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
 
-const { widthClass } = useWindowSizeClass()`"
+const starred = ref(false)
+// M3: 3 actions at most in a compact width, 5 elsewhere (as Compose's sample); the frame stands in for the window
+const adaptiveFrame = ref<HTMLElement | null>(null)
+const { widthClass: adaptiveWidth } = useWindowSizeClass(adaptiveFrame)
+const adaptiveMax = computed(() => (adaptiveWidth.value === 'compact' ? 3 : 5))
+const actions = computed<AppBarRowItem[]>(() => [
+  { icon: 'attach_file', label: 'Attach' },
+  { icon: 'star', label: 'Star', checked: starred.value, onCheckedChange: (v) => (starred.value = v) },
+  { icon: 'archive', label: 'Archive' },
+  { icon: 'delete', label: 'Delete' },
+  { icon: 'mark_email_unread', label: 'Mark unread' },
+])`"
     >
       <div class="w-full">
         <div ref="adaptiveFrame" class="overflow-hidden rounded-xl border border-outline-variant" style="resize: horizontal; width: 680px; min-width: 220px; max-width: 100%">
@@ -252,7 +343,16 @@ const { widthClass } = useWindowSizeClass()`"
     <ComponentDemo
       title="Elevated"
       description="elevated swaps the container to surface-container and adds shadow elevation 2, matching the on-scroll state — use it once the page content has scrolled under the bar."
-      :code="`<MTopAppBar title=&quot;My App&quot; :elevated=&quot;true&quot; navigation-icon=&quot;menu&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar title=&quot;Elevated&quot; :elevated=&quot;true&quot; navigation-icon=&quot;menu&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+      </template>
+    </MTopAppBar>
+    <div class=&quot;flex h-16 items-center justify-center text-body-medium text-on-surface-variant&quot;>Content below</div>
+  </MCard>
+</div>`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="overflow-hidden">
@@ -269,11 +369,17 @@ const { widthClass } = useWindowSizeClass()`"
     <ComponentDemo
       title="Bordered"
       description="Use the bordered prop to add a bottom border. Useful when the app bar sits above content without elevation."
-      :code="`<MTopAppBar title=&quot;My App&quot; :bordered=&quot;true&quot; navigation-icon=&quot;arrow_back&quot;>
-  <template #actions>
-    <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
-  </template>
-</MTopAppBar>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar title=&quot;Bordered&quot; :bordered=&quot;true&quot; navigation-icon=&quot;arrow_back&quot;>
+      <template #actions>
+        <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MTopAppBar>
+    <div class=&quot;flex h-16 items-center justify-center text-body-medium text-on-surface-variant&quot;>Content below</div>
+  </MCard>
+</div>`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="overflow-hidden">
@@ -291,16 +397,19 @@ const { widthClass } = useWindowSizeClass()`"
     <ComponentDemo
       title="Navigation Slot"
       description="Use the #navigation slot for full control over the leading area — for example, to conditionally show a menu icon only on mobile. When overridden this way, the navigation event is no longer emitted by MTopAppBar itself."
-      :code="`<MTopAppBar title=&quot;Dashboard&quot;>
-  <template #navigation>
-    <MResponsive hide=&quot;md-up&quot; tag=&quot;span&quot;>
-      <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; @click=&quot;drawerOpen = true&quot; />
-    </MResponsive>
-  </template>
-  <template #actions>
-    <MIconButton icon=&quot;notifications&quot; label=&quot;Alerts&quot; />
-  </template>
-</MTopAppBar>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MTopAppBar title=&quot;Dashboard&quot; :bordered=&quot;true&quot;>
+      <template #navigation>
+        <MIconButton icon=&quot;menu&quot; label=&quot;Menu&quot; />
+      </template>
+      <template #actions>
+        <MIconButton icon=&quot;notifications&quot; label=&quot;Alerts&quot; />
+        <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+      </template>
+    </MTopAppBar>
+  </MCard>
+</div>`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="overflow-hidden">

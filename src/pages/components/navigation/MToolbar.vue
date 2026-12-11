@@ -9,6 +9,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toolbarProps: PropDef[] = [
   { name: 'variant', type: "'docked' | 'floating'", default: "'docked'", description: "Docked (edge-attached, full width/height: M3's docked toolbar, Compose's FlexibleBottomAppBar) or floating (rounded pill: Compose's Horizontal/VerticalFloatingToolbar)" },
@@ -53,20 +54,44 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MToolbar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A container for grouping icon buttons and actions — docked to an edge or floating as a rounded pill,
-      horizontal or vertical, with an optional paired FAB.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MToolbar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A container for grouping icon buttons and actions — docked to an edge or floating as a rounded pill,
+        horizontal or vertical, with an optional paired FAB.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Floating Toolbar"
       description="Floating variant with rounded corners and shadow. Supports different color schemes."
-      :code="`<MToolbar variant=&quot;floating&quot;>
-  <MIconButton icon=&quot;format_bold&quot; />
-  <MIconButton icon=&quot;format_italic&quot; />
-  <MIconButton icon=&quot;format_underlined&quot; />
-</MToolbar>`"
+      :code="`<div class=&quot;flex flex-col items-center gap-4&quot;>
+  <MToolbar variant=&quot;floating&quot;>
+    <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
+    <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
+    <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
+    <MDivider vertical class=&quot;h-6 my-auto&quot; />
+    <MIconButton icon=&quot;format_align_left&quot; label=&quot;Align left&quot; />
+    <MIconButton icon=&quot;format_align_center&quot; label=&quot;Align center&quot; />
+    <MIconButton icon=&quot;format_align_right&quot; label=&quot;Align right&quot; />
+  </MToolbar>
+
+  <MToolbar variant=&quot;floating&quot; color=&quot;primary&quot;>
+    <MIconButton icon=&quot;undo&quot; label=&quot;Undo&quot; />
+    <MIconButton icon=&quot;redo&quot; label=&quot;Redo&quot; />
+    <MDivider vertical class=&quot;h-6 my-auto&quot; />
+    <MIconButton icon=&quot;content_cut&quot; label=&quot;Cut&quot; />
+    <MIconButton icon=&quot;content_copy&quot; label=&quot;Copy&quot; />
+    <MIconButton icon=&quot;content_paste&quot; label=&quot;Paste&quot; />
+  </MToolbar>
+
+  <MToolbar variant=&quot;floating&quot; color=&quot;tertiary&quot;>
+    <MIconButton icon=&quot;brush&quot; label=&quot;Brush&quot; />
+    <MIconButton icon=&quot;palette&quot; label=&quot;Color&quot; />
+    <MIconButton icon=&quot;format_paint&quot; label=&quot;Fill&quot; />
+    <MIconButton icon=&quot;auto_fix_high&quot; label=&quot;Magic&quot; />
+  </MToolbar>
+</div>`"
     >
       <div class="flex flex-col items-center gap-4">
         <MToolbar variant="floating">
@@ -100,12 +125,40 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="With FAB"
       description="Pair the toolbar with a FAB at start or end for emphasis on a primary action. The toolbar sizes and colors an MFab in the slot; its label names it. Longer than the room it has, the toolbar part scrolls (Compose's horizontalScroll), as the narrow one below does."
-      :code="`<MToolbar variant=&quot;floating&quot; fab-position=&quot;end&quot;>
-  <MIconButton icon=&quot;edit&quot; />
-  <template #fab>
-    <MFab icon=&quot;add&quot; label=&quot;New&quot; />
-  </template>
-</MToolbar>`"
+      :code="`<div class=&quot;flex flex-col items-center gap-4&quot;>
+  <MToolbar variant=&quot;floating&quot; fab-position=&quot;end&quot;>
+    <MIconButton icon=&quot;image&quot; label=&quot;Photo&quot; />
+    <MIconButton icon=&quot;videocam&quot; label=&quot;Video&quot; />
+    <MIconButton icon=&quot;mic&quot; label=&quot;Audio&quot; />
+    <MIconButton icon=&quot;attach_file&quot; label=&quot;File&quot; />
+    <template #fab>
+      <MFab icon=&quot;send&quot; label=&quot;Send&quot; />
+    </template>
+  </MToolbar>
+
+  <MToolbar variant=&quot;floating&quot; fab-position=&quot;start&quot; color=&quot;secondary&quot;>
+    <MIconButton icon=&quot;reply&quot; label=&quot;Reply&quot; />
+    <MIconButton icon=&quot;forward&quot; label=&quot;Forward&quot; />
+    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; />
+    <template #fab>
+      <MFab icon=&quot;edit&quot; label=&quot;Compose&quot; color=&quot;secondary&quot; />
+    </template>
+  </MToolbar>
+
+  <div class=&quot;w-64 max-w-full&quot;>
+    <MToolbar variant=&quot;floating&quot; fab-position=&quot;end&quot;>
+      <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
+      <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
+      <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
+      <MIconButton icon=&quot;strikethrough_s&quot; label=&quot;Strikethrough&quot; />
+      <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
+      <MIconButton icon=&quot;format_list_bulleted&quot; label=&quot;List&quot; />
+      <template #fab>
+        <MFab icon=&quot;check&quot; label=&quot;Done&quot; />
+      </template>
+    </MToolbar>
+  </div>
+</div>`"
     >
       <div class="flex flex-col items-center gap-4">
         <MToolbar variant="floating" fab-position="end">
@@ -146,17 +199,26 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Collapsing to a Center Button"
       description="#leading and #trailing close toward the center (the default slot) when v-model:expanded is false, on M3 Expressive's FastSpatial spring. Typically a filled button in the middle that stays. Alone, the center gets extra side padding so the pill's edge is as far from the button as its top is (Compose's minimumInteractiveBalancedPadding)."
-      :code="`<MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot;>
-  <template #leading>
-    <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
-    <MIconButton icon=&quot;bookmark&quot; label=&quot;Save&quot; />
-  </template>
-  <MIconButton icon=&quot;add&quot; label=&quot;New&quot; variant=&quot;filled&quot; class=&quot;w-16&quot; />
-  <template #trailing>
-    <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
-    <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
-  </template>
-</MToolbar>`"
+      :code="`<div class=&quot;flex flex-col items-center gap-4&quot;>
+  <MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot;>
+    <template #leading>
+      <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      <MIconButton icon=&quot;bookmark&quot; label=&quot;Save&quot; />
+    </template>
+    <MIconButton icon=&quot;add&quot; label=&quot;New&quot; variant=&quot;filled&quot; class=&quot;w-16&quot; />
+    <template #trailing>
+      <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+      <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+    </template>
+  </MToolbar>
+  <MButton variant=&quot;tonal&quot; :icon=&quot;expanded ? 'unfold_less' : 'unfold_more'&quot; @click=&quot;expanded = !expanded&quot;>
+    {{ expanded ? 'Collapse' : 'Expand' }}
+  </MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToolbar, MIconButton, MButton } from '@m3ui-vue/m3ui-vue'
+
+const expanded = ref(true)`"
     >
       <div class="flex flex-col items-center gap-4">
         <MToolbar v-model:expanded="centered" variant="floating">
@@ -179,15 +241,22 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="FAB That Hides the Toolbar"
       description="With a FAB, a collapsed toolbar closes into it and the FAB grows from 56 to 80px, keeping the toolbar's footprint so nothing around it moves; its shadow fades out as it closes (Level 1 to 0, like Compose). Toggle expanded from the FAB's click."
-      :code="`<MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot; fab-position=&quot;end&quot;>
-  <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
-  <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
-  <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
-  <template #fab>
-    <MFab :icon=&quot;expanded ? 'close' : 'edit'&quot; :label=&quot;expanded ? 'Hide tools' : 'Show tools'&quot;
-      @click=&quot;expanded = !expanded&quot; />
-  </template>
-</MToolbar>`"
+      :code="`<div class=&quot;flex flex-col items-center gap-6&quot;>
+  <MToolbar v-model:expanded=&quot;expanded&quot; variant=&quot;floating&quot; fab-position=&quot;end&quot;>
+    <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
+    <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
+    <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
+    <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
+    <MIconButton icon=&quot;format_list_bulleted&quot; label=&quot;List&quot; />
+    <template #fab>
+      <MFab :icon=&quot;expanded ? 'close' : 'edit'&quot; :label=&quot;expanded ? 'Hide tools' : 'Show tools'&quot; @click=&quot;expanded = !expanded&quot; />
+    </template>
+  </MToolbar>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToolbar, MIconButton, MFab } from '@m3ui-vue/m3ui-vue'
+
+const expanded = ref(true)`"
     >
       <div class="flex flex-col items-center gap-6">
         <MToolbar v-model:expanded="fabbed" variant="floating" fab-position="end">
@@ -206,14 +275,23 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Collapse on Scroll"
       description="Opt in with collapse-on-scroll: the toolbar collapses as the content scrolls down and comes back as it scrolls up. Pass the scrolling element (a template ref or a CSS selector), or true for the window."
-      :code="`<div ref=&quot;list&quot; class=&quot;overflow-y-auto&quot;>…</div>
-<MToolbar :collapse-on-scroll=&quot;list&quot; variant=&quot;floating&quot; fab-position=&quot;end&quot;>
-  <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
-  <MIconButton icon=&quot;filter_list&quot; label=&quot;Filter&quot; />
-  <template #fab>
-    <MFab icon=&quot;add&quot; label=&quot;New&quot; />
-  </template>
-</MToolbar>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <div ref=&quot;list&quot; class=&quot;h-full overflow-y-auto px-4 pb-28 pt-2&quot;>
+    <div v-for=&quot;n in 40&quot; :key=&quot;n&quot; class=&quot;border-b border-outline-variant py-3 text-body-large text-on-surface&quot;>Item {{ n }}</div>
+  </div>
+  <MToolbar :collapse-on-scroll=&quot;list&quot; variant=&quot;floating&quot; fab-position=&quot;end&quot; class=&quot;absolute bottom-4 end-4&quot;>
+    <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+    <MIconButton icon=&quot;filter_list&quot; label=&quot;Filter&quot; />
+    <MIconButton icon=&quot;sort&quot; label=&quot;Sort&quot; />
+    <template #fab>
+      <MFab icon=&quot;add&quot; label=&quot;New&quot; />
+    </template>
+  </MToolbar>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToolbar, MIconButton, MFab } from '@m3ui-vue/m3ui-vue'
+
+const list = ref<HTMLElement | null>(null)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant">
         <div ref="scroller" class="h-full overflow-y-auto px-4 pb-28 pt-2">
@@ -233,13 +311,21 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Hide on Scroll"
       description="hide-on-scroll slides the whole toolbar off an edge (hide-direction, bottom by default) as the content scrolls down, following the scroll, and brings it back as it scrolls up; when the scroll stops it finishes showing or hiding, whichever is nearer. In Compose this is exitAlwaysScrollBehavior. M3 places a floating toolbar 16dp from the edge."
-      :code="`<div ref=&quot;list&quot; class=&quot;overflow-y-auto&quot;>…</div>
-<MToolbar :hide-on-scroll=&quot;list&quot; variant=&quot;floating&quot; class=&quot;absolute bottom-4 left-1/2 -translate-x-1/2&quot;>
-  <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
-  <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
-  <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
-  <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
-</MToolbar>`"
+      :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <div ref=&quot;list&quot; class=&quot;h-full overflow-y-auto px-4 pb-28 pt-2&quot;>
+    <div v-for=&quot;n in 40&quot; :key=&quot;n&quot; class=&quot;border-b border-outline-variant py-3 text-body-large text-on-surface&quot;>Paragraph {{ n }}</div>
+  </div>
+  <MToolbar :hide-on-scroll=&quot;list&quot; variant=&quot;floating&quot; class=&quot;absolute bottom-4 left-1/2 -translate-x-1/2&quot;>
+    <MIconButton icon=&quot;format_bold&quot; label=&quot;Bold&quot; />
+    <MIconButton icon=&quot;format_italic&quot; label=&quot;Italic&quot; />
+    <MIconButton icon=&quot;format_underlined&quot; label=&quot;Underline&quot; />
+    <MIconButton icon=&quot;link&quot; label=&quot;Link&quot; />
+  </MToolbar>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToolbar, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const list = ref<HTMLElement | null>(null)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant">
         <div ref="hideScroller" class="h-full overflow-y-auto px-4 pb-28 pt-2">
@@ -263,6 +349,18 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <MFab icon=&quot;edit&quot; label=&quot;Edit&quot; />
   </template>
 </MToolbar>`"
+      :script="`import { computed, ref } from 'vue'
+import { MToolbar, MAppBarRow, MFab, type AppBarRowItem } from '@m3ui-vue/m3ui-vue'
+
+const bold = ref(false)
+const items = computed<AppBarRowItem[]>(() => [
+  { icon: 'format_bold', label: 'Bold', checked: bold.value, onCheckedChange: (v) => (bold.value = v) },
+  { icon: 'format_italic', label: 'Italic' },
+  { icon: 'format_underlined', label: 'Underline' },
+  { icon: 'format_color_text', label: 'Text color' },
+  { icon: 'format_list_bulleted', label: 'Bulleted list' },
+  { icon: 'link', label: 'Insert link' },
+])`"
     >
       <MToolbar variant="floating" color="primary" fab-position="end">
         <MAppBarRow :items="overflowItems" style="max-width: 200px" />
@@ -275,10 +373,26 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Vertical"
       description="Vertical floating toolbar — useful for side panels or drawing tools."
-      :code="`<MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot;>
-  <MIconButton icon=&quot;brush&quot; />
-  <MIconButton icon=&quot;square&quot; />
-</MToolbar>`"
+      :code="`<div class=&quot;flex items-start gap-6&quot;>
+  <MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot;>
+    <MIconButton icon=&quot;brush&quot; label=&quot;Brush&quot; />
+    <MIconButton icon=&quot;square&quot; label=&quot;Rectangle&quot; />
+    <MIconButton icon=&quot;circle&quot; label=&quot;Circle&quot; />
+    <MIconButton icon=&quot;pen_size_2&quot; label=&quot;Pen&quot; />
+    <MDivider class=&quot;w-6&quot; />
+    <MIconButton icon=&quot;colorize&quot; label=&quot;Eyedropper&quot; />
+    <MIconButton icon=&quot;delete&quot; label=&quot;Eraser&quot; />
+  </MToolbar>
+
+  <MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot; color=&quot;tertiary&quot; fab-position=&quot;end&quot;>
+    <MIconButton icon=&quot;zoom_in&quot; label=&quot;Zoom in&quot; />
+    <MIconButton icon=&quot;zoom_out&quot; label=&quot;Zoom out&quot; />
+    <MIconButton icon=&quot;fit_screen&quot; label=&quot;Fit&quot; />
+    <template #fab>
+      <MFab icon=&quot;fullscreen&quot; label=&quot;Full screen&quot; />
+    </template>
+  </MToolbar>
+</div>`"
     >
       <div class="flex items-start gap-6">
         <MToolbar variant="floating" orientation="vertical">
@@ -305,14 +419,30 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Docked Toolbar"
       description="M3's docked toolbar (Compose's FlexibleBottomAppBar): edge to edge, 64px tall, no divider. It spreads the actions by default (align=&quot;between&quot;, Compose's default arrangement); align=&quot;fixed&quot; centers them 40px apart. safe-area pads it by the gesture bar when it sits at the bottom of the screen; divider brings back a line along its edge. Spans the full width (or height if vertical)."
-      :code="`<MToolbar variant=&quot;docked&quot; align=&quot;between&quot; safe-area>
-  <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
-  <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
-  <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
-  <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
-</MToolbar>
-
-<MToolbar variant=&quot;docked&quot; align=&quot;fixed&quot;>...</MToolbar>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <div class=&quot;flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant&quot;>
+      align=&quot;between&quot;
+    </div>
+    <MToolbar variant=&quot;docked&quot; align=&quot;between&quot;>
+      <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+      <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
+      <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+    </MToolbar>
+  </div>
+  <div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <div class=&quot;flex h-32 items-center justify-center bg-surface text-body-medium text-on-surface-variant&quot;>
+      align=&quot;fixed&quot;
+    </div>
+    <MToolbar variant=&quot;docked&quot; align=&quot;fixed&quot;>
+      <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+      <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
+      <MIconButton icon=&quot;more_vert&quot; label=&quot;More&quot; />
+    </MToolbar>
+  </div>
+</div>`"
     >
       <div class="flex w-full flex-col gap-4">
         <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
@@ -343,12 +473,55 @@ const overflowItems = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Image Editor"
       description="A complete image editor layout combining vertical side toolbar, horizontal bottom toolbar with FAB, and a docked top bar."
-      :code="`<MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot;>
-  <!-- tools -->
-</MToolbar>
-<MToolbar variant=&quot;floating&quot; fab-position=&quot;end&quot;>
-  <!-- actions -->
-</MToolbar>`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MToolbar variant=&quot;docked&quot; align=&quot;between&quot;>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; />
+      <span class=&quot;text-title-medium font-medium text-on-surface&quot;>Photo Editor</span>
+    </div>
+    <div class=&quot;flex items-center gap-1&quot;>
+      <MButton variant=&quot;text&quot; icon=&quot;undo&quot;>Undo</MButton>
+      <MButton variant=&quot;text&quot; icon=&quot;redo&quot;>Redo</MButton>
+      <MButton variant=&quot;tonal&quot; icon=&quot;save&quot;>Save</MButton>
+    </div>
+  </MToolbar>
+
+  <div class=&quot;flex&quot; style=&quot;height: 420px&quot;>
+    <div class=&quot;flex items-center border-e border-outline-variant bg-surface px-1 py-3&quot;>
+      <MToolbar variant=&quot;floating&quot; orientation=&quot;vertical&quot; color=&quot;surface&quot;>
+        <MIconButton icon=&quot;crop&quot; label=&quot;Crop&quot; variant=&quot;tonal&quot; />
+        <MIconButton icon=&quot;rotate_right&quot; label=&quot;Rotate&quot; />
+        <MIconButton icon=&quot;flip&quot; label=&quot;Flip&quot; />
+        <MDivider class=&quot;w-6&quot; />
+        <MIconButton icon=&quot;brush&quot; label=&quot;Brush&quot; />
+        <MIconButton icon=&quot;auto_fix_high&quot; label=&quot;Enhance&quot; />
+        <MIconButton icon=&quot;blur_on&quot; label=&quot;Blur&quot; />
+        <MDivider class=&quot;w-6&quot; />
+        <MIconButton icon=&quot;text_fields&quot; label=&quot;Text&quot; />
+        <MIconButton icon=&quot;category&quot; label=&quot;Shapes&quot; />
+      </MToolbar>
+    </div>
+
+    <div class=&quot;flex flex-1 items-center justify-center bg-surface-container-lowest&quot;>
+      <div class=&quot;flex h-48 w-64 items-center justify-center rounded-lg bg-surface-container text-body-medium text-on-surface-variant&quot;>
+        Canvas
+      </div>
+    </div>
+  </div>
+
+  <div class=&quot;flex items-center justify-center border-t border-outline-variant bg-surface px-4 py-2&quot;>
+    <MToolbar variant=&quot;floating&quot; color=&quot;secondary&quot; fab-position=&quot;end&quot;>
+      <MIconButton icon=&quot;tune&quot; label=&quot;Adjust&quot; />
+      <MIconButton icon=&quot;filter&quot; label=&quot;Filter&quot; />
+      <MIconButton icon=&quot;wb_sunny&quot; label=&quot;Light&quot; />
+      <MIconButton icon=&quot;contrast&quot; label=&quot;Contrast&quot; />
+      <MIconButton icon=&quot;palette&quot; label=&quot;Color&quot; />
+      <template #fab>
+        <MFab icon=&quot;check&quot; label=&quot;Done&quot; />
+      </template>
+    </MToolbar>
+  </div>
+</div>`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
         <MToolbar variant="docked" align="between">

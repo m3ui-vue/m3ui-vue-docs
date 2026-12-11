@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const bottomSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
@@ -65,29 +66,32 @@ function confirmDraft(value: string) {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBottomSheet</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A sheet that slides up from the bottom of the screen, capped at a 640px max width and rounded top
-      corners. Supports drag-to-dismiss via the handle bar, or tapping the scrim. As Compose's ModalBottomSheet, it
-      opens partially expanded at half its height and expands up to the top of the screen. A drag released more than 56px down, or flung faster than
-      125px/s, moves to the next state, as Compose's ModalBottomSheet does; tapping the handle collapses or expands a
-      partial sheet and dismisses one without that state. For a standard sheet that stays
-      on screen without a scrim, use <RouterLink to="/components/overlays/mbottomsheetscaffold" class="text-primary underline">MBottomSheetScaffold</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBottomSheet</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A sheet that slides up from the bottom of the screen, capped at a 640px max width and rounded top
+        corners. Supports drag-to-dismiss via the handle bar, or tapping the scrim. As Compose's ModalBottomSheet, it
+        opens partially expanded at half its height and expands up to the top of the screen. A drag released more than 56px down, or flung faster than
+        125px/s, moves to the next state, as Compose's ModalBottomSheet does; tapping the handle collapses or expands a
+        partial sheet and dismisses one without that state. For a standard sheet that stays
+        on screen without a scrim, use <RouterLink to="/components/overlays/mbottomsheetscaffold" class="text-primary underline">MBottomSheetScaffold</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Bottom Sheet"
       description="A sheet that slides up from the bottom. Supports drag-to-dismiss via the handle bar."
-      :code="`<script setup>
-const open = ref(false)
-<\/script>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Bottom Sheet</MButton>
+<MBottomSheet v-model=&quot;open&quot; title=&quot;Example Sheet&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    This is a basic bottom sheet. You can drag the handle bar at the top to dismiss it,
+    or tap the scrim behind it.
+  </p>
+</MBottomSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open Sheet</MButton>
-  <MBottomSheet v-model=&quot;open&quot; title=&quot;My Sheet&quot;>
-    <p>Sheet content goes here.</p>
-  </MBottomSheet>
-</template>`"
+const open = ref(false)`"
     >
       <MButton @click="sheetOpen = true">Open Bottom Sheet</MButton>
       <MBottomSheet v-model="sheetOpen" title="Example Sheet">
@@ -101,16 +105,20 @@ const open = ref(false)
     <ComponentDemo
       title="Fixed Max Height"
       description="maxHeight caps the sheet at any CSS length; past it the content scrolls inside. Without it the cap is 60vh."
-      :code="`<script setup>
-const open = ref(false)
-<\/script>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open 420px Sheet</MButton>
+<MBottomSheet v-model=&quot;open&quot; title=&quot;Fixed Height&quot; max-height=&quot;420px&quot;>
+  <div class=&quot;space-y-4 text-body-medium text-on-surface-variant&quot;>
+    <p>This sheet never grows past 420px; the content scrolls inside it.</p>
+    <p v-for=&quot;n in 8&quot; :key=&quot;n&quot;>
+      Paragraph {{ n }} &amp;mdash; Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+  </div>
+</MBottomSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open</MButton>
-  <MBottomSheet v-model=&quot;open&quot; title=&quot;Fixed Height&quot; max-height=&quot;420px&quot;>
-    <p>Scrollable content here...</p>
-  </MBottomSheet>
-</template>`"
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sheetMaxHeight = true">Open 420px Sheet</MButton>
       <MBottomSheet v-model="sheetMaxHeight" title="Fixed Height" max-height="420px">
@@ -127,23 +135,23 @@ const open = ref(false)
     <ComponentDemo
       title="Partially Expanded"
       description="By default (partial) a sheet opens showing half its height. Drag the handle or the content up (or scroll the wheel, or tap the handle) to expand it to the full screen; the content scrolls once it's expanded, and dragging it down from the top collapses it again. squareCornersWhenFull squares the corners when it fills the screen."
-      :code="`<script setup>
-const open = ref(false)
-const expanded = ref(false)
-<\/script>
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Partial Sheet</MButton>
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>expanded: {{ expanded }}</span>
+</div>
+<MBottomSheet v-model=&quot;open&quot; v-model:expanded=&quot;expanded&quot; title=&quot;Nearby places&quot; partial square-corners-when-full>
+  <div class=&quot;space-y-4 text-body-medium text-on-surface-variant&quot;>
+    <p v-for=&quot;n in 16&quot; :key=&quot;n&quot;>
+      Place {{ n }} &amp;mdash; Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+  </div>
+</MBottomSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open</MButton>
-  <MBottomSheet
-    v-model=&quot;open&quot;
-    v-model:expanded=&quot;expanded&quot;
-    title=&quot;Nearby places&quot;
-    partial
-    square-corners-when-full
-  >
-    <!-- long content -->
-  </MBottomSheet>
-</template>`"
+const open = ref(false)
+const expanded = ref(false)`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton variant="tonal" @click="sheetPartial = true">Open Partial Sheet</MButton>
@@ -162,20 +170,20 @@ const expanded = ref(false)
     <ComponentDemo
       title="Sheet with Actions"
       description="Use the actions slot to place footer buttons in the sheet."
-      :code="`<script setup>
-const open = ref(false)
-<\/script>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Sheet with Actions</MButton>
+<MBottomSheet v-model=&quot;open&quot; title=&quot;Confirm Action&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Are you sure you want to proceed with this action?
+  </p>
+  <template #actions>
+    <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
+    <MButton @click=&quot;open = false&quot;>Confirm</MButton>
+  </template>
+</MBottomSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open</MButton>
-  <MBottomSheet v-model=&quot;open&quot; title=&quot;Confirm Action&quot;>
-    <p>Are you sure you want to proceed?</p>
-    <template #actions>
-      <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
-      <MButton @click=&quot;open = false&quot;>Confirm</MButton>
-    </template>
-  </MBottomSheet>
-</template>`"
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sheetActions = true">Open Sheet with Actions</MButton>
       <MBottomSheet v-model="sheetActions" title="Confirm Action">
@@ -192,24 +200,23 @@ const open = ref(false)
     <ComponentDemo
       title="Dialog from a Sheet"
       description="A dialog, menu or another sheet opened from a sheet goes on top of it: modal surfaces stack in the order they were opened, whatever their kind."
-      :code="`<script setup>
-const open = ref(false)
-const confirm = ref(false)
-<\/script>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;sheetStack = true&quot;>Open Sheet</MButton>
+<MBottomSheet v-model=&quot;sheetStack&quot; title=&quot;Photo&quot;>
+  <MListItem title=&quot;Share&quot; icon=&quot;share&quot; clickable @click=&quot;sheetStack = false&quot; />
+  <MListItem title=&quot;Delete&quot; icon=&quot;delete&quot; clickable @click=&quot;confirm = true&quot; />
+</MBottomSheet>
+<MConfirmDialog
+  v-model=&quot;confirm&quot;
+  title=&quot;Delete photo?&quot;
+  message=&quot;It will be removed from all your devices.&quot;
+  danger
+  @confirm=&quot;confirm = false; sheetStack = false&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet, MListItem, MConfirmDialog } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;open = true&quot;>Open</MButton>
-  <MBottomSheet v-model=&quot;open&quot; title=&quot;Photo&quot;>
-    <MListItem title=&quot;Delete&quot; icon=&quot;delete&quot; clickable @click=&quot;confirm = true&quot; />
-  </MBottomSheet>
-  <MConfirmDialog
-    v-model=&quot;confirm&quot;
-    title=&quot;Delete photo?&quot;
-    message=&quot;It will be removed from all your devices.&quot;
-    danger
-    @confirm=&quot;confirm = false; open = false&quot;
-  />
-</template>`"
+const sheetStack = ref(false)
+const confirm = ref(false)`"
     >
       <MButton variant="tonal" @click="sheetStack = true">Open Sheet</MButton>
       <MBottomSheet v-model="sheetStack" title="Photo">
@@ -228,38 +235,50 @@ const confirm = ref(false)
     <ComponentDemo
       title="Dismissal Controls"
       description="dismissOnScrim, dismissOnEscape and swipeEnabled turn off each way of closing, and handle hides the drag handle: this sheet only closes from its button. confirmValueChange vetoes a change instead, so you can ask first (type something, then try to close the second sheet)."
-      :code="`<script setup>
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;locked = true&quot;>Open Locked Sheet</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Sheet that Asks</MButton>
+</div>
+<MBottomSheet
+  v-model=&quot;locked&quot;
+  title=&quot;Terms&quot;
+  :dismiss-on-scrim=&quot;false&quot;
+  :dismiss-on-escape=&quot;false&quot;
+  :swipe-enabled=&quot;false&quot;
+  :handle=&quot;false&quot;
+>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    The scrim, Escape and dragging don't close this sheet, and it has no handle: only the buttons below do.
+  </p>
+  <template #actions>
+    <div class=&quot;flex justify-end gap-2&quot;>
+      <MButton variant=&quot;text&quot; @click=&quot;locked = false&quot;>Decline</MButton>
+      <MButton @click=&quot;locked = false&quot;>Accept</MButton>
+    </div>
+  </template>
+</MBottomSheet>
+<MBottomSheet v-model=&quot;open&quot; title=&quot;Reply&quot; :confirm-value-change=&quot;confirmDraft&quot;>
+  <MTextField v-model=&quot;text&quot; label=&quot;Message&quot; />
+</MBottomSheet>
+<MConfirmDialog
+  v-model=&quot;askDiscard&quot;
+  title=&quot;Discard reply?&quot;
+  message=&quot;What you typed will be lost.&quot;
+  @confirm=&quot;text = ''; askDiscard = false; open = false&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet, MTextField, MConfirmDialog } from '@m3ui-vue/m3ui-vue'
+
+const locked = ref(false)
 const open = ref(false)
 const text = ref('')
 const askDiscard = ref(false)
-function confirmChange(value) {
+// Asked on every change the user starts: closing with unsaved text asks first
+function confirmDraft(value: string) {
   if (value !== 'hidden' || !text.value) return true
   askDiscard.value = true
   return false
-}
-<\/script>
-
-<template>
-  <MBottomSheet
-    v-model=&quot;locked&quot;
-    title=&quot;Terms&quot;
-    :dismiss-on-scrim=&quot;false&quot;
-    :dismiss-on-escape=&quot;false&quot;
-    :swipe-enabled=&quot;false&quot;
-    :handle=&quot;false&quot;
-  >
-    ...
-  </MBottomSheet>
-
-  <MBottomSheet v-model=&quot;open&quot; title=&quot;Reply&quot; :confirm-value-change=&quot;confirmChange&quot;>
-    <MTextField v-model=&quot;text&quot; label=&quot;Message&quot; />
-  </MBottomSheet>
-  <MConfirmDialog
-    v-model=&quot;askDiscard&quot;
-    title=&quot;Discard reply?&quot;
-    @confirm=&quot;text = ''; askDiscard = false; open = false&quot;
-  />
-</template>`"
+}`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" @click="sheetLocked = true">Open Locked Sheet</MButton>
@@ -297,9 +316,16 @@ function confirmChange(value) {
     <ComponentDemo
       title="Standalone (Non-modal) Sheet"
       description="With :modal=&quot;false&quot; the sheet has no scrim and doesn't trap focus or lock the scroll: the page behind stays usable while it's open (Compose's standalone BottomSheet). Like Compose's, it opens partially expanded, at half its height: drag it or tap the handle to expand it. Escape still closes it. For a sheet that peeks out of a screen layout, see MBottomSheetScaffold."
-      :code="`<MBottomSheet v-model=&quot;open&quot; title=&quot;Now playing&quot; :modal=&quot;false&quot;>
-  ...
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = !open&quot;>{{ open ? 'Close' : 'Open' }} Standalone Sheet</MButton>
+<MBottomSheet v-model=&quot;open&quot; title=&quot;Now playing&quot; :modal=&quot;false&quot; max-height=&quot;240px&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    The page behind this sheet still scrolls and takes clicks: try the button again to close it.
+  </p>
 </MBottomSheet>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="sheetStandalone = !sheetStandalone">{{ sheetStandalone ? 'Close' : 'Open' }} Standalone Sheet</MButton>
       <MBottomSheet v-model="sheetStandalone" title="Now playing" :modal="false" max-height="240px">
@@ -312,12 +338,16 @@ function confirmChange(value) {
     <ComponentDemo
       title="Inline Sheet"
       description="inline renders the sheet where it is in the template, at the bottom of its positioned parent, instead of over the window: the parent's height is its full height, and it slides out of the parent's bottom edge (Compose's BottomSheet lives in the layout, not in a window). max-width=&quot;none&quot; spans the parent's width."
-      :code="`<div class=&quot;relative h-80 overflow-hidden rounded-xl bg-surface-container&quot;>
-  <MButton @click=&quot;open = !open&quot;>Toggle</MButton>
+      :code="`<div class=&quot;relative h-80 w-full overflow-hidden rounded-xl bg-surface-container p-4&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;open = !open&quot;>{{ open ? 'Close' : 'Open' }} Inline Sheet</MButton>
   <MBottomSheet v-model=&quot;open&quot; title=&quot;Filters&quot; :modal=&quot;false&quot; inline max-width=&quot;none&quot;>
-    ...
+    <MListItem v-for=&quot;f in ['Price', 'Rating', 'Distance', 'Open now', 'Delivery', 'Pickup']&quot; :key=&quot;f&quot; :title=&quot;f&quot; />
   </MBottomSheet>
 </div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MBottomSheet, MListItem } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <div class="relative h-80 w-full overflow-hidden rounded-xl bg-surface-container p-4">
         <MButton variant="tonal" @click="sheetInline = !sheetInline">{{ sheetInline ? 'Close' : 'Open' }} Inline Sheet</MButton>

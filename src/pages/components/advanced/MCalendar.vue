@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const calendarEvents: CalendarEvent[] = [
   { id: '1', title: 'Team Meeting', date: '2026-06-05', color: 'primary', icon: 'groups' },
@@ -46,16 +47,19 @@ const calendarTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCalendar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A monthly calendar grid with color-coded, clickable events.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCalendar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A monthly calendar grid with color-coded, clickable events.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Calendar with Events"
       description="Monthly calendar view with color-coded events and icons. Month/weekday names follow the app's configured locale automatically (try the language switcher)."
       :code="`<MCalendar :events=&quot;events&quot; />`"
-      :script="`import type { CalendarEvent } from '@m3ui-vue/m3ui-vue'
+      :script="`import { MCalendar } from '@m3ui-vue/m3ui-vue'
+import type { CalendarEvent } from '@m3ui-vue/m3ui-vue'
 
 const events: CalendarEvent[] = [
   { id: '1', title: 'Team Meeting', date: '2026-06-05', color: 'primary', icon: 'groups' },
@@ -78,6 +82,15 @@ const events: CalendarEvent[] = [
   prev-month-label=&quot;Go back a month&quot;
   next-month-label=&quot;Go forward a month&quot;
 />`"
+      :script="`import { MCalendar } from '@m3ui-vue/m3ui-vue'
+import type { CalendarEvent } from '@m3ui-vue/m3ui-vue'
+
+const events: CalendarEvent[] = [
+  { id: '1', title: 'Team Meeting', date: '2026-06-05', color: 'primary', icon: 'groups' },
+  { id: '2', title: 'Release v2', date: '2026-06-12', color: 'success', icon: 'rocket_launch' },
+  { id: '3', title: 'Code Review', date: '2026-06-18', color: 'tertiary', icon: 'code' },
+  { id: '4', title: 'Bug Bash', date: '2026-06-25', color: 'error', icon: 'bug_report' },
+]`"
     >
       <div class="w-full">
         <MCalendar

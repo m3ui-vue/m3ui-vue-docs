@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const shipping = ref('standard')
 const radioVal = ref('a')
@@ -35,25 +36,27 @@ const radioGroupProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRadioGroup</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A group of radio buttons sharing a single selection, column or row layout.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRadioGroup</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A group of radio buttons sharing a single selection, column or row layout.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Radio Group"
       description="Grouped radio buttons with vertical or horizontal layout."
-      :code="`<template>
-  <MRadioGroup
-    v-model=&quot;value&quot;
-    :options=&quot;[
-      { label: 'Small', value: 'sm' },
-      { label: 'Medium', value: 'md' },
-      { label: 'Large', value: 'lg' },
-    ]&quot;
-    label=&quot;Size&quot;
-  />
-</template>`"
+      :code="`<MRadioGroup v-model=&quot;radioVal&quot; :options=&quot;radioOptions&quot; label=&quot;Size (column)&quot; />
+<MRadioGroup v-model=&quot;radioVal&quot; :options=&quot;radioOptions&quot; label=&quot;Size (row)&quot; direction=&quot;row&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
+
+const radioVal = ref('a')
+const radioOptions = [
+  { label: 'Small', value: 'sm' },
+  { label: 'Medium', value: 'md' },
+  { label: 'Large', value: 'lg' },
+]`"
     >
       <MRadioGroup v-model="radioVal" :options="radioOptions" label="Size (column)" />
       <MRadioGroup v-model="radioVal" :options="radioOptions" label="Size (row)" direction="row" />
@@ -62,7 +65,17 @@ const radioGroupProps: PropDef[] = [
     <ComponentDemo
       title="Colors"
       description="color accepts any of the 4 M3 roles, same set as MCheckbox/MSwitch."
-      :code="`<MRadioGroup v-model=&quot;value&quot; :options=&quot;options&quot; color=&quot;error&quot; label=&quot;Priority&quot; />`"
+      :code="`<MRadioGroup
+  v-model=&quot;radioColorVal&quot;
+  :options=&quot;[{ label: 'Low', value: 'low' }, { label: 'Medium', value: 'medium' }, { label: 'High', value: 'error' }]&quot;
+  color=&quot;error&quot;
+  label=&quot;Priority&quot;
+  direction=&quot;row&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
+
+const radioColorVal = ref('error')`"
     >
       <MRadioGroup
         v-model="radioColorVal"
@@ -85,6 +98,10 @@ const radioGroupProps: PropDef[] = [
     { label: 'Pickup', value: 'pickup', description: 'Ready in 2 hours at the store' },
   ]&quot;
 />`"
+      :script="`import { ref } from 'vue'
+import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
+
+const shipping = ref('standard')`"
     >
       <MRadioGroup
         v-model="shipping"

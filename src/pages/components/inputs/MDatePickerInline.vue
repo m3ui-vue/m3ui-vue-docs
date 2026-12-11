@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const date = ref<string | null>(null)
 const typed = ref<string | null>(null)
@@ -47,20 +48,27 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDatePickerInline</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The date picker laid out in the page, Compose's <code>DatePicker</code>: a header with the title, the picked
-      date as the headline and a toggle to typing it, over the month grid. The value changes right away, with no OK
-      button. For a field that opens it, use MDatePicker; for a dialog with Cancel / OK, MDatePickerModal (the same
-      insides).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDatePickerInline</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The date picker laid out in the page, Compose's <code>DatePicker</code>: a header with the title, the picked
+        date as the headline and a toggle to typing it, over the month grid. The value changes right away, with no OK
+        button. For a field that opens it, use MDatePicker; for a dialog with Cancel / OK, MDatePickerModal (the same
+        insides).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Date Picker"
       description="Pick a day and it's the value. The month title opens the year grid; the pencil switches to typing the date."
-      :code="`<template>
-  <MDatePickerInline v-model=&quot;date&quot; />
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap items-start gap-6&quot;>
+  <MDatePickerInline v-model=&quot;date&quot; class=&quot;rounded-[28px]&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date ?? 'no selection' }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePickerInline } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="flex flex-wrap items-start gap-6">
         <MDatePickerInline v-model="date" class="rounded-[28px]" />
@@ -71,9 +79,14 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="Date Input"
       description="display-mode=&quot;input&quot; starts on Compose's DateInput: digits only, the locale's delimiters drawn as you type, and an error under the field when the date doesn't exist, falls outside yearRange or isn't allowed."
-      :code="`<template>
-  <MDatePickerInline v-model=&quot;date&quot; display-mode=&quot;input&quot; />
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap items-start gap-6&quot;>
+  <MDatePickerInline v-model=&quot;date&quot; display-mode=&quot;input&quot; class=&quot;rounded-[28px]&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date ?? 'no input' }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePickerInline } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="flex flex-wrap items-start gap-6">
         <MDatePickerInline v-model="typed" display-mode="input" class="rounded-[28px]" />
@@ -84,14 +97,17 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="Selectable dates"
       description="Compose's SelectableDates sample: selectableDates blocks Saturdays and Sundays, selectableYears allows 2023 onwards (earlier years are disabled in the year grid)."
-      :code="`<script setup lang=&quot;ts&quot;>
-const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())
-const from2023 = (year: number) => year > 2022
-</script>
+      :code="`<div class=&quot;flex flex-wrap items-start gap-6&quot;>
+  <MDatePickerInline v-model=&quot;date&quot; :selectable-dates=&quot;noWeekends&quot; :selectable-years=&quot;from2023&quot; class=&quot;rounded-[28px]&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date ?? 'no selection' }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePickerInline } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MDatePickerInline v-model=&quot;date&quot; :selectable-dates=&quot;noWeekends&quot; :selectable-years=&quot;from2023&quot; />
-</template>`"
+const date = ref<string | null>(null)
+// Compose's SelectableDates sample: no weekends, and years from 2023
+const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())
+const from2023 = (year: number) => year > 2022`"
     >
       <div class="flex flex-wrap items-start gap-6">
         <MDatePickerInline v-model="weekday" :selectable-dates="noWeekends" :selectable-years="from2023" class="rounded-[28px]" />
@@ -102,9 +118,11 @@ const from2023 = (year: number) => year > 2022
     <ComponentDemo
       title="Without header"
       description="title false, show-headline false and show-mode-toggle false leave only the calendar, as Compose with title = null, headline = null, showModeToggle = false."
-      :code="`<template>
-  <MDatePickerInline v-model=&quot;date&quot; :title=&quot;false&quot; :show-headline=&quot;false&quot; :show-mode-toggle=&quot;false&quot; />
-</template>`"
+      :code="`<MDatePickerInline v-model=&quot;date&quot; :title=&quot;false&quot; :show-headline=&quot;false&quot; :show-mode-toggle=&quot;false&quot; class=&quot;rounded-[28px]&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MDatePickerInline } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <MDatePickerInline v-model="bare" :title="false" :show-headline="false" :show-mode-toggle="false" class="rounded-[28px]" />
     </ComponentDemo>

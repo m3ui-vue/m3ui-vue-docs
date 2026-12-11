@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref('')
 const maskCard = ref('')
@@ -73,19 +74,29 @@ const maskFieldTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMaskField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A text field with a formatting mask — built-in presets or a custom pattern where <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#</code> stands for a digit.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMaskField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A text field with a formatting mask — built-in presets or a custom pattern where <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#</code> stands for a digit.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Masked Inputs"
       description="Input with formatting masks. Use presets like 'credit-card', 'phone', 'date', or custom patterns where # = digit."
-      :code="`<MMaskField v-model=&quot;card&quot; label=&quot;Card Number&quot; mask=&quot;credit-card&quot; leading-icon=&quot;credit_card&quot; />
-<MMaskField v-model=&quot;phone&quot; label=&quot;Phone&quot; mask=&quot;phone&quot; leading-icon=&quot;phone&quot; />
-<MMaskField v-model=&quot;date&quot; label=&quot;Date&quot; mask=&quot;date&quot; leading-icon=&quot;calendar_today&quot; />
-<MMaskField v-model=&quot;custom&quot; label=&quot;Custom&quot; mask=&quot;##-###-####&quot; />`"
-      :script="`import { MMaskField } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMaskField v-model=&quot;card&quot; label=&quot;Card Number&quot; mask=&quot;credit-card&quot; leading-icon=&quot;credit_card&quot; :clearable=&quot;true&quot; />
+  <MMaskField v-model=&quot;phone&quot; label=&quot;Phone&quot; mask=&quot;phone&quot; leading-icon=&quot;phone&quot; :clearable=&quot;true&quot; variant=&quot;outlined&quot; />
+  <MMaskField v-model=&quot;date&quot; label=&quot;Birthday&quot; mask=&quot;date&quot; leading-icon=&quot;calendar_today&quot; hint=&quot;MM/DD/YYYY&quot; />
+  <MMaskField v-model=&quot;custom&quot; label=&quot;Custom Code&quot; mask=&quot;##-###-####&quot; variant=&quot;outlined&quot; hint=&quot;Pattern: ##-###-####&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMaskField } from '@m3ui-vue/m3ui-vue'
+
+const card = ref('')
+const phone = ref('')
+const date = ref('')
+const custom = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMaskField v-model="maskCard" label="Card Number" mask="credit-card" leading-icon="credit_card" :clearable="true" />
@@ -98,8 +109,14 @@ const maskFieldTypes: TypeDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MMaskField v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MMaskField v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MMaskField v-model=&quot;tonalSel&quot; mask=&quot;credit-card&quot; label=&quot;Label&quot; tonal />
+  <MMaskField v-model=&quot;tonalSel&quot; mask=&quot;credit-card&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMaskField } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref('')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MMaskField v-model="tonalSel" mask="credit-card" label="Label" tonal />
@@ -110,7 +127,13 @@ const maskFieldTypes: TypeDef[] = [
     <ComponentDemo
       title="CPF/CNPJ presets"
       description="Two additional presets for Brazilian document numbers."
-      :code="`<MMaskField v-model=&quot;doc&quot; label=&quot;CPF&quot; mask=&quot;cpf&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-64&quot;>
+  <MMaskField v-model=&quot;doc&quot; label=&quot;CPF&quot; mask=&quot;cpf&quot; variant=&quot;outlined&quot; hint=&quot;Pattern: ###.###.###-##&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMaskField } from '@m3ui-vue/m3ui-vue'
+
+const doc = ref('')`"
     >
       <div class="w-full sm:w-64">
         <MMaskField v-model="maskDoc" label="CPF" mask="cpf" variant="outlined" hint="Pattern: ###.###.###-##" />
@@ -120,7 +143,18 @@ const maskFieldTypes: TypeDef[] = [
     <ComponentDemo
       title="Debounce"
       description="Debounce the masked value. Useful for validating card numbers or phone lookups."
-      :code='`<MMaskField v-model=&quot;phone&quot; label=&quot;Phone&quot; mask=&quot;phone&quot; :debounce=&quot;500&quot; @debounced=&quot;validatePhone&quot; />`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MMaskField v-model=&quot;phone&quot; label=&quot;Phone (500ms)&quot; mask=&quot;phone&quot; leading-icon=&quot;phone&quot; :debounce=&quot;500&quot; @debounced=&quot;onMaskDebounced&quot; />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ maskDebounceLog || 'Type a phone number — @debounced fires after 500ms' }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMaskField } from '@m3ui-vue/m3ui-vue'
+
+const phone = ref('')
+const maskDebounceLog = ref('')
+function onMaskDebounced(v: string) { maskDebounceLog.value = \`@debounced: &quot;\${v}&quot;\` }`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMaskField v-model="maskDebounce" label="Phone (500ms)" mask="phone" leading-icon="phone" :debounce="500" @debounced="onMaskDebounced" />

@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const text = ref('')
 const field = ref<HTMLTextAreaElement>()
@@ -46,34 +47,56 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useAutoGrow</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Makes your own <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;textarea&gt;</code> grow
-      with its text: a chat composer, a comment box, a post editor. Rows are measured from the textarea's own line height,
-      padding and border, so it works however you style it. For a labeled form field, MTextField's
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">autoGrow</code> does the same.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useAutoGrow</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Makes your own <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;textarea&gt;</code> grow
+        with its text: a chat composer, a comment box, a post editor. Rows are measured from the textarea's own line height,
+        padding and border, so it works however you style it. For a labeled form field, MTextField's
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">autoGrow</code> does the same.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Chat composer"
       description="One line to start, up to five, then it scrolls. Enter sends (Shift+Enter breaks the line) and the field shrinks back once it's cleared."
-      :code="`<div class=&quot;flex items-end rounded-3xl bg-surface-container-high px-1&quot;>
-  <textarea
-    ref=&quot;field&quot;
-    v-model=&quot;text&quot;
-    rows=&quot;1&quot;
-    placeholder=&quot;Message&quot;
-    class=&quot;min-w-0 flex-1 resize-none bg-transparent px-3 py-3 text-body-large outline-none&quot;
-    @keydown=&quot;onKeydown&quot;
-  />
-  <MIconButton icon=&quot;send&quot; label=&quot;Send&quot; color=&quot;primary&quot; class=&quot;mb-1&quot; @click=&quot;send&quot; />
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <div class=&quot;flex flex-col items-end gap-2&quot;>
+    <p v-for=&quot;(m, i) in sent&quot; :key=&quot;i&quot; class=&quot;max-w-[80%] rounded-2xl bg-primary-container px-3 py-2 text-body-medium whitespace-pre-wrap text-on-primary-container&quot;>{{ m }}</p>
+  </div>
+  <div class=&quot;flex items-end rounded-3xl bg-surface-container-high px-1&quot;>
+    <textarea
+      ref=&quot;field&quot;
+      v-model=&quot;text&quot;
+      rows=&quot;1&quot;
+      placeholder=&quot;Message&quot;
+      aria-label=&quot;Message&quot;
+      class=&quot;min-w-0 flex-1 resize-none bg-transparent px-3 py-3 text-body-large text-on-surface outline-none placeholder:text-on-surface-variant&quot;
+      @keydown=&quot;onKeydown&quot;
+    />
+    <MIconButton icon=&quot;send&quot; label=&quot;Send&quot; color=&quot;primary&quot; class=&quot;mb-1&quot; @click=&quot;send&quot; />
+  </div>
 </div>`"
       :script="`import { ref } from 'vue'
-import { useAutoGrow } from '@m3ui-vue/m3ui-vue'
+import { MIconButton, useAutoGrow } from '@m3ui-vue/m3ui-vue'
 
 const text = ref('')
 const field = ref<HTMLTextAreaElement>()
-useAutoGrow(field, { maxRows: 5, value: text })`"
+const sent = ref<string[]>(['Hey! Try typing a long message here.'])
+useAutoGrow(field, { maxRows: 5, value: text })
+
+function send() {
+  const value = text.value.trim()
+  if (!value) return
+  sent.value = [...sent.value, value]
+  text.value = ''
+}
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault()
+    send()
+  }
+}`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <div class="flex flex-col items-end gap-2">

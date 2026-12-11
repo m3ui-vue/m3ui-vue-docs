@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const footerProps: PropDef[] = [
   { name: 'bordered', type: 'boolean', default: 'false', description: 'Add a top border (border-outline-variant)' },
@@ -22,21 +23,26 @@ const footerSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFooter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Page footer with slots for brand, content, social links, and a bottom bar. Responsive padding adapts to screen size.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFooter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Page footer with slots for brand, content, social links, and a bottom bar. Responsive padding adapts to screen size.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Simple Footer"
       description="Minimal footer with just a bottom bar for copyright."
-      :code="`<MFooter :bordered=&quot;true&quot; surface=&quot;container&quot;>
-  <template #bottom>
-    <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>
-      &amp;copy; 2026 MyApp. All rights reserved.
-    </MText>
-  </template>
-</MFooter>`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MFooter :bordered=&quot;true&quot; surface=&quot;container&quot;>
+    <template #bottom>
+      <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>
+        &amp;copy; 2026 MyApp. All rights reserved.
+      </MText>
+    </template>
+  </MFooter>
+</div>`"
+      :script="`import { MFooter, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
         <MFooter :bordered="true" surface="container">
@@ -52,31 +58,73 @@ const footerSlots: SlotDef[] = [
     <ComponentDemo
       title="Full Footer"
       description="Complete footer with brand, navigation columns, social links, and a bottom bar."
-      :code="`<MFooter :bordered=&quot;true&quot; surface=&quot;container-low&quot;>
-  <template #brand>
-    <MFlex align=&quot;center&quot; gap=&quot;sm&quot;>
-      <MIcon name=&quot;widgets&quot; :size=&quot;28&quot; class=&quot;text-primary&quot; />
-      <MText variant=&quot;title-large&quot; weight=&quot;medium&quot;>MyApp</MText>
-    </MFlex>
-    <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot; class=&quot;mt-2 max-w-md&quot;>
-      Building beautiful interfaces with Material Design 3.
-    </MText>
-  </template>
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MFooter :bordered=&quot;true&quot; surface=&quot;container-low&quot;>
+    <template #brand>
+      <MFlex align=&quot;center&quot; gap=&quot;sm&quot;>
+        <MBox surface=&quot;primary-container&quot; padding=&quot;sm&quot; rounded=&quot;lg&quot;>
+          <MCenter>
+            <MIcon name=&quot;widgets&quot; :size=&quot;24&quot; />
+          </MCenter>
+        </MBox>
+        <MText variant=&quot;title-large&quot; weight=&quot;medium&quot;>MyApp</MText>
+      </MFlex>
+      <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot; class=&quot;mt-2 max-w-md&quot;>
+        Building beautiful interfaces with Material Design 3 and Vue.
+      </MText>
+    </template>
 
-  <MGrid :cols=&quot;2&quot; :sm=&quot;3&quot; :lg=&quot;4&quot; gap=&quot;lg&quot;>
-    &lt;!-- columns... --&gt;
-  </MGrid>
+    <MGrid :cols=&quot;2&quot; :sm=&quot;3&quot; :lg=&quot;4&quot; gap=&quot;lg&quot;>
+      <MStack gap=&quot;sm&quot;>
+        <MText variant=&quot;label-large&quot; weight=&quot;medium&quot;>Product</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Features</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Pricing</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Changelog</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Roadmap</MText>
+      </MStack>
+      <MStack gap=&quot;sm&quot;>
+        <MText variant=&quot;label-large&quot; weight=&quot;medium&quot;>Resources</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Documentation</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>API Reference</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Examples</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Blog</MText>
+      </MStack>
+      <MStack gap=&quot;sm&quot;>
+        <MText variant=&quot;label-large&quot; weight=&quot;medium&quot;>Company</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>About</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Careers</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Contact</MText>
+      </MStack>
+      <MStack gap=&quot;sm&quot;>
+        <MText variant=&quot;label-large&quot; weight=&quot;medium&quot;>Legal</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Privacy Policy</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Terms of Service</MText>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Cookie Policy</MText>
+      </MStack>
+    </MGrid>
 
-  <template #social>
-    <MIconButton icon=&quot;...&quot; label=&quot;...&quot; />
-  </template>
+    <template #social>
+      <MIconButton icon=&quot;code&quot; label=&quot;GitHub&quot; />
+      <MIconButton icon=&quot;chat&quot; label=&quot;Discord&quot; />
+      <MIconButton icon=&quot;alternate_email&quot; label=&quot;Twitter&quot; />
+      <MIconButton icon=&quot;videocam&quot; label=&quot;YouTube&quot; />
+    </template>
 
-  <template #bottom>
-    <MFlex align=&quot;center&quot; justify=&quot;between&quot; gap=&quot;md&quot; wrap>
-      &lt;!-- copyright + links --&gt;
-    </MFlex>
-  </template>
-</MFooter>`"
+    <template #bottom>
+      <MFlex align=&quot;center&quot; justify=&quot;between&quot; gap=&quot;md&quot; :wrap=&quot;true&quot;>
+        <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>
+          &amp;copy; 2026 MyApp Inc. All rights reserved.
+        </MText>
+        <MFlex gap=&quot;lg&quot;>
+          <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Privacy</MText>
+          <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Terms</MText>
+          <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Sitemap</MText>
+        </MFlex>
+      </MFlex>
+    </template>
+  </MFooter>
+</div>`"
+      :script="`import { MFooter, MText, MFlex, MIcon, MIconButton, MBox, MCenter, MStack, MGrid } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
         <MFooter :bordered="true" surface="container-low">
@@ -149,9 +197,28 @@ const footerSlots: SlotDef[] = [
     <ComponentDemo
       title="Inverse Surface"
       description="Dark footer using the inverse surface for contrast against light pages."
-      :code="`<MFooter surface=&quot;inverse&quot;>
-  ...
-</MFooter>`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MFooter surface=&quot;inverse&quot;>
+    <template #brand>
+      <MFlex align=&quot;center&quot; gap=&quot;sm&quot;>
+        <MIcon name=&quot;rocket_launch&quot; :size=&quot;24&quot; />
+        <MText variant=&quot;title-medium&quot; weight=&quot;medium&quot;>Startup</MText>
+      </MFlex>
+    </template>
+    <MFlex gap=&quot;xl&quot; :wrap=&quot;true&quot;>
+      <MText variant=&quot;body-small&quot;>Docs</MText>
+      <MText variant=&quot;body-small&quot;>Blog</MText>
+      <MText variant=&quot;body-small&quot;>Pricing</MText>
+      <MText variant=&quot;body-small&quot;>Support</MText>
+    </MFlex>
+    <template #bottom>
+      <MText variant=&quot;body-small&quot; class=&quot;opacity-60&quot;>
+        &amp;copy; 2026 Startup Inc.
+      </MText>
+    </template>
+  </MFooter>
+</div>`"
+      :script="`import { MFooter, MText, MFlex, MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
         <MFooter surface="inverse">

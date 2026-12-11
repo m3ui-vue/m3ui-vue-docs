@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Everything on the certificate is editable in the demo
 const form = ref({
@@ -91,34 +92,134 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCertificate</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A printable certificate or diploma for a course, an award or a training. It keeps an A4 shape at any width and
-      scales its type with it (container query units), so the same component works as a thumbnail, on screen and on
-      paper. <code>print()</code> prints just the certificate on an A4 page. Signatures can carry an image, for
-      example one drawn in an <code>MSignaturePad</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCertificate</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A printable certificate or diploma for a course, an award or a training. It keeps an A4 shape at any width and
+        scales its type with it (container query units), so the same component works as a thumbnail, on screen and on
+        paper. <code>print()</code> prints just the certificate on an A4 page. Signatures can carry an image, for
+        example one drawn in an <code>MSignaturePad</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Build your own"
       description="Every text, the look, the color, the seal and the orientation can be changed here. Sign in the pad to put the signature over the first line, then print."
-      :code="`<MCertificate
-  ref=&quot;cert&quot;
-  :title=&quot;title&quot;
-  :presented-to=&quot;presentedTo&quot;
-  :recipient=&quot;recipient&quot;
-  :description=&quot;description&quot;
-  :issuer=&quot;issuer&quot;
-  :date=&quot;date&quot;
-  :code=&quot;code&quot;
-  :variant=&quot;variant&quot;
-  :orientation=&quot;orientation&quot;
-  :color=&quot;color&quot;
-  :seal=&quot;seal&quot;
-  :signatures=&quot;[{ name: 'Leo Paz', role: 'Course director', image: signature }, { name: 'Mía Ruiz', role: 'Academic lead' }]&quot;
-/>
-<MSignaturePad @end=&quot;(png) => (signature = png)&quot; />
-<MButton icon=&quot;print&quot; @click=&quot;cert.print()&quot;>Print</MButton>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton
+      v-model=&quot;variant&quot;
+      density=&quot;compact&quot;
+      :options=&quot;[{ value: 'classic', label: 'Classic' }, { value: 'modern', label: 'Modern' }, { value: 'minimal', label: 'Minimal' }]&quot;
+    />
+    <MSegmentedButton
+      v-model=&quot;orientation&quot;
+      density=&quot;compact&quot;
+      :options=&quot;[{ value: 'landscape', label: 'Landscape' }, { value: 'portrait', label: 'Portrait' }]&quot;
+    />
+    <MButton icon=&quot;print&quot; variant=&quot;tonal&quot; class=&quot;ms-auto&quot; @click=&quot;cert?.print()&quot;>Print</MButton>
+  </div>
+
+  <div class=&quot;flex justify-center&quot;>
+    <MCertificate
+      ref=&quot;cert&quot;
+      :class=&quot;orientation === 'portrait' ? 'max-w-md' : ''&quot;
+      :title=&quot;form.title || undefined&quot;
+      :presented-to=&quot;form.presentedTo || undefined&quot;
+      :recipient=&quot;form.recipient || '—'&quot;
+      :description=&quot;form.description || undefined&quot;
+      :issuer=&quot;form.issuer || undefined&quot;
+      :date=&quot;form.date ? new Date(form.date + 'T12:00') : undefined&quot;
+      :code=&quot;form.code || undefined&quot;
+      :variant=&quot;variant&quot;
+      :orientation=&quot;orientation&quot;
+      :color=&quot;color&quot;
+      :seal=&quot;seal === 'none' ? false : seal&quot;
+      :signatures=&quot;signatures&quot;
+    />
+  </div>
+
+  <div class=&quot;grid gap-4 sm:grid-cols-2&quot;>
+    <MTextField v-model=&quot;form.title&quot; label=&quot;Title&quot; />
+    <MTextField v-model=&quot;form.presentedTo&quot; label=&quot;Line before the name&quot; />
+    <MTextField v-model=&quot;form.recipient&quot; label=&quot;Recipient&quot; />
+    <MTextField v-model=&quot;form.issuer&quot; label=&quot;Issuer&quot; />
+    <MTextField v-model=&quot;form.description&quot; label=&quot;Description&quot; multiline :rows=&quot;2&quot; class=&quot;sm:col-span-2&quot; />
+    <MTextField v-model=&quot;form.date&quot; label=&quot;Date&quot; type=&quot;date&quot; />
+    <MTextField v-model=&quot;form.code&quot; label=&quot;Certificate ID&quot; />
+    <MSelect v-model=&quot;color&quot; :options=&quot;colorOptions&quot; label=&quot;Accent color&quot; />
+    <MSelect v-model=&quot;seal&quot; :options=&quot;sealOptions&quot; label=&quot;Seal&quot; />
+    <MTextField v-model=&quot;form.sign1Name&quot; label=&quot;First signer&quot; />
+    <MTextField v-model=&quot;form.sign1Role&quot; label=&quot;First signer's role&quot; />
+    <MTextField v-model=&quot;form.sign2Name&quot; label=&quot;Second signer (empty to remove)&quot; />
+    <MTextField v-model=&quot;form.sign2Role&quot; label=&quot;Second signer's role&quot; />
+    <div ref=&quot;padBox&quot; class=&quot;flex flex-col gap-1 sm:col-span-2&quot;>
+      <span class=&quot;text-label-large text-on-surface-variant&quot;>First signer's signature</span>
+      <MSignaturePad :key=&quot;padWidth&quot; :width=&quot;padWidth&quot; :height=&quot;140&quot; background=&quot;#fffdf8&quot; @end=&quot;(png) => (signature = png)&quot; />
+    </div>
+  </div>
+</div>`"
+      :script="`import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { MCertificate, MButton, MSegmentedButton, MSelect, MSignaturePad, MTextField } from '@m3ui-vue/m3ui-vue'
+
+// Everything on the certificate is editable in the demo
+const form = ref({
+  title: 'Certificate of completion',
+  presentedTo: 'This certifies that',
+  recipient: 'Ana Gómez',
+  description: 'has successfully completed the course Vue 3 Fundamentals, 24 hours',
+  issuer: 'M3 Academy',
+  date: new Date().toISOString().slice(0, 10),
+  code: 'M3A-2026-00428',
+  sign1Name: 'Leo Paz',
+  sign1Role: 'Course director',
+  sign2Name: 'Mía Ruiz',
+  sign2Role: 'Academic lead',
+})
+const variant = ref<'classic' | 'modern' | 'minimal'>('classic')
+const orientation = ref<'landscape' | 'portrait'>('landscape')
+const color = ref('primary')
+const seal = ref<string>('workspace_premium')
+const signature = ref<string | undefined>()
+const cert = ref<InstanceType<typeof MCertificate> | null>(null)
+
+const colorOptions = [
+  { value: 'primary', label: 'Primary' },
+  { value: 'secondary', label: 'Secondary' },
+  { value: 'tertiary', label: 'Tertiary' },
+  { value: 'error', label: 'Error' },
+  { value: '#8a6d1d', label: 'Gold (#8a6d1d)' },
+  { value: '#1f3a5f', label: 'Navy (#1f3a5f)' },
+]
+const sealOptions = [
+  { value: 'workspace_premium', label: 'Rosette' },
+  { value: 'emoji_events', label: 'Trophy' },
+  { value: 'school', label: 'Graduation cap' },
+  { value: 'verified', label: 'Verified' },
+  { value: 'none', label: 'No seal' },
+]
+
+const signatures = computed(() =>
+  [
+    { name: form.value.sign1Name, role: form.value.sign1Role || undefined, image: signature.value },
+    { name: form.value.sign2Name, role: form.value.sign2Role || undefined },
+  ].filter((s) => s.name.trim()),
+)
+
+// The pad's canvas has a fixed size in px: measure its column so it fills it
+const padBox = ref<HTMLElement | null>(null)
+const padWidth = ref(320)
+let ro: ResizeObserver | undefined
+onMounted(() => {
+  if (!padBox.value) return
+  padWidth.value = Math.floor(padBox.value.clientWidth) - 2
+  ro = new ResizeObserver(([e]) => {
+    const w = Math.floor(e!.contentRect.width) - 2 // the pad's border
+    if (w &amp;&amp; w !== padWidth.value) padWidth.value = w
+  })
+  ro.observe(padBox.value)
+})
+onBeforeUnmount(() => ro?.disconnect())`"
     >
       <div class="flex w-full flex-col gap-4">
         <div class="flex flex-wrap items-center gap-3">
@@ -179,7 +280,22 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="Award, portrait, with a custom seal color"
       description="orientation=&quot;portrait&quot; and color=&quot;tertiary&quot;; a thumbnail keeps the same proportions."
-      :code="`<MCertificate recipient=&quot;Night shift team&quot; title=&quot;Employee of the month&quot; presented-to=&quot;Awarded to&quot; orientation=&quot;portrait&quot; color=&quot;tertiary&quot; seal=&quot;emoji_events&quot; variant=&quot;modern&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-wrap items-end justify-center gap-6&quot;>
+  <MCertificate
+    class=&quot;max-w-xs&quot;
+    recipient=&quot;Night shift team&quot;
+    title=&quot;Employee of the month&quot;
+    presented-to=&quot;Awarded to&quot;
+    description=&quot;for keeping every order on time through the busiest week of the year&quot;
+    orientation=&quot;portrait&quot;
+    color=&quot;tertiary&quot;
+    seal=&quot;emoji_events&quot;
+    variant=&quot;modern&quot;
+    :date=&quot;new Date()&quot;
+  />
+  <MCertificate class=&quot;max-w-40&quot; recipient=&quot;Thumbnail&quot; orientation=&quot;portrait&quot; color=&quot;tertiary&quot; seal=&quot;emoji_events&quot; variant=&quot;modern&quot; />
+</div>`"
+      :script="`import { MCertificate } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex w-full flex-wrap items-end justify-center gap-6">
         <MCertificate

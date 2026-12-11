@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'title', type: 'string', description: 'Title in the colored band: the airline, the event, the movie' },
@@ -31,35 +32,43 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTicket</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A ticket with a tear-off stub: a boarding pass, a bus or train ticket, a concert or cinema entry, a coupon. A
-      perforated line with two cut-out notches separates the stub, which usually holds the code to scan: put an
-      <code>MQRCode</code> or <code>MBarcode</code> in its slot. The notches are real cut-outs (a mask), so the ticket
-      works over any background.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTicket</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A ticket with a tear-off stub: a boarding pass, a bus or train ticket, a concert or cinema entry, a coupon. A
+        perforated line with two cut-out notches separates the stub, which usually holds the code to scan: put an
+        <code>MQRCode</code> or <code>MBarcode</code> in its slot. The notches are real cut-outs (a mask), so the ticket
+        works over any background.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Boarding pass"
       description="Vertical, the way a phone wallet shows it: route with times, fields with the seat emphasized, and a QR in the stub."
-      :code="`<MTicket
-  orientation=&quot;vertical&quot;
-  icon=&quot;flight_takeoff&quot;
-  title=&quot;Andes Air · AR 1402&quot;
-  subtitle=&quot;Mon 23 Nov&quot;
-  :from=&quot;{ code: 'EZE', name: 'Buenos Aires', time: '08:40' }&quot;
-  :to=&quot;{ code: 'BRC', name: 'Bariloche', time: '11:05' }&quot;
-  :fields=&quot;[
-    { label: 'Passenger', value: 'Ana Gómez' },
-    { label: 'Gate', value: 'B12' },
-    { label: 'Boarding', value: '07:55' },
-    { label: 'Seat', value: '14C', strong: true },
-  ]&quot;
->
-  <template #stub>
-    <MQRCode value=&quot;M1GOMEZ/ANA EZEBRCAR1402&quot; :size=&quot;140&quot; />
-  </template>
-</MTicket>`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+  <MTicket
+    class=&quot;w-full max-w-sm&quot;
+    orientation=&quot;vertical&quot;
+    icon=&quot;flight_takeoff&quot;
+    title=&quot;Andes Air · AR 1402&quot;
+    subtitle=&quot;Mon 23 Nov&quot;
+    :from=&quot;{ code: 'EZE', name: 'Buenos Aires', time: '08:40' }&quot;
+    :to=&quot;{ code: 'BRC', name: 'Bariloche', time: '11:05' }&quot;
+    :fields=&quot;[
+      { label: 'Passenger', value: 'Ana Gómez' },
+      { label: 'Gate', value: 'B12' },
+      { label: 'Boarding', value: '07:55' },
+      { label: 'Seat', value: '14C', strong: true },
+    ]&quot;
+  >
+    <template #stub>
+      <MQRCode value=&quot;M1GOMEZ/ANA EZEBRCAR1402&quot; :size=&quot;140&quot; />
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>Group 3</span>
+    </template>
+  </MTicket>
+</div>`"
+      :script="`import { MTicket } from '@m3ui-vue/m3ui-vue'
+import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'`"
     >
       <div class="flex w-full justify-center">
         <MTicket
@@ -88,19 +97,44 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="Event entry and a bus ticket"
       description="Horizontal with the stub on the right. A custom header and color; the bus ticket uses transport=&quot;directions_bus&quot;."
-      :code="`<MTicket color=&quot;tertiary&quot; :fields=&quot;[{ label: 'Gate', value: 'C' }, { label: 'Row', value: 'F' }, { label: 'Seat', value: '24', strong: true }]&quot;>
-  <template #header>
-    <div class=&quot;flex-1&quot;>
-      <div class=&quot;text-title-large font-bold&quot;>Night Owls</div>
-      <div class=&quot;text-body-medium opacity-80&quot;>Sat 12 Dec · 21:00 · Arena Norte</div>
-    </div>
-    <MChip>VIP</MChip>
-  </template>
-  <template #stub>
-    <span class=&quot;text-label-medium&quot;>ADMIT ONE</span>
-    <span class=&quot;font-mono text-title-medium&quot;>Nº 00731</span>
-  </template>
-</MTicket>`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-6&quot;>
+  <MTicket
+    class=&quot;w-full max-w-xl&quot;
+    color=&quot;tertiary&quot;
+    :fields=&quot;[{ label: 'Gate', value: 'C' }, { label: 'Row', value: 'F' }, { label: 'Seat', value: '24', strong: true }]&quot;
+    stub-size=&quot;8rem&quot;
+  >
+    <template #header>
+      <div class=&quot;flex-1&quot;>
+        <div class=&quot;text-title-large font-bold&quot;>Night Owls</div>
+        <div class=&quot;text-body-medium opacity-80&quot;>Sat 12 Dec · 21:00 · Arena Norte</div>
+      </div>
+      <MChip>VIP</MChip>
+    </template>
+    <template #stub>
+      <span class=&quot;text-label-medium text-on-surface-variant&quot;>ADMIT ONE</span>
+      <span class=&quot;font-mono text-title-medium&quot;>Nº 00731</span>
+    </template>
+  </MTicket>
+
+  <MTicket
+    class=&quot;w-full max-w-xl&quot;
+    color=&quot;secondary&quot;
+    icon=&quot;directions_bus&quot;
+    title=&quot;Ruta Sur&quot;
+    transport=&quot;directions_bus&quot;
+    :from=&quot;{ code: 'RET', name: 'Retiro', time: '22:30' }&quot;
+    :to=&quot;{ code: 'MDQ', name: 'Mar del Plata', time: '04:10' }&quot;
+    :fields=&quot;[{ label: 'Platform', value: '41' }, { label: 'Seat', value: '7', strong: true }]&quot;
+    stub-size=&quot;8rem&quot;
+  >
+    <template #stub>
+      <MQRCode value=&quot;RUTASUR-RET-MDQ-7&quot; :size=&quot;96&quot; />
+    </template>
+  </MTicket>
+</div>`"
+      :script="`import { MTicket, MChip } from '@m3ui-vue/m3ui-vue'
+import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'`"
     >
       <div class="flex w-full flex-col items-center gap-6">
         <MTicket

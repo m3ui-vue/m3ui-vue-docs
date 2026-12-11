@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
-
-const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
+import PageHeader from '@/components/PageHeader.vue'
+import GuideStep from '@/components/guide/GuideStep.vue'
+import GuideSection from '@/components/guide/GuideSection.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import GuideCommand from '@/components/guide/GuideCommand.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideBento from '@/components/guide/GuideBento.vue'
+import GuideTile from '@/components/guide/GuideTile.vue'
+import RequirementsBand from '@/components/guide/integrations/RequirementsBand.vue'
+import { tileLooks } from '@/components/guide/integrations/tileLooks'
 
 const installCode = `pnpm add @m3ui-vue/electron @m3ui-vue/m3ui-vue
 pnpm add -D electron`
@@ -99,76 +105,120 @@ const support: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Electron: setup</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Make a desktop app with M3UI Vue that looks native: an M3 title bar with your icon, menus and the window's
-      buttons, whose colors follow your theme and palette live, plus the desktop details users expect (remembered
-      window size, links in the browser, taskbar progress and badges, the system's theme in dialogs).
-    </p>
-
-    <MCard class="mb-8 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <p class="text-body-medium text-on-surface">
-        Needs <strong>Electron 33</strong> or later and <strong>@m3ui-vue/m3ui-vue 1.13.0</strong>. The package's
-        source and a playground app (<code :class="code">pnpm dev</code> and <code :class="code">pnpm dev:custom</code>)
-        live in <a href="https://github.com/m3ui-vue/m3ui-vue-electron" class="text-primary underline">m3ui-vue/m3ui-vue-electron</a>.
-        Any Electron setup works; the examples use <a href="https://electron-vite.org" class="text-primary underline">electron-vite</a>'s folders.
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Electron: setup</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Make a desktop app with M3UI Vue that looks native: an M3 title bar with your icon, menus and the window's
+        buttons, whose colors follow your theme and palette live, plus the desktop details users expect (remembered
+        window size, links in the browser, taskbar progress and badges, the system's theme in dialogs).
       </p>
-    </MCard>
+    </PageHeader>
 
-    <h2 class="mb-4 text-headline-small font-medium">Install</h2>
-    <MCodeEditor :model-value="installCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-6" />
-    <p class="mb-6 text-body-medium text-on-surface-variant">
-      An Electron app runs in three places, and the package has one entry for each:
-      <code :class="code">@m3ui-vue/electron/main</code> (the main process: the window),
-      <code :class="code">@m3ui-vue/electron/preload</code> (the bridge between the two) and
-      <code :class="code">@m3ui-vue/electron</code> (your Vue app: MTitleBar and <code :class="code">useElectronWindow()</code>).
-      All three are needed.
-    </p>
+    <div class="flex flex-col gap-16">
+      <RequirementsBand
+        :needs="[{ name: 'Electron', version: '33+' }, { name: '@m3ui-vue/m3ui-vue', version: '1.13.0' }]"
+        :repo="{ label: 'm3ui-vue/m3ui-vue-electron', href: 'https://github.com/m3ui-vue/m3ui-vue-electron' }"
+      >
+        <p class="sr-only">Needs <strong>Electron 33</strong> or later and <strong>@m3ui-vue/m3ui-vue 1.13.0</strong>.</p>
+        <p>
+          The package's source and a playground app (<code>pnpm dev</code> and <code>pnpm dev:custom</code>) live in
+          <a href="https://github.com/m3ui-vue/m3ui-vue-electron">m3ui-vue/m3ui-vue-electron</a>. Any Electron setup
+          works; the examples use <a href="https://electron-vite.org">electron-vite</a>'s folders.
+        </p>
+      </RequirementsBand>
 
-    <h2 class="mb-4 text-headline-small font-medium">1. Main process</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      <code :class="code">m3WindowOptions()</code> gives the <code :class="code">BrowserWindow</code> options for the
-      mode you pick; <code :class="code">setupM3Window()</code> connects that window to the title bar. Pass both the same options.
-    </p>
-    <MCodeEditor :model-value="mainCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="600px" class="mb-4" />
-    <PropsTable :props="windowOptions" class="mb-4" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      <strong>native or custom?</strong> Native is the default and the better choice on Windows (snap layouts on
-      hovering maximize) and macOS (real traffic lights). Custom draws every pixel itself: the same M3 look on every
-      system, a choice of buttons and their side, or controls of your own.
-    </p>
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Install" shape="Cookie9Sided" tone="primary" />
+        <GuideCommand :code="installCode" />
+        <div class="guide-prose">
+          <p>
+            An Electron app runs in three places, and the package has one entry for each. All three are needed.
+          </p>
+        </div>
+        <GuideBento :cols="3">
+          <GuideTile title="Main process" icon="memory" tone="primary" shape="Cookie9Sided">
+            <p><code>@m3ui-vue/electron/main</code>. The window.</p>
+          </GuideTile>
+          <GuideTile title="Preload" icon="sync_alt" tone="secondary" shape="Clover4Leaf">
+            <p><code>@m3ui-vue/electron/preload</code>. The bridge between the two.</p>
+          </GuideTile>
+          <GuideTile title="Renderer" icon="web" tone="tertiary" shape="Sunny">
+            <p><code>@m3ui-vue/electron</code>. Your Vue app: MTitleBar and <code>useElectronWindow()</code>.</p>
+          </GuideTile>
+        </GuideBento>
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">2. Preload</h2>
-    <MCodeEditor :model-value="preloadCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-3" />
-    <MCodeEditor :model-value="preloadOwnCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-3" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      With <code :class="code">sandbox: true</code> (Electron's default for preloads) a preload can't import packages:
-      bundle it (electron-vite does when the preload is ESM or you set <code :class="code">sandbox: false</code>), or
-      build it with your bundler. Without the bridge the renderer still works, as a plain web page.
-    </p>
+      <div class="flex flex-col gap-4">
+        <GuideStep :n="1" title="Main process">
+          <p>
+            <code>m3WindowOptions()</code> gives the <code>BrowserWindow</code> options for the mode you pick;
+            <code>setupM3Window()</code> connects that window to the title bar. Pass both the same options.
+          </p>
+          <GuideCode :code="mainCode" language="typescript" label="src/main/index.ts" icon="memory" max-height="600px" />
+          <PropsTable :props="windowOptions" />
+          <p><strong>native or custom?</strong> Pick by platform:</p>
+          <GuideBento>
+            <GuideTile title="native" icon="desktop_windows" tone="high" shape="Cookie6Sided">
+              <p>
+                The default and the better choice on Windows (snap layouts on hovering maximize) and macOS (real
+                traffic lights).
+              </p>
+            </GuideTile>
+            <GuideTile title="custom" icon="brush" tone="high" shape="Flower">
+              <p>
+                Draws every pixel itself: the same M3 look on every system, a choice of buttons and their side, or
+                controls of your own.
+              </p>
+            </GuideTile>
+          </GuideBento>
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">3. Renderer</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Set the library up as in <RouterLink to="/getting-started/setup" class="text-primary underline">Setup</RouterLink>,
-      plus the package's stylesheet:
-    </p>
-    <MCodeEditor :model-value="rendererCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-3" />
-    <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-3" />
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Then put <RouterLink to="/integrations/electron/mtitlebar" class="text-primary underline">MTitleBar</RouterLink> at the top of your app:
-    </p>
-    <MCodeEditor :model-value="appCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-10" />
+        <GuideStep :n="2" title="Preload">
+          <GuideCode :code="preloadCode" language="typescript" label="src/preload/index.ts" icon="sync_alt" />
+          <GuideCode :code="preloadOwnCode" language="typescript" label="src/preload/index.ts" icon="sync_alt" note="with an API of your own" />
+          <GuideCallout title="Sandboxed preloads">
+            <p>
+              With <code>sandbox: true</code> (Electron's default for preloads) a preload can't import packages:
+              bundle it (electron-vite does when the preload is ESM or you set <code>sandbox: false</code>), or
+              build it with your bundler. Without the bridge the renderer still works, as a plain web page.
+            </p>
+          </GuideCallout>
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">What's in it</h2>
-    <div class="mb-10 grid gap-3 sm:grid-cols-2">
-      <RouterLink v-for="p in pieces" :key="p.to" :to="p.to" class="flex flex-col gap-1 rounded-xl border border-outline-variant p-4 transition-colors hover:bg-surface-container">
-        <span class="flex items-center gap-2 text-title-medium"><MIcon :name="p.icon" :size="20" class="text-primary" />{{ p.name }}</span>
-        <span class="text-body-medium text-on-surface-variant">{{ p.description }}</span>
-      </RouterLink>
+        <GuideStep :n="3" title="Renderer" last>
+          <p>
+            Set the library up as in <RouterLink to="/getting-started/setup">Setup</RouterLink>, plus the package's
+            stylesheet:
+          </p>
+          <GuideCode :code="rendererCode" language="typescript" label="src/renderer/main.ts" icon="web" />
+          <GuideCode :code="cssCode" language="css" label="main.css" icon="palette" />
+          <p>Then put <RouterLink to="/integrations/electron/mtitlebar">MTitleBar</RouterLink> at the top of your app:</p>
+          <GuideCode :code="appCode" language="vue" label="App.vue" icon="web_asset" />
+        </GuideStep>
+      </div>
+
+      <section class="flex flex-col gap-6">
+        <GuideSection title="What's in it" shape="Gem" tone="secondary" />
+        <GuideBento :cols="3">
+          <GuideTile
+            v-for="(p, i) in pieces"
+            :key="p.to"
+            :title="p.name"
+            :icon="p.icon"
+            :to="p.to"
+            :tone="tileLooks[i % 3]!.tone"
+            :shape="tileLooks[i % 3]!.shape"
+            size="lg"
+          >
+            <p>{{ p.description }}</p>
+          </GuideTile>
+        </GuideBento>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Platform support" shape="Cookie4Sided" tone="tertiary" />
+        <PropsTable :props="support" />
+      </section>
     </div>
-
-    <h2 class="mb-4 text-headline-small font-medium">Platform support</h2>
-    <PropsTable :props="support" class="mb-4" />
   </div>
 </template>

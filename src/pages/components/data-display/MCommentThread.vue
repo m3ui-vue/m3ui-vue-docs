@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'comments', type: 'CommentItem[]', description: 'The comments, oldest first, each with its replies' },
@@ -92,27 +93,79 @@ const people: MentionSource[] = [{ trigger: '@', items: ['Ana', 'Luis', 'Marta',
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCommentThread</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A comment section: comments with their replies nested along a thread line, a box for a new comment, and on
-      each comment Reply, emoji reactions and, on your own, Edit and Delete. Long reply chains wait behind "View N
-      replies", and past a few levels replies stop drifting right. The thread doesn't change your data: it tells
-      you what the user did (<code>comment</code>, <code>reply</code>, <code>edit</code>, <code>delete</code>,
-      <code>react</code>) and you update <code>comments</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCommentThread</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A comment section: comments with their replies nested along a thread line, a box for a new comment, and on
+        each comment Reply, emoji reactions and, on your own, Edit and Delete. Long reply chains wait behind "View N
+        replies", and past a few levels replies stop drifting right. The thread doesn't change your data: it tells
+        you what the user did (<code>comment</code>, <code>reply</code>, <code>edit</code>, <code>delete</code>,
+        <code>react</code>) and you update <code>comments</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Discussion"
       description="Reply, react, mention someone with @ (with mention-sources), and edit or delete your own comments from their ⋮ menu. Ctrl+Enter sends."
-      :code="`<MCommentThread
-  :comments=&quot;comments&quot;
-  :mention-sources=&quot;people&quot;
-  @comment=&quot;add&quot;
-  @reply=&quot;reply&quot;
-  @edit=&quot;edit&quot;
-  @delete=&quot;remove&quot;
-  @react=&quot;(comment, reactions) => (comment.reactions = reactions)&quot;
-/>`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-2xl p-4&quot;>
+  <MCommentThread
+    :comments=&quot;comments&quot;
+    :mention-sources=&quot;people&quot;
+    @comment=&quot;add&quot;
+    @reply=&quot;reply&quot;
+    @edit=&quot;edit&quot;
+    @delete=&quot;remove&quot;
+    @react=&quot;react&quot;
+  />
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MCommentThread, MCard } from '@m3ui-vue/m3ui-vue'
+import type { CommentItem, MentionSource, Reaction } from '@m3ui-vue/m3ui-vue'
+
+const ME = { name: 'You' }
+let nextId = 100
+const minutes = (m: number) => Date.now() - m * 60_000
+const comments = ref<CommentItem[]>([
+  {
+    id: 1, author: { name: 'Ana Torres' }, createdAt: minutes(95),
+    text: 'The new snackbar placement above the FAB feels much better on phones. @Luis did you try it on the tablet?',
+    reactions: [{ emoji: '👍', count: 3 }, { emoji: '🎉', count: 1, reacted: true }],
+    replies: [
+      { id: 2, author: { name: 'Luis Gómez' }, createdAt: minutes(80), text: 'Yes! On the tablet it lines up with the FAB too.' },
+      { id: 3, author: ME, createdAt: minutes(60), text: 'Same here, shipping it today.', mine: true },
+      { id: 4, author: { name: 'Marta Ruiz' }, createdAt: minutes(30), text: 'Can we get an Undo on archive as well?',
+        replies: [{ id: 5, author: { name: 'Ana Torres' }, createdAt: minutes(10), text: '@Marta useUndo does exactly that 🙂' }] },
+    ],
+  },
+  { id: 6, author: { name: 'Sofía Lima' }, createdAt: minutes(60 * 26), text: 'Love the wavy progress handoff.', reactions: [{ emoji: '❤️', count: 4 }] },
+])
+
+function find(list: CommentItem[], id: CommentItem['id']): CommentItem | undefined {
+  for (const c of list) {
+    if (c.id === id) return c
+    const r = find(c.replies ?? [], id)
+    if (r) return r
+  }
+}
+function removeFrom(list: CommentItem[], id: CommentItem['id']): boolean {
+  const i = list.findIndex((c) => c.id === id)
+  if (i >= 0) { list.splice(i, 1); return true }
+  return list.some((c) => removeFrom(c.replies ?? [], id))
+}
+const add = (text: string) => comments.value.push({ id: nextId++, author: ME, text, createdAt: Date.now(), mine: true })
+function reply(parent: CommentItem, text: string) {
+  const c = find(comments.value, parent.id)!
+  ;(c.replies ??= []).push({ id: nextId++, author: ME, text, createdAt: Date.now(), mine: true })
+}
+function edit(comment: CommentItem, text: string) {
+  const c = find(comments.value, comment.id)!
+  c.text = text
+  c.edited = true
+}
+const remove = (comment: CommentItem) => removeFrom(comments.value, comment.id)
+const react = (comment: CommentItem, reactions: Reaction[]) => { find(comments.value, comment.id)!.reactions = reactions }
+
+const people: MentionSource[] = [{ trigger: '@', items: ['Ana', 'Luis', 'Marta', 'Sofía'].map((n) => ({ id: n, label: n })) }]`"
     >
       <MCard variant="outlined" class="w-full max-w-2xl p-4">
         <MCommentThread

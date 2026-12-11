@@ -1,7 +1,14 @@
 <script setup lang="ts">
+/**
+ * One live demo: title + description, a connected button group to switch Preview / Template / Script, a copy button,
+ * and the stage (an inset surface inside a tinted frame). API unchanged: `title`, `description?`, `code`, `script?`,
+ * `flush?`; the preview is the default slot and stays mounted while the code is showing.
+ */
 import { ref, computed } from 'vue'
-import { MCard, MTabs } from '@m3ui-vue/m3ui-vue'
+import { MButtonGroup, MCopyButton } from '@m3ui-vue/m3ui-vue'
+import type { ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
+import { useNarrow } from './docsIdentity'
 
 const props = defineProps<{
   title: string
@@ -11,61 +18,92 @@ const props = defineProps<{
   flush?: boolean
 }>()
 
-const activeTab = ref<string | number>('preview')
+type View = 'preview' | 'template' | 'script'
+const view = ref<View>('preview')
 
 // A snippet that doesn't start with a tag is plain TS (a composable demo): the
 // vue parser would treat it all as HTML text and leave it uncolored
 const codeIsScript = computed(() => !props.code.trimStart().startsWith('<'))
 
-const tabs = computed(() => {
-  const t = [
+// On phones the switches are icons only (named for screen readers), so the row fits beside the copy button
+const narrow = useNarrow()
+const options = computed<ButtonGroupOption<View>[]>(() => {
+  const o: { value: View; label: string; icon: string }[] = [
     { value: 'preview', label: 'Preview', icon: 'visibility' },
     { value: 'template', label: codeIsScript.value ? 'Code' : 'Template', icon: 'code' },
   ]
-  if (props.script) {
-    t.push({ value: 'script', label: 'Script', icon: 'data_object' })
-  }
-  return t
+  if (props.script) o.push({ value: 'script', label: 'Script', icon: 'data_object' })
+  return narrow.value ? o.map(({ value, label, icon }) => ({ value, icon, ariaLabel: label })) : o
 })
+
+// Copies what's on screen: the script on the Script view, the template otherwise
+const copyValue = computed(() => (view.value === 'script' && props.script ? props.script : props.code))
+const copyLabel = computed(() => (view.value === 'script' && props.script ? 'Copy script' : codeIsScript.value ? 'Copy code' : 'Copy template'))
+
+function setView(v: View | null) {
+  if (v) view.value = v
+}
 </script>
 
 <template>
-  <MCard class="mb-6">
-    <div class="px-6 pt-5 pb-3">
-      <h3 class="text-title-medium font-medium">{{ title }}</h3>
-      <p v-if="description" class="mt-1 text-body-medium text-on-surface-variant">
-        {{ description }}
-      </p>
+  <section class="component-demo mb-14" :data-toc-title="title">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1">
+      <div class="min-w-0 flex-[1_1_18rem]">
+        <h2 v-if="title" class="demo-title text-headline-small font-medium text-on-surface">{{ title }}</h2>
+        <p v-if="description" class="mt-1.5 max-w-[68ch] text-body-large text-on-surface-variant">
+          {{ description }}
+        </p>
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <MButtonGroup
+          :model-value="view"
+          :options="options"
+          variant="connected"
+          size="xs"
+          selection-required
+          aria-label="Show"
+          @update:model-value="setView"
+        />
+        <MCopyButton :value="copyValue" :label="copyLabel" variant="tonal" size="sm" />
+      </div>
     </div>
 
-    <div class="px-6">
-      <MTabs v-model="activeTab" :tabs="tabs" variant="secondary" />
-    </div>
+    <div class="demo-frame rounded-[2rem] bg-surface-container p-1.5 sm:p-2">
+      <div
+        v-show="view === 'preview'"
+        class="demo-stage overflow-hidden rounded-[1.625rem] bg-surface"
+        :class="flush ? 'flex flex-col' : 'flex min-h-32 flex-wrap items-center gap-4 p-6 sm:p-8'"
+      >
+        <slot />
+      </div>
 
-    <div v-show="activeTab === 'preview'" :class="flush ? 'flex flex-col' : 'flex flex-wrap items-center gap-4 p-6'">
-      <slot />
-    </div>
+      <div v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+        <MCodeEditor
+          :model-value="code"
+          :language="codeIsScript ? 'typescript' : 'vue'"
+          :readonly="true"
+          :line-numbers="false"
+          min-height="60px"
+          max-height="480px"
+        />
+      </div>
 
-    <div v-show="activeTab === 'template'" class="p-4">
-      <MCodeEditor
-        :model-value="code"
-        :language="codeIsScript ? 'typescript' : 'vue'"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="400px"
-      />
+      <div v-if="script" v-show="view === 'script'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+        <MCodeEditor
+          :model-value="script"
+          language="typescript"
+          :readonly="true"
+          :line-numbers="false"
+          min-height="60px"
+          max-height="480px"
+        />
+      </div>
     </div>
-
-    <div v-if="script" v-show="activeTab === 'script'" class="p-4">
-      <MCodeEditor
-        :model-value="script"
-        language="typescript"
-        :readonly="true"
-        :line-numbers="false"
-        min-height="60px"
-        max-height="400px"
-      />
-    </div>
-  </MCard>
+  </section>
 </template>
+
+<style scoped>
+.demo-title {
+  letter-spacing: -0.01em;
+}
+</style>

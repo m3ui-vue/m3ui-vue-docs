@@ -17,6 +17,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { STYLE, useMapTheme } from '@/components/demos/mapShared'
 import { roundabout, costanera, roundTrip } from '@/components/demos/osrmRoutes'
+import PageHeader from '@/components/PageHeader.vue'
 
 // ── Real streets: three OSRM routes, fetched once (curves, a roundabout, diagonals, one-way streets)
 const shapes = {
@@ -137,25 +138,28 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMapRoute</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A route for deliveries and trips: the path, the part travelled solid and the rest dotted, a marker per stop that
-      fills once reached, and a vehicle that moves along the road, not across it. Drive it with <code>progress</code> or
-      a live <code>vehicle</code> position. It draws the road you give it: a routing service's geometry (or
-      <code>provider</code>, e.g. <code>osrmRouteProvider()</code>) brings the streets' real shape, curves and roundabouts,
-      and one-way streets. Pair it with <RouterLink to="/components/data-display/mtrackingtimeline" class="text-primary underline">MTrackingTimeline</RouterLink>
-      for the order's stages. From <code>@m3ui-vue/m3ui-vue/map</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMapRoute</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A route for deliveries and trips: the path, the part travelled solid and the rest dotted, a marker per stop that
+        fills once reached, and a vehicle that moves along the road, not across it. Drive it with <code>progress</code> or
+        a live <code>vehicle</code> position. It draws the road you give it: a routing service's geometry (or
+        <code>provider</code>, e.g. <code>osrmRouteProvider()</code>) brings the streets' real shape, curves and roundabouts,
+        and one-way streets. Pair it with <RouterLink to="/components/data-display/mtrackingtimeline" class="text-primary underline">MTrackingTimeline</RouterLink>
+        for the order's stages. From <code>@m3ui-vue/m3ui-vue/map</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Delivery tracking"
       description="The kitchen prepares the order, then the courier rides to you. The route's progress fills the timeline's current leg; switch to Delayed or Canceled, or follow the courier."
       flush
       :code="`<template>
-  <MMap :map-style=&quot;style&quot; class=&quot;h-[26rem] rounded-xl&quot;>
-    <MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :progress=&quot;progress&quot; vehicle-icon=&quot;two_wheeler&quot; :follow=&quot;follow&quot; @arrive=&quot;delivered&quot; />
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.182, -31.4265]&quot; :zoom=&quot;14&quot; class=&quot;h-[26rem] w-full rounded-xl&quot;>
+    <!-- The rider shows once the order is on its way (step 2) -->
+    <MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :progress=&quot;current >= 2 ? progress : undefined&quot; vehicle-icon=&quot;two_wheeler&quot; :follow=&quot;follow&quot; @arrive=&quot;onArrive&quot; />
   </MMap>
-  <MTrackingTimeline :steps=&quot;steps&quot; :current=&quot;current&quot; :step-progress=&quot;progress&quot; :eta=&quot;eta&quot; :status=&quot;status&quot; :message=&quot;message&quot;>
+  <MTrackingTimeline :steps=&quot;steps&quot; :current=&quot;current&quot; :step-progress=&quot;stepProgress&quot; :eta=&quot;eta&quot; :status=&quot;status&quot; :message=&quot;message&quot;>
     <template #extra><!-- the courier --></template>
   </MTrackingTimeline>
 </template>`"
@@ -178,9 +182,32 @@ const progress = ref(0) // from your backend: 0–1 of the ride`"
     <ComponentDemo
       title="Real streets"
       description="Routes from a routing service follow the streets as they are: diagonals, a boulevard's curves, a roundabout. The way back of the out-and-back trip takes other streets where the way out is one-way. Drag to move along."
-      :code="`<MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :progress=&quot;along&quot; :duration=&quot;0&quot; />`"
-      :script="`// path: the route geometry of OSRM, GraphHopper, Mapbox… (hundreds of points along the streets)
-const { path } = await osrmRouteProvider()([from, to], {})`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MSegmentedButton v-model=&quot;shape&quot; :options=&quot;shapeOptions&quot; density=&quot;compact&quot; class=&quot;self-start&quot; />
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.185, -31.42]&quot; :zoom=&quot;13&quot; class=&quot;h-96 w-full rounded-xl&quot;>
+    <MMapRoute :key=&quot;shape&quot; :stops=&quot;shapes[shape].stops&quot; :path=&quot;shapes[shape].path&quot; :progress=&quot;along&quot; :duration=&quot;0&quot; vehicle-icon=&quot;local_shipping&quot; />
+  </MMap>
+  <MSlider v-model=&quot;along&quot; :min=&quot;0&quot; :max=&quot;1&quot; :step=&quot;0.005&quot; label=&quot;Along the route&quot; />
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { ref } from 'vue'
+import { MSegmentedButton, MSlider } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapRoute } from '@m3ui-vue/m3ui-vue/map'
+// Route geometries fetched once from OSRM (hundreds of [lng, lat] points along the streets)
+import { roundabout, costanera, roundTrip } from './osrmRoutes'
+
+const shapes = {
+  roundabout: { path: roundabout, stops: [{ lngLat: roundabout[0]!, label: 'Patio Olmos' }, { lngLat: roundabout.at(-1)!, label: 'Parque Sarmiento' }] },
+  costanera: { path: costanera, stops: [{ lngLat: costanera[0]!, label: 'Start' }, { lngLat: costanera.at(-1)!, label: 'End' }] },
+  roundTrip: { path: roundTrip, stops: [{ lngLat: roundTrip[0]!, label: 'Depot', icon: 'warehouse' }, { lngLat: roundTrip[43]!, label: 'Drop' }, { lngLat: roundTrip.at(-1)!, label: 'Back at the depot', icon: 'warehouse' }] },
+}
+const shape = ref<keyof typeof shapes>('roundabout')
+const shapeOptions = [
+  { value: 'roundabout', label: 'Roundabout' },
+  { value: 'costanera', label: 'Riverside curves' },
+  { value: 'roundTrip', label: 'Out and back' },
+]
+const along = ref(0.35)`"
     >
       <div class="flex w-full flex-col gap-3">
         <MSegmentedButton v-model="shape" :options="shapeOptions" density="compact" class="self-start" />
@@ -194,11 +221,35 @@ const { path } = await osrmRouteProvider()([from, to], {})`"
     <ComponentDemo
       title="Your own vehicle"
       description="#vehicle takes anything: here a top-down car drawn pointing up, turned with the road by rotateVehicle (it follows the map's rotation too: right-drag to rotate the map). The route takes a color and a width."
-      :code="`<MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :progress=&quot;along&quot; rotate-vehicle :color=&quot;tertiary&quot; :width=&quot;6&quot;>
-  <template #vehicle>
-    <svg viewBox=&quot;0 0 24 40&quot; width=&quot;24&quot; height=&quot;40&quot;><!-- a car, pointing up --></svg>
-  </template>
-</MMapRoute>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.187, -31.408]&quot; :zoom=&quot;13.5&quot; class=&quot;h-80 w-full rounded-xl&quot;>
+    <MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :progress=&quot;along&quot; :duration=&quot;0&quot; rotate-vehicle :color=&quot;color&quot; :width=&quot;6&quot;>
+      <template #vehicle>
+        <svg viewBox=&quot;0 0 24 40&quot; width=&quot;24&quot; height=&quot;40&quot; aria-hidden=&quot;true&quot; class=&quot;drop-shadow-md&quot;>
+          <rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;36&quot; rx=&quot;7&quot; class=&quot;fill-tertiary&quot; />
+          <rect x=&quot;5&quot; y=&quot;9&quot; width=&quot;14&quot; height=&quot;8&quot; rx=&quot;2&quot; class=&quot;fill-on-tertiary&quot; opacity=&quot;.85&quot; />
+          <rect x=&quot;5&quot; y=&quot;27&quot; width=&quot;14&quot; height=&quot;6&quot; rx=&quot;2&quot; class=&quot;fill-on-tertiary&quot; opacity=&quot;.6&quot; />
+          <rect x=&quot;4&quot; y=&quot;1&quot; width=&quot;4&quot; height=&quot;3&quot; rx=&quot;1&quot; fill=&quot;#fff7c2&quot; />
+          <rect x=&quot;16&quot; y=&quot;1&quot; width=&quot;4&quot; height=&quot;3&quot; rx=&quot;1&quot; fill=&quot;#fff7c2&quot; />
+        </svg>
+      </template>
+    </MMapRoute>
+  </MMap>
+  <MSlider v-model=&quot;along&quot; :min=&quot;0&quot; :max=&quot;1&quot; :step=&quot;0.005&quot; label=&quot;Along the riverside&quot; />
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { computed, ref } from 'vue'
+import { MSlider, useThemeTokens } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapRoute } from '@m3ui-vue/m3ui-vue/map'
+import type { MapRouteStop } from '@m3ui-vue/m3ui-vue/map'
+// The riverside route's geometry, fetched once from OSRM
+import { costanera as path } from './osrmRoutes'
+
+const along = ref(0.2)
+// MapLibre paints the line: it needs a plain color, not var(--color-…)
+const tokens = useThemeTokens(['tertiary'] as const)
+const color = computed(() => tokens.value.tertiary || undefined)
+const stops: MapRouteStop[] = [{ lngLat: path[0]!, label: 'Start' }, { lngLat: path.at(-1)!, label: 'End', icon: 'local_parking' }]`"
     >
       <div class="flex w-full flex-col gap-3">
         <MMap :map-style="STYLE" :center="[-64.187, -31.408]" :zoom="13.5" class="h-80 w-full rounded-xl">
@@ -221,7 +272,42 @@ const { path } = await osrmRouteProvider()([from, to], {})`"
     <ComponentDemo
       title="Live GPS on an out-and-back route"
       description="Each fix lands ~10 m off the road. Where the way back runs over the way out, forward snapping keeps the van on the way back; switch to nearest to see it jump to the way out there."
-      :code="`<MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :vehicle=&quot;gps&quot; :snap=&quot;snap&quot; vehicle-icon=&quot;local_shipping&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.191, -31.418]&quot; :zoom=&quot;14&quot; class=&quot;h-96 w-full rounded-xl&quot;>
+    <MMapRoute :stops=&quot;stops&quot; :path=&quot;path&quot; :vehicle=&quot;gps&quot; :snap=&quot;snap&quot; vehicle-icon=&quot;local_shipping&quot; />
+  </MMap>
+  <div class=&quot;flex flex-wrap items-center gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;play_arrow&quot; @click=&quot;startGps&quot;>{{ gps ? 'Restart the van' : 'Start the van' }}</MButton>
+    <MSegmentedButton v-model=&quot;snap&quot; :options=&quot;[{ value: 'forward', label: 'snap: forward' }, { value: 'nearest', label: 'snap: nearest' }]&quot; density=&quot;compact&quot; />
+  </div>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { onBeforeUnmount, ref } from 'vue'
+import { MButton, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapRoute } from '@m3ui-vue/m3ui-vue/map'
+import type { MapRouteStop } from '@m3ui-vue/m3ui-vue/map'
+// The out-and-back route's geometry, fetched once from OSRM
+import { roundTrip as path } from './osrmRoutes'
+
+const stops: MapRouteStop[] = [{ lngLat: path[0]!, label: 'Depot', icon: 'warehouse' }, { lngLat: path[43]!, label: 'Drop' }, { lngLat: path.at(-1)!, label: 'Back at the depot', icon: 'warehouse' }]
+
+// Live GPS: fixes ~10 m off the road, every 1.2 s. The way back shares part of the way out;
+// forward snapping keeps the van on the way back there
+const gps = ref<[number, number] | null>(null)
+const snap = ref<'forward' | 'nearest'>('forward')
+let i = 0
+let timer: ReturnType<typeof setInterval> | undefined
+function startGps() {
+  clearInterval(timer)
+  i = 0
+  timer = setInterval(() => {
+    i = Math.min(path.length - 1, i + 2)
+    const [lng, lat] = path[i]!
+    gps.value = [lng + (Math.random() - 0.5) * 0.0002, lat + (Math.random() - 0.5) * 0.0002]
+    if (i >= path.length - 1) clearInterval(timer)
+  }, 1200)
+}
+onBeforeUnmount(() => clearInterval(timer))`"
     >
       <div class="flex w-full flex-col gap-3">
         <MMap :map-style="STYLE" :center="[-64.191, -31.418]" :zoom="14" class="h-96 w-full rounded-xl">
@@ -237,13 +323,34 @@ const { path } = await osrmRouteProvider()([from, to], {})`"
     <ComponentDemo
       title="Routing on demand"
       description="Click the map to set the destination: osrmRouteProvider fetches the road from OSRM's public demo server (light use only) and the route event gives its distance and time."
-      :code="`<MMap @click=&quot;(e) => (to = [e.lngLat.lng, e.lngLat.lat])&quot;>
-  <MMapRoute :stops=&quot;[{ lngLat: from }, { lngLat: to }]&quot; :provider=&quot;provider&quot; @route=&quot;(r) => (info = r)&quot; />
-</MMap>`"
-      :script="`import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.182, -31.426]&quot; :zoom=&quot;13.5&quot; class=&quot;h-96 w-full rounded-xl&quot; @click=&quot;pickDestination&quot;>
+    <MMapRoute :stops=&quot;stops&quot; :provider=&quot;provider&quot; :fit=&quot;false&quot; @route=&quot;(r: MapRouteResult) => (info = r)&quot; @error=&quot;error = true&quot; />
+  </MMap>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    <template v-if=&quot;error&quot;>The routing server didn't answer: straight line meanwhile.</template>
+    <template v-else-if=&quot;info&quot;>{{ km(info.distance) }} · {{ mins(info.duration) }} by car · {{ info.path.length }} points along the streets</template>
+    <template v-else>Routing…</template>
+  </p>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { computed, ref } from 'vue'
+import { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
+import type { MapRouteStop, MapRouteResult } from '@m3ui-vue/m3ui-vue/map'
 
-// Your own OSRM in production: osrmRouteProvider({ url: 'https://osrm.example.org' })
-const provider = osrmRouteProvider()`"
+// OSRM's public demo server (light use only; run your own in production)
+const provider = osrmRouteProvider()
+const from: [number, number] = [-64.1890, -31.4199]
+const to = ref<[number, number]>([-64.1752, -31.4330])
+const stops = computed<MapRouteStop[]>(() => [{ lngLat: from, label: 'Start' }, { lngLat: to.value, label: 'Destination' }])
+const info = ref<MapRouteResult | null>(null)
+const error = ref(false)
+const pickDestination = (e: { lngLat: { lng: number; lat: number } }) => {
+  to.value = [e.lngLat.lng, e.lngLat.lat]
+  error.value = false
+}
+const km = (m: number) => \`\${(m / 1000).toFixed(1)} km\`
+const mins = (s: number) => \`\${Math.round(s / 60)} min\``"
     >
       <div class="flex w-full flex-col gap-3">
         <MMap :map-style="STYLE" :center="[-64.182, -31.426]" :zoom="13.5" class="h-96 w-full rounded-xl" @click="onMapClick">

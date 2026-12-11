@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const showDatePicker = ref(false)
 const dateModalVal = ref<string | null>(null)
@@ -43,7 +44,9 @@ const datePickerModalEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDatePickerModal</h1>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDatePickerModal</h1>
+    </PageHeader>
     <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
       MDatePickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MDatePicker</code> with <code class="font-mono">mode="modal"</code> (a field that opens this same dialog), or <code class="font-mono">MDatePickerInline</code> inside an <code class="font-mono">MDialog</code> instead.
     </MAlert>
@@ -56,10 +59,16 @@ const datePickerModalEvents: EventDef[] = [
     <ComponentDemo
       title="Date Picker Modal"
       description="Modal date picker with calendar and keyboard input modes. Toggle between calendar view and text input with the edit icon. Tap the month title to jump to another year."
-      :code="`<template>
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
   <MButton @click=&quot;show = true&quot;>Pick date</MButton>
-  <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; />
-</template>`"
+  <span v-if=&quot;date&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date }}</span>
+</div>
+<MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const date = ref<string | null>(null)`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showDatePicker = true">Pick date</MButton>
@@ -71,25 +80,17 @@ const datePickerModalEvents: EventDef[] = [
     <ComponentDemo
       title="Year Selection"
       description="The month title (with ▾) opens a grid of years, as in M3: pick one to jump there keeping the month, then choose the day. Arrow keys move through the grid. Here, a birth date: yearRange lists 1920 to 2100 and max (today) disables the years after this one, as Compose does with its selectable dates."
-      :code="`<script setup lang=&quot;ts&quot;>
-import { ref } from 'vue'
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <MButton @click=&quot;show = true&quot;>Birth date</MButton>
+  <span v-if=&quot;birth&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>{{ birth }}</span>
+</div>
+<MDatePickerModal v-model=&quot;birth&quot; v-model:show=&quot;show&quot; title=&quot;Birth date&quot; :max=&quot;today&quot; :year-range=&quot;[1920, 2100]&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
 
 const show = ref(false)
 const birth = ref<string | null>('1990-05-14')
-// max disables the days, and the years in the grid, after today
-const today = new Date().toISOString().slice(0, 10)
-</script>
-
-<template>
-  <MButton @click=&quot;show = true&quot;>Birth date</MButton>
-  <MDatePickerModal
-    v-model=&quot;birth&quot;
-    v-model:show=&quot;show&quot;
-    title=&quot;Birth date&quot;
-    :max=&quot;today&quot;
-    :year-range=&quot;[1920, 2100]&quot;
-  />
-</template>`"
+const today = new Date().toISOString().slice(0, 10)`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showBirth = true">Birth date</MButton>
@@ -101,10 +102,16 @@ const today = new Date().toISOString().slice(0, 10)
     <ComponentDemo
       title="Typing the date"
       description="display-mode=&quot;input&quot; opens it on Compose's DateInput: an outlined field that takes digits only and draws the locale's delimiters (DD/MM/YYYY in Spain, MM/DD/YYYY in the US). A date that isn't one, falls outside yearRange or isn't allowed shows Compose's error and leaves OK disabled. The header's calendar icon goes back to the grid."
-      :code="`<template>
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
   <MButton @click=&quot;show = true&quot;>Type a date</MButton>
-  <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />
-</template>`"
+  <span v-if=&quot;date&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date }}</span>
+</div>
+<MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; display-mode=&quot;input&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const date = ref<string | null>(null)`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showTyped = true">Type a date</MButton>
@@ -116,13 +123,18 @@ const today = new Date().toISOString().slice(0, 10)
     <ComponentDemo
       title="Selectable dates"
       description="selectableDates decides day by day which ones can be picked, on top of min/max (Compose's SelectableDates): here weekdays only. Typed weekends are refused with &quot;Date not allowed&quot;. selectableYears does the same for whole years."
-      :code="`<script setup lang=&quot;ts&quot;>
-const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())
-</script>
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <MButton @click=&quot;show = true&quot;>Pick a weekday</MButton>
+  <span v-if=&quot;date&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>{{ date }}</span>
+</div>
+<MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; :selectable-dates=&quot;noWeekends&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;show&quot; :selectable-dates=&quot;noWeekends&quot; />
-</template>`"
+const show = ref(false)
+const date = ref<string | null>(null)
+// Compose's SelectableDates sample: no weekends
+const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showWeekday = true">Pick a weekday</MButton>

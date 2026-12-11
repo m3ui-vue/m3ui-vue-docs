@@ -13,6 +13,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import { CORDOBA, STYLE } from '@/components/demos/mapShared'
+import PageHeader from '@/components/PageHeader.vue'
 
 // 2,000 made-up cafés around Córdoba: denser near the center, from a seeded random so every visit is the same
 let seed = 7
@@ -68,32 +69,55 @@ const clusterSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMapCluster</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Many points on an <RouterLink to="/components/map/mmap" class="text-primary underline">MMap</RouterLink>, grouped
-      into count bubbles that grow with their count and split as you zoom in; a click (or Enter, they're buttons) zooms in
-      until one splits. The bubbles are HTML in the theme's colors and type scale, so a raster style without fonts
-      works too; the points left on their own are circles in the same color. It's re-added after a style change.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMapCluster</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Many points on an <RouterLink to="/components/map/mmap" class="text-primary underline">MMap</RouterLink>, grouped
+        into count bubbles that grow with their count and split as you zoom in; a click (or Enter, they're buttons) zooms in
+        until one splits. The bubbles are HTML in the theme's colors and type scale, so a raster style without fonts
+        works too; the points left on their own are circles in the same color. It's re-added after a style change.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="2,000 places"
       description="Made-up cafés around Córdoba. Zoom with the wheel or click a bubble; switch the color, the palette or dark mode."
-      :code="`<MButtonGroup v-model=&quot;color&quot; :options=&quot;colorOptions&quot; />
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MButtonGroup v-model=&quot;color&quot; :options=&quot;colorOptions&quot; />
+  <MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;10&quot; class=&quot;h-[28rem] w-full rounded-xl&quot;>
+    <MMapCluster :data=&quot;cafes&quot; :color=&quot;color&quot; />
+  </MMap>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'
 
-<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;10&quot; class=&quot;h-[28rem] rounded-xl&quot;>
-  <MMapCluster :data=&quot;cafes&quot; :color=&quot;color&quot; />
-</MMap>`"
-      :script="`import { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'
+const CORDOBA: [number, number] = [-64.1888, -31.4201]
 
-// A FeatureCollection of points (or the URL of one)
+// 2,000 made-up cafés around Córdoba: denser near the center, from a seeded random so every visit is the same
+let seed = 7
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+const KINDS = ['Café', 'Bakery', 'Bar', 'Bookshop café'] as const
 const cafes = {
-  type: 'FeatureCollection',
-  features: [
-    { type: 'Feature', properties: { name: 'Café #1' }, geometry: { type: 'Point', coordinates: [-64.18, -31.42] } },
-    // …
-  ],
-}`"
+  type: 'FeatureCollection' as const,
+  features: Array.from({ length: 2000 }, (_, i) => {
+    const r = 0.12 * Math.sqrt(-2 * Math.log(rand() || 1e-9)) * 0.5
+    const a = rand() * 2 * Math.PI
+    return {
+      type: 'Feature' as const,
+      properties: { name: \`\${KINDS[i % 4]} #\${i + 1}\`, kind: KINDS[i % 4], rating: Math.round((3 + rand() * 2) * 10) / 10 },
+      geometry: { type: 'Point' as const, coordinates: [CORDOBA[0] + r * Math.cos(a), CORDOBA[1] + r * Math.sin(a) * 0.85] },
+    }
+  }),
+}
+
+const color = ref<'primary' | 'secondary' | 'tertiary'>('primary')
+const colorOptions = [
+  { value: 'primary', label: 'Primary' },
+  { value: 'secondary', label: 'Secondary' },
+  { value: 'tertiary', label: 'Tertiary' },
+]`"
     >
       <div class="flex w-full flex-col gap-3">
         <MButtonGroup v-model="color" :options="colorOptions" />
@@ -106,29 +130,65 @@ const cafes = {
     <ComponentDemo
       title="Your own bubbles, and what's inside"
       description="A #cluster slot draws each bubble (a pill with its count and a zoom icon), and zoomOnClick off turns a click into a list of the cluster's places, from leaves(). The icon on the pill still zooms in, with zoomIn()."
-      :code="`<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;11&quot; class=&quot;h-[28rem] rounded-xl&quot;>
+      :code="`<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;11&quot; class=&quot;h-[28rem] w-full rounded-xl&quot;>
   <MMapCluster :data=&quot;cafes&quot; color=&quot;tertiary&quot; :radius=&quot;90&quot; :zoom-on-click=&quot;false&quot; @cluster-click=&quot;showLeaves&quot;>
     <template #cluster=&quot;{ id, label, zoomIn, leaves, count, lngLat }&quot;>
       <div class=&quot;flex items-center gap-1 rounded-full bg-tertiary-container py-1 pl-2.5 pr-0.5 text-label-large text-on-tertiary-container shadow-elevation-2&quot;>
-        <button type=&quot;button&quot; @click=&quot;showLeaves({ id, count, lngLat, zoomIn, leaves })&quot;>{{ label }}</button>
-        <button type=&quot;button&quot; aria-label=&quot;Zoom in&quot; class=&quot;grid size-6 place-items-center rounded-full&quot; @click=&quot;zoomIn()&quot;>
+        <button type=&quot;button&quot; class=&quot;cursor-pointer&quot; @click=&quot;showLeaves({ id, count, lngLat, zoomIn, leaves })&quot;>{{ label }}</button>
+        <button type=&quot;button&quot; aria-label=&quot;Zoom in&quot; class=&quot;grid size-6 cursor-pointer place-items-center rounded-full hover:bg-on-tertiary-container/8&quot; @click=&quot;zoomIn()&quot;>
           <MIcon name=&quot;zoom_in&quot; :size=&quot;16&quot; />
         </button>
       </div>
     </template>
   </MMapCluster>
-
   <MMapControl v-if=&quot;picked&quot; position=&quot;top-right&quot; :group=&quot;false&quot;>
-    <MCard variant=&quot;elevated&quot; class=&quot;w-64&quot;>
-      <!-- picked.cluster.count places, picked.leaves[].properties.name -->
+    <MCard variant=&quot;elevated&quot; class=&quot;flex max-h-80 w-64 flex-col overflow-hidden&quot;>
+      <div class=&quot;flex items-center gap-2 py-1 pl-4 pr-1&quot;>
+        <span class=&quot;flex-1 text-title-small&quot;>{{ picked.cluster.count }} places</span>
+        <MIconButton icon=&quot;close&quot; label=&quot;Close&quot; :size=&quot;36&quot; @click=&quot;picked = null&quot; />
+      </div>
+      <ul class=&quot;overflow-y-auto pb-2&quot;>
+        <li v-for=&quot;(leaf, i) in picked.leaves&quot; :key=&quot;i&quot; class=&quot;flex items-center justify-between gap-2 px-4 py-1.5 text-body-medium&quot;>
+          <span class=&quot;truncate&quot;>{{ leaf.properties?.name }}</span>
+          <span class=&quot;shrink-0 text-on-surface-variant&quot;>★ {{ leaf.properties?.rating }}</span>
+        </li>
+        <li v-if=&quot;picked.cluster.count > picked.leaves.length&quot; class=&quot;px-4 py-1.5 text-body-small text-on-surface-variant&quot;>
+          and {{ picked.cluster.count - picked.leaves.length }} more
+        </li>
+      </ul>
     </MCard>
   </MMapControl>
 </MMap>`"
-      :script="`const picked = shallowRef(null)
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { shallowRef } from 'vue'
+import { MCard, MIcon, MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapCluster, MMapControl } from '@m3ui-vue/m3ui-vue/map'
+import type { MapCluster } from '@m3ui-vue/m3ui-vue/map'
 
-// The first 50 of its points
-async function showLeaves(cluster) {
-  picked.value = { cluster, leaves: await cluster.leaves(50) }
+const CORDOBA: [number, number] = [-64.1888, -31.4201]
+
+// 2,000 made-up cafés around Córdoba: denser near the center, from a seeded random so every visit is the same
+let seed = 7
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+const KINDS = ['Café', 'Bakery', 'Bar', 'Bookshop café'] as const
+const cafes = {
+  type: 'FeatureCollection' as const,
+  features: Array.from({ length: 2000 }, (_, i) => {
+    const r = 0.12 * Math.sqrt(-2 * Math.log(rand() || 1e-9)) * 0.5
+    const a = rand() * 2 * Math.PI
+    return {
+      type: 'Feature' as const,
+      properties: { name: \`\${KINDS[i % 4]} #\${i + 1}\`, kind: KINDS[i % 4], rating: Math.round((3 + rand() * 2) * 10) / 10 },
+      geometry: { type: 'Point' as const, coordinates: [CORDOBA[0] + r * Math.cos(a), CORDOBA[1] + r * Math.sin(a) * 0.85] },
+    }
+  }),
+}
+
+// A cluster's points in a card instead of zooming in (the first 50)
+type Leaf = { properties?: Record<string, unknown> | null }
+const picked = shallowRef<{ cluster: MapCluster; leaves: Leaf[] } | null>(null)
+async function showLeaves(cluster: MapCluster) {
+  picked.value = { cluster, leaves: (await cluster.leaves(50)) as Leaf[] }
 }`"
     >
       <MMap :map-style="STYLE" :center="CORDOBA" :zoom="11" class="h-[28rem] w-full rounded-xl">

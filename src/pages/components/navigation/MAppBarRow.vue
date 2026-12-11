@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 const starred = ref(false)
@@ -57,36 +58,45 @@ const rowEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAppBarRow</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A row of app bar actions that collapses what doesn't fit into a ⋮ overflow menu (M3 Expressive
-      <code>AppBarRow</code>). Put it in the actions of an
-      <RouterLink to="/components/navigation/mtopappbar" class="text-primary underline">MTopAppBar</RouterLink>,
-      <RouterLink to="/components/navigation/mbottomappbar" class="text-primary underline">MBottomAppBar</RouterLink> or
-      <RouterLink to="/components/navigation/mtoolbar" class="text-primary underline">MToolbar</RouterLink>: items stay
-      as icon buttons with a tooltip while they fit, in order, and the rest show in the menu by their label. For a
-      vertical toolbar use <RouterLink to="/components/navigation/mappbarcolumn" class="text-primary underline">MAppBarColumn</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAppBarRow</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A row of app bar actions that collapses what doesn't fit into a ⋮ overflow menu (M3 Expressive
+        <code>AppBarRow</code>). Put it in the actions of an
+        <RouterLink to="/components/navigation/mtopappbar" class="text-primary underline">MTopAppBar</RouterLink>,
+        <RouterLink to="/components/navigation/mbottomappbar" class="text-primary underline">MBottomAppBar</RouterLink> or
+        <RouterLink to="/components/navigation/mtoolbar" class="text-primary underline">MToolbar</RouterLink>: items stay
+        as icon buttons with a tooltip while they fit, in order, and the rest show in the menu by their label. For a
+        vertical toolbar use <RouterLink to="/components/navigation/mappbarcolumn" class="text-primary underline">MAppBarColumn</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Adaptive actions"
       description="Drag the frame's corner: the actions that don't fit move into the ⋮ menu. Toggles keep their state in both places."
-      :code="`<script setup lang=&quot;ts&quot;>
-const starred = ref(false)
-const actions = computed<AppBarRowItem[]>(() => [
-  { icon: 'attach_file', label: 'Attach', onClick: attach },
-  { icon: 'star', label: 'Star', checked: starred.value, onCheckedChange: (v) => (starred.value = v) },
-  { icon: 'archive', label: 'Archive', onClick: archive },
-  { icon: 'delete', label: 'Delete', onClick: remove },
-])
-</script>
+      :code="`<div class=&quot;w-full&quot;>
+  <div class=&quot;overflow-hidden rounded-xl border border-outline-variant&quot; style=&quot;resize: horizontal; width: 520px; min-width: 220px; max-width: 100%&quot;>
+    <MTopAppBar title=&quot;Inbox&quot;>
+      <template #navigation><MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; /></template>
+      <template #actions><MAppBarRow :items=&quot;actions&quot; /></template>
+    </MTopAppBar>
+  </div>
+  <p class=&quot;mt-2 text-body-small text-on-surface-variant&quot;>Drag the frame's bottom-right corner to resize it.</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MTopAppBar, MIconButton, MAppBarRow, type AppBarRowItem, useToast } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MTopAppBar title=&quot;Inbox&quot;>
-    <template #navigation><MIconButton icon=&quot;arrow_back&quot; label=&quot;Back&quot; /></template>
-    <template #actions><MAppBarRow :items=&quot;actions&quot; /></template>
-  </MTopAppBar>
-</template>`"
+const toast = useToast()
+const starred = ref(false)
+const pinned = ref(true)
+const actions = computed<AppBarRowItem[]>(() => [
+  { icon: 'attach_file', label: 'Attach', onClick: () => toast.show('Attach') },
+  { icon: 'star', label: 'Star', checked: starred.value, onCheckedChange: (v) => (starred.value = v) },
+  { icon: 'push_pin', label: 'Pin', checked: pinned.value, onCheckedChange: (v) => (pinned.value = v) },
+  { icon: 'archive', label: 'Archive', onClick: () => toast.show('Archive') },
+  { icon: 'mark_email_unread', label: 'Mark as unread', onClick: () => toast.show('Mark as unread') },
+  { icon: 'delete', label: 'Delete', onClick: () => toast.show('Delete') },
+])`"
     >
       <div class="w-full">
         <div class="overflow-hidden rounded-xl border border-outline-variant" style="resize: horizontal; width: 520px; min-width: 220px; max-width: 100%">
@@ -102,7 +112,25 @@ const actions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Max item count"
       description="maxItemCount caps the actions in the bar whatever the room: with 3, two show and the third place goes to the ⋮ button."
-      :code="`<MAppBarRow :items=&quot;actions&quot; :max-item-count=&quot;3&quot; />`"
+      :code="`<div class=&quot;w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+  <MTopAppBar title=&quot;Inbox&quot;>
+    <template #actions><MAppBarRow :items=&quot;actions&quot; :max-item-count=&quot;3&quot; /></template>
+  </MTopAppBar>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MTopAppBar, MAppBarRow, type AppBarRowItem, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const starred = ref(false)
+const pinned = ref(true)
+const actions = computed<AppBarRowItem[]>(() => [
+  { icon: 'attach_file', label: 'Attach', onClick: () => toast.show('Attach') },
+  { icon: 'star', label: 'Star', checked: starred.value, onCheckedChange: (v) => (starred.value = v) },
+  { icon: 'push_pin', label: 'Pin', checked: pinned.value, onCheckedChange: (v) => (pinned.value = v) },
+  { icon: 'archive', label: 'Archive', onClick: () => toast.show('Archive') },
+  { icon: 'mark_email_unread', label: 'Mark as unread', onClick: () => toast.show('Mark as unread') },
+  { icon: 'delete', label: 'Delete', onClick: () => toast.show('Delete') },
+])`"
     >
       <div class="w-full overflow-hidden rounded-xl border border-outline-variant">
         <MTopAppBar title="Inbox">
@@ -117,6 +145,16 @@ const actions = computed<AppBarRowItem[]>(() => [
       :code="`<MToolbar variant=&quot;floating&quot;>
   <MAppBarRow :items=&quot;formatting&quot; style=&quot;max-width: 200px&quot; />
 </MToolbar>`"
+      :script="`import { MToolbar, MAppBarRow, type AppBarRowItem } from '@m3ui-vue/m3ui-vue'
+
+const formatting: AppBarRowItem[] = [
+  { icon: 'format_bold', label: 'Bold' },
+  { icon: 'format_italic', label: 'Italic' },
+  { icon: 'format_underlined', label: 'Underline' },
+  { icon: 'format_list_bulleted', label: 'Bulleted list' },
+  { icon: 'link', label: 'Insert link' },
+  { icon: 'image', label: 'Insert image' },
+]`"
     >
       <MToolbar variant="floating">
         <MAppBarRow :items="toolbarItems" style="max-width: 200px" />
@@ -126,12 +164,27 @@ const actions = computed<AppBarRowItem[]>(() => [
     <ComponentDemo
       title="Custom items"
       description="An item with custom: true is drawn by the #item slot in the bar and by #menu-item in the menu (Compose's customItem)."
-      :code="`<MAppBarRow :items=&quot;items&quot;>
-  <template #item><MAvatar name=&quot;Ada Lovelace&quot; :size=&quot;32&quot; class=&quot;mx-2&quot; /></template>
-  <template #menu-item=&quot;{ close }&quot;>
-    <MMenuItem icon=&quot;account_circle&quot; @click=&quot;close()&quot;>Ada Lovelace</MMenuItem>
-  </template>
-</MAppBarRow>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <div class=&quot;overflow-hidden rounded-xl border border-outline-variant&quot; style=&quot;resize: horizontal; width: 420px; min-width: 200px; max-width: 100%&quot;>
+    <MTopAppBar title=&quot;Home&quot;>
+      <template #actions>
+        <MAppBarRow :items=&quot;items&quot;>
+          <template #item><MAvatar name=&quot;Ada Lovelace&quot; :size=&quot;32&quot; class=&quot;mx-2&quot; /></template>
+          <template #menu-item=&quot;{ close }&quot;>
+            <MMenuItem icon=&quot;account_circle&quot; @click=&quot;close()&quot;>Ada Lovelace</MMenuItem>
+          </template>
+        </MAppBarRow>
+      </template>
+    </MTopAppBar>
+  </div>
+</div>`"
+      :script="`import { MTopAppBar, MAppBarRow, MAvatar, MMenuItem, type AppBarRowItem } from '@m3ui-vue/m3ui-vue'
+
+const items: AppBarRowItem[] = [
+  { icon: 'search', label: 'Search' },
+  { icon: 'notifications', label: 'Notifications' },
+  { key: 'account', label: 'Account', custom: true },
+]`"
     >
       <div class="w-full">
         <div class="overflow-hidden rounded-xl border border-outline-variant" style="resize: horizontal; width: 420px; min-width: 200px; max-width: 100%">

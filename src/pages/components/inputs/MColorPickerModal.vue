@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const showColorPicker = ref(false)
 const colorModalVal = ref('#6750a4')
@@ -32,7 +33,9 @@ const colorPickerModalEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MColorPickerModal</h1>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MColorPickerModal</h1>
+    </PageHeader>
     <MAlert type="warning" title="Deprecated since 2.0.0" class="mb-6">
       MColorPickerModal keeps working but will be removed in a later major. Use <code class="font-mono">MColorPicker</code> with <code class="font-mono">mode="modal"</code> instead.
     </MAlert>
@@ -45,10 +48,20 @@ const colorPickerModalEvents: EventDef[] = [
     <ComponentDemo
       title="Color Picker Modal"
       description="Opens from any trigger; v-model only changes when the user confirms."
-      :code="`<template>
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
   <MButton @click=&quot;show = true&quot;>Pick color</MButton>
-  <MColorPickerModal v-model=&quot;color&quot; v-model:show=&quot;show&quot; />
-</template>`"
+  <span
+    class=&quot;h-10 w-10 rounded-full border border-outline-variant&quot;
+    :style=&quot;{ backgroundColor: color }&quot;
+  />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ color }}</span>
+</div>
+<MColorPickerModal v-model=&quot;color&quot; v-model:show=&quot;show&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MColorPickerModal } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const color = ref('#6750a4')`"
     >
       <div class="flex items-center gap-4">
         <MButton @click="showColorPicker = true">Pick color</MButton>
@@ -64,7 +77,20 @@ const colorPickerModalEvents: EventDef[] = [
     <ComponentDemo
       title="Opacity"
       description="alpha adds an opacity slider; the confirmed value is #rrggbbaa when the color isn't fully opaque."
-      :code="`<MColorPickerModal v-model=&quot;color&quot; v-model:show=&quot;show&quot; alpha />`"
+      :code="`<div class=&quot;flex items-center gap-4&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;show = true&quot;>Pick overlay</MButton>
+  <span
+    class=&quot;h-10 w-10 rounded-full border border-outline-variant&quot;
+    :style=&quot;{ background: \`linear-gradient(\${color}, \${color}), repeating-conic-gradient(#d4d4d4 0 25%, #fff 0 50%) 0 0 / 8px 8px\` }&quot;
+  />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ color }}</span>
+</div>
+<MColorPickerModal v-model=&quot;color&quot; v-model:show=&quot;show&quot; alpha />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MColorPickerModal } from '@m3ui-vue/m3ui-vue'
+
+const show = ref(false)
+const color = ref('#00639b80')`"
     >
       <div class="flex items-center gap-4">
         <MButton variant="tonal" @click="showAlpha = true">Pick overlay</MButton>

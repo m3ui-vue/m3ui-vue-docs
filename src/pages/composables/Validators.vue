@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import { ref } from 'vue'
 import { MForm, MTextField, MNumberField, MButton, required, email, url, minLength, maxLength, min, max, pattern, sameAs, type ValidationRule } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
@@ -103,27 +104,34 @@ const schema = z.string().min(3).regex(/^[a-z-]+$/, 'Lowercase and dashes')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Validators</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The rules every form field takes in its <code>rules</code> prop, inside an <RouterLink to="/components/inputs/mform" class="text-primary underline">MForm</RouterLink> or on its own.
-      Built-in ones cover the usual checks and speak the app's language; your own are plain functions, async if needed,
-      and a zod or valibot schema works as a rule too.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Validators</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The rules every form field takes in its <code>rules</code> prop, inside an <RouterLink to="/components/inputs/mform" class="text-primary underline">MForm</RouterLink> or on its own.
+        Built-in ones cover the usual checks and speak the app's language; your own are plain functions, async if needed,
+        and a zod or valibot schema works as a rule too.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Built-in rules"
       description="Leave a field to see its error; after that it updates as you type."
-      :code="`<template>
-  <MForm>
-    <MTextField v-model=&quot;f.email&quot; name=&quot;email&quot; label=&quot;Email&quot; :rules=&quot;[required(), email()]&quot; />
-    <MTextField v-model=&quot;f.site&quot; name=&quot;site&quot; label=&quot;Website (optional)&quot; :rules=&quot;[url()]&quot; />
-    <MTextField v-model=&quot;f.code&quot; name=&quot;code&quot; label=&quot;Postal code&quot; :rules=&quot;[pattern(/^\\d{4,5}$/, 'Four or five digits')]&quot; />
-    <MNumberField v-model=&quot;f.age&quot; name=&quot;age&quot; label=&quot;Age&quot; :rules=&quot;[required(), min(18), max(120)]&quot; />
-    <MTextField v-model=&quot;f.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; :rules=&quot;[required(), minLength(8), maxLength(64)]&quot; />
-    <MTextField v-model=&quot;f.confirm&quot; name=&quot;confirm&quot; label=&quot;Confirm&quot; type=&quot;password&quot; :rules=&quot;[required(), sameAs('password')]&quot; />
-  </MForm>
-</template>`"
-      :script="`import { required, email, url, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<MForm class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+  <MTextField v-model=&quot;f.email&quot; name=&quot;email&quot; label=&quot;Email&quot; :rules=&quot;[required(), email()]&quot; />
+  <MTextField v-model=&quot;f.site&quot; name=&quot;site&quot; label=&quot;Website (optional)&quot; :rules=&quot;[url()]&quot; />
+  <MTextField v-model=&quot;f.code&quot; name=&quot;code&quot; label=&quot;Postal code&quot; :rules=&quot;[pattern(/^\\d{4,5}$/, 'Four or five digits')]&quot; />
+  <MNumberField v-model=&quot;f.age&quot; name=&quot;age&quot; label=&quot;Age&quot; :rules=&quot;[required(), min(18), max(120)]&quot; />
+  <MTextField v-model=&quot;f.password&quot; name=&quot;password&quot; label=&quot;Password&quot; type=&quot;password&quot; :rules=&quot;[required(), minLength(8), maxLength(64)]&quot; />
+  <MTextField v-model=&quot;f.confirm&quot; name=&quot;confirm&quot; label=&quot;Confirm&quot; type=&quot;password&quot; :rules=&quot;[required(), sameAs('password')]&quot; />
+  <div class=&quot;flex justify-end gap-2&quot;>
+    <MButton type=&quot;reset&quot; variant=&quot;text&quot;>Reset</MButton>
+    <MButton type=&quot;submit&quot;>Check</MButton>
+  </div>
+</MForm>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MForm, MNumberField, MTextField, required, email, url, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'
+
+const f = ref({ email: '', site: '', code: '', age: null as number | null, password: '', confirm: '' })`"
     >
       <MForm class="flex w-full max-w-md flex-col gap-4">
         <MTextField v-model="f.email" name="email" label="Email" :rules="[required(), email()]" />
@@ -142,10 +150,19 @@ const schema = z.string().min(3).regex(/^[a-z-]+$/, 'Lowercase and dashes')
     <ComponentDemo
       title="Your own rules"
       description="Functions in order: the first failure shows. The last one is async; try home or blog."
-      :code="`<MTextField v-model=&quot;slug&quot; label=&quot;Slug&quot; validate-on=&quot;input&quot; :rules=&quot;[required(), noSpaces, lowercase, free]&quot; />`"
-      :script="`const noSpaces = (v) => !/\\s/.test(v) || 'No spaces, use dashes'
-const lowercase = (v) => v === v.toLowerCase() || 'Lowercase only'
-const free = async (v) => !(await slugTaken(v)) || \`/\${v} already exists\``"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MTextField v-model=&quot;slug&quot; label=&quot;Slug&quot; validate-on=&quot;input&quot; :rules=&quot;[required(), noSpaces, lowercase, free]&quot; hint=&quot;Used in the page URL&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTextField, required, type ValidationRule } from '@m3ui-vue/m3ui-vue'
+
+const slug = ref('')
+const noSpaces: ValidationRule<string> = (v) => !/\\s/.test(v) || 'No spaces, use dashes'
+const lowercase: ValidationRule<string> = (v) => v === v.toLowerCase() || 'Lowercase only'
+// Async: stands in for asking the server
+const taken = ['home', 'about', 'blog']
+const free: ValidationRule<string> = (v) =>
+  new Promise((resolve) => setTimeout(() => resolve(!taken.includes(v) || \`/\${v} already exists\`), 400))`"
     >
       <div class="w-full max-w-md">
         <MTextField v-model="slug" label="Slug" validate-on="input" :rules="[required(), noSpaces, lowercase, free]" hint="Used in the page URL" />

@@ -4,6 +4,8 @@ import SplashGallery from '@/components/demos/SplashGallery.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import DesktopOnlyNote from '@/components/guide/integrations/DesktopOnlyNote.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
 const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
@@ -102,14 +104,16 @@ const renderer: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Bootsplash</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small window shown the moment your app starts, with its logo, a loading bar and a status line, that hands over to
-      the app's window once that's ready, as Discord's launcher does. The <code :class="code">tauri-plugin-m3ui</code>
-      crate opens it from Rust, before any page has loaded, and serves it from its own protocol: the same page as
-      <RouterLink to="/integrations/electron/bootsplash" class="text-primary underline">Electron's</RouterLink>, built from
-      M3 parts, in your user's theme and palette from the second launch on.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Bootsplash</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small window shown the moment your app starts, with its logo, a loading bar and a status line, that hands over to
+        the app's window once that's ready, as Discord's launcher does. The <code :class="code">tauri-plugin-m3ui</code>
+        crate opens it from Rust, before any page has loaded, and serves it from its own protocol: the same page as
+        <RouterLink to="/integrations/electron/bootsplash" class="text-primary underline">Electron's</RouterLink>, built from
+        M3 parts, in your user's theme and palette from the second launch on.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Preview"
@@ -132,7 +136,7 @@ const renderer: PropDef[] = [
       description="Give it a duration and the bar fills by itself over that long (it still waits for the app if that's slower); leave it out and it goes as soon as the app is ready, with the bar on your steps or indeterminate."
       :code="durationCode"
     >
-      <p class="text-body-medium text-on-surface-variant">Try both in the preview above: Play a start, or Fill in 3 s.</p>
+      <DesktopOnlyNote icon="play_circle">Try both in the preview above: Play a start, or Fill in 3 s.</DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo
@@ -140,10 +144,10 @@ const renderer: PropDef[] = [
       description="The splash shows it when its page has loaded (or when the page says so), after min_duration."
       :code="confCode"
     >
-      <p class="text-body-medium text-on-surface-variant">
-        Needs the plugin's <code :class="code">m3ui:default</code> permission in the window's capability (see
-        <RouterLink to="/integrations/tauri" class="text-primary underline">Setup</RouterLink>) for the page's half.
-      </p>
+      <DesktopOnlyNote icon="verified_user">
+        Needs the plugin's <code>m3ui:default</code> permission in the window's capability (see
+        <RouterLink to="/integrations/tauri">Setup</RouterLink>) for the page's half.
+      </DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo
@@ -151,7 +155,7 @@ const renderer: PropDef[] = [
       description="To show the window with its first data already loaded, let the page say when, and drive the bar meanwhile."
       :code="rendererCode"
     >
-      <p class="text-body-medium text-on-surface-variant">Desktop only: the playground runs a pretend start (<code :class="code">M3_SPLASH=0</code> skips it).</p>
+      <DesktopOnlyNote icon="hourglass_top">Desktop only: the playground runs a pretend start (<code>M3_SPLASH=0</code> skips it).</DesktopOnlyNote>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Splash (Rust)</h3>

@@ -9,6 +9,7 @@ import MapLayersDemo from '@/components/demos/MapLayersDemo.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'enabled', type: 'boolean', default: 'true', description: 'Listen to clicks (pause it while another tool uses them).' },
@@ -25,40 +26,41 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMapIdentify</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Click a feature for its data: the properties the style's conventions mark to identify, with their names, prefixes,
-      suffixes and number masks, from every identifiable layer under the click, in a popup with a marker. Or show them
-      yourself from its identify event, with <RouterLink to="/components/map/mmapfeatureinfo" class="text-primary underline">MMapFeatureInfo</RouterLink>.
-      It waits while another tool owns the map's clicks (<RouterLink to="/components/map/mmapmeasure" class="text-primary underline">MMapMeasure</RouterLink> measuring).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMapIdentify</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Click a feature for its data: the properties the style's conventions mark to identify, with their names, prefixes,
+        suffixes and number masks, from every identifiable layer under the click, in a popup with a marker. Or show them
+        yourself from its identify event, with <RouterLink to="/components/map/mmapfeatureinfo" class="text-primary underline">MMapFeatureInfo</RouterLink>.
+        It waits while another tool owns the map's clicks (<RouterLink to="/components/map/mmapmeasure" class="text-primary underline">MMapMeasure</RouterLink> measuring).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Click for the data"
       description="Click a district, a bike lane or a place of the sample style: its formatted properties open in a popup at the click."
-      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;orvianAdapter()&quot; fullscreen class=&quot;h-[32rem] rounded-xl&quot;>
-  <MMapIdentify />
+      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;adapter&quot; :center=&quot;[-64.19, -31.42]&quot; :zoom=&quot;12&quot; fullscreen class=&quot;h-[32rem] w-full rounded-xl&quot;>
+  <MMapIdentify @identify=&quot;(r) => (results = r)&quot; />
 </MMap>`"
-      :script="`import { MMap, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { shallowRef } from 'vue'
+import { MMap, MMapIdentify, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
+import type { MapIdentifyResult } from '@m3ui-vue/m3ui-vue/map'
+// The demo's style: made-up districts, bike lanes and places around Córdoba. In its metadata: alias, group,
+// identify, fields, hover, isbaselayer… For instance:
+//   metadata: { groups: [{ name: 'urban', alias: 'Urban' }, { name: 'mobility', alias: 'Mobility' }] },
+//   layers: [
+//     { id: 'osm', type: 'raster', source: 'osm', metadata: { isbaselayer: true, alias: 'OpenStreetMap', image: '…' } },
+//     { id: 'districts', type: 'fill', source: 'districts', metadata: {
+//       alias: 'Districts', group: 'urban', identify: true,
+//       fields: { population: { alias: 'Population', mask: '#,###' } },
+//       hover: { enable: true, fields: [{ name: { alias: 'District' } }] },
+//     } },
+//     …
+import { style } from './mapStyle'
 
-// In the style's metadata: alias, group, identify, fields, hover, isbaselayer…
-const style = {
-  version: 8,
-  metadata: { groups: [{ name: 'urban', alias: 'Urban' }, { name: 'mobility', alias: 'Mobility' }] },
-  sources: { /* … */ },
-  layers: [
-    { id: 'osm', type: 'raster', source: 'osm', metadata: { isbaselayer: true, alias: 'OpenStreetMap', image: '…' } },
-    {
-      id: 'districts', type: 'fill', source: 'districts',
-      metadata: {
-        alias: 'Districts', group: 'urban', identify: true,
-        fields: { population: { alias: 'Population', mask: '#,###' } },
-        hover: { enable: true, fields: [{ name: { alias: 'District' } }] },
-      },
-    },
-    // …
-  ],
-}`"
+const adapter = orvianAdapter()
+const results = shallowRef<MapIdentifyResult[]>([])`"
     >
       <MapLayersDemo identify />
     </ComponentDemo>

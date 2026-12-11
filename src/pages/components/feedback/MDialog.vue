@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 
@@ -89,24 +90,31 @@ const dialogSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDialog</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a
-      centered card, a full-screen variant, and an optional icon that centers the title per spec.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDialog</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a
+        centered card, a full-screen variant, and an optional icon that centers the title per spec.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Dialog"
       description="Modal dialog with title, content, and actions."
-      :code="`<MButton @click=&quot;open = true&quot;>Open</MButton>
-<MDialog v-model=&quot;open&quot; title=&quot;Dialog Title&quot;>
-  <p>Dialog content goes here.</p>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Dialog</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;Example Dialog&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    This is a basic dialog. Click outside or press the buttons below to close it.
+  </p>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
     <MButton @click=&quot;open = false&quot;>OK</MButton>
   </template>
 </MDialog>`"
-      :script="`const open = ref(false)`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton @click="dialogOpen = true">Open Dialog</MButton>
       <MDialog v-model="dialogOpen" title="Example Dialog">
@@ -123,15 +131,23 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Keyboard focus"
       description="Focus moves into the dialog when it opens: to an element with autofocus (or data-autofocus), else the first control that isn't the close button. Tab and Shift+Tab stay inside, and closing (Escape, a button, the scrim) puts focus back on the button that opened it. Try it with the keyboard: Tab to the button, Enter, type, Tab around, Escape. Sheets, the modal drawer and rail, MCommandPalette and MSpotlightSearch do the same."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Invite someone&quot;>
-  <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
-  <!-- autofocus picks the starting field -->
-  <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; type=&quot;email&quot; autofocus />
+      :code="`<MButton @click=&quot;open = true&quot;>Invite someone</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;Invite someone&quot;>
+  <div class=&quot;flex flex-col gap-4 pt-2&quot;>
+    <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; type=&quot;email&quot; autofocus />
+  </div>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
     <MButton @click=&quot;open = false&quot;>Invite</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const name = ref('')
+const email = ref('')`"
     >
       <MButton @click="focusDialog = true">Invite someone</MButton>
       <MDialog v-model="focusDialog" title="Invite someone">
@@ -149,18 +165,23 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Dialog with Icon"
       description="M3 AlertDialog's optional #icon slot (Secondary color, 24dp) — its presence also centers the title, per spec."
-      :code="`<MButton @click=&quot;open = true&quot;>Open</MButton>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Dialog</MButton>
 <MDialog v-model=&quot;open&quot; title=&quot;Delete file?&quot; max-width=&quot;max-w-sm&quot;>
   <template #icon>
     <MIcon name=&quot;warning&quot; :size=&quot;24&quot; />
   </template>
-  <p>This action can't be undone.</p>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    This action can't be undone.
+  </p>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
     <MButton color=&quot;error&quot; @click=&quot;open = false&quot;>Delete</MButton>
   </template>
 </MDialog>`"
-      :script="`const open = ref(false)`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton @click="iconDialogOpen = true">Open Dialog</MButton>
       <MDialog v-model="iconDialogOpen" title="Delete file?" max-width="max-w-sm">
@@ -180,18 +201,23 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="maxHeight & the scroll dividers"
       description="When body content is taller than maxHeight, the body scrolls and M3's optional dividers show by themselves: one under the headline once you scroll away from the top, one above the actions for as long as there's more below. dividers=&quot;always&quot; keeps both, &quot;never&quot; hides them."
-      :code="`<MDialog
-  v-model=&quot;open&quot;
-  title=&quot;Terms of Service&quot;
-  max-height=&quot;max-h-[240px]&quot;
-  dividers=&quot;${tallDividers}&quot;
->
-  <p>… a lot of long content …</p>
+      :code="`<div class=&quot;flex flex-wrap items-center gap-2&quot;>
+  <MButton v-for=&quot;d in (['auto', 'always', 'never'] as const)&quot; :key=&quot;d&quot; :variant=&quot;dividers === d ? 'filled' : 'outlined'&quot; @click=&quot;dividers = d; open = true&quot;>dividers=&quot;{{ d }}&quot;</MButton>
+</div>
+<MDialog v-model=&quot;open&quot; title=&quot;Terms of Service&quot; max-height=&quot;max-h-[240px]&quot; :dividers=&quot;dividers&quot;>
+  <p v-for=&quot;i in 8&quot; :key=&quot;i&quot; class=&quot;mb-3 text-body-medium text-on-surface-variant&quot;>
+    Paragraph {{ i }} — scroll down: a divider appears under the title as soon as the content leaves the top, and the one above the actions goes away once you reach the bottom.
+  </p>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Decline</MButton>
     <MButton @click=&quot;open = false&quot;>Accept</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const dividers = ref<'auto' | 'always' | 'never'>('auto')`"
     >
       <div class="flex flex-wrap items-center gap-2">
         <MButton v-for="d in (['auto', 'always', 'never'] as const)" :key="d" :variant="tallDividers === d ? 'filled' : 'outlined'" @click="tallDividers = d; tallDialog = true">dividers="{{ d }}"</MButton>
@@ -210,10 +236,36 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Sizing: a Tailwind class or a CSS value"
       description="maxWidth and maxHeight take either a Tailwind class or any CSS value: a length, a percentage or a CSS function. Mix them freely."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Class&quot; max-width=&quot;max-w-sm&quot; />
-<MDialog v-model=&quot;open&quot; title=&quot;Length&quot; max-width=&quot;720px&quot; />
-<MDialog v-model=&quot;open&quot; title=&quot;CSS functions&quot; max-width=&quot;min(90vw, 40rem)&quot; max-height=&quot;50vh&quot; />
-<MDialog v-model=&quot;open&quot; title=&quot;Mixed&quot; max-width=&quot;max-w-lg&quot; max-height=&quot;300px&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap gap-2&quot;>
+  <MButton v-for=&quot;s in sizes&quot; :key=&quot;s.label&quot; variant=&quot;tonal&quot; @click=&quot;openSized(s)&quot;>{{ s.label }}</MButton>
+</div>
+<MDialog v-if=&quot;sized&quot; v-model=&quot;open&quot; :title=&quot;sized.label&quot; :max-width=&quot;sized.maxWidth&quot; :max-height=&quot;sized.maxHeight&quot;>
+  <p class=&quot;mb-3 text-body-medium text-on-surface-variant&quot;>
+    max-width: <code class=&quot;text-primary&quot;>{{ sized.maxWidth }}</code> · max-height: <code class=&quot;text-primary&quot;>{{ sized.maxHeight }}</code>
+  </p>
+  <p v-for=&quot;i in 6&quot; :key=&quot;i&quot; class=&quot;mb-3 text-body-medium text-on-surface-variant&quot;>
+    Paragraph {{ i }}: enough text to show how the width wraps it and, with a small max-height, how the body starts scrolling.
+  </p>
+  <template #actions>
+    <MButton @click=&quot;open = false&quot;>Close</MButton>
+  </template>
+</MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+// One dialog, opened with different sizes: Tailwind classes or CSS values.
+const sizes = [
+  { label: &quot;max-w-sm&quot;, maxWidth: 'max-w-sm', maxHeight: 'max-h-[90vh]' },
+  { label: &quot;'720px'&quot;, maxWidth: '720px', maxHeight: 'max-h-[90vh]' },
+  { label: &quot;'min(90vw, 40rem)' + '50vh'&quot;, maxWidth: 'min(90vw, 40rem)', maxHeight: '50vh' },
+  { label: &quot;max-w-lg + '300px'&quot;, maxWidth: 'max-w-lg', maxHeight: '300px' },
+]
+const sized = ref<(typeof sizes)[number] | null>(null)
+const open = ref(false)
+function openSized(s: (typeof sizes)[number]) {
+  sized.value = s
+  open.value = true
+}`"
     >
       <div class="flex flex-wrap gap-2">
         <MButton v-for="s in sizes" :key="s.label" variant="tonal" @click="openSized(s)">{{ s.label }}</MButton>
@@ -234,12 +286,19 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Persistent"
       description="With persistent, the scrim, Escape key, and close button all stop closing the dialog — only the actions can."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Processing&quot; :persistent=&quot;true&quot;>
-  <p>Please wait for the operation to finish.</p>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Persistent Dialog</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;Processing&quot; :persistent=&quot;true&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Clicking outside or pressing Escape won't close this — only the button below will.
+  </p>
   <template #actions>
     <MButton @click=&quot;open = false&quot;>Done</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton @click="shortDialog = true">Open Persistent Dialog</MButton>
       <MDialog v-model="shortDialog" title="Processing" :persistent="true">
@@ -255,12 +314,39 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Full-Screen Dialog"
       description="Covers the entire viewport. Slides up on open, down on close. Actions go in the top bar — M3 typically uses text variant for the action button. Scroll the content: the header takes the on-scroll container color (surface-container), as a top app bar does; dividers=&quot;always&quot; draws a divider under it instead."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Edit Profile&quot; :fullscreen=&quot;true&quot;>
-  <p>Content here...</p>
+      :code="`<MButton @click=&quot;open = true&quot;>Open Full-Screen</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;Edit Profile&quot; :fullscreen=&quot;true&quot;>
+  <div class=&quot;mx-auto flex max-w-lg flex-col gap-6&quot;>
+    <div class=&quot;flex flex-col gap-4&quot;>
+      <div>
+        <p class=&quot;text-label-medium text-on-surface-variant&quot;>Name</p>
+        <p class=&quot;text-body-large text-on-surface&quot;>Fadel Chafworking</p>
+      </div>
+      <div>
+        <p class=&quot;text-label-medium text-on-surface-variant&quot;>Email</p>
+        <p class=&quot;text-body-large text-on-surface&quot;>fadel@example.com</p>
+      </div>
+      <div>
+        <p class=&quot;text-label-medium text-on-surface-variant&quot;>Bio</p>
+        <p class=&quot;text-body-large text-on-surface&quot;>Software engineer building awesome things with Vue and Material Design.</p>
+      </div>
+    </div>
+    <div>
+      <p class=&quot;mb-2 text-title-medium font-medium text-on-surface&quot;>Danger Zone</p>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>Deleting your account is permanent and cannot be undone.</p>
+    </div>
+    <p v-for=&quot;i in 12&quot; :key=&quot;i&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>
+      Activity {{ i }} — scroll to see the header change color.
+    </p>
+  </div>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Save</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton @click="fullscreenDialog = true">Open Full-Screen</MButton>
       <MDialog v-model="fullscreenDialog" title="Edit Profile" :fullscreen="true">
@@ -296,13 +382,44 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Full-Screen with Form"
       description="A common pattern — fullscreen dialog with a complete form. Close discards, Save confirms."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;New Member&quot; :fullscreen=&quot;true&quot;>
-  <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
-  <MSelect v-model=&quot;role&quot; :options=&quot;roles&quot; label=&quot;Role&quot; />
+      :code="`<MButton @click=&quot;open = true&quot;>Open Form Dialog</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;New Member&quot; :fullscreen=&quot;true&quot;>
+  <div class=&quot;mx-auto flex max-w-lg flex-col gap-5 pt-2&quot;>
+    <MTextField v-model=&quot;name&quot; label=&quot;Full Name&quot; variant=&quot;outlined&quot; leading-icon=&quot;person&quot; />
+    <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; variant=&quot;outlined&quot; leading-icon=&quot;email&quot; />
+    <MSelect
+      v-model=&quot;role&quot;
+      :options=&quot;[
+        { label: 'Developer', value: 'developer' },
+        { label: 'Designer', value: 'designer' },
+        { label: 'Manager', value: 'manager' },
+        { label: 'QA Engineer', value: 'qa' },
+      ]&quot;
+      label=&quot;Role&quot;
+      variant=&quot;outlined&quot;
+      leading-icon=&quot;work&quot;
+    />
+    <div class=&quot;flex items-center justify-between rounded-lg bg-surface-container-highest px-4 py-3&quot;>
+      <div>
+        <p class=&quot;text-body-large text-on-surface&quot;>Email notifications</p>
+        <p class=&quot;text-body-small text-on-surface-variant&quot;>Receive updates about assigned tasks</p>
+      </div>
+      <MSwitch v-model=&quot;notifications&quot; />
+    </div>
+  </div>
   <template #actions>
-    <MButton variant=&quot;text&quot; @click=&quot;save()&quot;>Save</MButton>
+    <MButton variant=&quot;text&quot; @click=&quot;open = false; toast.success('Member created!')&quot;>Save</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MTextField, MSelect, MSwitch, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const open = ref(false)
+const name = ref('')
+const email = ref('')
+const role = ref('developer')
+const notifications = ref(true)`"
     >
       <MButton @click="fullscreenFormDialog = true">Open Form Dialog</MButton>
       <MDialog v-model="fullscreenFormDialog" title="New Member" :fullscreen="true">
@@ -338,9 +455,17 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Your Own Colors"
       description="Classes on MDialog go on its surface and win over its default background, shape and shadow."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;You're all set&quot; class=&quot;bg-tertiary-container text-on-tertiary-container&quot;>
-  …
+      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;palette&quot; @click=&quot;open = true&quot;>Open colored dialog</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;You're all set&quot; max-width=&quot;400px&quot; class=&quot;bg-tertiary-container text-on-tertiary-container&quot;>
+  <p class=&quot;text-on-tertiary-container&quot;>Your workspace is ready. We saved your preferences and invited your team.</p>
+  <template #actions>
+    <MButton @click=&quot;open = false&quot;>Done</MButton>
+  </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" icon="palette" @click="coloredDialog = true">Open colored dialog</MButton>
       <MDialog v-model="coloredDialog" title="You're all set" max-width="400px" class="bg-tertiary-container text-on-tertiary-container">
@@ -354,9 +479,11 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Color props"
       description="AlertDialog's containerColor, iconContentColor, titleContentColor and textContentColor, each an M3 role name or any CSS color. They also work on the full-screen variant."
-      :code="`<MDialog
+      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;format_color_fill&quot; @click=&quot;open = true&quot;>Open with color props</MButton>
+<MDialog
   v-model=&quot;open&quot;
   title=&quot;Backup complete&quot;
+  max-width=&quot;400px&quot;
   container-color=&quot;secondary-container&quot;
   icon-content-color=&quot;tertiary&quot;
   title-content-color=&quot;on-secondary-container&quot;
@@ -368,6 +495,10 @@ const dialogSlots: SlotDef[] = [
     <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Close</MButton>
   </template>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" icon="format_color_fill" @click="roleColorsDialog = true">Open with color props</MButton>
       <MDialog
@@ -390,15 +521,33 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Full-Screen: Your Own Top Bar"
       description="bare with fullscreen: the slot is the whole screen, so the top bar and every section take whatever colors you give them."
-      :code="`<MDialog v-model=&quot;open&quot; fullscreen bare title=&quot;Edit event&quot;>
+      :code="`<MButton icon=&quot;event&quot; @click=&quot;open = true&quot;>Edit event</MButton>
+<MDialog v-model=&quot;open&quot; fullscreen bare title=&quot;Edit event&quot;>
   <div class=&quot;flex h-16 items-center gap-2 bg-primary px-2 text-on-primary&quot;>
     <MIconButton icon=&quot;close&quot; label=&quot;Close&quot; color=&quot;var(--color-on-primary)&quot; @click=&quot;open = false&quot; />
     <span class=&quot;flex-1 text-title-large&quot;>Edit event</span>
     <MButton variant=&quot;tonal&quot; @click=&quot;open = false&quot;>Save</MButton>
   </div>
-  <div class=&quot;bg-primary-container p-6 text-on-primary-container&quot;>…</div>
-  <div class=&quot;p-6&quot;>…</div>
+  <div class=&quot;bg-primary-container px-6 pt-4 pb-8 text-on-primary-container&quot;>
+    <p class=&quot;text-label-large opacity-80&quot;>Fri, Nov 14 · All day</p>
+    <p class=&quot;mt-1 text-display-small&quot;>{{ title || 'Untitled' }}</p>
+  </div>
+  <div class=&quot;mx-auto flex max-w-2xl flex-col gap-4 p-6&quot;>
+    <MTextField v-model=&quot;title&quot; label=&quot;Title&quot; />
+    <div class=&quot;flex items-center justify-between&quot;>
+      <span class=&quot;text-body-large text-on-surface&quot;>All day</span>
+      <MSwitch v-model=&quot;allDay&quot; />
+    </div>
+    <MTextField label=&quot;Location&quot; />
+    <MTextField label=&quot;Notes&quot; multiline :rows=&quot;4&quot; />
+  </div>
 </MDialog>`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MIconButton, MTextField, MSwitch } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const title = ref('Team offsite')
+const allDay = ref(true)`"
     >
       <MButton icon="event" @click="eventEditor = true">Edit event</MButton>
       <MDialog v-model="eventEditor" fullscreen bare title="Edit event">
@@ -426,18 +575,24 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Bare: draw the whole dialog"
       description="With bare, MDialog keeps the dialog's box, scrim, Escape, scroll lock and animation, and your content fills it edge to edge: here a full-bleed header. The title prop still names the dialog for screen readers. Stacked dialogs share one scroll lock, so closing an inner one never lets the page scroll under an outer one."
-      :code="`<MDialog v-model=&quot;open&quot; bare max-width=&quot;360px&quot; title=&quot;New album&quot;>
-  <div class=&quot;h-36 bg-linear-to-br from-primary to-tertiary&quot; />
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open Bare Dialog</MButton>
+<MDialog v-model=&quot;open&quot; bare max-width=&quot;360px&quot; title=&quot;New album&quot;>
+  <div class=&quot;flex h-36 items-end bg-linear-to-br from-primary to-tertiary p-4&quot;>
+    <MIcon name=&quot;photo_library&quot; :size=&quot;40&quot; class=&quot;text-on-primary&quot; />
+  </div>
   <div class=&quot;p-6&quot;>
-    <h2 class=&quot;text-headline-small&quot;>New album</h2>
-    <p class=&quot;mt-2 text-on-surface-variant&quot;>12 photos from your trip are ready to share.</p>
+    <h2 class=&quot;text-headline-small text-on-surface&quot;>New album</h2>
+    <p class=&quot;mt-2 text-body-medium text-on-surface-variant&quot;>12 photos from your trip are ready to share.</p>
     <div class=&quot;mt-6 flex justify-end gap-2&quot;>
       <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Later</MButton>
       <MButton @click=&quot;open = false&quot;>View album</MButton>
     </div>
   </div>
 </MDialog>`"
-      :script="`const open = ref(false)`"
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="bareDialog = true">Open Bare Dialog</MButton>
       <MDialog v-model="bareDialog" bare max-width="360px" title="New album">
@@ -458,15 +613,15 @@ const dialogSlots: SlotDef[] = [
     <ComponentDemo
       title="Stacked dialogs"
       description="A dialog that opens others on top of it: a date picker (MDatePickerModal, itself an MDialog) and a confirmation. Each stacks over the last with its own scrim and Escape closes the top one; so does dismissTopSurface(), for a back button (it returns false when nothing is open, hasOpenSurface() asks first). They share one scroll lock: closing the ones on top keeps the page locked until the last dialog closes."
-      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Book a table&quot;>
-  <MButton variant=&quot;outlined&quot; icon=&quot;event&quot; @click=&quot;picking = true&quot;>{{ dateLabel }}</MButton>
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Book a Table</MButton>
+<MDialog v-model=&quot;open&quot; title=&quot;Book a table&quot; max-width=&quot;400px&quot;>
+  <p class=&quot;mb-4&quot;>Choose a day for your reservation.</p>
+  <MButton variant=&quot;outlined&quot; icon=&quot;event&quot; @click=&quot;picking = true&quot;>{{ dateLabel() }}</MButton>
   <template #actions>
     <MButton variant=&quot;text&quot; @click=&quot;confirming = true&quot;>Discard</MButton>
-    <MButton :disabled=&quot;!date&quot; @click=&quot;open = false&quot;>Book</MButton>
+    <MButton :disabled=&quot;!date&quot; @click=&quot;open = false; toast.success('Table booked!')&quot;>Book</MButton>
   </template>
 </MDialog>
-
-<!-- On top of it -->
 <MDatePickerModal v-model=&quot;date&quot; v-model:show=&quot;picking&quot; />
 <MDialog v-model=&quot;confirming&quot; title=&quot;Discard this booking?&quot; max-width=&quot;320px&quot; :closable=&quot;false&quot;>
   Your date won't be saved.
@@ -475,10 +630,18 @@ const dialogSlots: SlotDef[] = [
     <MButton variant=&quot;text&quot; @click=&quot;confirming = false; open = false; date = null&quot;>Discard</MButton>
   </template>
 </MDialog>`"
-      :script="`const open = ref(false)
-const date = ref(null)
+      :script="`import { ref } from 'vue'
+import { MDialog, MButton, MDatePickerModal, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const open = ref(false)
+const date = ref<string | null>(null)
 const picking = ref(false)
-const confirming = ref(false)`"
+const confirming = ref(false)
+const dateLabel = () =>
+  date.value
+    ? new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'long' }).format(new Date(date.value + 'T00:00:00'))
+    : 'Pick a date'`"
     >
       <MButton variant="tonal" @click="bookingOpen = true">Book a Table</MButton>
       <MDialog v-model="bookingOpen" title="Book a table" max-width="400px">

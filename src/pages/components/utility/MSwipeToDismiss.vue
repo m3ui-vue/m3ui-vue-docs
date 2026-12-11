@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 interface Mail { id: number; from: string; subject: string }
 const allMail: Mail[] = [
@@ -63,47 +64,68 @@ const swipeSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSwipeToDismiss</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Content you can swipe left or right to dismiss, uncovering a background behind it, like the archive and
-      delete actions behind a message. Swipe past the threshold or flick it to dismiss; anything less springs back.
-      Vertical scrolling keeps working on touch screens. Once swiped away it stays there, so you decide what
-      happens next: remove the item, or bring it back by setting v-model to settled.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSwipeToDismiss</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Content you can swipe left or right to dismiss, uncovering a background behind it, like the archive and
+        delete actions behind a message. Swipe past the threshold or flick it to dismiss; anything less springs back.
+        Vertical scrolling keeps working on touch screens. Once swiped away it stays there, so you decide what
+        happens next: remove the item, or bring it back by setting v-model to settled.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Archive and Delete"
       description="Swipe right to archive, left to delete. The background changes color once letting go would dismiss."
       :code="`<template>
-  <MList>
-    <MSwipeToDismiss v-for=&quot;item in mail&quot; :key=&quot;item.id&quot; @dismiss=&quot;onDismiss(item, $event)&quot;>
-      <template #background=&quot;{ direction, target }&quot;>
-        <div
-          class=&quot;flex w-full items-center px-6 transition-colors&quot;
-          :class=&quot;[
-            direction === 'end-to-start' ? 'justify-end' : 'justify-start',
-            target === 'start-to-end' ? 'bg-tertiary-container text-on-tertiary-container'
-              : target === 'end-to-start' ? 'bg-error-container text-on-error-container'
-              : 'bg-surface-container-highest text-on-surface-variant',
-          ]&quot;
-        >
-          <MIcon :name=&quot;direction === 'end-to-start' ? 'delete' : 'archive'&quot; />
-        </div>
-      </template>
-      <div class=&quot;bg-surface&quot;>
-        <MListItem :title=&quot;item.from&quot; :subtitle=&quot;item.subject&quot; :avatar-name=&quot;item.from&quot; />
+  <div class=&quot;grid w-full gap-4 md:grid-cols-[1fr_16rem]&quot;>
+    <div class=&quot;overflow-hidden rounded-xl border border-outline-variant&quot;>
+      <MList class=&quot;py-0!&quot;>
+        <MSwipeToDismiss v-for=&quot;item in mail&quot; :key=&quot;item.id&quot; @dismiss=&quot;onDismiss(item, $event)&quot;>
+          <template #background=&quot;{ direction, target }&quot;>
+            <div
+              class=&quot;flex w-full items-center px-6 transition-colors&quot;
+              :class=&quot;[
+                direction === 'end-to-start' ? 'justify-end' : 'justify-start',
+                target === 'start-to-end' ? 'bg-tertiary-container text-on-tertiary-container'
+                : target === 'end-to-start' ? 'bg-error-container text-on-error-container'
+                  : 'bg-surface-container-highest text-on-surface-variant',
+              ]&quot;
+            >
+              <MIcon :name=&quot;direction === 'end-to-start' ? 'delete' : 'archive'&quot; />
+            </div>
+          </template>
+          <div class=&quot;bg-surface&quot;>
+            <MListItem :title=&quot;item.from&quot; :subtitle=&quot;item.subject&quot; :avatar-name=&quot;item.from&quot; />
+          </div>
+        </MSwipeToDismiss>
+      </MList>
+      <div v-if=&quot;!mail.length&quot; class=&quot;flex flex-col items-center gap-3 p-8 text-body-medium text-on-surface-variant&quot;>
+        Inbox zero.
+        <MButton variant=&quot;tonal&quot; @click=&quot;resetMail&quot;>Bring them back</MButton>
       </div>
-    </MSwipeToDismiss>
-  </MList>
+    </div>
+    <div class=&quot;rounded-xl bg-surface-container p-3 font-mono text-body-small text-on-surface-variant&quot;>
+      <p v-if=&quot;!log.length&quot;>Swipe a message…</p>
+      <p v-for=&quot;(line, i) in log&quot; :key=&quot;i&quot;>{{ line }}</p>
+    </div>
+  </div>
 </template>`"
-      :script="`const mail = ref([
-  { id: 1, from: 'Ana Ruiz', subject: 'Slides for Thursday' },
-  // ...
-])
+      :script="`import { ref } from 'vue'
+import { MSwipeToDismiss, MList, MListItem, MIcon, MButton } from '@m3ui-vue/m3ui-vue'
 
-function onDismiss(item, direction) {
-  // archive or delete it on the server, then:
+interface Mail { id: number; from: string; subject: string }
+
+const mail = ref<Mail[]>([...allMail])
+const log = ref<string[]>([])
+
+function onDismiss(item: Mail, direction: 'start-to-end' | 'end-to-start') {
+  log.value.unshift(\`\${direction === 'start-to-end' ? 'Archived' : 'Deleted'} “\${item.subject}”\`)
   mail.value = mail.value.filter((m) => m.id !== item.id)
+}
+function resetMail() {
+  mail.value = [...allMail]
+  log.value = []
 }`"
     >
       <div class="grid w-full gap-4 md:grid-cols-[1fr_16rem]">
@@ -144,21 +166,40 @@ function onDismiss(item, direction) {
       title="Swipe to Toggle"
       description="Reset v-model when it's dismissed and the row slides back: here a swipe either way marks a task done or not done."
       :code="`<template>
-  <MSwipeToDismiss v-for=&quot;task in tasks&quot; :key=&quot;task.id&quot; v-model=&quot;task.state&quot; @dismiss=&quot;onTaskSwiped(task)&quot;>
-    <template #background>
-      <div class=&quot;flex w-full items-center justify-between bg-primary-container px-6 text-on-primary-container&quot;>
-        <MIcon :name=&quot;task.done ? 'undo' : 'check'&quot; />
-        <MIcon :name=&quot;task.done ? 'undo' : 'check'&quot; />
-      </div>
-    </template>
-    <div class=&quot;bg-surface&quot;>
-      <MListItem :title=&quot;task.title&quot; :icon=&quot;task.done ? 'task_alt' : 'radio_button_unchecked'&quot; />
-    </div>
-  </MSwipeToDismiss>
+  <div class=&quot;w-full max-w-md overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <MList class=&quot;py-0!&quot;>
+      <MSwipeToDismiss v-for=&quot;task in tasks&quot; :key=&quot;task.id&quot; v-model=&quot;task.state&quot; @dismiss=&quot;onTaskSwiped(task)&quot;>
+        <template #background>
+          <div class=&quot;flex w-full items-center justify-between bg-primary-container px-6 text-on-primary-container&quot;>
+            <MIcon :name=&quot;task.done ? 'undo' : 'check'&quot; />
+            <MIcon :name=&quot;task.done ? 'undo' : 'check'&quot; />
+          </div>
+        </template>
+        <div class=&quot;bg-surface&quot;>
+          <MListItem
+            :title=&quot;task.title&quot;
+            :icon=&quot;task.done ? 'task_alt' : 'radio_button_unchecked'&quot;
+            :class=&quot;task.done ? 'line-through opacity-60' : ''&quot;
+          />
+        </div>
+      </MSwipeToDismiss>
+    </MList>
+  </div>
 </template>`"
-      :script="`function onTaskSwiped(task) {
+      :script="`import { ref } from 'vue'
+import { MSwipeToDismiss, MList, MListItem, MIcon } from '@m3ui-vue/m3ui-vue'
+import type { SwipeToDismissValue } from '@m3ui-vue/m3ui-vue'
+
+// Undo: swiping marks as done, the row comes back on its own
+interface Task { id: number; title: string; done: boolean; state: SwipeToDismissValue }
+const tasks = ref<Task[]>([
+  { id: 1, title: 'Water the plants', done: false, state: 'settled' },
+  { id: 2, title: 'Book the dentist', done: false, state: 'settled' },
+  { id: 3, title: 'Renew passport', done: true, state: 'settled' },
+])
+function onTaskSwiped(task: Task) {
   task.done = !task.done
-  task.state = 'settled' // slides back
+  task.state = 'settled'
 }`"
     >
       <div class="w-full max-w-md overflow-hidden rounded-xl border border-outline-variant">

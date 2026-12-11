@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A little drawing to start from: a sun, a hill and a label
 const sun: DrawItem = { id: 'sun', type: 'shape', shape: 'ellipse', from: [40, 30], to: [110, 100], color: '#fb8c00', size: 3, fill: '#fdd835' }
@@ -112,21 +113,38 @@ const exposed: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDrawCanvas</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A drawing surface. Pens follow a stylus' pressure (with a mouse or a finger, speed thins the line), the eraser
-      cuts strokes where it passes and the pen's eraser end erases whatever tool is picked. Shapes, text, a lasso to
-      move, scale or delete, layers, undo and redo; two fingers or the wheel pan, pinch or Ctrl + wheel zoom. Once a
-      stylus has touched it, fingers only navigate, so a resting palm doesn't draw. From <code>/draw</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDrawCanvas</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A drawing surface. Pens follow a stylus' pressure (with a mouse or a finger, speed thins the line), the eraser
+        cuts strokes where it passes and the pen's eraser end erases whatever tool is picked. Shapes, text, a lasso to
+        move, scale or delete, layers, undo and redo; two fingers or the wheel pan, pinch or Ctrl + wheel zoom. Once a
+        stylus has touched it, fingers only navigate, so a resting palm doesn't draw. From <code>/draw</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Sketch"
       description="An infinite canvas with the toolbar. Hold Shift while drawing a shape to snap it; the select tool's lasso picks items to move, scale (corners) or delete."
       flush
-      :code="`<MDrawCanvas v-model=&quot;items&quot; v-model:tool=&quot;tool&quot; background=&quot;dots&quot;>
-  <MDrawToolbar />
-</MDrawCanvas>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MDrawCanvas v-model=&quot;sketch&quot; v-model:tool=&quot;tool&quot; background=&quot;dots&quot; class=&quot;h-[460px] rounded-xl&quot;>
+    <MDrawToolbar />
+  </MDrawCanvas>
+  <p class=&quot;mt-2 text-body-small text-on-surface-variant&quot;>{{ sketch.length }} items · tool: {{ tool }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDrawCanvas, MDrawToolbar, type DrawItem, type DrawTool } from '@m3ui-vue/m3ui-vue/draw'
+
+// A little drawing to start from: a sun, a hill and a label
+const sun: DrawItem = { id: 'sun', type: 'shape', shape: 'ellipse', from: [40, 30], to: [110, 100], color: '#fb8c00', size: 3, fill: '#fdd835' }
+const hill: DrawItem = {
+  id: 'hill', type: 'stroke', pen: 'brush', color: '#43a047', size: 10,
+  points: Array.from({ length: 40 }, (_, i) => [i * 12, 220 - Math.sin((i / 39) * Math.PI) * 80, 0.4 + 0.6 * Math.sin((i / 39) * Math.PI)]),
+}
+const label: DrawItem = { id: 'label', type: 'text', at: [300, 40], text: 'Draw here!', size: 28, color: '#1e88e5' }
+const sketch = ref<DrawItem[]>([sun, hill, label])
+const tool = ref<DrawTool>('pen')`"
     >
       <div class="p-4 sm:p-6">
         <MDrawCanvas v-model="sketch" v-model:tool="tool" background="dots" class="h-[460px] rounded-xl">
@@ -140,17 +158,21 @@ const exposed: PropDef[] = [
       title="Pages and Layers"
       description="Ruled A5-sized pages stacked down the canvas, with a layers panel: hide or lock one and the others stay editable. Items keep their page and page coordinates."
       flush
-      :code="`<MDrawCanvas
-  v-model=&quot;items&quot;
-  v-model:layers=&quot;layers&quot;
-  v-model:pages=&quot;pages&quot;
-  mode=&quot;pages&quot;
-  :page-size=&quot;{ width: 560, height: 794 }&quot;
-  :background=&quot;ruling&quot;
->
-  <MDrawToolbar />
-  <MDrawLayers />
-</MDrawCanvas>`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MSegmentedButton v-model=&quot;ruling&quot; :options=&quot;(['lines', 'grid', 'dots', 'none'] as const).map((v) => ({ value: v, label: v[0]!.toUpperCase() + v.slice(1) }))&quot; density=&quot;compact&quot; />
+  <MDrawCanvas v-model=&quot;notes&quot; v-model:layers=&quot;layers&quot; mode=&quot;pages&quot; :pages=&quot;2&quot; :page-size=&quot;{ width: 560, height: 794 }&quot; :background=&quot;ruling&quot; class=&quot;h-[560px] rounded-xl&quot;>
+    <MDrawToolbar :tools=&quot;['select', 'pen', 'highlighter', 'eraser', 'text']&quot; />
+    <MDrawLayers />
+  </MDrawCanvas>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MDrawCanvas, MDrawLayers, MDrawToolbar, type DrawItem, type DrawLayer } from '@m3ui-vue/m3ui-vue/draw'
+
+// Pages, ruled, with layers
+const notes = ref<DrawItem[]>([])
+const layers = ref<DrawLayer[]>([{ id: 'paper', name: 'Notes' }, { id: 'ink', name: 'Ink' }])
+const ruling = ref<'lines' | 'grid' | 'dots' | 'none'>('lines')`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <MSegmentedButton v-model="ruling" :options="(['lines', 'grid', 'dots', 'none'] as const).map((v) => ({ value: v, label: v[0]!.toUpperCase() + v.slice(1) }))" density="compact" />
@@ -165,11 +187,36 @@ const exposed: PropDef[] = [
       title="Export"
       description="exportSvg() and exportPng() through a template ref; the items themselves are the JSON to save."
       flush
-      :code="`<MDrawCanvas ref=&quot;canvas&quot; v-model=&quot;items&quot; />
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;download&quot; @click=&quot;saveSvg&quot;>SVG</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;image&quot; @click=&quot;savePng&quot;>PNG</MButton>
+    <MButton variant=&quot;tonal&quot; icon=&quot;data_object&quot; @click=&quot;saveJson&quot;>JSON</MButton>
+  </div>
+  <MDrawCanvas ref=&quot;canvas&quot; v-model=&quot;exported&quot; class=&quot;h-[320px] rounded-xl&quot;>
+    <MDrawToolbar :tools=&quot;['pen', 'brush', 'eraser', 'rect', 'ellipse']&quot; :history=&quot;false&quot; />
+  </MDrawCanvas>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton } from '@m3ui-vue/m3ui-vue'
+import { MDrawCanvas, MDrawToolbar, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
 
-const svg = canvas.value.exportSvg()
-const png = await canvas.value.exportPng({ scale: 2 })
-const json = JSON.stringify(items.value)`"
+// A little drawing to start from: a sun, a hill and a label
+const sun: DrawItem = { id: 'sun', type: 'shape', shape: 'ellipse', from: [40, 30], to: [110, 100], color: '#fb8c00', size: 3, fill: '#fdd835' }
+const label: DrawItem = { id: 'label', type: 'text', at: [300, 40], text: 'Draw here!', size: 28, color: '#1e88e5' }
+// Export
+const canvas = ref<InstanceType<typeof MDrawCanvas>>()
+const exported = ref<DrawItem[]>([sun, label])
+function download(blob: Blob, name: string) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = name
+  a.click()
+  URL.revokeObjectURL(a.href)
+}
+const saveSvg = () => download(new Blob([canvas.value!.exportSvg()], { type: 'image/svg+xml' }), 'drawing.svg')
+const savePng = async () => download(await canvas.value!.exportPng({ scale: 2 }), 'drawing.png')
+const saveJson = () => download(new Blob([JSON.stringify(exported.value, null, 2)], { type: 'application/json' }), 'drawing.json')`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <div class="flex flex-wrap gap-2">

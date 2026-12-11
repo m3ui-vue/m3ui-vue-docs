@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const ratingVal = ref(3.5)
 
@@ -47,23 +48,35 @@ const ratingProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MRating</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A star rating input with half increments and any Material Symbol icon. Not part of the
-      official M3 spec, so it's built from M3 primitives: filled/outlined icon pairs, a state
-      layer on hover/press, and a focus ring. Click or drag to rate (drag past the first icon to
-      clear), or use the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> when focused.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MRating</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A star rating input with half increments and any Material Symbol icon. Not part of the
+        official M3 spec, so it's built from M3 primitives: filled/outlined icon pairs, a state
+        layer on hover/press, and a focus ring. Click or drag to rate (drag past the first icon to
+        clear), or use the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> when focused.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Rating"
       description="Star rating with half increments and custom icons."
-      :code="`<template>
-  <MRating v-model=&quot;val&quot; />
-  <MRating v-model=&quot;val&quot; :half-increments=&quot;true&quot; />
-  <MRating :model-value=&quot;4&quot; :readonly=&quot;true&quot; icon=&quot;favorite&quot; color=&quot;error&quot; />
-</template>`"
-      :script="`import { MRating } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <div class=&quot;flex flex-col items-center gap-1&quot;>
+    <MRating v-model=&quot;val&quot; />
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>{{ val }}</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-1&quot;>
+    <MRating v-model=&quot;val&quot; :half-increments=&quot;true&quot; />
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>half: {{ val }}</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-1&quot;>
+    <MRating :model-value=&quot;4&quot; :readonly=&quot;true&quot; icon=&quot;favorite&quot; color=&quot;error&quot; />
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>readonly</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRating } from '@m3ui-vue/m3ui-vue'
 
 const val = ref(3.5)`"
     >
@@ -94,14 +107,25 @@ const val = ref(3.5)`"
     <ComponentDemo
       title="Custom icons"
       description="icon accepts any Material Symbol: the unfilled part uses its outlined glyph and the filled part uses its FILL 1 glyph, so half values work with every icon. Each row below is interactive with half increments."
-      :code="`<MRating v-model=&quot;love&quot; icon=&quot;favorite&quot; color=&quot;error&quot; half-increments />
-<MRating v-model=&quot;likes&quot; icon=&quot;thumb_up&quot; half-increments />
-<MRating v-model=&quot;heat&quot; icon=&quot;local_fire_department&quot; color=&quot;#f97316&quot; half-increments />
-<MRating v-model=&quot;energy&quot; icon=&quot;bolt&quot; color=&quot;#eab308&quot; half-increments />
-<MRating v-model=&quot;mood&quot; icon=&quot;sentiment_satisfied&quot; color=&quot;tertiary&quot; half-increments />
-<MRating v-model=&quot;pets&quot; icon=&quot;pets&quot; color=&quot;secondary&quot; half-increments />
-<MRating v-model=&quot;coffee&quot; icon=&quot;local_cafe&quot; color=&quot;#92400e&quot; half-increments />
-<MRating v-model=&quot;value&quot; icon=&quot;diamond&quot; color=&quot;#06b6d4&quot; half-increments />`"
+      :code="`<div class=&quot;grid gap-x-8 gap-y-3 sm:grid-cols-2&quot;>
+  <div v-for=&quot;ex in iconExamples&quot; :key=&quot;ex.icon&quot; class=&quot;flex items-center gap-3&quot;>
+    <MRating v-model=&quot;ex.val.value&quot; :icon=&quot;ex.icon&quot; :color=&quot;ex.color&quot; half-increments />
+    <span class=&quot;text-label-medium text-on-surface-variant&quot;>{{ ex.label }} · {{ ex.val.value }}</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MRating } from '@m3ui-vue/m3ui-vue'
+
+const iconExamples = [
+  { icon: 'favorite', color: 'error', label: 'favorite', val: ref(3) },
+  { icon: 'thumb_up', color: 'primary', label: 'thumb_up', val: ref(4) },
+  { icon: 'local_fire_department', color: '#f97316', label: 'local_fire_department', val: ref(2.5) },
+  { icon: 'bolt', color: '#eab308', label: 'bolt', val: ref(3.5) },
+  { icon: 'sentiment_satisfied', color: 'tertiary', label: 'sentiment_satisfied', val: ref(2) },
+  { icon: 'pets', color: 'secondary', label: 'pets', val: ref(4.5) },
+  { icon: 'local_cafe', color: '#92400e', label: 'local_cafe', val: ref(1.5) },
+  { icon: 'diamond', color: '#06b6d4', label: 'diamond', val: ref(3) },
+]`"
     >
       <div class="grid gap-x-8 gap-y-3 sm:grid-cols-2">
         <div v-for="ex in iconExamples" :key="ex.icon" class="flex items-center gap-3">

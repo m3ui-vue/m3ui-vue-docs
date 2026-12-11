@@ -7,6 +7,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { tracks } from '@/components/demos/mediaSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A player UI of your own over an <audio>
 const audio = ref<HTMLAudioElement>()
@@ -54,39 +55,50 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useMediaPlayer</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The state and controls of something that plays: an audio or video element, or a clock of its own for anything
-      else (a canvas, a shader, generated audio) that should play, pause, seek and change speed like one. Everything
-      is reactive, and writing <code>playing</code>, <code>currentTime</code>, <code>rate</code>,
-      <code>volume</code> or <code>muted</code> acts on the media. With <code>metadata</code> it takes the lock
-      screen's and the notification's media controls while it plays. MVideoPlayer and MAudioPlayer are built on it;
-      create one outside a page and pass it to their <code>player</code> prop to keep settings across pages, or
-      build a player of your own. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useMediaPlayer</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The state and controls of something that plays: an audio or video element, or a clock of its own for anything
+        else (a canvas, a shader, generated audio) that should play, pause, seek and change speed like one. Everything
+        is reactive, and writing <code>playing</code>, <code>currentTime</code>, <code>rate</code>,
+        <code>volume</code> or <code>muted</code> acts on the media. With <code>metadata</code> it takes the lock
+        screen's and the notification's media controls while it plays. MVideoPlayer and MAudioPlayer are built on it;
+        create one outside a page and pass it to their <code>player</code> prop to keep settings across pages, or
+        build a player of your own. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/media</code> entry point.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Your Own Player"
       description="An <audio> element, an MSeekBar and two buttons. Play it on a phone and lock the screen: the controls are there."
-      :code="`<audio ref=&quot;audio&quot; :src=&quot;track.src&quot; />
-<MIconButton :icon=&quot;player.playing.value ? 'pause' : 'play_arrow'&quot; variant=&quot;filled&quot; @click=&quot;player.toggle()&quot; />
-<MSeekBar
-  v-model=&quot;player.currentTime.value&quot;
-  :duration=&quot;player.duration.value&quot;
-  :buffered=&quot;player.buffered.value&quot;
-  :playing=&quot;player.playing.value&quot;
-  variant=&quot;wavy&quot;
-/>
-<MIconButton icon=&quot;forward_10&quot; @click=&quot;player.skip()&quot; />`"
+      :code="`<div class=&quot;mx-auto flex w-full max-w-md items-center gap-3&quot;>
+  <audio ref=&quot;audio&quot; :src=&quot;track.src&quot; preload=&quot;metadata&quot; />
+  <MIconButton :icon=&quot;player.playing.value ? 'pause' : 'play_arrow'&quot; :label=&quot;player.playing.value ? 'Pause' : 'Play'&quot; variant=&quot;filled&quot; icon-filled @click=&quot;player.toggle()&quot; />
+  <MSeekBar
+    v-model=&quot;player.currentTime.value&quot;
+    :duration=&quot;player.duration.value&quot;
+    :buffered=&quot;player.buffered.value&quot;
+    :playing=&quot;player.playing.value&quot;
+    variant=&quot;wavy&quot;
+    size=&quot;sm&quot;
+    class=&quot;flex-1&quot;
+  />
+  <MIconButton icon=&quot;forward_10&quot; label=&quot;Forward 10 seconds&quot; @click=&quot;player.skip()&quot; />
+</div>`"
       :script="`import { ref } from 'vue'
+import { MIconButton, MSeekBar } from '@m3ui-vue/m3ui-vue'
 import { useMediaPlayer } from '@m3ui-vue/m3ui-vue/media'
 
+// A player UI of your own over an <audio>
+const track = {
+  title: 'Windswept',
+  artist: 'Kevin MacLeod',
+  src: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Kevin_MacLeod_-_Windswept.ogg/Kevin_MacLeod_-_Windswept.ogg.mp3',
+  artwork: '/covers/windswept.svg',
+}
 const audio = ref<HTMLAudioElement>()
-const player = useMediaPlayer({
-  media: audio,
-  metadata: { title: 'Windswept', artist: 'Kevin MacLeod', artwork: [cover] },
-})`"
+const player = useMediaPlayer({ media: audio, metadata: { title: track.title, artist: track.artist, artwork: [track.artwork] } })`"
     >
       <div class="mx-auto flex w-full max-w-md items-center gap-3">
         <audio ref="audio" :src="track.src" preload="metadata" />
@@ -107,12 +119,21 @@ const player = useMediaPlayer({
     <ComponentDemo
       title="A Clock"
       description="Without media, the player keeps its own time over duration: here, bars drawn from it, looping every 20 seconds. Try the speed."
-      :code="`<MIconButton :icon=&quot;clock.playing.value ? 'pause' : 'play_arrow'&quot; @click=&quot;clock.toggle()&quot; />
-<MIconButton icon=&quot;speed&quot; @click=&quot;clock.rate.value = clock.rate.value === 1 ? 2 : 1&quot; />
-<svg viewBox=&quot;0 0 240 100&quot;>
-  <rect v-for=&quot;(h, i) in bars(clock.currentTime.value)&quot; :key=&quot;i&quot; :x=&quot;i * 10&quot; :y=&quot;100 - h&quot; width=&quot;6&quot; :height=&quot;h&quot; class=&quot;fill-primary&quot; />
-</svg>`"
-      :script="`const clock = useMediaPlayer({ duration: 20, loop: true })
+      :code="`<div class=&quot;mx-auto flex w-full max-w-md flex-col gap-3&quot;>
+  <svg viewBox=&quot;0 0 240 100&quot; class=&quot;h-28 w-full rounded-lg bg-surface-container-high&quot;>
+    <rect v-for=&quot;(h, i) in bars(clock.currentTime.value)&quot; :key=&quot;i&quot; :x=&quot;i * 10 + 2&quot; :y=&quot;100 - h&quot; width=&quot;6&quot; :height=&quot;h&quot; rx=&quot;3&quot; class=&quot;fill-primary&quot; />
+  </svg>
+  <div class=&quot;flex items-center gap-2&quot;>
+    <MIconButton :icon=&quot;clock.playing.value ? 'pause' : 'play_arrow'&quot; :label=&quot;clock.playing.value ? 'Pause' : 'Play'&quot; variant=&quot;filled&quot; icon-filled @click=&quot;clock.toggle()&quot; />
+    <MIconButton icon=&quot;speed&quot; label=&quot;Speed&quot; :checked=&quot;clock.rate.value === 2&quot; @update:checked=&quot;clock.rate.value = clock.rate.value === 1 ? 2 : 1&quot; />
+    <span class=&quot;flex-1 text-end text-body-medium tabular-nums text-on-surface-variant&quot;>{{ clock.currentTime.value.toFixed(1) }}s · {{ clock.rate.value }}×</span>
+  </div>
+</div>`"
+      :script="`import { MIconButton } from '@m3ui-vue/m3ui-vue'
+import { useMediaPlayer } from '@m3ui-vue/m3ui-vue/media'
+
+// A clock: something that isn't a file but plays like one
+const clock = useMediaPlayer({ duration: 20, loop: true })
 const bars = (t: number) => Array.from({ length: 24 }, (_, i) => 20 + 70 * Math.abs(Math.sin(t * 2 + i * 0.45)))`"
     >
       <div class="mx-auto flex w-full max-w-md flex-col gap-3">

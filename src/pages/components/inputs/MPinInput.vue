@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pinVal = ref('')
 const pinOutlined = ref('')
@@ -52,20 +53,26 @@ const pinInputEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPinInput</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      One box per character for OTP/PIN/verification codes. Typing advances to the next box, backspace on an empty
-      box goes back, and pasting a full code fills every box at once.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPinInput</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        One box per character for OTP/PIN/verification codes. Typing advances to the next box, backspace on an empty
+        box goes back, and pasting a full code fills every box at once.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="OTP / PIN code"
       description="Typing advances to the next box, backspace on an empty box goes back, and pasting a full code fills every box at once — built for 2FA/verification flows."
-      :code="`<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; label=&quot;Verification code&quot; />
-<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; variant=&quot;outlined&quot; label=&quot;Verification code&quot; />`"
-      :script="`import { MPinInput } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;pinVal&quot; :length=&quot;6&quot; label=&quot;Verification code&quot; />
+  <MPinInput v-model=&quot;pinOutlined&quot; :length=&quot;6&quot; variant=&quot;outlined&quot; label=&quot;Verification code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
 
-const code = ref('')`"
+const pinVal = ref('')
+const pinOutlined = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinVal" :length="6" label="Verification code" />
@@ -76,11 +83,15 @@ const code = ref('')`"
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the boxes the M3 Expressive field look, as in MTextField: 12dp corners, a filled box on surface-container without the indicator line, or a soft outline-variant border; an error fills them with error-container."
-      :code="`<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; tonal label=&quot;Verification code&quot; />
-<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; tonal variant=&quot;outlined&quot; label=&quot;Verification code&quot; />`"
-      :script="`import { MPinInput } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;pinTonal&quot; :length=&quot;6&quot; tonal label=&quot;Verification code&quot; />
+  <MPinInput v-model=&quot;pinTonalOutlined&quot; :length=&quot;6&quot; tonal variant=&quot;outlined&quot; label=&quot;Verification code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
 
-const code = ref('')`"
+const pinTonal = ref('')
+const pinTonalOutlined = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinTonal" :length="6" tonal label="Verification code" />
@@ -91,8 +102,15 @@ const code = ref('')`"
     <ComponentDemo
       title="Masked & alphanumeric"
       description="Use masked for PIN codes you don't want shown on screen, and the alphanumeric type for recovery/backup codes that mix letters and digits."
-      :code="`<MPinInput v-model=&quot;pin&quot; :length=&quot;4&quot; :masked=&quot;true&quot; label=&quot;PIN&quot; />
-<MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; type=&quot;alphanumeric&quot; label=&quot;Backup code&quot; />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;pin&quot; :length=&quot;4&quot; :masked=&quot;true&quot; label=&quot;PIN&quot; />
+  <MPinInput v-model=&quot;code&quot; :length=&quot;6&quot; type=&quot;alphanumeric&quot; variant=&quot;outlined&quot; label=&quot;Backup code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
+
+const pin = ref('')
+const code = ref('A1B2C3')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinMasked" :length="4" :masked="true" label="PIN" />
@@ -103,11 +121,18 @@ const code = ref('')`"
     <ComponentDemo
       title="Complete event"
       description="@complete fires once with the full code as soon as every box is filled — the natural place to trigger auto-submit."
-      :code='`<MPinInput v-model=&quot;code&quot; :length=&quot;4&quot; @complete=&quot;verifyCode&quot; />`'
-      :script="`function verifyCode(code: string) {
-  // Called once, with the full 4-digit code
-  api.verify(code)
-}`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;code&quot; :length=&quot;4&quot; @complete=&quot;onPinComplete&quot; />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ pinCompleteLog || 'Fill in all 4 boxes to trigger @complete' }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
+
+const code = ref('')
+const pinCompleteLog = ref('')
+function onPinComplete(v: string) { pinCompleteLog.value = \`@complete: &quot;\${v}&quot;\` }`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinComplete" :length="4" @complete="onPinComplete" />
@@ -120,9 +145,14 @@ const code = ref('')`"
     <ComponentDemo
       title="Grouped with separators"
       description="Pass groups (segment sizes) for layouts like bank or pairing codes — length is derived as the sum of the groups. Customize the separator character with separator."
-      :code="`<MPinInput v-model=&quot;code&quot; :groups=&quot;[3, 3]&quot; label=&quot;Verification code&quot; />
-<MPinInput v-model=&quot;pin&quot; :groups=&quot;[2, 2]&quot; separator=&quot;•&quot; variant=&quot;outlined&quot; label=&quot;Pairing code&quot; />`"
-      :script="`const code = ref('')
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;code&quot; :groups=&quot;[3, 3]&quot; label=&quot;Verification code&quot; />
+  <MPinInput v-model=&quot;pin&quot; :groups=&quot;[2, 2]&quot; separator=&quot;•&quot; variant=&quot;outlined&quot; label=&quot;Pairing code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
+
+const code = ref('')
 const pin = ref('')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
@@ -134,8 +164,13 @@ const pin = ref('')`"
     <ComponentDemo
       title="Letters + groups"
       description='Combine type="alphanumeric" with groups for license/product-key style inputs that mix letters and digits.'
-      :code="`<MPinInput v-model=&quot;key&quot; :groups=&quot;[3, 3]&quot; type=&quot;alphanumeric&quot; label=&quot;License key&quot; />`"
-      :script="`const key = ref('A1B2C3')`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MPinInput v-model=&quot;key&quot; :groups=&quot;[3, 3]&quot; type=&quot;alphanumeric&quot; variant=&quot;outlined&quot; label=&quot;License key&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPinInput } from '@m3ui-vue/m3ui-vue'
+
+const key = ref('A1B2C3')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MPinInput v-model="pinAlphaGrouped" :groups="[3, 3]" type="alphanumeric" variant="outlined" label="License key" />

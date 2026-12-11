@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const jsonEditorData = ref({
   name: 'John Doe',
@@ -60,10 +61,12 @@ const jsonEditorTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MJsonEditor</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A JSON-aware editor built on top of MCodeEditor — validates as you type and adds format/minify shortcuts.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MJsonEditor</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A JSON-aware editor built on top of MCodeEditor — validates as you type and adds format/minify shortcuts.
+      </p>
+    </PageHeader>
 
     <MCard variant="outlined" class="mb-6 p-4">
       <div class="flex items-start gap-3">
@@ -81,11 +84,13 @@ const jsonEditorTypes: TypeDef[] = [
     <ComponentDemo
       title="JSON Editor"
       description="Edit JSON data with syntax highlighting and validation."
-      :code="`<MJsonEditor v-model=&quot;data&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MJsonEditor v-model=&quot;jsonEditorData&quot; min-height=&quot;150px&quot; max-height=&quot;400px&quot; />
+</div>`"
       :script="`import { ref } from 'vue'
 import { MJsonEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
-const data = ref({
+const jsonEditorData = ref({
   name: 'John Doe',
   age: 30,
   active: true,
@@ -100,13 +105,22 @@ const data = ref({
     <ComponentDemo
       title="Custom Labels"
       description="Override the validation badge and button text via the labels prop, independent of the app-wide locale."
-      :code="`<MJsonEditor v-model=&quot;data&quot; :labels=&quot;labels&quot; />`"
-      :script="`const labels = {
-  valid: 'Válido',
-  invalid: 'Inválido',
-  format: 'Formatear',
-  minify: 'Minificar',
-}`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MJsonEditor
+    v-model=&quot;jsonEditorDataEs&quot;
+    min-height=&quot;120px&quot;
+    max-height=&quot;300px&quot;
+    :labels=&quot;{ valid: 'Válido', invalid: 'Inválido', format: 'Formatear', minify: 'Minificar' }&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MJsonEditor } from '@m3ui-vue/m3ui-vue/code-editor'
+
+const jsonEditorDataEs = ref({
+  nombre: 'María',
+  edad: 27,
+  activo: true,
+})`"
     >
       <div class="w-full">
         <MJsonEditor

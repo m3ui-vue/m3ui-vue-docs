@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { MCard, MButton, MChip, MTextField, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { computed, ref, onMounted } from 'vue'
+import { MButton, MChip, MIcon, MTextField, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
+import StylesHero from '@/components/guide/styles/StylesHero.vue'
+import StyleSection from '@/components/guide/styles/StyleSection.vue'
+import StyleStep from '@/components/guide/styles/StyleStep.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import StylesNext from '@/components/guide/styles/StylesNext.vue'
 import {
   activeFontId, activeMonoFontId, fontOptions, monoFontOptions, fontStack, loadFontPreviews, setSiteFont, setSiteMonoFont,
 } from '@/composables/useSiteFont'
@@ -11,6 +17,13 @@ import {
 onMounted(loadFontPreviews)
 
 const demoText = ref('Hello, Material 3')
+
+// The hero names the font in use
+const activeFont = computed(() => fontOptions.find((f) => f.id === activeFontId.value) ?? fontOptions[0]!)
+const activeMono = computed(() => monoFontOptions.find((f) => f.id === activeMonoFontId.value) ?? monoFontOptions[0]!)
+
+// The specimen: one line of the reader's own text through the whole scale
+const specimen = ref('Material Design 3')
 
 const monoSample = `function greet(name: string) {
   return \`Hello, \${name}!\` // 0O 1lI {} => !== ===
@@ -39,6 +52,19 @@ const typeScale = [
   { cls: 'text-label-large', emphasized: 'text-label-large-emphasized', base: 500, weight: 700, size: '14 / 20' },
   { cls: 'text-label-medium', emphasized: 'text-label-medium-emphasized', base: 500, weight: 700, size: '12 / 16' },
   { cls: 'text-label-small', emphasized: 'text-label-small-emphasized', base: 500, weight: 700, size: '11 / 16' },
+]
+
+// The scale by role, for the specimen's groups
+const roles = ['Display', 'Headline', 'Title', 'Body', 'Label'].map((role) => ({
+  role,
+  rows: typeScale.filter((t) => t.cls.startsWith(`text-${role.toLowerCase()}-`)),
+}))
+
+// The three font tokens, each set in its own face
+const fontTokens = [
+  { token: '--font-sans', sample: 'Aa', use: 'All UI text: titles, body, labels', style: 'font-family: var(--font-sans)' },
+  { token: '--font-brand', sample: 'Aa', use: 'Display and headline styles', style: 'font-family: var(--font-brand, var(--font-sans))' },
+  { token: '--font-mono', sample: '{ }', use: 'Code in MCodeEditor and MMarkdown', style: 'font-family: var(--font-mono)' },
 ]
 
 // ── Code samples ─────────────────────────────────────────────────────────────
@@ -96,129 +122,232 @@ document.documentElement.style.removeProperty('--font-sans')`
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Typography</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      M3UI uses Roboto by default, but it isn't required — every component reads its typeface from two CSS tokens,
-      so you can swap in any font you like.
-    </p>
+    <StylesHero>
+      <h1 class="mb-2 text-headline-large font-medium">Typography</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        M3UI uses Roboto by default, but it isn't required — every component reads its typeface from two CSS tokens,
+        so you can swap in any font you like.
+      </p>
+      <template #art>
+        <div class="type-art relative mx-auto flex aspect-square w-full max-w-80 flex-col justify-between overflow-hidden rounded-[2.5rem] bg-tertiary p-6 text-on-tertiary" aria-hidden="true">
+          <span class="flex items-center justify-between gap-2 text-label-large">
+            <span class="min-w-0 truncate">{{ activeFont.label }}</span>
+            <span class="shrink-0 opacity-75">57 / 64</span>
+          </span>
+          <span class="type-art-glyph">Aa</span>
+          <span class="flex items-end justify-between gap-2">
+            <span class="text-body-medium opacity-85">Regular · <b class="font-bold">Bold</b></span>
+            <span class="font-mono text-label-medium opacity-75">{ }</span>
+          </span>
+        </div>
+      </template>
+    </StylesHero>
+
+    <!-- Type scale -->
+    <StyleSection id="type-scale" toc="Type Scale" n="01" overline="15 styles, two weights" shape="Slanted" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">Type Scale</h2>
+      <p class="mb-4 text-body-medium text-on-surface-variant">
+        The full M3 type scale is available as Tailwind utilities (size / line height in px), each with M3's weight
+        (regular 400, except title medium, title small and the labels, which are medium 500) and letter spacing
+        (tracking: −0.25px for display large, 0.5px for body large and the small labels, and so on). A
+        <code>font-*</code> class on the same element still wins over the style's weight. Each
+        style also has an emphasized version from Material 3 Expressive (<code>text-title-large-emphasized</code>
+        and so on): the same size and spacing, heavier (medium or bold), for the text that should stand out.
+      </p>
+      <div class="rounded-[2.5rem] bg-surface-container-low p-2 sm:p-3">
+        <div class="flex flex-wrap items-center gap-3 px-3 pb-3 pt-2">
+          <MTextField v-model="specimen" label="Specimen text" density="compact" class="w-full min-w-0 sm:w-72" />
+          <div class="max-w-full overflow-x-auto">
+            <MSegmentedButton v-model="typeStyle" :options="typeScaleOptions" density="compact" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div v-for="g in roles" :key="g.role" class="rounded-[2rem] bg-surface px-4 py-3 sm:px-6 sm:py-4">
+            <span class="mb-1 flex items-center gap-2 text-label-large font-medium text-tertiary">
+              <span class="h-2 w-2 rounded-full bg-tertiary" />
+              {{ g.role }}
+            </span>
+            <div
+              v-for="t in g.rows"
+              :key="t.cls"
+              class="flex min-w-0 flex-col gap-1 border-b border-outline-variant py-3 last:border-b-0 md:flex-row md:items-baseline md:gap-6"
+            >
+              <div class="min-w-0 md:w-64 md:shrink-0">
+                <code class="block break-words text-label-medium text-primary">{{ typeStyle === 'emphasized' ? t.emphasized : t.cls }}</code>
+                <span class="text-label-small text-on-surface-variant">{{ t.size }} · weight {{ typeStyle === 'emphasized' ? t.weight : t.base }}</span>
+              </div>
+              <span :class="typeStyle === 'emphasized' ? t.emphasized : t.cls" class="min-w-0 [overflow-wrap:anywhere]">{{ specimen || 'Material Design 3' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </StyleSection>
 
     <!-- Tokens -->
-    <h2 class="mb-4 text-headline-small font-medium">Font tokens</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-sans</code> is used for all UI text;
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-mono</code> for code in
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MCodeEditor</code> and
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMarkdown</code>.
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-brand</code> is M3's brand
-      typeface: the display and headline styles use it, while title, body and label keep the plain one. It follows
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-sans</code> until you set it.
-      The library doesn't ship the font files — if Roboto isn't loaded, text falls back to the system font.
-    </p>
-    <div class="mb-10">
-      <MCodeEditor :model-value="defaultsCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
-    </div>
+    <StyleSection id="font-tokens" toc="Font tokens" n="02" overline="Three tokens" shape="Cookie4Sided" tone="primary">
+      <h2 class="mb-4 text-headline-small font-medium">Font tokens</h2>
+      <p class="mb-3 text-body-medium text-on-surface-variant">
+        <code>--font-sans</code> is used for all UI text;
+        <code>--font-mono</code> for code in
+        <code>MCodeEditor</code> and
+        <code>MMarkdown</code>.
+        <code>--font-brand</code> is M3's brand
+        typeface: the display and headline styles use it, while title, body and label keep the plain one. It follows
+        <code>--font-sans</code> until you set it.
+        The library doesn't ship the font files — if Roboto isn't loaded, text falls back to the system font.
+      </p>
+      <div class="mb-4 grid gap-3 sm:grid-cols-3">
+        <div
+          v-for="(f, i) in fontTokens"
+          :key="f.token"
+          class="flex min-w-0 flex-col justify-between gap-6 rounded-[2rem] p-5"
+          :class="['bg-primary-container text-on-primary-container', 'bg-secondary-container text-on-secondary-container', 'bg-tertiary-container text-on-tertiary-container'][i]"
+        >
+          <span class="text-display-large leading-none tracking-[-0.03em]" :style="f.style">{{ f.sample }}</span>
+          <span class="min-w-0">
+            <code class="block break-words font-mono text-label-large">{{ f.token }}</code>
+            <span class="text-body-small opacity-85">{{ f.use }}</span>
+          </span>
+        </div>
+      </div>
+      <GuideCode label="theme.css" icon="css">
+        <MCodeEditor :model-value="defaultsCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+      </GuideCode>
+    </StyleSection>
 
     <!-- Live preview -->
-    <h2 class="mb-4 text-headline-small font-medium">Live Preview</h2>
-    <MCard class="mb-10 p-6">
+    <StyleSection id="live-preview" toc="Live Preview" n="03" overline="Try a font on this site" shape="Puffy" tone="secondary">
+      <h2 class="mb-4 text-headline-small font-medium">Live Preview</h2>
       <p class="mb-4 text-body-medium text-on-surface-variant">
-        Pick a Google Font — the whole site switches by loading it and setting <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-sans</code> (or <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-mono</code>) on <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;html&gt;</code>.
+        Pick a Google Font — the whole site switches by loading it and setting <code>--font-sans</code> (or <code>--font-mono</code>) on <code>&lt;html&gt;</code>.
         This switcher is part of this docs site, not the library — M3UI only reads the tokens, so how your app picks fonts is up to you.
         Your choice is remembered, and you can also change it from the <strong>Font</strong> menu in the top bar.
       </p>
-      <div class="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-        <button
-          v-for="f in fontOptions"
-          :key="f.id"
-          type="button"
-          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-start transition-colors"
-          :class="activeFontId === f.id
-            ? 'border-primary bg-primary-container/30'
-            : 'border-outline-variant bg-surface-container hover:bg-surface-container-high'"
-          @click="setSiteFont(f.id)"
-        >
-          <span class="block text-title-medium" :style="{ fontFamily: fontStack(f) }">{{ f.label }}</span>
-          <span class="block text-label-small text-on-surface-variant">{{ f.family ? 'Google Fonts' : 'Default' }}</span>
-        </button>
-      </div>
-      <p class="mb-1 text-headline-medium">The quick brown fox</p>
-      <p class="mb-4 text-body-large text-on-surface-variant">jumps over the lazy dog — 0123456789</p>
-      <div class="flex flex-wrap items-center gap-3">
-        <MButton>Primary</MButton>
-        <MButton variant="tonal">Tonal</MButton>
-        <MChip>Chip</MChip>
-        <MTextField v-model="demoText" label="Text field" class="w-64" />
+      <div class="grid gap-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
+          <button
+            v-for="f in fontOptions"
+            :key="f.id"
+            type="button"
+            v-state-layer
+            class="font-card relative flex min-w-0 cursor-pointer flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] p-4 text-start"
+            :class="activeFontId === f.id
+              ? 'bg-secondary text-on-secondary'
+              : 'bg-surface-container text-on-surface'"
+            :aria-pressed="activeFontId === f.id"
+            @click="setSiteFont(f.id)"
+          >
+            <span class="text-headline-large leading-none" :style="{ fontFamily: fontStack(f) }">Aa</span>
+            <span class="min-w-0">
+              <span class="block truncate text-title-small" :style="{ fontFamily: fontStack(f) }">{{ f.label }}</span>
+              <span class="block text-label-small opacity-80">{{ f.family ? 'Google Fonts' : 'Default' }}</span>
+            </span>
+          </button>
+        </div>
+        <div class="flex min-w-0 flex-col justify-between gap-6 rounded-[2rem] bg-secondary-container p-6 text-on-secondary-container">
+          <div>
+            <span class="block text-headline-medium [overflow-wrap:anywhere]">The quick brown fox</span>
+            <span class="mt-1 block text-body-large opacity-85">jumps over the lazy dog — 0123456789</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 rounded-[1.5rem] bg-surface p-4 text-on-surface">
+            <MButton>Primary</MButton>
+            <MButton variant="tonal">Tonal</MButton>
+            <MChip>Chip</MChip>
+            <MTextField v-model="demoText" label="Text field" class="w-full min-w-0" />
+          </div>
+        </div>
       </div>
 
-      <p class="mb-3 mt-8 text-title-medium font-medium">Code font</p>
-      <div class="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-        <button
-          v-for="f in monoFontOptions"
-          :key="f.id"
-          type="button"
-          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-start transition-colors"
-          :class="activeMonoFontId === f.id
-            ? 'border-primary bg-primary-container/30'
-            : 'border-outline-variant bg-surface-container hover:bg-surface-container-high'"
-          @click="setSiteMonoFont(f.id)"
-        >
-          <span class="block text-title-small" :style="{ fontFamily: fontStack(f, 'mono') }">{{ f.label }}</span>
-          <span class="block text-label-small text-on-surface-variant">{{ f.family ? 'Google Fonts' : 'Default' }}</span>
-        </button>
+      <h3 class="mb-3 mt-8 text-title-medium font-medium">Code font</h3>
+      <div class="grid gap-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="grid min-w-0 grid-cols-2 content-start gap-2 sm:grid-cols-3">
+          <button
+            v-for="f in monoFontOptions"
+            :key="f.id"
+            type="button"
+            v-state-layer
+            class="font-card relative flex min-w-0 cursor-pointer flex-col gap-1 overflow-hidden rounded-[1.5rem] px-4 py-3 text-start"
+            :class="activeMonoFontId === f.id
+              ? 'bg-secondary text-on-secondary'
+              : 'bg-surface-container text-on-surface'"
+            :aria-pressed="activeMonoFontId === f.id"
+            @click="setSiteMonoFont(f.id)"
+          >
+            <span class="block truncate text-title-small" :style="{ fontFamily: fontStack(f, 'mono') }">{{ f.label }}</span>
+            <span class="block text-label-small opacity-80">{{ f.family ? 'Google Fonts' : 'Default' }}</span>
+          </button>
+        </div>
+        <GuideCode :label="activeMono.label" icon="code">
+          <MCodeEditor :model-value="monoSample" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
+        </GuideCode>
       </div>
-      <MCodeEditor :model-value="monoSample" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
-    </MCard>
+    </StyleSection>
 
     <!-- Change the font -->
-    <h2 class="mb-4 text-headline-small font-medium">Using a different font</h2>
+    <StyleSection id="using-a-different-font" toc="Using a different font" n="04" overline="Your own typeface" shape="Cookie9Sided" tone="tertiary">
+      <h2 class="mb-4 text-headline-small font-medium">Using a different font</h2>
+      <div class="mt-8">
+        <StyleStep n="1">
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Load the font</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            From a CDN (a Google Fonts <code>&lt;link&gt;</code>, same as in Setup), or self-hosted with
+            <code>@fontsource/*</code> so no third-party requests are made:
+          </p>
+          <GuideCode label="Terminal" icon="terminal">
+            <MCodeEditor :model-value="fontsourceInstallCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="80px" />
+          </GuideCode>
+          <GuideCode label="main.css" icon="css" class="mt-3">
+            <MCodeEditor :model-value="fontsourceCssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+          </GuideCode>
+          <p class="mb-3 mt-5 text-body-medium text-on-surface-variant">
+            Or with your own font files and <code>@font-face</code>:
+          </p>
+          <GuideCode label="main.css" icon="css">
+            <MCodeEditor :model-value="fontFaceCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" />
+          </GuideCode>
+        </StyleStep>
 
-    <h3 class="mb-2 text-title-medium font-medium">1. Load the font</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      From a CDN (a Google Fonts <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;link&gt;</code>, same as in Setup), or self-hosted with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@fontsource/*</code> so no third-party requests are made:
-    </p>
-    <MCodeEditor :model-value="fontsourceInstallCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="80px" class="mb-3" />
-    <MCodeEditor :model-value="fontsourceCssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-3" />
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Or with your own font files and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@font-face</code>:
-    </p>
-    <MCodeEditor :model-value="fontFaceCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" class="mb-6" />
-
-    <h3 class="mb-2 text-title-medium font-medium">2. Override the tokens</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      In your main stylesheet, after importing the theme:
-    </p>
-    <MCodeEditor :model-value="overrideCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-6" />
-
-    <h3 class="mb-2 text-title-medium font-medium">Switching at runtime</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      There's no built-in font switcher (fonts need loading, unlike palettes), but since everything reads the token, one line does it:
-    </p>
-    <MCodeEditor :model-value="runtimeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
-
-    <!-- Type scale -->
-    <h2 class="mb-4 text-headline-small font-medium">Type Scale</h2>
-    <p class="mb-4 text-body-medium text-on-surface-variant">
-      The full M3 type scale is available as Tailwind utilities (size / line height in px), each with M3's weight
-      (regular 400, except title medium, title small and the labels, which are medium 500) and letter spacing
-      (tracking: −0.25px for display large, 0.5px for body large and the small labels, and so on). A
-      <code>font-*</code> class on the same element still wins over the style's weight. Each
-      style also has an emphasized version from Material 3 Expressive (<code>text-title-large-emphasized</code>
-      and so on): the same size and spacing, heavier (medium or bold), for the text that should stand out.
-    </p>
-    <MSegmentedButton v-model="typeStyle" :options="typeScaleOptions" density="compact" class="mb-4" />
-    <MCard class="overflow-hidden">
-      <div
-        v-for="t in typeScale"
-        :key="t.cls"
-        class="flex flex-col gap-1 border-b border-outline-variant px-4 py-3 last:border-b-0 sm:flex-row sm:items-baseline sm:gap-4"
-      >
-        <div class="w-72 shrink-0">
-          <code class="text-label-medium text-primary">{{ typeStyle === 'emphasized' ? t.emphasized : t.cls }}</code>
-          <span class="ms-2 text-label-small text-on-surface-variant">{{ t.size }} · weight {{ typeStyle === 'emphasized' ? t.weight : t.base }}</span>
-        </div>
-        <span :class="typeStyle === 'emphasized' ? t.emphasized : t.cls" class="min-w-0 truncate">Material Design 3</span>
+        <StyleStep n="2" shape="Cookie6Sided" last>
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2. </span>Override the tokens</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            In your main stylesheet, after importing the theme:
+          </p>
+          <GuideCode label="main.css" icon="css">
+            <MCodeEditor :model-value="overrideCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
+          </GuideCode>
+        </StyleStep>
       </div>
-    </MCard>
+
+      <div class="mt-10 rounded-[2.5rem] bg-tertiary-container p-3 text-on-tertiary-container sm:p-4">
+        <div class="flex items-start gap-3 px-3 pb-4 pt-3">
+          <MIcon name="sync_alt" class="mt-1 shrink-0" />
+          <div class="min-w-0">
+            <h3 class="mb-2 text-title-medium font-medium" style="margin-top: 0">Switching at runtime</h3>
+            <p class="text-body-medium">
+              There's no built-in font switcher (fonts need loading, unlike palettes), but since everything reads the token, one line does it:
+            </p>
+          </div>
+        </div>
+        <GuideCode class="bg-surface-container-lowest!">
+          <MCodeEditor :model-value="runtimeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+        </GuideCode>
+      </div>
+    </StyleSection>
+
+    <StylesNext />
   </div>
 </template>
+
+<style scoped>
+.type-art-glyph {
+  font-family: var(--font-brand, var(--font-sans));
+  font-size: clamp(6rem, 22vw, 9.5rem);
+  line-height: 0.85;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.font-card:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+</style>

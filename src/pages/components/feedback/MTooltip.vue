@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const manualTip = ref<InstanceType<typeof MTooltip>>()
 const tipOpen = ref(false)
@@ -44,11 +45,13 @@ const tooltipSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTooltip</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A hover/focus-triggered label — plain text, or a rich variant with a title, detailed content, and
-      action buttons.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTooltip</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A hover/focus-triggered label — plain text, or a rich variant with a title, detailed content, and
+        action buttons.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Placements"
@@ -57,7 +60,17 @@ const tooltipSlots: SlotDef[] = [
   <MTooltip text=&quot;Top tooltip&quot; placement=&quot;top&quot;>
     <MButton variant=&quot;outlined&quot;>Top</MButton>
   </MTooltip>
+  <MTooltip text=&quot;Bottom tooltip&quot; placement=&quot;bottom&quot;>
+    <MButton variant=&quot;outlined&quot;>Bottom</MButton>
+  </MTooltip>
+  <MTooltip text=&quot;Left tooltip&quot; placement=&quot;left&quot;>
+    <MButton variant=&quot;outlined&quot;>Left</MButton>
+  </MTooltip>
+  <MTooltip text=&quot;Right tooltip&quot; placement=&quot;right&quot;>
+    <MButton variant=&quot;outlined&quot;>Right</MButton>
+  </MTooltip>
 </template>`"
+      :script="`import { MTooltip, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <MTooltip text="Top tooltip" placement="top">
         <MButton variant="outlined">Top</MButton>
@@ -79,9 +92,23 @@ const tooltipSlots: SlotDef[] = [
       :code="`<MTooltip text=&quot;Add to favorites&quot; caret>
   <MIconButton icon=&quot;favorite&quot; label=&quot;Favorite&quot; />
 </MTooltip>
-<MTooltip text=&quot;Below&quot; placement=&quot;bottom&quot; caret>…</MTooltip>
-<MTooltip text=&quot;Start&quot; placement=&quot;start&quot; caret>…</MTooltip>
-<MTooltip text=&quot;Bigger caret&quot; :caret=&quot;{ width: 24, height: 12 }&quot;>…</MTooltip>`"
+<MTooltip text=&quot;Below&quot; placement=&quot;bottom&quot; caret>
+  <MIconButton icon=&quot;arrow_downward&quot; label=&quot;Below&quot; />
+</MTooltip>
+<MTooltip text=&quot;Start&quot; placement=&quot;start&quot; caret>
+  <MIconButton icon=&quot;first_page&quot; label=&quot;Start&quot; />
+</MTooltip>
+<MTooltip text=&quot;End&quot; placement=&quot;end&quot; caret>
+  <MIconButton icon=&quot;last_page&quot; label=&quot;End&quot; />
+</MTooltip>
+<MTooltip text=&quot;Bigger caret&quot; :caret=&quot;{ width: 24, height: 12 }&quot;>
+  <MIconButton icon=&quot;info&quot; label=&quot;Bigger caret&quot; />
+</MTooltip>
+<MTooltip text=&quot;Pinned&quot; rich caret>
+  <template #content>A rich tooltip with a caret; its shadow follows the caret too.</template>
+  <MButton variant=&quot;outlined&quot;>Rich</MButton>
+</MTooltip>`"
+      :script="`import { MTooltip, MButton, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <MTooltip text="Add to favorites" caret>
         <MIconButton icon="favorite" label="Favorite" />
@@ -116,6 +143,7 @@ const tooltipSlots: SlotDef[] = [
 <MTooltip text=&quot;Slow, 1200ms&quot; :delay=&quot;1200&quot;>
   <MButton variant=&quot;outlined&quot;>Slow</MButton>
 </MTooltip>`"
+      :script="`import { MTooltip, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <MTooltip text="Instant" :delay="0">
         <MButton variant="outlined">No delay</MButton>
@@ -131,18 +159,50 @@ const tooltipSlots: SlotDef[] = [
     <ComponentDemo
       title="Rich Tooltip"
       description="Rich tooltips support custom content, a title, and action buttons. The tooltip stays open when you hover over it."
-      :code="`<MTooltip text=&quot;Learn more&quot; rich>
-  <template #default>
-    <MButton variant=&quot;outlined&quot;>Hover me</MButton>
-  </template>
-  <template #content>
-    Rich tooltips can contain detailed descriptions
-    and even interactive elements.
-  </template>
-  <template #actions>
-    <MButton variant=&quot;text&quot;>Action</MButton>
-  </template>
-</MTooltip>`"
+      :code="`<div class=&quot;flex flex-wrap gap-4&quot;>
+  <MTooltip text=&quot;File details&quot; rich placement=&quot;top&quot;>
+    <MButton variant=&quot;outlined&quot;>Top</MButton>
+    <template #content>
+      This file was last modified on June 23, 2026. It contains 3 pages and weighs 2.4 MB.
+    </template>
+    <template #actions>
+      <MButton variant=&quot;text&quot;>Open</MButton>
+      <MButton variant=&quot;text&quot;>Share</MButton>
+    </template>
+  </MTooltip>
+
+  <MTooltip text=&quot;Storage info&quot; rich placement=&quot;bottom&quot;>
+    <MButton variant=&quot;outlined&quot;>Bottom</MButton>
+    <template #content>
+      You are using 14.2 GB of 15 GB. Consider upgrading your plan for more storage.
+    </template>
+    <template #actions>
+      <MButton variant=&quot;text&quot;>Upgrade</MButton>
+    </template>
+  </MTooltip>
+
+  <MTooltip text=&quot;User profile&quot; rich placement=&quot;left&quot;>
+    <MButton variant=&quot;outlined&quot;>Left</MButton>
+    <template #content>
+      Fadel — Software Engineer. Last active 2 minutes ago.
+    </template>
+    <template #actions>
+      <MButton variant=&quot;text&quot;>View profile</MButton>
+    </template>
+  </MTooltip>
+
+  <MTooltip text=&quot;Notifications&quot; rich placement=&quot;right&quot;>
+    <MButton variant=&quot;outlined&quot;>Right</MButton>
+    <template #content>
+      You have 3 unread notifications and 1 pending invitation.
+    </template>
+    <template #actions>
+      <MButton variant=&quot;text&quot;>View all</MButton>
+      <MButton variant=&quot;text&quot;>Dismiss</MButton>
+    </template>
+  </MTooltip>
+</div>`"
+      :script="`import { MTooltip, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MTooltip text="File details" rich placement="top">
@@ -192,12 +252,22 @@ const tooltipSlots: SlotDef[] = [
     <ComponentDemo
       title="Rich Tooltip — Content only"
       description="Rich tooltip without title or actions — just detailed info the user can read at their own pace."
-      :code="`<MTooltip rich>
-  <MIconButton icon=&quot;help&quot; label=&quot;Help&quot; />
-  <template #content>
-    Click to open the help center with guides and FAQs.
-  </template>
-</MTooltip>`"
+      :code="`<div class=&quot;flex flex-wrap gap-4&quot;>
+  <MTooltip rich placement=&quot;top&quot;>
+    <MIconButton icon=&quot;help&quot; label=&quot;Help&quot; />
+    <template #content>
+      Click to open the help center with guides and FAQs.
+    </template>
+  </MTooltip>
+
+  <MTooltip rich placement=&quot;bottom&quot;>
+    <MIconButton icon=&quot;settings&quot; label=&quot;Settings&quot; />
+    <template #content>
+      Configure your account preferences, theme, and notification settings.
+    </template>
+  </MTooltip>
+</div>`"
+      :script="`import { MTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MTooltip rich placement="top">
@@ -220,23 +290,29 @@ const tooltipSlots: SlotDef[] = [
       title="Manual control"
       description="Compose's TooltipState: a template ref exposes show() and dismiss() (a non-persistent tooltip shown from code hides itself after 1.5s), and v-model holds whether it's shown. persistent keeps it up until a click outside, Escape or code hides it; userInput=false leaves it to code alone, e.g. for an onboarding hint."
       :code="`<template>
-  <MTooltip ref=&quot;tip&quot; text=&quot;Shown from code&quot;>
-    <MIconButton icon=&quot;bookmark&quot; label=&quot;Bookmark&quot; />
-  </MTooltip>
-  <MButton variant=&quot;text&quot; @click=&quot;tip?.show()&quot;>show()</MButton>
+  <div class=&quot;flex flex-wrap items-center gap-4&quot;>
+    <MTooltip ref=&quot;tip&quot; text=&quot;Shown from code&quot;>
+      <MIconButton icon=&quot;bookmark&quot; label=&quot;Bookmark&quot; />
+    </MTooltip>
+    <MButton variant=&quot;text&quot; @click=&quot;tip?.show()&quot;>show()</MButton>
 
-  <MTooltip v-model=&quot;open&quot; text=&quot;New: save searches&quot; rich persistent>
-    <MButton variant=&quot;outlined&quot;>Persistent</MButton>
-    <template #content>Stays until you click outside it.</template>
-    <template #actions><MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Got it</MButton></template>
-  </MTooltip>
-  <MButton variant=&quot;text&quot; @click=&quot;open = !open&quot;>Toggle v-model ({{ open }})</MButton>
+    <MTooltip v-model=&quot;open&quot; text=&quot;New: save searches&quot; rich persistent>
+      <MButton variant=&quot;outlined&quot;>Persistent</MButton>
+      <template #content>Stays until you click outside it.</template>
+      <template #actions><MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Got it</MButton></template>
+    </MTooltip>
+    <MButton variant=&quot;text&quot; @click=&quot;open = !open&quot;>Toggle v-model ({{ open }})</MButton>
 
-  <MTooltip v-model=&quot;hint&quot; text=&quot;Only code opens me&quot; :user-input=&quot;false&quot; persistent>
-    <MButton variant=&quot;outlined&quot;>Hover does nothing</MButton>
-  </MTooltip>
+    <MTooltip v-model=&quot;hint&quot; text=&quot;Only code opens me&quot; :user-input=&quot;false&quot; persistent>
+      <MButton variant=&quot;outlined&quot;>Hover does nothing</MButton>
+    </MTooltip>
+    <MButton variant=&quot;text&quot; @click=&quot;hint = !hint&quot;>Toggle hint</MButton>
+  </div>
 </template>`"
-      :script="`const tip = ref<InstanceType<typeof MTooltip>>()
+      :script="`import { ref } from 'vue'
+import { MTooltip, MButton, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const tip = ref<InstanceType<typeof MTooltip>>()
 const open = ref(false)
 const hint = ref(false)`"
     >

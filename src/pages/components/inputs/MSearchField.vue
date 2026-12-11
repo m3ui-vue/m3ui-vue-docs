@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const fieldProps: PropDef[] = [
   { name: 'modelValue', type: 'string', default: "''", description: 'The text (v-model)' },
@@ -43,20 +44,31 @@ const submitted = ref('')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSearchField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A pill-shaped search input that filters in place: a list, a table, a grid of products. Unlike MSearchBar, it
-      never expands into a results view; it's just the field, in M3's search bar colors and shape.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSearchField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A pill-shaped search input that filters in place: a list, a table, a grid of products. Unlike MSearchBar, it
+        never expands into a results view; it's just the field, in M3's search bar colors and shape.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Filter a list"
       description="v-model the text and filter whatever sits below it. The clear button shows while there's text; Escape clears it too, and once it's empty, Escape leaves the field and passes on (so a dialog or menu around it closes)."
-      :code="`<MSearchField v-model=&quot;query&quot; placeholder=&quot;Search fruit&quot; />
-<MList>
-  <MListItem v-for=&quot;f in shown&quot; :key=&quot;f&quot; :title=&quot;f&quot; />
-</MList>`"
-      :script="`const query = ref('')
+      :code="`<div class=&quot;w-full max-w-sm&quot;>
+  <MSearchField v-model=&quot;query&quot; placeholder=&quot;Search fruit&quot; />
+  <div class=&quot;mt-2 h-64 overflow-y-auto&quot;>
+    <MList v-if=&quot;shown.length&quot;>
+      <MListItem v-for=&quot;f in shown&quot; :key=&quot;f&quot; :title=&quot;f&quot; />
+    </MList>
+    <MEmptyState v-else icon=&quot;search_off&quot; :title=&quot;\`No fruit matches “\${query}”\`&quot; />
+  </div>
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MSearchField, MList, MListItem, MEmptyState } from '@m3ui-vue/m3ui-vue'
+
+const fruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry', 'Grape', 'Kiwi', 'Lemon', 'Mango', 'Orange', 'Peach', 'Pear', 'Plum', 'Raspberry', 'Strawberry']
+const query = ref('')
 const shown = computed(() => fruits.filter((f) => f.toLowerCase().includes(query.value.toLowerCase())))`"
     >
       <div class="w-full max-w-sm">
@@ -73,9 +85,17 @@ const shown = computed(() => fruits.filter((f) => f.toLowerCase().includes(query
     <ComponentDemo
       title="Sizes"
       description="lg is M3's 56px search bar; md (48px) and sm (40px, body-medium text) fit toolbars and dense headers."
-      :code="`<MSearchField v-model=&quot;q&quot; size=&quot;sm&quot; placeholder=&quot;Small&quot; />
-<MSearchField v-model=&quot;q&quot; size=&quot;md&quot; placeholder=&quot;Medium&quot; />
-<MSearchField v-model=&quot;q&quot; placeholder=&quot;Large (default)&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <MSearchField v-model=&quot;small&quot; size=&quot;sm&quot; placeholder=&quot;Small&quot; />
+  <MSearchField v-model=&quot;medium&quot; size=&quot;md&quot; placeholder=&quot;Medium&quot; />
+  <MSearchField v-model=&quot;large&quot; placeholder=&quot;Large (default)&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchField } from '@m3ui-vue/m3ui-vue'
+
+const small = ref('')
+const medium = ref('')
+const large = ref('')`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <MSearchField v-model="small" size="sm" placeholder="Small" />
@@ -87,10 +107,18 @@ const shown = computed(() => fruits.filter((f) => f.toLowerCase().includes(query
     <ComponentDemo
       title="Slots, colors and Enter"
       description="#leading and #trailing hold buttons or an avatar, like a phone app's search bar. Your classes win over the defaults (here a darker container), and @search fires on Enter."
-      :code="`<MSearchField v-model=&quot;q&quot; placeholder=&quot;Search in mail&quot; class=&quot;bg-surface-container-highest&quot; @search=&quot;submitted = $event&quot;>
-  <template #leading><MIconButton icon=&quot;menu&quot; label=&quot;Open menu&quot; /></template>
-  <template #trailing><MAvatar name=&quot;Ana Torres&quot; :size=&quot;32&quot; /></template>
-</MSearchField>`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <MSearchField v-model=&quot;q&quot; placeholder=&quot;Search in mail&quot; class=&quot;bg-surface-container-highest&quot; @search=&quot;submitted = $event&quot;>
+    <template #leading><MIconButton icon=&quot;menu&quot; label=&quot;Open menu&quot; /></template>
+    <template #trailing><MAvatar name=&quot;Ana Torres&quot; :size=&quot;32&quot; /></template>
+  </MSearchField>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ submitted ? \`Searched for “\${submitted}”\` : 'Type and press Enter' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSearchField, MIconButton, MAvatar } from '@m3ui-vue/m3ui-vue'
+
+const q = ref('')
+const submitted = ref('')`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <MSearchField v-model="custom" placeholder="Search in mail" class="bg-surface-container-highest" @search="submitted = $event">

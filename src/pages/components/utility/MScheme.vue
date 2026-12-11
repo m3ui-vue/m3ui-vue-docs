@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // From a seed
 const seeds = ['#c8432b', '#e5b92c', '#3b8a5a', '#3b4ca0', '#8a3b8f']
@@ -46,13 +47,32 @@ const { palette: appPalette, set: setPalette } = useColorPalette()
 // Surfaces opened from inside
 const dialogOpen = ref(false)
 const sheetOpen = ref(false)
-const overlaysCode = `<template>
-  <MScheme seed="#3b8a5a">
-    <MButton @click="open = true">Open dialog</MButton>
-    <!-- Teleported to <body>, and still in the scheme -->
-    <MDialog v-model="open" title="Same colors">…</MDialog>
-  </MScheme>
-</template>`
+const overlaysCode = `<MScheme seed="#3b8a5a" class="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-surface-container-low p-6">
+  <MButton icon="open_in_new" @click="dialogOpen = true">Dialog</MButton>
+  <MButton variant="tonal" icon="vertical_align_top" @click="sheetOpen = true">Bottom sheet</MButton>
+  <MMenu>
+    <template #trigger>
+      <MButton variant="outlined" icon="more_vert">Menu</MButton>
+    </template>
+    <MMenuItem icon="eco">Plant</MMenuItem>
+    <MMenuItem icon="water_drop">Water</MMenuItem>
+    <MMenuItem icon="sunny">Sun</MMenuItem>
+  </MMenu>
+  <MIconButton v-tooltip="'A tooltip, in the scheme too'" icon="info" aria-label="Info" />
+
+  <MDialog v-model="dialogOpen" title="Same colors">
+    <p class="text-body-medium text-on-surface-variant">This dialog lives at the end of the body, and is still green: it takes the scheme of the MScheme it was opened from.</p>
+    <template #actions>
+      <MButton variant="text" @click="dialogOpen = false">Close</MButton>
+    </template>
+  </MDialog>
+  <MBottomSheet v-model="sheetOpen" title="Same colors">
+    <div class="flex flex-col gap-4 p-4">
+      <p class="text-body-medium text-on-surface-variant">The sheet, its scrim and its handle follow the scheme too.</p>
+      <MSwitch v-model="notify" label="Notifications" />
+    </div>
+  </MBottomSheet>
+</MScheme>`
 
 // Variants
 const variants: SchemeVariant[] = ['tonal-spot', 'content', 'vibrant', 'expressive', 'fidelity', 'monochrome']
@@ -77,28 +97,72 @@ const schemeSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MScheme</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Paints its content with a color scheme of its own, built from a seed color or from an image's dominant
-      color: Material You's content color, where an album, a dish or a profile photo colors its own page. Every
-      M3 class and component inside uses the scheme, in light or dark like the rest of the app, while the rest of
-      the app keeps its palette. It can also wear one of the library's palettes. It sets the text color and no
-      background.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MScheme</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Paints its content with a color scheme of its own, built from a seed color or from an image's dominant
+        color: Material You's content color, where an album, a dish or a profile photo colors its own page. Every
+        M3 class and component inside uses the scheme, in light or dark like the rest of the app, while the rest of
+        the app keeps its palette. It can also wear one of the library's palettes. It sets the text color and no
+        background.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="From a Seed"
       description="Pick a seed: everything inside MScheme follows it, buttons, chips, switches and sliders included. The page around it keeps your palette."
       :code="`<template>
-  <MScheme :seed=&quot;seed&quot; class=&quot;rounded-3xl bg-surface-container p-5&quot;>
-    <p class=&quot;text-title-large&quot;>Evening playlist</p>
-    <MChip tone=&quot;primary&quot;>Lo-fi</MChip>
-    <MSwitch v-model=&quot;notify&quot; />
-    <MSlider v-model=&quot;volume&quot; />
-    <MButton icon=&quot;play_arrow&quot;>Play</MButton>
-    <MButton variant=&quot;tonal&quot;>Shuffle</MButton>
-  </MScheme>
+  <div class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+    <div class=&quot;flex gap-2&quot;>
+      <button
+        v-for=&quot;s in seeds&quot;
+        :key=&quot;s&quot;
+        class=&quot;h-9 w-9 rounded-full ring-offset-2 ring-offset-surface transition-shadow&quot;
+        :class=&quot;seed === s ? 'ring-2 ring-on-surface' : ''&quot;
+        :style=&quot;{ background: s }&quot;
+        :aria-label=&quot;\`Seed \${s}\`&quot;
+        @click=&quot;seed = s&quot;
+      />
+    </div>
+    <MScheme :seed=&quot;seed&quot; class=&quot;flex flex-col gap-4 rounded-3xl bg-surface-container p-5&quot;>
+      <div class=&quot;flex items-center gap-3&quot;>
+        <span class=&quot;flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-container text-on-primary-container&quot;>
+          <MIcon name=&quot;queue_music&quot; filled />
+        </span>
+        <div class=&quot;min-w-0 flex-1&quot;>
+          <p class=&quot;text-title-large&quot;>Evening playlist</p>
+          <p class=&quot;text-body-medium text-on-surface-variant&quot;>24 songs · 1 h 32 min</p>
+        </div>
+        <MIconButton icon=&quot;favorite&quot; :checked=&quot;true&quot; label=&quot;Liked&quot; />
+      </div>
+      <div class=&quot;flex flex-wrap gap-2&quot;>
+        <MChip tone=&quot;primary&quot;>Lo-fi</MChip>
+        <MChip tone=&quot;tertiary&quot;>Chill</MChip>
+        <MChip tone=&quot;secondary&quot;>Focus</MChip>
+      </div>
+      <div class=&quot;flex items-center gap-3&quot;>
+        <MIcon name=&quot;volume_up&quot; class=&quot;text-on-surface-variant&quot; />
+        <MSlider v-model=&quot;volume&quot; class=&quot;flex-1&quot; />
+      </div>
+      <div class=&quot;flex items-center justify-between&quot;>
+        <span class=&quot;text-body-large&quot;>Notify me of new songs</span>
+        <MSwitch v-model=&quot;notify&quot; />
+      </div>
+      <div class=&quot;flex gap-2&quot;>
+        <MButton icon=&quot;play_arrow&quot;>Play</MButton>
+        <MButton variant=&quot;tonal&quot; icon=&quot;shuffle&quot;>Shuffle</MButton>
+      </div>
+    </MScheme>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MScheme, MButton, MChip, MIcon, MIconButton, MSwitch, MSlider } from '@m3ui-vue/m3ui-vue'
+
+// From a seed
+const seeds = ['#c8432b', '#e5b92c', '#3b8a5a', '#3b4ca0', '#8a3b8f']
+const seed = ref(seeds[0]!)
+const notify = ref(true)
+const volume = ref(60)`"
     >
       <div class="flex w-full max-w-md flex-col gap-4">
         <div class="flex gap-2">
@@ -148,15 +212,47 @@ const schemeSlots: SlotDef[] = [
       title="From an Image"
       description="With image, the photo's dominant color becomes the seed, picked the way Android picks a wallpaper's. The slot gets the seed it read."
       :code="`<template>
-  <MScheme :image=&quot;photo.src&quot; variant=&quot;content&quot; v-slot=&quot;{ seed }&quot; class=&quot;overflow-hidden rounded-3xl bg-primary-container&quot;>
-    <img :src=&quot;photo.src&quot; :alt=&quot;photo.title&quot; class=&quot;aspect-[4/3] w-full object-cover&quot; />
-    <div class=&quot;p-5 text-on-primary-container&quot;>
-      <p class=&quot;text-headline-small&quot;>{{ photo.title }}</p>
-      <p>Seed: {{ seed }}</p>
-      <MButton icon=&quot;map&quot;>Directions</MButton>
+  <div class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+    <div class=&quot;flex gap-2&quot;>
+      <button
+        v-for=&quot;(p, i) in photos&quot;
+        :key=&quot;p.src&quot;
+        class=&quot;h-14 w-20 overflow-hidden rounded-xl ring-offset-2 ring-offset-surface&quot;
+        :class=&quot;photo === i ? 'ring-2 ring-on-surface' : 'opacity-70'&quot;
+        :aria-label=&quot;p.title&quot;
+        @click=&quot;photo = i&quot;
+      >
+        <img :src=&quot;p.src&quot; alt=&quot;&quot; class=&quot;h-full w-full object-cover&quot; crossorigin=&quot;anonymous&quot; />
+      </button>
     </div>
-  </MScheme>
+    <MScheme v-slot=&quot;{ seed: picked }&quot; :image=&quot;photos[photo]!.src&quot; variant=&quot;content&quot; class=&quot;overflow-hidden rounded-3xl bg-primary-container&quot;>
+      <img :src=&quot;photos[photo]!.src&quot; :alt=&quot;photos[photo]!.title&quot; class=&quot;aspect-[4/3] w-full object-cover&quot; crossorigin=&quot;anonymous&quot; />
+      <div class=&quot;flex flex-col gap-3 p-5 text-on-primary-container&quot;>
+        <div>
+          <p class=&quot;text-headline-small&quot;>{{ photos[photo]!.title }}</p>
+          <p class=&quot;text-body-medium opacity-80&quot;>{{ photos[photo]!.text }}</p>
+        </div>
+        <p class=&quot;flex items-center gap-2 text-label-large&quot;>
+          <span class=&quot;h-4 w-4 rounded-full ring-2 ring-on-primary-container/50&quot; :style=&quot;{ background: picked }&quot; /> Seed {{ picked ?? '…' }}
+        </p>
+        <div class=&quot;flex gap-2&quot;>
+          <MButton icon=&quot;map&quot;>Directions</MButton>
+          <MButton variant=&quot;tonal&quot; icon=&quot;bookmark&quot;>Save</MButton>
+        </div>
+      </div>
+    </MScheme>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MScheme, MButton } from '@m3ui-vue/m3ui-vue'
+
+// From an image
+const photos = [
+  { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&amp;h=600&amp;fit=crop', title: 'Swiss Alps', text: 'Sunrise over the ridge' },
+  { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&amp;h=600&amp;fit=crop', title: 'Tropical beach', text: 'Crystal clear waters' },
+  { src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&amp;h=600&amp;fit=crop', title: 'Starry night', text: 'The Milky Way over the peaks' },
+]
+const photo = ref(0)`"
     >
       <div class="flex w-full max-w-md flex-col gap-4">
         <div class="flex gap-2">
@@ -193,19 +289,40 @@ const schemeSlots: SlotDef[] = [
     <ComponentDemo
       title="Your Own Photo"
       description="seedFromImage() reads a seed from a URL, an img, an ImageBitmap or a file the user picked. Nothing is uploaded: the photo is read in the browser."
-      :code="`<script setup>
-import { seedFromImage } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-4&quot;>
+  <input ref=&quot;fileInput&quot; type=&quot;file&quot; accept=&quot;image/*&quot; class=&quot;hidden&quot; @change=&quot;pick&quot; />
+  <div>
+    <MButton variant=&quot;tonal&quot; icon=&quot;add_photo_alternate&quot; :loading=&quot;reading&quot; @click=&quot;fileInput?.click()&quot;>Choose a photo</MButton>
+  </div>
+  <MScheme :seed=&quot;ownSeed&quot; variant=&quot;content&quot; class=&quot;flex items-center gap-4 rounded-3xl bg-primary-container p-4 text-on-primary-container&quot;>
+    <img v-if=&quot;ownUrl&quot; :src=&quot;ownUrl&quot; alt=&quot;&quot; class=&quot;h-20 w-20 rounded-2xl object-cover&quot; />
+    <span v-else class=&quot;flex h-20 w-20 items-center justify-center rounded-2xl bg-surface-container-high text-on-surface-variant&quot;>
+      <MIcon name=&quot;image&quot; />
+    </span>
+    <div class=&quot;min-w-0 flex-1&quot;>
+      <p class=&quot;text-title-medium&quot;>{{ ownSeed ? 'Your colors' : 'No photo yet' }}</p>
+      <p class=&quot;text-body-medium opacity-80&quot;>{{ ownSeed ? \`Seed \${ownSeed}\` : 'Pick one to color this card' }}</p>
+    </div>
+    <MIconButton icon=&quot;palette&quot; variant=&quot;filled&quot; label=&quot;Palette&quot; />
+  </MScheme>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MScheme, MButton, MIcon, MIconButton, seedFromImage } from '@m3ui-vue/m3ui-vue'
 
-const seed = ref()
-async function pick(e) {
-  seed.value = await seedFromImage(e.target.files[0])
-}
-</script>
-
-<template>
-  <input type=&quot;file&quot; accept=&quot;image/*&quot; @change=&quot;pick&quot; />
-  <MScheme :seed=&quot;seed&quot; variant=&quot;content&quot;>…</MScheme>
-</template>`"
+// Your own photo
+const ownSeed = ref<string>()
+const ownUrl = ref<string>()
+const reading = ref(false)
+const fileInput = ref<HTMLInputElement>()
+async function pick(e: Event) {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  reading.value = true
+  if (ownUrl.value) URL.revokeObjectURL(ownUrl.value)
+  ownUrl.value = URL.createObjectURL(file)
+  ownSeed.value = await seedFromImage(file)
+  reading.value = false
+}`"
     >
       <div class="flex w-full max-w-md flex-col gap-4">
         <input ref="fileInput" type="file" accept="image/*" class="hidden" @change="pick" />
@@ -230,13 +347,29 @@ async function pick(e) {
       title="Palettes"
       description="With palette, a block wears one of the library's palettes instead of a generated scheme: a theme picker can show every theme at once. Click one to apply it to the whole site."
       :code="`<template>
-  <MScheme v-for=&quot;p in palettes&quot; :key=&quot;p.id&quot; :palette=&quot;p.id&quot; as=&quot;button&quot; @click=&quot;set(p.id)&quot;>
-    <span class=&quot;bg-primary&quot; />
-    <span class=&quot;bg-secondary-container&quot; />
-    <span class=&quot;bg-tertiary-container&quot; />
-    {{ p.label }}
-  </MScheme>
+  <div class=&quot;grid w-full grid-cols-2 gap-2 sm:grid-cols-4&quot;>
+    <MScheme
+      v-for=&quot;p in palettes&quot;
+      :key=&quot;p.id&quot;
+      :palette=&quot;p.id&quot;
+      as=&quot;button&quot;
+      class=&quot;flex flex-col gap-2 rounded-2xl bg-surface-container p-3 text-start transition-shadow&quot;
+      :class=&quot;appPalette === p.id &amp;&amp; 'ring-2 ring-primary'&quot;
+      @click=&quot;setPalette(p.id)&quot;
+    >
+      <span class=&quot;flex gap-1&quot;>
+        <span class=&quot;h-6 flex-1 rounded-full bg-primary&quot; />
+        <span class=&quot;h-6 flex-1 rounded-full bg-secondary-container&quot; />
+        <span class=&quot;h-6 flex-1 rounded-full bg-tertiary-container&quot; />
+      </span>
+      <span class=&quot;text-label-large&quot;>{{ p.label }}</span>
+    </MScheme>
+  </div>
 </template>`"
+      :script="`import { MScheme, palettes, useColorPalette } from '@m3ui-vue/m3ui-vue'
+
+// Palettes
+const { palette: appPalette, set: setPalette } = useColorPalette()`"
     >
       <div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
         <MScheme
@@ -262,6 +395,14 @@ async function pick(e) {
       title="Dialogs, Sheets and Menus Follow It"
       description="Surfaces opened from inside an MScheme are teleported to the body, and still wear its scheme: dialogs, bottom and side sheets, menus, tooltips, the pickers' popups."
       :code="overlaysCode"
+      :script="`import { ref } from 'vue'
+import { MScheme, MBottomSheet, MDialog, MMenu, MMenuItem, MButton, MIconButton, MSwitch } from '@m3ui-vue/m3ui-vue'
+
+const notify = ref(true)
+
+// Surfaces opened from inside
+const dialogOpen = ref(false)
+const sheetOpen = ref(false)`"
     >
       <MScheme seed="#3b8a5a" class="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-surface-container-low p-6">
         <MButton icon="open_in_new" @click="dialogOpen = true">Dialog</MButton>
@@ -295,8 +436,29 @@ async function pick(e) {
       title="Variants"
       description="The same seed spread six ways. tonal-spot is Android's default; content and fidelity keep the seed itself in the containers."
       :code="`<template>
-  <MScheme seed=&quot;#c8432b&quot; variant=&quot;vibrant&quot;>…</MScheme>
+  <div class=&quot;grid w-full grid-cols-2 gap-3 sm:grid-cols-3&quot;>
+    <MScheme v-for=&quot;v in variants&quot; :key=&quot;v&quot; :seed=&quot;seed&quot; :variant=&quot;v&quot; class=&quot;flex flex-col gap-2 rounded-2xl bg-surface-container p-3&quot;>
+      <span class=&quot;text-label-large&quot;>{{ v }}</span>
+      <div class=&quot;flex gap-1&quot;>
+        <span class=&quot;h-8 flex-1 rounded-lg bg-primary&quot; />
+        <span class=&quot;h-8 flex-1 rounded-lg bg-primary-container&quot; />
+        <span class=&quot;h-8 flex-1 rounded-lg bg-secondary-container&quot; />
+        <span class=&quot;h-8 flex-1 rounded-lg bg-tertiary-container&quot; />
+      </div>
+      <MButton size=&quot;xs&quot;>Button</MButton>
+    </MScheme>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MScheme, MButton } from '@m3ui-vue/m3ui-vue'
+import type { SchemeVariant } from '@m3ui-vue/m3ui-vue'
+
+// From a seed
+const seeds = ['#c8432b', '#e5b92c', '#3b8a5a', '#3b4ca0', '#8a3b8f']
+const seed = ref(seeds[0]!)
+
+// Variants
+const variants: SchemeVariant[] = ['tonal-spot', 'content', 'vibrant', 'expressive', 'fidelity', 'monochrome']`"
     >
       <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-3">
         <MScheme v-for="v in variants" :key="v" :seed="seed" :variant="v" class="flex flex-col gap-2 rounded-2xl bg-surface-container p-3">

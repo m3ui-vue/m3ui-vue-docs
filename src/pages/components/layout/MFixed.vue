@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const fixedProps: PropDef[] = [
   { name: 'placement', type: "'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", description: 'Preset corner/edge placement' },
@@ -21,22 +22,28 @@ const fixedProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFixed</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Same API as MAbsolute but uses <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">position: fixed</code>.
-      Positions elements relative to the viewport, not a positioned ancestor.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFixed</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Same API as MAbsolute but uses <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">position: fixed</code>.
+        Positions elements relative to the viewport, not a positioned ancestor.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Fixed Positioning"
       description="Use MFixed to pin elements to the viewport. Supports the same placement, offset, offsetX, and offsetY props as MAbsolute."
-      :code="`<MFixed placement=&quot;bottom-right&quot; :offset-x=&quot;24&quot; :offset-y=&quot;24&quot;>
-  <MFab icon=&quot;add&quot; />
-</MFixed>
-
-<MFixed placement=&quot;top-center&quot; :offset-y=&quot;16&quot;>
-  <MAlert variant=&quot;filled&quot;>Fixed banner</MAlert>
-</MFixed>`"
+      :code="`<MCard class=&quot;flex items-center gap-3 p-4&quot;>
+  <MIcon name=&quot;info&quot; :size=&quot;20&quot; class=&quot;text-primary&quot; />
+  <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot;>
+    MFixed shares the same props as MAbsolute — see the table below. Two differences: the default z-index is
+    <code class=&quot;rounded bg-surface-container-high px-1.5 py-0.5 text-body-small text-primary&quot;>50</code>
+    (MAbsolute's is unset), and it uses
+    <code class=&quot;rounded bg-surface-container-high px-1.5 py-0.5 text-body-small text-primary&quot;>position: fixed</code>
+    instead of absolute — so it isn't rendered live here, since a truly fixed element would float over the rest of this docs page.
+  </MText>
+</MCard>`"
+      :script="`import { MCard, MIcon, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <MCard class="flex items-center gap-3 p-4">
         <MIcon name="info" :size="20" class="text-primary" />

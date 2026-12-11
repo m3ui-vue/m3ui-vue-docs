@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pain = ref<BodyMapValue>({ 'back-lower-back': 3, 'knee-right': 1 })
 const labels = ref<Record<string, string>>({ 'back-lower-back': 'Lower back', 'knee-right': 'Knee, right' })
@@ -43,24 +44,41 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBodyMap</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A front and back body silhouette with regions to mark: where it hurts, an injury, a rash, an injection site.
-      Each tap moves a region one level up and back to unmarked; with the keyboard, Enter cycles, a digit sets the
-      level and Delete clears. Sides are the patient's, so on the front view their right shoulder is on your left.
-      Region names come from the locale (<code>shoulder-right</code> reads "Shoulder, right").
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBodyMap</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A front and back body silhouette with regions to mark: where it hurts, an injury, a rash, an injection site.
+        Each tap moves a region one level up and back to unmarked; with the keyboard, Enter cycles, a digit sets the
+        level and Delete clears. Sides are the patient's, so on the front view their right shoulder is on your left.
+        Region names come from the locale (<code>shoulder-right</code> reads "Shoulder, right").
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Pain assessment"
       description="Three levels with names. The list beside the map uses the select event's translated labels."
-      :code="`<MBodyMap
-  v-model=&quot;pain&quot;
-  :levels=&quot;3&quot;
-  :level-labels=&quot;['Mild', 'Moderate', 'Severe']&quot;
-  @select=&quot;(r) => (labels[r.id] = r.label)&quot;
-/>`"
-      :script="`const pain = ref<BodyMapValue>({ 'back-lower-back': 3, 'knee-right': 1 })`"
+      :code="`<div class=&quot;grid w-full items-start gap-6 sm:grid-cols-[minmax(0,1fr)_14rem]&quot;>
+  <MBodyMap v-model=&quot;pain&quot; :levels=&quot;3&quot; :level-labels=&quot;levelNames&quot; @select=&quot;onSelect&quot; />
+  <div class=&quot;flex flex-col gap-2&quot;>
+    <p class=&quot;text-title-small&quot;>Marked areas</p>
+    <p v-if=&quot;!marked.length&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>Tap where it hurts</p>
+    <div v-for=&quot;[id, level] in marked&quot; :key=&quot;id&quot; class=&quot;flex items-center justify-between gap-2 text-body-medium&quot;>
+      <span>{{ labels[id] ?? id }}</span>
+      <MChip>{{ levelNames[level - 1] }}</MChip>
+    </div>
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MBodyMap, MChip } from '@m3ui-vue/m3ui-vue'
+import type { BodyMapValue, BodyRegion } from '@m3ui-vue/m3ui-vue'
+
+const pain = ref<BodyMapValue>({ 'back-lower-back': 3, 'knee-right': 1 })
+const labels = ref<Record<string, string>>({ 'back-lower-back': 'Lower back', 'knee-right': 'Knee, right' })
+function onSelect(r: BodyRegion & { level: number }) {
+  labels.value[r.id] = r.label
+}
+const levelNames = ['Mild', 'Moderate', 'Severe']
+const marked = computed(() => Object.entries(pain.value).sort((a, b) => b[1] - a[1]))`"
     >
       <div class="grid w-full items-start gap-6 sm:grid-cols-[minmax(0,1fr)_14rem]">
         <MBodyMap v-model="pain" :levels="3" :level-labels="levelNames" @select="onSelect" />
@@ -78,7 +96,15 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Injection sites, front only"
       description="levels 1 is a plain selection; levelColors picks the color, and disabledRegions keeps the head and neck out."
-      :code="`<MBodyMap v-model=&quot;sites&quot; view=&quot;front&quot; :level-colors=&quot;['var(--color-primary)']&quot; :disabled-regions=&quot;['head', 'neck']&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-2&quot;>
+  <MBodyMap v-model=&quot;sites&quot; view=&quot;front&quot; class=&quot;w-48&quot; :level-colors=&quot;['var(--color-primary)']&quot; :disabled-regions=&quot;['head', 'neck']&quot; />
+  <p class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ JSON.stringify(sites) }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MBodyMap } from '@m3ui-vue/m3ui-vue'
+import type { BodyMapValue } from '@m3ui-vue/m3ui-vue'
+
+const sites = ref<BodyMapValue>({})`"
     >
       <div class="flex w-full flex-col items-center gap-2">
         <MBodyMap v-model="sites" view="front" class="w-48" :level-colors="['var(--color-primary)']" :disabled-regions="['head', 'neck']" />

@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const zone = ref<string | null>(null)
 const meeting = ref<string | null>('Europe/Madrid')
@@ -28,24 +29,31 @@ const selectEvents: EventDef[] = [{ name: 'update:modelValue', payload: 'string 
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTimezoneSelect</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A time zone picker: every IANA zone the browser knows, labelled with its UTC offset and city ("UTC−03:00 ·
-      Buenos Aires"), sorted by offset and searchable by city, region or offset (type −03 or Tokyo). The v-model is the
-      IANA name, ready for Intl or your server. Offsets are today's, so they move with daylight saving. Built on
-      <RouterLink to="/components/inputs/mautocomplete" class="text-primary underline">MAutocomplete</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTimezoneSelect</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A time zone picker: every IANA zone the browser knows, labelled with its UTC offset and city ("UTC−03:00 ·
+        Buenos Aires"), sorted by offset and searchable by city, region or offset (type −03 or Tokyo). The v-model is the
+        IANA name, ready for Intl or your server. Offsets are today's, so they move with daylight saving. Built on
+        <RouterLink to="/components/inputs/mautocomplete" class="text-primary underline">MAutocomplete</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Your zone, and what time it is there"
       description="detect starts the first one on this browser's zone; the line below formats now in whichever zone is picked. The second is a plain one, with a hint."
-      :code="`<MTimezoneSelect v-model=&quot;zone&quot; detect clearable />
-<MTimezoneSelect v-model=&quot;meeting&quot; label=&quot;Meeting time zone&quot; variant=&quot;outlined&quot; hint=&quot;Invitations show it in everyone's own time&quot; />`"
-      :script="`import { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-4&quot;>
+  <MTimezoneSelect v-model=&quot;zone&quot; detect clearable />
+  <p v-if=&quot;localTime&quot; class=&quot;text-body-medium text-on-surface-variant&quot;>Now there: {{ localTime }}</p>
+  <MTimezoneSelect v-model=&quot;meeting&quot; label=&quot;Meeting time zone&quot; variant=&quot;outlined&quot; hint=&quot;Invitations show it in everyone's own time&quot; />
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'
 
-const zone = ref(null)
-// Now, there
-const localTime = computed(() => zone.value && new Intl.DateTimeFormat(undefined, { timeZone: zone.value, dateStyle: 'full', timeStyle: 'short' }).format(new Date()))`"
+const zone = ref<string | null>(null)
+const meeting = ref<string | null>('Europe/Madrid')
+const localTime = computed(() =>
+  zone.value ? new Intl.DateTimeFormat(undefined, { timeZone: zone.value, dateStyle: 'full', timeStyle: 'short' }).format(new Date()) : '')`"
     >
       <div class="flex w-full max-w-sm flex-col gap-4">
         <MTimezoneSelect v-model="zone" detect clearable />

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import { ref } from 'vue'
 import { MSpinWheel, MButton, MChip } from '@m3ui-vue/m3ui-vue'
 import type { SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
@@ -41,54 +42,6 @@ const odds: SpinWheelSegment[] = [
 ]
 const ticks = ref(0)
 
-const basicCode = `<script setup lang="ts">
-import { ref } from 'vue'
-import { MSpinWheel, type SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
-
-const prizes: SpinWheelSegment[] = [
-  { label: '10% off', icon: 'sell' },
-  { label: 'Free coffee', icon: 'local_cafe' },
-  { label: 'Try again', icon: 'replay' },
-  // …
-  { label: 'Grand prize', icon: 'emoji_events', color: 'tertiary', weight: 0.2 },
-]
-const won = ref<string | null>(null)
-<\/script>
-
-<template>
-  <MSpinWheel :segments="prizes" @spin-start="won = null" @end="(i, seg) => (won = seg.label)" />
-  <p v-if="won">You won: {{ won }}</p>
-</template>`
-
-const serverCode = `<script setup lang="ts">
-const wheel = ref<InstanceType<typeof MSpinWheel>>()
-
-async function play() {
-  // The server draws the prize (and records it); the wheel only shows it
-  const { index } = await fetch('/api/spin', { method: 'POST' }).then((r) => r.json())
-  await wheel.value?.spin(index)
-  // the wheel has stopped on it here
-}
-<\/script>
-
-<template>
-  <MSpinWheel ref="wheel" :segments="prizes" :center-button="false" />
-  <MButton @click="play">Spin</MButton>
-</template>`
-
-const oddsCode = `<MSpinWheel
-  :segments="[
-    { label: 'Common', color: 'surface-container-highest', weight: 60 },
-    { label: 'Rare', color: 'secondary', weight: 25 },
-    { label: 'Epic', color: '#7b1fa2', weight: 12 },
-    { label: 'Legendary', color: '#f9a825', weight: 3 },
-  ]"
-  size-by-weight
-  pointer="right"
-  :duration="3500"
-  @tick="playClick"
-/>`
-
 const props: PropDef[] = [
   { name: 'segments', type: 'SpinWheelSegment[]', description: 'The slices, clockwise from the top' },
   { name: 'size', type: 'number', description: 'Diameter in px; unset, 320px or the width a class gives it' },
@@ -125,16 +78,36 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSpinWheel</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A prize wheel for giveaways and gamification. It decelerates like a real wheel and stops somewhere inside the
-      winning slice, not dead center, with the pointer flapping at each slice it passes. Pass the result to
-      <code>spin(index)</code> (from your server for anything that matters); without one it picks by each slice's
-      <code>weight</code> with <code>crypto.getRandomValues</code>. The center is a real button and the result is
-      announced to screen readers.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSpinWheel</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A prize wheel for giveaways and gamification. It decelerates like a real wheel and stops somewhere inside the
+        winning slice, not dead center, with the pointer flapping at each slice it passes. Pass the result to
+        <code>spin(index)</code> (from your server for anything that matters); without one it picks by each slice's
+        <code>weight</code> with <code>crypto.getRandomValues</code>. The center is a real button and the result is
+        announced to screen readers.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Prize Wheel" description="Tap the center. The grand prize has a fifth of the others' chance." :code="basicCode">
+    <ComponentDemo title="Prize Wheel" description="Tap the center. The grand prize has a fifth of the others' chance." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSpinWheel :segments=&quot;prizes&quot; @spin-start=&quot;won = null&quot; @end=&quot;(_i: number, seg: SpinWheelSegment) => (won = seg.label)&quot; />
+  <MChip v-if=&quot;won&quot; icon=&quot;celebration&quot;>You won: {{ won }}</MChip>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSpinWheel, MChip } from '@m3ui-vue/m3ui-vue'
+import type { SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
+
+const prizes: SpinWheelSegment[] = [
+  { label: '10% off', icon: 'sell' },
+  { label: 'Free coffee', icon: 'local_cafe' },
+  { label: 'Try again', icon: 'replay' },
+  { label: 'Tote bag', icon: 'shopping_bag' },
+  { label: '20% off', icon: 'sell' },
+  { label: 'Sticker', icon: 'star' },
+  { label: 'Try again', icon: 'replay' },
+  { label: 'Grand prize', icon: 'emoji_events', color: 'tertiary', weight: 0.2 },
+]
+const won = ref<string | null>(null)`">
       <div class="flex w-full flex-col items-center gap-4">
         <MSpinWheel :segments="prizes" @spin-start="won = null" @end="(_i: number, seg: SpinWheelSegment) => (won = seg.label)" />
         <MChip v-if="won" icon="celebration">You won: {{ won }}</MChip>
@@ -144,7 +117,33 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Result From Your Server"
       description="spin(index) animates to the index you pass and resolves when the wheel stops. Here the “server” always answers Free coffee."
-      :code="serverCode"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSpinWheel ref=&quot;server&quot; :segments=&quot;prizes&quot; :center-button=&quot;false&quot; :size=&quot;260&quot; />
+  <MButton icon=&quot;cloud&quot; @click=&quot;spinFromServer&quot;>Spin (server decides)</MButton>
+  <span v-if=&quot;serverResult&quot; class=&quot;text-body-medium&quot;>Stopped on {{ serverResult }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSpinWheel, MButton } from '@m3ui-vue/m3ui-vue'
+
+const prizes: SpinWheelSegment[] = [
+  { label: '10% off', icon: 'sell' },
+  { label: 'Free coffee', icon: 'local_cafe' },
+  { label: 'Try again', icon: 'replay' },
+  { label: 'Tote bag', icon: 'shopping_bag' },
+  { label: '20% off', icon: 'sell' },
+  { label: 'Sticker', icon: 'star' },
+  { label: 'Try again', icon: 'replay' },
+  { label: 'Grand prize', icon: 'emoji_events', color: 'tertiary', weight: 0.2 },
+]
+const server = ref<InstanceType<typeof MSpinWheel>>()
+const serverResult = ref('')
+async function spinFromServer() {
+  serverResult.value = ''
+  // Pretend the server answered with index 1
+  const index = await new Promise<number>((r) => setTimeout(() => r(1), 300))
+  await server.value?.spin(index)
+  serverResult.value = prizes[index]!.label
+}`"
     >
       <div class="flex w-full flex-col items-center gap-4">
         <MSpinWheel ref="server" :segments="prizes" :center-button="false" :size="260" />
@@ -156,7 +155,20 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Odds You Can See"
       description="size-by-weight makes each slice as big as its chance. Pointer on the right, a shorter spin, and tick counted below."
-      :code="oddsCode"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MSpinWheel :segments=&quot;odds&quot; size-by-weight pointer=&quot;right&quot; :duration=&quot;3500&quot; :size=&quot;260&quot; @spin-start=&quot;ticks = 0&quot; @tick=&quot;ticks++&quot; />
+  <span class=&quot;text-body-small text-on-surface-variant&quot;>Slices passed: {{ ticks }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSpinWheel } from '@m3ui-vue/m3ui-vue'
+
+const odds: SpinWheelSegment[] = [
+  { label: 'Common', color: 'surface-container-highest', weight: 60 },
+  { label: 'Rare', color: 'secondary', weight: 25 },
+  { label: 'Epic', color: '#7b1fa2', weight: 12 },
+  { label: 'Legendary', color: '#f9a825', weight: 3 },
+]
+const ticks = ref(0)`"
     >
       <div class="flex w-full flex-col items-center gap-3">
         <MSpinWheel :segments="odds" size-by-weight pointer="right" :duration="3500" :size="260" @spin-start="ticks = 0" @tick="ticks++" />

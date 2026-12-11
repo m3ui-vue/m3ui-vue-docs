@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref(3)
 const numVal = ref<number | null>(25)
@@ -55,18 +56,25 @@ const numberFieldEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MNumberField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MNumberField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Number Input"
       description="Numeric input with +/- stepper buttons, min/max clamping, and keyboard arrows."
-      :code="`<MNumberField v-model=&quot;quantity&quot; label=&quot;Quantity&quot; :min=&quot;0&quot; :max=&quot;100&quot; />`"
-      :script="`import { MNumberField } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MNumberField v-model=&quot;quantity&quot; label=&quot;Quantity&quot; :min=&quot;0&quot; :max=&quot;100&quot; />
+  <MNumberField v-model=&quot;numPrice&quot; label=&quot;Price&quot; :step=&quot;0.5&quot; :min=&quot;0&quot; leading-icon=&quot;attach_money&quot; variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
 
-const quantity = ref(25)`"
+const quantity = ref<number | null>(25)
+const numPrice = ref<number | null>(9.99)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MNumberField v-model="numVal" label="Quantity" :min="0" :max="100" />
@@ -77,8 +85,14 @@ const quantity = ref(25)`"
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MNumberField v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MNumberField v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MNumberField v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+  <MNumberField v-model=&quot;tonalSel&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref(3)`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MNumberField v-model="tonalSel" label="Label" tonal />
@@ -89,10 +103,13 @@ const quantity = ref(25)`"
     <ComponentDemo
       title="Without Stepper"
       description="Disable the +/- buttons for a plain numeric input."
-      :code="`<MNumberField v-model=&quot;val&quot; label=&quot;Amount&quot; :stepper=&quot;false&quot; />`"
-      :script="`import { MNumberField } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full sm:w-64&quot;>
+  <MNumberField v-model=&quot;val&quot; label=&quot;Amount&quot; :stepper=&quot;false&quot; variant=&quot;outlined&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
 
-const val = ref(25)`"
+const val = ref<number | null>(25)`"
     >
       <div class="w-full sm:w-64">
         <MNumberField v-model="numVal" label="Amount" :stepper="false" variant="outlined" />
@@ -102,7 +119,13 @@ const val = ref(25)`"
     <ComponentDemo
       title="Required"
       description="Marks the field as required — adds a red asterisk after the label."
-      :code="`<MNumberField v-model=&quot;val&quot; label=&quot;Attendees&quot; :required=&quot;true&quot; :min=&quot;1&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-64&quot;>
+  <MNumberField v-model=&quot;val&quot; label=&quot;Attendees&quot; :required=&quot;true&quot; :min=&quot;1&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<number | null>(null)`"
     >
       <div class="w-full sm:w-64">
         <MNumberField v-model="numRequired" label="Attendees" :required="true" :min="1" />
@@ -112,7 +135,18 @@ const val = ref(25)`"
     <ComponentDemo
       title="Debounce"
       description="Fires @debounced after the user stops typing. Stepper buttons emit instantly."
-      :code='`<MNumberField v-model=&quot;qty&quot; label=&quot;Quantity&quot; :debounce=&quot;400&quot; @debounced=&quot;onDebounced&quot; />`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MNumberField v-model=&quot;qty&quot; label=&quot;Quantity (400ms)&quot; :debounce=&quot;400&quot; @debounced=&quot;onNumDebounced&quot; />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ numDebounceLog || 'Type a number — @debounced fires after 400ms' }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const qty = ref<number | null>(50)
+const numDebounceLog = ref('')
+function onNumDebounced(v: number | null) { numDebounceLog.value = \`@debounced: \${v}\` }`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MNumberField v-model="numDebounce" label="Quantity (400ms)" :debounce="400" @debounced="onNumDebounced" />

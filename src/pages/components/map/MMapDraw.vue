@@ -11,6 +11,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import { CORDOBA, useMapTheme } from '@/components/demos/mapShared'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A basemap that follows light and dark mode, so the theme-colored shapes keep their contrast
 const theme = useMapTheme()
@@ -74,14 +75,16 @@ const gestures = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMapDraw</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Drawing and editing points, lines and polygons on an
-      <RouterLink to="/components/map/mmap" class="text-primary underline">MMap</RouterLink>, as GeoJSON in a v-model,
-      with its own control in a corner. Shapes are drawn in the theme's colors, keep their properties when reshaped,
-      and the map's clicks belong to it while drawing (<RouterLink to="/components/map/mmapidentify" class="text-primary underline">MMapIdentify</RouterLink>
-      waits). It shares its gestures with <RouterLink to="/components/map/mmapmeasure" class="text-primary underline">MMapMeasure</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMapDraw</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Drawing and editing points, lines and polygons on an
+        <RouterLink to="/components/map/mmap" class="text-primary underline">MMap</RouterLink>, as GeoJSON in a v-model,
+        with its own control in a corner. Shapes are drawn in the theme's colors, keep their properties when reshaped,
+        and the map's clicks belong to it while drawing (<RouterLink to="/components/map/mmapidentify" class="text-primary underline">MMapIdentify</RouterLink>
+        waits). It shares its gestures with <RouterLink to="/components/map/mmapmeasure" class="text-primary underline">MMapMeasure</RouterLink>.
+      </p>
+    </PageHeader>
 
     <div class="mb-8 overflow-x-auto rounded-xl border border-outline-variant">
       <table class="w-full text-left text-body-medium">
@@ -97,14 +100,25 @@ const gestures = [
     <ComponentDemo
       title="Draw, and see the GeoJSON"
       description="The control in the top-right corner draws points, lines and polygons; the v-model below updates as you draw, reshape and delete."
-      :code="`<MMap :map-style=&quot;dark ? 'https://tiles.openfreemap.org/styles/dark' : 'https://tiles.openfreemap.org/styles/positron'&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;13&quot; class=&quot;h-96 rounded-xl&quot;>
-  <MMapDraw v-model=&quot;shapes&quot; />
-</MMap>
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMap :map-style=&quot;baseStyle&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;13&quot; class=&quot;h-96 w-full rounded-xl&quot;>
+    <MMapDraw v-model=&quot;shapes&quot; />
+  </MMap>
+  <pre class=&quot;max-h-56 overflow-auto rounded-xl bg-surface-container-high p-3 font-mono text-body-small text-on-surface-variant&quot;>{{ shapesJson }}</pre>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { computed, ref } from 'vue'
+import { useTheme } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
+import type { MapDrawCollection } from '@m3ui-vue/m3ui-vue/map'
 
-<pre>{{ shapes }}</pre>`"
-      :script="`import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
+// A basemap that follows light and dark mode, so the theme-colored shapes keep their contrast
+const { isDark } = useTheme()
+const baseStyle = computed(() => \`https://tiles.openfreemap.org/styles/\${isDark.value ? 'dark' : 'positron'}\`)
 
-const shapes = ref({ type: 'FeatureCollection', features: [] })`"
+// Draw freely, the v-model shown as it changes
+const shapes = ref<MapDrawCollection>({ type: 'FeatureCollection', features: [] })
+const shapesJson = computed(() => JSON.stringify(shapes.value, (_k, v) => (typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : v), 2))`"
     >
       <div class="flex w-full flex-col gap-3">
         <MMap :map-style="baseStyle" :center="CORDOBA" :zoom="13" class="h-96 w-full rounded-xl">
@@ -117,29 +131,57 @@ const shapes = ref({ type: 'FeatureCollection', features: [] })`"
     <ComponentDemo
       title="Shapes with data"
       description="A plan that comes with its shapes and their names. Select one to rename it in the card (written back into the v-model), reshape it on the map, or delete it. The shapes are in the theme's tertiary."
-      :code="`<MMap :map-style=&quot;dark ? 'https://tiles.openfreemap.org/styles/dark' : 'https://tiles.openfreemap.org/styles/positron'&quot; :center=&quot;[-64.1842, -31.4253]&quot; :zoom=&quot;13.4&quot; class=&quot;h-[28rem] rounded-xl&quot;>
-  <MMapDraw v-model=&quot;plan&quot; color=&quot;tertiary&quot; @select=&quot;(f) => (selectedId = f?.id ?? null)&quot; />
+      :code="`<MMap :map-style=&quot;baseStyle&quot; :center=&quot;[-64.1842, -31.4253]&quot; :zoom=&quot;13.4&quot; class=&quot;h-[28rem] w-full rounded-xl&quot;>
+  <MMapDraw v-model=&quot;plan&quot; color=&quot;tertiary&quot; @select=&quot;onSelect&quot; />
   <MMapControl v-if=&quot;selected&quot; position=&quot;top-left&quot; :group=&quot;false&quot;>
-    <MCard variant=&quot;elevated&quot; class=&quot;w-64 p-4&quot;>
-      <MTextField :model-value=&quot;selected.properties.name&quot; label=&quot;Name&quot; @update:model-value=&quot;rename&quot; />
+    <MCard variant=&quot;elevated&quot; class=&quot;flex w-64 flex-col gap-3 p-4&quot;>
+      <div class=&quot;flex items-center gap-2&quot;>
+        <span class=&quot;flex-1 text-label-large text-on-surface-variant&quot;>{{ KIND[selected.geometry.type] ?? selected.geometry.type }}</span>
+        <MIconButton icon=&quot;close&quot; label=&quot;Close&quot; :size=&quot;32&quot; @click=&quot;selectedId = null&quot; />
+      </div>
+      <MTextField :model-value=&quot;String(selected.properties?.name ?? '')&quot; label=&quot;Name&quot; @update:model-value=&quot;rename(String($event))&quot; />
     </MCard>
   </MMapControl>
 </MMap>`"
-      :script="`const plan = ref({
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { computed, ref } from 'vue'
+import { MCard, MIconButton, MTextField, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapControl, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
+import type { MapDrawCollection, MapDrawFeature } from '@m3ui-vue/m3ui-vue/map'
+
+// A basemap that follows light and dark mode, so the theme-colored shapes keep their contrast
+const { isDark } = useTheme()
+const baseStyle = computed(() => \`https://tiles.openfreemap.org/styles/\${isDark.value ? 'dark' : 'positron'}\`)
+
+// Shapes that come with data, renamed from a card
+const plan = ref<MapDrawCollection>({
   type: 'FeatureCollection',
   features: [
-    { type: 'Feature', id: 'park', properties: { name: 'Sarmiento park' }, geometry: { type: 'Polygon', coordinates: [/* … */] } },
-    { type: 'Feature', id: 'route', properties: { name: 'Bike route' }, geometry: { type: 'LineString', coordinates: [/* … */] } },
+    {
+      type: 'Feature', id: 'park',
+      properties: { name: 'Sarmiento park' },
+      geometry: { type: 'Polygon', coordinates: [[[-64.1835, -31.4275], [-64.1735, -31.4275], [-64.1735, -31.4355], [-64.1835, -31.4355], [-64.1835, -31.4275]]] },
+    },
+    {
+      type: 'Feature', id: 'route',
+      properties: { name: 'Bike route' },
+      geometry: { type: 'LineString', coordinates: [[-64.195, -31.415], [-64.188, -31.42], [-64.18, -31.425]] },
+    },
     { type: 'Feature', id: 'stop', properties: { name: 'Meeting point' }, geometry: { type: 'Point', coordinates: [-64.1866, -31.4166] } },
   ],
 })
-const selectedId = ref(null)
+const selectedId = ref<string | number | null>(null)
 const selected = computed(() => plan.value.features.find((f) => f.id === selectedId.value))
-
-// A new collection with the name changed: MMapDraw picks it up
-function rename(name) {
-  plan.value = { ...plan.value, features: plan.value.features.map((f) => (f.id === selectedId.value ? { ...f, properties: { ...f.properties, name } } : f)) }
-}`"
+function onSelect(feature: MapDrawFeature | null) {
+  selectedId.value = feature?.id ?? null
+}
+function rename(name: string) {
+  plan.value = {
+    ...plan.value,
+    features: plan.value.features.map((f) => (f.id === selectedId.value ? { ...f, properties: { ...f.properties, name } } : f)),
+  }
+}
+const KIND: Record<string, string> = { Point: 'Point', LineString: 'Line', Polygon: 'Polygon' }`"
     >
       <MMap :map-style="baseStyle" :center="[-64.1842, -31.4253]" :zoom="13.4" class="h-[28rem] w-full rounded-xl">
         <MMapDraw v-model="plan" color="tertiary" @select="onSelect" />

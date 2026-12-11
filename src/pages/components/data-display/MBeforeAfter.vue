@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const photo = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop'
 const room = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&h=800&fit=crop'
@@ -46,27 +47,38 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBeforeAfter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Compares two images, or any two pieces of content, stacked on top of each other and split by a handle you drag:
-      a renovation, a photo edit, a redesign. Clicking anywhere moves the split there, and the handle works as a slider
-      from the keyboard (arrows, Page Up/Down, Home/End).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBeforeAfter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Compares two images, or any two pieces of content, stacked on top of each other and split by a handle you drag:
+        a renovation, a photo edit, a redesign. Clicking anywhere moves the split there, and the handle works as a slider
+        from the keyboard (arrows, Page Up/Down, Home/End).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Photo edit"
       description="Pass the two image URLs. The labels come from the locale; drag, click anywhere or focus the handle and use the arrow keys."
-      :code="`<MBeforeAfter
-  v-model=&quot;split&quot;
-  :before=&quot;original&quot;
-  :after=&quot;edited&quot;
-  aspect-ratio=&quot;3 / 2&quot;
-  class=&quot;w-full max-w-xl rounded-xl&quot;
-  @change=&quot;save&quot;
-/>`"
-      :script="`const split = ref(50)
-const original = photo + '&sat=-100'
-const edited = photo`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MBeforeAfter
+    v-model=&quot;split&quot;
+    :before=&quot;\`\${photo}&amp;sat=-100\`&quot;
+    :after=&quot;photo&quot;
+    aspect-ratio=&quot;3 / 2&quot;
+    class=&quot;w-full max-w-xl rounded-xl&quot;
+    @change=&quot;lastChange = $event&quot;
+  />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    v-model: {{ split }}<template v-if=&quot;lastChange !== null&quot;> · @change: {{ lastChange }}</template>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MBeforeAfter } from '@m3ui-vue/m3ui-vue'
+
+const photo = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&amp;h=800&amp;fit=crop'
+
+const split = ref(50)
+const lastChange = ref<number | null>(null)`"
     >
       <div class="flex w-full flex-col items-center gap-3">
         <MBeforeAfter
@@ -87,8 +99,8 @@ const edited = photo`"
       title="Vertical, following the mouse"
       description="orientation=&quot;vertical&quot; splits top/bottom. With hover the split follows a mouse without pressing; on touch it still drags."
       :code="`<MBeforeAfter
-  :before=&quot;empty&quot;
-  :after=&quot;furnished&quot;
+  :before=&quot;\`\${room}&amp;sat=-60&amp;blur=40\`&quot;
+  :after=&quot;room&quot;
   orientation=&quot;vertical&quot;
   hover
   before-label=&quot;Empty&quot;
@@ -96,6 +108,9 @@ const edited = photo`"
   aspect-ratio=&quot;3 / 2&quot;
   class=&quot;w-full max-w-xl rounded-xl&quot;
 />`"
+      :script="`import { MBeforeAfter } from '@m3ui-vue/m3ui-vue'
+
+const room = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&amp;h=800&amp;fit=crop'`"
     >
       <MBeforeAfter
         :before="`${room}&sat=-60&blur=40`"
@@ -114,12 +129,24 @@ const edited = photo`"
       description="The before and after slots take anything, not only images: here, an old and a new version of the same card."
       :code="`<MBeforeAfter before-label=&quot;v1&quot; after-label=&quot;v2&quot; class=&quot;w-full max-w-md rounded-xl&quot;>
   <template #before>
-    <div class=&quot;h-full bg-surface-container p-6&quot;>…old design…</div>
+    <div class=&quot;flex h-full flex-col gap-3 bg-surface-container p-6 pt-14&quot;>
+      <p class=&quot;text-title-medium text-on-surface&quot;>Weekly summary</p>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>You walked 42,180 steps this week. That is 8% more than last week.</p>
+      <div><MButton variant=&quot;outlined&quot;>See details</MButton></div>
+    </div>
   </template>
   <template #after>
-    <div class=&quot;h-full bg-primary-container p-6&quot;>…new design…</div>
+    <div class=&quot;flex h-full flex-col items-end gap-3 bg-primary-container p-6 pt-14 text-end text-on-primary-container&quot;>
+      <div class=&quot;flex items-center gap-2&quot;>
+        <MIcon name=&quot;directions_walk&quot; :size=&quot;28&quot; />
+        <p class=&quot;text-title-large&quot;>42,180 steps</p>
+      </div>
+      <div class=&quot;flex gap-2&quot;><MChip>+8% vs last week</MChip></div>
+      <div><MButton icon=&quot;arrow_forward&quot;>Details</MButton></div>
+    </div>
   </template>
 </MBeforeAfter>`"
+      :script="`import { MBeforeAfter, MButton, MChip, MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <MBeforeAfter before-label="v1" after-label="v2" class="w-full max-w-md rounded-xl">
         <template #before>

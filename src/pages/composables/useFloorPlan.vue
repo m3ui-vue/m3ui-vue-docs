@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import FloorStats from '@/components/demos/FloorStats.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tables = ref<FloorTable[]>([
   { id: 1, label: '1', x: 300, y: 300, shape: 'round', seats: 4 },
@@ -26,27 +27,49 @@ const api: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useFloorPlan</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The enclosing MFloorPlan's state and actions, from a component in its <code>#overlay</code> slot. Outside it, the
-      plan's template ref has the same as <code>plan.context</code> (that's how MFloorPlanToolbar and MFloorPlanInspector
-      work anywhere). Every change made through it is a step of the plan's undo history.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useFloorPlan</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The enclosing MFloorPlan's state and actions, from a component in its <code>#overlay</code> slot. Outside it, the
+        plan's template ref has the same as <code>plan.context</code> (that's how MFloorPlanToolbar and MFloorPlanInspector
+        work anywhere). Every change made through it is a step of the plan's undo history.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A Strip of Your Own"
       description="Counts tables and seats, and adds a two-top through the plan (then undo takes it back)."
       flush
-      :code="`<MFloorPlan v-model:tables=&quot;tables&quot; editable>
-  <template #overlay><FloorStats /></template>
-</MFloorPlan>`"
-      :script="`// FloorStats.vue
-import { computed } from 'vue'
-import { useFloorPlan } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFloorPlan v-model:tables=&quot;tables&quot; editable :grid=&quot;20&quot;>
+    <template #overlay><FloorStats /></template>
+  </MFloorPlan>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, type FloorTable } from '@m3ui-vue/m3ui-vue'
+import FloorStats from './FloorStats.vue'
 
-const plan = useFloorPlan()
-const seats = computed(() => plan.tables.value.reduce((a, t) => a + (t.seats ?? 0), 0))
-// plan.addTable({ shape: 'round', seats: 2 }), plan.undo(), plan.merge(ids)…`"
+const tables = ref<FloorTable[]>([
+  { id: 1, label: '1', x: 300, y: 300, shape: 'round', seats: 4 },
+  { id: 2, label: '2', x: 520, y: 300, shape: 'rect', seats: 6 },
+])
+
+// ---- FloorStats.vue ----
+// <script setup lang=&quot;ts&quot;>
+// import { computed } from 'vue'
+// import { MButton, useFloorPlan } from '@m3ui-vue/m3ui-vue'
+//
+// const plan = useFloorPlan()
+// const seats = computed(() => plan.tables.value.reduce((a, t) => a + (t.seats ?? 0), 0))
+// <\/script>
+//
+// <template>
+//   <div class=&quot;absolute top-2 start-2 flex items-center gap-2 rounded-full bg-surface-container-high/90 py-1 pe-1 ps-3 text-label-large shadow-elevation-1 backdrop-blur-sm&quot;>
+//     {{ plan.tables.value.length }} tables · {{ seats }} seats
+//     <MButton size=&quot;xs&quot; variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;plan.addTable({ shape: 'round', seats: 2 })&quot;>Two-top</MButton>
+//     <MButton size=&quot;xs&quot; variant=&quot;text&quot; icon=&quot;undo&quot; :disabled=&quot;!plan.canUndo.value&quot; @click=&quot;plan.undo()&quot;>Undo</MButton>
+//   </div>
+// </template>`"
     >
       <div class="p-4 sm:p-6">
         <MFloorPlan v-model:tables="tables" editable :grid="20">

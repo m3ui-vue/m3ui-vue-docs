@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { ref } from 'vue'
 import { MCard, MSegmentedButton, MSwitch } from '@m3ui-vue/m3ui-vue'
@@ -162,13 +163,15 @@ const mapSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMap</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A MapLibre GL map for any style (an MVT Server, OpenFreeMap, MapTiler…). Its controls and popups take the M3
-      look and follow the theme, its view can be a v-model and be remembered, and markers, popups, GeoJSON and your
-      own controls go inside it as components. MapLibre's own map is always one step away. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMap</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A MapLibre GL map for any style (an MVT Server, OpenFreeMap, MapTiler…). Its controls and popups take the M3
+        look and follow the theme, its view can be a v-model and be remembered, and markers, popups, GeoJSON and your
+        own controls go inside it as components. MapLibre's own map is always one step away. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
+      </p>
+    </PageHeader>
 
     <MCard variant="outlined" class="mb-6 p-4">
       <div class="flex items-start gap-3">
@@ -194,13 +197,7 @@ const mapSlots: SlotDef[] = [
     <ComponentDemo
       title="A map"
       description="A style URL, a center and a zoom. The zoom buttons, scale and attribution are on by default, in the theme's colors."
-      :code="`<MMap
-  map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot;
-  :center=&quot;[-64.1888, -31.4201]&quot;
-  :zoom=&quot;12&quot;
-  fullscreen
-  class=&quot;h-80 rounded-xl&quot;
-/>`"
+      :code="`<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;12&quot; fullscreen class=&quot;h-80 w-full rounded-xl&quot; />`"
       :script="`import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap } from '@m3ui-vue/m3ui-vue/map'`"
     >
@@ -210,20 +207,27 @@ import { MMap } from '@m3ui-vue/m3ui-vue/map'`"
     <ComponentDemo
       title="The view"
       description="Center, zoom, rotation and tilt as v-models (they update when a move ends), remembered between visits with persist, plus the geolocate and fullscreen controls. Rotate or tilt with the right mouse button, Ctrl + drag or two fingers."
-      :code="`<MMap
-  map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot;
-  v-model:center=&quot;center&quot;
-  v-model:zoom=&quot;zoom&quot;
-  v-model:bearing=&quot;bearing&quot;
-  v-model:pitch=&quot;pitch&quot;
-  persist=&quot;my-map&quot;
-  geolocate
-  fullscreen
-  class=&quot;h-96 rounded-xl&quot;
-/>
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMap
+    v-model:center=&quot;center&quot;
+    v-model:zoom=&quot;zoom&quot;
+    v-model:bearing=&quot;bearing&quot;
+    v-model:pitch=&quot;pitch&quot;
+    map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot;
+    persist=&quot;m3-docs-map-view&quot;
+    geolocate
+    fullscreen
+    class=&quot;h-96 w-full rounded-xl&quot;
+  />
+  <p class=&quot;font-mono text-body-medium text-on-surface-variant&quot;>
+    {{ center[1].toFixed(4) }}, {{ center[0].toFixed(4) }} · zoom {{ zoom.toFixed(1) }} · {{ Math.round(bearing) }}° · tilt {{ Math.round(pitch) }}°
+  </p>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { ref } from 'vue'
+import { MMap } from '@m3ui-vue/m3ui-vue/map'
 
-<p>{{ center[1].toFixed(4) }}, {{ center[0].toFixed(4) }} · zoom {{ zoom.toFixed(1) }} · {{ bearing }}° · tilt {{ pitch }}°</p>`"
-      :script="`const center = ref([-64.1888, -31.4201])
+const center = ref<[number, number]>([-64.1888, -31.4201])
 const zoom = ref(13)
 const bearing = ref(0)
 const pitch = ref(0)`"
@@ -249,18 +253,64 @@ const pitch = ref(0)`"
     <ComponentDemo
       title="Switching styles"
       description="The pink area is added at runtime with plain MapLibre calls (addSource / addLayer through useMap()). Switch the style: keepLayers carries it into the new one. Turn keepLayers off and it's gone after a switch, as with MapLibre alone."
-      :code="`<MMap :map-style=&quot;\`https://tiles.openfreemap.org/styles/\${styleName}\`&quot; :keep-layers=&quot;keepLayers&quot;>
-  <MyArea />
-</MMap>`"
-      :script="`// MyArea.vue, inside <MMap>
-import { useMap } from '@m3ui-vue/m3ui-vue/map'
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-6&quot;>
+    <MSegmentedButton v-model=&quot;styleName&quot; :options=&quot;styleOptions&quot; />
+    <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+      <MSwitch v-model=&quot;keepLayers&quot; />
+      keepLayers
+    </label>
+  </div>
+  <MMap
+    :map-style=&quot;\`https://tiles.openfreemap.org/styles/\${styleName}\`&quot;
+    :keep-layers=&quot;keepLayers&quot;
+    :center=&quot;[-64.1888, -31.4201]&quot;
+    :zoom=&quot;12.5&quot;
+    class=&quot;h-80 w-full rounded-xl&quot;
+  >
+    <MyArea />
+  </MMap>
+</div>`"
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { ref } from 'vue'
+import { MSegmentedButton, MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MMap } from '@m3ui-vue/m3ui-vue/map'
+import MyArea from './MyArea.vue'
 
-const { onReady } = useMap()
-onReady((map) => {
-  // Only when missing: after a style switch it's already there
-  if (!map.getSource('my-area')) map.addSource('my-area', { type: 'geojson', data: area })
-  if (!map.getLayer('my-area-fill')) map.addLayer({ id: 'my-area-fill', type: 'fill', source: 'my-area', paint: { 'fill-color': '#e91e63', 'fill-opacity': 0.25 } })
-})`"
+const styleName = ref<'liberty' | 'positron' | 'dark'>('liberty')
+const styleOptions = (['liberty', 'positron', 'dark'] as const).map((v) => ({ value: v, label: v }))
+const keepLayers = ref(true)
+
+// ---- MyArea.vue ----
+// <script setup lang=&quot;ts&quot;>
+// // A source and two layers added at runtime with plain MapLibre calls through useMap(): MMap's keepLayers carries
+// // them into the next style when mapStyle changes. Added only when missing, so a carried copy is left alone.
+// import { useMap } from '@m3ui-vue/m3ui-vue/map'
+// const CORDOBA: [number, number] = [-64.1888, -31.4201]
+//
+// const { onReady } = useMap()
+//
+// const [lng, lat] = CORDOBA
+// const d = 0.012
+// const area = {
+//   type: 'Feature' as const,
+//   properties: {},
+//   geometry: {
+//     type: 'Polygon' as const,
+//     coordinates: [[[lng - d, lat - d], [lng + d, lat - d * 0.6], [lng + d * 1.2, lat + d], [lng - d * 0.8, lat + d * 1.1], [lng - d, lat - d]]],
+//   },
+// }
+//
+// onReady((map) => {
+//   if (!map.getSource('my-area')) map.addSource('my-area', { type: 'geojson', data: area })
+//   if (!map.getLayer('my-area-fill')) map.addLayer({ id: 'my-area-fill', type: 'fill', source: 'my-area', paint: { 'fill-color': '#e91e63', 'fill-opacity': 0.25 } })
+//   if (!map.getLayer('my-area-line')) map.addLayer({ id: 'my-area-line', type: 'line', source: 'my-area', paint: { 'line-color': '#e91e63', 'line-width': 3 } })
+// })
+// <\/script>
+//
+// <template>
+//   <span class=&quot;hidden&quot; />
+// </template>`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="flex flex-wrap items-center gap-6">

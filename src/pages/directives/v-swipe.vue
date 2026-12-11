@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Photo viewer: left / right change the photo, the photo follows the finger meanwhile
 const photos = [
@@ -61,36 +62,60 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-swipe</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Run a function when an element is swiped left, right, up or down: a long enough drag, or a quick flick of
-      any length. Swipes along an axis you don't listen to stay the page's scroll, and the click a swipe ends in
-      doesn't fire.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-swipe</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Run a function when an element is swiped left, right, up or down: a long enough drag, or a quick flick of
+        any length. Swipes along an axis you don't listen to stay the page's scroll, and the click a swipe ends in
+        doesn't fire.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Left and right"
       description="Swipe the photo on a phone (or drag it with the mouse: mouse is on here). It follows the finger with onMove and goes back with onEnd; the page still scrolls vertically over it."
-      :code="`<div
-  v-swipe=&quot;{
-    left: () => go(1),
-    right: () => go(-1),
-    onMove: (dx) => { offset = dx; dragging = true },
-    onEnd: () => { offset = 0; dragging = false },
-    mouse: true,
-  }&quot;
-  :style=&quot;{ transform: \`translateX(\${offset}px)\` }&quot;
-  :class=&quot;dragging ? '' : 'transition-transform duration-300'&quot;
->…</div>`"
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col items-center gap-3&quot;>
+  <div class=&quot;w-full overflow-hidden rounded-3xl&quot;>
+    <div
+      v-swipe=&quot;{
+        left: () => go(1),
+        right: () => go(-1),
+        onMove: (dx: number) => { offset = dx; dragging = true },
+        onEnd: () => { offset = 0; dragging = false },
+        mouse: true,
+      }&quot;
+      class=&quot;flex aspect-[4/3] cursor-grab select-none flex-col items-center justify-center gap-2 bg-tertiary-container text-on-tertiary-container&quot;
+      :class=&quot;dragging ? '' : 'transition-transform duration-300'&quot;
+      :style=&quot;{ transform: \`translateX(\${offset}px)\` }&quot;
+    >
+      <MIcon :name=&quot;photos[index]!.icon&quot; :size=&quot;64&quot; />
+      <span class=&quot;text-title-medium&quot;>{{ photos[index]!.label }}</span>
+    </div>
+  </div>
+  <div class=&quot;flex items-center gap-2&quot;>
+    <MButton variant=&quot;text&quot; icon=&quot;chevron_left&quot; @click=&quot;go(-1)&quot;>Previous</MButton>
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ index + 1 }} / {{ photos.length }}</span>
+    <MButton variant=&quot;text&quot; icon=&quot;chevron_right&quot; icon-pos=&quot;trailing&quot; @click=&quot;go(1)&quot;>Next</MButton>
+  </div>
+</div>`"
       :script="`// With createM3UI() installed, v-swipe is already registered.
 // Without the plugin, import it: a vSwipe variable becomes v-swipe in the template.
 import { ref } from 'vue'
-import { vSwipe } from '@m3ui-vue/m3ui-vue'
+import { MButton, MIcon, vSwipe } from '@m3ui-vue/m3ui-vue'
 
+// left / right change the photo, the photo follows the finger meanwhile
+const photos = [
+  { icon: 'landscape', label: 'Mountains' },
+  { icon: 'beach_access', label: 'Beach' },
+  { icon: 'forest', label: 'Forest' },
+  { icon: 'location_city', label: 'City' },
+]
 const index = ref(0)
 const offset = ref(0)
 const dragging = ref(false)
-const go = (step: number) => { index.value = (index.value + step + photos.length) % photos.length }`"
+function go(step: number) {
+  index.value = (index.value + step + photos.length) % photos.length
+}`"
     >
       <div class="flex w-full max-w-sm flex-col items-center gap-3">
         <div class="w-full overflow-hidden rounded-3xl">
@@ -121,7 +146,28 @@ const go = (step: number) => { index.value = (index.value + step + photos.length
     <ComponentDemo
       title="Any direction"
       description="One handler for all four: info.direction says which way. Listening on both axes means the page doesn't scroll from this pad (touch-action: none)."
-      :code="`<div v-swipe=&quot;(info) => (last = info)&quot;>Swipe me</div>`"
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-3 sm:flex-row sm:items-stretch&quot;>
+  <div
+    v-swipe=&quot;{ handler: (info: SwipeInfo) => (last = info), mouse: true }&quot;
+    class=&quot;flex h-48 w-full max-w-xs cursor-grab select-none items-center justify-center rounded-3xl border-2 border-dashed border-outline-variant text-title-medium text-on-surface-variant&quot;
+  >
+    Swipe me
+  </div>
+  <div class=&quot;flex min-w-48 flex-col items-center justify-center gap-1 text-body-medium text-on-surface-variant&quot;>
+    <template v-if=&quot;last&quot;>
+      <MIcon :name=&quot;arrows[last.direction]&quot; :size=&quot;40&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-title-medium text-on-surface&quot;>{{ last.direction }}</span>
+      <span>{{ Math.round(Math.hypot(last.dx, last.dy)) }}px · {{ last.velocity.toFixed(2) }} px/ms</span>
+    </template>
+    <span v-else>No swipe yet</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, vSwipe } from '@m3ui-vue/m3ui-vue'
+import type { SwipeInfo } from '@m3ui-vue/m3ui-vue'
+
+const last = ref<SwipeInfo | null>(null)
+const arrows = { left: 'arrow_back', right: 'arrow_forward', up: 'arrow_upward', down: 'arrow_downward' } as const`"
     >
       <div class="flex w-full flex-col items-center gap-3 sm:flex-row sm:items-stretch">
         <div

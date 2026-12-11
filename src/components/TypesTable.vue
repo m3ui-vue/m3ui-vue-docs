@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ApiTable from './ApiTable.vue'
+
 export interface TypeFieldDef {
   name: string
   type: string
@@ -16,41 +18,19 @@ defineProps<{ types: TypeDef[] }>()
 </script>
 
 <template>
-  <div v-for="t in types" :key="t.name" class="mb-4 last:mb-0">
-    <p class="mb-2">
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">{{ t.name }}</code>
-      <span v-if="t.description" class="ms-2 text-body-small text-on-surface-variant">{{ t.description }}</span>
-    </p>
-    <div class="overflow-x-auto rounded-xl border border-outline-variant">
-      <table class="w-full text-body-medium">
-        <thead>
-          <tr class="border-b border-outline-variant bg-surface-container">
-            <th class="px-4 py-3 text-start text-label-large font-medium">Field</th>
-            <th class="px-4 py-3 text-start text-label-large font-medium">Type</th>
-            <th class="px-4 py-3 text-start text-label-large font-medium">Required</th>
-            <th class="px-4 py-3 text-start text-label-large font-medium">Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="field in t.fields"
-            :key="field.name"
-            class="border-b border-outline-variant last:border-b-0"
-          >
-            <td class="px-4 py-3">
-              <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">{{ field.name }}</code>
-            </td>
-            <td class="px-4 py-3 text-on-surface-variant">
-              <code class="text-body-small">{{ field.type }}</code>
-            </td>
-            <td class="px-4 py-3 text-on-surface-variant">
-              <span v-if="field.required" class="text-body-small">Yes</span>
-              <span v-else class="text-outline">—</span>
-            </td>
-            <td class="px-4 py-3 text-on-surface-variant">{{ field.description }}</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="flex flex-col gap-6">
+    <div v-for="t in types" :key="t.name">
+      <p class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1">
+        <code class="type-name rounded-lg bg-primary-container px-2.5 py-1 text-title-small font-medium text-on-primary-container">{{ t.name }}</code>
+        <span v-if="t.description" class="text-body-medium text-on-surface-variant">{{ t.description }}</span>
+      </p>
+      <ApiTable :rows="t.fields" />
     </div>
   </div>
 </template>
+
+<style scoped>
+.type-name {
+  font-family: var(--font-mono);
+}
+</style>

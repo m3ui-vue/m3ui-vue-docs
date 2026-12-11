@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Made-up tasks
 const PEOPLE = ['Ana', 'Bruno', 'Carla', 'Diego']
@@ -85,30 +86,65 @@ const helpers = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFilterBuilder</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A visual filter: conditions of field · operator · value, combined so all or any of them match, with groups for
-      mixes like "not done AND (Ana OR more than 5 points)". Each field's type picks its operators and its input (a
-      text field, a number, a date picker, a multi-select). The filter is plain JSON in a v-model;
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">filterRows()</code> applies it to any
-      table's rows, or send it to your server. It lays out by its own width: conditions wrap when it's narrow.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFilterBuilder</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A visual filter: conditions of field · operator · value, combined so all or any of them match, with groups for
+        mixes like "not done AND (Ana OR more than 5 points)". Each field's type picks its operators and its input (a
+        text field, a number, a date picker, a multi-select). The filter is plain JSON in a v-model;
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">filterRows()</code> applies it to any
+        table's rows, or send it to your server. It lays out by its own width: conditions wrap when it's narrow.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Over a table"
       description="40 made-up tasks in an MDataTable, filtered as you build. It starts with not done AND (assigned to Ana OR more than 5 points): change a condition, add one, or a group."
-      :code="`<MFilterBuilder v-model=&quot;filter&quot; :fields=&quot;fields&quot; />
-<MDataTable :columns=&quot;columns&quot; :rows=&quot;filterRows(tasks, filter, fields)&quot; :per-page=&quot;5&quot; :searchable=&quot;false&quot; />`"
-      :script="`import { MDataTable, MFilterBuilder, filterRows } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <MFilterBuilder v-model=&quot;filter&quot; :fields=&quot;fields&quot; />
+  <p class=&quot;text-label-large text-on-surface-variant&quot;>{{ rows.length }} of {{ tasks.length }} tasks</p>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot; :searchable=&quot;false&quot; />
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MFilterBuilder, MDataTable, type FilterGroup, createFilter, type FilterField, type DataTableColumn, filterRows } from '@m3ui-vue/m3ui-vue'
 
-const fields = [
+// Made-up tasks
+const PEOPLE = ['Ana', 'Bruno', 'Carla', 'Diego']
+const AREAS = ['Web', 'Mobile', 'API', 'Docs']
+const tasks = Array.from({ length: 40 }, (_, i) => ({
+  id: i + 1,
+  title: ['Fix', 'Write', 'Review', 'Design', 'Test'][i % 5] + ' ' + ['login', 'invoices', 'search', 'onboarding', 'reports', 'settings', 'export', 'billing'][i % 8],
+  assignee: PEOPLE[(i * 3) % 4]!,
+  area: AREAS[(i * 7) % 4]!,
+  estimate: [1, 2, 3, 5, 8, 13][(i * 5) % 6]!,
+  due: \`2026-\${String(11 + Math.floor(i / 20)).padStart(2, '0')}-\${String(((i * 7) % 28) + 1).padStart(2, '0')}\`,
+  done: i % 3 === 0,
+}))
+const fields: FilterField[] = [
   { key: 'title', label: 'Title' },
-  { key: 'assignee', label: 'Assignee', type: 'select', options: [{ label: 'Ana', value: 'Ana' }, /* … */] },
+  { key: 'assignee', label: 'Assignee', type: 'select', options: PEOPLE.map((p) => ({ label: p, value: p })) },
+  { key: 'area', label: 'Area', type: 'select', options: AREAS.map((a) => ({ label: a, value: a })) },
   { key: 'estimate', label: 'Estimate (points)', type: 'number' },
   { key: 'due', label: 'Due', type: 'date' },
   { key: 'done', label: 'Done', type: 'boolean' },
 ]
-const filter = ref(null)`"
+const columns: DataTableColumn[] = [
+  { key: 'title', label: 'Title', sortable: true },
+  { key: 'assignee', label: 'Assignee', sortable: true },
+  { key: 'area', label: 'Area', sortable: true },
+  { key: 'estimate', label: 'Points', sortable: true, align: 'right' },
+  { key: 'due', label: 'Due', sortable: true },
+  { key: 'done', label: 'Done' },
+]
+const rowsFor = (filter: FilterGroup | null) => filterRows(tasks, filter, fields).map((t) => ({ ...t, done: t.done ? 'Yes' : 'No' }))
+const filter = ref<FilterGroup | null>({
+  ...createFilter([{ field: 'done', operator: 'isFalse' }]),
+  rules: [
+    ...createFilter([{ field: 'done', operator: 'isFalse' }]).rules,
+    createFilter([{ field: 'assignee', operator: 'in', value: ['Ana'] }, { field: 'estimate', operator: 'gt', value: 5 }], 'or'),
+  ],
+})
+const rows = computed(() => rowsFor(filter.value))`"
     >
       <div class="flex w-full flex-col gap-4">
         <MFilterBuilder v-model="filter" :fields="fields" />
@@ -120,25 +156,67 @@ const filter = ref(null)`"
     <ComponentDemo
       title="In a dialog, with a count"
       description="A Filters button that says how many conditions are on, opening the builder in an MDialog. Edits go into a copy, applied on Apply, so cancelling leaves the table alone."
-      :code="`<MButton variant=&quot;tonal&quot; icon=&quot;filter_list&quot; @click=&quot;openFilters&quot;>Filters{{ count ? \` (\${count})\` : '' }}</MButton>
-<MDataTable :columns=&quot;columns&quot; :rows=&quot;filterRows(tasks, applied, fields)&quot; />
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;flex items-center gap-3&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;filter_list&quot; @click=&quot;openFilters&quot;>Filters{{ count ? \` (\${count})\` : '' }}</MButton>
+    <span class=&quot;text-label-large text-on-surface-variant&quot;>{{ dialogRows.length }} of {{ tasks.length }} tasks</span>
+  </div>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;dialogRows&quot; :per-page=&quot;5&quot; :searchable=&quot;false&quot; />
+  <MDialog v-model=&quot;dialogOpen&quot; title=&quot;Filters&quot; max-width=&quot;720px&quot;>
+    <MFilterBuilder v-model=&quot;draft&quot; :fields=&quot;fields&quot; />
+    <template #actions>
+      <MButton variant=&quot;text&quot; @click=&quot;draft = null&quot;>Clear</MButton>
+      <MButton variant=&quot;text&quot; @click=&quot;dialogOpen = false&quot;>Cancel</MButton>
+      <MButton @click=&quot;apply&quot;>Apply</MButton>
+    </template>
+  </MDialog>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MButton, MDataTable, MDialog, MFilterBuilder, countRules, type DataTableColumn, type FilterGroup, type FilterField, filterRows, createFilter } from '@m3ui-vue/m3ui-vue'
 
-<MDialog v-model=&quot;dialogOpen&quot; title=&quot;Filters&quot; max-width=&quot;720px&quot;>
-  <MFilterBuilder v-model=&quot;draft&quot; :fields=&quot;fields&quot; />
-  <template #actions>
-    <MButton variant=&quot;text&quot; @click=&quot;draft = null&quot;>Clear</MButton>
-    <MButton variant=&quot;text&quot; @click=&quot;dialogOpen = false&quot;>Cancel</MButton>
-    <MButton @click=&quot;apply&quot;>Apply</MButton>
-  </template>
-</MDialog>`"
-      :script="`import { countRules, filterRows } from '@m3ui-vue/m3ui-vue'
-
-const applied = ref(null)
-const draft = ref(null)
+// Made-up tasks
+const PEOPLE = ['Ana', 'Bruno', 'Carla', 'Diego']
+const AREAS = ['Web', 'Mobile', 'API', 'Docs']
+const tasks = Array.from({ length: 40 }, (_, i) => ({
+  id: i + 1,
+  title: ['Fix', 'Write', 'Review', 'Design', 'Test'][i % 5] + ' ' + ['login', 'invoices', 'search', 'onboarding', 'reports', 'settings', 'export', 'billing'][i % 8],
+  assignee: PEOPLE[(i * 3) % 4]!,
+  area: AREAS[(i * 7) % 4]!,
+  estimate: [1, 2, 3, 5, 8, 13][(i * 5) % 6]!,
+  due: \`2026-\${String(11 + Math.floor(i / 20)).padStart(2, '0')}-\${String(((i * 7) % 28) + 1).padStart(2, '0')}\`,
+  done: i % 3 === 0,
+}))
+const fields: FilterField[] = [
+  { key: 'title', label: 'Title' },
+  { key: 'assignee', label: 'Assignee', type: 'select', options: PEOPLE.map((p) => ({ label: p, value: p })) },
+  { key: 'area', label: 'Area', type: 'select', options: AREAS.map((a) => ({ label: a, value: a })) },
+  { key: 'estimate', label: 'Estimate (points)', type: 'number' },
+  { key: 'due', label: 'Due', type: 'date' },
+  { key: 'done', label: 'Done', type: 'boolean' },
+]
+const columns: DataTableColumn[] = [
+  { key: 'title', label: 'Title', sortable: true },
+  { key: 'assignee', label: 'Assignee', sortable: true },
+  { key: 'area', label: 'Area', sortable: true },
+  { key: 'estimate', label: 'Points', sortable: true, align: 'right' },
+  { key: 'due', label: 'Due', sortable: true },
+  { key: 'done', label: 'Done' },
+]
+const rowsFor = (filter: FilterGroup | null) => filterRows(tasks, filter, fields).map((t) => ({ ...t, done: t.done ? 'Yes' : 'No' }))
+const filter = ref<FilterGroup | null>({
+  ...createFilter([{ field: 'done', operator: 'isFalse' }]),
+  rules: [
+    ...createFilter([{ field: 'done', operator: 'isFalse' }]).rules,
+    createFilter([{ field: 'assignee', operator: 'in', value: ['Ana'] }, { field: 'estimate', operator: 'gt', value: 5 }], 'or'),
+  ],
+})
+const applied = ref<FilterGroup | null>(null)
+const draft = ref<FilterGroup | null>(null)
+const dialogOpen = ref(false)
 const count = computed(() => countRules(applied.value))
-
+const dialogRows = computed(() => rowsFor(applied.value))
 function openFilters() {
-  draft.value = structuredClone(toRaw(applied.value))
+  draft.value = applied.value ? JSON.parse(JSON.stringify(applied.value)) : null
   dialogOpen.value = true
 }
 function apply() {

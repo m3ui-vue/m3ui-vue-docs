@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { fire } = useConfetti()
 
@@ -59,24 +60,22 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useConfetti</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A burst of confetti made of Material 3's expressive shapes, in your theme's colors, for the end of a flow: an
-      order placed, a goal met, a list done. It draws on one canvas over the page that ignores clicks and screen
-      readers and goes away when the last piece lands, and it does nothing when the system asks for reduced motion.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useConfetti</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A burst of confetti made of Material 3's expressive shapes, in your theme's colors, for the end of a flow: an
+        order placed, a goal met, a list done. It draws on one canvas over the page that ignores clicks and screen
+        readers and goes away when the last piece lands, and it does nothing when the system asks for reduced motion.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="From a Click"
       description="Pass the click event and the pieces fly from the pointer, in the theme's colors."
-      :code="`<script setup>
-import { useConfetti } from '@m3ui-vue/m3ui-vue'
-const { fire } = useConfetti()
-</script>
+      :code="`<MButton size=&quot;md&quot; icon=&quot;celebration&quot; @click=&quot;fire($event)&quot;>Celebrate</MButton>`"
+      :script="`import { MButton, useConfetti } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton icon=&quot;celebration&quot; @click=&quot;fire($event)&quot;>Celebrate</MButton>
-</template>`"
+const { fire } = useConfetti()`"
     >
       <MButton size="md" icon="celebration" @click="fire($event)">Celebrate</MButton>
     </ComponentDemo>
@@ -84,16 +83,29 @@ const { fire } = useConfetti()
     <ComponentDemo
       title="When Something Is Done"
       description="Tick the last task: the burst comes from the card's center."
-      :code="`<template>
-  <MCard ref=&quot;card&quot;>…</MCard>
-</template>
+      :code="`<MCard ref=&quot;card&quot; variant=&quot;outlined&quot; class=&quot;w-full max-w-sm p-4&quot;>
+  <p class=&quot;mb-2 text-title-medium&quot;>Today</p>
+  <label v-for=&quot;(task, i) in tasks&quot; :key=&quot;task.label&quot; class=&quot;flex cursor-pointer items-center gap-3 py-1&quot;>
+    <MCheckbox :model-value=&quot;task.done&quot; @update:model-value=&quot;(v: boolean) => toggle(i, v)&quot; />
+    <span class=&quot;text-body-large&quot; :class=&quot;task.done && 'text-on-surface-variant line-through'&quot;>{{ task.label }}</span>
+  </label>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MCheckbox, useConfetti } from '@m3ui-vue/m3ui-vue'
 
-<script setup>
-function toggle(i, value) {
-  tasks.value[i].done = value
-  if (tasks.value.every((t) => t.done)) fire(card.value.$el, { count: 120 })
-}
-</script>`"
+const { fire } = useConfetti()
+
+// Finishing the checklist celebrates from the card's center
+const tasks = ref([
+  { label: 'Water the plants', done: true },
+  { label: 'Reply to Ana', done: true },
+  { label: 'Book the dentist', done: false },
+])
+const card = ref<InstanceType<typeof MCard>>()
+function toggle(i: number, value: boolean) {
+  tasks.value[i]!.done = value
+  if (tasks.value.every((t) => t.done)) fire(card.value?.$el as Element, { count: 120 })
+}`"
     >
       <MCard ref="card" variant="outlined" class="w-full max-w-sm p-4">
         <p class="mb-2 text-title-medium">Today</p>
@@ -107,11 +119,14 @@ function toggle(i, value) {
     <ComponentDemo
       title="In a Scheme's Colors"
       description="The colors are read where the burst starts: inside an MScheme, they're its scheme's."
-      :code="`<template>
-  <MScheme seed=&quot;#c8432b&quot; variant=&quot;content&quot;>
-    <MButton @click=&quot;fire($event)&quot;>Order placed</MButton>
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MScheme v-for=&quot;seed in ['#c8432b', '#e5b92c', '#3b8a5a', '#3b4ca0']&quot; :key=&quot;seed&quot; :seed=&quot;seed&quot; variant=&quot;content&quot;>
+    <MButton icon=&quot;check&quot; @click=&quot;fire($event)&quot;>Order placed</MButton>
   </MScheme>
-</template>`"
+</div>`"
+      :script="`import { MButton, MScheme, useConfetti } from '@m3ui-vue/m3ui-vue'
+
+const { fire } = useConfetti()`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MScheme v-for="seed in ['#c8432b', '#e5b92c', '#3b8a5a', '#3b4ca0']" :key="seed" :seed="seed" variant="content">
@@ -123,10 +138,16 @@ function toggle(i, value) {
     <ComponentDemo
       title="Shapes and Rain"
       description="Pick the shapes, or let it rain from the top of the screen."
-      :code="`<template>
-  <MButton @click=&quot;fire($event, { shapes: ['Heart'], colors: ['#e91e63', '#ff80ab'] })&quot;>Love it</MButton>
-  <MButton @click=&quot;fire({ from: 'top' })&quot;>Let it rain</MButton>
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;fire($event, { shapes: ['Heart'], colors: ['#e91e63', '#ff80ab', '#f8bbd0'], count: 50 })&quot;>
+    <MIcon name=&quot;favorite&quot; filled :size=&quot;18&quot; /> Love it
+  </MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;fire($event, { shapes: ['Sunny', 'SoftBurst'], spread: 120, velocity: 700 })&quot;>Sunny burst</MButton>
+  <MButton icon=&quot;water_drop&quot; @click=&quot;fire({ from: 'top' })&quot;>Let it rain</MButton>
+</div>`"
+      :script="`import { MButton, MIcon, useConfetti } from '@m3ui-vue/m3ui-vue'
+
+const { fire } = useConfetti()`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MButton variant="tonal" @click="fire($event, { shapes: ['Heart'], colors: ['#e91e63', '#ff80ab', '#f8bbd0'], count: 50 })">
@@ -140,17 +161,27 @@ function toggle(i, value) {
     <ComponentDemo
       title="A Rain That Lasts"
       description="With duration it keeps raining for that long, count being pieces per second; the last ones finish falling after it ends. Infinity rains until you call the function fire() returns. From a point, it's a fountain."
-      :code="`<script setup>
-const { fire } = useConfetti()
-let stop = null
-</script>
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;timer&quot; @click=&quot;fire({ from: 'top', duration: 5000 })&quot;>Rain for 5 seconds</MButton>
+  <MButton :icon=&quot;stopRain ? 'stop' : 'water_drop'&quot; @click=&quot;toggleRain&quot;>{{ stopRain ? 'Stop the rain' : 'Rain until stopped' }}</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;celebration&quot; @click=&quot;fire($event, { duration: 2000, count: 40, velocity: 800, spread: 30 })&quot;>Fountain</MButton>
+</div>`"
+      :script="`import { onBeforeUnmount, shallowRef } from 'vue'
+import { MButton, useConfetti } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;fire({ from: 'top', duration: 5000 })&quot;>Rain for 5 seconds</MButton>
-  <MButton @click=&quot;stop = fire({ from: 'top', count: 60, duration: Infinity })&quot;>Start</MButton>
-  <MButton @click=&quot;stop?.()&quot;>Stop</MButton>
-  <MButton @click=&quot;fire($event, { duration: 2000, count: 40, velocity: 800, spread: 30 })&quot;>Fountain</MButton>
-</template>`"
+const { fire } = useConfetti()
+
+// fire() returns a function that stops a rain that lasts
+const stopRain = shallowRef<(() => void) | null>(null)
+function toggleRain() {
+  if (stopRain.value) {
+    stopRain.value()
+    stopRain.value = null
+  } else {
+    stopRain.value = fire({ from: 'top', count: 60, duration: Infinity })
+  }
+}
+onBeforeUnmount(() => stopRain.value?.())`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MButton variant="tonal" icon="timer" @click="fire({ from: 'top', duration: 5000 })">Rain for 5 seconds</MButton>

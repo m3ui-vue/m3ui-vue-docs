@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref('#6750a4')
 const colorVal = ref('#6750a4')
@@ -41,20 +42,33 @@ const colorPickerProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MColorPicker</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An outlined field that opens a color picker in a dropdown: saturation/brightness area, hue slider, eyedropper,
-      HEX/RGB/HSL fields, recent colors and preset swatches. The value updates live while picking; the preview shows
-      the color the panel opened with next to the new one (click it to go back). Arrow keys move the area and the
-      sliders (Shift for steps of 10).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MColorPicker</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An outlined field that opens a color picker in a dropdown: saturation/brightness area, hue slider, eyedropper,
+        HEX/RGB/HSL fields, recent colors and preset swatches. The value updates live while picking; the preview shows
+        the color the panel opened with next to the new one (click it to go back). Arrow keys move the area and the
+        sliders (Shift for steps of 10).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Color Picker"
       description="Drag the area or the hue slider, type a value in HEX, RGB or HSL, or pick a swatch. Colors you pick show up under Recent."
-      :code="`<template>
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
   <MColorPicker v-model=&quot;color&quot; label=&quot;Brand color&quot; />
-</template>`"
+  <div class=&quot;flex items-center gap-3&quot;>
+    <span
+      class=&quot;h-10 w-10 rounded-full border border-outline-variant&quot;
+      :style=&quot;{ backgroundColor: color }&quot;
+    />
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ color }}</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const color = ref('#6750a4')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MColorPicker v-model="colorVal" label="Brand color" />
@@ -71,9 +85,16 @@ const colorPickerProps: PropDef[] = [
     <ComponentDemo
       title="Variants & Label Position"
       description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
-      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; variant=&quot;filled&quot; />
-<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; variant=&quot;filled&quot; tonal />
-<MColorPicker v-model=&quot;color&quot; label=&quot;Color&quot; label-position=&quot;above&quot; />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const color = ref('#6750a4')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MColorPicker v-model="colorVal" label="Filled" variant="filled" />
@@ -86,7 +107,13 @@ const colorPickerProps: PropDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
-      :code="`<MColorPicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MColorPicker v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref('#6750a4')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MColorPicker v-model="tonalSel" label="Label" tonal />
@@ -96,11 +123,11 @@ const colorPickerProps: PropDef[] = [
     <ComponentDemo
       title="Custom presets"
       description="Override the default 21 swatches with your own brand palette."
-      :code="`<MColorPicker
-  v-model=&quot;color&quot;
-  label=&quot;Accent&quot;
-  :presets=&quot;['#1976d2', '#388e3c', '#f57c00', '#d32f2f', '#7b1fa2']&quot;
-/>`"
+      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Accent&quot; :presets=&quot;['#1976d2', '#388e3c', '#f57c00', '#d32f2f', '#7b1fa2']&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const color = ref('#1976d2')`"
     >
       <MColorPicker v-model="colorCustomPresets" label="Accent" :presets="['#1976d2', '#388e3c', '#f57c00', '#d32f2f', '#7b1fa2']" />
     </ComponentDemo>
@@ -108,8 +135,15 @@ const colorPickerProps: PropDef[] = [
     <ComponentDemo
       title="Opacity"
       description="alpha adds an opacity slider and an A field; the value becomes #rrggbbaa when the color isn't fully opaque. In the panel and in the dialog of mode=&quot;modal&quot;."
-      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Overlay&quot; alpha />
-<MColorPicker v-model=&quot;color&quot; label=&quot;Scrim&quot; mode=&quot;modal&quot; alpha />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MColorPicker v-model=&quot;colorAlpha&quot; label=&quot;Overlay&quot; alpha />
+  <MColorPicker v-model=&quot;colorAlphaModal&quot; label=&quot;Scrim (dialog)&quot; mode=&quot;modal&quot; alpha />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const colorAlpha = ref('#6750a4cc')
+const colorAlphaModal = ref('#00000066')`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MColorPicker v-model="colorAlpha" label="Overlay" alpha />
@@ -120,7 +154,13 @@ const colorPickerProps: PropDef[] = [
     <ComponentDemo
       title="Modal mode"
       description="With mode=&quot;modal&quot; the field opens the same picker as a dialog instead of the panel under it, titled by the label (or dialog-title); the color only changes on Confirm, instead of live as in the panel. Handy on small screens."
-      :code="`<MColorPicker v-model=&quot;color&quot; label=&quot;Accent&quot; mode=&quot;modal&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Accent&quot; mode=&quot;modal&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const color = ref('#6750a4')`"
     >
       <div class="w-full sm:w-80">
         <MColorPicker v-model="colorVal" label="Accent" mode="modal" />

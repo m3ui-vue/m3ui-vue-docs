@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { launch } = useFireworks()
 
@@ -45,26 +46,24 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useFireworks</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Rockets that rise from the bottom of the screen and burst: the classic way, sparks thrown out from the center
-      in every direction trailing streaks, falling as they fade, or laid out along Material 3's expressive shapes:
-      rings, hearts, flowers, stars. In your theme's colors, for the big moments: a milestone, a launch, a new
-      year. It shares useConfetti's canvas over the page, which ignores clicks and screen readers and goes away when the
-      last spark fades, and it does nothing when the system asks for reduced motion.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useFireworks</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Rockets that rise from the bottom of the screen and burst: the classic way, sparks thrown out from the center
+        in every direction trailing streaks, falling as they fade, or laid out along Material 3's expressive shapes:
+        rings, hearts, flowers, stars. In your theme's colors, for the big moments: a milestone, a launch, a new
+        year. It shares useConfetti's canvas over the page, which ignores clicks and screen readers and goes away when the
+        last spark fades, and it does nothing when the system asks for reduced motion.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="A handful of rockets, launched one after another: mostly classic bursts, with a shape now and then."
-      :code="`<script setup>
-import { useFireworks } from '@m3ui-vue/m3ui-vue'
-const { launch } = useFireworks()
-</script>
+      :code="`<MButton size=&quot;md&quot; icon=&quot;celebration&quot; @click=&quot;launch()&quot;>Celebrate</MButton>`"
+      :script="`import { MButton, useFireworks } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton icon=&quot;celebration&quot; @click=&quot;launch()&quot;>Celebrate</MButton>
-</template>`"
+const { launch } = useFireworks()`"
     >
       <MButton size="md" icon="celebration" @click="launch()">Celebrate</MButton>
     </ComponentDemo>
@@ -72,15 +71,15 @@ const { launch } = useFireworks()
     <ComponentDemo
       title="How Many"
       description="count sets how many rockets go up, launched one after another."
-      :code="`<script setup>
-const { launch } = useFireworks()
-const amount = ref(6)
-</script>
+      :code="`<div class=&quot;flex w-full max-w-md flex-col items-center gap-4&quot;>
+  <MSlider v-model=&quot;amount&quot; :min=&quot;1&quot; :max=&quot;30&quot; label=&quot;Rockets&quot; show-value class=&quot;w-full&quot; />
+  <MButton icon=&quot;rocket_launch&quot; @click=&quot;launch({ count: amount })&quot;>Launch {{ amount }}</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSlider, useFireworks } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MSlider v-model=&quot;amount&quot; :min=&quot;1&quot; :max=&quot;30&quot; label=&quot;Rockets&quot; show-value />
-  <MButton @click=&quot;launch({ count: amount })&quot;>Launch</MButton>
-</template>`"
+const { launch } = useFireworks()
+const amount = ref(6)`"
     >
       <div class="flex w-full max-w-md flex-col items-center gap-4">
         <MSlider v-model="amount" :min="1" :max="30" label="Rockets" show-value class="w-full" />
@@ -91,10 +90,17 @@ const amount = ref(6)
     <ComponentDemo
       title="Shapes and Colors"
       description="Pick how the bursts look, classic or a shape, and their colors."
-      :code="`<MButton @click=&quot;launch({ shapes: ['classic'] })&quot;>Classic</MButton>
-<MButton @click=&quot;launch({ shapes: ['Heart'], colors: ['#e91e63', '#ff80ab'] })&quot;>Hearts</MButton>
-<MButton @click=&quot;launch({ shapes: ['Circle'], count: 8 })&quot;>Classic rings</MButton>
-<MButton @click=&quot;launch({ shapes: ['Flower', 'Clover4Leaf'], size: 140 })&quot;>Flowers</MButton>`"
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;flare&quot; @click=&quot;launch({ shapes: ['classic'] })&quot;>Classic</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;launch({ shapes: ['Heart'], colors: ['#e91e63', '#ff80ab', '#f06292'], count: 4 })&quot;>
+    <MIcon name=&quot;favorite&quot; filled :size=&quot;18&quot; /> Hearts
+  </MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;radio_button_unchecked&quot; @click=&quot;launch({ shapes: ['Circle'], count: 8 })&quot;>Classic rings</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;local_florist&quot; @click=&quot;launch({ shapes: ['Flower', 'Clover4Leaf'], size: 140 })&quot;>Flowers</MButton>
+</div>`"
+      :script="`import { MButton, MIcon, useFireworks } from '@m3ui-vue/m3ui-vue'
+
+const { launch } = useFireworks()`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MButton variant="tonal" icon="flare" @click="launch({ shapes: ['classic'] })">Classic</MButton>
@@ -109,16 +115,26 @@ const amount = ref(6)
     <ComponentDemo
       title="A Show That Lasts"
       description="With duration it keeps launching for that long, count being rockets per second. Infinity runs until you call the function launch() returns."
-      :code="`<script setup>
-const { launch } = useFireworks()
-let stop = null
-</script>
+      :code="`<div class=&quot;flex flex-wrap justify-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;timer&quot; @click=&quot;launch({ duration: 8000, count: 2 })&quot;>8 seconds</MButton>
+  <MButton :icon=&quot;stopShow ? 'stop' : 'play_arrow'&quot; @click=&quot;toggleShow&quot;>{{ stopShow ? 'Stop the show' : 'Until stopped' }}</MButton>
+</div>`"
+      :script="`import { onBeforeUnmount, shallowRef } from 'vue'
+import { MButton, useFireworks } from '@m3ui-vue/m3ui-vue'
 
-<template>
-  <MButton @click=&quot;launch({ duration: 8000, count: 2 })&quot;>8 seconds</MButton>
-  <MButton @click=&quot;stop = launch({ count: 2, duration: Infinity })&quot;>Start</MButton>
-  <MButton @click=&quot;stop?.()&quot;>Stop</MButton>
-</template>`"
+const { launch } = useFireworks()
+
+// launch() returns a function that stops a show that lasts
+const stopShow = shallowRef<(() => void) | null>(null)
+function toggleShow() {
+  if (stopShow.value) {
+    stopShow.value()
+    stopShow.value = null
+  } else {
+    stopShow.value = launch({ count: 2, duration: Infinity })
+  }
+}
+onBeforeUnmount(() => stopShow.value?.())`"
     >
       <div class="flex flex-wrap justify-center gap-3">
         <MButton variant="tonal" icon="timer" @click="launch({ duration: 8000, count: 2 })">8 seconds</MButton>

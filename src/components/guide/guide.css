@@ -1,0 +1,84 @@
+/*
+ * Shared prose styles for the guide pages (Getting started, Integrations, Styles). Every guide component imports
+ * this file; a page can also put `class="guide-prose"` on any wrapper of its own.
+ *
+ * Inside .guide-prose, plain <p>, <ul>/<ol>, <code>, <a>, <strong> and <kbd> get the guide look, so pages write bare
+ * markup (`<code>pnpm add</code>`, a RouterLink without classes). In @layer components, so a utility class on an
+ * element still wins. `.guide-stack` makes a flex column spaced by a 1rem gap (GuideStep's body uses both).
+ */
+@layer components {
+  .guide-prose {
+    overflow-wrap: break-word;
+  }
+  .guide-prose :where(p, li) {
+    font-size: var(--text-body-large);
+    line-height: var(--text-body-large--line-height);
+    color: var(--guide-prose-color, var(--color-on-surface-variant));
+    max-width: 72ch;
+  }
+  .guide-prose :where(p + p, p + ul, p + ol, ul + p, ol + p) {
+    margin-top: 0.75rem;
+  }
+  /* A column of blocks (prose, code, callouts) spaced by gap, not margins */
+  .guide-stack {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .guide-prose.guide-stack > :where(*) {
+    margin-top: 0;
+  }
+  .guide-prose :where(ul, ol) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-inline-start: 1.5rem;
+  }
+  .guide-prose :where(ul) {
+    list-style: disc;
+  }
+  .guide-prose :where(ol) {
+    list-style: decimal;
+  }
+  .guide-prose :where(li)::marker {
+    color: var(--guide-accent, var(--color-primary));
+    font-weight: 700;
+  }
+  .guide-prose :where(strong) {
+    color: var(--guide-strong-color, var(--color-on-surface));
+    font-weight: 600;
+  }
+  .guide-prose :where(code) {
+    border-radius: 0.5rem;
+    background: var(--guide-code-bg, var(--color-surface-container-high));
+    color: var(--guide-code-color, var(--color-primary));
+    padding: 0.1em 0.4em;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .guide-prose :where(a) {
+    color: var(--guide-link-color, var(--color-primary));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  .guide-prose :where(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .guide-prose :where(a:focus-visible) {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+  .guide-prose :where(kbd) {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-outline-variant);
+    padding: 0 0.35em;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.85em;
+  }
+}

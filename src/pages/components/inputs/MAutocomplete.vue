@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string | null>(null)
 const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
@@ -84,28 +85,34 @@ const autocompleteTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAutocomplete</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Like MSelect but with a text input for filtering. Type to search, arrow keys to navigate, Enter to select.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAutocomplete</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Like MSelect but with a text input for filtering. Type to search, arrow keys to navigate, Enter to select.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Searchable Select"
       description="Type to search, arrow keys to navigate, Enter to select."
-      :code="`<MAutocomplete
-  v-model=&quot;country&quot;
-  :options=&quot;countries&quot;
-  label=&quot;Country&quot;
-  leading-icon=&quot;public&quot;
-/>`"
-      :script="`const country = ref(null)
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MAutocomplete v-model=&quot;country&quot; :options=&quot;countries&quot; label=&quot;Country&quot; leading-icon=&quot;public&quot; />
+  <MAutocomplete v-model=&quot;country&quot; :options=&quot;countries&quot; label=&quot;Country (outlined)&quot; leading-icon=&quot;public&quot; variant=&quot;outlined&quot; :clearable=&quot;true&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const country = ref<unknown>(null)
 const countries = [
   { label: 'Argentina', value: 'ar' },
+  { label: 'Australia', value: 'au' },
   { label: 'Brazil', value: 'br' },
   { label: 'Canada', value: 'ca' },
   { label: 'France', value: 'fr' },
   { label: 'Germany', value: 'de' },
   { label: 'Japan', value: 'jp' },
+  { label: 'Mexico', value: 'mx' },
+  { label: 'United Kingdom', value: 'uk' },
   { label: 'United States', value: 'us' },
 ]`"
     >
@@ -118,8 +125,15 @@ const countries = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MAutocomplete v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MAutocomplete v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MAutocomplete v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; tonal />
+  <MAutocomplete v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<string | null>(null)
+const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MAutocomplete v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
@@ -130,7 +144,25 @@ const countries = [
     <ComponentDemo
       title="Required"
       description="Marks the field as required — adds a red asterisk after the label."
-      :code="`<MAutocomplete v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Country&quot; :required=&quot;true&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MAutocomplete v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Country&quot; leading-icon=&quot;public&quot; :required=&quot;true&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const options = [
+  { label: 'Argentina', value: 'ar' },
+  { label: 'Australia', value: 'au' },
+  { label: 'Brazil', value: 'br' },
+  { label: 'Canada', value: 'ca' },
+  { label: 'France', value: 'fr' },
+  { label: 'Germany', value: 'de' },
+  { label: 'Japan', value: 'jp' },
+  { label: 'Mexico', value: 'mx' },
+  { label: 'United Kingdom', value: 'uk' },
+  { label: 'United States', value: 'us' },
+]
+const val = ref<unknown>(null)`"
     >
       <div class="w-full sm:w-80">
         <MAutocomplete v-model="autoRequired" :options="autoOptions" label="Country" leading-icon="public" :required="true" />
@@ -140,7 +172,26 @@ const countries = [
     <ComponentDemo
       title="Modal mode"
       description="Opens the options in a dialog with search."
-      :code='`<MAutocomplete v-model="val" :options="options" label="Country" mode="modal" />`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MAutocomplete v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Filled&quot; mode=&quot;modal&quot; leading-icon=&quot;public&quot; />
+  <MAutocomplete v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Outlined&quot; mode=&quot;modal&quot; variant=&quot;outlined&quot; leading-icon=&quot;public&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<unknown>(null)
+const options = [
+  { label: 'Argentina', value: 'ar' },
+  { label: 'Australia', value: 'au' },
+  { label: 'Brazil', value: 'br' },
+  { label: 'Canada', value: 'ca' },
+  { label: 'France', value: 'fr' },
+  { label: 'Germany', value: 'de' },
+  { label: 'Japan', value: 'jp' },
+  { label: 'Mexico', value: 'mx' },
+  { label: 'United Kingdom', value: 'uk' },
+  { label: 'United States', value: 'us' },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MAutocomplete v-model="autoVal" :options="autoOptions" label="Modal Filled" mode="modal" leading-icon="public" />
@@ -151,13 +202,30 @@ const countries = [
     <ComponentDemo
       title="Debounce"
       description="Debounce the search filtering. Use @debounced to fetch options from an API after the user pauses typing."
-      :code='`<MAutocomplete
-  v-model=&quot;country&quot;
-  :options=&quot;options&quot;
-  label=&quot;Search country&quot;
-  :debounce=&quot;400&quot;
-  @debounced=&quot;fetchCountries&quot;
-/>`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MAutocomplete v-model=&quot;country&quot; :options=&quot;options&quot; label=&quot;Country (400ms)&quot; leading-icon=&quot;public&quot; :debounce=&quot;400&quot; @debounced=&quot;onAutoDebounced&quot; />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ autoDebounceLog || 'Type to search — filtering and @debounced fire after 400ms' }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const country = ref<unknown>(null)
+const options = [
+  { label: 'Argentina', value: 'ar' },
+  { label: 'Australia', value: 'au' },
+  { label: 'Brazil', value: 'br' },
+  { label: 'Canada', value: 'ca' },
+  { label: 'France', value: 'fr' },
+  { label: 'Germany', value: 'de' },
+  { label: 'Japan', value: 'jp' },
+  { label: 'Mexico', value: 'mx' },
+  { label: 'United Kingdom', value: 'uk' },
+  { label: 'United States', value: 'us' },
+]
+const autoDebounceLog = ref('')
+function onAutoDebounced(v: string) { autoDebounceLog.value = \`@debounced: &quot;\${v}&quot;\` }`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MAutocomplete v-model="autoVal" :options="autoOptions" label="Country (400ms)" leading-icon="public" :debounce="400" @debounced="onAutoDebounced" />
@@ -170,7 +238,17 @@ const countries = [
     <ComponentDemo
       title="Free text (allow-custom)"
       description="Compose's editable exposed dropdown menu: type anything and it's the value; the list only suggests what matches, and hides when nothing does. Pick a suggestion or keep your own text."
-      :code="`<MAutocomplete v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Fruit&quot; allow-custom />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MAutocomplete v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Fruit&quot; allow-custom />
+  <div class=&quot;flex items-center&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>v-model: {{ JSON.stringify(fruit) }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const options = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
+const fruit = ref<unknown>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MAutocomplete v-model="customFruit" :options="tonalOpts" label="Fruit" allow-custom />

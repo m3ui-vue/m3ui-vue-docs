@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/PageHeader.vue'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapControl, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
@@ -66,31 +67,67 @@ on('click', (e) => {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useMapLayers</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The layers of an MMap's style as its adapter describes them, with their visibility and opacity: for a layer panel
-      or a base map switcher of your own. It's the state MMapLayers and MMapBaseLayers use, shared, so everything stays
-      in sync. Available from the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useMapLayers</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The layers of an MMap's style as its adapter describes them, with their visibility and opacity: for a layer panel
+        or a base map switcher of your own. It's the state MMapLayers and MMapBaseLayers use, shared, so everything stays
+        in sync. Available from the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/map</code> entry point.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A layer panel of your own"
       description="Filter chips for the sample style's layers, an opacity slider and the base map as a segmented button, built from library components on useMapLayers. Hiding Districts also hides its outline: children follow their layer."
-      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;orvianAdapter()&quot; class=&quot;h-96 rounded-xl&quot;>
+      :code="`<MMap :map-style=&quot;style&quot; :adapter=&quot;adapter&quot; :center=&quot;[-64.19, -31.42]&quot; :zoom=&quot;12&quot; class=&quot;h-96 w-full rounded-xl&quot;>
   <MMapControl position=&quot;top-left&quot; :group=&quot;false&quot;>
-    <MyLayerPanel />
+    <LayerPanel />
   </MMapControl>
 </MMap>`"
-      :script="`// MyLayerPanel.vue
-import { computed } from 'vue'
-import { useMapLayers } from '@m3ui-vue/m3ui-vue/map'
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { MMap, MMapControl, orvianAdapter } from '@m3ui-vue/m3ui-vue/map'
+import LayerPanel from './LayerPanel.vue'
+// A style whose metadata follows the Orvian conventions (listed layers, base layers…)
+import { style } from './mapStyle'
 
-const { layers, isVisible, toggle, opacityOf, setOpacity, baseLayers, baseLayer, setBaseLayer } = useMapLayers()
-const listed = computed(() => layers.value.filter((l) => l.listed))
+const adapter = orvianAdapter()
 
-// <MChip v-for=&quot;layer in listed&quot; type=&quot;filter&quot; :selected=&quot;isVisible(layer.id)&quot; @click=&quot;toggle(layer.id)&quot;>{{ layer.title }}</MChip>
-// <MSlider :model-value=&quot;opacityOf('districts')&quot; :min=&quot;0&quot; :max=&quot;1&quot; :step=&quot;0.05&quot; @update:model-value=&quot;setOpacity('districts', $event)&quot; />
-// <MSegmentedButton :model-value=&quot;baseLayer ?? 'none'&quot; :options=&quot;…&quot; @update:model-value=&quot;setBaseLayer&quot; />`"
+// ---- LayerPanel.vue ----
+// <script setup lang=&quot;ts&quot;>
+// // A layer panel of your own on useMapLayers(): a chip per listed layer, an opacity slider for one, and the base map
+// // as a segmented button. Same state as MMapLayers and MMapBaseLayers, so they'd stay in sync.
+// import { computed } from 'vue'
+// import { MCard, MChip, MSegmentedButton, MSlider } from '@m3ui-vue/m3ui-vue'
+// import { useMapLayers } from '@m3ui-vue/m3ui-vue/map'
+//
+// const { layers, isVisible, toggle, opacityOf, setOpacity, baseLayers, baseLayer, setBaseLayer } = useMapLayers()
+//
+// const listed = computed(() => layers.value.filter((l) => l.listed))
+// const bases = computed(() => [...baseLayers.value.map((l) => ({ value: l.id, label: l.title })), { value: 'none', label: 'None' }])
+// const base = computed({
+//   get: () => baseLayer.value ?? 'none',
+//   set: (id: string | number) => setBaseLayer(id === 'none' ? null : String(id)),
+// })
+// <\/script>
+//
+// <template>
+//   <MCard variant=&quot;elevated&quot; class=&quot;flex w-72 max-w-[calc(100vw-5rem)] flex-col gap-3 p-3&quot;>
+//     <div class=&quot;flex flex-wrap gap-2&quot;>
+//       <MChip v-for=&quot;layer in listed&quot; :key=&quot;layer.id&quot; type=&quot;filter&quot; clickable :selected=&quot;isVisible(layer.id)&quot; @click=&quot;toggle(layer.id)&quot;>
+//         {{ layer.title }}
+//       </MChip>
+//     </div>
+//     <MSlider
+//       :model-value=&quot;opacityOf('districts')&quot;
+//       :min=&quot;0&quot;
+//       :max=&quot;1&quot;
+//       :step=&quot;0.05&quot;
+//       label=&quot;Districts opacity&quot;
+//       @update:model-value=&quot;setOpacity('districts', Number($event))&quot;
+//     />
+//     <MSegmentedButton v-model=&quot;base&quot; :options=&quot;bases&quot; density=&quot;compact&quot; />
+//   </MCard>
+// </template>`"
     >
       <MMap :map-style="sampleStyle" :adapter="adapter" :center="[-64.19, -31.42]" :zoom="12" class="h-96 w-full rounded-xl">
         <MMapControl position="top-left" :group="false">

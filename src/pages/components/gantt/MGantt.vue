@@ -24,6 +24,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import { at, dayFrom, launchPlan } from '@/components/demos/ganttSamples'
+import PageHeader from '@/components/PageHeader.vue'
 
 // ── Basic ───────────────────────────────────────────────────────────────────────────────────────────────
 const tasks = ref<GanttTask[]>(launchPlan())
@@ -176,13 +177,15 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MGantt</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      A Gantt chart: a task list (a tree, with columns) beside a timeline of bars. Drag a bar to move it, its ends
-      to resize it, the triangle under it to set its progress, and the dots at its ends onto another bar to make a
-      dependency; click or tap a dependency's arrow for a × that removes it (or press Delete). Summaries roll up from their tasks and move with them; rows reorder by dragging them in the list.
-      Every edit is undoable. Not an M3 spec component. From <code>/gantt</code>, with no dependencies.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MGantt</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        A Gantt chart: a task list (a tree, with columns) beside a timeline of bars. Drag a bar to move it, its ends
+        to resize it, the triangle under it to set its progress, and the dots at its ends onto another bar to make a
+        dependency; click or tap a dependency's arrow for a × that removes it (or press Delete). Summaries roll up from their tasks and move with them; rows reorder by dragging them in the list.
+        Every edit is undoable. Not an M3 spec component. From <code>/gantt</code>, with no dependencies.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-medium text-on-surface-variant">
       Dragging the empty timeline with a mouse pans it. On touch, a short press on a bar picks it up (a swipe
       scrolls), a tap shows its card, and a pinch zooms. In the list:
@@ -194,18 +197,18 @@ const types: TypeDef[] = [
       title="Basic"
       description="A launch plan with summaries, milestones and dependencies, and MGanttControls in the default slot. Ctrl + wheel zooms; dragging the empty timeline pans."
       flush
-      :code="`<MGantt v-model:tasks=&quot;tasks&quot; v-model:scale=&quot;scale&quot; class=&quot;h-[460px]&quot;>
-  <MGanttControls />
-</MGantt>`"
-      :script="`const tasks = ref<GanttTask[]>([
-  { id: 'plan', name: 'Planning', start: '2026-03-02', end: '2026-03-13' },
-  { id: 'brief', name: 'Brief and goals', start: '2026-03-02', end: '2026-03-05', parentId: 'plan', progress: 100 },
-  { id: 'research', name: 'User research', start: '2026-03-06', end: '2026-03-11', parentId: 'plan', dependencies: ['brief'] },
-  { id: 'scope', name: 'Scope signed off', start: '2026-03-12', type: 'milestone', parentId: 'plan', dependencies: ['research'] },
-  { id: 'api', name: 'API', start: '2026-03-16', end: '2026-03-26', dependencies: [{ id: 'scope', type: 'FS', lag: 1 }] },
-  // …
-])
-const scale = ref('day')`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MGantt v-model:tasks=&quot;tasks&quot; v-model:scale=&quot;scale&quot; class=&quot;h-[460px] border border-outline-variant&quot;>
+    <MGanttControls />
+  </MGantt>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MGantt, MGanttControls, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { launchPlan } from './ganttSamples'
+
+const tasks = ref<GanttTask[]>(launchPlan())
+const scale = ref<'day' | 'week' | 'month' | 'quarter'>('day')`"
     >
       <div class="p-4 sm:p-6">
         <MGantt v-model:tasks="tasks" v-model:scale="scale" class="h-[460px] border border-outline-variant">
@@ -218,20 +221,33 @@ const scale = ref('day')`"
       title="Scheduling, Critical Path and Baselines"
       description="With schedule auto, the tasks that depend on one follow it as you drag it (try Design or API). The critical path shows what sets the launch date; the thin bars under each task are its baseline. Hover a bar for its slack."
       flush
-      :code="`<MGantt
-  v-model:tasks=&quot;tasks&quot;
-  :schedule=&quot;auto ? 'auto' : 'manual'&quot;
-  :critical-path=&quot;critical&quot;
-  :baselines=&quot;baselines&quot;
-  :calendar=&quot;{ workingDays: [1, 2, 3, 4, 5], holidays: ['2026-12-25'] }&quot;
->
-  <MGanttControls :scales=&quot;['day', 'week']&quot; />
-</MGantt>`"
-      :script="`import { scheduleTasks, criticalPath } from '@m3ui-vue/m3ui-vue/gantt'
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-x-6 gap-y-2 text-body-medium&quot;>
+    <label class=&quot;flex items-center gap-2&quot;><MSwitch v-model=&quot;auto&quot; /> Auto schedule</label>
+    <label class=&quot;flex items-center gap-2&quot;><MSwitch v-model=&quot;critical&quot; /> Critical path</label>
+    <label class=&quot;flex items-center gap-2&quot;><MSwitch v-model=&quot;baselines&quot; /> Baselines</label>
+  </div>
+  <MGantt
+    v-model:tasks=&quot;planTasks&quot;
+    :schedule=&quot;auto ? 'auto' : 'manual'&quot;
+    :critical-path=&quot;critical&quot;
+    :baselines=&quot;baselines&quot;
+    :calendar=&quot;{ workingDays: [1, 2, 3, 4, 5] }&quot;
+    class=&quot;h-[460px] border border-outline-variant&quot;
+  >
+    <MGanttControls :scales=&quot;['day', 'week']&quot; />
+  </MGantt>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MGantt, MGanttControls, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { launchPlan } from './ganttSamples'
 
-// The same, without the chart
-const scheduled = scheduleTasks(tasks.value, { mode: 'push', calendar: { workingDays: [1, 2, 3, 4, 5] } })
-const { tasks: onPath, slack, finish } = criticalPath(scheduled)`"
+const planTasks = ref<GanttTask[]>(launchPlan())
+const auto = ref(true)
+const critical = ref(true)
+const baselines = ref(true)`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-body-medium">
@@ -256,20 +272,28 @@ const { tasks: onPath, slack, finish } = criticalPath(scheduled)`"
       title="Columns and Slots"
       description="Columns of your own read task.data; #cell-<key> draws a cell and #bar a bar's content. Double click a name to rename it."
       flush
-      :code="`<MGantt v-model:tasks=&quot;tasks&quot; :columns=&quot;columns&quot; :grid-width=&quot;300&quot;>
-  <template #cell-progress=&quot;{ task }&quot;>
-    <span :class=&quot;task.progress === 100 ? 'text-success' : ''&quot;>{{ task.progress ?? 0 }}%</span>
-  </template>
-  <template #bar=&quot;{ task }&quot;>
-    <span class=&quot;truncate&quot;>{{ task.data?.owner }} · {{ task.name }}</span>
-  </template>
-</MGantt>`"
-      :script="`const columns: GanttColumn[] = [
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MGantt v-model:tasks=&quot;teamTasks&quot; :columns=&quot;columns&quot; :grid-width=&quot;300&quot; scale=&quot;week&quot; class=&quot;h-[300px] border border-outline-variant&quot;>
+    <template #cell-progress=&quot;{ task }&quot;>
+      <span :class=&quot;task.progress === 100 ? 'text-success' : ''&quot;>{{ task.progress ?? 0 }}%</span>
+    </template>
+    <template #bar=&quot;{ task }&quot;>
+      <span class=&quot;truncate&quot;>{{ task.data?.owner ? \`\${task.data.owner} · \` : '' }}{{ task.name }}</span>
+    </template>
+  </MGantt>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MGantt, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { launchPlan } from './ganttSamples'
+
+const people: Record<string, string> = { design: 'Ada', api: 'Linus', app: 'Grace', qa: 'Evan', docs: 'Luca' }
+const teamTasks = ref<GanttTask[]>(launchPlan().filter((t) => t.parentId === 'build' || t.id === 'build' || t.id === 'docs').map((t) => ({ ...t, data: { owner: people[t.id] } })))
+const columns: GanttColumn[] = [
   { key: 'name', label: 'Task' },
   { key: 'owner', label: 'Owner', width: 80 },
   { key: 'progress', label: 'Done', width: 64, align: 'end' },
-]
-// tasks: { ..., data: { owner: 'Ada' } }`"
+]`"
     >
       <div class="p-4 sm:p-6">
         <MGantt v-model:tasks="teamTasks" :columns="columns" :grid-width="300" scale="week" class="h-[300px] border border-outline-variant">
@@ -287,17 +311,26 @@ const { tasks: onPath, slack, finish } = criticalPath(scheduled)`"
       title="Read-only and Narrow Screens"
       description="Readonly: dragging anywhere on the timeline (bars too) pans it, and a tap on a bar shows its card. The button at the start of the controls hides the list; Fit zooms to every task. Columns with hideBelow drop out on a narrow chart (resize the window or try it on a phone), and the names inside the bars stay in view as you scroll."
       flush
-      :code="`<MGantt
-  :tasks=&quot;tasks&quot;
-  readonly
-  scale=&quot;month&quot;
-  :columns=&quot;columns&quot;
-  v-model:grid-collapsed=&quot;listHidden&quot;
->
-  <MGanttControls :scales=&quot;['week', 'month', 'quarter']&quot; />
-</MGantt>`"
-      :script="`const listHidden = ref(window.innerWidth < 600) // start without the list on a phone
-const columns: GanttColumn[] = [
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MGantt
+    v-model:grid-collapsed=&quot;listHidden&quot;
+    :tasks=&quot;roTasks&quot;
+    readonly
+    scale=&quot;month&quot;
+    :columns=&quot;roColumns&quot;
+    class=&quot;h-[380px] border border-outline-variant&quot;
+  >
+    <MGanttControls :scales=&quot;['week', 'month', 'quarter']&quot; />
+  </MGantt>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MGantt, MGanttControls, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { launchPlan } from './ganttSamples'
+
+const roTasks = ref<GanttTask[]>(launchPlan())
+const listHidden = ref(false)
+const roColumns: GanttColumn[] = [
   { key: 'name', label: 'Task' },
   { key: 'start', label: 'Start', width: 96, hideBelow: 640 },
   { key: 'progress', label: 'Done', width: 64, align: 'end', hideBelow: 640 },
@@ -321,11 +354,20 @@ const columns: GanttColumn[] = [
       title="Hours"
       description="Datetime tasks snap to minutes by zoom (or snap); here a conference day at the hour scale."
       flush
-      :code="`<MGantt v-model:tasks=&quot;tasks&quot; scale=&quot;hour&quot; :snap=&quot;15&quot; />`"
-      :script="`const tasks = ref<GanttTask[]>([
-  { id: 'h1', name: 'Doors open', start: '2026-05-14T08:00', type: 'milestone' },
-  { id: 'h2', name: 'Keynote', start: '2026-05-14T09:00', end: '2026-05-14T10:30' },
-  { id: 'h3', name: 'Workshops', start: '2026-05-14T10:45', end: '2026-05-14T13:00', dependencies: ['h2'] },
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MGantt v-model:tasks=&quot;dayTasks&quot; scale=&quot;hour&quot; :px-per-day=&quot;1440&quot; :snap=&quot;15&quot; :today=&quot;null&quot; :columns=&quot;[{ key: 'name', label: 'Session' }]&quot; :grid-width=&quot;200&quot; class=&quot;h-[260px] border border-outline-variant&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MGantt, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { at } from './ganttSamples'
+
+const dayTasks = ref<GanttTask[]>([
+  { id: 'h1', name: 'Doors open', start: at(0, '08:00'), type: 'milestone' },
+  { id: 'h2', name: 'Keynote', start: at(0, '09:00'), end: at(0, '10:30'), progress: 100 },
+  { id: 'h3', name: 'Workshops', start: at(0, '10:45'), end: at(0, '13:00'), dependencies: ['h2'], color: 'tertiary' },
+  { id: 'h4', name: 'Lunch', start: at(0, '13:00'), end: at(0, '14:00'), dependencies: ['h3'], color: 'secondary' },
+  { id: 'h5', name: 'Talks', start: at(0, '14:00'), end: at(0, '17:30'), dependencies: ['h4'] },
 ])`"
     >
       <div class="p-4 sm:p-6">
@@ -337,14 +379,51 @@ const columns: GanttColumn[] = [
       title="Import and Export"
       description="CSV, JSON and Microsoft Project XML, both ways: edit the chart and Write it out, or paste a file (an export from Project, ProjectLibre, GanttProject or a spreadsheet) and Read it."
       flush
-      :code="`<MGantt v-model:tasks=&quot;tasks&quot; />`"
-      :script="`import { toGanttCsv, parseGanttCsv, toGanttJson, parseGanttJson, toMsProjectXml, parseMsProjectXml } from '@m3ui-vue/m3ui-vue/gantt'
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton :model-value=&quot;format&quot; :options=&quot;[{ value: 'csv', label: 'CSV' }, { value: 'json', label: 'JSON' }, { value: 'xml', label: 'MS Project' }]&quot; @update:model-value=&quot;pickFormat($event as 'csv' | 'json' | 'xml')&quot; />
+    <MButton variant=&quot;tonal&quot; icon=&quot;arrow_downward&quot; @click=&quot;read&quot;>Read</MButton>
+    <MButton variant=&quot;outlined&quot; icon=&quot;arrow_upward&quot; @click=&quot;write&quot;>Write</MButton>
+    <MButton variant=&quot;text&quot; icon=&quot;download&quot; @click=&quot;download&quot;>Download</MButton>
+  </div>
+  <MGantt v-model:tasks=&quot;fileTasks&quot; scale=&quot;week&quot; :today=&quot;dayFrom(0)&quot; class=&quot;h-[240px] border border-outline-variant&quot; />
+  <MTextField v-model=&quot;text&quot; multiline :rows=&quot;10&quot; :label=&quot;format.toUpperCase()&quot; :error=&quot;!!fileError&quot; :error-label=&quot;fileError&quot; class=&quot;font-mono text-body-small&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSegmentedButton, MTextField } from '@m3ui-vue/m3ui-vue'
+import { MGantt, parseGanttCsv, parseGanttJson, parseMsProjectXml, toGanttCsv, toGanttJson, toMsProjectXml, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
+// The docs' sample data: a launch plan of tasks, staff and shifts, and date helpers
+import { dayFrom, launchPlan } from './ganttSamples'
 
-const csv = toGanttCsv(tasks.value)
-tasks.value = parseGanttCsv(csv) // throws a SyntaxError on what it can't read
-
-const xml = toMsProjectXml(tasks.value, { name: 'Launch' })
-const { name, tasks: imported } = parseMsProjectXml(await file.text())`"
+const fileTasks = ref<GanttTask[]>(launchPlan().slice(0, 4))
+const format = ref<'csv' | 'json' | 'xml'>('csv')
+const text = ref(toGanttCsv(fileTasks.value))
+const fileError = ref('')
+function write() {
+  text.value = format.value === 'csv' ? toGanttCsv(fileTasks.value) : format.value === 'json' ? toGanttJson(fileTasks.value) : toMsProjectXml(fileTasks.value, { name: 'Launch' })
+  fileError.value = ''
+}
+function read() {
+  try {
+    fileTasks.value = format.value === 'csv' ? parseGanttCsv(text.value) : format.value === 'json' ? parseGanttJson(text.value) : parseMsProjectXml(text.value).tasks
+    fileError.value = ''
+  } catch (e) {
+    fileError.value = (e as Error).message
+  }
+}
+function pickFormat(f: 'csv' | 'json' | 'xml') {
+  format.value = f
+  write()
+}
+function download() {
+  const ext = format.value === 'xml' ? 'xml' : format.value
+  const url = URL.createObjectURL(new Blob([text.value], { type: format.value === 'json' ? 'application/json' : format.value === 'xml' ? 'application/xml' : 'text/csv' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = \`plan.\${ext}\`
+  a.click()
+  URL.revokeObjectURL(url)
+}`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <div class="flex flex-wrap items-center gap-3">

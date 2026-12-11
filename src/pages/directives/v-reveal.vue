@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Remounting replays the reveal
 const listRun = ref(0)
@@ -59,21 +60,42 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-reveal</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Reveals an element as it scrolls into view: it fades (and slides or grows) in on Material 3's springs, played by
-      the compositor. Items of a list with the same options cascade in together. With reduced motion it does nothing:
-      the content is simply there. For elements you hold in refs, see useScrollReveal.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-reveal</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Reveals an element as it scrolls into view: it fades (and slides or grows) in on Material 3's springs, played by
+        the compositor. Items of a list with the same options cascade in together. With reduced motion it does nothing:
+        the content is simply there. For elements you hold in refs, see useScrollReveal.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A list that cascades in"
       description="v-reveal on each item: the ones entering together come in one after another (stagger). Replay remounts them."
-      :code="`<MCard v-for=&quot;f in features&quot; :key=&quot;f.title&quot; v-reveal class=&quot;p-4&quot;>
-  …
-</MCard>`"
-      :script="`// Registered by createM3UI(); without the plugin:
-import { vReveal } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; class=&quot;self-start&quot; @click=&quot;run++&quot;>Replay</MButton>
+  <div :key=&quot;run&quot; class=&quot;grid gap-3 sm:grid-cols-2&quot;>
+    <MCard v-for=&quot;f in features&quot; :key=&quot;f.title&quot; v-reveal variant=&quot;filled&quot; class=&quot;flex gap-3 p-4&quot;>
+      <MIcon :name=&quot;f.icon&quot; class=&quot;text-primary&quot; />
+      <div>
+        <p class=&quot;text-title-medium text-on-surface&quot;>{{ f.title }}</p>
+        <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ f.text }}</p>
+      </div>
+    </MCard>
+  </div>
+</div>`"
+      :script="`// Registered by createM3UI(); without the plugin, import vReveal
+import { ref } from 'vue'
+import { MButton, MCard, MIcon, vReveal } from '@m3ui-vue/m3ui-vue'
+
+// Remounting replays the reveal
+const run = ref(0)
+const features = [
+  { icon: 'bolt', title: 'Fast', text: 'Compositor-driven springs, no layout work.' },
+  { icon: 'palette', title: 'Themed', text: 'Follows your palette and dark mode.' },
+  { icon: 'accessibility_new', title: 'Accessible', text: 'Off with reduced motion: content is just there.' },
+  { icon: 'devices', title: 'Everywhere', text: 'Phones, tablets and desktops alike.' },
+]`"
     >
       <div class="flex w-full flex-col gap-3">
         <MButton variant="tonal" icon="replay" class="self-start" @click="listRun++">Replay</MButton>
@@ -92,8 +114,26 @@ import { vReveal } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Effects"
       description="Pass an effect name, or options such as a longer stagger or the expressive scheme."
-      :code="`<div v-reveal=&quot;'scale'&quot;>…</div>
-<div v-reveal=&quot;{ effect: 'slide-left', distance: 48, scheme: 'expressive' }&quot;>…</div>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; class=&quot;self-start&quot; @click=&quot;run++&quot;>Replay</MButton>
+  <div :key=&quot;run&quot; class=&quot;grid grid-cols-2 gap-3 sm:grid-cols-5&quot;>
+    <div
+      v-for=&quot;e in effects&quot;
+      :key=&quot;e&quot;
+      v-reveal=&quot;{ effect: e, distance: 48, stagger: 120, scheme: 'expressive' }&quot;
+      class=&quot;flex h-24 items-center justify-center rounded-2xl bg-tertiary-container text-label-large text-on-tertiary-container&quot;
+    >
+      {{ e }}
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, vReveal } from '@m3ui-vue/m3ui-vue'
+import type { RevealEffect } from '@m3ui-vue/m3ui-vue'
+
+// Remounting replays the reveal
+const run = ref(0)
+const effects: RevealEffect[] = ['fade-up', 'fade', 'scale', 'slide-left', 'slide-right']`"
     >
       <div class="flex w-full flex-col gap-3">
         <MButton variant="tonal" icon="replay" class="self-start" @click="effectsRun++">Replay</MButton>
@@ -113,15 +153,33 @@ import { vReveal } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="A long, slow feed"
       description="Scroll the panel: 36 cards slide in from their column's side on M3's slow springs, cascading row by row. With once: false they leave again as they scroll out, so they come back on every pass, up or down."
-      :code="`<div class=&quot;h-[28rem] overflow-x-hidden overflow-y-auto&quot;>
+      :code="`<div class=&quot;h-[28rem] w-full overflow-x-hidden overflow-y-auto rounded-2xl bg-surface-container-low p-3&quot;>
   <div class=&quot;grid grid-cols-2 gap-3&quot;>
     <div
       v-for=&quot;(card, i) in feed&quot;
       :key=&quot;card.id&quot;
       v-reveal=&quot;{ effect: i % 2 ? 'slide-left' : 'slide-right', distance: 40, speed: 'slow', stagger: 90, once: false }&quot;
-    >…</div>
+      class=&quot;flex flex-col justify-end overflow-hidden rounded-2xl bg-linear-to-br p-4 text-white shadow-elevation-1&quot;
+      :class=&quot;[card.tone, card.tall ? 'h-48' : 'h-32']&quot;
+    >
+      <MIcon :name=&quot;card.icon&quot; :size=&quot;28&quot; class=&quot;mb-auto opacity-90&quot; />
+      <p class=&quot;text-title-medium&quot;>{{ card.name }}</p>
+      <p class=&quot;text-label-medium opacity-80&quot;>#{{ card.id + 1 }}</p>
+    </div>
   </div>
 </div>`"
+      :script="`import { MIcon, vReveal } from '@m3ui-vue/m3ui-vue'
+
+// Two columns sliding in from their own side, slow springs, again on every pass (once: false)
+const moods = [
+  { icon: 'landscape', name: 'Mountains', tone: 'from-emerald-400 to-teal-700' },
+  { icon: 'waves', name: 'Coast', tone: 'from-sky-300 to-blue-700' },
+  { icon: 'local_florist', name: 'Gardens', tone: 'from-pink-300 to-rose-600' },
+  { icon: 'wb_twilight', name: 'Dusk', tone: 'from-amber-300 to-orange-600' },
+  { icon: 'forest', name: 'Woods', tone: 'from-lime-400 to-green-800' },
+  { icon: 'nights_stay', name: 'Night', tone: 'from-indigo-400 to-violet-900' },
+]
+const feed = Array.from({ length: 36 }, (_, i) => ({ id: i, ...moods[(i * 5) % moods.length]!, tall: i % 3 === 0 }))`"
     >
       <div class="h-[28rem] w-full overflow-x-hidden overflow-y-auto rounded-2xl bg-surface-container-low p-3">
         <div class="grid grid-cols-2 gap-3">

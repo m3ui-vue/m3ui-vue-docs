@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 interface Order {
   number: number
@@ -102,48 +103,99 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MOrderTicket</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A kitchen ticket for a kitchen display or an order queue: the order number, where it goes, how long it has been
-      waiting (the header turns amber, then red, as it ages) and its lines with quantities, modifiers and notes. Tapping
-      a line crosses it out; when every line is done, <code>complete</code> fires. Every ticket on the page shares one
-      clock, so a screen full of them costs a single timer.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MOrderTicket</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A kitchen ticket for a kitchen display or an order queue: the order number, where it goes, how long it has been
+        waiting (the header turns amber, then red, as it ages) and its lines with quantities, modifiers and notes. Tapping
+        a line crosses it out; when every line is done, <code>complete</code> fires. Every ticket on the page shares one
+        clock, so a screen full of them costs a single timer.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Kitchen display"
       description="Three orders of different ages: 2, 12 and 23 minutes. Tap lines to cross them out; Bump is enabled once every line of a ticket is done."
-      :code="`<div class=&quot;grid gap-4 sm:grid-cols-3&quot;>
-  <MOrderTicket
-    v-for=&quot;o in orders&quot;
-    :key=&quot;o.number&quot;
-    v-model:done=&quot;o.done&quot;
-    :number=&quot;o.number&quot;
-    :title=&quot;o.title&quot;
-    :icon=&quot;o.icon&quot;
-    :created-at=&quot;o.createdAt&quot;
-    :items=&quot;o.items&quot;
-    :note=&quot;o.note&quot;
-  >
-    <template #actions=&quot;{ allDone }&quot;>
-      <MButton class=&quot;w-full&quot; icon=&quot;done_all&quot; :disabled=&quot;!allDone&quot; @click=&quot;bump(o)&quot;>Bump</MButton>
-    </template>
-  </MOrderTicket>
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;grid items-start gap-4 sm:grid-cols-3&quot;>
+    <MOrderTicket
+      v-for=&quot;o in orders&quot;
+      :key=&quot;o.number&quot;
+      v-model:done=&quot;o.done&quot;
+      :number=&quot;o.number&quot;
+      :title=&quot;o.title&quot;
+      :icon=&quot;o.icon&quot;
+      :created-at=&quot;o.createdAt&quot;
+      :items=&quot;o.items&quot;
+      :note=&quot;o.note&quot;
+    >
+      <template #actions=&quot;{ allDone }&quot;>
+        <MButton class=&quot;w-full&quot; icon=&quot;done_all&quot; :disabled=&quot;!allDone&quot; @click=&quot;bump(o)&quot;>Bump</MButton>
+      </template>
+    </MOrderTicket>
+  </div>
+  <p v-if=&quot;!orders.length&quot; class=&quot;text-center text-body-large text-on-surface-variant&quot;>All caught up</p>
+  <p v-if=&quot;log&quot; class=&quot;font-mono text-body-small text-on-surface-variant&quot;>{{ log }}</p>
 </div>`"
-      :script="`const orders = ref([
+      :script="`import { ref } from 'vue'
+import { MOrderTicket, MButton } from '@m3ui-vue/m3ui-vue'
+import type { OrderItem } from '@m3ui-vue/m3ui-vue'
+
+interface Order {
+  number: number
+  title: string
+  icon: string
+  createdAt: number
+  items: OrderItem[]
+  note?: string
+  done: (string | number)[]
+}
+
+const minutesAgo = (m: number) => Date.now() - m * 60_000
+
+const orders = ref<Order[]>([
+  {
+    number: 41,
+    title: 'Table 3',
+    icon: 'restaurant',
+    createdAt: minutesAgo(23),
+    items: [
+      { id: 1, name: 'Ribeye steak', quantity: 2, modifiers: ['Medium rare', { label: 'Chimichurri', kind: 'add' }] },
+      { id: 2, name: 'Mashed potatoes', quantity: 2 },
+    ],
+    done: [2],
+  },
   {
     number: 42,
     title: 'Takeaway · Ana',
     icon: 'takeout_dining',
-    createdAt: '2026-11-17T20:31:00Z',
+    createdAt: minutesAgo(12),
     items: [
       { id: 1, name: 'Margherita pizza', modifiers: [{ label: 'Onion', kind: 'remove' }, { label: 'Extra cheese', kind: 'add' }] },
       { id: 2, name: 'Fries', quantity: 3, note: 'Well done' },
+      { id: 3, name: 'Lemonade', quantity: 2 },
     ],
     done: [],
   },
-  …
-])`"
+  {
+    number: 43,
+    title: 'Table 7',
+    icon: 'restaurant',
+    createdAt: minutesAgo(2),
+    items: [
+      { id: 1, name: 'Caesar salad', modifiers: [{ label: 'Croutons', kind: 'remove' }] },
+      { id: 2, name: 'Mushroom risotto', note: 'Allergy: nuts' },
+    ],
+    note: 'Birthday: bring the dessert with a candle',
+    done: [],
+  },
+])
+const log = ref('')
+
+function bump(o: Order) {
+  log.value = \`PATCH /api/orders/\${o.number} { status: &quot;ready&quot; }\`
+  orders.value = orders.value.filter((x) => x !== o)
+}`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="grid items-start gap-4 sm:grid-cols-3">
@@ -171,13 +223,35 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Header content and a frozen timer"
       description="The header slot adds chips under the title. finishedAt stops the clock (the icon becomes a check) for a ticket in a &quot;served&quot; column; readonly keeps its lines from being ticked."
-      :code="`<MOrderTicket v-model:done=&quot;done&quot; :number=&quot;17&quot; title=&quot;Delivery&quot; icon=&quot;two_wheeler&quot; :created-at=&quot;created&quot; :items=&quot;items&quot;>
-  <template #header>
-    <div class=&quot;mt-1 flex gap-1&quot;><MChip>Waiter: Leo</MChip></div>
-  </template>
-</MOrderTicket>
+      :code="`<div class=&quot;grid w-full items-start gap-4 sm:grid-cols-2&quot;>
+  <MOrderTicket v-model:done=&quot;single&quot; :number=&quot;17&quot; title=&quot;Delivery&quot; icon=&quot;two_wheeler&quot; :created-at=&quot;created&quot; :items=&quot;singleItems&quot;>
+    <template #header>
+      <div class=&quot;mt-1 flex gap-1&quot;><MChip>Waiter: Leo</MChip></div>
+    </template>
+  </MOrderTicket>
+  <MOrderTicket
+    :number=&quot;16&quot;
+    title=&quot;Table 2&quot;
+    icon=&quot;restaurant&quot;
+    :created-at=&quot;created - 900_000&quot;
+    :finished-at=&quot;created - 900_000 + 734_000&quot;
+    :items=&quot;singleItems&quot;
+    :done=&quot;['a', 'b']&quot;
+    readonly
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MOrderTicket, MChip } from '@m3ui-vue/m3ui-vue'
+import type { OrderItem } from '@m3ui-vue/m3ui-vue'
 
-<MOrderTicket :number=&quot;16&quot; title=&quot;Table 2&quot; :created-at=&quot;created&quot; :finished-at=&quot;served&quot; :items=&quot;items&quot; readonly />`"
+const minutesAgo = (m: number) => Date.now() - m * 60_000
+
+const single = ref<(string | number)[]>([])
+const singleItems: OrderItem[] = [
+  { id: 'a', name: 'Cheeseburger', quantity: 2, modifiers: [{ label: 'Pickles', kind: 'remove' }, 'No bun: lettuce wrap'] },
+  { id: 'b', name: 'Onion rings' },
+]
+const created = minutesAgo(4)`"
     >
       <div class="grid w-full items-start gap-4 sm:grid-cols-2">
         <MOrderTicket v-model:done="single" :number="17" title="Delivery" icon="two_wheeler" :created-at="created" :items="singleItems">

@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const paletteOpen = ref(false)
 const paletteOpen2 = ref(false)
@@ -57,11 +58,13 @@ const commandPaletteTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCommandPalette</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A searchable, keyboard-driven command palette — grouped commands, fuzzy-free substring search, and a
-      global hotkey (Cmd/Ctrl+K by default).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCommandPalette</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A searchable, keyboard-driven command palette — grouped commands, fuzzy-free substring search, and a
+        global hotkey (Cmd/Ctrl+K by default).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Command Palette"
@@ -69,6 +72,7 @@ const commandPaletteTypes: TypeDef[] = [
       :code="`<MButton @click=&quot;open = true&quot;>Open Command Palette</MButton>
 <MCommandPalette v-model=&quot;open&quot; :items=&quot;items&quot; />`"
       :script="`import { ref } from 'vue'
+import { MButton, MCommandPalette } from '@m3ui-vue/m3ui-vue'
 import type { CommandItem } from '@m3ui-vue/m3ui-vue'
 
 const open = ref(false)
@@ -79,7 +83,7 @@ const items: CommandItem[] = [
   { id: 'save', label: 'Save', icon: 'save', shortcut: 'Ctrl+S', group: 'File' },
   { id: 'theme', label: 'Toggle Theme', icon: 'dark_mode', group: 'Preferences' },
   { id: 'search', label: 'Search', icon: 'search', shortcut: 'Ctrl+F', group: 'Edit' },
-  { id: 'replace', label: 'Find &amp; Replace', icon: 'find_replace', shortcut: 'Ctrl+H', group: 'Edit' },
+  { id: 'replace', label: 'Find & Replace', icon: 'find_replace', shortcut: 'Ctrl+H', group: 'Edit' },
 ]`"
     >
       <MButton @click="paletteOpen = true">Open Command Palette</MButton>
@@ -89,7 +93,8 @@ const items: CommandItem[] = [
     <ComponentDemo
       title="Custom Text"
       description="placeholder, noResultsText, and the navigate/select/close footer hints can all be overridden independently of the active locale — useful for app-specific wording."
-      :code="`<MCommandPalette
+      :code="`<MButton @click=&quot;open = true&quot;>Open (custom text)</MButton>
+<MCommandPalette
   v-model=&quot;open&quot;
   :items=&quot;items&quot;
   placeholder=&quot;Type a command or search…&quot;
@@ -98,6 +103,20 @@ const items: CommandItem[] = [
   select-hint=&quot;run&quot;
   close-hint=&quot;dismiss&quot;
 />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MCommandPalette } from '@m3ui-vue/m3ui-vue'
+import type { CommandItem } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+
+const items: CommandItem[] = [
+  { id: 'new', label: 'New File', icon: 'add', shortcut: 'Ctrl+N', group: 'File' },
+  { id: 'open', label: 'Open File', icon: 'folder_open', shortcut: 'Ctrl+O', group: 'File' },
+  { id: 'save', label: 'Save', icon: 'save', shortcut: 'Ctrl+S', group: 'File' },
+  { id: 'theme', label: 'Toggle Theme', icon: 'dark_mode', group: 'Preferences' },
+  { id: 'search', label: 'Search', icon: 'search', shortcut: 'Ctrl+F', group: 'Edit' },
+  { id: 'replace', label: 'Find & Replace', icon: 'find_replace', shortcut: 'Ctrl+H', group: 'Edit' },
+]`"
     >
       <MButton @click="paletteOpen2 = true">Open (custom text)</MButton>
       <MCommandPalette

@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const photo = ref<string | null>(null)
 const info = ref('')
@@ -32,25 +33,31 @@ const cameraEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCameraCapture</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Takes a photo with the device's camera: a live preview, a shutter, front / back switching, then Retake or Use photo.
-      The photo comes out as a Blob to upload and a data URL to show. The camera only starts on a press (or autostart),
-      stops once the photo is used and when the component goes away, and a denied permission says so. It needs https
-      (or localhost). Try it on a phone.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCameraCapture</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Takes a photo with the device's camera: a live preview, a shutter, front / back switching, then Retake or Use photo.
+        The photo comes out as a Blob to upload and a data URL to show. The camera only starts on a press (or autostart),
+        stops once the photo is used and when the component goes away, and a denied permission says so. It needs https
+        (or localhost). Try it on a phone.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A profile photo"
       description="Turn the camera on, take the photo, then use it or retake it. On a phone the back camera starts and the switch button appears."
-      :code="`<MCameraCapture v-model=&quot;photo&quot; @capture=&quot;upload&quot; />`"
-      :script="`import { MCameraCapture } from '@m3ui-vue/m3ui-vue'
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-md flex-col gap-3 p-4&quot;>
+  <MCameraCapture v-model=&quot;photo&quot; @capture=&quot;onCapture&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>{{ photo ? \`Used: \${info}\` : 'No photo yet' }}</p>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MCameraCapture, MCard } from '@m3ui-vue/m3ui-vue'
+import type { CameraPhoto } from '@m3ui-vue/m3ui-vue'
 
-const photo = ref(null)
-async function upload({ blob }) {
-  const body = new FormData()
-  body.append('photo', blob, 'photo.jpg')
-  await fetch('/api/me/photo', { method: 'POST', body })
+const photo = ref<string | null>(null)
+const info = ref('')
+function onCapture(p: CameraPhoto) {
+  info.value = \`\${p.width}×\${p.height}, \${Math.round(p.blob.size / 1024)} KB \${p.blob.type}\`
 }`"
     >
       <MCard variant="outlined" class="flex w-full max-w-md flex-col gap-3 p-4">

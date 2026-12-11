@@ -11,6 +11,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const lease = '/pdf/lease-sign.pdf'
 
@@ -91,15 +92,17 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPdfSigner</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      Sign and fill a PDF: fields on its pages that the signer fills in order, a signature drawn with a finger or
-      typed, adopted once and reused, and <code>save()</code> for the PDF with everything written into it. In prepare
-      mode the sender places the fields. Built on
-      <RouterLink to="/components/pdf/mpdfviewer" class="text-primary underline">MPdfViewer</RouterLink> and
-      <RouterLink to="/components/inputs/msignaturepad" class="text-primary underline">MSignaturePad</RouterLink>,
-      from the <code>/pdf-sign</code> entry point, which needs <code>pdfjs-dist</code> and <code>pdf-lib</code> (<code>pnpm add pdfjs-dist pdf-lib</code>).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPdfSigner</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        Sign and fill a PDF: fields on its pages that the signer fills in order, a signature drawn with a finger or
+        typed, adopted once and reused, and <code>save()</code> for the PDF with everything written into it. In prepare
+        mode the sender places the fields. Built on
+        <RouterLink to="/components/pdf/mpdfviewer" class="text-primary underline">MPdfViewer</RouterLink> and
+        <RouterLink to="/components/inputs/msignaturepad" class="text-primary underline">MSignaturePad</RouterLink>,
+        from the <code>/pdf-sign</code> entry point, which needs <code>pdfjs-dist</code> and <code>pdf-lib</code> (<code>pnpm add pdfjs-dist pdf-lib</code>).
+      </p>
+    </PageHeader>
     <p class="mb-8 rounded-lg bg-surface-container p-4 text-body-medium text-on-surface-variant">
       This is a visual signature, the kind e-signature flows show, print and keep with an audit trail. It is not a
       certificate-based digital signature (PAdES): for that, sign the saved file on your server with your
@@ -110,25 +113,65 @@ const types: TypeDef[] = [
       title="Sign a lease"
       description="Next field takes you to what's missing. Sign once: the initials and the next signature reuse it. Switch to the landlord to sign their part; Finish downloads the signed PDF."
       flush
-      :code="`<MPdfSigner
-  ref=&quot;signer&quot;
-  v-model:fields=&quot;fields&quot;
-  src=&quot;/pdf/lease-sign.pdf&quot;
-  signer=&quot;tenant&quot;
-  signer-name=&quot;Jonah Reyes&quot;
-  class=&quot;h-[640px]&quot;
-  @finish=&quot;finish&quot;
-/>`"
-      :script="`import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
+      :code="`<div class=&quot;flex flex-col gap-3 p-4&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton v-model=&quot;signer&quot; :options=&quot;signerOptions&quot; density=&quot;compact&quot; />
+    <span class=&quot;flex-1 text-body-medium text-on-surface-variant&quot;>{{ done || \`Signing as \${signerName}\` }}</span>
+    <MButton variant=&quot;text&quot; icon=&quot;restart_alt&quot; @click=&quot;restart&quot;>Start over</MButton>
+  </div>
+  <MPdfSigner
+    ref=&quot;signerRef&quot;
+    v-model:fields=&quot;fields&quot;
+    :src=&quot;lease&quot;
+    :signer=&quot;signer&quot;
+    :signer-name=&quot;signerName&quot;
+    class=&quot;h-[640px] rounded-xl border border-outline-variant&quot;
+    @finish=&quot;finish&quot;
+  />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import { MButton, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
 
-const fields = ref([
-  { id: 'tenant', type: 'signature', page: 2, x: 0.548, y: 0.1, width: 0.32, height: 0.052, signer: 'tenant' },
+const lease = '/pdf/lease-sign.pdf'
+// Where the lease's lines are, as fractions of its pages (as a backend would store them)
+const leaseFields = (): PdfSignField[] => [
+  { id: 'rules', type: 'checkbox', page: 1, x: 0.117, y: 0.871, width: 0.016, height: 0.0115, label: 'Received the house rules', required: true, signer: 'tenant' },
+  { id: 'initials', type: 'initials', page: 1, x: 0.8, y: 0.915, width: 0.09, height: 0.04, label: 'Tenant’s initials', signer: 'tenant' },
+  { id: 'landlord', type: 'signature', page: 2, x: 0.114, y: 0.1, width: 0.32, height: 0.052, label: 'Landlord’s signature', signer: 'landlord' },
+  { id: 'landlordDate', type: 'date', page: 2, x: 0.161, y: 0.2085, width: 0.2, height: 0.0165, signer: 'landlord', required: true },
+  { id: 'tenant', type: 'signature', page: 2, x: 0.548, y: 0.1, width: 0.32, height: 0.052, label: 'Tenant’s signature', signer: 'tenant' },
   { id: 'tenantDate', type: 'date', page: 2, x: 0.595, y: 0.2085, width: 0.2, height: 0.0165, signer: 'tenant', required: true },
-  // …
-])
+]
+const fields = ref<PdfSignField[]>(leaseFields())
+const signer = ref<'tenant' | 'landlord'>('tenant')
+const signerName = computed(() => (signer.value === 'tenant' ? 'Jonah Reyes' : 'Harbourview Properties'))
+const signerOptions = [
+  { value: 'tenant', label: 'Tenant' },
+  { value: 'landlord', label: 'Landlord' },
+]
+const signerRef = ref<InstanceType<typeof MPdfSigner>>()
+const saving = ref(false)
+const done = ref('')
 async function finish() {
-  const bytes = await signer.value.save() // the PDF, signed
-  await upload(new Blob([bytes], { type: 'application/pdf' }))
+  saving.value = true
+  try {
+    const bytes = await signerRef.value!.save()
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'lease-signed.pdf'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    done.value = \`Saved lease-signed.pdf (\${Math.round(bytes.length / 1024)} KB)\`
+  } finally {
+    saving.value = false
+  }
+}
+function restart() {
+  fields.value = leaseFields()
+  done.value = ''
 }`"
     >
       <div class="flex flex-col gap-3 p-4">
@@ -153,7 +196,17 @@ async function finish() {
       title="Place the fields"
       description="The sender's side: add fields, drag them onto the lines, resize from the corner, mark them required. The JSON below is what you store and send to each signer."
       flush
-      :code="`<MPdfSigner v-model:fields=&quot;fields&quot; src=&quot;/pdf/lease-sign.pdf&quot; mode=&quot;prepare&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4&quot;>
+  <MPdfSigner v-model:fields=&quot;prepared&quot; :src=&quot;lease&quot; mode=&quot;prepare&quot; class=&quot;h-[560px] rounded-xl border border-outline-variant&quot; />
+  <pre class=&quot;max-h-48 overflow-auto rounded-lg bg-surface-container p-3 font-mono text-body-small&quot;>{{ JSON.stringify(prepared, (k, v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v), 2) }}</pre>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
+
+const lease = '/pdf/lease-sign.pdf'
+// Preparing: the sender places the fields
+const prepared = ref<PdfSignField[]>([])`"
     >
       <div class="flex flex-col gap-3 p-4">
         <MPdfSigner v-model:fields="prepared" :src="lease" mode="prepare" class="h-[560px] rounded-xl border border-outline-variant" />

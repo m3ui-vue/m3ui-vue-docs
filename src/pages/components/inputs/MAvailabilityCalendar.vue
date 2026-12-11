@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const key = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -60,29 +61,46 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAvailabilityCalendar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A booking calendar for stays and rentals: the price of each night under its day, booked nights crossed out, a
-      minimum and maximum stay. Once a check-in is picked only valid check-outs stay enabled. A stay can't run over a
-      booked night, but it can check out the morning one starts (those days get a dot). Arrow keys move between days,
-      Page Up/Down between months, Escape drops a half-picked stay.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAvailabilityCalendar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A booking calendar for stays and rentals: the price of each night under its day, booked nights crossed out, a
+        minimum and maximum stay. Once a check-in is picked only valid check-outs stay enabled. A stay can't run over a
+        booked night, but it can check out the morning one starts (those days get a dot). Arrow keys move between days,
+        Page Up/Down between months, Escape drops a half-picked stay.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Cabin rental"
       description="Weekend nights cost more; highlightDeals marks the cheapest ones. Hover after picking a check-in to preview the stay."
       :code="`<MAvailabilityCalendar
   v-model=&quot;stay&quot;
-  :prices=&quot;priceOfNight&quot;
+  class=&quot;w-full&quot;
+  :prices=&quot;price&quot;
   :unavailable=&quot;booked&quot;
   currency=&quot;USD&quot;
   highlight-deals
 />`"
-      :script="`const stay = ref<[string | null, string | null]>([null, null])
-const booked = ['2026-11-22', '2026-11-23', …]
-function priceOfNight(date: string) {
-  return isWeekend(date) ? 145 : 110
-}`"
+      :script="`import { ref } from 'vue'
+import { MAvailabilityCalendar } from '@m3ui-vue/m3ui-vue'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const key = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const inDays = (n: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() + n)
+  return key(d)
+}
+// Weekends cost more; a few stays already booked
+function price(date: string) {
+  const [y, m, d] = date.split('-').map(Number)
+  const day = new Date(y!, m! - 1, d!).getDay()
+  const base = day === 5 || day === 6 ? 145 : 110
+  return base + ((d! * 7) % 4) * 5
+}
+const booked = [5, 6, 7, 12, 13, 21, 22, 23, 24, 33, 34].map(inDays)
+const stay = ref<[string | null, string | null]>([null, null])`"
     >
       <MAvailabilityCalendar
         v-model="stay"
@@ -97,13 +115,47 @@ function priceOfNight(date: string) {
     <ComponentDemo
       title="Minimum stay and a custom summary"
       description="minNights=&quot;3&quot; disables check-ins that can't fit three nights before the next booking, and check-outs closer than that. The footer slot draws a reserve bar."
-      :code="`<MAvailabilityCalendar v-model=&quot;stay&quot; :months=&quot;1&quot; :min-nights=&quot;3&quot; :max-nights=&quot;14&quot; :prices=&quot;priceOfNight&quot; :unavailable=&quot;booked&quot; currency=&quot;EUR&quot;>
-  <template #footer=&quot;{ nights, total, clear }&quot;>
-    <span class=&quot;flex-1&quot;>{{ nights ? nights + ' nights · €' + total : 'Min. 3 nights' }}</span>
-    <MButton variant=&quot;text&quot; @click=&quot;clear&quot;>Clear</MButton>
-    <MButton :disabled=&quot;!nights&quot;>Reserve</MButton>
-  </template>
-</MAvailabilityCalendar>`"
+      :code="`<div class=&quot;flex w-full justify-center&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-sm p-4&quot;>
+    <MAvailabilityCalendar
+      v-model=&quot;stay&quot;
+      :months=&quot;1&quot;
+      :min-nights=&quot;3&quot;
+      :max-nights=&quot;14&quot;
+      :prices=&quot;price&quot;
+      :unavailable=&quot;booked&quot;
+      currency=&quot;EUR&quot;
+    >
+      <template #footer=&quot;{ nights, total, clear }&quot;>
+        <span class=&quot;flex-1 text-body-large&quot;>
+          <template v-if=&quot;nights&quot;>{{ nights }} nights · <strong>€{{ total }}</strong></template>
+          <span v-else class=&quot;text-on-surface-variant&quot;>Min. 3 nights</span>
+        </span>
+        <MButton variant=&quot;text&quot; @click=&quot;clear&quot;>Clear</MButton>
+        <MButton :disabled=&quot;!nights&quot;>Reserve</MButton>
+      </template>
+    </MAvailabilityCalendar>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MAvailabilityCalendar, MButton } from '@m3ui-vue/m3ui-vue'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const key = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const inDays = (n: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() + n)
+  return key(d)
+}
+// Weekends cost more; a few stays already booked
+function price(date: string) {
+  const [y, m, d] = date.split('-').map(Number)
+  const day = new Date(y!, m! - 1, d!).getDay()
+  const base = day === 5 || day === 6 ? 145 : 110
+  return base + ((d! * 7) % 4) * 5
+}
+const booked = [5, 6, 7, 12, 13, 21, 22, 23, 24, 33, 34].map(inDays)
+const stay = ref<[string | null, string | null]>([null, null])`"
     >
       <div class="flex w-full justify-center">
         <MCard variant="outlined" class="w-full max-w-sm p-4">

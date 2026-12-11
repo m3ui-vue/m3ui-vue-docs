@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 // The limit is app-wide: the demo sets it for its burst only, so the rest of the site keeps no limit
@@ -63,10 +64,12 @@ const toastApiTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useToast</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Programmatic, imperative toast messages — call it from anywhere in script, no component to mount.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useToast</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Programmatic, imperative toast messages — call it from anywhere in script, no component to mount.
+      </p>
+    </PageHeader>
 
     <MAlert type="info" class="mb-6">
       <strong>Zero setup required.</strong> useToast() auto-mounts its renderer via <code>createApp</code> on first call.
@@ -76,16 +79,15 @@ const toastApiTypes: TypeDef[] = [
     <ComponentDemo
       title="Toast Notifications"
       description="Programmatic toast messages via useToast(). Just import and call."
-      :code="`<script setup>
-import { useToast } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;check_circle&quot; @click=&quot;toast.success('Saved successfully')&quot;>Success</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;error&quot; color=&quot;error&quot; @click=&quot;toast.error('Failed to save')&quot;>Error</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;warning&quot; @click=&quot;toast.warning('Low disk space')&quot;>Warning</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;info&quot; @click=&quot;toast.info('New update available')&quot;>Info</MButton>
+</div>`"
+      :script="`import { MButton, useToast } from '@m3ui-vue/m3ui-vue'
 
-const toast = useToast()
-
-toast.success('Saved successfully')
-toast.error('Failed to save')
-toast.warning('Low disk space')
-toast.info('New update available')
-<\/script>`"
+const toast = useToast()`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" icon="check_circle" @click="toast.success('Saved successfully')">Success</MButton>
@@ -98,13 +100,36 @@ toast.info('New update available')
     <ComponentDemo
       title="Toast Position"
       description="Control where toasts appear on screen via toast.position."
-      :code="`<script setup>
-import { useToast } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSegmentedButton
+    :model-value=&quot;toast.position.value&quot;
+    :options=&quot;[
+      { value: 'top-left', label: 'Top Left' },
+      { value: 'top-center', label: 'Top Center' },
+      { value: 'top-right', label: 'Top Right' },
+    ]&quot;
+    density=&quot;compact&quot;
+    @update:model-value=&quot;(v: string | number | (string | number)[]) => toast.position.value = v as ToastPosition&quot;
+  />
+  <MSegmentedButton
+    :model-value=&quot;toast.position.value&quot;
+    :options=&quot;[
+      { value: 'bottom-left', label: 'Bottom Left' },
+      { value: 'bottom-center', label: 'Bottom Center' },
+      { value: 'bottom-right', label: 'Bottom Right' },
+    ]&quot;
+    density=&quot;compact&quot;
+    @update:model-value=&quot;(v: string | number | (string | number)[]) => toast.position.value = v as ToastPosition&quot;
+  />
+  <MButton variant=&quot;tonal&quot; icon=&quot;notifications&quot; @click=&quot;toast.info(\`Toast at \${toast.position.value}\`)&quot;>
+    Show toast
+  </MButton>
+</div>`"
+      :script="`import { MButton, MSegmentedButton, useToast } from '@m3ui-vue/m3ui-vue'
+import type { ToastPosition } from '@m3ui-vue/m3ui-vue'
 
-const toast = useToast()
-toast.position.value = 'top-right'
-toast.success('Appears at top right')
-<\/script>`"
+// Shared by every call site: setting it moves all toasts
+const toast = useToast()`"
     >
       <div class="flex w-full flex-col items-center gap-4">
         <MSegmentedButton
@@ -136,14 +161,20 @@ toast.success('Appears at top right')
     <ComponentDemo
       title="Title and description, limit"
       description="Pass description for a second line: the message becomes the title. max caps how many toasts show at once; past it the oldest goes (loading toasts stay). Set it once, e.g. in your app's setup."
-      :code="`<script setup>
-import { useToast } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a few minutes' })&quot;>With description</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.warning('Storage almost full', { description: '9.4 of 10 GB used. Free up space to keep syncing.' })&quot;>Warning</MButton>
+  <MButton variant=&quot;outlined&quot; @click=&quot;burst&quot;>5 toasts, max 3</MButton>
+</div>`"
+      :script="`import { MButton, useToast } from '@m3ui-vue/m3ui-vue'
 
 const toast = useToast()
-toast.max.value = 3
-
-toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a few minutes' })
-<\/script>`"
+// The limit is app-wide: here it's set for the burst only, then put back to no limit (0)
+function burst() {
+  toast.max.value = 3
+  for (let i = 1; i <= 5; i++) toast.info(\`Message \${i} of 5\`)
+  setTimeout(() => { toast.max.value = 0 }, 4500)
+}`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton variant="tonal" @click="toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a few minutes' })">With description</MButton>
@@ -155,17 +186,16 @@ toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a
     <ComponentDemo
       title="Custom Icon & Color"
       description="Override the default variant icon, or pass a custom background color for a fully branded toast."
-      :code="`<script setup>
-import { useToast } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.success('Deployed to production', { icon: 'rocket_launch' })&quot;>Custom Icon</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.show('New follower!', 'info', { icon: 'person_add', color: '#6750A4' })&quot;>Purple</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.show('Message sent', 'info', { icon: 'send', color: '#0891b2' })&quot;>Cyan</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.show('Payment received', 'info', { icon: 'payments', color: '#16a34a' })&quot;>Green</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;toast.show('File deleted', 'info', { icon: 'delete_forever', color: '#dc2626' })&quot;>Red</MButton>
+</div>`"
+      :script="`import { MButton, useToast } from '@m3ui-vue/m3ui-vue'
 
-const toast = useToast()
-
-// Custom icon with a standard variant
-toast.success('Deployed!', { icon: 'rocket_launch' })
-
-// Custom background color (text auto-switches to white)
-toast.show('New follower!', 'info', { icon: 'person_add', color: '#6750A4' })
-<\/script>`"
+const toast = useToast()`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" @click="toast.success('Deployed to production', { icon: 'rocket_launch' })">Custom Icon</MButton>
@@ -179,15 +209,22 @@ toast.show('New follower!', 'info', { icon: 'person_add', color: '#6750A4' })
     <ComponentDemo
       title="Loading State"
       description="Show a spinner while an async operation runs. Call loading() to start, then update() to finish with a result."
-      :code="`<script setup>
-import { useToast } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;cloud_upload&quot; @click=&quot;upload('success')&quot;>Loading → Success</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;cloud_off&quot; color=&quot;error&quot; @click=&quot;upload('error')&quot;>Loading → Error</MButton>
+</div>`"
+      :script="`import { MButton, useToast } from '@m3ui-vue/m3ui-vue'
 
 const toast = useToast()
 
-const id = toast.loading('Uploading...')
-// after async work:
-toast.update(id, { message: 'Uploaded!', variant: 'success' })
-<\/script>`"
+function upload(result: 'success' | 'error') {
+  const id = toast.loading('Uploading file...')
+  // Your async work here
+  setTimeout(() => {
+    if (result === 'success') toast.update(id, { message: 'File uploaded!', variant: 'success', loading: false })
+    else toast.update(id, { message: 'Upload failed', variant: 'error', loading: false })
+  }, 2000)
+}`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" icon="cloud_upload" @click="demoToastLoading('success')">Loading → Success</MButton>

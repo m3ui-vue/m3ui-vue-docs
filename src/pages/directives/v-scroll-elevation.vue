@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const messages = Array.from({ length: 24 }, (_, i) => ({
   from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
@@ -40,32 +41,50 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-scroll-elevation</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Your own header or toolbar reacts to the content scrolling under it, as M3's top app bar does: once the
-      content leaves the top, it takes the scrolled container color (surface-container), and goes back when the
-      content returns. It also gets a <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">data-scrolled</code>
-      attribute for anything else you want to change. For a full app bar, MTopAppBar's
-      <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollBehavior</code> already does this.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-scroll-elevation</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Your own header or toolbar reacts to the content scrolling under it, as M3's top app bar does: once the
+        content leaves the top, it takes the scrolled container color (surface-container), and goes back when the
+        content returns. It also gets a <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">data-scrolled</code>
+        attribute for anything else you want to change. For a full app bar, MTopAppBar's
+        <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollBehavior</code> already does this.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Header over a list"
       description="Scroll the list: the header takes the scrolled color, and fades thanks to transition-colors."
-      :code="`<header
-  v-scroll-elevation=&quot;{ target: list }&quot;
-  class=&quot;flex items-center gap-2 bg-surface px-4 py-2 transition-colors&quot;
->
-  <h2 class=&quot;flex-1 text-title-large&quot;>Inbox</h2>
-  <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
-</header>
-<ul ref=&quot;list&quot; class=&quot;h-72 overflow-y-auto&quot;>…</ul>`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface&quot;>
+  <header
+    v-scroll-elevation=&quot;{ target: list, onChange: (s: boolean) => (scrolled = s) }&quot;
+    class=&quot;flex items-center gap-2 bg-surface px-4 py-2 transition-colors&quot;
+  >
+    <h2 class=&quot;flex-1 text-title-large&quot;>Inbox</h2>
+    <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+  </header>
+  <ul ref=&quot;list&quot; class=&quot;h-72 overflow-y-auto&quot;>
+    <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;flex items-center gap-4 px-4 py-3&quot;>
+      <MIcon name=&quot;account_circle&quot; class=&quot;text-on-surface-variant&quot; />
+      <div class=&quot;min-w-0&quot;>
+        <p class=&quot;text-body-large&quot;>{{ m.from }}</p>
+        <p class=&quot;truncate text-body-medium text-on-surface-variant&quot;>{{ m.text }}</p>
+      </div>
+    </li>
+  </ul>
+</div>
+<p class=&quot;mt-3 text-body-small text-on-surface-variant&quot;>onChange: {{ scrolled ? 'scrolled' : 'at the top' }}</p>`"
       :script="`// With createM3UI() installed, v-scroll-elevation is already registered.
 // Without the plugin, import it: a vScrollElevation variable becomes v-scroll-elevation in the template.
 import { ref } from 'vue'
-import { vScrollElevation } from '@m3ui-vue/m3ui-vue'
+import { MIcon, MIconButton, vScrollElevation } from '@m3ui-vue/m3ui-vue'
 
-const list = ref<HTMLElement>()`"
+const messages = Array.from({ length: 24 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))
+const list = ref<HTMLElement>()
+const scrolled = ref(false)`"
     >
       <div class="flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface">
         <header
@@ -91,11 +110,23 @@ const list = ref<HTMLElement>()`"
     <ComponentDemo
       title="Your own scrolled look"
       description="With color: false it only sets data-scrolled, so Tailwind's data-scrolled: variant styles it: here a shadow and a divider, after 40px."
-      :code="`<header
-  v-scroll-elevation=&quot;{ target: list, color: false, threshold: 40 }&quot;
-  class=&quot;border-b border-transparent transition-[box-shadow,border-color]
-         data-scrolled:border-outline-variant data-scrolled:shadow-elevation-2&quot;
->…</header>`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
+  <header
+    v-scroll-elevation=&quot;{ target: '#scroll-elevation-own', color: false, threshold: 40 }&quot;
+    class=&quot;relative z-10 flex items-center gap-2 border-b border-transparent bg-surface-container-low px-4 py-3 transition-[box-shadow,border-color] data-scrolled:border-outline-variant data-scrolled:shadow-elevation-2&quot;
+  >
+    <h2 class=&quot;flex-1 text-title-medium&quot;>Recent files</h2>
+  </header>
+  <ul id=&quot;scroll-elevation-own&quot; class=&quot;h-60 overflow-y-auto&quot;>
+    <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;px-4 py-3 text-body-large&quot;>{{ m.text }}</li>
+  </ul>
+</div>`"
+      :script="`import { vScrollElevation } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 24 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))`"
     >
       <div class="flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <header

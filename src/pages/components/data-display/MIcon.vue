@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const iconProps: PropDef[] = [
   { name: 'name', type: 'string', description: 'Material Symbol name (e.g. "settings", "favorite") — required' },
@@ -19,21 +20,28 @@ const iconProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MIcon</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Renders a Material Symbols Outlined glyph by name. Color follows the surrounding text color
-      (set it with a Tailwind text-* class).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MIcon</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Renders a Material Symbols Outlined glyph by name. Color follows the surrounding text color
+        (set it with a Tailwind text-* class).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Icons"
       description="Renders Material Symbols Outlined. Browse all icons at fonts.google.com/icons."
       :code="`<template>
-  <MIcon name=&quot;home&quot; />
+  <MIcon name=&quot;home&quot; :size=&quot;32&quot; />
   <MIcon name=&quot;favorite&quot; :size=&quot;32&quot; class=&quot;text-error&quot; />
   <MIcon name=&quot;settings&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
   <MIcon name=&quot;palette&quot; :size=&quot;32&quot; class=&quot;text-tertiary&quot; />
+  <MIcon name=&quot;notifications&quot; :size=&quot;32&quot; class=&quot;text-secondary&quot; />
+  <MIcon name=&quot;code&quot; :size=&quot;32&quot; class=&quot;text-on-surface-variant&quot; />
+  <MIcon name=&quot;widgets&quot; :size=&quot;32&quot; />
+  <MIcon name=&quot;rocket_launch&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
 </template>`"
+      :script="`import { MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <MIcon name="home" :size="32" />
       <MIcon name="favorite" :size="32" class="text-error" />
@@ -49,11 +57,26 @@ const iconProps: PropDef[] = [
       title="Sizes"
       description="Scale icons to any pixel size."
       :code="`<template>
-  <MIcon name=&quot;star&quot; :size=&quot;16&quot; />
-  <MIcon name=&quot;star&quot; :size=&quot;24&quot; />
-  <MIcon name=&quot;star&quot; :size=&quot;32&quot; />
-  <MIcon name=&quot;star&quot; :size=&quot;48&quot; />
+  <div class=&quot;flex flex-col items-start gap-3&quot;>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <MIcon name=&quot;star&quot; :size=&quot;16&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>16</span>
+    </div>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <MIcon name=&quot;star&quot; :size=&quot;24&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>24</span>
+    </div>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <MIcon name=&quot;star&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>32</span>
+    </div>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <MIcon name=&quot;star&quot; :size=&quot;48&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>48</span>
+    </div>
+  </div>
 </template>`"
+      :script="`import { MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-col items-start gap-3">
         <div class="flex items-center gap-2">
@@ -78,8 +101,13 @@ const iconProps: PropDef[] = [
     <ComponentDemo
       title="Filled"
       description="filled switches the glyph to its filled version. Material 3 uses it for selected icons, e.g. the active tab of a navigation bar."
-      :code="`<MIcon name=&quot;favorite&quot; />
-<MIcon name=&quot;favorite&quot; filled />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <div v-for=&quot;n in ['favorite', 'home', 'star', 'bookmark', 'notifications']&quot; :key=&quot;n&quot; class=&quot;flex items-center gap-2&quot;>
+    <MIcon :name=&quot;n&quot; :size=&quot;32&quot; class=&quot;text-primary&quot; />
+    <MIcon :name=&quot;n&quot; :size=&quot;32&quot; filled class=&quot;text-primary&quot; />
+  </div>
+</div>`"
+      :script="`import { MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <div v-for="n in ['favorite', 'home', 'star', 'bookmark', 'notifications']" :key="n" class="flex items-center gap-2">
@@ -92,11 +120,21 @@ const iconProps: PropDef[] = [
     <ComponentDemo
       title="Weight and grade"
       description="The Material Symbols font is variable: weight sets the stroke (100–700), grade fine-tunes its thickness without changing the size (-50 for light icons on a dark background, up to 200 for emphasis), opticalSize the stroke tuned for a size (20–48). The axes need the font loaded with them, as the link in Setup does."
-      :code="`<MIcon name=&quot;settings&quot; :weight=&quot;100&quot; />
-<MIcon name=&quot;settings&quot; :weight=&quot;400&quot; />
-<MIcon name=&quot;settings&quot; :weight=&quot;700&quot; />
-<MIcon name=&quot;settings&quot; :grade=&quot;-25&quot; />
-<MIcon name=&quot;settings&quot; :grade=&quot;200&quot; />`"
+      :code="`<div class=&quot;flex flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-6&quot;>
+    <div v-for=&quot;w in [100, 200, 300, 400, 500, 600, 700]&quot; :key=&quot;w&quot; class=&quot;flex flex-col items-center gap-1&quot;>
+      <MIcon name=&quot;settings&quot; :size=&quot;36&quot; :weight=&quot;w&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ w }}</span>
+    </div>
+  </div>
+  <div class=&quot;flex flex-wrap items-center gap-6&quot;>
+    <div v-for=&quot;g in [-50, -25, 0, 100, 200]&quot; :key=&quot;g&quot; class=&quot;flex flex-col items-center gap-1&quot;>
+      <MIcon name=&quot;favorite&quot; :size=&quot;36&quot; :grade=&quot;g&quot; class=&quot;text-primary&quot; />
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>GRAD {{ g }}</span>
+    </div>
+  </div>
+</div>`"
+      :script="`import { MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-col gap-4">
         <div class="flex flex-wrap items-center gap-6">

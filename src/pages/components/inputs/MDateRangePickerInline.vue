@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const range = ref<DateRange>({ start: null, end: null })
 const typed = ref<DateRange>({ start: null, end: null })
@@ -43,22 +44,29 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerInline</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The date range picker laid out in the page, Compose's <code>DateRangePicker</code>: a header with the title,
-      the range as the headline and a toggle to typing both dates, over the months: the weekdays fixed on top and
-      every month of yearRange one under another, scrolling (Compose's VerticalMonthsList; no arrows or year grid).
-      While picking it's 568dp tall (ContainerHeight); give it a height class to change that. A click starts the range, the
-      next one ends it, and an earlier day starts it again. For a field that opens it, use MDateRangePicker; for a
-      dialog, MDateRangePicker with mode="modal" (the same insides).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDateRangePickerInline</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The date range picker laid out in the page, Compose's <code>DateRangePicker</code>: a header with the title,
+        the range as the headline and a toggle to typing both dates, over the months: the weekdays fixed on top and
+        every month of yearRange one under another, scrolling (Compose's VerticalMonthsList; no arrows or year grid).
+        While picking it's 568dp tall (ContainerHeight); give it a height class to change that. A click starts the range, the
+        next one ends it, and an earlier day starts it again. For a field that opens it, use MDateRangePicker; for a
+        dialog, MDateRangePicker with mode="modal" (the same insides).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Date Range Picker"
       description="Pick a start and an end; the band joins them. Picking again starts a new range."
-      :code="`<template>
-  <MDateRangePickerInline v-model=&quot;range&quot; />
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap items-start gap-6&quot;>
+  <MDateRangePickerInline v-model=&quot;range&quot; class=&quot;rounded-[28px]&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ range.start ?? '…' }} → {{ range.end ?? '…' }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePickerInline, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="flex flex-wrap items-start gap-6">
         <MDateRangePickerInline v-model="range" class="rounded-[28px]" />
@@ -69,9 +77,14 @@ const slots: SlotDef[] = [
     <ComponentDemo
       title="Date Range Input"
       description="display-mode=&quot;input&quot; starts on Compose's DateRangeInput: start and end fields side by side. An end before the start shows &quot;Invalid date range input&quot; and the range isn't changed."
-      :code="`<template>
-  <MDateRangePickerInline v-model=&quot;range&quot; display-mode=&quot;input&quot; />
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap items-start gap-6&quot;>
+  <MDateRangePickerInline v-model=&quot;range&quot; display-mode=&quot;input&quot; class=&quot;rounded-[28px]&quot; />
+  <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ range.start ?? '…' }} → {{ range.end ?? '…' }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePickerInline, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="flex flex-wrap items-start gap-6">
         <MDateRangePickerInline v-model="typed" display-mode="input" class="rounded-[28px]" />

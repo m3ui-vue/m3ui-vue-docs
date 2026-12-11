@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const splitterProps: PropDef[] = [
   { name: 'direction', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Split direction' },
@@ -22,26 +23,35 @@ const splitterSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSplitter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Two resizable panels divided by a draggable bar with Material 3's drag handle (MDragHandle) on it. The
-      handle grows and darkens while you hold it, and it also works from the keyboard: focus it with Tab, then use
-      the arrow keys (Shift for steps of 10%) or Home/End.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSplitter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Two resizable panels divided by a draggable bar with Material 3's drag handle (MDragHandle) on it. The
+        handle grows and darkens while you hold it, and it also works from the keyboard: focus it with Tab, then use
+        the arrow keys (Shift for steps of 10%) or Home/End.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Horizontal Splitter"
       description="Drag the handle to resize two panels side by side."
       :code="`<template>
-  <MSplitter :initial-split=&quot;40&quot;>
-    <template #first>
-      <div class=&quot;h-full bg-primary-container/20 p-4&quot;>Left panel</div>
-    </template>
-    <template #second>
-      <div class=&quot;h-full bg-secondary-container/20 p-4&quot;>Right panel</div>
-    </template>
-  </MSplitter>
+  <div class=&quot;h-64 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <MSplitter :initial-split=&quot;40&quot;>
+      <template #first>
+        <div class=&quot;flex h-full items-center justify-center bg-primary-container/20 p-4 text-body-medium text-on-primary-container&quot;>
+          Left panel
+        </div>
+      </template>
+      <template #second>
+        <div class=&quot;flex h-full items-center justify-center bg-secondary-container/20 p-4 text-body-medium text-on-secondary-container&quot;>
+          Right panel
+        </div>
+      </template>
+    </MSplitter>
+  </div>
 </template>`"
+      :script="`import { MSplitter } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="h-64 w-full overflow-hidden rounded-xl border border-outline-variant">
         <MSplitter :initial-split="40">
@@ -63,15 +73,22 @@ const splitterSlots: SlotDef[] = [
       title="Vertical Splitter"
       description="Top and bottom panels with vertical dragging."
       :code="`<template>
-  <MSplitter direction=&quot;vertical&quot; :initial-split=&quot;60&quot;>
-    <template #first>
-      <div class=&quot;h-full bg-tertiary-container/20 p-4&quot;>Top panel</div>
-    </template>
-    <template #second>
-      <div class=&quot;h-full bg-primary-container/20 p-4&quot;>Bottom panel</div>
-    </template>
-  </MSplitter>
+  <div class=&quot;h-64 w-full overflow-hidden rounded-xl border border-outline-variant&quot;>
+    <MSplitter direction=&quot;vertical&quot; :initial-split=&quot;60&quot;>
+      <template #first>
+        <div class=&quot;flex h-full items-center justify-center bg-tertiary-container/20 p-4 text-body-medium&quot;>
+          Top panel
+        </div>
+      </template>
+      <template #second>
+        <div class=&quot;flex h-full items-center justify-center bg-primary-container/20 p-4 text-body-medium&quot;>
+          Bottom panel
+        </div>
+      </template>
+    </MSplitter>
+  </div>
 </template>`"
+      :script="`import { MSplitter } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="h-64 w-full overflow-hidden rounded-xl border border-outline-variant">
         <MSplitter direction="vertical" :initial-split="60">

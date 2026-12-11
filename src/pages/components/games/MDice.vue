@@ -7,25 +7,12 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pair = ref([3, 4])
 const total = computed(() => pair.value.reduce((s, v) => s + v, 0))
 const yahtzee = ref<InstanceType<typeof MDice>>()
 const five = ref([1, 2, 3, 4, 5])
-
-const basicCode = `<script setup lang="ts">
-const dice = ref([3, 4])
-<\/script>
-
-<template>
-  <!-- Tap the dice to roll -->
-  <MDice v-model="dice" />
-  <p>Total: {{ dice[0] + dice[1] }}</p>
-</template>`
-
-const moreCode = `<MDice ref="dice" v-model="five" :size="48" color="primary" :roll-on-click="false" />
-<MButton @click="dice.roll()">Roll</MButton>
-<MButton @click="dice.roll([6, 6, 6, 6, 6])">Five sixes</MButton>`
 
 const props: PropDef[] = [
   { name: 'modelValue', type: 'number[]', description: 'The faces showing (v-model); its length is how many dice there are' },
@@ -46,22 +33,43 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDice</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Six-sided dice in 3D that are thrown, bounce twice and settle on their faces, with opposite faces adding up to 7
-      like real ones. <code>roll([3, 5])</code> lands on those values; <code>roll()</code> draws them with
-      <code>crypto.getRandomValues</code>. The faces are a <code>v-model</code>, and screen readers hear the values and
-      their total.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDice</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Six-sided dice in 3D that are thrown, bounce twice and settle on their faces, with opposite faces adding up to 7
+        like real ones. <code>roll([3, 5])</code> lands on those values; <code>roll()</code> draws them with
+        <code>crypto.getRandomValues</code>. The faces are a <code>v-model</code>, and screen readers hear the values and
+        their total.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="A Pair" description="Tap the dice." :code="basicCode">
+    <ComponentDemo title="A Pair" description="Tap the dice." :code="`<div class=&quot;flex w-full flex-col items-center gap-2&quot;>
+  <MDice v-model=&quot;pair&quot; />
+  <span class=&quot;text-title-medium&quot;>Total: {{ total }}</span>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MDice } from '@m3ui-vue/m3ui-vue'
+
+const pair = ref([3, 4])
+const total = computed(() => pair.value.reduce((s, v) => s + v, 0))`">
       <div class="flex w-full flex-col items-center gap-2">
         <MDice v-model="pair" />
         <span class="text-title-medium">Total: {{ total }}</span>
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="Five Dice, a Role Color, Rolled From Code" description="roll() with no values, or roll([6, 6, 6, 6, 6])." :code="moreCode">
+    <ComponentDemo title="Five Dice, a Role Color, Rolled From Code" description="roll() with no values, or roll([6, 6, 6, 6, 6])." :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MDice ref=&quot;yahtzee&quot; v-model=&quot;five&quot; :size=&quot;48&quot; color=&quot;primary&quot; :roll-on-click=&quot;false&quot; />
+  <div class=&quot;flex gap-2&quot;>
+    <MButton icon=&quot;casino&quot; @click=&quot;yahtzee?.roll()&quot;>Roll</MButton>
+    <MButton variant=&quot;tonal&quot; @click=&quot;yahtzee?.roll([6, 6, 6, 6, 6])&quot;>Five sixes</MButton>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDice, MButton } from '@m3ui-vue/m3ui-vue'
+
+const yahtzee = ref<InstanceType<typeof MDice>>()
+const five = ref([1, 2, 3, 4, 5])`">
       <div class="flex w-full flex-col items-center gap-3">
         <MDice ref="yahtzee" v-model="five" :size="48" color="primary" :roll-on-click="false" />
         <div class="flex gap-2">

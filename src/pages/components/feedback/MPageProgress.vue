@@ -7,6 +7,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const pageProgress = usePageProgress()
 let pageProgressAutoTimer: ReturnType<typeof setTimeout> | null = null
@@ -41,21 +42,53 @@ const pageProgressApiTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPageProgress</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A thin bar pinned to the top or bottom edge of the viewport, for page/route-level loading state —
-      auto-wired to vue-router by default, or driven entirely by hand via usePageProgress().
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPageProgress</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A thin bar pinned to the top or bottom edge of the viewport, for page/route-level loading state —
+        auto-wired to vue-router by default, or driven entirely by hand via usePageProgress().
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Auto-wired to this site's router"
       description="Mounted once in App.vue with the default auto prop. Navigate anywhere in these docs — including with the button below — and the bar animates on its own via vue-router's beforeEach/afterEach hooks. No wiring needed beyond dropping the component in your root layout. Toggle position below to move the real bar between the top and bottom edges of the page."
-      :code="`<!-- App.vue — mounted once, persists across route changes -->
+      :code="`<!-- App.vue: mounted once, persists across route changes -->
 <template>
-  <MPageProgress position=&quot;top&quot; :thickness=&quot;3&quot; />
+  <MPageProgress :position=&quot;position&quot; :thickness=&quot;thickness&quot; :color=&quot;color&quot; />
   <RouterView />
+</template>
+
+<!-- Any page: the controls of this demo -->
+<template>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MButton variant=&quot;tonal&quot; icon=&quot;menu_book&quot; to=&quot;/components/data-display&quot;>Navigate to Data Display</MButton>
+    <MSegmentedButton
+      v-model=&quot;position&quot;
+      :options=&quot;[{ value: 'top', label: 'Top' }, { value: 'bottom', label: 'Bottom' }]&quot;
+    />
+    <MSegmentedButton
+      v-model=&quot;color&quot;
+      :options=&quot;[{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'error', label: 'Error' }]&quot;
+    />
+  </div>
+  <div class=&quot;mt-4 w-full&quot;>
+    <MSlider v-model=&quot;thickness&quot; :min=&quot;1&quot; :max=&quot;12&quot; :step=&quot;1&quot; label=&quot;Thickness&quot; show-value />
+  </div>
 </template>`"
-      :script="`import { MPageProgress } from '@m3ui-vue/m3ui-vue'`"
+      :script="`// pageProgressSettings.ts: shared by App.vue and the page with the controls
+import { ref } from 'vue'
+
+export const position = ref<'top' | 'bottom'>('top')
+export const thickness = ref(3)
+export const color = ref<'primary' | 'secondary' | 'tertiary' | 'error'>('primary')
+
+// App.vue
+import { MPageProgress } from '@m3ui-vue/m3ui-vue'
+import { position, thickness, color } from './pageProgressSettings'
+
+// The page with the controls imports the same three refs, plus the controls:
+// import { MButton, MSegmentedButton, MSlider } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton variant="tonal" icon="menu_book" to="/components/data-display">Navigate to Data Display</MButton>
@@ -76,12 +109,22 @@ const pageProgressApiTypes: TypeDef[] = [
     <ComponentDemo
       title="Manual control via usePageProgress()"
       description="Same shared state MPageProgress reads internally — call start() when work begins, done() when it finishes, or set(pct) if you know real progress (e.g. an upload). Useful without vue-router, or alongside it for non-navigation loading (a fetch, a background job)."
-      :code="`<MButton @click=&quot;start()&quot;>Start</MButton>
-<MButton @click=&quot;set(50)&quot;>Set 50%</MButton>
-<MButton @click=&quot;done()&quot;>Done</MButton>`"
-      :script="`import { usePageProgress } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;play_arrow&quot; @click=&quot;progress.start()&quot;>start()</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;percent&quot; @click=&quot;progress.set(50)&quot;>set(50)</MButton>
+  <MButton variant=&quot;tonal&quot; icon=&quot;check&quot; @click=&quot;progress.done()&quot;>done()</MButton>
+  <MButton variant=&quot;text&quot; icon=&quot;bolt&quot; @click=&quot;simulateLoad()&quot;>Simulate a 1.5s load</MButton>
+</div>`"
+      :script="`import { MButton, usePageProgress } from '@m3ui-vue/m3ui-vue'
 
-const { start, set, done } = usePageProgress()`"
+const progress = usePageProgress()
+let timer: ReturnType<typeof setTimeout> | null = null
+
+function simulateLoad() {
+  progress.start()
+  if (timer) clearTimeout(timer)
+  timer = setTimeout(() => progress.done(), 1500)
+}`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MButton variant="tonal" icon="play_arrow" @click="pageProgress.start()">start()</MButton>

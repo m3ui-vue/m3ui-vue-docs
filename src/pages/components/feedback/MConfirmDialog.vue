@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
 
@@ -44,30 +45,48 @@ const confirmEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MConfirmDialog</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger
-      color mode, and a loading state, so you don't have to hand-roll one for every "are you sure?" prompt.
-      To ask from code without placing one, <RouterLink to="/composables/useconfirm" class="text-primary underline">useConfirm()</RouterLink>
-      opens it for you and returns a promise.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MConfirmDialog</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger
+        color mode, and a loading state, so you don't have to hand-roll one for every "are you sure?" prompt.
+        To ask from code without placing one, <RouterLink to="/composables/useconfirm" class="text-primary underline">useConfirm()</RouterLink>
+        opens it for you and returns a promise.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Confirm Dialog"
       description="Pre-built confirmation dialog with loading state and danger mode."
-      :code="`<MConfirmDialog
+      :code="`<div class=&quot;flex gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;danger = false; open = true&quot;>Confirm</MButton>
+  <MButton variant=&quot;tonal&quot; color=&quot;error&quot; @click=&quot;danger = true; open = true&quot;>Danger</MButton>
+</div>
+<MConfirmDialog
   v-model=&quot;open&quot;
-  title=&quot;Delete item?&quot;
-  message=&quot;This action cannot be undone.&quot;
-  :danger=&quot;true&quot;
-  confirm-label=&quot;Delete&quot;
-  @confirm=&quot;handleDelete&quot;
+  :title=&quot;danger ? 'Delete item?' : 'Save changes?'&quot;
+  :message=&quot;danger ? 'This action cannot be undone.' : 'Your changes will be saved permanently.'&quot;
+  :danger=&quot;danger&quot;
+  :loading=&quot;loading&quot;
+  :confirm-label=&quot;danger ? 'Delete' : 'Save'&quot;
+  cancel-label=&quot;Cancel&quot;
+  @confirm=&quot;handleConfirm&quot;
 />`"
-      :script="`const open = ref(false)
+      :script="`import { ref } from 'vue'
+import { MConfirmDialog, MButton, useToast } from '@m3ui-vue/m3ui-vue'
 
-function handleDelete() {
-  // your logic
-  open.value = false
+const toast = useToast()
+const open = ref(false)
+const danger = ref(false)
+const loading = ref(false)
+
+function handleConfirm() {
+  loading.value = true
+  setTimeout(() => {
+    loading.value = false
+    open.value = false
+    toast.success('Action confirmed')
+  }, 1500)
 }`"
     >
       <div class="flex gap-3">
@@ -89,13 +108,19 @@ function handleDelete() {
     <ComponentDemo
       title="Without the close button"
       description="Set closable to false to hide the header X and force the user through Cancel/Confirm."
-      :code="`<MConfirmDialog
+      :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Sign Out</MButton>
+<MConfirmDialog
   v-model=&quot;open&quot;
   title=&quot;Sign out?&quot;
   message=&quot;You'll need to sign in again to access your account.&quot;
   :closable=&quot;false&quot;
-  @confirm=&quot;signOut&quot;
+  @confirm=&quot;open = false; toast.info('Signed out')&quot;
 />`"
+      :script="`import { ref } from 'vue'
+import { MConfirmDialog, MButton, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const open = ref(false)`"
     >
       <MButton variant="tonal" @click="noCloseOpen = true">Sign Out</MButton>
       <MConfirmDialog

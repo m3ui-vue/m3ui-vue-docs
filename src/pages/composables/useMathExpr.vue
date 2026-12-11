@@ -7,6 +7,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const source = ref('x^2 sin(x)')
 const x = ref('1.5')
@@ -35,19 +36,40 @@ const fns: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useMathExpr</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An expression people type, parsed as it changes: its tree, the error with its position while it's unfinished,
-      its TeX, its variables, and functions to evaluate, compile and differentiate it. Nothing throws. The same parser
-      is exported as plain functions. From <code>/math</code>, no dependencies.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useMathExpr</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An expression people type, parsed as it changes: its tree, the error with its position while it's unfinished,
+        its TeX, its variables, and functions to evaluate, compile and differentiate it. Nothing throws. The same parser
+        is exported as plain functions. From <code>/math</code>, no dependencies.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Parse, Evaluate, Differentiate"
       description="Type an expression of x."
-      :code="`const { tex, error, variables, evaluate, derivative } = useMathExpr(source)
-evaluate({ x: 1.5 })
-mathToString(derivative('x'))`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;grid grid-cols-1 gap-3 sm:grid-cols-[1fr_8rem]&quot;>
+    <MTextField v-model=&quot;source&quot; label=&quot;Expression&quot; class=&quot;font-mono&quot; :error=&quot;error ? \`\${error.message} (at \${error.index})\` : undefined&quot; />
+    <MTextField v-model=&quot;x&quot; label=&quot;x =&quot; type=&quot;number&quot; />
+  </div>
+  <div class=&quot;grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-body-medium&quot;>
+    <span class=&quot;text-on-surface-variant&quot;>TeX</span><MMath v-if=&quot;tex&quot; :tex=&quot;tex&quot; />
+    <span class=&quot;text-on-surface-variant&quot;>Variables</span><span class=&quot;font-mono&quot;>{{ variables.join(', ') || '—' }}</span>
+    <span class=&quot;text-on-surface-variant&quot;>Value</span><span class=&quot;font-mono&quot;>{{ Number.isNaN(value) ? 'NaN' : +value.toPrecision(10) }}</span>
+    <span class=&quot;text-on-surface-variant&quot;>d/dx</span><MMath v-if=&quot;d&quot; :expr=&quot;mathToString(d)&quot; />
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+import { useMathExpr, mathToString } from '@m3ui-vue/m3ui-vue/math'
+import { MMath } from '@m3ui-vue/m3ui-vue/math-tex'
+
+const source = ref('x^2 sin(x)')
+const x = ref('1.5')
+const { tex, error, variables, evaluate, derivative } = useMathExpr(source)
+const value = computed(() => evaluate({ x: Number(x.value) }))
+const d = computed(() => derivative('x'))`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_8rem]">

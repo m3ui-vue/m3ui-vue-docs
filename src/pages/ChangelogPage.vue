@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { MStack, MFlex, MChip, MIcon, MDivider, MCard } from '@m3ui-vue/m3ui-vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { MButton, MChip, MIcon, MIconButton, MSearchField, MShape } from '@m3ui-vue/m3ui-vue'
+import type { ShapeName } from '@m3ui-vue/m3ui-vue'
 
 interface ChangeEntry {
   added?: string[]
@@ -16,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.0.0',
-    date: 'Unreleased',
+    date: '2026-12-11',
     changes: {
       added: [
         'MTextField tonal: M3 Expressive text fields (rounded, tonal colors, outlined label inside)',
@@ -80,6 +83,8 @@ const versions: Version[] = [
         'MMenu offset, MTabs minTabWidth, MListItem longpress; MNavigationDrawer inline without border',
         'MSlider change / topToBottom / #thumb / #track / Page Up-Down; MBadge text; MLoadingIndicator shapes (real polygons by default); MCheckbox outlineWidth / checkmarkWidth',
         'MListDetail / MSupportingPane: resizable levitated pane, per-pane levitate-when, Compose anchors, pane titles; extra pane always shown from 1200px',
+        'The navigation components can fill the selected item\'s icon with fillSelected, and take containerColor/contentColor',
+        'MSearchBar trigger mode, href on MButton and MIconButton, and a scrolling inline navigation rail',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
@@ -130,6 +135,9 @@ const versions: Version[] = [
         'MBottomSheet: no shadow, partial state and full height by default; inline / partialAnchor / maxWidth',
         'MToolbar scrolls with a FAB, fading shadow; icon buttons take their container\'s content color; toggles morph only with morph',
         'Date pickers as Compose: vertical month list in the range dialog (full screen by default), locale week start, 48px rows, arrow keys between days, docked panel sizes',
+        'MFabMenu lists its items top to bottom as you declare them, like Compose: the last one sits next to the FAB',
+        'The range date picker opens full screen on phones and as a dialog on wider windows, switching as you resize',
+        'Links made with MButton or MIconButton now show hover and press feedback',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
@@ -152,6 +160,8 @@ const versions: Version[] = [
         'MNavigationDrawer inline: smooth collapse/expand in Chrome',
         'MSlider top-to-bottom vertical: no stray pixels while dragging',
         'Resizable levitated pane: taps on the handle keep the right state',
+        'FAB menus and FAB panels line up with the FAB\'s end edge in right-to-left pages',
+        'MSlider\'s label is now its accessible name, and disabled link buttons no longer navigate',
       ],
     },
   },
@@ -1944,137 +1954,663 @@ const versions: Version[] = [
   },
 ]
 
-function isLatest(v: Version) {
-  return v.version === versions[0]?.version
+// ── Presentation ─────────────────────────────────────────────────────────────────────────────────
+// Everything below only reads `versions`. Versions are grouped into release series (major.minor); old series stay
+// collapsed and render nothing but their header until opened (or until a search finds something in them), so the
+// page stays light however long the list grows.
+
+type Kind = keyof ChangeEntry
+
+const KINDS: { key: Kind; label: string; icon: string; text: string; dot: string; container: string }[] = [
+  { key: 'added', label: 'Added', icon: 'add_circle', text: 'text-tertiary', dot: 'bg-tertiary', container: 'bg-tertiary-container text-on-tertiary-container' },
+  { key: 'changed', label: 'Changed', icon: 'swap_horiz', text: 'text-primary', dot: 'bg-primary', container: 'bg-primary-container text-on-primary-container' },
+  { key: 'fixed', label: 'Fixed', icon: 'bug_report', text: 'text-error', dot: 'bg-error', container: 'bg-error-container text-on-error-container' },
+]
+
+/** A headline for the releases that have one (shown in the hero and on major series) */
+const releaseTitles: Record<string, string> = {
+  '2.0.0': 'Material 3 Expressive',
+  '1.0.0': 'All of M3 core',
+  '0.1.0': 'The first release',
 }
 
-function isMajorMinor(v: Version) {
-  return v.version.endsWith('.0')
+const route = useRoute()
+const router = useRouter()
+const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const latest = versions[0]!
+const latestUnreleased = latest.date === 'Unreleased'
+const countOf = (v: Version, k: Kind) => v.changes[k]?.length ?? 0
+const latestCounts = KINDS.map((k) => ({ ...k, n: countOf(latest, k.key) }))
+const firstDate = versions[versions.length - 1]?.date ?? ''
+const totalChanges = versions.reduce((n, v) => n + KINDS.reduce((m, k) => m + countOf(v, k.key), 0), 0)
+
+function parts(version: string) {
+  const [major = 0, minor = 0, patch = 0] = version.split('.').map((n) => parseInt(n, 10) || 0)
+  return { major, minor, patch }
+}
+const anchorOf = (version: string) => `v${version.replace(/\./g, '-')}`
+const seriesKeyOf = (version: string) => {
+  const p = parts(version)
+  return `${p.major}.${p.minor}`
+}
+
+const dateFmt = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+function fmtDate(date: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date
+  return dateFmt.format(new Date(`${date}T00:00:00Z`))
+}
+
+// ── Search and filters ──
+const query = ref('')
+const q = ref('')
+let debounce = 0
+watch(query, (value) => {
+  window.clearTimeout(debounce)
+  debounce = window.setTimeout(() => { q.value = value.trim().toLowerCase() }, 140)
+})
+const kinds = ref<Kind[]>(['added', 'changed', 'fixed'])
+const filtering = computed(() => q.value !== '' || kinds.value.length < KINDS.length)
+
+function toggleKind(k: Kind, on: boolean) {
+  if (on) kinds.value = KINDS.map((x) => x.key).filter((x) => x === k || kinds.value.includes(x))
+  else kinds.value = kinds.value.filter((x) => x !== k)
+}
+function only(k: Kind) {
+  kinds.value = [k]
+  query.value = ''
+  q.value = ''
+  nextTick(() => listEl.value?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }))
+}
+function clearFilters() {
+  kinds.value = KINDS.map((x) => x.key)
+  query.value = ''
+  q.value = ''
+}
+
+interface ShownVersion {
+  v: Version
+  anchor: string
+  release: boolean
+  items: Record<Kind, string[]>
+  count: number
+}
+interface Series {
+  key: string
+  slug: string
+  major: boolean
+  title: string
+  versions: ShownVersion[]
+  from: string
+  to: string
+  counts: Record<Kind, number>
+  count: number
+}
+
+const shownVersions = computed<ShownVersion[]>(() => {
+  const term = q.value.replace(/^v(?=\d)/, '')
+  const out: ShownVersion[] = []
+  for (const v of versions) {
+    // Typing a version number ("1.13", "v2.0.0") lists that version whole
+    const versionHit = term !== '' && /^\d+(\.\d+){0,2}\.?$/.test(term) && (v.version === term || v.version.startsWith(term.endsWith('.') ? term : `${term}.`))
+    const items = { added: [], changed: [], fixed: [] } as Record<Kind, string[]>
+    let count = 0
+    for (const k of kinds.value) {
+      const list = v.changes[k] ?? []
+      const kept = term === '' || versionHit ? list : list.filter((t) => t.toLowerCase().includes(term))
+      items[k] = kept
+      count += kept.length
+    }
+    if (filtering.value && count === 0) continue
+    out.push({ v, anchor: anchorOf(v.version), release: parts(v.version).patch === 0, items, count })
+  }
+  return out
+})
+
+const series = computed<Series[]>(() => {
+  const out: Series[] = []
+  for (const sv of shownVersions.value) {
+    const key = seriesKeyOf(sv.v.version)
+    let s = out[out.length - 1]
+    if (!s || s.key !== key) {
+      const p = parts(sv.v.version)
+      s = {
+        key,
+        slug: `series-${key.replace('.', '-')}`,
+        major: p.minor === 0 && p.major > 0,
+        title: releaseTitles[`${key}.0`] ?? '',
+        versions: [],
+        from: sv.v.date,
+        to: sv.v.date,
+        counts: { added: 0, changed: 0, fixed: 0 },
+        count: 0,
+      }
+      out.push(s)
+    }
+    s.versions.push(sv)
+    s.from = sv.v.date
+    for (const k of KINDS) s.counts[k.key] += sv.items[k.key].length
+    s.count += sv.count
+  }
+  return out
+})
+
+// All series, unfiltered: the jump rail
+const allSeries = [...new Set(versions.map((v) => seriesKeyOf(v.version)))].map((key) => ({
+  key,
+  slug: `series-${key.replace('.', '-')}`,
+  major: key.endsWith('.0') && !key.startsWith('0.'),
+}))
+
+// ── Open / closed ──
+// The newest series (and, while filtering, the first ones with matches) open by themselves; the reader's own
+// toggles win over that.
+const AUTO_OPEN = 3
+const userOpen = ref(new Set<string>())
+const userClosed = ref(new Set<string>())
+function isOpen(key: string, index: number) {
+  if (userOpen.value.has(key)) return true
+  if (userClosed.value.has(key)) return false
+  return index < AUTO_OPEN
+}
+function toggle(key: string, index: number) {
+  const open = new Set(userOpen.value)
+  const closed = new Set(userClosed.value)
+  if (isOpen(key, index)) {
+    open.delete(key)
+    closed.add(key)
+  } else {
+    closed.delete(key)
+    open.add(key)
+  }
+  userOpen.value = open
+  userClosed.value = closed
+}
+const allOpen = computed(() => series.value.every((s, i) => isOpen(s.key, i)))
+function setAll(open: boolean) {
+  const keys = series.value.map((s) => s.key)
+  userOpen.value = open ? new Set(keys) : new Set()
+  userClosed.value = open ? new Set() : new Set(keys)
+}
+function openSeries(key: string) {
+  if (userOpen.value.has(key)) return
+  const open = new Set(userOpen.value)
+  open.add(key)
+  const closed = new Set(userClosed.value)
+  closed.delete(key)
+  userOpen.value = open
+  userClosed.value = closed
+}
+
+// A link to a version or a series opens it; the router's own hash handling then scrolls to it once it exists
+function openFromHash(hash: string) {
+  const m = hash.match(/^#v?(\d+)[.-](\d+)(?:[.-](\d+))?$/) ?? hash.match(/^#series-(\d+)-(\d+)$/)
+  if (!m) return
+  const key = `${m[1]}.${m[2]}`
+  if (filtering.value && !series.value.some((s) => s.key === key)) clearFilters()
+  openSeries(key)
+  // "#v2.0.0" (dots) isn't a selector the router can find: point it at the real anchor
+  if (m[3] !== undefined && hash !== `#${anchorOf(`${m[1]}.${m[2]}.${m[3]}`)}`) {
+    router.replace({ hash: `#${anchorOf(`${m[1]}.${m[2]}.${m[3]}`)}` })
+  }
+}
+watch(() => route.hash, (h) => { if (h) openFromHash(h) })
+onMounted(() => { if (route.hash) openFromHash(route.hash) })
+
+function jump(slug: string, key: string) {
+  if (filtering.value && !series.value.some((s) => s.key === key)) clearFilters()
+  openSeries(key)
+  router.replace({ hash: `#${slug}` })
+}
+
+const listEl = ref<HTMLElement | null>(null)
+
+// ── Text: component, composable and directive names read as code; search hits are marked ──
+const NAME = /(\bM[A-Z][A-Za-z0-9]+\b|\buse[A-Z][A-Za-z]+\b|\bv-[a-z][a-z-]*[a-z]\b|\bcreateM3UI\b)/g
+interface Seg { text: string; code: boolean; hit: boolean }
+function segments(text: string): Seg[] {
+  const term = q.value.replace(/^v(?=\d)/, '')
+  const pieces: { text: string; hit: boolean }[] = []
+  if (term) {
+    const lower = text.toLowerCase()
+    let at = 0
+    for (let i = lower.indexOf(term); i !== -1; i = lower.indexOf(term, at)) {
+      if (i > at) pieces.push({ text: text.slice(at, i), hit: false })
+      pieces.push({ text: text.slice(i, i + term.length), hit: true })
+      at = i + term.length
+    }
+    if (at < text.length) pieces.push({ text: text.slice(at), hit: false })
+  } else {
+    pieces.push({ text, hit: false })
+  }
+  const out: Seg[] = []
+  for (const p of pieces) {
+    p.text.split(NAME).forEach((t, i) => {
+      if (t) out.push({ text: t, code: i % 2 === 1, hit: p.hit })
+    })
+  }
+  return out
+}
+
+// ── Hero art: the release's shape morphs while the hero is on screen ──
+const heroShapes: ShapeName[] = ['SoftBurst', 'Cookie9Sided', 'Flower', 'Sunny', 'Clover8Leaf', 'Cookie12Sided']
+const heroStep = ref(0)
+const heroEl = ref<HTMLElement | null>(null)
+let heroTimer = 0
+let heroIo: IntersectionObserver | null = null
+onMounted(() => {
+  if (reduced || !heroEl.value || typeof IntersectionObserver === 'undefined') return
+  heroIo = new IntersectionObserver(([e]) => {
+    window.clearInterval(heroTimer)
+    heroTimer = e?.isIntersecting ? window.setInterval(() => { if (!document.hidden) heroStep.value++ }, 2600) : 0
+  })
+  heroIo.observe(heroEl.value)
+})
+onUnmounted(() => {
+  heroIo?.disconnect()
+  window.clearInterval(heroTimer)
+  window.clearTimeout(debounce)
+})
+
+/** Series marks cycle through these, so neighbors never share an outline */
+const seriesShapes: ShapeName[] = ['Cookie9Sided', 'Clover4Leaf', 'Sunny', 'Gem', 'Flower', 'Pill', 'Cookie6Sided', 'Puffy', 'Arch', 'PuffyDiamond', 'Cookie4Sided', 'Bun']
+const seriesTones = [
+  'bg-primary text-on-primary',
+  'bg-secondary text-on-secondary',
+  'bg-tertiary text-on-tertiary',
+]
+function seriesIndex(key: string) {
+  return allSeries.findIndex((s) => s.key === key)
 }
 </script>
 
 <template>
-  <MStack gap="xl" class="mx-auto max-w-3xl px-4 py-10">
-    <!-- Header -->
-    <MStack gap="sm">
-      <MFlex align="center" gap="sm">
-        <MIcon name="history" class="text-primary" :size="28" />
-        <h1 class="text-display-small font-medium text-on-surface">Changelog</h1>
-      </MFlex>
-      <p class="text-body-large text-on-surface-variant">
-        All notable changes to <code class="rounded bg-surface-variant px-1.5 py-0.5 text-on-surface-variant">@m3ui-vue/m3ui-vue</code>, version by version.
-      </p>
-    </MStack>
-
-    <MDivider />
-
-    <!-- Timeline -->
-    <MStack gap="0">
-      <div
-        v-for="(entry, i) in versions"
-        :key="entry.version"
-        class="relative ps-8"
-        :class="{ 'pb-10': i < versions.length - 1 }"
-      >
-        <!-- Timeline line -->
-        <div
-          v-if="i < versions.length - 1"
-          class="absolute start-[11px] top-6 bottom-0 w-px bg-outline-variant"
-        />
-
-        <!-- Timeline dot -->
-        <div
-          class="absolute start-0 top-1 flex h-6 w-6 items-center justify-center rounded-full"
-          :class="isLatest(entry) ? 'bg-primary' : isMajorMinor(entry) ? 'bg-secondary-container' : 'bg-surface-variant'"
-        >
-          <MIcon
-            :name="isLatest(entry) ? 'new_releases' : isMajorMinor(entry) ? 'upgrade' : 'commit'"
-            :size="14"
-            :class="isLatest(entry) ? 'text-on-primary' : isMajorMinor(entry) ? 'text-on-secondary-container' : 'text-on-surface-variant'"
-          />
-        </div>
-
-        <!-- Version card -->
-        <MCard variant="outlined" class="overflow-hidden">
-          <!-- Card header -->
-          <div
-            class="flex items-center justify-between px-5 py-3"
-            :class="isMajorMinor(entry) ? 'bg-secondary-container/30' : ''"
-          >
-            <MFlex align="center" gap="sm">
-              <span class="text-title-medium font-semibold text-on-surface">
-                v{{ entry.version }}
-              </span>
-              <MChip v-if="isLatest(entry)" tone="primary" size="small" icon="new_releases">
-                Latest
-              </MChip>
-              <MChip v-else-if="isMajorMinor(entry)" size="small" icon="upgrade">
-                Minor
-              </MChip>
-            </MFlex>
-            <span class="text-body-small text-on-surface-variant">{{ entry.date }}</span>
+  <div class="@container changelog flex flex-col gap-8">
+    <!-- ══ HERO: the newest release ══════════════════════════════ -->
+    <section ref="heroEl" class="relative isolate overflow-hidden rounded-[48px] bg-primary text-on-primary">
+      <MShape shape="Cookie12Sided" :animate="false" class="pointer-events-none absolute -bottom-32 -start-24 -z-10 h-80 w-80 text-on-primary opacity-[0.07]" aria-hidden="true" />
+      <div class="grid gap-8 px-6 py-8 @3xl:grid-cols-[minmax(0,1fr)_auto] @3xl:gap-10 @3xl:px-12 @3xl:py-12">
+        <div class="flex min-w-0 flex-col gap-6">
+          <div>
+            <h1 class="flex items-center gap-2 text-title-large font-medium">
+              <MIcon name="history" :size="26" />
+              Changelog
+            </h1>
+            <p class="mt-1 text-body-large text-on-primary/80">
+              All notable changes to <code class="rounded-md bg-on-primary/12 px-1.5 py-0.5 font-mono text-[0.9em]">@m3ui-vue/m3ui-vue</code>, version by version.
+            </p>
           </div>
 
-          <MDivider />
+          <div class="flex flex-col items-start gap-3">
+            <span class="inline-flex items-center gap-2 rounded-full bg-on-primary py-1 pe-3 ps-1 text-label-large text-primary">
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-primary text-on-primary">
+                <MIcon :name="latestUnreleased ? 'pending' : 'new_releases'" :size="18" />
+              </span>
+              {{ latestUnreleased ? 'Coming next · Unreleased' : `Latest · ${fmtDate(latest.date)}` }}
+            </span>
+            <RouterLink
+              :to="{ hash: `#${anchorOf(latest.version)}` }"
+              class="hero-version rounded-[24px] no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-on-primary"
+            >
+              {{ latest.version }}
+            </RouterLink>
+            <p v-if="releaseTitles[latest.version]" class="text-headline-small font-medium tracking-[-0.01em] @3xl:text-headline-medium">
+              {{ releaseTitles[latest.version] }}
+            </p>
+          </div>
 
-          <!-- Changes -->
-          <MStack gap="sm" class="px-5 py-4">
-            <!-- Added -->
-            <div v-if="entry.changes.added?.length">
-              <MFlex align="center" gap="xs" class="mb-2">
-                <MIcon name="add_circle" :size="16" class="text-tertiary" />
-                <span class="text-label-medium font-medium text-tertiary">Added</span>
-              </MFlex>
-              <ul class="space-y-1 ps-1">
-                <li
-                  v-for="item in entry.changes.added"
-                  :key="item"
-                  class="flex items-start gap-2 text-body-medium text-on-surface-variant"
-                >
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tertiary" />
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
+          <!-- What's in it: each count filters the list down to that kind -->
+          <div class="grid grid-cols-3 gap-2 @3xl:max-w-xl">
+            <button
+              v-for="(k, i) in latestCounts"
+              :key="k.key"
+              type="button"
+              v-state-layer
+              v-ripple
+              class="relative flex flex-col items-start gap-1 overflow-hidden p-4 text-start outline-offset-2 focus-visible:outline-2 focus-visible:outline-on-primary"
+              :class="[k.container, i === 1 ? 'rounded-[16px]' : 'rounded-[32px]']"
+              :aria-label="`Show only ${k.label.toLowerCase()} changes`"
+              @click="only(k.key)"
+            >
+              <MIcon :name="k.icon" :size="20" />
+              <span class="text-display-small font-bold leading-none tracking-[-0.04em] tabular-nums">{{ k.n }}</span>
+              <span class="text-label-large">{{ k.label }}</span>
+            </button>
+          </div>
 
-            <!-- Changed -->
-            <div v-if="entry.changes.changed?.length">
-              <MFlex align="center" gap="xs" class="mb-2">
-                <MIcon name="swap_horiz" :size="16" class="text-primary" />
-                <span class="text-label-medium font-medium text-primary">Changed</span>
-              </MFlex>
-              <ul class="space-y-1 ps-1">
-                <li
-                  v-for="item in entry.changes.changed"
-                  :key="item"
-                  class="flex items-start gap-2 text-body-medium text-on-surface-variant"
-                >
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
+          <p class="text-body-medium text-on-primary/80">
+            {{ versions.length }} releases and {{ totalChanges.toLocaleString('en') }} changes since {{ fmtDate(firstDate) }}.
+          </p>
+        </div>
 
-            <!-- Fixed -->
-            <div v-if="entry.changes.fixed?.length">
-              <MFlex align="center" gap="xs" class="mb-2">
-                <MIcon name="bug_report" :size="16" class="text-error" />
-                <span class="text-label-medium font-medium text-error">Fixed</span>
-              </MFlex>
-              <ul class="space-y-1 ps-1">
-                <li
-                  v-for="item in entry.changes.fixed"
-                  :key="item"
-                  class="flex items-start gap-2 text-body-medium text-on-surface-variant"
-                >
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-error" />
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
-          </MStack>
-        </MCard>
+        <!-- The release's mark -->
+        <div class="relative mx-auto hidden aspect-square w-64 self-center @xl:block @3xl:w-72" aria-hidden="true">
+          <MShape :shape="heroShapes[heroStep % heroShapes.length]!" class="h-full w-full text-primary-container" />
+          <span class="absolute inset-0 grid place-items-center text-[5.5rem] font-bold tracking-[-0.06em] text-on-primary-container">
+            {{ latest.version.split('.').slice(0, 2).join('.') }}
+          </span>
+          <span class="absolute -bottom-2 -end-2 h-20 w-20 rounded-full bg-tertiary-container" />
+          <span class="absolute -top-1 start-2 h-12 w-12 rounded-[14px] bg-secondary-container" />
+        </div>
       </div>
-    </MStack>
-  </MStack>
+    </section>
+
+    <!-- ══ TOOLBAR: search, kinds, open/close ═══════════════════ -->
+    <div class="sticky top-0 z-20 -mx-4 bg-surface/95 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+      <div class="flex flex-wrap items-center gap-2 @3xl:flex-nowrap @3xl:gap-3">
+        <MSearchField
+          v-model="query"
+          placeholder="Search changes, or type a version"
+          clearable
+          class="min-w-0 basis-full @3xl:flex-1 @3xl:basis-auto"
+        />
+        <div class="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto @3xl:flex-none">
+          <MChip
+            v-for="k in KINDS"
+            :key="k.key"
+            type="filter"
+            :selected="kinds.includes(k.key)"
+            :icon="kinds.includes(k.key) ? undefined : k.icon"
+            class="shrink-0"
+            @update:selected="toggleKind(k.key, $event)"
+          >
+            {{ k.label }}
+          </MChip>
+        </div>
+        <MIconButton
+          :icon="allOpen ? 'unfold_less' : 'unfold_more'"
+          :label="allOpen ? 'Collapse every version' : 'Expand every version'"
+          variant="tonal"
+          class="shrink-0"
+          @click="setAll(!allOpen)"
+        />
+      </div>
+      <p v-if="filtering" class="mt-2 flex flex-wrap items-center gap-x-3 text-body-medium text-on-surface-variant" aria-live="polite">
+        <span>
+          {{ series.reduce((n, s) => n + s.count, 0) }} {{ series.reduce((n, s) => n + s.count, 0) === 1 ? 'change' : 'changes' }}
+          in {{ shownVersions.length }} {{ shownVersions.length === 1 ? 'version' : 'versions' }}
+        </span>
+        <button type="button" class="rounded-full text-label-large text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary" @click="clearFilters">
+          Clear filters
+        </button>
+      </p>
+    </div>
+
+    <div ref="listEl" class="grid scroll-mt-40 grid-cols-[minmax(0,1fr)] gap-8 @4xl:grid-cols-[minmax(0,1fr)_7.5rem]">
+      <!-- ══ RAIL: jump to a series ══════════════════════════════ -->
+      <nav aria-label="Jump to a version" class="min-w-0 @4xl:order-2">
+        <ul class="flex gap-1.5 overflow-x-auto pb-1 @4xl:sticky @4xl:top-28 @4xl:max-h-[calc(100dvh-12rem)] @4xl:flex-col @4xl:overflow-y-auto @4xl:pb-0" role="list">
+          <li v-for="s in allSeries" :key="s.key" class="shrink-0">
+            <button
+              type="button"
+              v-state-layer
+              class="relative w-full overflow-hidden px-3.5 py-1.5 text-start text-label-large tabular-nums outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
+              :class="s.major
+                ? 'rounded-[12px] bg-primary-container font-bold text-on-primary-container'
+                : 'rounded-full bg-surface-container text-on-surface-variant'"
+              @click="jump(s.slug, s.key)"
+            >
+              {{ s.key }}
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ══ SERIES ══════════════════════════════════════════════ -->
+      <div class="flex min-w-0 flex-col gap-4">
+        <div v-if="series.length === 0" class="flex flex-col items-center gap-4 rounded-[40px] bg-surface-container-low px-6 py-14 text-center">
+          <MShape shape="Ghostish" class="h-24 w-24 text-secondary-container" aria-hidden="true" />
+          <p class="text-headline-small font-medium text-on-surface">Nothing matches</p>
+          <p class="max-w-md text-body-large text-on-surface-variant">Try another word, a component name such as MSlider, or a version number.</p>
+          <MButton variant="tonal" morph icon="filter_alt_off" @click="clearFilters">Clear filters</MButton>
+        </div>
+
+        <section
+          v-for="(s, si) in series"
+          :id="s.slug"
+          :key="s.key"
+          class="series scroll-mt-40"
+          :class="s.major ? 'is-major' : ''"
+        >
+          <!-- Header: the whole bar opens and closes the series -->
+          <button
+            type="button"
+            v-state-layer
+            class="series-head relative flex w-full items-center gap-4 overflow-hidden text-start outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
+            :class="s.major
+              ? 'rounded-[40px] bg-primary-container p-5 text-on-primary-container @3xl:p-7'
+              : isOpen(s.key, si) ? 'rounded-[28px] bg-surface-container p-3 pe-4 text-on-surface' : 'rounded-full bg-surface-container-low p-3 pe-4 text-on-surface'"
+            :aria-expanded="isOpen(s.key, si)"
+            :aria-controls="`${s.slug}-body`"
+            @click="toggle(s.key, si)"
+          >
+            <MShape
+              v-if="s.major"
+              :shape="isOpen(s.key, si) ? 'Cookie9Sided' : 'Circle'"
+              class="pointer-events-none absolute -end-10 -top-16 h-56 w-56 text-primary opacity-15"
+              aria-hidden="true"
+            />
+            <span v-if="!s.major" class="relative grid h-12 w-12 shrink-0 place-items-center" aria-hidden="true">
+              <MShape
+                :shape="seriesShapes[seriesIndex(s.key) % seriesShapes.length]!"
+                class="absolute inset-0 h-full w-full"
+                :class="['text-primary', 'text-secondary', 'text-tertiary'][seriesIndex(s.key) % 3]"
+              />
+              <MIcon :name="isOpen(s.key, si) ? 'folder_open' : 'folder'" :size="20" class="relative" :class="seriesTones[seriesIndex(s.key) % 3]!.split(' ')[1]" />
+            </span>
+            <span class="relative min-w-0 flex-1">
+              <span class="flex flex-wrap items-baseline gap-x-3">
+                <span
+                  class="font-bold tabular-nums"
+                  :class="s.major ? 'text-[clamp(3rem,10cqw,5.5rem)] leading-[0.9] tracking-[-0.05em]' : 'text-headline-medium tracking-[-0.03em]'"
+                >{{ s.key }}</span>
+                <span v-if="s.title" class="text-title-large font-medium">{{ s.title }}</span>
+                <span v-else-if="s.major" class="text-title-medium opacity-80">Major release</span>
+              </span>
+              <span class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-medium opacity-80">
+                <span>{{ s.from === s.to ? fmtDate(s.to) : `${fmtDate(s.from)} – ${fmtDate(s.to)}` }}</span>
+                <span>{{ s.versions.length }} {{ s.versions.length === 1 ? 'release' : 'releases' }}</span>
+                <span class="flex items-center gap-2">
+                  <template v-for="k in KINDS" :key="k.key">
+                    <span v-if="s.counts[k.key]" class="inline-flex items-center gap-1 tabular-nums">
+                      <span class="h-2 w-2 rounded-full" :class="k.dot" />{{ s.counts[k.key] }}
+                      <span class="sr-only">{{ k.label.toLowerCase() }}</span>
+                    </span>
+                  </template>
+                </span>
+              </span>
+            </span>
+            <MIcon
+              name="expand_more"
+              :size="28"
+              class="relative shrink-0 transition-transform duration-300"
+              :class="isOpen(s.key, si) ? 'rotate-180' : ''"
+            />
+          </button>
+
+          <!-- Versions: rendered only while open -->
+          <div v-if="isOpen(s.key, si)" :id="`${s.slug}-body`" class="versions">
+            <article
+              v-for="sv in s.versions"
+              :id="sv.anchor"
+              :key="sv.v.version"
+              class="version scroll-mt-40"
+              :class="sv.release ? 'is-release' : 'is-patch'"
+            >
+              <header class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <RouterLink
+                  :to="{ hash: `#${sv.anchor}` }"
+                  class="group inline-flex items-center gap-1 rounded-md font-bold tabular-nums text-on-surface no-underline outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
+                  :class="sv.release ? 'text-headline-small tracking-[-0.02em]' : 'text-title-large'"
+                  :title="`Link to v${sv.v.version}`"
+                >
+                  v{{ sv.v.version }}
+                  <MIcon name="link" :size="18" class="opacity-0 transition-opacity group-hover:opacity-60 group-focus-visible:opacity-60" />
+                </RouterLink>
+                <span
+                  v-if="sv.v.date === 'Unreleased'"
+                  class="rounded-full bg-tertiary-container px-2.5 py-0.5 text-label-medium text-on-tertiary-container"
+                >Unreleased</span>
+                <span v-else class="text-body-medium text-on-surface-variant">{{ fmtDate(sv.v.date) }}</span>
+                <span
+                  v-if="sv.v === versions.find((v) => v.date !== 'Unreleased')"
+                  class="rounded-full bg-primary px-2.5 py-0.5 text-label-medium text-on-primary"
+                >Latest</span>
+              </header>
+
+              <div class="flex flex-col gap-4">
+                <template v-for="k in KINDS" :key="k.key">
+                  <div v-if="sv.items[k.key].length">
+                    <p class="mb-2 flex items-center gap-1.5 text-label-large font-medium" :class="k.text">
+                      <MIcon :name="k.icon" :size="18" />
+                      {{ k.label }}
+                      <span class="tabular-nums opacity-70">{{ sv.items[k.key].length }}</span>
+                    </p>
+                    <ul class="changes" role="list">
+                      <li v-for="(item, ii) in sv.items[k.key]" :key="ii" :data-kind="k.key">
+                        <span>
+                          <template v-for="(seg, gi) in segments(item)" :key="gi"><code v-if="seg.code" :class="{ hit: seg.hit }">{{ seg.text }}</code><mark v-else-if="seg.hit">{{ seg.text }}</mark><template v-else>{{ seg.text }}</template></template>
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </template>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.hero-version {
+  font-size: clamp(4rem, 16cqw, 9rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.versions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-inline-start: 1.5rem;
+}
+/* The thread the versions of a series hang from */
+.versions::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0.5rem;
+  width: 4px;
+  border-radius: 9999px;
+  background: var(--color-outline-variant);
+}
+@container (min-width: 48rem) {
+  .versions {
+    padding-inline-start: 2.5rem;
+  }
+  .versions::before {
+    inset-inline-start: 1.125rem;
+  }
+}
+
+.version {
+  position: relative;
+  min-width: 0;
+}
+.version::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.6rem;
+  inset-inline-start: -1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: -0.25rem 0;
+  border: 4px solid var(--color-surface);
+  border-radius: 9999px;
+  background: var(--color-outline);
+}
+:where([dir='rtl']) .version::before {
+  translate: 0.25rem 0;
+}
+@container (min-width: 48rem) {
+  .version::before {
+    inset-inline-start: -2.5rem;
+    translate: 0.375rem 0;
+  }
+  :where([dir='rtl']) .version::before {
+    translate: -0.375rem 0;
+  }
+}
+.version.is-release {
+  border-radius: 32px;
+  background: var(--color-surface-container-low);
+  padding: 1.25rem;
+}
+.version.is-release::before {
+  background: var(--color-primary);
+  border-radius: 6px;
+  rotate: 45deg;
+}
+.version.is-patch {
+  border-radius: 16px;
+  border: 1px solid var(--color-outline-variant);
+  padding: 1rem 1.25rem;
+}
+@container (min-width: 48rem) {
+  .version.is-release {
+    padding: 1.75rem 2rem;
+  }
+}
+.is-major .version.is-release {
+  background: var(--color-surface-container);
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.changes li {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body-large);
+  line-height: var(--text-body-large--line-height);
+  overflow-wrap: anywhere;
+}
+/* The bullet in the kind's color */
+.changes li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: calc((var(--text-body-large--line-height) - 6px) / 2);
+  border-radius: 2px;
+  background: var(--bullet);
+}
+.changes li[data-kind='added'] { --bullet: var(--color-tertiary); }
+.changes li[data-kind='changed'] { --bullet: var(--color-primary); }
+.changes li[data-kind='fixed'] { --bullet: var(--color-error); }
+.changes code {
+  border-radius: 6px;
+  background: var(--color-surface-container-high);
+  padding: 0 0.3em;
+  color: var(--color-on-surface);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.88em;
+}
+.changes mark,
+.changes code.hit {
+  border-radius: 4px;
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+}
+</style>

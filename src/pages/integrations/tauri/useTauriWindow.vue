@@ -3,6 +3,8 @@ import { useTauriWindow } from '@m3ui-vue/tauri'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import DesktopOnlyNote from '@/components/guide/integrations/DesktopOnlyNote.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
 const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
@@ -95,14 +97,16 @@ const actions: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useTauriWindow</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The window your Vue app runs in: its state (reactive), the desktop's window button layout, and what the desktop
-      offers around it, the taskbar or dock progress, badges and attention. Every caller shares one state, read once
-      through <code :class="code">@tauri-apps/api</code>. Each action needs its permission (see
-      <RouterLink to="/integrations/tauri" class="text-primary underline">Setup</RouterLink>); one that's missing is
-      logged, not thrown. In a browser it's inert, so the same app runs on the web.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useTauriWindow</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The window your Vue app runs in: its state (reactive), the desktop's window button layout, and what the desktop
+        offers around it, the taskbar or dock progress, badges and attention. Every caller shares one state, read once
+        through <code :class="code">@tauri-apps/api</code>. Each action needs its permission (see
+        <RouterLink to="/integrations/tauri" class="text-primary underline">Setup</RouterLink>); one that's missing is
+        logged, not thrown. In a browser it's inert, so the same app runs on the web.
+      </p>
+    </PageHeader>
 
     <ComponentDemo title="State" description="Live in Tauri. Here, in a browser, it shows what your app sees on the web." :code="stateCode">
       <dl class="grid w-full grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4">
@@ -114,11 +118,11 @@ const actions: PropDef[] = [
     </ComponentDemo>
 
     <ComponentDemo title="Taskbar, Dock and Attention" description="Progress on the app's taskbar button or dock icon, a badge count, and a flash when something needs the user." :code="progressCode">
-      <p class="text-body-medium text-on-surface-variant">Desktop only: try it in the playground's “Taskbar / dock” card.</p>
+      <DesktopOnlyNote icon="desktop_windows">Desktop only: try it in the playground's “Taskbar / dock” card.</DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo title="A Title Bar of Your Own" description="Everything MTitleBar uses is here, for a bar you draw yourself." :code="ownBarCode">
-      <p class="text-body-medium text-on-surface-variant">Dragging and the window buttons only work inside Tauri.</p>
+      <DesktopOnlyNote icon="drag_pan">Dragging and the window buttons only work inside Tauri.</DesktopOnlyNote>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">State</h3>

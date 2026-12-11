@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const reads = ref<ScanResult[]>([])
 const onDetect = (r: ScanResult) => reads.value.unshift(r)
@@ -32,23 +33,37 @@ const scannerEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MQRScanner</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Reads QR codes and barcodes with the camera, through an M3 viewfinder that flashes on each read. It uses the
-      browser's BarcodeDetector (Chrome and Edge, on Android and desktop); in browsers without it (Firefox, desktop
-      Safari), pass a detector of yours, such as jsQR, or it says the browser can't. Needs https (or localhost): try it
-      on a phone with any QR code.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MQRScanner</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Reads QR codes and barcodes with the camera, through an M3 viewfinder that flashes on each read. It uses the
+        browser's BarcodeDetector (Chrome and Edge, on Android and desktop); in browsers without it (Firefox, desktop
+        Safari), pass a detector of yours, such as jsQR, or it says the browser can't. Needs https (or localhost): try it
+        on a phone with any QR code.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Scan, and list what's read"
       description="Turn the camera on and point it at a QR code: each read is listed (links open). The same code isn't repeated for two seconds."
-      :code="`<MQRScanner @detect=&quot;(r) => reads.unshift(r)&quot; />`"
-      :script="`import { MQRScanner } from '@m3ui-vue/m3ui-vue'
-// Where BarcodeDetector is missing:
-// import jsQR from 'jsqr'
-// const detector = (f) => { const c = jsQR(f.data, f.width, f.height); return c && { rawValue: c.data, format: 'qr_code' } }
-// <MQRScanner :detector=&quot;detector&quot; />`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-sm flex-col gap-3 p-4&quot;>
+  <MQRScanner @detect=&quot;onDetect&quot; />
+  <ul class=&quot;flex max-h-40 flex-col gap-1 overflow-y-auto text-body-medium&quot;>
+    <li v-if=&quot;!reads.length&quot; class=&quot;text-on-surface-variant&quot;>Nothing read yet</li>
+    <li v-for=&quot;(r, i) in reads&quot; :key=&quot;i&quot; class=&quot;truncate&quot;>
+      <span class=&quot;text-label-small text-on-surface-variant&quot;>{{ r.format }}</span>
+      <a v-if=&quot;isUrl(r.rawValue)&quot; :href=&quot;r.rawValue&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;ms-2 text-primary underline&quot;>{{ r.rawValue }}</a>
+      <span v-else class=&quot;ms-2&quot;>{{ r.rawValue }}</span>
+    </li>
+  </ul>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MCard, MQRScanner } from '@m3ui-vue/m3ui-vue'
+import type { ScanResult } from '@m3ui-vue/m3ui-vue'
+
+const reads = ref<ScanResult[]>([])
+const onDetect = (r: ScanResult) => reads.value.unshift(r)
+const isUrl = (s: string) => /^https?:\\/\\//.test(s)`"
     >
       <MCard variant="outlined" class="flex w-full max-w-sm flex-col gap-3 p-4">
         <MQRScanner @detect="onDetect" />

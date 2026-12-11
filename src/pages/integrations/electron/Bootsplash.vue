@@ -4,6 +4,8 @@ import SplashGallery from '@/components/demos/SplashGallery.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import DesktopOnlyNote from '@/components/guide/integrations/DesktopOnlyNote.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
 const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
@@ -116,13 +118,15 @@ const renderer: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Bootsplash</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small window shown the moment your app starts, with its logo, a loading bar and a status line, that hands over to
-      the app's window once that's ready, as Discord's launcher does. It's a self-contained page, so it's on screen before
-      your bundle has loaded, built from M3 parts: the surface container, extra-large corners, title and body type, and the
-      linear progress indicator with its gap and stop dot. From the second launch on it wears your user's theme and palette.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Bootsplash</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small window shown the moment your app starts, with its logo, a loading bar and a status line, that hands over to
+        the app's window once that's ready, as Discord's launcher does. It's a self-contained page, so it's on screen before
+        your bundle has loaded, built from M3 parts: the surface container, extra-large corners, title and body type, and the
+        linear progress indicator with its gap and stop dot. From the second launch on it wears your user's theme and palette.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Preview"
@@ -145,7 +149,7 @@ const renderer: PropDef[] = [
       description="Give it a duration and the bar fills by itself over that long (it still waits for the app if that's slower); leave it out and it goes as soon as the app is ready, with the bar on your steps or indeterminate."
       :code="durationCode"
     >
-      <p class="text-body-medium text-on-surface-variant">Try both in the preview above: Play a start, or Fill in 3 s.</p>
+      <DesktopOnlyNote icon="play_circle">Try both in the preview above: Play a start, or Fill in 3 s.</DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo
@@ -153,7 +157,7 @@ const renderer: PropDef[] = [
       description="By default the window shows at its ready-to-show. To show it with its first data already loaded, let the page say when, and drive the bar meanwhile."
       :code="rendererCode"
     >
-      <p class="text-body-medium text-on-surface-variant">Desktop only: the playground runs a pretend start (<code :class="code">M3_SPLASH=0</code> skips it).</p>
+      <DesktopOnlyNote icon="hourglass_top">Desktop only: the playground runs a pretend start (<code>M3_SPLASH=0</code> skips it).</DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo
@@ -161,10 +165,10 @@ const renderer: PropDef[] = [
       description="Before the app has ever run there's no theme to remember: the splash uses the M3 baseline, or these."
       :code="colorsCode"
     >
-      <p class="text-body-medium text-on-surface-variant">
-        The page keeps its colors in the userData folder (<code :class="code">m3-splash.json</code>) whenever the theme,
-        palette or contrast change; <code :class="code">remember: false</code> ignores them.
-      </p>
+      <DesktopOnlyNote icon="save">
+        The page keeps its colors in the userData folder (<code>m3-splash.json</code>) whenever the theme,
+        palette or contrast change; <code>remember: false</code> ignores them.
+      </DesktopOnlyNote>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">createSplash(options)</h3>

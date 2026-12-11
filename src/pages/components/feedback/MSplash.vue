@@ -44,26 +44,42 @@ const splashEvents: EventDef[] = [
 
 const nativeCode = `// main.ts: Capacitor's own splash waits (launchAutoHide: false in capacitor.config)
 import { hideNativeSplash } from '@m3ui-vue/capacitor/splash'`
+import PageHeader from '@/components/PageHeader.vue'
 </script>
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSplash</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A launch screen over the whole app while it starts: the logo (an image or a Material Symbol) centered on the
-      surface color, the app's name, a loading indicator if it takes a while, and an exit where the logo grows a
-      little as everything fades. M3 leaves the launch screen to the platform, so this isn't a spec component; it's
-      the piece that continues a native app's own splash (Android, iOS) while yours loads its data.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSplash</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A launch screen over the whole app while it starts: the logo (an image or a Material Symbol) centered on the
+        surface color, the app's name, a loading indicator if it takes a while, and an exit where the logo grows a
+        little as everything fades. M3 leaves the launch screen to the platform, so this isn't a spec component; it's
+        the piece that continues a native app's own splash (Android, iOS) while yours loads its data.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="At startup"
       description="Start it shown, and turn it off when the app is ready. Past loadingDelay a loading indicator appears."
-      :code="`<MSplash v-model=&quot;booting&quot; icon=&quot;bolt&quot; title=&quot;Chime&quot; :min-duration=&quot;600&quot;>
-  <template #footer>v2.4</template>
+      :code="`<div class=&quot;flex flex-wrap gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; @click=&quot;boot(1200)&quot;>Fast start</MButton>
+  <MButton variant=&quot;tonal&quot; @click=&quot;boot(3000)&quot;>Slow start</MButton>
+</div>
+<MSplash v-model=&quot;booting&quot; icon=&quot;bolt&quot; title=&quot;Chime&quot; :min-duration=&quot;600&quot;>
+  <template #footer>{{ slow ? 'Loading your library…' : 'v2.4' }}</template>
 </MSplash>`"
-      :script="`const booting = ref(true)
-loadEverything().then(() => (booting.value = false))`"
+      :script="`import { ref } from 'vue'
+import { MSplash, MButton } from '@m3ui-vue/m3ui-vue'
+
+// Boots a fake app: the splash covers the page for a while, as it would at startup
+const booting = ref(false)
+const slow = ref(false)
+function boot(ms: number) {
+  slow.value = ms > 1500
+  booting.value = true
+  setTimeout(() => (booting.value = false), ms)
+}`"
     >
       <div class="flex flex-wrap gap-3">
         <MButton variant="tonal" @click="boot(1200)">Fast start</MButton>

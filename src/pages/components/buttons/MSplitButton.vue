@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const splitButtonProps: PropDef[] = [
   { name: 'label', type: 'string', description: 'Main button label (or its content in the #leading slot)' },
@@ -56,25 +57,31 @@ const splitItems = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSplitButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A button split into a main action and a dropdown toggle — click the main part for the primary action, the
-      arrow for alternatives. As in Compose, the arrow sits a little toward the flatter inner side so it looks
-      centered in the asymmetric shape, and moves back to the middle as the corners open.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSplitButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A button split into a main action and a dropdown toggle — click the main part for the primary action, the
+        arrow for alternatives. As in Compose, the arrow sits a little toward the flatter inner side so it looks
+        centered in the asymmetric shape, and moves back to the middle as the corners open.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Split Button"
       description="Click the main part for the primary action, the arrow for alternatives."
-      :code="`<MSplitButton
-  label=&quot;Send&quot;
-  icon=&quot;send&quot;
-  :items=&quot;[
-    { label: 'Schedule send', icon: 'schedule_send' },
-    { label: 'Save draft', icon: 'drafts' },
-  ]&quot;
-  @click=&quot;send()&quot;
-/>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MSplitButton label=&quot;Send&quot; icon=&quot;send&quot; variant=&quot;filled&quot; :items=&quot;splitItems&quot; />
+  <MSplitButton label=&quot;Save&quot; icon=&quot;save&quot; variant=&quot;tonal&quot; :items=&quot;splitItems&quot; />
+  <MSplitButton label=&quot;Export&quot; icon=&quot;download&quot; variant=&quot;outlined&quot; :items=&quot;splitItems&quot; />
+  <MSplitButton label=&quot;Share&quot; icon=&quot;share&quot; variant=&quot;elevated&quot; :items=&quot;splitItems&quot; />
+</div>`"
+      :script="`import { MSplitButton } from '@m3ui-vue/m3ui-vue'
+
+const splitItems = [
+  { label: 'Schedule send', icon: 'schedule_send', onClick: () => {} },
+  { label: 'Save draft', icon: 'drafts', onClick: () => {} },
+  { label: 'Discard', icon: 'delete', onClick: () => {} },
+]`"
     >
       <div class="flex flex-wrap items-center gap-4">
         <MSplitButton label="Send" icon="send" variant="filled" :items="splitItems" />
@@ -87,9 +94,18 @@ const splitItems = [
     <ComponentDemo
       title="Colors"
       description="Available in primary, secondary, and tertiary color schemes."
-      :code="`<MSplitButton label=&quot;Send&quot; color=&quot;primary&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; color=&quot;secondary&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; color=&quot;tertiary&quot; :items=&quot;items&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MSplitButton label=&quot;Primary&quot; icon=&quot;send&quot; color=&quot;primary&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;Secondary&quot; icon=&quot;send&quot; color=&quot;secondary&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;Tertiary&quot; icon=&quot;send&quot; color=&quot;tertiary&quot; :items=&quot;items&quot; />
+</div>`"
+      :script="`import { MSplitButton } from '@m3ui-vue/m3ui-vue'
+
+const items = [
+  { label: 'Schedule send', icon: 'schedule_send', onClick: () => {} },
+  { label: 'Save draft', icon: 'drafts', onClick: () => {} },
+  { label: 'Discard', icon: 'delete', onClick: () => {} },
+]`"
     >
       <div class="flex flex-wrap items-center gap-4">
         <MSplitButton label="Primary" icon="send" color="primary" :items="splitItems" />
@@ -101,14 +117,23 @@ const splitItems = [
     <ComponentDemo
       title="Custom Menu"
       description="Use the menu slot for fully custom dropdown content instead of items."
-      :code="`<MSplitButton label=&quot;Actions&quot; icon=&quot;bolt&quot;>
-  <template #menu=&quot;{ close }&quot;>
-    <div class=&quot;rounded-xl bg-surface-container p-4&quot;>
-      <p>Custom content here</p>
-      <button @click=&quot;close()&quot;>Close</button>
-    </div>
-  </template>
-</MSplitButton>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MSplitButton label=&quot;Actions&quot; icon=&quot;bolt&quot; variant=&quot;tonal&quot;>
+    <template #menu=&quot;{ close }&quot;>
+      <div class=&quot;w-56 overflow-hidden rounded-xl bg-surface-container py-2 shadow-elevation-2&quot;>
+        <button
+          v-for=&quot;item in ['Copy link', 'Duplicate', 'Move to folder', 'Archive']&quot;
+          :key=&quot;item&quot;
+          type=&quot;button&quot;
+          class=&quot;flex w-full cursor-pointer items-center px-4 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8&quot;
+          @click=&quot;close()&quot;
+        >
+          {{ item }}
+        </button>
+      </div>
+    </template>
+  </MSplitButton>
+</div>`"
     >
       <div class="flex flex-wrap items-center gap-4">
         <MSplitButton label="Actions" icon="bolt" variant="tonal">
@@ -132,11 +157,20 @@ const splitItems = [
     <ComponentDemo
       title="Sizes"
       description="Five sizes matching MButton. Hover or press either half and its inner corners open up (M3 Expressive's shape morph, larger on each size); the open arrow becomes a circle."
-      :code="`<MSplitButton label=&quot;Send&quot; size=&quot;xs&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; size=&quot;sm&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; size=&quot;md&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; size=&quot;lg&quot; :items=&quot;items&quot; />
-<MSplitButton label=&quot;Send&quot; size=&quot;xl&quot; :items=&quot;items&quot; />`"
+      :code="`<div class=&quot;flex flex-col items-start gap-3&quot;>
+  <MSplitButton label=&quot;XS&quot; icon=&quot;send&quot; size=&quot;xs&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;SM&quot; icon=&quot;send&quot; size=&quot;sm&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;MD&quot; icon=&quot;send&quot; size=&quot;md&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;LG&quot; icon=&quot;send&quot; size=&quot;lg&quot; :items=&quot;items&quot; />
+  <MSplitButton label=&quot;XL&quot; icon=&quot;send&quot; size=&quot;xl&quot; :items=&quot;items&quot; />
+</div>`"
+      :script="`import { MSplitButton } from '@m3ui-vue/m3ui-vue'
+
+const items = [
+  { label: 'Schedule send', icon: 'schedule_send', onClick: () => {} },
+  { label: 'Save draft', icon: 'drafts', onClick: () => {} },
+  { label: 'Discard', icon: 'delete', onClick: () => {} },
+]`"
     >
       <div class="flex flex-col items-start gap-3">
         <MSplitButton label="XS" icon="send" size="xs" :items="splitItems" />
@@ -150,14 +184,22 @@ const splitItems = [
     <ComponentDemo
       title="Trailing action and custom content"
       description="With trailing-action the trailing button does something of its own instead of opening a menu (Compose's TrailingButton(onClick)). The #leading and #trailing slots take any content."
-      :code="`<MSplitButton label=&quot;Play&quot; icon=&quot;play_arrow&quot; trailing-action trailing-icon=&quot;shuffle&quot; trailing-label=&quot;Shuffle&quot; @click=&quot;play&quot; @trailing-click=&quot;shuffle&quot; />
+      :code="`<div class=&quot;flex flex-wrap items-center gap-4&quot;>
+  <MSplitButton label=&quot;Play&quot; icon=&quot;play_arrow&quot; trailing-action trailing-icon=&quot;shuffle&quot; trailing-label=&quot;Shuffle&quot; />
+  <MSplitButton variant=&quot;filled&quot; :items=&quot;items&quot;>
+    <template #leading>
+      <span class=&quot;flex size-6 items-center justify-center rounded-full bg-tertiary text-label-small text-on-tertiary&quot;>A</span>
+      Send to Ana
+    </template>
+  </MSplitButton>
+</div>`"
+      :script="`import { MSplitButton } from '@m3ui-vue/m3ui-vue'
 
-<MSplitButton variant=&quot;filled&quot; :items=&quot;items&quot;>
-  <template #leading>
-    <img src=&quot;/ana.jpg&quot; alt=&quot;&quot; class=&quot;size-6 rounded-full&quot; />
-    Send to Ana
-  </template>
-</MSplitButton>`"
+const items = [
+  { label: 'Schedule send', icon: 'schedule_send', onClick: () => {} },
+  { label: 'Save draft', icon: 'drafts', onClick: () => {} },
+  { label: 'Discard', icon: 'delete', onClick: () => {} },
+]`"
     >
       <div class="flex flex-wrap items-center gap-4">
         <MSplitButton label="Play" icon="play_arrow" trailing-action trailing-icon="shuffle" trailing-label="Shuffle" />

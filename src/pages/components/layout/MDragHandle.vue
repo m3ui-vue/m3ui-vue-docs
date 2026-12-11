@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const dragHandleProps: PropDef[] = [
   { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'vertical is a tall capsule, for dragging sideways (between side-by-side panes); horizontal is a wide one, for dragging up and down' },
@@ -33,20 +34,25 @@ function onUp() {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDragHandle</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's drag handle: the small capsule people drag to resize or move something, most often the divider
-      between two panes. At rest it's a thin outline-colored pill; while held or dragged it grows and turns
-      on-surface. It only draws the handle: the dragging is yours to implement (MSplitter uses it for its divider).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDragHandle</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's drag handle: the small capsule people drag to resize or move something, most often the divider
+        between two panes. At rest it's a thin outline-colored pill; while held or dragged it grows and turns
+        on-surface. It only draws the handle: the dragging is yours to implement (MSplitter uses it for its divider).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Orientations"
       description="Press and hold a handle to see its pressed look."
       :code="`<template>
-  <MDragHandle />
-  <MDragHandle orientation=&quot;horizontal&quot; />
+  <div class=&quot;flex items-center gap-12&quot;>
+    <MDragHandle />
+    <MDragHandle orientation=&quot;horizontal&quot; />
+  </div>
 </template>`"
+      :script="`import { MDragHandle } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex items-center gap-12">
         <MDragHandle />
@@ -58,33 +64,46 @@ function onUp() {
       title="Resizing a Pane"
       description="Put the handle in the 24px space between two panes and pass dragging while the pointer is down."
       :code="`<template>
-  <div class=&quot;flex h-56&quot;>
-    <aside :style=&quot;{ width: width + 'px' }&quot;>Folders</aside>
+  <div class=&quot;flex h-56 w-full overflow-hidden rounded-xl bg-surface-container p-2&quot;>
+    <aside class=&quot;shrink-0 rounded-lg bg-surface p-4 text-body-medium&quot; :style=&quot;{ width: \`\${panelWidth}px\` }&quot;>
+      <p class=&quot;mb-2 text-title-small&quot;>Folders</p>
+      <p class=&quot;text-on-surface-variant&quot;>Inbox</p>
+      <p class=&quot;text-on-surface-variant&quot;>Archive</p>
+      <p class=&quot;text-on-surface-variant&quot;>Trash</p>
+    </aside>
     <div
-      class=&quot;flex w-6 cursor-col-resize items-center justify-center&quot;
+      class=&quot;flex w-6 shrink-0 cursor-col-resize items-center justify-center&quot;
       style=&quot;touch-action: none&quot;
       @pointerdown=&quot;onDown&quot;
       @pointermove=&quot;onMove&quot;
       @pointerup=&quot;onUp&quot;
+      @pointercancel=&quot;onUp&quot;
     >
       <MDragHandle :dragging=&quot;dragging&quot; />
     </div>
-    <main class=&quot;flex-1&quot;>Messages</main>
+    <main class=&quot;min-w-0 flex-1 rounded-lg bg-surface p-4 text-body-medium text-on-surface-variant&quot;>
+      <p class=&quot;mb-2 text-title-small text-on-surface&quot;>Messages</p>
+      Drag the handle to resize the folder pane ({{ panelWidth }}px).
+    </main>
   </div>
 </template>`"
-      :script="`const width = ref(180)
+      :script="`import { ref } from 'vue'
+import { MDragHandle } from '@m3ui-vue/m3ui-vue'
+
+// A side panel resized with the handle
+const panelWidth = ref(180)
 const dragging = ref(false)
 let startX = 0
 let startWidth = 0
-
 function onDown(e: PointerEvent) {
   dragging.value = true
   startX = e.clientX
-  startWidth = width.value
+  startWidth = panelWidth.value
   ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
 }
 function onMove(e: PointerEvent) {
-  if (dragging.value) width.value = Math.min(320, Math.max(120, startWidth + e.clientX - startX))
+  if (!dragging.value) return
+  panelWidth.value = Math.min(320, Math.max(120, startWidth + e.clientX - startX))
 }
 function onUp() {
   dragging.value = false

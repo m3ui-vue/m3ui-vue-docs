@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const guide = '/pdf/pocket-gardens.pdf'
 
@@ -100,16 +101,18 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MPdfViewer</h1>
-    <p class="mb-4 text-body-large text-on-surface-variant">
-      A PDF viewer on pdf.js, after Android's PdfViewer and Google Drive's: pages that scroll continuously, rendered
-      only near the view, with selectable text and working links. Zoom to the width, the page or a percentage, with
-      Ctrl + wheel, a trackpad or touch pinch, or a double click. Search marks every match in the text; a side panel
-      shows thumbnails and the outline; a page indicator follows the scroll. With <code>annotate</code>, highlight
-      text, add notes and draw, kept as JSON in <code>v-model:annotations</code>. Available from the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/pdf</code> entry point, with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pdfjs-dist</code> installed.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MPdfViewer</h1>
+      <p class="mb-4 text-body-large text-on-surface-variant">
+        A PDF viewer on pdf.js, after Android's PdfViewer and Google Drive's: pages that scroll continuously, rendered
+        only near the view, with selectable text and working links. Zoom to the width, the page or a percentage, with
+        Ctrl + wheel, a trackpad or touch pinch, or a double click. Search marks every match in the text; a side panel
+        shows thumbnails and the outline; a page indicator follows the scroll. With <code>annotate</code>, highlight
+        text, add notes and draw, kept as JSON in <code>v-model:annotations</code>. Available from the
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">/pdf</code> entry point, with
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pdfjs-dist</code> installed.
+      </p>
+    </PageHeader>
     <p class="mb-8 text-body-medium text-on-surface-variant">
       Set pdf.js's worker once, so documents parse off the main thread:
       <code class="rounded bg-surface-container-high px-1.5 py-0.5">import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'</code>
@@ -121,12 +124,16 @@ const types: TypeDef[] = [
       title="Basic"
       description="A ten-page guide with an outline and links: try the table of contents, the search (Ctrl+F), the thumbnails and the zoom."
       flush
-      :code="`<MPdfViewer v-model:page=&quot;page&quot; src=&quot;/pdf/pocket-gardens.pdf&quot; class=&quot;h-[640px] rounded-xl&quot; />`"
-      :script="`import { MPdfViewer, setPdfWorker } from '@m3ui-vue/m3ui-vue/pdf'
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+      :code="`<div class=&quot;flex flex-col gap-2 p-4 sm:p-6&quot;>
+  <MPdfViewer v-model:page=&quot;page&quot; :src=&quot;guide&quot; class=&quot;h-[640px] rounded-xl&quot; />
+  <p class=&quot;text-center text-body-small text-on-surface-variant&quot;>Page {{ zoomLabel }}</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MPdfViewer } from '@m3ui-vue/m3ui-vue/pdf'
 
-setPdfWorker(workerSrc) // once, e.g. in main.ts
-const page = ref(1)`"
+const guide = '/pdf/pocket-gardens.pdf'
+const page = ref(1)
+const zoomLabel = computed(() => page.value)`"
     >
       <div class="flex flex-col gap-2 p-4 sm:p-6">
         <MPdfViewer v-model:page="page" :src="guide" class="h-[640px] rounded-xl" />
@@ -138,14 +145,36 @@ const page = ref(1)`"
       title="Annotations"
       description="The edit button opens the toolbar: highlight text, place notes, draw in four widths, erase, undo. Selecting text with the select tool offers Copy and Highlight; a click or a tap on an annotation (a highlight too) opens it for a comment, another color or deleting it."
       flush
-      :code="`<MPdfViewer
-  :src=&quot;file.url&quot;
-  v-model:annotations=&quot;annotations&quot;
-  annotate
-  author=&quot;Mara&quot;
-/>`"
-      :script="`const annotations = ref<PdfAnnotation[]>(await api.get('/files/pocket-gardens/annotations'))
-watch(annotations, (list) => api.put('/files/pocket-gardens/annotations', list))`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <MPdfViewer :src=&quot;guide&quot; :annotations=&quot;annotations&quot; annotate author=&quot;Mara&quot; :page=&quot;3&quot; class=&quot;h-[640px] rounded-xl&quot; @update:annotations=&quot;onAnnotations&quot; />
+  <div class=&quot;rounded-lg bg-surface-container p-3 font-mono text-body-small text-on-surface-variant&quot;>
+    <p v-if=&quot;!log.length&quot;>{{ annotations.length }} annotation(s). Changes show here.</p>
+    <p v-for=&quot;(l, i) in log&quot; :key=&quot;i&quot;>{{ l }}</p>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MPdfViewer, type PdfAnnotation } from '@m3ui-vue/m3ui-vue/pdf'
+
+const guide = '/pdf/pocket-gardens.pdf'
+// Annotations, kept as JSON (here, also shown as a save log)
+const annotations = ref<PdfAnnotation[]>([
+  {
+    id: 'welcome',
+    type: 'note',
+    page: 3,
+    color: '#FFE14D',
+    at: [470, 760],
+    text: 'Start here: three pots teach more than twelve.',
+    createdAt: '2026-10-30T12:00:00.000Z',
+  },
+])
+const log = ref<string[]>([])
+function onAnnotations(next: PdfAnnotation[]) {
+  const before = annotations.value.length
+  annotations.value = next
+  const verb = next.length > before ? 'POST' : next.length < before ? 'DELETE' : 'PATCH'
+  log.value = [\`\${verb} /api/files/pocket-gardens/annotations (\${next.length})\`, ...log.value].slice(0, 4)
+}`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <MPdfViewer :src="guide" :annotations="annotations" annotate author="Mara" :page="3" class="h-[640px] rounded-xl" @update:annotations="onAnnotations" />
@@ -160,7 +189,10 @@ watch(annotations, (list) => api.put('/files/pocket-gardens/annotations', list))
       title="Password Protected"
       description="An encrypted file asks for its password (it's m3ui). Pass password to try one first."
       flush
-      :code="`<MPdfViewer src=&quot;/pdf/lease-protected.pdf&quot; />`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MPdfViewer src=&quot;/pdf/lease-protected.pdf&quot; class=&quot;h-[520px] rounded-xl&quot; />
+</div>`"
+      :script="`import { MPdfViewer } from '@m3ui-vue/m3ui-vue/pdf'`"
     >
       <div class="p-4 sm:p-6">
         <MPdfViewer src="/pdf/lease-protected.pdf" class="h-[520px] rounded-xl" />
@@ -171,10 +203,25 @@ watch(annotations, (list) => api.put('/files/pocket-gardens/annotations', list))
       title="Your Own File"
       description="src takes a File straight from an input (or bytes, or a Blob): nothing is uploaded."
       flush
-      :code="`<input type=&quot;file&quot; accept=&quot;application/pdf&quot; @change=&quot;file = $event.target.files[0]&quot; />
-<MPdfViewer :src=&quot;file&quot;>
-  <template #empty>Pick a PDF to read it here</template>
-</MPdfViewer>`"
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <input ref=&quot;input&quot; type=&quot;file&quot; accept=&quot;application/pdf&quot; class=&quot;hidden&quot; @change=&quot;pick&quot; />
+  <MButton icon=&quot;upload_file&quot; variant=&quot;tonal&quot; class=&quot;self-start&quot; @click=&quot;input?.click()&quot;>Open a PDF</MButton>
+  <MPdfViewer :src=&quot;file&quot; :title=&quot;file?.name&quot; class=&quot;h-[520px] rounded-xl&quot;>
+    <template #empty>
+      <p class=&quot;text-body-large text-on-surface-variant&quot;>Pick a PDF to read it here</p>
+    </template>
+  </MPdfViewer>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton } from '@m3ui-vue/m3ui-vue'
+import { MPdfViewer } from '@m3ui-vue/m3ui-vue/pdf'
+
+// Your own file
+const file = ref<File | null>(null)
+const input = ref<HTMLInputElement>()
+function pick(e: Event) {
+  file.value = (e.target as HTMLInputElement).files?.[0] ?? null
+}`"
     >
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <input ref="input" type="file" accept="application/pdf" class="hidden" @change="pick" />

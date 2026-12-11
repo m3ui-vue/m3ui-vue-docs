@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { iconMap } from '@/nav/sections'
+import PageHeader from '@/components/PageHeader.vue'
+import OverviewGrid from '@/components/OverviewGrid.vue'
 
 const components = [
   { name: 'MTabs', description: 'Switches between views with an animated sliding indicator.' },
@@ -19,6 +19,8 @@ const components = [
   { name: 'MTopAppBar', description: 'A top app bar in center, small, medium, and large M3 layouts.' },
   { name: 'MBottomAppBar', description: 'A bottom bar with actions and a FAB, standard or flexible, that can hide while scrolling.' },
   { name: 'MSearchBar', description: 'A search field that expands into a docked panel or fullscreen overlay.' },
+  { name: 'MAppBarRow', description: 'A row of app bar actions that folds what does not fit into an overflow menu.' },
+  { name: 'MAppBarColumn', description: 'App bar actions stacked top to bottom for a vertical toolbar, with the same overflow menu.' },
   { name: 'MAppBarWithSearch', description: 'A top app bar with a search bar in place of the title, or the search floating on its own.' },
   { name: 'MAppBar', description: 'A simple, generic slot-based app bar.' },
 ]
@@ -26,26 +28,13 @@ const components = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Navigation</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Components for navigating between views, sections, and pages.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Navigation</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Components for navigating between views, sections, and pages.
+      </p>
+    </PageHeader>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <router-link
-        v-for="c in components"
-        :key="c.name"
-        :to="`/components/navigation/${c.name.toLowerCase()}`"
-        class="no-underline"
-      >
-        <MCard clickable class="flex h-full flex-col gap-2 p-4">
-          <div class="flex items-center gap-2">
-            <MIcon :name="iconMap[c.name] ?? 'code'" :size="22" class="text-primary" />
-            <span class="text-title-medium font-medium">{{ c.name }}</span>
-          </div>
-          <p class="text-body-small text-on-surface-variant">{{ c.description }}</p>
-        </MCard>
-      </router-link>
-    </div>
+    <OverviewGrid :items="components" base="/components/navigation" />
   </div>
 </template>

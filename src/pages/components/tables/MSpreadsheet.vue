@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // ── An order: totals by formula, money formatted
 const order = ref<SpreadsheetCell[][]>([
@@ -107,29 +108,42 @@ const fns = 'SUM, AVERAGE, MIN, MAX, PRODUCT, COUNT, COUNTA, COUNTBLANK, SUMIF, 
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSpreadsheet</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An editable grid of cells, like a small Excel or Google Sheets: type into cells, select ranges, copy and paste
-      to and from Excel, drag the fill handle, formulas with relative and <code>$</code>-locked references, undo,
-      frozen rows and columns, resizable columns. Only the rows in view are rendered. Not an M3 spec component: for
-      showing rows rather than editing cells, use
-      <RouterLink to="/components/tables/mdatatable" class="text-primary underline">MDataTable</RouterLink>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSpreadsheet</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An editable grid of cells, like a small Excel or Google Sheets: type into cells, select ranges, copy and paste
+        to and from Excel, drag the fill handle, formulas with relative and <code>$</code>-locked references, undo,
+        frozen rows and columns, resizable columns. Only the rows in view are rendered. Not an M3 spec component: for
+        showing rows rather than editing cells, use
+        <RouterLink to="/components/tables/mdatatable" class="text-primary underline">MDataTable</RouterLink>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="An order"
       description="Change a quantity or a price: the totals follow. Select D2 and drag its corner down, or copy a block and paste it into Excel."
-      :code="`<MSpreadsheet v-model=&quot;cells&quot; :rows=&quot;12&quot; :cols=&quot;5&quot; :frozen-rows=&quot;1&quot; :column-widths=&quot;[200, 70, 110, 120]&quot; :format=&quot;format&quot; />`"
-      :script="`const cells = ref([
+      :code="`<MSpreadsheet v-model=&quot;cells&quot; :rows=&quot;12&quot; :cols=&quot;5&quot; :frozen-rows=&quot;1&quot; :column-widths=&quot;[200, 70, 110, 120]&quot; :format=&quot;formatOrder&quot; class=&quot;h-[26rem] w-full&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MSpreadsheet, type SpreadsheetCell, type SpreadsheetValue } from '@m3ui-vue/m3ui-vue'
+
+// ── An cells: totals by formula, money formatted
+const cells = ref<SpreadsheetCell[][]>([
   ['Item', 'Qty', 'Price', 'Total'],
   ['Empanadas (dozen)', 3, 9600, '=B2*C2'],
-  // …
+  ['Milanesa napolitana', 2, 12500, '=B3*C3'],
+  ['Provoleta', 1, 7800, '=B4*C4'],
+  ['Flan with dulce de leche', 4, 4200, '=B5*C5'],
+  ['Malbec (bottle)', 2, 15000, '=B6*C6'],
+  [],
   ['Subtotal', '=SUM(B2:B6)', null, '=SUM(D2:D6)'],
   ['Tip 10%', null, null, '=D8*10%'],
   ['Total', null, null, '=ROUND(D8+D9,0)'],
 ])
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })
-const format = (v, { row, col }) => (typeof v === 'number' && row > 0 && col >= 2 ? money.format(v) : v ?? '')`"
+function formatOrder(v: SpreadsheetValue, { row, col }: { row: number; col: number }) {
+  if (typeof v === 'number' &amp;&amp; row > 0 &amp;&amp; (col === 2 || col === 3)) return money.format(v)
+  return v == null ? '' : String(v)
+}`"
     >
       <MSpreadsheet v-model="order" :rows="12" :cols="5" :frozen-rows="1" :column-widths="[200, 70, 110, 120]" :format="formatOrder" class="h-[26rem] w-full" />
     </ComponentDemo>
@@ -137,7 +151,21 @@ const format = (v, { row, col }) => (typeof v === 'number' && row > 0 && col >= 
     <ComponentDemo
       title="Ten thousand rows"
       description="The header row and the day column stay put; only the rows in view are in the page. Drag a header's edge to resize it."
-      :code="`<MSpreadsheet v-model=&quot;cells&quot; v-model:column-widths=&quot;widths&quot; :frozen-rows=&quot;1&quot; :frozen-columns=&quot;1&quot; :cols=&quot;6&quot; />`"
+      :code="`<MSpreadsheet v-model=&quot;cells&quot; v-model:column-widths=&quot;widths&quot; :frozen-rows=&quot;1&quot; :frozen-columns=&quot;1&quot; :cols=&quot;6&quot; class=&quot;h-[28rem] w-full&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MSpreadsheet, type SpreadsheetCell } from '@m3ui-vue/m3ui-vue'
+
+// ── Ten thousand rows, first row and column frozen
+const cells = ref<SpreadsheetCell[][]>([
+  ['Day', 'Orders', 'Delivered', 'Revenue', 'Avg ticket', 'Delivery %'],
+  ...Array.from({ length: 10_000 }, (_, i): SpreadsheetCell[] => {
+    const d = new Date(2026, 0, 1 + i)
+    const orders = 40 + Math.round(30 * Math.sin(i / 7) + ((i * 37) % 23))
+    const n = i + 2
+    return [d.toISOString().slice(0, 10), orders, Math.round(orders * (0.3 + ((i * 7) % 40) / 100)), orders * (8000 + ((i * 53) % 4000)), \`=ROUND(D\${n}/B\${n},0)\`, \`=ROUND(C\${n}/B\${n}*100,1)\`]
+  }),
+])
+const widths = ref([110, 90, 100, 120, 110, 110])`"
     >
       <MSpreadsheet v-model="big" v-model:column-widths="bigWidths" :frozen-rows="1" :frozen-columns="1" :cols="6" class="h-[28rem] w-full" />
     </ComponentDemo>
@@ -145,7 +173,40 @@ const format = (v, { row, col }) => (typeof v === 'number' && row > 0 && col >= 
     <ComponentDemo
       title="Your own functions"
       description="VAT() comes from the page. The change event reports each cell written."
-      :code="`<MSpreadsheet v-model=&quot;cells&quot; :functions=&quot;{ VAT: ([net]) => net * 0.21 }&quot; :readonly=&quot;readonly&quot; :rows=&quot;6&quot; :cols=&quot;4&quot; @change=&quot;log&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MSpreadsheet
+    v-model=&quot;cells&quot;
+    :functions=&quot;functions&quot;
+    :readonly=&quot;readonly&quot;
+    :rows=&quot;6&quot;
+    :cols=&quot;4&quot;
+    :column-widths=&quot;[100, 100, 100, 200]&quot;
+    :formula-bar=&quot;true&quot;
+    class=&quot;h-64 w-full&quot;
+    @change=&quot;log&quot;
+  />
+  <div class=&quot;flex items-center justify-between gap-4 text-body-medium text-on-surface-variant&quot;>
+    <span>{{ lastChange }}</span>
+    <label class=&quot;flex items-center gap-2&quot;><MSwitch v-model=&quot;readonly&quot; /> Read-only</label>
+  </div>
+</div>`"
+      :script="`import { ref, computed } from 'vue'
+import { MSpreadsheet, MSwitch, type SpreadsheetCell, cellName, type SpreadsheetChange } from '@m3ui-vue/m3ui-vue'
+
+// ── Your own functions
+const readonly = ref(false)
+const cells = ref<SpreadsheetCell[][]>([
+  ['Net', 'VAT', 'Gross', 'In words'],
+  [1000, '=VAT(A2)', '=A2+B2', '=IF(C2>1000,&quot;over a thousand&quot;,&quot;up to a thousand&quot;)'],
+  [250, '=VAT(A3)', '=A3+B3', '=IF(C3>1000,&quot;over a thousand&quot;,&quot;up to a thousand&quot;)'],
+  [5400, '=VAT(A4)', '=A4+B4', '=IF(C4>1000,&quot;over a thousand&quot;,&quot;up to a thousand&quot;)'],
+])
+const functions = { VAT: ([net]: unknown[]) => Math.round(Number(net) * 0.21 * 100) / 100 }
+const changes = ref<string[]>([])
+function log(list: SpreadsheetChange[]) {
+  changes.value.push(list.map((x) => \`\${cellName(x.row, x.col)}: \${x.oldValue ?? '∅'} → \${x.value ?? '∅'}\`).join(', '))
+}
+const lastChange = computed(() => changes.value.at(-1) ?? 'Edit a net amount: VAT and gross follow')`"
     >
       <div class="flex w-full flex-col gap-3">
         <MSpreadsheet

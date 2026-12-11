@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const emojiSelectorProps: PropDef[] = [
   { name: 'categories', type: 'string[]', description: "Category ids to show, all by default: 'smileys', 'gestures', 'people', 'animals', 'nature', 'food', 'activities', 'travel', 'objects', 'symbols', 'flags'" },
@@ -38,20 +39,31 @@ const compactPicked = ref('')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MEmojiSelector</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An emoji picker in the style of Android's and Gboard's: the full Unicode set (Emoji 15.0) by category, recently
-      used ones first, skin tones, and search by name in the app's language. The names come from Unicode's CLDR and
-      load only when the picker is used, one language at a time. Switch the docs language to search in it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MEmojiSelector</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An emoji picker in the style of Android's and Gboard's: the full Unicode set (Emoji 15.0) by category, recently
+        used ones first, skin tones, and search by name in the app's language. The names come from Unicode's CLDR and
+        load only when the picker is used, one language at a time. Switch the docs language to search in it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Emoji Picker"
       description="Try searching for “heart” or “pizza”, hover an emoji to see its name, right click (or long press) a hand to pick a skin tone, and pick a few to fill Recently used."
-      :code="`<MEmojiSelector @select=&quot;onSelect&quot; />`"
-      :script="`function onSelect(emoji: string) {
-  // emoji includes the skin tone, e.g. '👍🏽'
-}`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4 sm:flex-row&quot;>
+  <div class=&quot;w-full sm:w-96&quot;>
+    <MEmojiSelector @select=&quot;(e: string) => selectedEmoji = e&quot; />
+  </div>
+  <div v-if=&quot;selectedEmoji&quot; class=&quot;flex items-center gap-3&quot;>
+    <span class=&quot;text-6xl&quot;>{{ selectedEmoji }}</span>
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>Selected</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MEmojiSelector } from '@m3ui-vue/m3ui-vue'
+
+const selectedEmoji = ref('')`"
     >
       <div class="flex w-full flex-col gap-4 sm:flex-row">
         <div class="w-full sm:w-96">
@@ -67,8 +79,14 @@ const compactPicked = ref('')
     <ComponentDemo
       title="In a Composer"
       description="Picked emoji go into a text field. Here the grid is shorter and has a fixed number of columns."
-      :code="`<MTextField v-model=&quot;message&quot; label=&quot;Message&quot; />
-<MEmojiSelector :columns=&quot;8&quot; height=&quot;220px&quot; @select=&quot;(e) => (message += e)&quot; />`"
+      :code="`<div class=&quot;flex w-full max-w-sm flex-col gap-3&quot;>
+  <MTextField v-model=&quot;message&quot; label=&quot;Message&quot; />
+  <MEmojiSelector :columns=&quot;8&quot; height=&quot;220px&quot; @select=&quot;(e: string) => (message += e)&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MEmojiSelector, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const message = ref('')`"
     >
       <div class="flex w-full max-w-sm flex-col gap-3">
         <MTextField v-model="message" label="Message" />
@@ -79,14 +97,16 @@ const compactPicked = ref('')
     <ComponentDemo
       title="Compact"
       description="Only some categories, without search, preview or skin tones: a quick reaction palette."
-      :code="`<MEmojiSelector
-  :categories=&quot;['smileys', 'gestures']&quot;
-  :search=&quot;false&quot;
-  :preview=&quot;false&quot;
-  :skin-tones=&quot;false&quot;
-  :recent=&quot;false&quot;
-  height=&quot;180px&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4 sm:flex-row sm:items-center&quot;>
+  <div class=&quot;w-full sm:w-80&quot;>
+    <MEmojiSelector :categories=&quot;['smileys', 'gestures']&quot; :search=&quot;false&quot; :preview=&quot;false&quot; :skin-tones=&quot;false&quot; :recent=&quot;false&quot; height=&quot;180px&quot; @select=&quot;(e: string) => compactPicked = e&quot; />
+  </div>
+  <span v-if=&quot;compactPicked&quot; class=&quot;text-5xl&quot;>{{ compactPicked }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MEmojiSelector } from '@m3ui-vue/m3ui-vue'
+
+const compactPicked = ref('')`"
     >
       <div class="flex w-full flex-col gap-4 sm:flex-row sm:items-center">
         <div class="w-full sm:w-80">

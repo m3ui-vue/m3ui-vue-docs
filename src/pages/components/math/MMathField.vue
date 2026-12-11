@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const expr = ref('sin(x)^2 + x/4')
 const fns = computed(() => [{ fn: expr.value }])
@@ -56,20 +57,30 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMathField</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A field for typing a formula, with its typeset preview as you type and a keyboard of math symbols that types at
-      the caret without taking the focus. In <code>expr</code> mode it reads what a calculator would
-      (<code>2x^2 - sin(x)/3</code>, <code>√(1-x²)</code>) and says where it's wrong after a pause in typing. Pass
-      <code>inputmode="none"</code> to keep a phone's own keyboard away. From <code>/math-tex</code> (needs
-      <code>katex</code>, see MMath).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMathField</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A field for typing a formula, with its typeset preview as you type and a keyboard of math symbols that types at
+        the caret without taking the focus. In <code>expr</code> mode it reads what a calculator would
+        (<code>2x^2 - sin(x)/3</code>, <code>√(1-x²)</code>) and says where it's wrong after a pause in typing. Pass
+        <code>inputmode="none"</code> to keep a phone's own keyboard away. From <code>/math-tex</code> (needs
+        <code>katex</code>, see MMath).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Expression into a Plot"
       description="The field's text goes straight to MFunctionPlot. Open the keyboard with the f button."
-      :code="`<MMathField v-model=&quot;expr&quot; label=&quot;y = f(x)&quot; />
-<MFunctionPlot :functions=&quot;[{ fn: expr }]&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MMathField v-model=&quot;expr&quot; label=&quot;y = f(x)&quot; />
+  <MFunctionPlot :functions=&quot;fns&quot; class=&quot;w-full&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MFunctionPlot } from '@m3ui-vue/m3ui-vue/math'
+import { MMathField } from '@m3ui-vue/m3ui-vue/math-tex'
+
+const expr = ref('sin(x)^2 + x/4')
+const fns = computed(() => [{ fn: expr.value }])`"
     >
       <div class="flex w-full flex-col gap-3">
         <MMathField v-model="expr" label="y = f(x)" />
@@ -80,7 +91,11 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="TeX Mode, Keyboard Open"
       description="mode tex: the keyboard types TeX snippets and puts the caret in their first gap."
-      :code="`<MMathField v-model=&quot;tex&quot; label=&quot;TeX&quot; mode=&quot;tex&quot; keyboard=&quot;always&quot; variant=&quot;outlined&quot; />`"
+      :code="`<MMathField v-model=&quot;texSrc&quot; label=&quot;TeX&quot; mode=&quot;tex&quot; keyboard=&quot;always&quot; variant=&quot;outlined&quot; class=&quot;w-full&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MMathField } from '@m3ui-vue/m3ui-vue/math-tex'
+
+const texSrc = ref('\\\\frac{1}{\\\\sqrt{2\\\\pi}} e^{-\\\\frac{x^2}{2}}')`"
     >
       <MMathField v-model="texSrc" label="TeX" mode="tex" keyboard="always" variant="outlined" class="w-full" />
     </ComponentDemo>
@@ -88,7 +103,11 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Only the On-Screen Keyboard"
       description="inputmode none keeps the phone's keyboard closed; the always-open keyboard has digits too."
-      :code="`<MMathField v-model=&quot;value&quot; label=&quot;Answer&quot; keyboard=&quot;always&quot; inputmode=&quot;none&quot; />`"
+      :code="`<MMathField v-model=&quot;typed&quot; label=&quot;Answer&quot; keyboard=&quot;always&quot; inputmode=&quot;none&quot; class=&quot;w-full max-w-md&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MMathField } from '@m3ui-vue/m3ui-vue/math-tex'
+
+const typed = ref('2(x+1)')`"
     >
       <MMathField v-model="typed" label="Answer" keyboard="always" inputmode="none" class="w-full max-w-md" />
     </ComponentDemo>

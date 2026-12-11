@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const log = ref<string[]>([])
 function note(text: string) {
@@ -55,26 +56,40 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-long-press</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Calls a function when an element is pressed and held, with a finger, a pen or the mouse. A long-pressed
-      button doesn't also click, the browser's own long-press menu stays closed, and moving the finger (a
-      scroll) cancels it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-long-press</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Calls a function when an element is pressed and held, with a finger, a pen or the mouse. A long-pressed
+        button doesn't also click, the browser's own long-press menu stays closed, and moving the finger (a
+        scroll) cancels it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Click the button, then press and hold it. The data-long-pressing attribute shrinks it while you hold."
-      :code="`<MButton
-  v-long-press=&quot;() => note('Held')&quot;
-  class=&quot;transition-transform duration-500 data-long-pressing:scale-95&quot;
-  @click=&quot;note('Clicked')&quot;
->
-  Click or hold
-</MButton>`"
+      :code="`<div class=&quot;flex w-full flex-wrap items-start gap-6&quot;>
+  <MButton
+    v-long-press=&quot;() => note('Held')&quot;
+    class=&quot;transition-transform duration-500 data-long-pressing:scale-95&quot;
+    @click=&quot;note('Clicked')&quot;
+  >
+    Click or hold
+  </MButton>
+  <ul class=&quot;min-w-48 text-body-medium text-on-surface-variant&quot;>
+    <li v-for=&quot;(l, i) in log&quot; :key=&quot;i + l&quot; :class=&quot;i === 0 ? 'text-on-surface' : ''&quot;>{{ l }}</li>
+    <li v-if=&quot;!log.length&quot;>Nothing yet</li>
+  </ul>
+</div>`"
       :script="`// With createM3UI() installed, v-long-press is already registered.
 // Without the plugin, import it: a vLongPress variable becomes v-long-press in the template.
-import { vLongPress } from '@m3ui-vue/m3ui-vue'`"
+import { ref } from 'vue'
+import { MButton, vLongPress } from '@m3ui-vue/m3ui-vue'
+
+const log = ref<string[]>([])
+function note(text: string) {
+  log.value = [text, ...log.value].slice(0, 4)
+}`"
     >
       <div class="flex w-full flex-wrap items-start gap-6">
         <MButton
@@ -94,12 +109,50 @@ import { vLongPress } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Selection mode"
       description="The usual pattern on a phone: holding a photo starts selecting, after which taps select. Scrolling over the grid doesn't trigger it."
-      :code="`<div
-  v-for=&quot;(photo, i) in photos&quot;
-  :key=&quot;i&quot;
-  v-long-press=&quot;() => startSelecting(i)&quot;
-  @click=&quot;tap(i)&quot;
->…</div>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    {{ selecting ? \`\${selected.size} selected\` : 'Hold a photo to start selecting' }}
+  </p>
+  <div class=&quot;grid grid-cols-3 gap-2 sm:grid-cols-6&quot;>
+    <div
+      v-for=&quot;(p, i) in photos&quot;
+      :key=&quot;i&quot;
+      v-long-press=&quot;() => startSelecting(i)&quot;
+      v-state-layer
+      class=&quot;relative flex aspect-square cursor-pointer select-none items-center justify-center rounded-xl bg-secondary-container text-on-secondary-container transition-transform duration-200&quot;
+      :class=&quot;selected.has(i) ? 'scale-90 rounded-3xl' : ''&quot;
+      @click=&quot;tap(i)&quot;
+    >
+      <MIcon :name=&quot;p&quot; :size=&quot;32&quot; />
+      <MIcon v-if=&quot;selected.has(i)&quot; name=&quot;check_circle&quot; filled class=&quot;absolute start-1.5 top-1.5 text-primary&quot; />
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIcon, vLongPress, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+const photos = ['landscape', 'forest', 'beach_access', 'park', 'water', 'filter_hdr']
+const selected = ref<Set<number>>(new Set())
+const selecting = ref(false)
+
+function toggle(i: number) {
+  const next = new Set(selected.value)
+  if (next.has(i)) next.delete(i)
+  else next.add(i)
+  selected.value = next
+  if (!next.size) selecting.value = false
+}
+function startSelecting(i: number) {
+  selecting.value = true
+  if (!selected.value.has(i)) toggle(i)
+}
+function tap(i: number) {
+  if (selecting.value) toggle(i)
+  else openPhoto(i)
+}
+function openPhoto(i: number) {
+  console.log(\`Opened photo \${i + 1}\`)
+}`"
     >
       <div class="flex w-full flex-col gap-3">
         <p class="text-body-medium text-on-surface-variant">

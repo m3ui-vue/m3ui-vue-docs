@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<Date | null>(null)
 const dateVal = ref<string | null>(null)
@@ -59,17 +60,24 @@ const datePickerEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDatePicker</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An inline, dropdown-anchored calendar date picker with locale support and min/max range clamping.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDatePicker</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An inline, dropdown-anchored calendar date picker with locale support and min/max range clamping.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Date Picker"
       description="Calendar-based date selection. Month/day names follow the app's configured locale by default (left), or pass locale to override it independently (right)."
-      :code="`<template>
-  <MDatePicker v-model=&quot;date&quot; label=&quot;Birthday&quot; />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; />
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Date (en)&quot; locale=&quot;en-US&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MDatePicker v-model="dateVal" label="Date" />
@@ -80,9 +88,16 @@ const datePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Variants & Label Position"
       description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
-      :code="`<MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; variant=&quot;filled&quot; />
-<MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; variant=&quot;filled&quot; tonal />
-<MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; label-position=&quot;above&quot; />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDatePicker v-model="dateVal" label="Filled" variant="filled" />
@@ -95,7 +110,13 @@ const datePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
-      :code="`<MDatePicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MDatePicker v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<Date | null>(null)`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDatePicker v-model="tonalSel" label="Label" tonal />
@@ -105,7 +126,13 @@ const datePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Min/Max range"
       description="Dates outside min/max are shown disabled in the calendar grid, and so are the years outside them in the year grid the month title opens."
-      :code="`<MDatePicker v-model=&quot;date&quot; label=&quot;Appointment&quot; min=&quot;2026-01-01&quot; max=&quot;2026-12-31&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Appointment&quot; min=&quot;2026-01-01&quot; max=&quot;2026-12-31&quot; hint=&quot;Only 2026 dates are selectable&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="dateMinMax" label="Appointment" min="2026-01-01" max="2026-12-31" hint="Only 2026 dates are selectable" />
@@ -115,7 +142,13 @@ const datePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Modal mode"
       description="With mode=&quot;modal&quot; the field opens the picker as a dialog (Compose's DatePickerDialog: the month grid, or the typed date with the header's edit icon) instead of the panel under it, titled by the label (or dialog-title); the value only changes on OK. Tap the month title to jump to another year. Handy on small screens."
-      :code="`<MDatePicker v-model=&quot;date&quot; label=&quot;Birthday&quot; mode=&quot;modal&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Birthday&quot; mode=&quot;modal&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="dateVal" label="Birthday" mode="modal" />
@@ -125,23 +158,14 @@ const datePickerEvents: EventDef[] = [
     <ComponentDemo
       title="Year Selection"
       description="The month title (with ▾) opens a grid of years, as in M3: pick one to jump there keeping the month, then choose the day. Arrow keys move through the grid. Here, a birth date in the dialog: yearRange lists 1920 to 2100 and max (today) disables the years after this one, as Compose does with its selectable dates."
-      :code="`<script setup lang=&quot;ts&quot;>
-import { ref } from 'vue'
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDatePicker v-model=&quot;birth&quot; label=&quot;Birth date&quot; mode=&quot;modal&quot; :max=&quot;today&quot; :year-range=&quot;[1920, 2100]&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
 
 const birth = ref<string | null>('1990-05-14')
-// max disables the days, and the years in the grid, after today
-const today = new Date().toISOString().slice(0, 10)
-</script>
-
-<template>
-  <MDatePicker
-    v-model=&quot;birth&quot;
-    label=&quot;Birth date&quot;
-    mode=&quot;modal&quot;
-    :max=&quot;today&quot;
-    :year-range=&quot;[1920, 2100]&quot;
-  />
-</template>`"
+const today = new Date().toISOString().slice(0, 10)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="birthVal" label="Birth date" mode="modal" :max="todayIso" :year-range="[1920, 2100]" />
@@ -151,7 +175,13 @@ const today = new Date().toISOString().slice(0, 10)
     <ComponentDemo
       title="Typing the date"
       description="display-mode=&quot;input&quot; opens the dialog on Compose's DateInput: an outlined field that takes digits only and draws the locale's delimiters (DD/MM/YYYY in Spain, MM/DD/YYYY in the US). A date that isn't one, falls outside yearRange or isn't allowed shows Compose's error and leaves OK disabled. The header's calendar icon goes back to the grid (v-model:display-mode keeps that choice); show-mode-toggle=&quot;false&quot; hides it."
-      :code="`<MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; mode=&quot;modal&quot; display-mode=&quot;input&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Date&quot; mode=&quot;modal&quot; display-mode=&quot;input&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="typedVal" label="Date" mode="modal" display-mode="input" />
@@ -161,14 +191,16 @@ const today = new Date().toISOString().slice(0, 10)
     <ComponentDemo
       title="Selectable dates"
       description="selectableDates decides day by day which ones can be picked, on top of min/max (Compose's SelectableDates): here weekdays only, in the panel and in the dialog. Typed weekends are refused with &quot;Date not allowed&quot;. selectableYears does the same for whole years."
-      :code="`<script setup lang=&quot;ts&quot;>
-const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())
-</script>
-
-<template>
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
   <MDatePicker v-model=&quot;date&quot; label=&quot;Weekday&quot; :selectable-dates=&quot;noWeekends&quot; />
-  <MDatePicker v-model=&quot;date&quot; label=&quot;Weekday&quot; mode=&quot;modal&quot; :selectable-dates=&quot;noWeekends&quot; />
-</template>`"
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Weekday (dialog)&quot; mode=&quot;modal&quot; :selectable-dates=&quot;noWeekends&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)
+// Compose's SelectableDates sample: no weekends
+const noWeekends = (iso: string) => ![0, 6].includes(new Date(\`\${iso}T00:00:00\`).getDay())`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MDatePicker v-model="weekdayVal" label="Weekday" :selectable-dates="noWeekends" />

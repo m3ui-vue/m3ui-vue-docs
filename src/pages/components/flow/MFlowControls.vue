@@ -8,6 +8,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const nodes = ref<FlowNode[]>([
   { id: 'a', type: 'input', position: { x: 0, y: 40 }, data: { label: 'Draft', icon: 'edit_note' } },
@@ -31,22 +32,37 @@ const slots: SlotDef[] = [{ name: 'default', description: 'More buttons at the e
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFlowControls</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Zoom, fit, lock, optionally undo and redo, and a delete button while something is selected, as an M3 floating toolbar over an MFlow. Put it in MFlow's default
-      slot. Add buttons of your own in its slot; <code>useFlow()</code> (or MFlow's template ref) gives them the same
-      controls. From <code>/flow</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFlowControls</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Zoom, fit, lock, optionally undo and redo, and a delete button while something is selected, as an M3 floating toolbar over an MFlow. Put it in MFlow's default
+        slot. Add buttons of your own in its slot; <code>useFlow()</code> (or MFlow's template ref) gives them the same
+        controls. From <code>/flow</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Horizontal, With History and a Button of Your Own"
       description="The lock switches off moving, connecting and deleting; the view still pans and zooms."
       flush
-      :code="`<MFlow ref=&quot;flow&quot; v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view>
-  <MFlowControls position=&quot;bottom-center&quot; orientation=&quot;horizontal&quot; history>
-    <MIconButton icon=&quot;account_tree&quot; label=&quot;Tidy up&quot; @click=&quot;flow.layout('layered')&quot; />
-  </MFlowControls>
-</MFlow>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow ref=&quot;flow&quot; v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view class=&quot;h-[320px] rounded-xl border border-outline-variant&quot;>
+    <MFlowControls position=&quot;bottom-center&quot; orientation=&quot;horizontal&quot; history>
+      <MIconButton icon=&quot;account_tree&quot; label=&quot;Tidy up&quot; @click=&quot;flow?.layout('layered')&quot; />
+    </MFlowControls>
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MFlow, MFlowControls, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const nodes = ref<FlowNode[]>([
+  { id: 'a', type: 'input', position: { x: 0, y: 40 }, data: { label: 'Draft', icon: 'edit_note' } },
+  { id: 'b', position: { x: 260, y: 40 }, data: { label: 'Review', icon: 'rate_review' } },
+  { id: 'c', type: 'output', position: { x: 520, y: 40 }, data: { label: 'Publish', icon: 'publish' } },
+])
+const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }, { id: 'e2', source: 'b', target: 'c' }])
+const flow = ref<InstanceType<typeof MFlow>>()`"
     >
       <div class="p-4 sm:p-6">
         <MFlow ref="flow" v-model:nodes="nodes" v-model:edges="edges" fit-view class="h-[320px] rounded-xl border border-outline-variant">

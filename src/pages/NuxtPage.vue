@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
+import { RouterLink } from 'vue-router'
+import PageHeader from '@/components/PageHeader.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import GuideStep from '@/components/guide/GuideStep.vue'
+import GuideSection from '@/components/guide/GuideSection.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import GuideCommand from '@/components/guide/GuideCommand.vue'
+import GuideTile from '@/components/guide/GuideTile.vue'
 
 const installCode = `pnpm add @m3ui-vue/nuxt @m3ui-vue/m3ui-vue
 pnpm add -D tailwindcss @tailwindcss/vite`
@@ -146,235 +152,314 @@ const options: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Nuxt & SSR</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Use M3UI Vue in Nuxt with the official module, or in any server-rendered Vue app. Pages render on the server
-      with the user's dark mode and palette already applied, without a flash of the default theme.
-    </p>
-
-    <MCard class="mb-4 flex items-start gap-3 p-4">
-      <MIcon name="science" :size="22" class="mt-0.5 shrink-0 text-error" />
-      <p class="text-body-medium text-on-surface">
-        <strong>Server-side rendering and the Nuxt module are in beta.</strong> Every component renders on the server
-        and is tested there, but real apps will find cases we haven't. If something breaks, renders differently on the
-        server, or Vue warns about a hydration mismatch, please open an issue: on
-        <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt/issues" class="text-primary underline">m3ui-vue-nuxt</a> for
-        the module, or on <a href="https://github.com/m3ui-vue/m3ui-vue/issues" class="text-primary underline">m3ui-vue</a>
-        for a component.
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Nuxt & SSR</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Use M3UI Vue in Nuxt with the official module, or in any server-rendered Vue app. Pages render on the server
+        with the user's dark mode and palette already applied, without a flash of the default theme.
       </p>
-    </MCard>
+    </PageHeader>
 
-    <MCard class="mb-8 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <p class="text-body-medium text-on-surface">
-        Server-side rendering needs <strong>@m3ui-vue/m3ui-vue 1.0.2</strong> or later, and rendering the user's theme on the server (cookies) <strong>1.0.3</strong> with <strong>@m3ui-vue/nuxt 0.2.0</strong>. The module's source and
-        a playground app live in
-        <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt" class="text-primary underline">m3ui-vue/m3ui-vue-nuxt</a>.
-      </p>
-    </MCard>
+    <div class="grid gap-4 md:grid-cols-2">
+      <GuideCallout tone="warning" icon="science">
+        <p>
+          <strong>Server-side rendering and the Nuxt module are in beta.</strong> Every component renders on the server
+          and is tested there, but real apps will find cases we haven't. If something breaks, renders differently on the
+          server, or Vue warns about a hydration mismatch, please open an issue: on
+          <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt/issues">m3ui-vue-nuxt</a> for
+          the module, or on <a href="https://github.com/m3ui-vue/m3ui-vue/issues">m3ui-vue</a>
+          for a component.
+        </p>
+      </GuideCallout>
+      <GuideCallout tone="info" icon="info" title="Versions">
+        <p>
+          Server-side rendering needs <strong>@m3ui-vue/m3ui-vue 1.0.2</strong> or later, and rendering the user's theme on the server (cookies) <strong>1.0.3</strong> with <strong>@m3ui-vue/nuxt 0.2.0</strong>. The module's source and
+          a playground app live in
+          <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt">m3ui-vue/m3ui-vue-nuxt</a>.
+        </p>
+      </GuideCallout>
+    </div>
 
     <!-- Install -->
-    <h2 class="mb-4 text-headline-small font-medium">Install</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Add the module and the library, plus Tailwind CSS v4 and its Vite plugin if your project doesn't use them yet.
-    </p>
-    <MCodeEditor :model-value="installCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-6" />
+    <div class="mt-16 flex flex-col gap-10">
+      <GuideStep :n="1" title="Install">
+        <p>
+          Add the module and the library, plus Tailwind CSS v4 and its Vite plugin if your project doesn't use them yet.
+        </p>
+        <GuideCommand :code="installCode" />
+      </GuideStep>
 
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Register the module and set its options under <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">m3ui</code>.
-      The fonts load the same way as in the <RouterLink to="/getting-started/setup" class="text-primary underline">Setup</RouterLink> guide,
-      here through <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">app.head</code>: the icons
-      apart with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">display=block</code> so they never
-      show as their names. If the text visibly switches to Roboto after a reload, see
-      <RouterLink to="/getting-started/setup" class="text-primary underline">Without the font swap</RouterLink>, or let
-      <a href="https://fonts.nuxt.com" class="text-primary underline" target="_blank" rel="noopener">@nuxt/fonts</a> serve
-      Roboto (self-hosted, with a fallback sized like it).
-    </p>
-    <MCodeEditor :model-value="configCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="500px" class="mb-6" />
+      <GuideStep :n="2" title="Register the module">
+        <p>
+          Register the module and set its options under <code>m3ui</code>.
+          The fonts load the same way as in the <RouterLink to="/getting-started/setup">Setup</RouterLink> guide,
+          here through <code>app.head</code>: the icons
+          apart with <code>display=block</code> so they never
+          show as their names. If the text visibly switches to Roboto after a reload, see
+          <RouterLink to="/getting-started/setup#font-swap">Without the font swap</RouterLink>, or let
+          <a href="https://fonts.nuxt.com" target="_blank" rel="noopener">@nuxt/fonts</a> serve
+          Roboto (self-hosted, with a fallback sized like it).
+        </p>
+        <GuideCode label="nuxt.config.ts" icon="settings" :code="configCode" language="typescript" />
+      </GuideStep>
 
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      The theme and the palettes are Tailwind CSS, so they go in your own stylesheet, after Tailwind. The module adds
-      the components' stylesheet by itself.
-    </p>
-    <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
+      <GuideStep :n="3" title="Add the stylesheet" last>
+        <p>
+          The theme and the palettes are Tailwind CSS, so they go in your own stylesheet, after Tailwind. The module adds
+          the components' stylesheet by itself.
+        </p>
+        <GuideCode label="assets/main.css" icon="css" :code="cssCode" language="css" />
+      </GuideStep>
+    </div>
 
     <!-- Usage -->
-    <h2 class="mb-4 text-headline-small font-medium">Components and composables</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Every component works in any page or component without importing it. The ones with an optional dependency
-      (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MChart</code>,
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MCodeEditor</code>,
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MRichTextEditor</code>,
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMap</code>,
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MPdfViewer</code>…) are
-      registered once that dependency is installed. The families of 1.3.0 that need nothing more (media players,
-      MFlow, MGantt, the drawing canvas, MFloorPlan, MImageCropper) are registered like any other component.
-      With maplibre-gl 6, the module also sets up MapLibre's worker for
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMap</code> (the
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">mapWorker</code> option), which a
-      plain Vite app does with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">setMapWorker()</code>.
-    </p>
-    <MCodeEditor :model-value="usageCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-6" />
+    <div class="mt-20 flex flex-col gap-6">
+      <GuideSection title="Components and composables" overline="Auto-imported" shape="Cookie9Sided" tone="primary">
+        <p>
+          Every component works in any page or component without importing it. The ones with an optional dependency
+          (<code>MChart</code>,
+          <code>MCodeEditor</code>,
+          <code>MRichTextEditor</code>,
+          <code>MMap</code>,
+          <code>MPdfViewer</code>…) are
+          registered once that dependency is installed. The families of 1.3.0 that need nothing more (media players,
+          MFlow, MGantt, the drawing canvas, MFloorPlan, MImageCropper) are registered like any other component.
+          With maplibre-gl 6, the module also sets up MapLibre's worker for
+          <code>MMap</code> (the
+          <code>mapWorker</code> option), which a
+          plain Vite app does with <code>setMapWorker()</code>.
+        </p>
+      </GuideSection>
+      <GuideCode label="pages/index.vue" icon="code" :code="usageCode" language="vue" />
 
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Composables are auto-imported with an <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">M3</code>
-      prefix, since names like <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useTheme</code> and
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useDevice</code> are common in other
-      modules. Importing them from <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@m3ui-vue/m3ui-vue</code>
-      under their own names still works.
-    </p>
-    <ul class="mb-3 grid gap-px overflow-hidden rounded-xl border border-outline-variant bg-outline-variant text-body-medium sm:grid-cols-2">
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useTheme</code> &rarr; <code class="font-mono text-primary">useM3Theme</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useThemeTokens</code> &rarr; <code class="font-mono text-primary">useM3ThemeTokens</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useColorPalette</code> &rarr; <code class="font-mono text-primary">useM3ColorPalette</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useToast</code> &rarr; <code class="font-mono text-primary">useM3Toast</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useConfirm</code> &rarr; <code class="font-mono text-primary">useM3Confirm</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useUndo</code> &rarr; <code class="font-mono text-primary">useM3Undo</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useNotification</code> &rarr; <code class="font-mono text-primary">useM3Notification</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useLocale</code> &rarr; <code class="font-mono text-primary">useM3Locale</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useDevice</code> &rarr; <code class="font-mono text-primary">useM3Device</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useWindowSizeClass</code> &rarr; <code class="font-mono text-primary">useM3WindowSizeClass</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useFieldBg</code> &rarr; <code class="font-mono text-primary">useM3FieldBg</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useDebounce</code> &rarr; <code class="font-mono text-primary">useM3Debounce</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useAutoGrow</code> &rarr; <code class="font-mono text-primary">useM3AutoGrow</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">usePageProgress</code> &rarr; <code class="font-mono text-primary">useM3PageProgress</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useSpring</code> &rarr; <code class="font-mono text-primary">useM3Spring</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useScrollReveal</code> &rarr; <code class="font-mono text-primary">useM3ScrollReveal</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useConfetti</code> &rarr; <code class="font-mono text-primary">useM3Confetti</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useFireworks</code> &rarr; <code class="font-mono text-primary">useM3Fireworks</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useReactions</code> &rarr; <code class="font-mono text-primary">useM3Reactions</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useContainerTransform</code> &rarr; <code class="font-mono text-primary">useM3ContainerTransform</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useMap</code> &rarr; <code class="font-mono text-primary">useM3Map</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useMapLayers</code> &rarr; <code class="font-mono text-primary">useM3MapLayers</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useMapFilter</code> &rarr; <code class="font-mono text-primary">useM3MapFilter</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useMediaPlayer</code> &rarr; <code class="font-mono text-primary">useM3MediaPlayer</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">usePdf</code> &rarr; <code class="font-mono text-primary">useM3Pdf</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useFlow</code> &rarr; <code class="font-mono text-primary">useM3Flow</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useFlowNode</code> &rarr; <code class="font-mono text-primary">useM3FlowNode</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useGantt</code> &rarr; <code class="font-mono text-primary">useM3Gantt</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useFloorPlan</code> &rarr; <code class="font-mono text-primary">useM3FloorPlan</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useDrawing</code> &rarr; <code class="font-mono text-primary">useM3Drawing</code></li>
-      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useResourceTimeline</code> &rarr; <code class="font-mono text-primary">useM3ResourceTimeline</code></li>
-    </ul>
-    <p class="mb-10 text-body-small text-on-surface-variant">
-      The map composables, like the map components, only when <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">maplibre-gl</code> is installed;
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useM3Pdf</code> and MPdfViewer only with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">pdfjs-dist</code> (from @m3ui-vue/nuxt 0.4.1).
-      New composables of the library are picked up from its API index, with no module release needed.
-    </p>
+      <div class="prefix-block">
+        <div class="guide-prose min-w-0">
+          <p>
+            Composables are auto-imported with an <code>M3</code>
+            prefix, since names like <code>useTheme</code> and
+            <code>useDevice</code> are common in other
+            modules. Importing them from <code>@m3ui-vue/m3ui-vue</code>
+            under their own names still works.
+          </p>
+        </div>
+        <ul class="prefix-grid">
+        <li><code>useTheme</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Theme</code></li>
+        <li><code>useThemeTokens</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ThemeTokens</code></li>
+        <li><code>useColorPalette</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ColorPalette</code></li>
+        <li><code>useToast</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Toast</code></li>
+        <li><code>useConfirm</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Confirm</code></li>
+        <li><code>useUndo</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Undo</code></li>
+        <li><code>useNotification</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Notification</code></li>
+        <li><code>useLocale</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Locale</code></li>
+        <li><code>useDevice</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Device</code></li>
+        <li><code>useWindowSizeClass</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3WindowSizeClass</code></li>
+        <li><code>useFieldBg</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FieldBg</code></li>
+        <li><code>useDebounce</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Debounce</code></li>
+        <li><code>useAutoGrow</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3AutoGrow</code></li>
+        <li><code>usePageProgress</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3PageProgress</code></li>
+        <li><code>useSpring</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Spring</code></li>
+        <li><code>useScrollReveal</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ScrollReveal</code></li>
+        <li><code>useConfetti</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Confetti</code></li>
+        <li><code>useFireworks</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Fireworks</code></li>
+        <li><code>useReactions</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Reactions</code></li>
+        <li><code>useContainerTransform</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ContainerTransform</code></li>
+        <li><code>useMap</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Map</code></li>
+        <li><code>useMapLayers</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3MapLayers</code></li>
+        <li><code>useMapFilter</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3MapFilter</code></li>
+        <li><code>useMediaPlayer</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3MediaPlayer</code></li>
+        <li><code>usePdf</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Pdf</code></li>
+        <li><code>useFlow</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Flow</code></li>
+        <li><code>useFlowNode</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FlowNode</code></li>
+        <li><code>useGantt</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Gantt</code></li>
+        <li><code>useFloorPlan</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FloorPlan</code></li>
+        <li><code>useDrawing</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Drawing</code></li>
+        <li><code>useResourceTimeline</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ResourceTimeline</code></li>
+        </ul>
+        <p class="prefix-note">
+          The map composables, like the map components, only when <code>maplibre-gl</code> is installed;
+          <code>useM3Pdf</code> and MPdfViewer only with
+          <code>pdfjs-dist</code> (from @m3ui-vue/nuxt 0.4.1).
+          New composables of the library are picked up from its API index, with no module release needed.
+        </p>
+      </div>
 
-    <h3 class="mb-3 text-title-large font-medium">Container transform</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      <RouterLink to="/components/utility/mcontainertransform" class="text-primary underline">MContainerTransform</RouterLink>
-      needs nothing extra: wrap an element, or open it from anywhere with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useM3ContainerTransform()</code>
-      (the controller can live in a page, a component or a Pinia store). The server renders the elements that open
-      it; the expanded view only ever renders in the browser, after hydration, even with
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">v-model:open</code> true from the
-      start, so it never causes a hydration mismatch.
-    </p>
-    <MCodeEditor :model-value="containerTransformCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-10" />
+      <GuideSection title="Container transform" shape="ClamShell" tone="secondary" :level="3" class="mt-6">
+        <p>
+          <RouterLink to="/components/utility/mcontainertransform">MContainerTransform</RouterLink>
+          needs nothing extra: wrap an element, or open it from anywhere with
+          <code>useM3ContainerTransform()</code>
+          (the controller can live in a page, a component or a Pinia store). The server renders the elements that open
+          it; the expanded view only ever renders in the browser, after hydration, even with
+          <code>v-model:open</code> true from the
+          start, so it never causes a hydration mismatch.
+        </p>
+      </GuideSection>
+      <GuideCode label="pages/products.vue" icon="code" :code="containerTransformCode" language="vue" />
+    </div>
 
     <!-- Options -->
-    <h2 class="mb-4 text-headline-small font-medium">Module options</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Everything <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">createM3UI()</code> takes,
-      plus what the module itself does.
-    </p>
-    <PropsTable :props="options" class="mb-10" />
+    <div class="mt-20 flex flex-col gap-6">
+      <GuideSection title="Module options" overline="nuxt.config.ts → m3ui" shape="Gem" tone="tertiary">
+        <p>
+          Everything <code>createM3UI()</code> takes,
+          plus what the module itself does.
+        </p>
+      </GuideSection>
+      <PropsTable :props="options" />
+    </div>
 
     <!-- i18n -->
-    <h2 class="mb-4 text-headline-small font-medium">With @nuxtjs/i18n</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      With <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">locale: 'auto'</code>, the
-      components' built-in text (pagination, pickers, dialogs…) follows the language
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@nuxtjs/i18n</code> has active, on
-      the server and whenever the user switches it. A language tag picks its language's preset (es-AR is Spanish), and
-      a language without one falls back to English. All seven presets are bundled then (about 11 kB gzipped), since
-      the language can change at any time. See <RouterLink to="/getting-started/i18n" class="text-primary underline">i18n</RouterLink>
-      for the presets and your own strings.
-    </p>
-    <MCodeEditor :model-value="i18nCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-10" />
+    <div class="mt-20 flex flex-col gap-6">
+      <GuideSection title="With @nuxtjs/i18n" overline="locale: 'auto'" shape="Sunny" tone="secondary">
+        <p>
+          With <code>locale: 'auto'</code>, the
+          components' built-in text (pagination, pickers, dialogs…) follows the language
+          <code>@nuxtjs/i18n</code> has active, on
+          the server and whenever the user switches it. A language tag picks its language's preset (es-AR is Spanish), and
+          a language without one falls back to English. All seven presets are bundled then (about 11 kB gzipped), since
+          the language can change at any time. See <RouterLink to="/getting-started/i18n">i18n</RouterLink>
+          for the presets and your own strings.
+        </p>
+      </GuideSection>
+      <GuideCode label="nuxt.config.ts" icon="settings" :code="i18nCode" language="typescript" />
+    </div>
 
     <!-- SSR -->
-    <h2 class="mb-4 text-headline-small font-medium">What the server knows</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      The user's theme, palette, contrast and window size reach the server through cookies, from their second visit
-      on. Their system's preferences don't, and three things follow from that.
-    </p>
+    <div class="mt-20 flex flex-col gap-6">
+      <GuideSection title="What the server knows" overline="Cookies, not system preferences" shape="Cookie4Sided" tone="primary">
+        <p>
+          The user's theme, palette, contrast and window size reach the server through cookies, from their second visit
+          on. Their system's preferences don't, and three things follow from that.
+        </p>
+      </GuideSection>
 
-    <MCard class="mb-4 flex items-start gap-3 p-4">
-      <MIcon name="dark_mode" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <div>
-        <p class="mb-2 text-body-medium font-medium text-on-surface">Theme-aware UI renders on the server</p>
-        <p class="text-body-medium text-on-surface-variant">
-          A small script in <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;head&gt;</code>
+      <GuideTile tone="primary" icon="dark_mode" shape="Cookie9Sided" title="Theme-aware UI renders on the server" size="lg">
+        <p>
+          A small script in <code>&lt;head&gt;</code>
           applies the saved dark mode, palette and contrast before the page paints, and
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useM3Theme()</code> and
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">useM3ColorPalette()</code> report
+          <code>useM3Theme()</code> and
+          <code>useM3ColorPalette()</code> report
           the user's choice already on the server, so a theme toggle's icon or a selected palette swatch hydrate as they
-          are. What stays in the browser is the system: with the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">system</code>
+          are. What stays in the browser is the system: with the <code>system</code>
           theme, whether the page ends up dark is decided there. The choice lives in the
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">m3-theme</code>,
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">m3-palette</code> and
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">m3-contrast</code> cookies, so your
+          <code>m3-theme</code>,
+          <code>m3-palette</code> and
+          <code>m3-contrast</code> cookies, so your
           server can also set them, to apply a theme saved in the user's account for instance.
         </p>
-      </div>
-    </MCard>
-    <MCodeEditor :model-value="themeToggleCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-4" />
+        <GuideCode label="ThemeToggle.vue" icon="code" :code="themeToggleCode" language="vue" class="mt-5" />
+      </GuideTile>
 
-    <MCard class="mb-4 flex items-start gap-3 p-4">
-      <MIcon name="devices" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <div>
-        <p class="mb-2 text-body-medium font-medium text-on-surface">Adaptive layouts on a first visit</p>
-        <p class="text-body-medium text-on-surface-variant">
-          <RouterLink to="/components/layout/mnavigationsuite" class="text-primary underline">MNavigationSuite</RouterLink>,
-          <RouterLink to="/components/layout/mlistdetail" class="text-primary underline">MListDetail</RouterLink> and
-          <RouterLink to="/components/layout/msupportingpane" class="text-primary underline">MSupportingPane</RouterLink>
-          adapt to their own size, which the server can't measure. The module keeps the window's size in a cookie
-          too, so from the second visit on the server renders the layout that fits that screen (a layout in a narrower
-          column corrects itself once the page is interactive). On a first visit there's no cookie yet: the server
-          renders for a size that stands for the kind of device (a phone, a tablet or a desktop, from the request), and
-          the layout settles on the exact one once the page is interactive. MNavigationSuite doesn't trust that guess:
-          it renders the bar and the rail and lets CSS show the one that fits the window from the first paint, so a
-          narrow desktop window or an iPad passing for a Mac doesn't jump. With
-          <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">viewportHints</code>, Chromium sends
-          the exact size from the first visit too (it repeats that first request once to do it).
-        </p>
+      <div class="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <GuideTile tone="high" icon="devices" shape="Pill" title="Adaptive layouts on a first visit">
+          <p>
+            <RouterLink to="/components/layout/mnavigationsuite">MNavigationSuite</RouterLink>,
+            <RouterLink to="/components/layout/mlistdetail">MListDetail</RouterLink> and
+            <RouterLink to="/components/layout/msupportingpane">MSupportingPane</RouterLink>
+            adapt to their own size, which the server can't measure. The module keeps the window's size in a cookie
+            too, so from the second visit on the server renders the layout that fits that screen (a layout in a narrower
+            column corrects itself once the page is interactive). On a first visit there's no cookie yet: the server
+            renders for a size that stands for the kind of device (a phone, a tablet or a desktop, from the request), and
+            the layout settles on the exact one once the page is interactive. MNavigationSuite doesn't trust that guess:
+            it renders the bar and the rail and lets CSS show the one that fits the window from the first paint, so a
+            narrow desktop window or an iPad passing for a Mac doesn't jump. With
+            <code>viewportHints</code>, Chromium sends
+            the exact size from the first visit too (it repeats that first request once to do it).
+          </p>
+        </GuideTile>
+        <GuideTile tone="tertiary" icon="palette" shape="Flower" title="A seed color from the first paint" class="self-start">
+          <p>
+            With a <code>seed</code> default, the
+            server generates its scheme once and the theme script applies it before the first paint, so a first visit
+            shows it right away too (with @m3ui-vue/m3ui-vue 1.13.2; before it, the default palette until the app loads).
+          </p>
+        </GuideTile>
       </div>
-    </MCard>
-
-    <MCard class="mb-10 flex items-start gap-3 p-4">
-      <MIcon name="palette" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <div>
-        <p class="mb-2 text-body-medium font-medium text-on-surface">A seed color from the first paint</p>
-        <p class="text-body-medium text-on-surface-variant">
-          With a <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">seed</code> default, the
-          server generates its scheme once and the theme script applies it before the first paint, so a first visit
-          shows it right away too (with @m3ui-vue/m3ui-vue 1.13.2; before it, the default palette until the app loads).
-        </p>
-      </div>
-    </MCard>
+    </div>
 
     <!-- Without Nuxt -->
-    <h2 class="mb-4 text-headline-small font-medium">Without Nuxt</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      For your own server rendering (Vite SSR or similar), do what the module does. On the client, keep the choice
-      in cookies with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">cookies</code>, pass
-      what they hold as <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">initialState</code>, and
-      tell the plugin when hydration ends with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">isHydrating</code>,
-      so the composables and the adaptive layouts match the server's HTML:
-    </p>
-    <MCodeEditor :model-value="viteSsrCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-6" />
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      On the server, give the plugin the same <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">initialState</code>
-      from the request's cookies, and inline <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">themeInitScript()</code>
-      in the page's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;head&gt;</code>, with the
-      same <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">palette</code>,
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">contrast</code> and
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">persistPalette</code> you give the plugin:
-    </p>
-    <MCodeEditor :model-value="headScriptCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-10" />
+    <div class="mt-20 flex flex-col gap-6">
+      <GuideSection title="Without Nuxt" overline="Vite SSR or similar" shape="Arrow" tone="secondary">
+        <p>
+          For your own server rendering (Vite SSR or similar), do what the module does. On the client, keep the choice
+          in cookies with <code>cookies</code>, pass
+          what they hold as <code>initialState</code>, and
+          tell the plugin when hydration ends with <code>isHydrating</code>,
+          so the composables and the adaptive layouts match the server's HTML:
+        </p>
+      </GuideSection>
+      <GuideCode label="entry-client.ts" icon="web" :code="viteSsrCode" language="typescript" />
+      <p class="guide-prose">
+        On the server, give the plugin the same <code>initialState</code>
+        from the request's cookies, and inline <code>themeInitScript()</code>
+        in the page's <code>&lt;head&gt;</code>, with the
+        same <code>palette</code>,
+        <code>contrast</code> and
+        <code>persistPalette</code> you give the plugin:
+      </p>
+      <GuideCode label="entry-server.ts" icon="dns" :code="headScriptCode" language="typescript" note="per request" />
+    </div>
   </div>
 </template>
+
+<style scoped>
+.prefix-block {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-radius: 2.5rem;
+  background: var(--color-surface-container-low);
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .prefix-block {
+    padding: 2rem;
+  }
+}
+.prefix-grid {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.prefix-grid > li {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-surface-container);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-body-small);
+  line-height: var(--text-body-small--line-height);
+}
+.prefix-grid code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-on-surface-variant);
+}
+.prefix-grid code.is-new {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.prefix-grid .arrow {
+  color: var(--color-outline);
+}
+.prefix-note {
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-body-small);
+  line-height: var(--text-body-small--line-height);
+}
+.prefix-note code {
+  border-radius: 0.375rem;
+  background: var(--color-surface-container-high);
+  color: var(--color-primary);
+  padding: 0.05em 0.35em;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+</style>

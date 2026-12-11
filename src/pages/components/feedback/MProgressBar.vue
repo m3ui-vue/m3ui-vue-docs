@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const progressVal = ref(50)
 const progressWavy = ref(50)
@@ -41,20 +42,30 @@ const progressProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MProgressBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A linear progress indicator — determinate, indeterminate, or the M3 Expressive wavy variant. The wavy one
-      switches smoothly from indeterminate to a value: the moving lines run off the track, then the bar grows into it.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MProgressBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A linear progress indicator — determinate, indeterminate, or the M3 Expressive wavy variant. The wavy one
+        switches smoothly from indeterminate to a value: the moving lines run off the track, then the bar grows into it.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Progress Bars"
       description="Determinate, indeterminate, and wavy variants."
       :code="`<template>
-  <MProgressBar :value=&quot;65&quot; label=&quot;Uploading...&quot; />
-  <MProgressBar :indeterminate=&quot;true&quot; color=&quot;tertiary&quot; />
-  <MProgressBar :value=&quot;80&quot; variant=&quot;wavy&quot; color=&quot;secondary&quot; />
+  <div class=&quot;w-full space-y-6&quot;>
+    <MProgressBar :value=&quot;65&quot; label=&quot;Uploading... 65%&quot; />
+    <MProgressBar :indeterminate=&quot;true&quot; color=&quot;tertiary&quot; label=&quot;Loading...&quot; />
+    <MProgressBar :value=&quot;80&quot; variant=&quot;wavy&quot; color=&quot;secondary&quot; label=&quot;Processing...&quot; />
+    <div class=&quot;flex gap-4&quot;>
+      <MProgressBar :value=&quot;30&quot; color=&quot;error&quot; />
+      <MProgressBar :value=&quot;60&quot; color=&quot;primary&quot; />
+      <MProgressBar :value=&quot;90&quot; color=&quot;tertiary&quot; />
+    </div>
+  </div>
 </template>`"
+      :script="`import { MProgressBar } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-6">
         <MProgressBar :value="65" label="Uploading... 65%" />
@@ -71,12 +82,33 @@ const progressProps: PropDef[] = [
     <ComponentDemo
       title="Interactive Progress"
       description="Use the buttons to increase or decrease the progress value."
-      :code="`<MProgressBar :value=&quot;progress&quot; :label=&quot;\`\${progress}%\`&quot; />
-<MButton @click=&quot;progress = Math.max(0, progress - 10)&quot;>- 10</MButton>
-<MButton @click=&quot;progress = Math.min(100, progress + 10)&quot;>+ 10</MButton>`"
-      :script="`import { MProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full space-y-6&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-large font-medium&quot;>Default</p>
+    <MProgressBar :value=&quot;progress&quot; :label=&quot;\`\${progress}%\`&quot; />
+    <div class=&quot;mt-3 flex items-center gap-3&quot;>
+      <MButton variant=&quot;tonal&quot; icon=&quot;remove&quot; @click=&quot;progress = Math.max(0, progress - 10)&quot;>- 10</MButton>
+      <span class=&quot;w-12 text-center text-title-medium font-medium&quot;>{{ progress }}%</span>
+      <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;progress = Math.min(100, progress + 10)&quot;>+ 10</MButton>
+      <MButton variant=&quot;text&quot; @click=&quot;progress = 0&quot;>Reset</MButton>
+    </div>
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-large font-medium&quot;>Wavy</p>
+    <MProgressBar :value=&quot;wavyProgress&quot; variant=&quot;wavy&quot; color=&quot;secondary&quot; :label=&quot;\`\${wavyProgress}%\`&quot; />
+    <div class=&quot;mt-3 flex items-center gap-3&quot;>
+      <MButton variant=&quot;tonal&quot; icon=&quot;remove&quot; @click=&quot;wavyProgress = Math.max(0, wavyProgress - 10)&quot;>- 10</MButton>
+      <span class=&quot;w-12 text-center text-title-medium font-medium&quot;>{{ wavyProgress }}%</span>
+      <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;wavyProgress = Math.min(100, wavyProgress + 10)&quot;>+ 10</MButton>
+      <MButton variant=&quot;text&quot; @click=&quot;wavyProgress = 0&quot;>Reset</MButton>
+    </div>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
 
-const progress = ref(50)`"
+const progress = ref(50)
+const wavyProgress = ref(50)`"
     >
       <div class="w-full space-y-6">
         <div>
@@ -105,11 +137,27 @@ const progress = ref(50)`"
     <ComponentDemo
       title="From indeterminate to a value"
       description="Start indeterminate (no value) and set a value once you know it. The wavy bar lets the lines on the track run off it, faster and faster, then grows from the empty track into the value."
-      :code="`<MProgressBar variant=&quot;wavy&quot; :value=&quot;progress&quot; />`"
-      :script="`import { MProgressBar } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MProgressBar variant=&quot;wavy&quot; :value=&quot;loading&quot; :label=&quot;loading === undefined ? 'Preparing…' : \`\${loading}%\`&quot; />
+  <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; @click=&quot;restartLoad&quot;>Start a download</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
 
-// undefined while the size is unknown, then a number
-const progress = ref<number | undefined>()`"
+// Indeterminate until &quot;loaded&quot;: a download that first has to find out its size
+const loading = ref<number | undefined>(undefined)
+let loadTimer = 0
+function restartLoad() {
+  clearInterval(loadTimer)
+  loading.value = undefined
+  setTimeout(() => {
+    loading.value = 20
+    loadTimer = window.setInterval(() => {
+      loading.value = Math.min(100, (loading.value ?? 0) + 8)
+      if (loading.value >= 100) clearInterval(loadTimer)
+    }, 400)
+  }, 2200)
+}`"
     >
       <div class="w-full space-y-4">
         <MProgressBar variant="wavy" :value="loading" :label="loading === undefined ? 'Preparing…' : `${loading}%`" />
@@ -120,15 +168,21 @@ const progress = ref<number | undefined>()`"
     <ComponentDemo
       title="Thickness"
       description="Use the thickness prop to control the stroke width. Both variants default to 4dp, matching the real M3 token."
-      :code="`<!-- Linear -->
-<MProgressBar :value=&quot;60&quot; :thickness=&quot;2&quot; label=&quot;linear · thickness 2&quot; />
-<MProgressBar :value=&quot;60&quot; label=&quot;linear · thickness 4 (default)&quot; />
-<MProgressBar :value=&quot;60&quot; :thickness=&quot;8&quot; label=&quot;linear · thickness 8&quot; />
-
-<!-- Wavy -->
-<MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; :thickness=&quot;2&quot; color=&quot;secondary&quot; label=&quot;wavy · thickness 2&quot; />
-<MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; color=&quot;secondary&quot; label=&quot;wavy · thickness 4 (default)&quot; />
-<MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; :thickness=&quot;5&quot; color=&quot;secondary&quot; label=&quot;wavy · thickness 5&quot; />`"
+      :code="`<div class=&quot;w-full space-y-6&quot;>
+  <div class=&quot;space-y-4&quot;>
+    <p class=&quot;text-label-large font-medium text-on-surface-variant&quot;>Linear</p>
+    <MProgressBar :value=&quot;60&quot; :thickness=&quot;2&quot; label=&quot;thickness: 2&quot; />
+    <MProgressBar :value=&quot;60&quot; label=&quot;thickness: 4 (default)&quot; />
+    <MProgressBar :value=&quot;60&quot; :thickness=&quot;8&quot; label=&quot;thickness: 8&quot; />
+  </div>
+  <div class=&quot;space-y-4&quot;>
+    <p class=&quot;text-label-large font-medium text-on-surface-variant&quot;>Wavy</p>
+    <MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; :thickness=&quot;2&quot; color=&quot;secondary&quot; label=&quot;thickness: 2&quot; />
+    <MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; color=&quot;secondary&quot; label=&quot;thickness: 4 (default)&quot; />
+    <MProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; :thickness=&quot;5&quot; color=&quot;secondary&quot; label=&quot;thickness: 5&quot; />
+  </div>
+</div>`"
+      :script="`import { MProgressBar } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-6">
         <div class="space-y-4">
@@ -149,13 +203,20 @@ const progress = ref<number | undefined>()`"
     <ComponentDemo
       title="Custom colors"
       description="color and trackColor also take any CSS color, for bars that sit on a photo or follow a brand color. Without trackColor, a CSS color gets a track of itself at 24%."
-      :code="`<!-- Story bars over a photo -->
-<MProgressBar v-for=&quot;(v, i) in frames&quot; :key=&quot;i&quot; :value=&quot;v&quot; :thickness=&quot;3&quot; :stop-size=&quot;0&quot;
-  color=&quot;#fff&quot; track-color=&quot;rgb(255 255 255 / 0.35)&quot; class=&quot;flex-1&quot; />
+      :code="`<div class=&quot;w-full space-y-6&quot;>
+  <div class=&quot;relative h-40 overflow-hidden rounded-2xl bg-linear-to-br from-indigo-700 via-fuchsia-600 to-amber-400 p-3&quot;>
+    <div class=&quot;flex gap-1&quot;>
+      <MProgressBar v-for=&quot;(v, i) in [100, 100, progress, 0]&quot; :key=&quot;i&quot; :value=&quot;v&quot; :thickness=&quot;3&quot; :stop-size=&quot;0&quot; color=&quot;#fff&quot; track-color=&quot;rgb(255 255 255 / 0.35)&quot; class=&quot;flex-1&quot; />
+    </div>
+    <p class=&quot;mt-3 text-title-small text-white&quot;>@ana · 2h</p>
+  </div>
+  <MProgressBar :value=&quot;progress&quot; color=&quot;#1db954&quot; label=&quot;#1db954&quot; />
+  <MProgressBar :value=&quot;progress&quot; variant=&quot;wavy&quot; color=&quot;#e8590c&quot; track-color=&quot;surface-container-highest&quot; label=&quot;#e8590c on surface-container-highest&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MProgressBar } from '@m3ui-vue/m3ui-vue'
 
-<!-- A brand color -->
-<MProgressBar :value=&quot;70&quot; color=&quot;#1db954&quot; />
-<MProgressBar :value=&quot;70&quot; variant=&quot;wavy&quot; color=&quot;#e8590c&quot; track-color=&quot;surface-container-highest&quot; />`"
+const progress = ref(50)`"
     >
       <div class="w-full space-y-6">
         <div class="relative h-40 overflow-hidden rounded-2xl bg-linear-to-br from-indigo-700 via-fuchsia-600 to-amber-400 p-3">
@@ -172,10 +233,16 @@ const progress = ref<number | undefined>()`"
     <ComponentDemo
       title="Gap, stop indicator and wave"
       description="The M3 parameters of LinearProgressIndicator / LinearWavyProgressIndicator: gapSize between the bar and the track, stopSize of the dot at the end of the track, and for wavy the wavelength, waveSpeed and amplitude (a fraction, or a function of the progress)."
-      :code="`<MProgressBar :value=&quot;40&quot; :gap-size=&quot;8&quot; :stop-size=&quot;0&quot; />
-<MProgressBar :value=&quot;40&quot; variant=&quot;wavy&quot; :wavelength=&quot;24&quot; :wave-speed=&quot;48&quot; />
-<MProgressBar :value=&quot;98&quot; variant=&quot;wavy&quot; :amplitude=&quot;1&quot; />
-<MProgressBar :value=&quot;40&quot; variant=&quot;wavy&quot; :amplitude=&quot;(p) => Math.sin(Math.PI * p)&quot; />`"
+      :code="`<div class=&quot;w-full space-y-6&quot;>
+  <MProgressBar :value=&quot;40&quot; :gap-size=&quot;8&quot; :stop-size=&quot;0&quot; label=&quot;gap-size 8, no stop indicator&quot; />
+  <MProgressBar :value=&quot;40&quot; variant=&quot;wavy&quot; :wavelength=&quot;24&quot; :wave-speed=&quot;48&quot; label=&quot;wavelength 24, wave-speed 48&quot; />
+  <MProgressBar :value=&quot;98&quot; variant=&quot;wavy&quot; :amplitude=&quot;1&quot; label=&quot;amplitude 1: still wavy at 98%&quot; />
+  <MProgressBar :value=&quot;progress&quot; variant=&quot;wavy&quot; :amplitude=&quot;(p: number) => Math.sin(Math.PI * p)&quot; :label=&quot;\`amplitude follows the progress (\${progress}%)\`&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MProgressBar } from '@m3ui-vue/m3ui-vue'
+
+const progress = ref(50)`"
     >
       <div class="w-full space-y-6">
         <MProgressBar :value="40" :gap-size="8" :stop-size="0" label="gap-size 8, no stop indicator" />

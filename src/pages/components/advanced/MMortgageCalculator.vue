@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const loan = ref<MortgageInput>({ price: 420_000, down: 84_000, rate: 6.25, years: 30 })
 const system = ref<'french' | 'german'>('french')
@@ -39,24 +40,39 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMortgageCalculator</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A mortgage or loan calculator for a property listing or a bank: price, down payment, rate and term in; the
-      monthly payment, the split between principal and interest, and the yearly amortization schedule out. It does the
-      french system (the same payment every month) and the german one (the same principal every month, so payments
-      fall). The math is exported on its own as <code>amortize()</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMortgageCalculator</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A mortgage or loan calculator for a property listing or a bank: price, down payment, rate and term in; the
+        monthly payment, the split between principal and interest, and the yearly amortization schedule out. It does the
+        french system (the same payment every month) and the german one (the same principal every month, so payments
+        fall). The math is exported on its own as <code>amortize()</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Listing calculator"
       description="Type the price, drag the down payment, pick a term. Monthly extras are added to the payment. Switch the system to see the german schedule's falling payments."
-      :code="`<MMortgageCalculator
-  v-model=&quot;loan&quot;
-  :system=&quot;system&quot;
-  currency=&quot;USD&quot;
-  :extras=&quot;[{ label: 'Property tax', amount: 310 }, { label: 'Insurance', amount: 95 }]&quot;
-/>`"
-      :script="`const loan = ref<MortgageInput>({ price: 420000, down: 84000, rate: 6.25, years: 30 })`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <MSegmentedButton
+    v-model=&quot;system&quot;
+    class=&quot;self-start&quot;
+    density=&quot;compact&quot;
+    :options=&quot;[{ value: 'french', label: 'Fixed payment' }, { value: 'german', label: 'Fixed principal' }]&quot;
+  />
+  <MMortgageCalculator
+    v-model=&quot;loan&quot;
+    :system=&quot;system&quot;
+    currency=&quot;USD&quot;
+    :extras=&quot;[{ label: 'Property tax', amount: 310 }, { label: 'Insurance', amount: 95 }]&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMortgageCalculator, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { MortgageInput } from '@m3ui-vue/m3ui-vue'
+
+const loan = ref<MortgageInput>({ price: 420_000, down: 84_000, rate: 6.25, years: 30 })
+const system = ref<'french' | 'german'>('french')`"
     >
       <div class="flex w-full flex-col gap-4">
         <MSegmentedButton
@@ -77,10 +93,18 @@ const events: EventDef[] = [
     <ComponentDemo
       title="Read-only quote and the bare math"
       description="readonly shows only the results, e.g. on a pre-approved offer. amortize() returns the whole schedule for your own UI."
-      :code="`<MMortgageCalculator :model-value=&quot;quote&quot; readonly currency=&quot;EUR&quot; />
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <MMortgageCalculator :model-value=&quot;quote&quot; readonly currency=&quot;EUR&quot; class=&quot;w-full max-w-md&quot; />
+  <p class=&quot;font-mono text-body-small text-on-surface-variant&quot;>
+    amortize() → firstPayment {{ helper.firstPayment }} · totalInterest {{ helper.totalInterest }} · {{ helper.payments.length }} payments
+  </p>
+</div>`"
+      :script="`import { MMortgageCalculator, amortize } from '@m3ui-vue/m3ui-vue'
+import type { MortgageInput } from '@m3ui-vue/m3ui-vue'
 
-import { amortize } from '@m3ui-vue/m3ui-vue'
-const { firstPayment, totalInterest, payments } = amortize({ principal: 144000, rate: 4.9, years: 20 })`"
+const quote: MortgageInput = { price: 180_000, down: 36_000, rate: 4.9, years: 20 }
+// The bare math, without the component
+const helper = amortize({ principal: 144_000, rate: 4.9, years: 20 })`"
     >
       <div class="flex w-full flex-col gap-4">
         <MMortgageCalculator :model-value="quote" readonly currency="EUR" class="w-full max-w-md" />

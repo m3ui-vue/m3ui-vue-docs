@@ -7,6 +7,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const breadcrumbsProps: PropDef[] = [
   { name: 'items', type: 'BreadcrumbItem[]', description: 'Breadcrumb items (see the type below)' },
@@ -38,22 +39,36 @@ const breadcrumbs = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBreadcrumbs</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A navigation trail showing the current page's location within a hierarchy, with icons and custom
-      separators.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBreadcrumbs</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A navigation trail showing the current page's location within a hierarchy, with icons and custom
+        separators.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Breadcrumbs"
       description="Navigation trail with icons and custom separators. The last item renders as plain (non-interactive) bold text."
-      :code="`<template>
-  <MBreadcrumbs :items=&quot;[
-    { label: 'Home', icon: 'home', to: '/' },
-    { label: 'Components', to: '/components' },
-    { label: 'Navigation' },
-  ]&quot; />
-</template>`"
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MBreadcrumbs :items=&quot;breadcrumbs&quot; />
+  <MBreadcrumbs
+    :items=&quot;[
+      { label: 'Root' },
+      { label: 'Folder' },
+      { label: 'Subfolder' },
+      { label: 'File.vue' },
+    ]&quot;
+    separator=&quot;arrow_forward_ios&quot;
+  />
+</div>`"
+      :script="`import { MBreadcrumbs } from '@m3ui-vue/m3ui-vue'
+
+const breadcrumbs = [
+  { label: 'Home', icon: 'home', to: '/' },
+  { label: 'Components', to: '/components/buttons' },
+  { label: 'Navigation' },
+]`"
     >
       <div class="w-full space-y-4">
         <MBreadcrumbs :items="breadcrumbs" />
@@ -72,11 +87,13 @@ const breadcrumbs = [
     <ComponentDemo
       title="Disabled Item"
       description="An item with disabled: true renders as non-interactive dimmed text, even if it isn't the last item."
-      :code="`<MBreadcrumbs :items=&quot;[
-  { label: 'Home', icon: 'home' },
-  { label: 'Archived Project', disabled: true },
-  { label: 'Settings' },
-]&quot; />`"
+      :code="`<MBreadcrumbs
+  :items=&quot;[
+    { label: 'Home', icon: 'home' },
+    { label: 'Archived Project', disabled: true },
+    { label: 'Settings' },
+  ]&quot;
+/>`"
     >
       <MBreadcrumbs
         :items="[

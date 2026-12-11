@@ -3,6 +3,8 @@ import { useElectronWindow } from '@m3ui-vue/electron'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import DesktopOnlyNote from '@/components/guide/integrations/DesktopOnlyNote.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
 const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
@@ -104,13 +106,15 @@ const actions: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useElectronWindow</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The window your Vue app runs in: its state (reactive) and what the desktop offers around it, the taskbar or dock
-      progress, badges, attention and the system accent color. Every caller shares one state, fetched once from the
-      main process through the preload's bridge (see <RouterLink to="/integrations/electron" class="text-primary underline">Setup</RouterLink>).
-      In a browser it's inert, so the same app runs on the web.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useElectronWindow</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The window your Vue app runs in: its state (reactive) and what the desktop offers around it, the taskbar or dock
+        progress, badges, attention and the system accent color. Every caller shares one state, fetched once from the
+        main process through the preload's bridge (see <RouterLink to="/integrations/electron" class="text-primary underline">Setup</RouterLink>).
+        In a browser it's inert, so the same app runs on the web.
+      </p>
+    </PageHeader>
 
     <ComponentDemo title="State" description="Live in Electron. Here, in a browser, it shows what your app sees on the web." :code="stateCode">
       <dl class="grid w-full grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-4">
@@ -122,7 +126,7 @@ const actions: PropDef[] = [
     </ComponentDemo>
 
     <ComponentDemo title="Taskbar, Dock and Attention" description="Progress on the app's taskbar button or dock icon, a badge count, and a flash when something needs the user." :code="progressCode">
-      <p class="text-body-medium text-on-surface-variant">Desktop only: try it in the playground's “Taskbar / dock” card.</p>
+      <DesktopOnlyNote icon="desktop_windows">Desktop only: try it in the playground's “Taskbar / dock” card.</DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo
@@ -130,14 +134,14 @@ const actions: PropDef[] = [
       description="The color the user picked in Windows or macOS settings. Nothing uses it unless you do: pass it to dynamic color's setSeed() to build the app's palette from it."
       :code="accentCode"
     >
-      <p class="text-body-medium text-on-surface-variant">
-        Accent here: <code :class="code">{{ win.accentColor.value ?? 'null (a browser)' }}</code>. See
-        <RouterLink to="/styles/palettes" class="text-primary underline">Palettes</RouterLink> for seeds.
-      </p>
+      <DesktopOnlyNote icon="palette">
+        Accent here: <code>{{ win.accentColor.value ?? 'null (a browser)' }}</code>. See
+        <RouterLink to="/styles/palettes">Palettes</RouterLink> for seeds.
+      </DesktopOnlyNote>
     </ComponentDemo>
 
     <ComponentDemo title="A Title Bar of Your Own" description="Everything MTitleBar uses is here, for a bar you draw yourself." :code="ownBarCode">
-      <p class="text-body-medium text-on-surface-variant">Drag regions only work inside Electron.</p>
+      <DesktopOnlyNote icon="drag_pan">Drag regions only work inside Electron.</DesktopOnlyNote>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">State</h3>

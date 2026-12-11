@@ -7,6 +7,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tabsProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active tab value (v-model)' },
@@ -95,24 +96,31 @@ const manyTabsDemo = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTabs</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Switches between different views or content sections. The indicator animates via two independent
-      springs (offset and width), not a CSS transition — see the component source for details.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTabs</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Switches between different views or content sections. The indicator animates via two independent
+        springs (offset and width), not a CSS transition — see the component source for details.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Primary Tabs"
       description="An indicator as wide as the tab's content, with a stretch animation when switching. Tabs with an icon and a label are 64px tall, the label lifted toward the indicator. The row is a WAI-ARIA tablist: Tab focuses the active tab, the arrow keys, Home and End move between tabs, Enter or Space picks one."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  :tabs=&quot;[
-    { value: 'home', label: 'Home', icon: 'home' },
-    { value: 'explore', label: 'Explore', icon: 'explore' },
-    { value: 'settings', label: 'Settings', icon: 'settings' },
-  ]&quot;
-/>`"
-      :script="`const active = ref('home')`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTabs v-model=&quot;active&quot; :tabs=&quot;primaryTabsDemo&quot; />
+  <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>Active: {{ active }}</div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('home')
+const primaryTabsDemo = [
+  { value: 'home', label: 'Home', icon: 'home' },
+  { value: 'explore', label: 'Explore', icon: 'explore' },
+  { value: 'library', label: 'Library', icon: 'video_library' },
+  { value: 'settings', label: 'Settings', icon: 'settings' },
+]`"
     >
       <div class="w-full">
         <MTabs v-model="activeTab" :tabs="primaryTabsDemo" />
@@ -123,16 +131,19 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Leading Icon Tabs"
       description="iconPosition=&quot;leading&quot; puts the icon beside the label in a 48px tab, M3's LeadingIconTab: a shorter row when space is tight."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  icon-position=&quot;leading&quot;
-  :tabs=&quot;[
-    { value: 'flights', label: 'Flights', icon: 'flight' },
-    { value: 'hotels', label: 'Hotels', icon: 'hotel' },
-    { value: 'cars', label: 'Cars', icon: 'directions_car' },
-  ]&quot;
-/>`"
-      :script="`const active = ref('flights')`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTabs v-model=&quot;active&quot; icon-position=&quot;leading&quot; :tabs=&quot;leadingTabsDemo&quot; />
+  <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>Active: {{ active }}</div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('flights')
+const leadingTabsDemo = [
+  { value: 'flights', label: 'Flights', icon: 'flight' },
+  { value: 'hotels', label: 'Hotels', icon: 'hotel' },
+  { value: 'cars', label: 'Cars', icon: 'directions_car' },
+]`"
     >
       <div class="w-full">
         <MTabs v-model="leadingTab" icon-position="leading" :tabs="leadingTabsDemo" />
@@ -143,15 +154,20 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Secondary Tabs"
       description="Full-width underline indicator spanning the entire tab, for secondary navigation inside a content area. A disabled tab (Archived) can't be picked or focused."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  variant=&quot;secondary&quot;
-  :tabs=&quot;[
-    { value: 'all', label: 'All' },
-    { value: 'active', label: 'Active' },
-    { value: 'done', label: 'Done' },
-  ]&quot;
-/>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTabs v-model=&quot;active&quot; variant=&quot;secondary&quot; :tabs=&quot;secondaryTabsDemo&quot; />
+  <div class=&quot;p-4 text-body-medium text-on-surface-variant&quot;>Active: {{ active }}</div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('all')
+const secondaryTabsDemo = [
+  { value: 'all', label: 'All' },
+  { value: 'active', label: 'Active' },
+  { value: 'done', label: 'Done' },
+  { value: 'archived', label: 'Archived', disabled: true },
+]`"
     >
       <div class="w-full">
         <MTabs v-model="secondaryTab" variant="secondary" :tabs="secondaryTabsDemo" />
@@ -162,20 +178,22 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Secondary Tabs with Icons"
       description="Secondary tabs put icons beside the label by default (LeadingIconTab: 48px tall, 16px side padding, 8px between icon and label). Scrollable here, so each tab takes only its own width. Pass icon-position=&quot;top&quot; to stack them instead."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  variant=&quot;secondary&quot;
-  scrollable
-  :tabs=&quot;[
-    { value: 'inbox', label: 'Inbox', icon: 'inbox' },
-    { value: 'starred', label: 'Starred', icon: 'star' },
-    { value: 'sent', label: 'Sent', icon: 'send' },
-    { value: 'drafts', label: 'Drafts', icon: 'draft' },
-    { value: 'spam', label: 'Spam', icon: 'report' },
-    { value: 'trash', label: 'Trash', icon: 'delete' },
-  ]&quot;
-/>`"
-      :script="`const active = ref('inbox')`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-6&quot;>
+  <MTabs v-model=&quot;active&quot; variant=&quot;secondary&quot; scrollable :tabs=&quot;secondaryIconTabsDemo&quot; />
+  <MTabs v-model=&quot;active&quot; variant=&quot;secondary&quot; scrollable icon-position=&quot;top&quot; :tabs=&quot;secondaryIconTabsDemo&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('inbox')
+const secondaryIconTabsDemo = [
+  { value: 'inbox', label: 'Inbox', icon: 'inbox' },
+  { value: 'starred', label: 'Starred', icon: 'star' },
+  { value: 'sent', label: 'Sent', icon: 'send' },
+  { value: 'drafts', label: 'Drafts', icon: 'draft' },
+  { value: 'spam', label: 'Spam', icon: 'report' },
+  { value: 'trash', label: 'Trash', icon: 'delete' },
+]`"
     >
       <div class="flex w-full max-w-md flex-col gap-6">
         <MTabs v-model="secondaryIconTab" variant="secondary" scrollable :tabs="secondaryIconTabsDemo" />
@@ -186,7 +204,18 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Fixed Tabs (default)"
       description="With 2-5 tabs the default (M3's Fixed TabRow) evenly distributes them across the available width and never scrolls."
-      :code="`<MTabs v-model=&quot;active&quot; :tabs=&quot;fewTabs&quot; />`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MTabs v-model=&quot;active&quot; :tabs=&quot;fewTabs&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('home')
+const fewTabs = [
+  { value: 'tab1', label: 'Overview' },
+  { value: 'tab2', label: 'Features' },
+  { value: 'tab3', label: 'Pricing' },
+]`"
     >
       <div class="w-full max-w-md">
         <MTabs v-model="activeTab" :tabs="fewTabsDemo" />
@@ -196,8 +225,23 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Many Tabs (Scrollable)"
       description="Pass scrollable to opt into M3's ScrollableTabRow instead: tabs keep their natural width (at least 90px) and scroll horizontally when there are too many to fit, with 52px before the first tab and after the last (edgePadding). minTabWidth changes the 90px floor (the second row: 140px)."
-      :code="`<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable />
-<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable :min-tab-width=&quot;140&quot; />`"
+      :code="`<div class=&quot;w-full max-w-md space-y-4&quot;>
+  <MTabs v-model=&quot;active&quot; scrollable :tabs=&quot;manyTabs&quot; />
+  <MTabs v-model=&quot;active&quot; scrollable :min-tab-width=&quot;140&quot; :tabs=&quot;manyTabs&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('home')
+const manyTabs = [
+  { value: 'tab1', label: 'Overview' },
+  { value: 'tab2', label: 'Features' },
+  { value: 'tab3', label: 'Pricing' },
+  { value: 'tab4', label: 'Reviews' },
+  { value: 'tab5', label: 'Support' },
+  { value: 'tab6', label: 'Changelog' },
+  { value: 'tab7', label: 'Docs' },
+]`"
     >
       <div class="w-full max-w-md space-y-4">
         <MTabs v-model="activeTab" scrollable :tabs="manyTabsDemo" />
@@ -213,6 +257,16 @@ const manyTabsDemo = [
     <div class=&quot;m-[5px] h-[calc(100%-10px)] rounded-[5px] border-2 border-primary&quot; />
   </template>
 </MTabs>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const tab = ref<string | number>('all')
+const tabs = [
+  { value: 'all', label: 'All' },
+  { value: 'active', label: 'Active' },
+  { value: 'done', label: 'Done' },
+  { value: 'archived', label: 'Archived', disabled: true },
+]`"
     >
       <MTabs v-model="fancyTab" :tabs="secondaryTabsDemo" variant="secondary">
         <template #indicator>
@@ -224,15 +278,19 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Icon-only Tabs"
       description="Compose's PrimaryIconTabs / SecondaryIconTabs: leave out the label and give each tab an ariaLabel, its accessible name, also shown as a tooltip on hover or focus. Icon-only tabs are 48px tall."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  :tabs=&quot;[
-    { value: 'favorites', icon: 'favorite', ariaLabel: 'Favorites' },
-    { value: 'history', icon: 'history', ariaLabel: 'History' },
-    { value: 'downloads', icon: 'download', ariaLabel: 'Downloads', badgeDot: true },
-  ]&quot;
-/>`"
-      :script="`const active = ref('favorites')`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-6&quot;>
+  <MTabs v-model=&quot;active&quot; :tabs=&quot;iconTabsDemo&quot; />
+  <MTabs v-model=&quot;active&quot; variant=&quot;secondary&quot; :tabs=&quot;iconTabsDemo&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('favorites')
+const iconTabsDemo = [
+  { value: 'favorites', icon: 'favorite', ariaLabel: 'Favorites' },
+  { value: 'history', icon: 'history', ariaLabel: 'History' },
+  { value: 'downloads', icon: 'download', ariaLabel: 'Downloads', badgeDot: true },
+]`"
     >
       <div class="flex w-full max-w-md flex-col gap-6">
         <MTabs v-model="iconTab" :tabs="iconTabsDemo" />
@@ -243,15 +301,18 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Badges"
       description="badge shows a number on a tab's label (as Compose's sample, a BadgedBox around the text), badgeDot a small dot; on an icon-only tab the badge sits on the icon."
-      :code="`<MTabs
-  v-model=&quot;active&quot;
-  :tabs=&quot;[
-    { value: 'chats', label: 'Chats', badge: 3 },
-    { value: 'calls', label: 'Calls', badgeDot: true },
-    { value: 'status', label: 'Status' },
-  ]&quot;
-/>`"
-      :script="`const active = ref('chats')`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MTabs v-model=&quot;active&quot; :tabs=&quot;badgeTabsDemo&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const active = ref<string | number>('chats')
+const badgeTabsDemo = [
+  { value: 'chats', label: 'Chats', badge: 3 },
+  { value: 'calls', label: 'Calls', badgeDot: true },
+  { value: 'status', label: 'Status' },
+]`"
     >
       <div class="w-full max-w-md">
         <MTabs v-model="badgeTab" :tabs="badgeTabsDemo" />
@@ -261,12 +322,30 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Tabs with panels"
       description="Give each tab an id and a panelId: the tab gets aria-controls, and each panel role=&quot;tabpanel&quot; with aria-labelledby pointing back at its tab."
-      :code="`<MTabs v-model=&quot;tab&quot; :tabs=&quot;[
-  { value: 'tab1', label: 'Overview', id: 'tab-overview', panelId: 'panel-overview' },
-  { value: 'tab2', label: 'Features', id: 'tab-features', panelId: 'panel-features' },
-]&quot; />
-<div id=&quot;panel-overview&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-overview&quot; v-show=&quot;tab === 'tab1'&quot;>…</div>
-<div id=&quot;panel-features&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-features&quot; v-show=&quot;tab === 'tab2'&quot;>…</div>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MTabs v-model=&quot;tab&quot; :tabs=&quot;panelTabsDemo&quot; />
+  <div
+    v-for=&quot;t in panelTabsDemo&quot;
+    v-show=&quot;tab === t.value&quot;
+    :id=&quot;t.panelId&quot;
+    :key=&quot;t.value&quot;
+    role=&quot;tabpanel&quot;
+    :aria-labelledby=&quot;t.id&quot;
+    tabindex=&quot;0&quot;
+    class=&quot;p-4 text-body-medium text-on-surface-variant&quot;
+  >
+    {{ t.label }} panel
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const tab = ref<string | number>('tab1')
+const panelTabsDemo = [
+  { value: 'tab1', label: 'Overview', id: 'demo-tab-overview', panelId: 'demo-panel-overview' },
+  { value: 'tab2', label: 'Features', id: 'demo-tab-features', panelId: 'demo-panel-features' },
+  { value: 'tab3', label: 'Pricing', id: 'demo-tab-pricing', panelId: 'demo-panel-pricing' },
+]`"
     >
       <div class="w-full max-w-md">
         <MTabs v-model="customTab" :tabs="panelTabsDemo" />
@@ -288,12 +367,24 @@ const manyTabsDemo = [
     <ComponentDemo
       title="Custom tab content"
       description="The #tab slot replaces each tab's icon and label, as Compose's FancyTab sample (a 10px square above the label, primary when selected)."
-      :code="`<MTabs v-model=&quot;tab&quot; :tabs=&quot;tabs&quot;>
-  <template #tab=&quot;{ tab, selected }&quot;>
-    <span class=&quot;size-2.5&quot; :class=&quot;selected ? 'bg-primary' : 'bg-on-surface-variant'&quot; />
-    <span>{{ tab.label }}</span>
-  </template>
-</MTabs>`"
+      :code="`<div class=&quot;w-full max-w-md&quot;>
+  <MTabs v-model=&quot;fancyTab&quot; :tabs=&quot;tabs&quot;>
+    <template #tab=&quot;{ tab, selected }&quot;>
+      <span class=&quot;size-2.5&quot; :class=&quot;selected ? 'bg-primary' : 'bg-on-surface-variant'&quot; />
+      <span>{{ tab.label }}</span>
+    </template>
+  </MTabs>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTabs } from '@m3ui-vue/m3ui-vue'
+
+const fancyTab = ref<string | number>('all')
+const tabs = [
+  { value: 'all', label: 'All' },
+  { value: 'active', label: 'Active' },
+  { value: 'done', label: 'Done' },
+  { value: 'archived', label: 'Archived', disabled: true },
+]`"
     >
       <div class="w-full max-w-md">
         <MTabs v-model="fancyTab" :tabs="secondaryTabsDemo">

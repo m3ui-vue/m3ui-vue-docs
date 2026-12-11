@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const plan = ref<InstanceType<typeof MFloorPlan>>()
 const tables = ref<FloorTable[]>([
@@ -35,26 +36,42 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFloorPlanInspector</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Edits what's picked on an MFloorPlan: a table (name, seats, shape, angle; split its merge), several tables (merge
-      them), a zone (name, color, size), a wall (thickness, a corner to delete) or decor (text, size, angle). A slot per
-      kind adds fields of your own, with an <code>update</code> that goes into the plan's undo history.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFloorPlanInspector</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Edits what's picked on an MFloorPlan: a table (name, seats, shape, angle; split its merge), several tables (merge
+        them), a zone (name, color, size), a wall (thickness, a corner to delete) or decor (text, size, angle). A slot per
+        kind adds fields of your own, with an <code>update</code> that goes into the plan's undo history.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A Field of Your Own"
       description="Pick a table: the #table slot adds a Wheelchair access switch, kept in table.data. Shift-click two tables to merge them."
       flush
-      :code="`<MFloorPlanInspector :plan=&quot;plan&quot;>
-  <template #table=&quot;{ table, update }&quot;>
-    <MSwitch
-      :model-value=&quot;!!table.data?.accessible&quot;
-      label=&quot;Wheelchair access&quot;
-      @update:model-value=&quot;update({ data: { ...table.data, accessible: $event } })&quot;
-    />
-  </template>
-</MFloorPlanInspector>`"
+      :code="`<div class=&quot;flex flex-col gap-4 p-4 sm:p-6&quot;>
+  <div class=&quot;flex min-w-0 flex-1 flex-col gap-3&quot;>
+    <MFloorPlanToolbar :plan=&quot;plan&quot; class=&quot;self-start&quot; />
+    <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; v-model:areas=&quot;areas&quot; v-model:walls=&quot;walls&quot; v-model:decor=&quot;decor&quot; editable :grid=&quot;20&quot; />
+  </div>
+  <MFloorPlanInspector :plan=&quot;plan&quot; class=&quot;rounded-xl bg-surface-container-low p-4&quot;>
+    <template #table=&quot;{ table, update }&quot;>
+      <MSwitch :model-value=&quot;!!table.data?.accessible&quot; label=&quot;Wheelchair access&quot; :icon=&quot;false&quot; @update:model-value=&quot;update({ data: { ...table.data, accessible: $event } })&quot; />
+    </template>
+  </MFloorPlanInspector>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, MFloorPlanInspector, MFloorPlanToolbar, MSwitch, type FloorArea, type FloorDecor, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const tables = ref<FloorTable[]>([
+  { id: 1, label: '1', x: 220, y: 220, shape: 'round', seats: 4, data: { accessible: true } },
+  { id: 2, label: '2', x: 420, y: 220, shape: 'square', seats: 4 },
+  { id: 3, label: '3', x: 320, y: 420, shape: 'rect', seats: 6 },
+])
+const areas = ref<FloorArea[]>([{ id: 'z', label: 'Terrace', x: 100, y: 100, width: 460, height: 420, color: 'tertiary' }])
+const walls = ref<FloorWall[]>([{ id: 'w', points: [[40, 40], [960, 40], [960, 560]] }])
+const decor = ref<FloorDecor[]>([{ id: 'l', kind: 'label', x: 800, y: 300, label: 'Bar' }])`"
     >
       <div class="flex flex-col gap-4 p-4 sm:p-6">
         <div class="flex min-w-0 flex-1 flex-col gap-3">

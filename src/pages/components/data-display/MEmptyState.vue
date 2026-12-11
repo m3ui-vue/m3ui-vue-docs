@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const emptyStateProps: PropDef[] = [
   { name: 'icon', type: 'string', default: "'inbox'", description: 'Material Symbol icon' },
@@ -21,25 +22,30 @@ const emptyStateSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MEmptyState</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A placeholder for empty views — icon, title, description, and optional action buttons.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MEmptyState</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A placeholder for empty views — icon, title, description, and optional action buttons.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Empty State"
       description="Placeholder for empty views with optional action buttons."
       :code="`<template>
-  <MEmptyState
-    icon=&quot;search_off&quot;
-    title=&quot;No results found&quot;
-    description=&quot;Try adjusting your search or filters.&quot;
-  >
-    <template #actions>
-      <MButton variant=&quot;tonal&quot;>Clear filters</MButton>
-    </template>
-  </MEmptyState>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MEmptyState
+      icon=&quot;search_off&quot;
+      title=&quot;No results found&quot;
+      description=&quot;Try adjusting your search or filters to find what you're looking for.&quot;
+    >
+      <template #actions>
+        <MButton variant=&quot;tonal&quot; icon=&quot;filter_alt_off&quot;>Clear filters</MButton>
+      </template>
+    </MEmptyState>
+  </MCard>
 </template>`"
+      :script="`import { MEmptyState, MCard, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="overflow-hidden">
@@ -60,8 +66,16 @@ const emptyStateSlots: SlotDef[] = [
       title="Compact"
       description="A smaller empty state for inline use."
       :code="`<template>
-  <MEmptyState icon=&quot;inbox&quot; title=&quot;No messages&quot; :compact=&quot;true&quot; />
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MEmptyState icon=&quot;inbox&quot; title=&quot;No messages&quot; description=&quot;Your inbox is empty.&quot; :compact=&quot;true&quot; />
+    </MCard>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MEmptyState icon=&quot;notifications_off&quot; title=&quot;No notifications&quot; :compact=&quot;true&quot; />
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MEmptyState, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard variant="outlined" class="overflow-hidden">

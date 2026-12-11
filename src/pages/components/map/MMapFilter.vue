@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import { CORDOBA, STYLE, spots } from '@/components/demos/mapShared'
+import PageHeader from '@/components/PageHeader.vue'
 
 const kinds = ref<string[]>([])
 
@@ -28,29 +29,45 @@ const filterEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MMapFilter</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A simple filter for one layer: chips for the values of one property (given, or read from the loaded features),
-      on top of the filter the style already has. Put it in a card, a sheet, a toolbar.
-      <RouterLink to="/composables/usemapfilter" class="text-primary underline">useMapFilter()</RouterLink> is what it's
-      built on, for filters of your own (a range, a date, a search).
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MMapFilter</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A simple filter for one layer: chips for the values of one property (given, or read from the loaded features),
+        on top of the filter the style already has. Put it in a card, a sheet, a toolbar.
+        <RouterLink to="/composables/usemapfilter" class="text-primary underline">useMapFilter()</RouterLink> is what it's
+        built on, for filters of your own (a range, a date, a search).
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Filter by kind"
       description="Sample places drawn with MMapGeoJson (its circle layer is spots-circle), filtered by their kind from a card in a bare MMapControl. None selected shows them all."
-      :code="`<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;13&quot; class=&quot;h-96 rounded-xl&quot;>
+      :code="`<MMap map-style=&quot;https://tiles.openfreemap.org/styles/liberty&quot; :center=&quot;[-64.1888, -31.4201]&quot; :zoom=&quot;13&quot; class=&quot;h-96 w-full rounded-xl&quot;>
   <MMapGeoJson id=&quot;spots&quot; :data=&quot;spots&quot; />
   <MMapControl position=&quot;bottom-left&quot; :group=&quot;false&quot;>
-    <MCard variant=&quot;elevated&quot; class=&quot;p-3&quot;>
+    <MCard variant=&quot;elevated&quot; class=&quot;max-w-[calc(100vw-5rem)] p-3&quot;>
       <MMapFilter v-model=&quot;kinds&quot; layer=&quot;spots-circle&quot; property=&quot;kind&quot; :values=&quot;['Church', 'Museum', 'Park', 'Market']&quot; />
     </MCard>
   </MMapControl>
 </MMap>`"
-      :script="`import { MMap, MMapControl, MMapFilter, MMapGeoJson } from '@m3ui-vue/m3ui-vue/map'
+      :script="`import 'maplibre-gl/dist/maplibre-gl.css'
+import { ref } from 'vue'
+import { MCard } from '@m3ui-vue/m3ui-vue'
+import { MMap, MMapControl, MMapFilter, MMapGeoJson } from '@m3ui-vue/m3ui-vue/map'
 
-const kinds = ref([])
-const spots = { type: 'FeatureCollection', features: [/* points with a kind */] }`"
+const kinds = ref<string[]>([])
+
+const spots = {
+  type: 'FeatureCollection' as const,
+  features: [
+    { name: 'Cathedral', kind: 'Church', at: [-64.1843, -31.4163] },
+    { name: 'Compañía de Jesús', kind: 'Church', at: [-64.1874, -31.4198] },
+    { name: 'Caraffa Museum', kind: 'Museum', at: [-64.1735, -31.4268] },
+    { name: 'Evita Museum', kind: 'Museum', at: [-64.1795, -31.4281] },
+    { name: 'Parque Sarmiento', kind: 'Park', at: [-64.1736, -31.4296] },
+    { name: 'Mercado Norte', kind: 'Market', at: [-64.1856, -31.4093] },
+  ].map(({ at, ...properties }) => ({ type: 'Feature' as const, properties, geometry: { type: 'Point' as const, coordinates: at } })),
+}`"
     >
       <MMap :map-style="STYLE" :center="CORDOBA" :zoom="13" class="h-96 w-full rounded-xl">
         <MMapGeoJson id="spots" :data="spots" />

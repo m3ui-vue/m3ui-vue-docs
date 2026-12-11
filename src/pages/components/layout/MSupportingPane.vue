@@ -10,6 +10,7 @@ import AdaptiveFrame from '@/components/demos/AdaptiveFrame.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const spProps: PropDef[] = [
   { name: 'singlePane', type: "'below' | 'sheet' | 'levitate'", default: "'below'", description: "Where the supporting pane goes when only one pane fits: under the main one (M3's default reflow), in a bottom sheet, or floating over the main one (M3's levitate adapt strategy, fading in over a scrim). The last two open with v-model:open" },
@@ -59,18 +60,45 @@ const lesson = ref(2)
 const progress = computed(() => Math.round((lessons.filter((l) => l.done).length / lessons.length) * 100))
 
 const lessonAnchors = [0, { fromEnd: 360 }, { proportion: 0.5 }, '100%'] as const
-const lessonCode = `<!-- Compose's anchor kinds: where the main pane ends, 360px from the end or at half the width -->
-<MSupportingPane resizable :anchors="[0, { fromEnd: 360 }, { proportion: 0.5 }, '100%']" class="h-dvh">
+const lessonCode = `<MSupportingPane resizable :anchors="[...lessonAnchors]" class="h-full p-4">
   <template #main>
-    <VideoPlayer :src="lesson.video" />
-    <h2>{{ lesson.title }}</h2>
-    <p>{{ lesson.summary }}</p>
+    <div
+      class="relative mb-4 flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-tertiary"
+    >
+      <MIcon name="play_circle" :size="64" class="text-on-primary" />
+      <span class="absolute end-3 bottom-3 rounded-md bg-scrim/60 px-2 py-0.5 text-label-medium text-on-primary">
+        {{ lessons[lesson]!.min }}:00
+      </span>
+    </div>
+    <MChip class="mb-2">Lesson {{ lesson + 1 }} of {{ lessons.length }}</MChip>
+    <h2 class="mb-2 text-headline-small text-on-surface">{{ lessons[lesson]!.title }}</h2>
+    <p class="text-body-large text-on-surface-variant">
+      How to pick the right navigation for each screen size, and swap it without losing the user's place.
+      We go from a bottom bar on phones to a rail on tablets, and look at what changes in landscape.
+    </p>
   </template>
-
-  <!-- Beside the video on wide screens, under it on phones -->
   <template #supporting>
-    <h3>Up next</h3>
-    <LessonRow v-for="l in lessons" :key="l.id" :lesson="l" @click="play(l)" />
+    <div class="rounded-2xl bg-surface-container p-2">
+      <div class="px-3 pt-2 pb-3">
+        <p class="mb-2 text-title-medium text-on-surface">Up next</p>
+        <MProgressBar :value="progress" />
+        <p class="mt-1 text-label-medium text-on-surface-variant">{{ progress }}% complete</p>
+      </div>
+      <div
+        v-for="(l, i) in lessons"
+        :key="l.title"
+        class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors"
+        :class="i === lesson ? 'bg-secondary-container' : 'hover:bg-surface-container-high'"
+        @click="lesson = i"
+      >
+        <MIcon
+          :name="l.done ? 'check_circle' : i === lesson ? 'play_circle' : 'radio_button_unchecked'"
+          :class="l.done ? 'text-primary' : 'text-on-surface-variant'"
+        />
+        <span class="min-w-0 flex-1 truncate text-body-medium text-on-surface">{{ l.title }}</span>
+        <span class="text-label-small text-on-surface-variant">{{ l.min }} min</span>
+      </div>
+    </div>
   </template>
 </MSupportingPane>`
 
@@ -92,37 +120,92 @@ function addToCart() {
   else cart.value.push({ name, qty: 1, price: product.price })
 }
 
-const shopCode = `<!-- single-pane="levitate" floats the cart over the product instead; with
-     levitate-resize="bottom" it's a bottom sheet the user resizes, supporting-levitate-when="always" floats it on wide screens too -->
-<MSupportingPane v-model:open="cartOpen" single-pane="sheet" sheet-title="Your cart">
+const shopCode = `<div class="mb-3 flex gap-2">
+  <MChip clickable :selected="cartMode === 'sheet'" @click="cartMode = 'sheet'">Sheet</MChip>
+  <MChip clickable :selected="cartMode === 'levitate'" @click="cartMode = 'levitate'">Levitate</MChip>
+  <MChip clickable :selected="cartMode === 'resizable'" @click="cartMode = 'resizable'">Resizable</MChip>
+</div>
+<MSupportingPane
+  v-model:open="cartOpen"
+  :single-pane="cartMode === 'sheet' ? 'sheet' : 'levitate'"
+  sheet-title="Your cart"
+  v-bind="cartMode === 'resizable' ? { levitateResize: 'bottom', supportingLevitateWhen: 'always', levitateAlign: 'bottom', levitateWidth: '100%', levitateHeight: '50%' } : {}"
+  class="h-full p-4"
+>
   <template #main="{ twoPane }">
-    <ProductDetails />
-    <MButton @click="addToCart">Add to cart</MButton>
-    <!-- On phones the cart lives in a sheet: give it a way in -->
-    <MButton v-if="!twoPane" variant="tonal" icon="shopping_cart" @click="cartOpen = true">
-      View cart ({{ cartCount }})
-    </MButton>
+    <div class="mb-4 flex aspect-[4/3] items-center justify-center rounded-2xl bg-secondary-container">
+      <MIcon name="steps" :size="72" class="text-on-secondary-container" />
+    </div>
+    <p class="text-label-large text-primary">New season</p>
+    <h2 class="mb-1 text-headline-small text-on-surface">{{ product.name }}</h2>
+    <p class="mb-4 text-title-large text-on-surface">\${{ product.price }}</p>
+    <div class="mb-4 flex flex-wrap gap-2">
+      <MChip clickable v-for="c in product.colors" :key="c" :selected="c === color" @click="color = c">{{ c }}</MChip>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <MButton icon="add_shopping_cart" @click="addToCart">Add to cart</MButton>
+      <MButton v-if="!twoPane || cartMode === 'resizable'" variant="tonal" icon="shopping_cart" @click="cartOpen = true">
+        View cart ({{ cartCount }})
+      </MButton>
+    </div>
   </template>
-  <template #supporting>
-    <CartSummary :items="cart" />
+  <template #supporting="{ twoPane, levitated }">
+    <div :class="levitated ? 'p-4' : twoPane ? 'rounded-2xl bg-surface-container p-4' : 'pb-4'">
+      <div v-if="twoPane || levitated" class="mb-3 flex items-center">
+        <p class="flex-1 text-title-medium text-on-surface">Your cart</p>
+        <MIconButton v-if="levitated" icon="close" label="Close" @click="cartOpen = false" />
+      </div>
+      <div v-for="i in cart" :key="i.name" class="flex items-center gap-3 py-2">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container-highest">
+          <MIcon name="inventory_2" :size="20" class="text-on-surface-variant" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-body-medium text-on-surface">{{ i.name }}</p>
+          <p class="text-body-small text-on-surface-variant">{{ i.qty }} × \${{ i.price }}</p>
+        </div>
+        <MIconButton icon="remove" size="xs" label="Remove one" @click="i.qty > 1 ? i.qty-- : cart.splice(cart.indexOf(i), 1)" />
+      </div>
+      <MDivider class="my-3" />
+      <div class="mb-4 flex items-center justify-between">
+        <span class="text-body-large text-on-surface-variant">Subtotal</span>
+        <span class="text-title-medium tabular-nums text-on-surface">\${{ subtotal }}</span>
+      </div>
+      <MButton class="w-full" :disabled="!cart.length">Checkout</MButton>
+    </div>
   </template>
 </MSupportingPane>`
 </script>
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSupportingPane</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Material 3's supporting pane layout: main content plus a narrower pane that supports it, like related
-      videos next to a player, a cart next to a product or comments next to a document. With room for two panes
-      (840px and up) the supporting pane sits beside the main one; on smaller screens it moves under it, or into
-      a bottom sheet with <code>single-pane="sheet"</code>. It measures its own width, not the window's.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSupportingPane</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Material 3's supporting pane layout: main content plus a narrower pane that supports it, like related
+        videos next to a player, a cart next to a product or comments next to a document. With room for two panes
+        (840px and up) the supporting pane sits beside the main one; on smaller screens it moves under it, or into
+        a bottom sheet with <code>single-pane="sheet"</code>. It measures its own width, not the window's.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Lesson with up next"
       description="A course player. On Desktop the lesson list sits beside the video; on Phone it flows under the lesson, and the whole page scrolls as one column. Pick a lesson to play it. With resizable, drag the handle between the panes to widen the lesson list, or hide it to watch the video alone. Its anchors are Compose's kinds: 360px from the end and half the width, positions of the handle measured from the start."
       :code="lessonCode"
+      :script="`import { computed, ref } from 'vue'
+import { MSupportingPane, MIcon, MChip, MProgressBar } from '@m3ui-vue/m3ui-vue'
+
+// Course lesson
+const lessons = [
+  { title: 'Why adaptive layouts', min: 6, done: true },
+  { title: 'Window size classes', min: 9, done: true },
+  { title: 'Navigation that adapts', min: 12, done: false },
+  { title: 'List-detail in practice', min: 14, done: false },
+  { title: 'Supporting panes', min: 8, done: false },
+  { title: 'Foldables and large screens', min: 11, done: false },
+]
+const lesson = ref(2)
+const progress = computed(() => Math.round((lessons.filter((l) => l.done).length / lessons.length) * 100))`"
     >
       <AdaptiveFrame height="540px" initial="desktop">
         <MSupportingPane resizable :anchors="[...lessonAnchors]" class="h-full p-4">
@@ -173,6 +256,26 @@ const shopCode = `<!-- single-pane="levitate" floats the cart over the product i
       title="Product with a cart sheet"
       description="A shop page. On Desktop the cart is always visible beside the product; on Phone it moves into a bottom sheet behind a View cart button, so the product gets the whole screen. With Levitate the cart floats over the product instead (single-pane='levitate'), over a scrim that dismisses it, like Escape does. Resizable docks it to the bottom (levitate-resize='bottom'): drag the handle at its top to resize it, or click it to go expanded, collapsed and back; it floats on Desktop too (supporting-levitate-when='always')."
       :code="shopCode"
+      :script="`import { computed, ref } from 'vue'
+import { MSupportingPane, MIcon, MIconButton, MButton, MChip, MDivider } from '@m3ui-vue/m3ui-vue'
+
+// Shop with a cart sheet
+const product = { name: 'Trail running shoe', price: 129, colors: ['Moss', 'Sand', 'Night'] }
+const color = ref('Moss')
+const cart = ref([
+  { name: 'Merino running socks', qty: 2, price: 18 },
+  { name: 'Water bottle 600 ml', qty: 1, price: 24 },
+])
+const cartOpen = ref(false)
+const cartMode = ref<'sheet' | 'levitate' | 'resizable'>('sheet')
+const cartCount = computed(() => cart.value.reduce((n, i) => n + i.qty, 0))
+const subtotal = computed(() => cart.value.reduce((n, i) => n + i.qty * i.price, 0))
+function addToCart() {
+  const name = \`\${product.name} · \${color.value}\`
+  const line = cart.value.find((i) => i.name === name)
+  if (line) line.qty++
+  else cart.value.push({ name, qty: 1, price: product.price })
+}`"
     >
       <div class="mb-3 flex gap-2">
         <MChip clickable :selected="cartMode === 'sheet'" @click="cartMode = 'sheet'">Sheet</MChip>

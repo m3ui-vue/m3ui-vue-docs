@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const rows = [
   { icon: 'person', title: 'Account', subtitle: 'Name, email, password' },
@@ -46,35 +47,43 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-state-layer</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      The Material 3 state layer on any element of your own: a tint in its text color that shows how you can
-      interact with it, at 8% on hover, 10% on keyboard focus and while pressed, and 16% while dragged. The same
-      feedback the library's buttons, chips and list items give. Pair it with v-ripple for the full M3 press.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-state-layer</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        The Material 3 state layer on any element of your own: a tint in its text color that shows how you can
+        interact with it, at 8% on hover, 10% on keyboard focus and while pressed, and 16% while dragged. The same
+        feedback the library's buttons, chips and list items give. Pair it with v-ripple for the full M3 press.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Hover the rows, press them, or tab to them with the keyboard. Together with v-ripple it's the feedback of an M3 list item."
-      :code="`<ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
+      :code="`<ul class=&quot;w-full max-w-md overflow-hidden rounded-xl bg-surface-container&quot;>
   <li
     v-for=&quot;row in rows&quot;
     :key=&quot;row.title&quot;
     v-state-layer
     v-ripple
     tabindex=&quot;0&quot;
-    class=&quot;flex cursor-pointer items-center gap-4 px-4 py-3 outline-none&quot;
+    class=&quot;flex cursor-pointer select-none items-center gap-4 px-4 py-3 outline-none&quot;
   >
-    <MIcon :name=&quot;row.icon&quot; />
+    <MIcon :name=&quot;row.icon&quot; class=&quot;text-on-surface-variant&quot; />
     <div>
       <p class=&quot;text-body-large&quot;>{{ row.title }}</p>
       <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ row.subtitle }}</p>
     </div>
   </li>
 </ul>`"
-      :script="`// With createM3UI() installed, v-state-layer is already registered.
-// Without the plugin, import it: a vStateLayer variable becomes v-state-layer in the template.
-import { vStateLayer } from '@m3ui-vue/m3ui-vue'`"
+      :script="`// With createM3UI() installed, v-state-layer and v-ripple are already registered.
+// Without the plugin, import them: a vStateLayer variable becomes v-state-layer in the template.
+import { MIcon, vRipple, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { icon: 'person', title: 'Account', subtitle: 'Name, email, password' },
+  { icon: 'notifications', title: 'Notifications', subtitle: 'Sounds, badges, quiet hours' },
+  { icon: 'lock', title: 'Privacy', subtitle: 'Permissions, activity' },
+]`"
     >
       <ul class="w-full max-w-md overflow-hidden rounded-xl bg-surface-container">
         <li
@@ -97,11 +106,26 @@ import { vStateLayer } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Color"
       description="Pass a CSS color, or a theme token so it follows the palette and dark mode. It follows the element's corners."
-      :code="`<div v-state-layer=&quot;'var(--color-primary)'&quot; class=&quot;rounded-2xl&quot;>Primary</div>
-<div v-state-layer=&quot;'#e91e63'&quot; class=&quot;rounded-2xl&quot;>Pink</div>
+      :code="`<div class=&quot;grid w-full grid-cols-2 gap-3 sm:grid-cols-4&quot;>
+  <div
+    v-for=&quot;s in swatches&quot;
+    :key=&quot;s.label&quot;
+    v-state-layer=&quot;s.color&quot;
+    tabindex=&quot;0&quot;
+    class=&quot;flex h-24 cursor-pointer select-none items-center justify-center rounded-2xl border border-outline-variant text-label-large outline-none&quot;
+  >
+    {{ s.label }}
+  </div>
+</div>`"
+      :script="`import { vStateLayer } from '@m3ui-vue/m3ui-vue'
 
-<!-- same thing, as an option -->
-<div v-state-layer=&quot;{ color: 'var(--color-tertiary)' }&quot;>Tertiary</div>`"
+// v-state-layer=&quot;'#e91e63'&quot; is the same as v-state-layer=&quot;{ color: '#e91e63' }&quot;
+const swatches = [
+  { label: 'Primary', color: 'var(--color-primary)' },
+  { label: 'Tertiary', color: 'var(--color-tertiary)' },
+  { label: 'Error', color: 'var(--color-error)' },
+  { label: 'Pink', color: '#e91e63' },
+]`"
     >
       <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         <div
@@ -119,10 +143,32 @@ import { vStateLayer } from '@m3ui-vue/m3ui-vue'`"
     <ComponentDemo
       title="Disabled and dragged"
       description="Bind { disabled } to the element's own state (a disabled button gets none on its own), and { dragged } while you drag it."
-      :code="`<MCard v-state-layer=&quot;{ disabled: !enabled, dragged }&quot; class=&quot;p-4&quot;>
-  …
-</MCard>`"
+      :code="`<div class=&quot;flex w-full flex-col items-start gap-4&quot;>
+  <div class=&quot;flex flex-wrap gap-6&quot;>
+    <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+      <MSwitch v-model=&quot;enabled&quot; />
+      Enabled
+    </label>
+    <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+      <MSwitch v-model=&quot;dragged&quot; />
+      Dragged
+    </label>
+  </div>
+  <MCard
+    v-state-layer=&quot;{ disabled: !enabled, dragged }&quot;
+    variant=&quot;outlined&quot;
+    tabindex=&quot;0&quot;
+    class=&quot;flex w-full max-w-sm cursor-pointer select-none items-center gap-4 p-4 outline-none&quot;
+  >
+    <MAvatar name=&quot;Ada Lovelace&quot; />
+    <div>
+      <p class=&quot;text-title-medium&quot;>Ada Lovelace</p>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>Hover or press the card</p>
+    </div>
+  </MCard>
+</div>`"
       :script="`import { ref } from 'vue'
+import { MAvatar, MCard, MSwitch, vStateLayer } from '@m3ui-vue/m3ui-vue'
 
 const enabled = ref(true)
 const dragged = ref(false)`"

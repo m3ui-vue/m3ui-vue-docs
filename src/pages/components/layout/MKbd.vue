@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const kbdProps: PropDef[] = [
   { name: 'keys', type: 'string | string[]', description: "Required. A '+'-delimited string (\"Ctrl+Shift+K\") or an array of keys" },
@@ -14,18 +15,23 @@ const kbdProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MKbd</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Displays a keyboard shortcut as styled key chips. Purely presentational — pairs well with MHotkeys or
-      MCommandPalette to show the shortcut that triggers an action.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MKbd</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Displays a keyboard shortcut as styled key chips. Purely presentational — pairs well with MHotkeys or
+        MCommandPalette to show the shortcut that triggers an action.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Keyboard shortcut hint"
       description="Pass a '+'-delimited string or an array of keys."
-      :code="`<MKbd keys=&quot;Ctrl+K&quot; />
-<MKbd :keys=&quot;['Cmd', 'Shift', 'P']&quot; size=&quot;lg&quot; />
-<MKbd keys=&quot;Esc&quot; size=&quot;sm&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-6&quot;>
+  <MKbd keys=&quot;Ctrl+K&quot; />
+  <MKbd :keys=&quot;['Cmd', 'Shift', 'P']&quot; size=&quot;lg&quot; />
+  <MKbd keys=&quot;Esc&quot; size=&quot;sm&quot; />
+</div>`"
+      :script="`import { MKbd } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap items-center gap-6">
         <MKbd keys="Ctrl+K" />

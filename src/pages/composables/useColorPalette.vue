@@ -6,6 +6,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const { palette, palettes, set, seed, setSeed } = useColorPalette()
 
@@ -56,27 +57,41 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useColorPalette</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Switch the color palette at runtime, or generate one from any color. A palette is the
-      <code>data-palette</code> attribute on <code>&lt;html&gt;</code>; it combines with the light/dark scheme from
-      useTheme, and the choice is remembered across visits.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useColorPalette</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Switch the color palette at runtime, or generate one from any color. A palette is the
+        <code>data-palette</code> attribute on <code>&lt;html&gt;</code>; it combines with the light/dark scheme from
+        useTheme, and the choice is remembered across visits.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Built-in palettes"
       description="palettes lists every palette (id, label, seed); set(id) switches. This changes the colors of the whole docs site."
-      :code="`<button
-  v-for=&quot;p in palettes&quot;
-  :key=&quot;p.id&quot;
-  :style=&quot;{ background: p.seed }&quot;
-  :aria-pressed=&quot;palette === p.id&quot;
-  :title=&quot;p.label&quot;
-  @click=&quot;set(p.id)&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <button
+      v-for=&quot;p in shown&quot;
+      :key=&quot;p.id&quot;
+      type=&quot;button&quot;
+      class=&quot;size-10 cursor-pointer rounded-full border-2 transition-transform hover:scale-110&quot;
+      :class=&quot;palette === p.id ? 'border-on-surface' : 'border-transparent'&quot;
+      :style=&quot;{ background: p.seed }&quot;
+      :aria-pressed=&quot;palette === p.id&quot;
+      :title=&quot;p.label&quot;
+      @click=&quot;set(p.id)&quot;
+    />
+  </div>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Active: <strong>{{ palette }}</strong> · showing 12 of {{ palettes.length }} —
+    <RouterLink to=&quot;/styles/palettes&quot; class=&quot;text-primary underline&quot;>see them all</RouterLink>
+  </p>
+</div>`"
       :script="`import { useColorPalette } from '@m3ui-vue/m3ui-vue'
 
-const { palette, palettes, set } = useColorPalette()`"
+const { palette, palettes, set } = useColorPalette()
+const shown = palettes.slice(0, 12)`"
     >
       <div class="flex w-full flex-col gap-4">
         <div class="flex flex-wrap gap-2">
@@ -102,15 +117,20 @@ const { palette, palettes, set } = useColorPalette()`"
     <ComponentDemo
       title="From a seed color"
       description="setSeed() builds the whole scheme from one color with Google's dynamic color, like Android does from a wallpaper. The generator (about 20 KB gzipped) loads only the first time it's used."
-      :code="`<input v-model=&quot;color&quot; type=&quot;color&quot; />
-<MSelect v-model=&quot;variant&quot; :options=&quot;variants&quot; label=&quot;Variant&quot; />
-<MButton @click=&quot;setSeed(color, { variant })&quot;>Apply</MButton>`"
+      :code="`<div class=&quot;flex w-full flex-wrap items-center gap-4&quot;>
+  <input v-model=&quot;color&quot; type=&quot;color&quot; aria-label=&quot;Seed color&quot; class=&quot;h-12 w-16 cursor-pointer rounded-lg border border-outline-variant bg-transparent&quot; />
+  <MSelect v-model=&quot;variant&quot; :options=&quot;variants.map((v) => ({ value: v, label: v }))&quot; label=&quot;Variant&quot; class=&quot;w-48&quot; />
+  <MButton icon=&quot;auto_awesome&quot; @click=&quot;setSeed(color, { variant })&quot;>Apply</MButton>
+  <MButton variant=&quot;text&quot; @click=&quot;set('purple')&quot;>Back to purple</MButton>
+</div>`"
       :script="`import { ref } from 'vue'
-import { useColorPalette } from '@m3ui-vue/m3ui-vue'
+import { MButton, MSelect, useColorPalette } from '@m3ui-vue/m3ui-vue'
+import type { SchemeVariant } from '@m3ui-vue/m3ui-vue'
 
-const { setSeed } = useColorPalette()
-const color = ref('#0b57d0')
-const variant = ref('tonal-spot')`"
+const { set, seed, setSeed } = useColorPalette()
+const color = ref(seed.value?.seed ?? '#0b57d0')
+const variant = ref<SchemeVariant>(seed.value?.variant ?? 'tonal-spot')
+const variants: SchemeVariant[] = ['tonal-spot', 'expressive', 'vibrant', 'fidelity', 'content', 'neutral', 'monochrome', 'rainbow', 'fruit-salad']`"
     >
       <div class="flex w-full flex-wrap items-center gap-4">
         <input v-model="seedColor" type="color" aria-label="Seed color" class="h-12 w-16 cursor-pointer rounded-lg border border-outline-variant bg-transparent" />

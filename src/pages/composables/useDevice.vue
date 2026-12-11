@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const useDeviceTypes: TypeDef[] = [
   {
@@ -20,22 +21,31 @@ const { isMobile } = useDevice()
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">useDevice</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A composable that reactively tracks whether the viewport is mobile-sized, backed by a single shared
-      window resize listener regardless of how many components call it. With server rendering it starts from the
-      viewport <code>createM3UI({ initialState: { viewport } })</code> was given (the Nuxt module keeps it in a
-      cookie), so a phone gets its mobile markup from the server on instead of switching after it loads.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">useDevice</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A composable that reactively tracks whether the viewport is mobile-sized, backed by a single shared
+        window resize listener regardless of how many components call it. With server rendering it starts from the
+        viewport <code>createM3UI({ initialState: { viewport } })</code> was given (the Nuxt module keeps it in a
+        cookie), so a phone gets its mobile markup from the server on instead of switching after it loads.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Mobile Detection"
       description="Reactive composable that tracks whether the viewport is mobile-sized (< 768px)."
-      :code="`<template>
-  <p v-if=&quot;isMobile&quot;>You are on a mobile device</p>
-  <p v-else>You are on a desktop device</p>
-</template>`"
-      :script="`import { useDevice } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;flex items-center gap-3 p-4&quot;>
+    <MIcon :name=&quot;isMobile ? 'phone_android' : 'desktop_windows'&quot; :size=&quot;24&quot; />
+    <span class=&quot;text-body-large&quot;>
+      Current viewport: <strong>{{ isMobile ? 'Mobile' : 'Desktop' }}</strong>
+    </span>
+  </MCard>
+  <p class=&quot;mt-2 text-body-small text-on-surface-variant&quot;>
+    Resize the browser window to see the value change (breakpoint: 768px).
+  </p>
+</div>`"
+      :script="`import { MCard, MIcon, useDevice } from '@m3ui-vue/m3ui-vue'
 
 const { isMobile } = useDevice()`"
     >

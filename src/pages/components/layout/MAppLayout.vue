@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const appLayoutProps: PropDef[] = [
   { name: 'height', type: 'string', default: "'100dvh'", description: 'Container height (CSS value). Use "100%" to fit inside a parent instead of the viewport.' },
@@ -23,39 +24,62 @@ const appLayoutSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAppLayout</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Full app shell — drawer, header, content, footer, and fab slots.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAppLayout</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Full app shell — drawer, header, content, footer, and fab slots.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="App Shell"
       description="Full app layout with drawer, header, content, footer, and fab slots. Use the height prop to embed inside a container instead of filling the viewport."
       :code="`<template>
-  &lt;!-- Full viewport (default) --&gt;
-  <MAppLayout>
-    <template #drawer>
-      <MNavigationDrawer ... />
-    </template>
-    <template #header>
-      <MTopAppBar ... />
-    </template>
-    <MContainer>Page content</MContainer>
-    <template #footer>
-      <MBox surface=&quot;container&quot; padding=&quot;sm&quot;>Footer</MBox>
-    </template>
-    <template #fab>
-      <MAbsolute placement=&quot;bottom-right&quot; :offset=&quot;24&quot;>
-        <MFab icon=&quot;edit&quot; />
-      </MAbsolute>
-    </template>
-  </MAppLayout>
+  <MCard variant=&quot;outlined&quot; class=&quot;h-72 overflow-hidden&quot;>
+    <MAppLayout height=&quot;100%&quot;>
+      <template #drawer>
+        <MBox surface=&quot;container-low&quot; padding=&quot;sm&quot; class=&quot;h-full w-48 border-e border-outline-variant&quot;>
+          <MText variant=&quot;title-small&quot; weight=&quot;medium&quot; class=&quot;mb-3&quot;>Drawer</MText>
+          <MStack gap=&quot;xs&quot;>
+            <MBox surface=&quot;secondary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+              <MFlex align=&quot;center&quot; gap=&quot;sm&quot;>
+                <MIcon name=&quot;home&quot; :size=&quot;18&quot; />
+                <MText variant=&quot;label-large&quot;>Home</MText>
+              </MFlex>
+            </MBox>
+            <MFlex align=&quot;center&quot; gap=&quot;sm&quot; class=&quot;px-1&quot;>
+              <MIcon name=&quot;settings&quot; :size=&quot;18&quot; class=&quot;text-on-surface-variant&quot; />
+              <MText variant=&quot;label-large&quot; color=&quot;on-surface-variant&quot;>Settings</MText>
+            </MFlex>
+          </MStack>
+        </MBox>
+      </template>
 
-  &lt;!-- Embedded with fixed height --&gt;
-  <MAppLayout height=&quot;400px&quot;>
-    ...
-  </MAppLayout>
+      <template #header>
+        <MBox surface=&quot;container&quot; padding=&quot;sm&quot; class=&quot;border-b border-outline-variant&quot;>
+          <MText variant=&quot;title-small&quot; weight=&quot;medium&quot;>Header</MText>
+        </MBox>
+      </template>
+
+      <MBox padding=&quot;md&quot;>
+        <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot;>Main content area</MText>
+      </MBox>
+
+      <template #footer>
+        <MBox surface=&quot;container&quot; padding=&quot;xs&quot; class=&quot;border-t border-outline-variant&quot;>
+          <MText variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot; align=&quot;center&quot;>Footer</MText>
+        </MBox>
+      </template>
+
+      <template #fab>
+        <MAbsolute placement=&quot;bottom-right&quot; :offset=&quot;16&quot;>
+          <MFab icon=&quot;edit&quot; size=&quot;small&quot; />
+        </MAbsolute>
+      </template>
+    </MAppLayout>
+  </MCard>
 </template>`"
+      :script="`import { MAppLayout, MCard, MBox, MText, MStack, MFlex, MIcon, MFab, MAbsolute } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="h-72 overflow-hidden">
@@ -107,15 +131,38 @@ const appLayoutSlots: SlotDef[] = [
     <ComponentDemo
       title="Drawer on the Right"
       description="Use drawerRight to place the drawer on the right side. Combine with MNavigationDrawer side=&quot;right&quot; for the correct border."
-      :code="`<MAppLayout :drawer-right=&quot;true&quot;>
-  <template #drawer>
-    <MNavigationDrawer side=&quot;right&quot; ... />
-  </template>
-  <template #header>
-    <MTopAppBar ... />
-  </template>
-  Main content
-</MAppLayout>`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;h-72 overflow-hidden&quot;>
+  <MAppLayout height=&quot;100%&quot; :drawer-right=&quot;true&quot;>
+    <template #drawer>
+      <MBox surface=&quot;container-low&quot; padding=&quot;sm&quot; class=&quot;h-full w-48 border-s border-outline-variant&quot;>
+        <MText variant=&quot;title-small&quot; weight=&quot;medium&quot; class=&quot;mb-3&quot;>Drawer</MText>
+        <MStack gap=&quot;xs&quot;>
+          <MBox surface=&quot;secondary-container&quot; padding=&quot;xs&quot; rounded=&quot;md&quot;>
+            <MFlex align=&quot;center&quot; gap=&quot;sm&quot;>
+              <MIcon name=&quot;home&quot; :size=&quot;18&quot; />
+              <MText variant=&quot;label-large&quot;>Home</MText>
+            </MFlex>
+          </MBox>
+          <MFlex align=&quot;center&quot; gap=&quot;sm&quot; class=&quot;px-1&quot;>
+            <MIcon name=&quot;settings&quot; :size=&quot;18&quot; class=&quot;text-on-surface-variant&quot; />
+            <MText variant=&quot;label-large&quot; color=&quot;on-surface-variant&quot;>Settings</MText>
+          </MFlex>
+        </MStack>
+      </MBox>
+    </template>
+
+    <template #header>
+      <MBox surface=&quot;container&quot; padding=&quot;sm&quot; class=&quot;border-b border-outline-variant&quot;>
+        <MText variant=&quot;title-small&quot; weight=&quot;medium&quot;>Header</MText>
+      </MBox>
+    </template>
+
+    <MBox padding=&quot;md&quot;>
+      <MText variant=&quot;body-medium&quot; color=&quot;on-surface-variant&quot;>Main content area — drawer is on the right</MText>
+    </MBox>
+  </MAppLayout>
+</MCard>`"
+      :script="`import { MAppLayout, MCard, MBox, MText, MStack, MFlex, MIcon } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MCard variant="outlined" class="h-72 overflow-hidden">

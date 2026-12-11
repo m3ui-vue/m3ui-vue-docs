@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Dates relative to this week, so every demo shows something whenever you open the page.
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -169,23 +170,51 @@ const schedulerTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MScheduler</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A week or day calendar grid. Events sit at their exact times, overlapping ones share the width, and anything that
-      lasts all day or spans several days runs across the all-day row. Click a day header to open that day. Dates and
-      times follow the app's locale.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MScheduler</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A week or day calendar grid. Events sit at their exact times, overlapping ones share the width, and anything that
+        lasts all day or spans several days runs across the all-day row. Click a day header to open that day. Dates and
+        times follow the app's locale.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="A Team's Week"
       description="Overlapping meetings side by side, a three-day offsite and an on-call week in the all-day row, a holiday, and a line at the current time."
-      :code="`<MScheduler :events=&quot;events&quot; :start-hour=&quot;8&quot; :end-hour=&quot;19&quot; class=&quot;h-[620px]&quot; />`"
-      :script="`const events: SchedulerEvent[] = [
-  { id: 'offsite', title: 'Design offsite', start: '2026-10-13T09:00', end: '2026-10-15T17:00', color: 'tertiary' },
-  { id: 'holiday', title: 'Public holiday', start: '2026-10-16', end: '2026-10-16', allDay: true, color: 'success' },
-  { id: 'planning', title: 'Sprint planning', start: '2026-10-12T10:00', end: '2026-10-12T11:30' },
-  { id: 'review', title: 'Design review', start: '2026-10-12T11:00', end: '2026-10-12T12:00', color: 'tertiary' },
-  // …
+      :code="`<MScheduler :events=&quot;events&quot; :start-hour=&quot;8&quot; :end-hour=&quot;19&quot; class=&quot;h-[620px] w-full&quot; />`"
+      :script="`import { MScheduler } from '@m3ui-vue/m3ui-vue'
+import type { SchedulerEvent } from '@m3ui-vue/m3ui-vue'
+
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day \`offset\` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? \`\${iso(d)}T\${time}\` : iso(d)
+}
+
+const events: SchedulerEvent[] = [
+  { id: 'offsite', title: 'Design offsite', start: day(1, '09:00'), end: day(3, '17:00'), color: 'tertiary' },
+  { id: 'holiday', title: 'Public holiday', start: day(4), end: day(4), allDay: true, color: 'success' },
+  { id: 'oncall', title: 'On call: Sam', start: day(0), end: day(6), allDay: true, color: 'secondary' },
+  { id: 'standup-0', title: 'Standup', start: day(0, '09:30'), end: day(0, '09:45') },
+  { id: 'standup-1', title: 'Standup', start: day(1, '09:30'), end: day(1, '09:45') },
+  { id: 'standup-3', title: 'Standup', start: day(3, '09:30'), end: day(3, '09:45') },
+  { id: 'planning', title: 'Sprint planning', start: day(0, '10:00'), end: day(0, '11:30') },
+  { id: 'review', title: 'Design review', start: day(0, '11:00'), end: day(0, '12:00'), color: 'tertiary' },
+  { id: 'lunch', title: 'Team lunch', start: day(0, '12:30'), end: day(0, '13:30'), color: 'success' },
+  { id: 'interview', title: 'Interview', start: day(2, '15:00'), end: day(2, '16:00'), color: 'error' },
+  { id: 'oneone', title: '1:1 with Alex', start: day(2, '15:30'), end: day(2, '16:00'), color: 'secondary' },
+  { id: 'focus', title: 'Focus time', start: day(2, '10:00'), end: day(2, '12:30'), color: 'secondary' },
+  { id: 'demo', title: 'Demo day', start: day(5, '16:00'), end: day(5, '17:30') },
 ]`"
     >
       <MScheduler :events="teamEvents" :start-hour="8" :end-hour="19" class="h-[620px] w-full" />
@@ -194,16 +223,43 @@ const schedulerTypes: TypeDef[] = [
     <ComponentDemo
       title="Controlled Date and View"
       description="v-model:date and v-model:view keep your own controls in sync with the scheduler's: jump to a sprint, and the label follows the arrows and the Day/Week toggle."
-      :code="`<MSegmentedButton v-model=&quot;date&quot; :options=&quot;sprints&quot; />
-<p>{{ date }} · {{ view }}</p>
-<MScheduler v-model:date=&quot;date&quot; v-model:view=&quot;view&quot; :events=&quot;events&quot; />`"
-      :script="`const date = ref('2026-10-12')
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-3&quot;>
+    <MSegmentedButton v-model=&quot;date&quot; :options=&quot;sprints&quot; />
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ label }} · {{ view }} view</span>
+  </div>
+  <MScheduler v-model:date=&quot;date&quot; v-model:view=&quot;view&quot; :events=&quot;events&quot; :start-hour=&quot;9&quot; :end-hour=&quot;17&quot; :hour-height=&quot;44&quot; class=&quot;h-[520px]&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MScheduler, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { SchedulerEvent } from '@m3ui-vue/m3ui-vue'
+
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day \`offset\` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? \`\${iso(d)}T\${time}\` : iso(d)
+}
+
+const date = ref(day(0))
 const view = ref<'week' | 'day'>('week')
-const sprints = [
-  { label: 'Sprint 1', value: '2026-10-12' },
-  { label: 'Sprint 2', value: '2026-10-26' },
-  { label: 'Sprint 3', value: '2026-11-09' },
-]`"
+const sprints = [0, 14, 28].map((n) => ({ label: \`Sprint \${n / 14 + 1}\`, value: day(n) }))
+const label = computed(() =>
+  new Date(\`\${date.value}T00:00\`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+)
+const events: SchedulerEvent[] = [0, 14, 28].flatMap((n, i) => [
+  { id: \`sprint-\${i}\`, title: \`Sprint \${i + 1}\`, start: day(n), end: day(n + 11), allDay: true, color: (['primary', 'tertiary', 'secondary'] as const)[i] },
+  { id: \`plan-\${i}\`, title: 'Planning', start: day(n, '10:00'), end: day(n, '11:00') },
+  { id: \`retro-\${i}\`, title: 'Retro', start: day(n + 11, '15:00'), end: day(n + 11, '16:00'), color: 'tertiary' },
+])`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="flex flex-wrap items-center gap-3">
@@ -217,22 +273,66 @@ const sprints = [
     <ComponentDemo
       title="Adding Multi-day Events"
       description="Anything that lasts more than a day runs across the all-day row: an all-day event (start and end are dates, the end inclusive) or a timed one that crosses midnight (start and end are date-times). Pick dates and add one; the scheduler jumps to its week. Events that continue past the week show an arrow."
-      :code="`<MTextField v-model=&quot;title&quot; label=&quot;Title&quot; />
-<MButton variant=&quot;outlined&quot; icon=&quot;date_range&quot; @click=&quot;picking = true&quot;>{{ rangeLabel }}</MButton>
-<MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;picking&quot; />
-<MButton @click=&quot;add&quot;>Add</MButton>
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap items-end gap-3&quot;>
+    <MTextField v-model=&quot;title&quot; label=&quot;Title&quot; class=&quot;w-48&quot; />
+    <MButton variant=&quot;outlined&quot; icon=&quot;date_range&quot; @click=&quot;picking = true&quot;>{{ rangeLabel }}</MButton>
+    <MDateRangePickerModal v-model=&quot;range&quot; v-model:show=&quot;picking&quot; title=&quot;Event dates&quot; />
+    <MSegmentedButton v-model=&quot;kind&quot; :options=&quot;[{ value: 'allDay', label: 'All day' }, { value: 'timed', label: 'Timed' }]&quot; density=&quot;compact&quot; />
+    <template v-if=&quot;kind === 'timed'&quot;>
+      <MSelect v-model=&quot;from&quot; :options=&quot;hourOptions&quot; label=&quot;Starts&quot; class=&quot;w-28&quot; />
+      <MSelect v-model=&quot;to&quot; :options=&quot;hourOptions&quot; label=&quot;Ends&quot; class=&quot;w-28&quot; />
+    </template>
+    <MButton icon=&quot;add&quot; :disabled=&quot;!canAdd&quot; @click=&quot;add&quot;>Add</MButton>
+  </div>
+  <MScheduler v-model:date=&quot;date&quot; :events=&quot;events&quot; :start-hour=&quot;8&quot; :end-hour=&quot;20&quot; :hour-height=&quot;40&quot; class=&quot;h-[480px]&quot; @event-click=&quot;(e) => (events = events.filter((x) => x.id !== e.id))&quot; />
+  <p class=&quot;text-body-small text-on-surface-variant&quot;>Click an event to remove it.</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MButton, MDateRangePickerModal, MScheduler, MSegmentedButton, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'
+import type { DateRange, SchedulerEvent } from '@m3ui-vue/m3ui-vue'
 
-<MScheduler v-model:date=&quot;date&quot; :events=&quot;events&quot; />`"
-      :script="`function add() {
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day \`offset\` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? \`\${iso(d)}T\${time}\` : iso(d)
+}
+
+const events = ref<SchedulerEvent[]>([
+  { id: 'trip', title: 'Trip to Lisbon', start: day(4), end: day(8), allDay: true, color: 'tertiary' },
+  { id: 'hackathon', title: 'Hackathon', start: day(1, '18:00'), end: day(2, '14:00'), color: 'error' },
+])
+const title = ref('Conference')
+const range = ref<DateRange>({ start: day(2), end: day(4) })
+const picking = ref(false)
+const kind = ref<'allDay' | 'timed'>('allDay')
+const hourOptions = Array.from({ length: 15 }, (_, i) => ({ label: \`\${pad(i + 7)}:00\`, value: i + 7 }))
+const from = ref(9)
+const to = ref(17)
+const date = ref(day(0))
+const rangeLabel = computed(() => {
+  const f = (d: string | null) => (d ? new Date(\`\${d}T00:00\`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '…')
+  return \`\${f(range.value.start)} – \${f(range.value.end)}\`
+})
+const canAdd = computed(() => !!range.value.start && !!range.value.end)
+function add() {
   const { start, end } = range.value
-  events.value.push(
-    allDay
-      // All day: dates, end inclusive
-      ? { id: crypto.randomUUID(), title: title.value, start, end, allDay: true }
-      // Timed across days: date-times
-      : { id: crypto.randomUUID(), title: title.value, start: \`\${start}T09:00\`, end: \`\${end}T17:00\` },
-  )
-  date.value = start // show its week
+  if (!start || !end) return
+  const event: SchedulerEvent =
+    kind.value === 'allDay'
+      ? { id: \`long-\${Date.now()}\`, title: title.value || 'Untitled', start, end, allDay: true, color: 'secondary' }
+      : { id: \`long-\${Date.now()}\`, title: title.value || 'Untitled', start: \`\${start}T\${pad(from.value)}:00\`, end: \`\${end}T\${pad(to.value)}:00\`, color: 'primary' }
+  events.value = [...events.value, event]
+  date.value = start
 }`"
     >
       <div class="flex w-full flex-col gap-4">
@@ -255,14 +355,69 @@ const sprints = [
     <ComponentDemo
       title="Booking"
       description="slotClick and eventClick are all an editor needs: click an empty hour to book the room, click a booking to cancel it. Sunday-first weeks with weekStartsOn."
-      :code="`<MScheduler
-  :events=&quot;bookings&quot;
-  :week-starts-on=&quot;0&quot;
-  @slot-click=&quot;openDraft&quot;
-  @event-click=&quot;(e) => (removing = e)&quot;
-/>`"
-      :script="`function openDraft({ date, hour }) {
-  draft.value = { open: true, date, hour, title: '', duration: 60 }
+      :code="`<div class=&quot;w-full&quot;>
+  <MScheduler :events=&quot;bookings&quot; :week-starts-on=&quot;0&quot; :start-hour=&quot;8&quot; :end-hour=&quot;18&quot; class=&quot;h-[560px]&quot; @slot-click=&quot;onSlot&quot; @event-click=&quot;(e) => (removing = e)&quot; />
+  <MDialog v-model=&quot;draft.open&quot; title=&quot;Book Room A&quot; max-width=&quot;400px&quot;>
+    <div class=&quot;flex flex-col gap-4 pt-2&quot;>
+      <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+        {{ new Date(\`\${draft.date}T00:00\`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) }} at {{ pad(draft.hour) }}:00
+      </p>
+      <MTextField v-model=&quot;draft.title&quot; label=&quot;Who's booking?&quot; />
+      <MSelect v-model=&quot;draft.duration&quot; :options=&quot;durations&quot; label=&quot;Duration&quot; />
+    </div>
+    <template #actions>
+      <MButton variant=&quot;text&quot; @click=&quot;draft.open = false&quot;>Cancel</MButton>
+      <MButton @click=&quot;book&quot;>Book</MButton>
+    </template>
+  </MDialog>
+  <MDialog v-model=&quot;removingOpen&quot; title=&quot;Cancel this booking?&quot; max-width=&quot;360px&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ removing?.title }}</p>
+    <template #actions>
+      <MButton variant=&quot;text&quot; @click=&quot;removing = null&quot;>Keep</MButton>
+      <MButton color=&quot;error&quot; @click=&quot;remove&quot;>Cancel booking</MButton>
+    </template>
+  </MDialog>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MButton, MDialog, MScheduler, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'
+import type { SchedulerEvent } from '@m3ui-vue/m3ui-vue'
+
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day \`offset\` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? \`\${iso(d)}T\${time}\` : iso(d)
+}
+
+const bookings = ref<SchedulerEvent[]>([
+  { id: 'b1', title: 'Room A · Ana', start: day(1, '10:00'), end: day(1, '11:00') },
+  { id: 'b2', title: 'Room A · Luis', start: day(3, '14:00'), end: day(3, '15:30'), color: 'tertiary' },
+])
+const draft = ref({ open: false, date: '', hour: 9, title: '', duration: 60 })
+const durations = [30, 60, 90, 120].map((m) => ({ label: \`\${m} min\`, value: m }))
+function onSlot(slot: { date: string; hour: number }) {
+  draft.value = { open: true, date: slot.date, hour: slot.hour, title: '', duration: 60 }
+}
+function book() {
+  const { date, hour, title, duration } = draft.value
+  const end = new Date(\`\${date}T\${pad(hour)}:00\`)
+  end.setMinutes(end.getMinutes() + duration)
+  bookings.value = [...bookings.value, { id: \`b\${Date.now()}\`, title: title || 'Room A', start: \`\${date}T\${pad(hour)}:00\`, end: \`\${iso(end)}T\${pad(end.getHours())}:\${pad(end.getMinutes())}\`, color: 'secondary' }]
+  draft.value.open = false
+}
+const removing = ref<SchedulerEvent | null>(null)
+const removingOpen = computed({ get: () => !!removing.value, set: (v) => { if (!v) removing.value = null } })
+function remove() {
+  bookings.value = bookings.value.filter((b) => b.id !== removing.value?.id)
+  removing.value = null
 }`"
     >
       <div class="w-full">
@@ -293,15 +448,42 @@ const sprints = [
     <ComponentDemo
       title="Custom Event Content"
       description="The #event slot replaces each block's content, here a gym timetable with the coach and the room. The events can carry extra fields of your own."
-      :code="`<MScheduler :events=&quot;classes&quot; :start-hour=&quot;6&quot; :end-hour=&quot;21&quot; :hour-height=&quot;64&quot;>
+      :code="`<MScheduler :events=&quot;classes&quot; :start-hour=&quot;6&quot; :end-hour=&quot;21&quot; :hour-height=&quot;64&quot; class=&quot;h-[600px] w-full&quot;>
   <template #event=&quot;{ event }&quot;>
     <div class=&quot;flex items-center gap-1.5&quot;>
-      <MAvatar :name=&quot;event.coach&quot; :size=&quot;20&quot; />
+      <MAvatar :name=&quot;classOf(event).coach&quot; :size=&quot;20&quot; />
       <span class=&quot;truncate text-label-medium font-medium&quot;>{{ event.title }}</span>
     </div>
-    <p class=&quot;truncate text-label-small opacity-80&quot;>{{ event.room }}</p>
+    <p class=&quot;truncate text-label-small opacity-80&quot;>{{ classOf(event).room }} · {{ classOf(event).coach }}</p>
   </template>
 </MScheduler>`"
+      :script="`import { MAvatar, MScheduler } from '@m3ui-vue/m3ui-vue'
+import type { SchedulerEvent } from '@m3ui-vue/m3ui-vue'
+
+// Dates relative to this week, so every demo shows something whenever you open the page.
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) => \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}\`
+const monday = (() => {
+  const d = new Date()
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+  return d
+})()
+/** Day \`offset\` of this week (0 = Monday), as a date or a date-time. */
+function day(offset: number, time?: string) {
+  const d = new Date(monday)
+  d.setDate(d.getDate() + offset)
+  return time ? \`\${iso(d)}T\${time}\` : iso(d)
+}
+
+const classes: (SchedulerEvent & { coach: string; room: string })[] = [
+  { id: 'c1', title: 'Yoga', coach: 'Maya Lin', room: 'Studio 1', start: day(0, '07:00'), end: day(0, '08:00'), color: 'success' },
+  { id: 'c2', title: 'Spin', coach: 'Diego Ruiz', room: 'Bike room', start: day(1, '18:00'), end: day(1, '19:00'), color: 'error' },
+  { id: 'c3', title: 'Pilates', coach: 'Ana Costa', room: 'Studio 2', start: day(2, '08:00'), end: day(2, '09:00'), color: 'tertiary' },
+  { id: 'c4', title: 'HIIT', coach: 'Diego Ruiz', room: 'Main floor', start: day(3, '18:30'), end: day(3, '19:15'), color: 'error' },
+  { id: 'c5', title: 'Yoga', coach: 'Maya Lin', room: 'Studio 1', start: day(5, '09:00'), end: day(5, '10:30'), color: 'success' },
+  { id: 'c6', title: 'Open gym', coach: 'Staff', room: 'Main floor', start: day(6, '10:00'), end: day(6, '13:00'), color: 'secondary' },
+]
+const classOf = (e: SchedulerEvent) => classes.find((c) => c.id === e.id)!`"
     >
       <MScheduler :events="classes" :start-hour="6" :end-hour="21" :hour-height="64" class="h-[600px] w-full">
         <template #event="{ event }">

@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const badgeProps: PropDef[] = [
   { name: 'count', type: 'number', description: 'Numeric badge value' },
@@ -25,10 +26,12 @@ const badgeSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MBadge</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A small numeric, text or dot indicator overlaid on another element, such as an icon button or avatar.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MBadge</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A small numeric, text or dot indicator overlaid on another element, such as an icon button or avatar.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Badge"
@@ -43,7 +46,14 @@ const badgeSlots: SlotDef[] = [
   <MBadge dot>
     <MIconButton icon=&quot;chat&quot; label=&quot;Chat&quot; variant=&quot;tonal&quot; />
   </MBadge>
+  <MBadge :count=&quot;3&quot; color=&quot;primary&quot;>
+    <MIconButton icon=&quot;inbox&quot; label=&quot;Inbox&quot; variant=&quot;tonal&quot; />
+  </MBadge>
+  <MBadge :count=&quot;7&quot; color=&quot;tertiary&quot;>
+    <MIconButton icon=&quot;favorite&quot; label=&quot;Favorites&quot; variant=&quot;tonal&quot; />
+  </MBadge>
 </template>`"
+      :script="`import { MBadge, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <MBadge :count="5">
         <MIconButton icon="mail" label="Mail" variant="tonal" />
@@ -75,6 +85,7 @@ const badgeSlots: SlotDef[] = [
   <MIconButton icon=&quot;cloud&quot; label=&quot;Cloud&quot; variant=&quot;tonal&quot; />
   <template #content><MIcon name=&quot;check&quot; :size=&quot;12&quot; /></template>
 </MBadge>`"
+      :script="`import { MBadge, MIcon, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <MBadge text="New">
         <MIconButton icon="inventory_2" label="Products" variant="tonal" />
@@ -91,10 +102,33 @@ const badgeSlots: SlotDef[] = [
     <ComponentDemo
       title="Position"
       description="Place the badge on any corner with the position prop."
-      :code="`<MBadge :count=&quot;3&quot; position=&quot;top-left&quot;>...
-<MBadge :count=&quot;3&quot; position=&quot;top-right&quot;>...
-<MBadge :count=&quot;3&quot; position=&quot;bottom-left&quot;>...
-<MBadge :count=&quot;3&quot; position=&quot;bottom-right&quot;>...`"
+      :code="`<div class=&quot;flex items-center gap-6&quot;>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; position=&quot;top-left&quot;>
+      <MIconButton icon=&quot;mail&quot; label=&quot;Mail&quot; variant=&quot;tonal&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>top-left</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; position=&quot;top-right&quot;>
+      <MIconButton icon=&quot;mail&quot; label=&quot;Mail&quot; variant=&quot;tonal&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>top-right</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; position=&quot;bottom-left&quot;>
+      <MIconButton icon=&quot;mail&quot; label=&quot;Mail&quot; variant=&quot;tonal&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>bottom-left</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; position=&quot;bottom-right&quot;>
+      <MIconButton icon=&quot;mail&quot; label=&quot;Mail&quot; variant=&quot;tonal&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>bottom-right</span>
+  </div>
+</div>`"
+      :script="`import { MBadge, MIconButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex items-center gap-6">
         <div class="flex flex-col items-center gap-2">
@@ -127,9 +161,27 @@ const badgeSlots: SlotDef[] = [
     <ComponentDemo
       title="Overlap"
       description="Control how much the badge overlaps the content: outside, edge, or inside."
-      :code="`<MBadge :count=&quot;3&quot; overlap=&quot;outside&quot;>...
-<MBadge :count=&quot;3&quot; overlap=&quot;edge&quot;>...
-<MBadge :count=&quot;3&quot; overlap=&quot;inside&quot;>...`"
+      :code="`<div class=&quot;flex items-center gap-6&quot;>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; overlap=&quot;outside&quot;>
+      <MAvatar name=&quot;Alice&quot; :size=&quot;48&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>outside</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; overlap=&quot;edge&quot;>
+      <MAvatar name=&quot;Bob&quot; :size=&quot;48&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>edge</span>
+  </div>
+  <div class=&quot;flex flex-col items-center gap-2&quot;>
+    <MBadge :count=&quot;3&quot; overlap=&quot;inside&quot;>
+      <MAvatar name=&quot;Carol&quot; :size=&quot;48&quot; />
+    </MBadge>
+    <span class=&quot;text-label-small text-on-surface-variant&quot;>inside</span>
+  </div>
+</div>`"
+      :script="`import { MBadge, MAvatar } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex items-center gap-6">
         <div class="flex flex-col items-center gap-2">

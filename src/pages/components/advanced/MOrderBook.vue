@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // A simulated market around a drifting mid price
 let mid = 64_250
@@ -68,28 +69,71 @@ const events: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MOrderBook</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A live order book for an exchange or trading screen: asks and bids with their sizes, running totals and depth
-      bars, and the last price and spread between them. Levels whose size changes flash, <code>step</code> groups
-      levels into coarser buckets, and clicking a level emits it, e.g. to fill the price of an order form.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MOrderBook</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A live order book for an exchange or trading screen: asks and bids with their sizes, running totals and depth
+        bars, and the last price and spread between them. Levels whose size changes flash, <code>step</code> groups
+        levels into coarser buckets, and clicking a level emits it, e.g. to fill the price of an order form.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Live book with grouping"
       description="A simulated feed updating every second. Change the grouping; click a level to use its price in the order form."
-      :code="`<MSegmentedButton v-model=&quot;step&quot; :options=&quot;[{ value: 0.1, label: '0.1' }, { value: 0.5, label: '0.5' }, { value: 1, label: '1' }, { value: 5, label: '5' }]&quot; />
-<MOrderBook
-  :bids=&quot;bids&quot;
-  :asks=&quot;asks&quot;
-  :step=&quot;step&quot;
-  :last-price=&quot;last&quot;
-  :size-decimals=&quot;4&quot;
-  @select=&quot;({ price }) => (limit = price)&quot;
-/>`"
-      :script="`const bids = ref<OrderBookLevel[]>([[64249.5, 0.42], [64249, 1.1], …])
-const asks = ref<OrderBookLevel[]>([[64250.5, 0.3], …])
-socket.on('book', (b) => { bids.value = b.bids; asks.value = b.asks })`"
+      :code="`<div class=&quot;grid w-full gap-6 md:grid-cols-[minmax(0,22rem)_1fr]&quot;>
+  <div class=&quot;flex flex-col gap-2&quot;>
+    <MSegmentedButton
+      v-model=&quot;step&quot;
+      density=&quot;compact&quot;
+      :options=&quot;[{ value: 0.1, label: '0.1' }, { value: 0.5, label: '0.5' }, { value: 1, label: '1' }, { value: 5, label: '5' }]&quot;
+    />
+    <MOrderBook :bids=&quot;bids&quot; :asks=&quot;asks&quot; :step=&quot;step&quot; :last-price=&quot;last&quot; @select=&quot;({ price }) => (limit = price)&quot; />
+  </div>
+  <MCard variant=&quot;outlined&quot; class=&quot;flex h-fit flex-col gap-3 p-4&quot;>
+    <p class=&quot;text-title-medium&quot;>Limit order · BTC/USD</p>
+    <MNumberField v-model=&quot;limit&quot; label=&quot;Price&quot; :step=&quot;step&quot; />
+    <div class=&quot;flex gap-2&quot;>
+      <MButton class=&quot;flex-1&quot; :disabled=&quot;!limit&quot;>Buy</MButton>
+      <MButton class=&quot;flex-1&quot; color=&quot;error&quot; :disabled=&quot;!limit&quot;>Sell</MButton>
+    </div>
+  </MCard>
+</div>`"
+      :script="`import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { MButton, MCard, MNumberField, MOrderBook, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import type { OrderBookLevel } from '@m3ui-vue/m3ui-vue'
+
+// A simulated market around a drifting mid price (yours would come from a socket)
+let mid = 64_250
+function side(dir: 1 | -1): OrderBookLevel[] {
+  return Array.from({ length: 40 }, (_, i) => {
+    const price = Math.round((mid + dir * (0.5 + i * 0.5 + Math.random() * 0.4)) * 10) / 10
+    return [price, Math.round((0.05 + Math.random() * (0.4 + i * 0.05)) * 10_000) / 10_000] as OrderBookLevel
+  })
+}
+const bids = ref<OrderBookLevel[]>(side(-1))
+const asks = ref<OrderBookLevel[]>(side(1))
+const last = ref(mid)
+const step = ref<number>(0.5)
+
+function update() {
+  mid += (Math.random() - 0.5) * 4
+  // Change a few levels per tick, like a real feed
+  const next = (levels: OrderBookLevel[], dir: 1 | -1) => {
+    const fresh = side(dir)
+    return levels.map((l, i) => (Math.random() < 0.25 ? fresh[i]! : l))
+  }
+  bids.value = next(bids.value, -1).filter(([p]) => p < mid)
+  asks.value = next(asks.value, 1).filter(([p]) => p > mid)
+  if (bids.value.length < 20) bids.value = side(-1)
+  if (asks.value.length < 20) asks.value = side(1)
+  last.value = Math.round(mid * 10) / 10
+}
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => (timer = setInterval(update, 900)))
+onBeforeUnmount(() => clearInterval(timer))
+
+const limit = ref<number | null>(null)`"
     >
       <div class="grid w-full gap-6 md:grid-cols-[minmax(0,22rem)_1fr]">
         <div class="flex flex-col gap-2">
@@ -114,7 +158,39 @@ socket.on('book', (b) => { bids.value = b.bids; asks.value = b.asks })`"
     <ComponentDemo
       title="Split layout"
       description="layout=&quot;split&quot; puts bids and asks side by side, with the depth bars growing from the middle. Fewer levels for a compact widget."
-      :code="`<MOrderBook :bids=&quot;bids&quot; :asks=&quot;asks&quot; layout=&quot;split&quot; :levels=&quot;8&quot; :step=&quot;1&quot; :last-price=&quot;last&quot; />`"
+      :code="`<MOrderBook class=&quot;w-full max-w-xl&quot; :bids=&quot;bids&quot; :asks=&quot;asks&quot; layout=&quot;split&quot; :levels=&quot;8&quot; :step=&quot;1&quot; :last-price=&quot;last&quot; />`"
+      :script="`import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { MOrderBook } from '@m3ui-vue/m3ui-vue'
+import type { OrderBookLevel } from '@m3ui-vue/m3ui-vue'
+
+// A simulated market around a drifting mid price (yours would come from a socket)
+let mid = 64_250
+function side(dir: 1 | -1): OrderBookLevel[] {
+  return Array.from({ length: 40 }, (_, i) => {
+    const price = Math.round((mid + dir * (0.5 + i * 0.5 + Math.random() * 0.4)) * 10) / 10
+    return [price, Math.round((0.05 + Math.random() * (0.4 + i * 0.05)) * 10_000) / 10_000] as OrderBookLevel
+  })
+}
+const bids = ref<OrderBookLevel[]>(side(-1))
+const asks = ref<OrderBookLevel[]>(side(1))
+const last = ref(mid)
+
+function update() {
+  mid += (Math.random() - 0.5) * 4
+  // Change a few levels per tick, like a real feed
+  const next = (levels: OrderBookLevel[], dir: 1 | -1) => {
+    const fresh = side(dir)
+    return levels.map((l, i) => (Math.random() < 0.25 ? fresh[i]! : l))
+  }
+  bids.value = next(bids.value, -1).filter(([p]) => p < mid)
+  asks.value = next(asks.value, 1).filter(([p]) => p > mid)
+  if (bids.value.length < 20) bids.value = side(-1)
+  if (asks.value.length < 20) asks.value = side(1)
+  last.value = Math.round(mid * 10) / 10
+}
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => (timer = setInterval(update, 900)))
+onBeforeUnmount(() => clearInterval(timer))`"
     >
       <MOrderBook class="w-full max-w-xl" :bids="bids" :asks="asks" layout="split" :levels="8" :step="1" :last-price="last" />
     </ComponentDemo>

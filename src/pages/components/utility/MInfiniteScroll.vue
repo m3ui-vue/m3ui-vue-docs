@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const infiniteScrollProps: PropDef[] = [
   { name: 'loading', type: 'boolean', default: 'false', description: 'Currently loading more items — shows the loading slot' },
@@ -51,28 +52,47 @@ const disabledItems = Array.from({ length: 8 }, (_, i) => `Fixed item ${i + 1}`)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MInfiniteScroll</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Wraps a scrollable list and emits load when an IntersectionObserver sentinel at the bottom becomes visible —
-      hand it your own fetch-more logic.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MInfiniteScroll</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Wraps a scrollable list and emits load when an IntersectionObserver sentinel at the bottom becomes visible —
+        hand it your own fetch-more logic.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Infinite Scroll"
       description="Automatically loads more content when scrolling near the bottom (scroll the box below)."
       :code="`<template>
-  <MInfiniteScroll :loading=&quot;loading&quot; :ended=&quot;ended&quot; @load=&quot;loadMore&quot;>
-    <div v-for=&quot;item in items&quot; :key=&quot;item&quot;>{{ item }}</div>
-  </MInfiniteScroll>
+  <div class=&quot;h-64 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant&quot;>
+    <MInfiniteScroll :loading=&quot;infiniteLoading&quot; :ended=&quot;infiniteEnded&quot; @load=&quot;loadMore&quot;>
+      <div
+        v-for=&quot;item in infiniteItems&quot;
+        :key=&quot;item&quot;
+        class=&quot;border-b border-outline-variant px-4 py-3 text-body-medium&quot;
+      >
+        {{ item }}
+      </div>
+    </MInfiniteScroll>
+  </div>
 </template>`"
-      :script="`const items = ref([...])
-const loading = ref(false)
-const ended = ref(false)
+      :script="`import { ref } from 'vue'
+import { MInfiniteScroll } from '@m3ui-vue/m3ui-vue'
 
+const infiniteItems = ref(Array.from({ length: 20 }, (_, i) => \`Item \${i + 1}\`))
+const infiniteLoading = ref(false)
+const infiniteEnded = ref(false)
 function loadMore() {
-  loading.value = true
-  // fetch more items...
-  loading.value = false
+  infiniteLoading.value = true
+  setTimeout(() => {
+    const start = infiniteItems.value.length
+    if (start >= 60) {
+      infiniteEnded.value = true
+    } else {
+      for (let i = 1; i <= 10; i++) infiniteItems.value.push(\`Item \${start + i}\`)
+    }
+    infiniteLoading.value = false
+  }, 800)
 }`"
     >
       <div class="h-64 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant">
@@ -92,10 +112,21 @@ function loadMore() {
       title="Disabled"
       description="With disabled, no observer is attached and load never fires — useful for a list that's already complete without showing the 'ended' messaging."
       :code="`<template>
-  <MInfiniteScroll :disabled=&quot;true&quot;>
-    <div v-for=&quot;item in items&quot; :key=&quot;item&quot;>{{ item }}</div>
-  </MInfiniteScroll>
+  <div class=&quot;h-40 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant&quot;>
+    <MInfiniteScroll :disabled=&quot;true&quot;>
+      <div
+        v-for=&quot;item in disabledItems&quot;
+        :key=&quot;item&quot;
+        class=&quot;border-b border-outline-variant px-4 py-3 text-body-medium&quot;
+      >
+        {{ item }}
+      </div>
+    </MInfiniteScroll>
+  </div>
 </template>`"
+      :script="`import { MInfiniteScroll } from '@m3ui-vue/m3ui-vue'
+
+const disabledItems = Array.from({ length: 8 }, (_, i) => \`Fixed item \${i + 1}\`)`"
     >
       <div class="h-40 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant">
         <MInfiniteScroll :disabled="true">

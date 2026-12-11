@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const titleProps: PropDef[] = [
   { name: 'size', type: "'large' | 'medium' | 'small'", default: "'large'", description: 'Title size (maps to headline-large/medium/small)' },
@@ -15,19 +16,24 @@ const titleProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTitle</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Semantic heading component in three sizes — a thin wrapper around <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MText</code> at medium weight.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTitle</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Semantic heading component in three sizes — a thin wrapper around <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MText</code> at medium weight.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Title Sizes"
       description="Semantic title component in three sizes."
       :code="`<template>
-  <MTitle size=&quot;large&quot;>Large Title</MTitle>
-  <MTitle size=&quot;medium&quot;>Medium Title</MTitle>
-  <MTitle size=&quot;small&quot;>Small Title</MTitle>
+  <div class=&quot;w-full space-y-3&quot;>
+    <MTitle size=&quot;large&quot;>Large Title</MTitle>
+    <MTitle size=&quot;medium&quot;>Medium Title</MTitle>
+    <MTitle size=&quot;small&quot;>Small Title</MTitle>
+  </div>
 </template>`"
+      :script="`import { MTitle } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-3">
         <MTitle size="large">Large Title</MTitle>

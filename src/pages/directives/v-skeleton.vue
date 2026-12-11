@@ -5,6 +5,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const loading = ref(true)
 const animation = ref<'pulse' | 'wave' | 'none'>('pulse')
@@ -50,31 +51,47 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">v-skeleton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Turns the real element into its own loading placeholder: it keeps its size and corners, hides its content
-      and takes MSkeleton's tint and animation, so the layout doesn't jump when the data arrives. No separate
-      skeleton markup to keep in sync with the real one.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">v-skeleton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Turns the real element into its own loading placeholder: it keeps its size and corners, hides its content
+        and takes MSkeleton's tint and animation, so the layout doesn't jump when the data arrives. No separate
+        skeleton markup to keep in sync with the real one.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Profile card"
       description="Each part of the card is its own placeholder; the card around them stays."
-      :code="`<MCard class=&quot;flex items-center gap-4 p-4&quot;>
-  <MAvatar v-skeleton=&quot;{ loading, animation }&quot; name=&quot;Ada Lovelace&quot; />
-  <div class=&quot;flex flex-col items-start gap-1&quot;>
-    <p v-skeleton=&quot;{ loading, animation }&quot; class=&quot;rounded-full text-title-medium&quot;>Ada Lovelace</p>
-    <p v-skeleton=&quot;{ loading, animation }&quot; class=&quot;rounded-full text-body-medium&quot;>Analyst, Analytical Engine</p>
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-6&quot;>
+    <label class=&quot;flex items-center gap-3 text-body-large&quot;>
+      <MSwitch v-model=&quot;loading&quot; />
+      Loading
+    </label>
+    <MSegmentedButton v-model=&quot;animation&quot; :options=&quot;animations&quot; />
   </div>
-  <MButton v-skeleton=&quot;{ loading, animation }&quot; variant=&quot;tonal&quot;>Follow</MButton>
-</MCard>`"
+  <MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-md items-center gap-4 p-4&quot;>
+    <MAvatar v-skeleton=&quot;{ loading, animation }&quot; name=&quot;Ada Lovelace&quot; />
+    <div class=&quot;flex min-w-0 flex-1 flex-col items-start gap-1&quot;>
+      <p v-skeleton=&quot;{ loading, animation }&quot; class=&quot;rounded-full text-title-medium&quot;>Ada Lovelace</p>
+      <p v-skeleton=&quot;{ loading, animation }&quot; class=&quot;rounded-full text-body-medium text-on-surface-variant&quot;>Analyst, Analytical Engine</p>
+    </div>
+    <MButton v-skeleton=&quot;{ loading, animation }&quot; variant=&quot;tonal&quot;>Follow</MButton>
+  </MCard>
+</div>`"
       :script="`// With createM3UI() installed, v-skeleton is already registered.
 // Without the plugin, import it: a vSkeleton variable becomes v-skeleton in the template.
 import { ref } from 'vue'
-import { vSkeleton } from '@m3ui-vue/m3ui-vue'
+import { MAvatar, MButton, MCard, MSegmentedButton, MSwitch, vSkeleton } from '@m3ui-vue/m3ui-vue'
 
 const loading = ref(true)
-const animation = ref('pulse')`"
+const animation = ref<'pulse' | 'wave' | 'none'>('pulse')
+const animations = [
+  { value: 'pulse' as const, label: 'pulse' },
+  { value: 'wave' as const, label: 'wave' },
+  { value: 'none' as const, label: 'none' },
+]`"
     >
       <div class="flex w-full flex-col gap-4">
         <div class="flex flex-wrap items-center gap-6">
@@ -98,10 +115,35 @@ const animation = ref('pulse')`"
     <ComponentDemo
       title="Placeholder text while the data loads"
       description="Before the data exists, render the rows with stand-in text: it sizes each placeholder, so the list keeps the height it will have."
-      :code="`<li v-for=&quot;i in 3&quot; :key=&quot;i&quot;>
-  <p v-skeleton=&quot;!people&quot; class=&quot;rounded-full&quot;>{{ people?.[i - 1]?.name ?? 'Loading a name' }}</p>
-  <p v-skeleton=&quot;!people&quot; class=&quot;rounded-full&quot;>{{ people?.[i - 1]?.role ?? 'Loading the role' }}</p>
-</li>`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <ul class=&quot;overflow-hidden rounded-xl bg-surface-container&quot;>
+    <li v-for=&quot;i in 3&quot; :key=&quot;i&quot; class=&quot;flex items-center gap-4 px-4 py-3&quot;>
+      <MAvatar v-skeleton=&quot;!people&quot; :name=&quot;people?.[i - 1]?.name ?? '?'&quot; :size=&quot;40&quot; />
+      <div class=&quot;flex flex-col items-start gap-1&quot;>
+        <p v-skeleton=&quot;!people&quot; class=&quot;rounded-full text-body-large&quot;>{{ people?.[i - 1]?.name ?? 'Loading a name' }}</p>
+        <p v-skeleton=&quot;!people&quot; class=&quot;rounded-full text-body-medium text-on-surface-variant&quot;>{{ people?.[i - 1]?.role ?? 'Loading the role' }}</p>
+      </div>
+    </li>
+  </ul>
+  <MButton variant=&quot;text&quot; icon=&quot;refresh&quot; class=&quot;self-start&quot; @click=&quot;load&quot;>Load again</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAvatar, MButton, vSkeleton } from '@m3ui-vue/m3ui-vue'
+
+// Rows render with placeholder text until the data arrives
+interface Person { name: string, role: string }
+const people = ref<Person[] | null>(null)
+function load() {
+  people.value = null
+  setTimeout(() => {
+    people.value = [
+      { name: 'Ada Lovelace', role: 'Analyst' },
+      { name: 'Grace Hopper', role: 'Compiler engineer' },
+      { name: 'Alan Turing', role: 'Mathematician' },
+    ]
+  }, 1500)
+}
+load()`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <ul class="overflow-hidden rounded-xl bg-surface-container">

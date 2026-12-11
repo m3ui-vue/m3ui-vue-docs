@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 // Basic
 const basic: PlotFunction[] = [
@@ -116,23 +117,27 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFunctionPlot</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A function plotter. Drag to pan (one finger on a phone), pinch or Ctrl + wheel to zoom, arrow keys and + / −
-      with the focus on it. Hover a curve (or tap it) to trace it. Plain SVG, no dependencies: from
-      <code>/math</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFunctionPlot</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A function plotter. Drag to pan (one finger on a phone), pinch or Ctrl + wheel to zoom, arrow keys and + / −
+        with the focus on it. Hover a curve (or tap it) to trace it. Plain SVG, no dependencies: from
+        <code>/math</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Curves"
       description="Expressions as people type them. tan x breaks at its poles instead of drawing vertical lines; hover a curve to trace it."
-      :code="`<MFunctionPlot
-  :functions=&quot;[
-    { fn: 'sin(x)', label: 'y = sin x' },
-    { fn: 'x^2/4 - 2', label: 'y = x²/4 − 2' },
-    { fn: 'tan(x)', label: 'y = tan x', dashed: true, color: 'secondary' },
-  ]&quot;
-/>`"
+      :code="`<MFunctionPlot :functions=&quot;basic&quot; class=&quot;w-full&quot; />`"
+      :script="`import { MFunctionPlot } from '@m3ui-vue/m3ui-vue/math'
+
+// Basic
+const basic: PlotFunction[] = [
+  { fn: 'sin(x)', label: 'y = sin x' },
+  { fn: 'x^2/4 - 2', label: 'y = x²/4 − 2' },
+  { fn: 'tan(x)', label: 'y = tan x', dashed: true, color: 'secondary' },
+]`"
     >
       <MFunctionPlot :functions="basic" class="w-full" />
     </ComponentDemo>
@@ -140,8 +145,17 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Typed by the User"
       description="Bind an expression from a field. With keyPoints the roots, extremes and y intercept are marked, and the trace snaps to them. MMathField (from /math-tex) adds a preview and a symbol keyboard."
-      :code="`<MTextField v-model=&quot;expr&quot; label=&quot;y =&quot; />
-<MFunctionPlot :functions=&quot;[{ fn: expr }]&quot; key-points />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MTextField v-model=&quot;typed&quot; label=&quot;y =&quot; class=&quot;font-mono&quot; />
+  <MFunctionPlot :functions=&quot;typedFns&quot; key-points class=&quot;w-full&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MTextField } from '@m3ui-vue/m3ui-vue'
+import { MFunctionPlot, type PlotFunction } from '@m3ui-vue/m3ui-vue/math'
+
+// Typed by the user
+const typed = ref('x^3/6 - x')
+const typedFns = computed<PlotFunction[]>(() => [{ fn: typed.value, label: \`y = \${typed.value}\` }])`"
     >
       <div class="flex w-full flex-col gap-3">
         <MTextField v-model="typed" label="y =" class="font-mono" />
@@ -152,9 +166,23 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Parameters"
       description="scope gives values to the expression's other names; tie them to sliders."
-      :code="`<MSlider v-model=&quot;a&quot; :min=&quot;-3&quot; :max=&quot;3&quot; :step=&quot;0.5&quot; label=&quot;a&quot; />
-<MSlider v-model=&quot;k&quot; :min=&quot;0.5&quot; :max=&quot;4&quot; :step=&quot;0.5&quot; label=&quot;k&quot; />
-<MFunctionPlot :functions=&quot;[{ fn: 'a sin(k x)', scope: { a, k } }]&quot; pi-ticks />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <div class=&quot;grid grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+    <MSlider v-model=&quot;a&quot; :min=&quot;-3&quot; :max=&quot;3&quot; :step=&quot;0.5&quot; label=&quot;a&quot; show-value />
+    <MSlider v-model=&quot;k&quot; :min=&quot;0.5&quot; :max=&quot;4&quot; :step=&quot;0.5&quot; label=&quot;k&quot; show-value />
+  </div>
+  <MFunctionPlot :functions=&quot;params&quot; pi-ticks :default-viewport=&quot;{ xMin: -2 * Math.PI, xMax: 2 * Math.PI, yMin: -4, yMax: 4 }&quot; class=&quot;w-full&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MSlider } from '@m3ui-vue/m3ui-vue'
+import { MFunctionPlot, type PlotFunction } from '@m3ui-vue/m3ui-vue/math'
+
+// Parameters
+const a = ref(1)
+const k = ref(1)
+const params = computed<PlotFunction[]>(() => [
+  { fn: 'a sin(k x)', scope: { a: a.value, k: k.value }, label: \`y = \${a.value} sin(\${k.value}x)\` },
+])`"
     >
       <div class="flex w-full flex-col gap-3">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -168,9 +196,19 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Area and Tangent"
       description="area shades between the curve and the x axis (its integral goes in the legend); tangentAt draws the tangent."
-      :code="`<MFunctionPlot
-  :functions=&quot;[{ fn: 'x^3/8 - x/2 + 1', area: [-2, 2], tangentAt: t }]&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
+  <MSlider v-model=&quot;t0&quot; :min=&quot;-4&quot; :max=&quot;4&quot; :step=&quot;0.1&quot; label=&quot;Tangent at x&quot; show-value />
+  <MFunctionPlot :functions=&quot;calculus&quot; :default-viewport=&quot;{ xMin: -5, xMax: 5, yMin: -3, yMax: 4 }&quot; class=&quot;w-full&quot; />
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MSlider } from '@m3ui-vue/m3ui-vue'
+import { MFunctionPlot, type PlotFunction } from '@m3ui-vue/m3ui-vue/math'
+
+// Area and tangent
+const t0 = ref(1)
+const calculus = computed<PlotFunction[]>(() => [
+  { fn: 'x^3/8 - x/2 + 1', area: [-2, 2], tangentAt: t0.value, label: 'f(x) = x³/8 − x/2 + 1' },
+])`"
     >
       <div class="flex w-full flex-col gap-3">
         <MSlider v-model="t0" :min="-4" :max="4" :step="0.1" label="Tangent at x" show-value />
@@ -181,14 +219,15 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Parametric and Polar"
       description="x and y of t for a parametric curve, r of θ for a polar one."
-      :code="`<MFunctionPlot
-  :functions=&quot;[
-    { r: '2 + 2cos(theta)', label: 'Cardioid' },
-    { x: '3cos(3t)', y: '3sin(2t)', label: 'Lissajous 3:2' },
-    { r: '4cos(4θ)', label: 'Rose' },
-  ]&quot;
-  :default-viewport=&quot;{ xMin: -6, xMax: 6, yMin: -5, yMax: 5 }&quot;
-/>`"
+      :code="`<MFunctionPlot :functions=&quot;curves&quot; :default-viewport=&quot;{ xMin: -6, xMax: 6, yMin: -5, yMax: 5 }&quot; class=&quot;h-[400px] w-full&quot; />`"
+      :script="`import { MFunctionPlot } from '@m3ui-vue/m3ui-vue/math'
+
+// Parametric and polar
+const curves: PlotFunction[] = [
+  { r: '2 + 2cos(theta)', label: 'r = 2 + 2 cos θ (cardioid)' },
+  { x: '3cos(3t)', y: '3sin(2t)', label: 'Lissajous 3:2', color: 'tertiary' },
+  { r: '4cos(4θ)', color: 'secondary', label: 'r = 4 cos 4θ (rose)' },
+]`"
     >
       <MFunctionPlot :functions="curves" :default-viewport="{ xMin: -6, xMax: 6, yMin: -5, yMax: 5 }" class="h-[400px] w-full" />
     </ComponentDemo>
@@ -196,11 +235,23 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Draggable Points"
       description="v-model:points; pointSnap rounds them. Here a line follows the two points."
-      :code="`<MFunctionPlot
-  v-model:points=&quot;points&quot;
-  :functions=&quot;[{ fn: (x) => A.y + m * (x - A.x) }]&quot;
-  :point-snap=&quot;0.5&quot;
-/>`"
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <MFunctionPlot v-model:points=&quot;pts&quot; :functions=&quot;line&quot; :point-snap=&quot;0.5&quot; class=&quot;w-full&quot; />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>A ({{ pts[0]!.x }}, {{ pts[0]!.y }}) · B ({{ pts[1]!.x }}, {{ pts[1]!.y }})</p>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MFunctionPlot, type PlotFunction, type PlotPoint } from '@m3ui-vue/m3ui-vue/math'
+
+// Draggable points: a line through two points
+const pts = ref<PlotPoint[]>([
+  { x: -3, y: -1, label: 'A', draggable: true },
+  { x: 2, y: 3, label: 'B', draggable: true, color: 'tertiary' },
+])
+const line = computed<PlotFunction[]>(() => {
+  const [p, q] = pts.value
+  const m = (q!.y - p!.y) / (q!.x - p!.x)
+  return [{ fn: (x: number) => p!.y + m * (x - p!.x), color: 'on-surface-variant', width: 1.5 }]
+})`"
     >
       <div class="flex w-full flex-col gap-2">
         <MFunctionPlot v-model:points="pts" :functions="line" :point-snap="0.5" class="w-full" />
@@ -211,7 +262,17 @@ const types: TypeDef[] = [
     <ComponentDemo
       title="Viewport"
       description="v-model:viewport holds the visible window; equalAxes off stretches y to fill it."
-      :code="`<MFunctionPlot v-model:viewport=&quot;view&quot; :equal-axes=&quot;false&quot; pi-ticks :functions=&quot;[{ fn: 'sin(x)/x' }]&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <MFunctionPlot v-model:viewport=&quot;view&quot; :equal-axes=&quot;false&quot; pi-ticks :functions=&quot;[{ fn: 'sin(x)/x' }]&quot; class=&quot;h-[260px] w-full&quot; />
+  <p class=&quot;font-mono text-body-small text-on-surface-variant&quot;>
+    x {{ view.xMin.toFixed(2) }}..{{ view.xMax.toFixed(2) }} · y {{ view.yMin.toFixed(2) }}..{{ view.yMax.toFixed(2) }}
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFunctionPlot, type PlotViewport } from '@m3ui-vue/m3ui-vue/math'
+
+// Viewport
+const view = ref<PlotViewport>({ xMin: -2 * Math.PI, xMax: 2 * Math.PI, yMin: -2, yMax: 2 })`"
     >
       <div class="flex w-full flex-col gap-2">
         <MFunctionPlot v-model:viewport="view" :equal-axes="false" pi-ticks :functions="[{ fn: 'sin(x)/x' }]" class="h-[260px] w-full" />

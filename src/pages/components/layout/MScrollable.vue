@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const scrollableProps: PropDef[] = [
   { name: 'direction', type: "'vertical' | 'horizontal' | 'both'", default: "'vertical'", description: 'Scroll direction' },
@@ -39,21 +40,41 @@ const demoColors = {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MScrollable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A constrained scroll area — vertical, horizontal, or both directions. It can swap the browser's scrollbar for
-      one of Material 3's: the thin scroll indicator, which only shows where you are, or the interactive scrollbar,
-      which you can drag. Both appear while you scroll and fade out shortly after.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MScrollable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A constrained scroll area — vertical, horizontal, or both directions. It can swap the browser's scrollbar for
+        one of Material 3's: the thin scroll indicator, which only shows where you are, or the interactive scrollbar,
+        which you can drag. Both appear while you scroll and fade out shortly after.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Scroll Directions"
       description="Constrained scroll areas in vertical, horizontal, or both directions."
       :code="`<template>
-  <MScrollable max-height=&quot;150px&quot; direction=&quot;vertical&quot;>
-    Long vertical content...
-  </MScrollable>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MText variant=&quot;label-medium&quot; class=&quot;border-b border-outline-variant px-3 py-2 text-on-surface-variant&quot;>vertical</MText>
+      <MScrollable max-height=&quot;120px&quot;>
+        <div class=&quot;space-y-1 p-3&quot;>
+          <MText v-for=&quot;i in 12&quot; :key=&quot;i&quot; variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Line {{ i }}</MText>
+        </div>
+      </MScrollable>
+    </MCard>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MText variant=&quot;label-medium&quot; class=&quot;border-b border-outline-variant px-3 py-2 text-on-surface-variant&quot;>horizontal</MText>
+      <MScrollable direction=&quot;horizontal&quot; class=&quot;p-3&quot;>
+        <MFlex gap=&quot;sm&quot; class=&quot;w-max&quot;>
+          <MBox v-for=&quot;i in 10&quot; :key=&quot;i&quot; surface=&quot;primary-container&quot; padding=&quot;sm&quot; rounded=&quot;md&quot; class=&quot;shrink-0&quot;>
+            <MText variant=&quot;body-small&quot;>Item {{ i }}</MText>
+          </MBox>
+        </MFlex>
+      </MScrollable>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MScrollable, MCard, MText, MBox, MFlex } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard variant="outlined" class="overflow-hidden">
@@ -81,14 +102,18 @@ const demoColors = {
       title="Scroll Indicator"
       description="scrollbar=&quot;indicator&quot; draws Material 3's 4px scroll indicator instead of the browser's scrollbar. Scroll to see it; it fades out 400ms after you stop. The second one stays visible."
       :code="`<template>
-  <MScrollable max-height=&quot;180px&quot; scrollbar=&quot;indicator&quot;>
-    Long content...
-  </MScrollable>
-
-  <MScrollable max-height=&quot;180px&quot; scrollbar=&quot;indicator&quot; :scrollbar-fade=&quot;false&quot;>
-    Long content...
-  </MScrollable>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+    <MCard v-for=&quot;fade in [true, false]&quot; :key=&quot;String(fade)&quot; variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MText variant=&quot;label-medium&quot; class=&quot;border-b border-outline-variant px-3 py-2 text-on-surface-variant&quot;>{{ fade ? 'fades out' : 'always visible' }}</MText>
+      <MScrollable max-height=&quot;180px&quot; scrollbar=&quot;indicator&quot; :scrollbar-fade=&quot;fade&quot;>
+        <div class=&quot;space-y-3 p-3&quot;>
+          <MText v-for=&quot;i in 14&quot; :key=&quot;i&quot; variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Paragraph {{ i }}: the indicator only shows where you are in the content.</MText>
+        </div>
+      </MScrollable>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MScrollable, MCard, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCard v-for="fade in [true, false]" :key="String(fade)" variant="outlined" class="overflow-hidden">
@@ -106,10 +131,15 @@ const demoColors = {
       title="Interactive Scrollbar"
       description="scrollbar=&quot;interactive&quot; draws Material 3's 8px interactive scrollbar. Drag its thumb, or press the track to jump there and keep dragging. Hovering it keeps it visible and darkens the thumb."
       :code="`<template>
-  <MScrollable max-height=&quot;220px&quot; scrollbar=&quot;interactive&quot;>
-    Long content...
-  </MScrollable>
+  <MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md overflow-hidden&quot;>
+    <MScrollable max-height=&quot;220px&quot; scrollbar=&quot;interactive&quot;>
+      <div class=&quot;space-y-3 p-3 pe-5&quot;>
+        <MText v-for=&quot;i in 30&quot; :key=&quot;i&quot; variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Paragraph {{ i }}: drag the scrollbar's thumb, or press anywhere on its track.</MText>
+      </div>
+    </MScrollable>
+  </MCard>
 </template>`"
+      :script="`import { MScrollable, MCard, MText } from '@m3ui-vue/m3ui-vue'`"
     >
       <MCard variant="outlined" class="w-full max-w-md overflow-hidden">
         <MScrollable max-height="220px" scrollbar="interactive">
@@ -124,29 +154,47 @@ const demoColors = {
       title="Scrollbar Colors and Thumb State"
       description="scrollbar-colors takes one color (Material 3's opacities go on top) or Compose's per-state colors, each used as given. v-model:thumb-state and the thumbInteraction event report the thumb's hover, press and drag, like Compose's thumbInteractionSource. Hover, press and drag the thumb."
       :code="`<template>
-  <MScrollable
-    v-model:thumb-state=&quot;thumbState&quot;
-    max-height=&quot;220px&quot;
-    scrollbar=&quot;interactive&quot;
-    :scrollbar-colors=&quot;{
-      thumbColor: 'color-mix(in srgb, var(--color-primary) 50%, transparent)',
-      hoveredThumbColor: 'var(--color-primary)',
-      pressedThumbColor: 'var(--color-tertiary)',
-      draggedThumbColor: 'var(--color-tertiary)',
-      trackColor: 'var(--color-surface-container-high)',
-    }&quot;
-    @thumb-interaction=&quot;(i) => (last = i.type)&quot;
-  >
-    Long content...
-  </MScrollable>
-
-  <!-- The shorthand: one color, M3's opacities per state -->
-  <MScrollable max-height=&quot;220px&quot; scrollbar=&quot;interactive&quot; scrollbar-colors=&quot;var(--color-primary)&quot;>
-    Long content...
-  </MScrollable>
+  <div class=&quot;flex w-full max-w-md flex-col gap-2&quot;>
+    <MText variant=&quot;label-large&quot; color=&quot;on-surface-variant&quot;>Thumb: {{ stateLabel() }} · last: {{ lastInteraction || '—' }}</MText>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MScrollable
+        v-model:thumb-state=&quot;thumbState&quot;
+        max-height=&quot;220px&quot;
+        scrollbar=&quot;interactive&quot;
+        :scrollbar-fade=&quot;false&quot;
+        :scrollbar-colors=&quot;demoColors&quot;
+        @thumb-interaction=&quot;(i: { type: string }) => (lastInteraction = i.type)&quot;
+      >
+        <div class=&quot;space-y-3 p-3 pe-5&quot;>
+          <MText v-for=&quot;i in 30&quot; :key=&quot;i&quot; variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Paragraph {{ i }}: each state of the thumb has its own color.</MText>
+        </div>
+      </MScrollable>
+    </MCard>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MScrollable max-height=&quot;160px&quot; scrollbar=&quot;interactive&quot; :scrollbar-fade=&quot;false&quot; scrollbar-colors=&quot;var(--color-primary)&quot;>
+        <div class=&quot;space-y-3 p-3 pe-5&quot;>
+          <MText v-for=&quot;i in 20&quot; :key=&quot;i&quot; variant=&quot;body-small&quot; color=&quot;on-surface-variant&quot;>Paragraph {{ i }}: one color, Material 3's opacities per state.</MText>
+        </div>
+      </MScrollable>
+    </MCard>
+  </div>
 </template>`"
-      :script="`const thumbState = ref({})
-const last = ref('')`"
+      :script="`import { ref } from 'vue'
+import { MScrollable, MCard, MText } from '@m3ui-vue/m3ui-vue'
+
+const thumbState = ref<Record<string, { hovered?: boolean; pressed?: boolean; dragged?: boolean }>>({})
+const lastInteraction = ref('')
+const stateLabel = () => {
+  const s = thumbState.value.vertical
+  return s?.dragged ? 'dragged' : s?.pressed ? 'pressed' : s?.hovered ? 'hovered' : 'idle'
+}
+const demoColors = {
+  thumbColor: 'color-mix(in srgb, var(--color-primary) 50%, transparent)',
+  hoveredThumbColor: 'var(--color-primary)',
+  pressedThumbColor: 'var(--color-tertiary)',
+  draggedThumbColor: 'var(--color-tertiary)',
+  trackColor: 'var(--color-surface-container-high)',
+}`"
     >
       <div class="flex w-full max-w-md flex-col gap-2">
         <MText variant="label-large" color="on-surface-variant">Thumb: {{ stateLabel() }} · last: {{ lastInteraction || '—' }}</MText>

@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const dataTableProps: PropDef[] = [
   { name: 'columns', type: 'DataTableColumn[]', description: 'Column definitions — see the type below' },
@@ -211,32 +212,43 @@ function onDtFetch(params: DataTableFetchParams) {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDataTable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense
-      density, sticky header, expandable rows, and CSV export.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDataTable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense
+        density, sticky header, expandable rows, and CSV export.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Feature-Rich Data Table"
       description="Advanced table with sorting, searching, and pagination."
-      :code="`<MDataTable
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  :per-page=&quot;5&quot;
-/>`"
-      :script="`const columns = [
+      :code="`<div class=&quot;w-full&quot;>
+  <MDataTable
+    :columns=&quot;columns&quot;
+    :rows=&quot;rows&quot;
+    :per-page=&quot;5&quot;
+  />
+</div>`"
+      :script="`import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
   { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
   { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
   { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
   { key: 'role', label: 'Role', sortable: true, filterable: true },
   { key: 'status', label: 'Status', filterable: true },
-]
-
-const rows = [
-  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
-  // ... more rows
-]`"
+] satisfies DataTableColumn[]`"
     >
       <div class="w-full">
         <MDataTable
@@ -250,7 +262,7 @@ const rows = [
     <ComponentDemo
       title="Striped & Dense"
       description="Alternate row colors and compact row height for data-heavy views."
-      :code="`<template>
+      :code="`<div class=&quot;w-full&quot;>
   <MDataTable
     :columns=&quot;columns&quot;
     :rows=&quot;rows&quot;
@@ -258,8 +270,26 @@ const rows = [
     :dense=&quot;true&quot;
     :per-page=&quot;5&quot;
   />
-</template>`"
-      :script="`import { MDataTable } from '@m3ui-vue/m3ui-vue'`"
+</div>`"
+      :script="`import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]`"
     >
       <div class="w-full">
         <MDataTable
@@ -275,17 +305,26 @@ const rows = [
     <ComponentDemo
       title="Render function"
       description="A column's render draws its cells from code (text or VNodes made with h()), for tables whose columns are data rather than template."
-      :code="`<template>
+      :code="`<div class=&quot;w-full&quot;>
   <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot; />
-</template>`"
+</div>`"
       :script="`import { h } from 'vue'
 import { MDataTable, MChip, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
 
 const columns: DataTableColumn[] = [
   { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email', render: (v) => h('a', { href: 'mailto:' + v, class: 'text-primary underline' }, v) },
-  { key: 'status', label: 'Status', render: (v) =>
-    h(MChip, { tone: v === 'Active' ? 'success' : 'neutral' }, () => v) },
+  { key: 'email', label: 'Email', render: (v) => h('a', { href: \`mailto:\${v}\`, class: 'text-primary underline' }, v) },
+  { key: 'status', label: 'Status', render: (v) => h(MChip, { tone: v === 'Active' ? 'success' : 'neutral' }, () => v) },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
 ]`"
     >
       <div class="w-full">
@@ -296,15 +335,33 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="With Row Actions"
       description="Custom action buttons per row using the row-actions slot."
-      :code="`<template>
+      :code="`<div class=&quot;w-full&quot;>
   <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot;>
     <template #row-actions=&quot;{ row }&quot;>
-      <MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; size=&quot;small&quot; />
-      <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; size=&quot;small&quot; />
+      <MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; :size=&quot;32&quot; />
+      <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; :size=&quot;32&quot; />
     </template>
   </MDataTable>
-</template>`"
-      :script="`import { MDataTable, MIconButton } from '@m3ui-vue/m3ui-vue'`"
+</div>`"
+      :script="`import { MDataTable, MIconButton, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]`"
     >
       <div class="w-full">
         <MDataTable :columns="dataTableColumns" :rows="rows" :per-page="5">
@@ -319,15 +376,42 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Selectable Rows"
       description="Enable row selection with checkboxes using v-model. Only the checkbox toggles a row, so row-click keeps working alongside selection."
-      :code="`<MDataTable
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MDataTable
     v-model=&quot;selected&quot;
     :columns=&quot;columns&quot;
     :rows=&quot;rows&quot;
     :selectable=&quot;true&quot;
     :per-page=&quot;5&quot;
   />
-  <p>Selected: {{ selected.length }} rows</p>`"
-      :script="`const selected = ref([])`"
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Selected: {{ selected.length }} row(s)
+    <span v-if=&quot;selected.length > 0&quot;>
+      — {{ selected.map(r => r.name).join(', ') }}
+    </span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]
+const selected = ref<Record<string, any>[]>([])`"
     >
       <div class="w-full space-y-4">
         <MDataTable
@@ -349,15 +433,40 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Select on Row Click"
       description="With select-on-row-click, clicking anywhere on a row toggles its selection, not just the checkbox. row-click is not emitted in this mode."
-      :code="`<MDataTable
+      :code="`<div class=&quot;w-full space-y-4&quot;>
+  <MDataTable
     v-model=&quot;selected&quot;
     :columns=&quot;columns&quot;
     :rows=&quot;rows&quot;
     :selectable=&quot;true&quot;
     :select-on-row-click=&quot;true&quot;
     :per-page=&quot;5&quot;
-  />`"
-      :script="`const selected = ref([])`"
+  />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Selected: {{ selected.length }} row(s)
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]
+const selected = ref<Record<string, any>[]>([])`"
     >
       <div class="w-full space-y-4">
         <MDataTable
@@ -377,10 +486,34 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Row Click"
       description="Clicking a row emits row-click with that row, also when selectable is on (selection then only happens through the checkbox, unless selectOnRowClick is set)."
-      :code="`<MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot; @row-click=&quot;onRowClick&quot; />`"
-      :script="`function onRowClick(row) {
-  lastClickedRow.value = row.name
-}`"
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :per-page=&quot;5&quot; @row-click=&quot;lastClickedRow = $event.name&quot; />
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Last clicked: <strong v-if=&quot;lastClickedRow&quot; class=&quot;text-on-surface&quot;>{{ lastClickedRow }}</strong>
+    <span v-else class=&quot;text-outline&quot;>none yet</span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]
+const lastClickedRow = ref<string | null>(null)`"
     >
       <div class="w-full space-y-3">
         <MDataTable :columns="dataTableColumns" :rows="rows" :per-page="5" @row-click="lastClickedRow = $event.name" />
@@ -394,12 +527,13 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Expandable Rows"
       description="Click the arrow to expand a row and reveal extra detail. Use the expandable prop and #row-expand slot."
-      :code="`<MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :expandable=&quot;true&quot; :per-page=&quot;5&quot;>
+      :code="`<div class=&quot;w-full&quot;>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :expandable=&quot;true&quot; :per-page=&quot;5&quot;>
     <template #cell-status=&quot;{ value }&quot;>
       <MChip :tone=&quot;value === 'Active' ? 'success' : 'neutral'&quot;>{{ value }}</MChip>
     </template>
     <template #row-expand=&quot;{ row }&quot;>
-      <div class=&quot;grid grid-cols-2 gap-4 text-body-medium&quot;>
+      <div class=&quot;grid grid-cols-2 gap-x-8 gap-y-3 text-body-medium&quot;>
         <div>
           <p class=&quot;text-label-medium text-on-surface-variant&quot;>Phone</p>
           <p>{{ row.phone }}</p>
@@ -408,17 +542,34 @@ const columns: DataTableColumn[] = [
           <p class=&quot;text-label-medium text-on-surface-variant&quot;>Department</p>
           <p>{{ row.department }}</p>
         </div>
+        <div>
+          <p class=&quot;text-label-medium text-on-surface-variant&quot;>Joined</p>
+          <p>{{ row.joined }}</p>
+        </div>
+        <div>
+          <p class=&quot;text-label-medium text-on-surface-variant&quot;>Role</p>
+          <MChip :tone=&quot;row.role === 'Admin' ? 'error' : row.role === 'Editor' ? 'primary' : 'neutral'&quot; class=&quot;mt-1&quot;>{{ row.role }}</MChip>
+        </div>
         <div class=&quot;col-span-2&quot;>
           <p class=&quot;text-label-medium text-on-surface-variant&quot;>Bio</p>
-          <p>{{ row.bio }}</p>
+          <p class=&quot;text-on-surface-variant&quot;>{{ row.bio }}</p>
         </div>
       </div>
     </template>
-  </MDataTable>`"
-      :script="`const columns = [
-  { key: 'id', label: 'ID', width: 'w-16' },
-  { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email' },
+  </MDataTable>
+</div>`"
+      :script="`import { MDataTable, MChip } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active', phone: '+1 555-0101', department: 'Engineering', joined: '2022-03-15', bio: 'Full-stack developer with 8 years of experience. Leads the platform team and mentors junior developers.' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active', phone: '+1 555-0102', department: 'Design', joined: '2023-01-10', bio: 'UI/UX designer focused on design systems and component libraries. Previously worked at a fintech startup.' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive', phone: '+1 555-0103', department: 'Marketing', joined: '2023-06-22', bio: 'Content strategist specializing in developer documentation and technical writing.' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active', phone: '+1 555-0104', department: 'Engineering', joined: '2022-11-05', bio: 'Backend engineer working on APIs and microservices. Passionate about performance optimization.' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16' },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'email', label: 'Email', sortable: true },
   { key: 'role', label: 'Role' },
   { key: 'status', label: 'Status' },
 ]`"
@@ -459,11 +610,23 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Grouped Rows"
       description="Set groupBy to a column key to bucket rows under group headers."
-      :code="`<MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; group-by=&quot;department&quot; :searchable=&quot;false&quot; />`"
-      :script="`const columns = [
+      :code="`<div class=&quot;w-full&quot;>
+  <MDataTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; group-by=&quot;department&quot; :searchable=&quot;false&quot; />
+</div>`"
+      :script="`import { MDataTable } from '@m3ui-vue/m3ui-vue'
+
+const columns = [
   { key: 'name', label: 'Name', sortable: true },
   { key: 'department', label: 'Department' },
   { key: 'role', label: 'Role', sortable: true },
+]
+const rows = [
+  { id: 1, name: 'Alice Johnson', department: 'Engineering', role: 'Admin' },
+  { id: 2, name: 'David Brown', department: 'Engineering', role: 'Editor' },
+  { id: 3, name: 'Bob Smith', department: 'Design', role: 'Editor' },
+  { id: 4, name: 'Carol White', department: 'Marketing', role: 'Viewer' },
+  { id: 5, name: 'Grace Kim', department: 'Engineering', role: 'Editor' },
+  { id: 6, name: 'Henry Davis', department: 'Design', role: 'Viewer' },
 ]`"
     >
       <div class="w-full">
@@ -474,13 +637,34 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Column Toggle & Export"
       description="columnToggle lets users hide/show columns from a menu; exportable adds a CSV download button reflecting the current filtered/sorted data."
-      :code="`<MDataTable
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  :column-toggle=&quot;true&quot;
-  :exportable=&quot;true&quot;
-  :per-page=&quot;5&quot;
-/>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MDataTable
+    :columns=&quot;columns&quot;
+    :rows=&quot;rows&quot;
+    :column-toggle=&quot;true&quot;
+    :exportable=&quot;true&quot;
+    :per-page=&quot;5&quot;
+  />
+</div>`"
+      :script="`import { MDataTable, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
+
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]`"
     >
       <div class="w-full">
         <MDataTable
@@ -496,26 +680,56 @@ const columns: DataTableColumn[] = [
     <ComponentDemo
       title="Server-Side (Remote Data)"
       description="Same server-side support as MTable — set serverSide to delegate search, sort, and pagination to your backend."
-      :code="`<MDataTable
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  :loading=&quot;loading&quot;
-  :server-side=&quot;true&quot;
-  :total=&quot;total&quot;
-  :page=&quot;page&quot;
-  :per-page=&quot;5&quot;
-  @fetch=&quot;onFetch&quot;
-  @update:page=&quot;page = $event&quot;
-/>`"
-      :script="`import type { DataTableFetchParams } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;w-full&quot;>
+  <MDataTable
+    :columns=&quot;[
+      { key: 'id', label: 'ID', sortable: true, width: '80px' },
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'email', label: 'Email', sortable: true },
+      { key: 'role', label: 'Role', sortable: true },
+    ]&quot;
+    :rows=&quot;rows&quot;
+    :loading=&quot;loading&quot;
+    :server-side=&quot;true&quot;
+    :total=&quot;total&quot;
+    :page=&quot;page&quot;
+    :per-page=&quot;5&quot;
+    @fetch=&quot;onDtFetch&quot;
+    @update:page=&quot;page = $event&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDataTable, type DataTableFetchParams } from '@m3ui-vue/m3ui-vue'
 
-async function onFetch(params: DataTableFetchParams) {
+const allUsers = Array.from({ length: 53 }, (_, i) => ({
+  id: i + 1,
+  name: ['Alice', 'Bob', 'Carol', 'David', 'Eva', 'Frank', 'Grace', 'Henry', 'Ivy', 'Jack'][i % 10] + ' ' + ['Johnson', 'Smith', 'White', 'Brown', 'Martinez', 'Lee', 'Kim', 'Davis', 'Wilson', 'Moore'][i % 10],
+  email: \`user\${i + 1}@example.com\`,
+  role: ['Admin', 'Editor', 'Viewer'][i % 3]!,
+}))
+const rows = ref<Record<string, any>[]>([])
+const total = ref(0)
+const page = ref(1)
+const loading = ref(false)
+function onDtFetch(params: DataTableFetchParams) {
   loading.value = true
-  const res = await fetch(\`/api/users?page=\${params.page}&per_page=\${params.perPage}&search=\${params.search}&sort=\${params.sortKey}&order=\${params.sortDir}\`)
-  const data = await res.json()
-  rows.value = data.items
-  total.value = data.total
-  loading.value = false
+  setTimeout(() => {
+    let filtered = allUsers
+    if (params.search) {
+      const q = params.search.toLowerCase()
+      filtered = filtered.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
+    }
+    if (params.sortKey &amp;&amp; params.sortDir) {
+      const key = params.sortKey as keyof typeof allUsers[0]
+      const dir = params.sortDir === 'asc' ? 1 : -1
+      filtered = [...filtered].sort((a, b) => String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true }) * dir)
+    }
+    total.value = filtered.length
+    const start = (params.page - 1) * params.perPage
+    rows.value = filtered.slice(start, start + params.perPage)
+    page.value = params.page
+    loading.value = false
+  }, 500)
 }`"
     >
       <div class="w-full">
@@ -541,22 +755,45 @@ async function onFetch(params: DataTableFetchParams) {
     <ComponentDemo
       title="Controlled state"
       description="v-model:sort, v-model:hidden-columns and v-model:expanded hand the table's state to you, to keep in the URL or storage; leave them out and the table keeps its own. This one is saved in localStorage: sort, hide a column from the menu, reload, and it's as you left it. rowClass dims inactive users; caption names the table for screen readers."
-      :code="`<MDataTable
-  v-model:sort=&quot;sort&quot;
-  v-model:hidden-columns=&quot;hidden&quot;
-  :columns=&quot;columns&quot;
-  :rows=&quot;rows&quot;
-  column-toggle
-  caption=&quot;Team members&quot;
-  :row-class=&quot;(row) => row.status === 'Inactive' ? 'opacity-60' : ''&quot;
-/>`"
-      :script="`import type { DataTableSort } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;flex w-full flex-col gap-2&quot;>
+  <MDataTable
+    v-model:sort=&quot;sort&quot;
+    v-model:hidden-columns=&quot;hidden&quot;
+    :columns=&quot;columns&quot;
+    :rows=&quot;rows&quot;
+    column-toggle
+    caption=&quot;Team members&quot;
+    :row-class=&quot;viewRowClass&quot;
+    :per-page=&quot;5&quot;
+  />
+  <code class=&quot;text-body-small text-on-surface-variant&quot;>sort: {{ JSON.stringify(sort) }} · hidden: {{ JSON.stringify(hidden) }}</code>
+</div>`"
+      :script="`import { ref, watch } from 'vue'
+import { MDataTable, type DataTableSort, type DataTableColumn } from '@m3ui-vue/m3ui-vue'
 
-const saved = JSON.parse(localStorage.getItem('team-view') ?? 'null')
-const sort = ref<DataTableSort>(saved?.sort ?? { key: 'name', dir: 'asc' })
-const hidden = ref<string[]>(saved?.hidden ?? ['email'])
-watch([sort, hidden], () =>
-  localStorage.setItem('team-view', JSON.stringify({ sort: sort.value, hidden: hidden.value })))`"
+const rows = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active' },
+  { id: 5, name: 'Eva Martinez', email: 'eva@example.com', role: 'Admin', status: 'Active' },
+  { id: 6, name: 'Frank Lee', email: 'frank@example.com', role: 'Viewer', status: 'Inactive' },
+  { id: 7, name: 'Grace Kim', email: 'grace@example.com', role: 'Editor', status: 'Active' },
+  { id: 8, name: 'Henry Davis', email: 'henry@example.com', role: 'Viewer', status: 'Active' },
+]
+const columns = [
+  { key: 'id', label: 'ID', sortable: true, width: 'w-16', pinned: 'left' },
+  { key: 'name', label: 'Name', sortable: true, filterable: true, resizable: true },
+  { key: 'email', label: 'Email', sortable: true, filterable: true, resizable: true },
+  { key: 'role', label: 'Role', sortable: true, filterable: true },
+  { key: 'status', label: 'Status', filterable: true },
+] satisfies DataTableColumn[]
+// Controlled state, saved in localStorage so a reload keeps it
+const savedView = JSON.parse(localStorage.getItem('docs-dt-view') ?? 'null') as { sort: DataTableSort; hidden: string[] } | null
+const sort = ref<DataTableSort>(savedView?.sort ?? { key: 'name', dir: 'asc' })
+const hidden = ref<string[]>(savedView?.hidden ?? ['email'])
+watch([sort, hidden], () => localStorage.setItem('docs-dt-view', JSON.stringify({ sort: sort.value, hidden: hidden.value })))
+const viewRowClass = (row: Record<string, any>) => (row.status === 'Inactive' ? 'opacity-60' : '')`"
     >
       <div class="flex w-full flex-col gap-2">
         <MDataTable

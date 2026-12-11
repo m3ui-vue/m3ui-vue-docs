@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const treeProps: PropDef[] = [
   { name: 'nodes', type: 'TreeNode[]', description: 'Root nodes to render — required' },
@@ -78,33 +79,63 @@ const checkedNodes = ref<(string | number)[]>([])
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTree</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A hierarchical tree view with expand/collapse, single-node selection, and optional
-      cascading checkbox selection.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTree</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A hierarchical tree view with expand/collapse, single-node selection, and optional
+        cascading checkbox selection.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Tree View"
       description="Hierarchical tree with expand/collapse and node selection."
       :code="`<template>
-  <MTree :nodes=&quot;nodes&quot; :selected=&quot;selected&quot; default-expanded=&quot;all&quot; @update:selected=&quot;selected = $event&quot; />
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;p-2&quot;>
+      <MTree
+        :nodes=&quot;treeNodes&quot;
+        :selected=&quot;selectedNode&quot;
+        default-expanded=&quot;all&quot;
+        @update:selected=&quot;selectedNode = $event&quot;
+      />
+    </MCard>
+    <p v-if=&quot;selectedNode&quot; class=&quot;mt-2 text-body-medium text-on-surface-variant&quot;>
+      Selected: {{ selectedNode }}
+    </p>
+  </div>
 </template>`"
-      :script="`const selected = ref(null)
-const nodes = [
+      :script="`import { ref } from 'vue'
+import { MTree, MCard } from '@m3ui-vue/m3ui-vue'
+import type { TreeNode } from '@m3ui-vue/m3ui-vue'
+
+const treeNodes: TreeNode[] = [
   {
     id: 'src', label: 'src', icon: 'folder',
     children: [
-      { id: 'components', label: 'components', icon: 'folder',
+      {
+        id: 'components', label: 'components', icon: 'folder',
         children: [
           { id: 'button', label: 'MButton.vue', icon: 'code' },
           { id: 'card', label: 'MCard.vue', icon: 'code' },
+          { id: 'dialog', label: 'MDialog.vue', icon: 'code' },
+        ],
+      },
+      {
+        id: 'composables', label: 'composables', icon: 'folder',
+        children: [
+          { id: 'useTheme', label: 'useTheme.ts', icon: 'code' },
+          { id: 'useToast', label: 'useToast.ts', icon: 'code' },
         ],
       },
       { id: 'index', label: 'index.ts', icon: 'code' },
     ],
   },
-]`"
+  { id: 'package', label: 'package.json', icon: 'description' },
+  { id: 'readme', label: 'README.md', icon: 'description' },
+]
+
+const selectedNode = ref<string | number | null>(null)`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="p-2">
@@ -125,8 +156,52 @@ const nodes = [
       title="Checkable Tree"
       description="Tree with checkboxes and cascading selection."
       :code="`<template>
-  <MTree :nodes=&quot;nodes&quot; :checkable=&quot;true&quot; :checked=&quot;checked&quot; default-expanded=&quot;all&quot; @update:checked=&quot;checked = $event&quot; />
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;p-2&quot;>
+      <MTree
+        :nodes=&quot;treeNodes&quot;
+        :checkable=&quot;true&quot;
+        :checked=&quot;checkedNodes&quot;
+        default-expanded=&quot;all&quot;
+        @update:checked=&quot;checkedNodes = $event&quot;
+      />
+    </MCard>
+    <p v-if=&quot;checkedNodes.length&quot; class=&quot;mt-2 text-body-medium text-on-surface-variant&quot;>
+      Checked: {{ checkedNodes.join(', ') }}
+    </p>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MTree, MCard } from '@m3ui-vue/m3ui-vue'
+import type { TreeNode } from '@m3ui-vue/m3ui-vue'
+
+const treeNodes: TreeNode[] = [
+  {
+    id: 'src', label: 'src', icon: 'folder',
+    children: [
+      {
+        id: 'components', label: 'components', icon: 'folder',
+        children: [
+          { id: 'button', label: 'MButton.vue', icon: 'code' },
+          { id: 'card', label: 'MCard.vue', icon: 'code' },
+          { id: 'dialog', label: 'MDialog.vue', icon: 'code' },
+        ],
+      },
+      {
+        id: 'composables', label: 'composables', icon: 'folder',
+        children: [
+          { id: 'useTheme', label: 'useTheme.ts', icon: 'code' },
+          { id: 'useToast', label: 'useToast.ts', icon: 'code' },
+        ],
+      },
+      { id: 'index', label: 'index.ts', icon: 'code' },
+    ],
+  },
+  { id: 'package', label: 'package.json', icon: 'description' },
+  { id: 'readme', label: 'README.md', icon: 'description' },
+]
+
+const checkedNodes = ref<(string | number)[]>([])`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="p-2">
@@ -147,14 +222,43 @@ const nodes = [
     <ComponentDemo
       title="Custom Label & Trailing Slots"
       description="The #label and #trailing scoped slots let you replace a node's text or append content (a count, a button) per row."
-      :code="`<MTree :nodes=&quot;nodes&quot; default-expanded=&quot;all&quot;>
-  <template #label=&quot;{ node }&quot;>
-    <span class=&quot;font-mono&quot;>{{ node.label }}</span>
-  </template>
-  <template #trailing=&quot;{ node }&quot;>
-    <MIcon v-if=&quot;!node.children&quot; name=&quot;more_vert&quot; :size=&quot;16&quot; />
-  </template>
-</MTree>`"
+      :code="`<div class=&quot;w-full max-w-sm&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;p-2&quot;>
+    <MTree :nodes=&quot;treeNodes&quot; default-expanded=&quot;all&quot;>
+      <template #label=&quot;{ node }&quot;>
+        <span class=&quot;font-mono&quot;>{{ node.label }}</span>
+      </template>
+    </MTree>
+  </MCard>
+</div>`"
+      :script="`import { MTree, MCard } from '@m3ui-vue/m3ui-vue'
+import type { TreeNode } from '@m3ui-vue/m3ui-vue'
+
+const treeNodes: TreeNode[] = [
+  {
+    id: 'src', label: 'src', icon: 'folder',
+    children: [
+      {
+        id: 'components', label: 'components', icon: 'folder',
+        children: [
+          { id: 'button', label: 'MButton.vue', icon: 'code' },
+          { id: 'card', label: 'MCard.vue', icon: 'code' },
+          { id: 'dialog', label: 'MDialog.vue', icon: 'code' },
+        ],
+      },
+      {
+        id: 'composables', label: 'composables', icon: 'folder',
+        children: [
+          { id: 'useTheme', label: 'useTheme.ts', icon: 'code' },
+          { id: 'useToast', label: 'useToast.ts', icon: 'code' },
+        ],
+      },
+      { id: 'index', label: 'index.ts', icon: 'code' },
+    ],
+  },
+  { id: 'package', label: 'package.json', icon: 'description' },
+  { id: 'readme', label: 'README.md', icon: 'description' },
+]`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="p-2">

@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<{ start: Date | null; end: Date | null }>({ start: null, end: null })
 const dateRange = ref<DateRange>({ start: null, end: null })
@@ -23,7 +24,7 @@ const dateRangeProps: PropDef[] = [
   { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's 'Select range'" },
   { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What the dialog (mode=\"modal\") opens on: the month grid, or the two dates typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
   { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the dialog's header toggle between picking and typing (mode=\"modal\", Compose's showModeToggle)" },
-  { name: 'fullscreen', type: 'boolean', default: 'true', description: "The dialog (mode=\"modal\") fills the screen, as Compose's DateRangePickerSample (fillMaxSize) and M3's full-screen range picker; false: a centered 360px dialog at most 568dp tall" },
+  { name: 'fullscreen', type: "boolean | 'auto'", default: "'auto'", description: "The dialog (mode=\"modal\"). 'auto': full screen on phones, a dialog on wider windows (full screen while the window's shorter side is at most 480px, MDC-Android MaterialDatePicker's rule for range pickers), switching live on resize without losing the selection. true always fills the screen, as Compose's DateRangePickerSample (fillMaxSize); false always opens a centered 360px dialog at most 568dp tall" },
   { name: 'confirmText', type: 'string', description: "The dialog's confirm button text (mode=\"modal\") — defaults to the current locale's 'Save'" },
   { name: 'placeholder', type: 'string', description: "Placeholder shown when no range is selected — falls back to label, then the current locale's string" },
   { name: 'min', type: 'string', description: 'Minimum date (YYYY-MM-DD)' },
@@ -72,17 +73,26 @@ const dateRangeTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDateRangePicker</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An inline, dropdown-anchored calendar for selecting a start and end date, with range highlighting.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDateRangePicker</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An inline, dropdown-anchored calendar for selecting a start and end date, with range highlighting.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Date Range"
       description="Select a start and end date. Tap the month title to jump to another year."
-      :code="`<template>
+      :code="`<div class=&quot;w-full max-w-sm&quot;>
   <MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; />
-</template>`"
+</div>
+<p v-if=&quot;range.start&quot; class=&quot;mt-2 text-body-medium text-on-surface-variant&quot;>
+  {{ range.start }} — {{ range.end ?? '...' }}
+</p>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="w-full max-w-sm">
         <MDateRangePicker v-model="dateRange" label="Period" />
@@ -95,9 +105,16 @@ const dateRangeTypes: TypeDef[] = [
     <ComponentDemo
       title="Variants & Label Position"
       description="variant=&quot;filled&quot; gives the field Compose's filled TextField box (its label inside); label-position=&quot;above&quot; puts the label above the box, and label-alignment aligns it (Compose's TextFieldLabelPosition). With tonal, filled is the tonal filled box."
-      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; variant=&quot;filled&quot; />
-<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; variant=&quot;filled&quot; tonal />
-<MDateRangePicker v-model=&quot;range&quot; label=&quot;Period&quot; label-position=&quot;above&quot; />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDateRangePicker v-model="dateRange" label="Filled" variant="filled" />
@@ -110,7 +127,13 @@ const dateRangeTypes: TypeDef[] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the trigger M3 Expressive's look, as MTextField's outlined one (Compose's roundedShape and tonalColors()): 12dp corners, a soft outline-variant border and its label inside the box."
-      :code="`<MDateRangePicker v-model=&quot;value&quot; label=&quot;Label&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MDateRangePicker v-model=&quot;tonalSel&quot; label=&quot;Label&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<{ start: Date | null; end: Date | null }>({ start: null, end: null })`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDateRangePicker v-model="tonalSel" label="Label" tonal />
@@ -119,8 +142,14 @@ const dateRangeTypes: TypeDef[] = [
 
     <ComponentDemo
       title="Modal mode"
-      description="With mode=&quot;modal&quot; the field opens Compose's DateRangePicker full screen (Compose's DateRangePicker) instead of the panel under it: a row with a close button and Save over the header (titled by the label, or dialog-title), the weekdays fixed on top and the months scrolling under them, one after another. The value only changes on Save. Handy on small screens."
-      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; />`"
+      description="With mode=&quot;modal&quot; the field opens Compose's DateRangePicker instead of the panel under it, full screen on phones and a dialog on wider windows (resize the window while it's open to see it switch): a row with a close button and Save over the header (titled by the label, or dialog-title), the weekdays fixed on top and the months scrolling under them, one after another. The value only changes on Save. Handy on small screens."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="w-full sm:w-80">
         <MDateRangePicker v-model="dateRange" label="Trip" mode="modal" />
@@ -130,7 +159,13 @@ const dateRangeTypes: TypeDef[] = [
     <ComponentDemo
       title="Typing the range"
       description="display-mode=&quot;input&quot; opens the dialog on Compose's DateRangeInput: a start and an end field in the locale's order. An end before the start (or a start after the end) shows &quot;Invalid date range input&quot; and isn't taken. The header's toggle switches back to the calendar (v-model:display-mode keeps that choice); show-mode-toggle=&quot;false&quot; hides it."
-      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; display-mode=&quot;input&quot; />`"
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;modal&quot; display-mode=&quot;input&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="w-full sm:w-80">
         <MDateRangePicker v-model="typedRange" label="Trip" mode="modal" display-mode="input" />
@@ -138,9 +173,15 @@ const dateRangeTypes: TypeDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
-      title="Centered dialog"
-      description=":fullscreen=&quot;false&quot; opens the same picker in a centered 360px dialog, at most 568dp tall (DatePickerModalTokens.ContainerHeight) plus its close / Save row, the months scrolling inside it."
-      :code="`<MDateRangePicker v-model=&quot;range&quot; label=&quot;Stay&quot; mode=&quot;modal&quot; :fullscreen=&quot;false&quot; />`"
+      title="Always a dialog, or always full screen"
+      description=":fullscreen=&quot;false&quot; always opens the picker in a centered 360px dialog, at most 568dp tall (DatePickerModalTokens.ContainerHeight) plus its close / Save row, the months scrolling inside it, even on a phone; :fullscreen=&quot;true&quot; always fills the screen. The default, 'auto', picks by the window's size."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Stay&quot; mode=&quot;modal&quot; :fullscreen=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker, type DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="w-full sm:w-80">
         <MDateRangePicker v-model="fullRange" label="Stay" mode="modal" :fullscreen="false" />

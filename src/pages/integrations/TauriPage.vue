@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { MCard, MIcon } from '@m3ui-vue/m3ui-vue'
-import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
-
-const code = 'rounded bg-surface-container-high px-1.5 py-0.5 text-primary'
+import PageHeader from '@/components/PageHeader.vue'
+import GuideStep from '@/components/guide/GuideStep.vue'
+import GuideSection from '@/components/guide/GuideSection.vue'
+import GuideCode from '@/components/guide/GuideCode.vue'
+import GuideCommand from '@/components/guide/GuideCommand.vue'
+import GuideCallout from '@/components/guide/GuideCallout.vue'
+import GuideBento from '@/components/guide/GuideBento.vue'
+import GuideTile from '@/components/guide/GuideTile.vue'
+import RequirementsBand from '@/components/guide/integrations/RequirementsBand.vue'
+import { tileLooks } from '@/components/guide/integrations/tileLooks'
 
 const installCode = `pnpm add @m3ui-vue/tauri @m3ui-vue/m3ui-vue @tauri-apps/api
 cd src-tauri && cargo add tauri-plugin-m3ui   # optional, see below`
@@ -120,89 +126,117 @@ const support: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">Tauri: setup</h1>
-    <p class="mb-6 text-body-large text-on-surface-variant">
-      Make a desktop app with M3UI Vue and Tauri 2 that looks at home on each system: an M3 title bar with your icon,
-      menus and the window's buttons (laid out like the desktop's), or the system's own title bar and native menus,
-      plus the theme in the native frame, taskbar progress and badges. Everything runs in your Vue app through
-      <code :class="code">@tauri-apps/api</code>; a small optional Rust plugin covers what a page can't do.
-    </p>
-
-    <MCard class="mb-8 flex items-start gap-3 p-4">
-      <MIcon name="info" :size="22" class="mt-0.5 shrink-0 text-primary" />
-      <p class="text-body-medium text-on-surface">
-        Needs <strong>Tauri 2</strong> and <strong>@m3ui-vue/m3ui-vue 1.13.0</strong>. The package, the
-        <code :class="code">tauri-plugin-m3ui</code> crate and a playground app (<code :class="code">pnpm -C playground dev</code>)
-        live in <a href="https://github.com/m3ui-vue/m3ui-vue-tauri" class="text-primary underline">m3ui-vue/m3ui-vue-tauri</a>.
-        The examples use the folders of <code :class="code">create-tauri-app</code>'s Vue template.
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">Tauri: setup</h1>
+      <p class="mb-6 text-body-large text-on-surface-variant">
+        Make a desktop app with M3UI Vue and Tauri 2 that looks at home on each system: an M3 title bar with your icon,
+        menus and the window's buttons (laid out like the desktop's), or the system's own title bar and native menus,
+        plus the theme in the native frame, taskbar progress and badges. Everything runs in your Vue app through
+        <code>@tauri-apps/api</code>; a small optional Rust plugin covers what a page can't do.
       </p>
-    </MCard>
+    </PageHeader>
 
-    <h2 class="mb-4 text-headline-small font-medium">Install</h2>
-    <MCodeEditor :model-value="installCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-10" />
+    <div class="flex flex-col gap-16">
+      <RequirementsBand
+        :needs="[{ name: 'Tauri', version: '2' }, { name: '@m3ui-vue/m3ui-vue', version: '1.13.0' }]"
+        :repo="{ label: 'm3ui-vue/m3ui-vue-tauri', href: 'https://github.com/m3ui-vue/m3ui-vue-tauri' }"
+      >
+        <p class="sr-only">Needs <strong>Tauri 2</strong> and <strong>@m3ui-vue/m3ui-vue 1.13.0</strong>.</p>
+        <p>
+          The package, the <code>tauri-plugin-m3ui</code> crate and a playground app (<code>pnpm -C playground dev</code>)
+          live in <a href="https://github.com/m3ui-vue/m3ui-vue-tauri">m3ui-vue/m3ui-vue-tauri</a>. The examples use the
+          folders of <code>create-tauri-app</code>'s Vue template.
+        </p>
+      </RequirementsBand>
 
-    <h2 class="mb-4 text-headline-small font-medium">1. The plugin (optional, for Linux)</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      A page can't read which window buttons the desktop shows, nor turn the system title bar back on in a running
-      window under Wayland, nor take a native menu away: the plugin does those three. Without it the custom buttons are
-      always minimize, maximize and close at the end. It does nothing on Windows and macOS.
-    </p>
-    <MCodeEditor :model-value="pluginCode" language="rust" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-10" />
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Install" shape="Cookie9Sided" tone="primary" />
+        <GuideCommand :code="installCode" />
+      </section>
 
-    <h2 class="mb-4 text-headline-small font-medium">2. The window</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Open the window the way the bar will set it, so the system title bar doesn't flash first. MTitleBar's
-      <code :class="code">controls</code> defaults to <code :class="code">'auto'</code>: custom on Windows and Linux,
-      native on macOS. A platform file holds macOS's part.
-    </p>
-    <p class="mb-1 text-body-small text-on-surface-variant"><code :class="code">src-tauri/tauri.conf.json</code>: Windows and Linux, a window without decorations (custom controls)</p>
-    <MCodeEditor :model-value="confCode" language="json" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-3" />
-    <p class="mb-1 text-body-small text-on-surface-variant"><code :class="code">src-tauri/tauri.macos.conf.json</code>: merged over the other on macOS (native controls)</p>
-    <MCodeEditor :model-value="macCode" language="json" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-4" />
-    <PropsTable :props="modes" class="mb-4" />
-    <p class="mb-10 text-body-medium text-on-surface-variant">
-      <strong>Windows:</strong> a window without decorations has no Windows 11 snap layouts on the maximize button
-      (Tauri can't draw the system's buttons over the page, as Electron can). Use native controls there if you need them.
-    </p>
+      <div class="flex flex-col gap-4">
+        <GuideStep :n="1" title="The plugin (optional, for Linux)">
+          <p>
+            A page can't read which window buttons the desktop shows, nor turn the system title bar back on in a running
+            window under Wayland, nor take a native menu away: the plugin does those three. Without it the custom
+            buttons are always minimize, maximize and close at the end. It does nothing on Windows and macOS.
+          </p>
+          <GuideCode :code="pluginCode" language="rust" label="src-tauri/src/lib.rs" icon="settings" note="or main.rs" />
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">3. Permissions</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Tauri 2 lets the page call only what the window's capabilities allow. A call without its permission is logged in
-      the console and does nothing.
-    </p>
-    <p class="mb-1 text-body-small text-on-surface-variant"><code :class="code">src-tauri/capabilities/default.json</code></p>
-    <MCodeEditor :model-value="capabilitiesCode" language="json" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" class="mb-3" />
-    <PropsTable :props="permissions" class="mb-10" />
+        <GuideStep :n="2" title="The window">
+          <p>
+            Open the window the way the bar will set it, so the system title bar doesn't flash first. MTitleBar's
+            <code>controls</code> defaults to <code>'auto'</code>: custom on Windows and Linux, native on macOS. A
+            platform file holds macOS's part.
+          </p>
+          <p>Windows and Linux: a window without decorations (custom controls).</p>
+          <GuideCode :code="confCode" language="json" label="src-tauri/tauri.conf.json" icon="desktop_windows" note="Windows, Linux" />
+          <p>Merged over the other on macOS (native controls).</p>
+          <GuideCode :code="macCode" language="json" label="src-tauri/tauri.macos.conf.json" icon="laptop_mac" note="macOS" />
+          <PropsTable :props="modes" />
+          <GuideCallout tone="warning" icon="grid_view" title="Windows">
+            <p>
+              A window without decorations has no Windows 11 snap layouts on the maximize button (Tauri can't draw the
+              system's buttons over the page, as Electron can). Use native controls there if you need them.
+            </p>
+          </GuideCallout>
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">4. Your Vue app</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Set the library up as in <RouterLink to="/getting-started/setup" class="text-primary underline">Setup</RouterLink>,
-      plus the package's stylesheet:
-    </p>
-    <MCodeEditor :model-value="rendererCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-3" />
-    <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="100px" class="mb-3" />
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Then put <RouterLink to="/integrations/tauri/mtitlebar" class="text-primary underline">MTitleBar</RouterLink> at the top of your app:
-    </p>
-    <MCodeEditor :model-value="appCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-10" />
+        <GuideStep :n="3" title="Permissions">
+          <p>
+            Tauri 2 lets the page call only what the window's capabilities allow. A call without its permission is
+            logged in the console and does nothing.
+          </p>
+          <GuideCode :code="capabilitiesCode" language="json" label="src-tauri/capabilities/default.json" icon="verified_user" />
+          <PropsTable :props="permissions" />
+        </GuideStep>
 
-    <h2 class="mb-4 text-headline-small font-medium">Remembered size, links in the browser</h2>
-    <p class="mb-3 text-body-medium text-on-surface-variant">
-      Tauri's official plugins already do these, so the package doesn't:
-      <a href="https://v2.tauri.app/plugin/window-state/" class="text-primary underline">window-state</a> and
-      <a href="https://v2.tauri.app/plugin/opener/" class="text-primary underline">opener</a>.
-    </p>
-    <MCodeEditor :model-value="pluginsCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
+        <GuideStep :n="4" title="Your Vue app" last>
+          <p>
+            Set the library up as in <RouterLink to="/getting-started/setup">Setup</RouterLink>, plus the package's
+            stylesheet:
+          </p>
+          <GuideCode :code="rendererCode" language="typescript" label="src/main.ts" icon="web" />
+          <GuideCode :code="cssCode" language="css" label="main.css" icon="palette" />
+          <p>Then put <RouterLink to="/integrations/tauri/mtitlebar">MTitleBar</RouterLink> at the top of your app:</p>
+          <GuideCode :code="appCode" language="vue" label="App.vue" icon="web_asset" />
+        </GuideStep>
+      </div>
 
-    <h2 class="mb-4 text-headline-small font-medium">What's in it</h2>
-    <div class="mb-10 grid gap-3 sm:grid-cols-2">
-      <RouterLink v-for="p in pieces" :key="p.to" :to="p.to" class="flex flex-col gap-1 rounded-xl border border-outline-variant p-4 transition-colors hover:bg-surface-container">
-        <span class="flex items-center gap-2 text-title-medium"><MIcon :name="p.icon" :size="20" class="text-primary" />{{ p.name }}</span>
-        <span class="text-body-medium text-on-surface-variant">{{ p.description }}</span>
-      </RouterLink>
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Remembered size, links in the browser" shape="Clover8Leaf" tone="tertiary">
+          <p>
+            Tauri's official plugins already do these, so the package doesn't:
+            <a href="https://v2.tauri.app/plugin/window-state/">window-state</a> and
+            <a href="https://v2.tauri.app/plugin/opener/">opener</a>.
+          </p>
+        </GuideSection>
+        <GuideCommand :code="pluginsCode" />
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <GuideSection title="What's in it" shape="Gem" tone="secondary" />
+        <GuideBento :cols="3">
+          <GuideTile
+            v-for="(p, i) in pieces"
+            :key="p.to"
+            :title="p.name"
+            :icon="p.icon"
+            :to="p.to"
+            :tone="tileLooks[i % 3]!.tone"
+            :shape="tileLooks[i % 3]!.shape"
+            size="lg"
+          >
+            <p>{{ p.description }}</p>
+          </GuideTile>
+        </GuideBento>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <GuideSection title="Platform support" shape="Cookie4Sided" tone="tertiary" />
+        <PropsTable :props="support" />
+      </section>
     </div>
-
-    <h2 class="mb-4 text-headline-small font-medium">Platform support</h2>
-    <PropsTable :props="support" class="mb-4" />
   </div>
 </template>

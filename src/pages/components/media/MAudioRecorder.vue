@@ -8,6 +8,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const note = ref<AudioRecording | null>(null)
 const sent = ref<AudioRecording[]>([])
@@ -29,25 +30,32 @@ const recEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MAudioRecorder</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Records a voice note: a live waveform and timer while recording (pause, resume, stop, discard), then the recording
-      to play back over its own waveform and send or discard. Out comes a Blob with its duration and waveform peaks.
-      The microphone is only on while recording. Needs https (or localhost): try it on a phone too.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MAudioRecorder</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Records a voice note: a live waveform and timer while recording (pause, resume, stop, discard), then the recording
+        to play back over its own waveform and send or discard. Out comes a Blob with its duration and waveform peaks.
+        The microphone is only on while recording. Needs https (or localhost): try it on a phone too.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Voice notes, as in a chat"
       description="Record, listen over its waveform, then send: sent notes are listed above, played from their blob URL. Limited to a minute."
-      :code="`<MAudioRecorder v-model=&quot;note&quot; :max-duration=&quot;60&quot; @record=&quot;send&quot; />`"
-      :script="`import { MAudioRecorder } from '@m3ui-vue/m3ui-vue'
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;flex w-full max-w-md flex-col gap-3 p-4&quot;>
+  <div v-for=&quot;(n, i) in sent&quot; :key=&quot;i&quot; class=&quot;flex items-center gap-2 self-end rounded-2xl rounded-ee-sm bg-primary-container px-3 py-2 text-on-primary-container&quot;>
+    <audio :src=&quot;n.url&quot; controls class=&quot;h-8 w-48&quot; />
+    <span class=&quot;font-mono text-label-small&quot;>{{ fmt(n.duration) }}</span>
+  </div>
+  <MAudioRecorder v-model=&quot;note&quot; :max-duration=&quot;60&quot; @record=&quot;(r: AudioRecording) => { sent.push(r); note = null }&quot; />
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MAudioRecorder, MCard } from '@m3ui-vue/m3ui-vue'
+import type { AudioRecording } from '@m3ui-vue/m3ui-vue'
 
-async function send({ blob, duration, peaks }) {
-  const body = new FormData()
-  body.append('audio', blob)
-  body.append('peaks', JSON.stringify(peaks))
-  await fetch('/api/messages/voice', { method: 'POST', body })
-}`"
+const note = ref<AudioRecording | null>(null)
+const sent = ref<AudioRecording[]>([])
+const fmt = (s: number) => \`\${Math.floor(s / 60)}:\${String(Math.floor(s % 60)).padStart(2, '0')}\``"
     >
       <MCard variant="outlined" class="flex w-full max-w-md flex-col gap-3 p-4">
         <div v-for="(n, i) in sent" :key="i" class="flex items-center gap-2 self-end rounded-2xl rounded-ee-sm bg-primary-container px-3 py-2 text-on-primary-container">

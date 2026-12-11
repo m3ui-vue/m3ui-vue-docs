@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const fruit: SlotSymbol[] = [
   { id: 'cherry', text: '🍒', label: 'Cherry', weight: 5 },
@@ -35,42 +36,6 @@ const icons: SlotSymbol[] = [
   { id: 'leaf', icon: 'eco', color: 'success' },
 ]
 const iconSlots = ref<InstanceType<typeof MSlotMachine>>()
-
-const basicCode = `<script setup lang="ts">
-const fruit: SlotSymbol[] = [
-  { id: 'cherry', text: '🍒', label: 'Cherry', weight: 5 },
-  { id: 'lemon', text: '🍋', label: 'Lemon', weight: 5 },
-  // …
-  { id: 'seven', text: '7️⃣', label: 'Seven', weight: 1 },
-]
-const lit = ref<number[]>([])
-
-// Whether it's a win is up to you: light the matching reels
-function judge(ids: string[]) {
-  const n = ids[0] === ids[1] ? (ids[1] === ids[2] ? 3 : 2) : 0
-  lit.value = Array.from({ length: n }, (_, i) => i)
-}
-<\/script>
-
-<template>
-  <MSlotMachine :symbols="fruit" :highlight="lit" @spin-start="lit = []" @end="judge" />
-</template>`
-
-const iconCode = `<MSlotMachine
-  ref="slots"
-  :symbols="[
-    { id: 'star', icon: 'star', color: 'tertiary' },
-    { id: 'heart', icon: 'favorite', color: 'error' },
-    { id: 'bolt', icon: 'bolt', color: 'primary' },
-    { id: 'leaf', icon: 'eco', color: 'success' },
-  ]"
-  :reels="4"
-  :rows="1"
-  :symbol-size="56"
-  :spin-button="false"
-  :stagger="200"
-/>
-<MButton @click="slots.spin(['bolt', 'bolt', 'bolt', 'bolt'])">Four bolts</MButton>`
 
 const props: PropDef[] = [
   { name: 'symbols', type: 'SlotSymbol[]', description: 'What the reels carry' },
@@ -108,22 +73,62 @@ const types: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSlotMachine</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      Reels that spin and stop one after another, each overshooting a little as it lands. <code>spin(ids)</code> stops
-      them on the symbols you pass (on the middle row); <code>spin()</code> picks each by <code>weight</code>. The
-      machine doesn't judge wins: decide from the <code>end</code> event and pass the winning reels to
-      <code>highlight</code>. Symbols are emoji, icons, images or anything through <code>#symbol</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSlotMachine</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        Reels that spin and stop one after another, each overshooting a little as it lands. <code>spin(ids)</code> stops
+        them on the symbols you pass (on the middle row); <code>spin()</code> picks each by <code>weight</code>. The
+        machine doesn't judge wins: decide from the <code>end</code> event and pass the winning reels to
+        <code>highlight</code>. Symbols are emoji, icons, images or anything through <code>#symbol</code>.
+      </p>
+    </PageHeader>
 
-    <ComponentDemo title="Fruit Machine" description="Rarer symbols have lower weights. Two or three of a kind light up." :code="basicCode">
+    <ComponentDemo title="Fruit Machine" description="Rarer symbols have lower weights. Two or three of a kind light up." :code="`<div class=&quot;flex w-full flex-col items-center gap-3&quot;>
+  <MSlotMachine :symbols=&quot;fruit&quot; :highlight=&quot;lit&quot; @spin-start=&quot;lit = []; message = ''&quot; @end=&quot;judge&quot; />
+  <span class=&quot;h-6 text-title-medium font-medium text-tertiary&quot;>{{ message }}</span>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSlotMachine } from '@m3ui-vue/m3ui-vue'
+
+const fruit: SlotSymbol[] = [
+  { id: 'cherry', text: '🍒', label: 'Cherry', weight: 5 },
+  { id: 'lemon', text: '🍋', label: 'Lemon', weight: 5 },
+  { id: 'grapes', text: '🍇', label: 'Grapes', weight: 4 },
+  { id: 'bell', text: '🔔', label: 'Bell', weight: 3 },
+  { id: 'diamond', text: '💎', label: 'Diamond', weight: 2 },
+  { id: 'seven', text: '7️⃣', label: 'Seven', weight: 1 },
+]
+const lit = ref<number[]>([])
+const message = ref('')
+function judge(ids: string[]) {
+  // Two or three of a kind from the left
+  const n = ids[0] === ids[1] ? (ids[1] === ids[2] ? 3 : 2) : 0
+  lit.value = Array.from({ length: n }, (_, i) => i)
+  message.value = n === 3 ? 'Jackpot!' : n === 2 ? 'Two of a kind' : ''
+}`">
       <div class="flex w-full flex-col items-center gap-3">
         <MSlotMachine :symbols="fruit" :highlight="lit" @spin-start="lit = []; message = ''" @end="judge" />
         <span class="h-6 text-title-medium font-medium text-tertiary">{{ message }}</span>
       </div>
     </ComponentDemo>
 
-    <ComponentDemo title="Icons, One Row, Your Button" description="Four reels of one row, Material Symbols in role colors, spun to a fixed result." :code="iconCode">
+    <ComponentDemo title="Icons, One Row, Your Button" description="Four reels of one row, Material Symbols in role colors, spun to a fixed result." :code="`<div class=&quot;flex w-full flex-col items-center gap-4&quot;>
+  <MSlotMachine ref=&quot;iconSlots&quot; :symbols=&quot;icons&quot; :reels=&quot;4&quot; :rows=&quot;1&quot; :symbol-size=&quot;56&quot; :spin-button=&quot;false&quot; :stagger=&quot;200&quot; :highlight=&quot;true&quot; />
+  <div class=&quot;flex gap-2&quot;>
+    <MButton @click=&quot;iconSlots?.spin()&quot;>Random</MButton>
+    <MButton variant=&quot;tonal&quot; @click=&quot;iconSlots?.spin(['bolt', 'bolt', 'bolt', 'bolt'])&quot;>Four bolts</MButton>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSlotMachine, MButton } from '@m3ui-vue/m3ui-vue'
+
+const icons: SlotSymbol[] = [
+  { id: 'star', icon: 'star', color: 'tertiary' },
+  { id: 'heart', icon: 'favorite', color: 'error' },
+  { id: 'bolt', icon: 'bolt', color: 'primary' },
+  { id: 'leaf', icon: 'eco', color: 'success' },
+]
+const iconSlots = ref<InstanceType<typeof MSlotMachine>>()`">
       <div class="flex w-full flex-col items-center gap-4">
         <MSlotMachine ref="iconSlots" :symbols="icons" :reels="4" :rows="1" :symbol-size="56" :spin-button="false" :stagger="200" :highlight="true" />
         <div class="flex gap-2">

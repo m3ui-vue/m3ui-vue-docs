@@ -8,6 +8,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const nodes = ref<FlowNode[]>([
   { id: 'a', type: 'card', position: { x: 0, y: 0 }, data: { label: 'Outlined', subtitle: 'variant="outlined"', icon: 'crop_square', variant: 'outlined', color: 'primary' } },
@@ -39,31 +40,50 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MFlowNode</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      MFlow's default node, and a starting point for your own: an M3 card with an icon, a label and a subtitle, plus a
-      handle on each side edges run through (where they arrive and where they leave). It gets a primary outline when
-      selected and lifts while dragged. Use it inside a <code>#node-&lt;type&gt;</code> slot to keep the look and the
-      handles and add your own content. From <code>/flow</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MFlowNode</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        MFlow's default node, and a starting point for your own: an M3 card with an icon, a label and a subtitle, plus a
+        handle on each side edges run through (where they arrive and where they leave). It gets a primary outline when
+        selected and lifts while dragged. Use it inside a <code>#node-&lt;type&gt;</code> slot to keep the look and the
+        handles and add your own content. From <code>/flow</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants and Content"
       description="The three card variants, icon colors, and a node of your own with a chip in the trailing slot and a button in the body."
       flush
-      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view>
-  <template #node-card=&quot;{ data }&quot;>
-    <MFlowNode v-bind=&quot;data&quot; />
-  </template>
-  <template #node-status=&quot;{ data }&quot;>
-    <MFlowNode :label=&quot;data.label&quot; :subtitle=&quot;data.subtitle&quot; :icon=&quot;data.icon&quot; variant=&quot;filled&quot; handles=&quot;target&quot;>
-      <template #trailing><MChip>{{ data.status }}</MChip></template>
-      <div class=&quot;flex justify-end&quot;>
-        <MIconButton icon=&quot;stop_circle&quot; label=&quot;Stop&quot; size=&quot;xs&quot; />
-      </div>
-    </MFlowNode>
-  </template>
-</MFlow>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view class=&quot;h-[360px] rounded-xl border border-outline-variant&quot;>
+    <template #node-card=&quot;{ data }&quot;>
+      <MFlowNode v-bind=&quot;data&quot; />
+    </template>
+    <template #node-status=&quot;{ data }&quot;>
+      <MFlowNode :label=&quot;data.label&quot; :subtitle=&quot;data.subtitle&quot; :icon=&quot;data.icon&quot; variant=&quot;filled&quot; handles=&quot;target&quot;>
+        <template #trailing><MChip>{{ data.status }}</MChip></template>
+        <div class=&quot;flex justify-end&quot;>
+          <MIconButton icon=&quot;stop_circle&quot; label=&quot;Stop&quot; size=&quot;xs&quot; />
+        </div>
+      </MFlowNode>
+    </template>
+  </MFlow>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MChip, MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MFlow, MFlowNode, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
+
+const nodes = ref<FlowNode[]>([
+  { id: 'a', type: 'card', position: { x: 0, y: 0 }, data: { label: 'Outlined', subtitle: 'variant=&quot;outlined&quot;', icon: 'crop_square', variant: 'outlined', color: 'primary' } },
+  { id: 'b', type: 'card', position: { x: 280, y: 0 }, data: { label: 'Filled', subtitle: 'variant=&quot;filled&quot;', icon: 'square', variant: 'filled', color: 'secondary' } },
+  { id: 'c', type: 'card', position: { x: 560, y: 0 }, data: { label: 'Elevated', subtitle: 'variant=&quot;elevated&quot;', icon: 'layers', variant: 'elevated', color: 'tertiary' } },
+  { id: 'd', type: 'status', position: { x: 280, y: 140 }, data: { label: 'Deploy', subtitle: 'main → production', icon: 'rocket_launch', status: 'Running' } },
+])
+const edges = ref<FlowEdge[]>([
+  { id: 'e1', source: 'a', target: 'b' },
+  { id: 'e2', source: 'b', target: 'c' },
+  { id: 'e3', source: 'b', target: 'd', type: 'smoothstep' },
+])`"
     >
       <div class="p-4 sm:p-6">
         <MFlow v-model:nodes="nodes" v-model:edges="edges" fit-view class="h-[360px] rounded-xl border border-outline-variant">

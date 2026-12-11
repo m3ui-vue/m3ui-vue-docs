@@ -8,6 +8,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const items = ref<DrawItem[]>([])
 const canvas = ref<InstanceType<typeof MDrawCanvas>>()
@@ -27,29 +28,35 @@ const slots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDrawToolbar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A floating toolbar for an MDrawCanvas: select and pan, pens, erasers, shapes (with a fill toggle), text, colors
-      (swatches and a color picker for any other),
-      sizes, undo and redo, and delete while something is selected. Put it in the canvas' default slot; it sits at the
-      bottom center (style its root to move it). From <code>/draw</code>.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDrawToolbar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A floating toolbar for an MDrawCanvas: select and pan, pens, erasers, shapes (with a fill toggle), text, colors
+        (swatches and a color picker for any other),
+        sizes, undo and redo, and delete while something is selected. Put it in the canvas' default slot; it sits at the
+        bottom center (style its root to move it). From <code>/draw</code>.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Your Own Tools and Colors"
       description="Fewer tools, a palette of your own, and a Fit button in the end slot calling the canvas' fitView()."
       flush
-      :code="`<MDrawCanvas ref=&quot;canvas&quot; v-model=&quot;items&quot; background=&quot;grid&quot;>
-  <MDrawToolbar
-    :tools=&quot;['pen', 'highlighter', 'eraser', 'arrow', 'text']&quot;
-    :colors=&quot;['#263238', '#d81b60', '#00897b']&quot;
-    :sizes=&quot;[3, 6]&quot;
-  >
-    <template #end>
-      <MIconButton icon=&quot;fit_screen&quot; label=&quot;Fit&quot; @click=&quot;canvas.fitView()&quot; />
-    </template>
-  </MDrawToolbar>
-</MDrawCanvas>`"
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MDrawCanvas ref=&quot;canvas&quot; v-model=&quot;items&quot; background=&quot;grid&quot; class=&quot;h-[380px] rounded-xl&quot;>
+    <MDrawToolbar :tools=&quot;['pen', 'highlighter', 'eraser', 'arrow', 'text']&quot; :colors=&quot;['#263238', '#d81b60', '#00897b']&quot; :sizes=&quot;[3, 6]&quot;>
+      <template #end>
+        <MIconButton icon=&quot;fit_screen&quot; label=&quot;Fit&quot; @click=&quot;canvas?.fitView()&quot; />
+      </template>
+    </MDrawToolbar>
+  </MDrawCanvas>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MDrawCanvas, MDrawToolbar, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
+
+const items = ref<DrawItem[]>([])
+const canvas = ref<InstanceType<typeof MDrawCanvas>>()`"
     >
       <div class="p-4 sm:p-6">
         <MDrawCanvas ref="canvas" v-model="items" background="grid" class="h-[380px] rounded-xl">

@@ -6,6 +6,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const sectionProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'Section title text' },
@@ -25,10 +26,12 @@ const sectionSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSection</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A titled content section with optional subtitle, header actions, and divider.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSection</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A titled content section with optional subtitle, header actions, and divider.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Section"
@@ -38,6 +41,7 @@ const sectionSlots: SlotDef[] = [
     <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>Section content goes here</MCard>
   </MSection>
 </template>`"
+      :script="`import { MSection, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MSection title="Account Settings" subtitle="Manage your account preferences" :divider="true">
@@ -58,6 +62,7 @@ const sectionSlots: SlotDef[] = [
     <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>Notification preferences</MCard>
   </MSection>
 </template>`"
+      :script="`import { MSection, MCard, MButton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full">
         <MSection title="Notifications" subtitle="Configure how you receive alerts">

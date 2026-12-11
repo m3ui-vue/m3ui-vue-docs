@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const toggleProps: PropDef[] = [
   { name: 'checked', type: 'boolean', description: 'Whether the button is checked/selected — v-model' },
@@ -29,21 +30,25 @@ const elevated = ref(true)
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MToggleButton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      M3 Expressive's standalone toggle button — morphs its own shape between a pill and a squared
-      corner on check, and squishes further while pressed, all on a real spring. Distinct from
-      MSegmentedButton/MButtonGroup, which are groups of options — this is a single button.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MToggleButton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        M3 Expressive's standalone toggle button — morphs its own shape between a pill and a squared
+        corner on check, and squishes further while pressed, all on a real spring. Distinct from
+        MSegmentedButton/MButtonGroup, which are groups of options — this is a single button.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic Toggle"
       description="Click to feel the shape morph — pill when unchecked, squared when checked, momentarily tighter while pressed."
-      :code="`<template>
-  <MToggleButton v-model:checked=&quot;favorite&quot; icon=&quot;favorite&quot;>
-    {{ favorite ? 'Favorited' : 'Favorite' }}
-  </MToggleButton>
-</template>`"
+      :code="`<MToggleButton v-model:checked=&quot;favorite&quot; icon=&quot;favorite&quot;>
+  {{ favorite ? 'Favorited' : 'Favorite' }}
+</MToggleButton>`"
+      :script="`import { ref } from 'vue'
+import { MToggleButton } from '@m3ui-vue/m3ui-vue'
+
+const favorite = ref(false)`"
     >
       <MToggleButton v-model:checked="favorite" icon="favorite">
         {{ favorite ? 'Favorited' : 'Favorite' }}
@@ -53,12 +58,19 @@ const elevated = ref(true)
     <ComponentDemo
       title="Variants"
       description="filled, tonal, elevated, and outlined — outlined is the odd one out: checked fills solid with an inverted surface color instead of a primary/secondary tone."
-      :code="`<template>
-  <MToggleButton v-model:checked=&quot;bold&quot; variant=&quot;filled&quot; icon=&quot;format_bold&quot; />
-  <MToggleButton v-model:checked=&quot;italic&quot; variant=&quot;tonal&quot; icon=&quot;format_italic&quot; />
-  <MToggleButton v-model:checked=&quot;underline&quot; variant=&quot;outlined&quot; icon=&quot;format_underlined&quot; />
-  <MToggleButton v-model:checked=&quot;elevated&quot; variant=&quot;elevated&quot; icon=&quot;star&quot; />
-</template>`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-3&quot;>
+  <MToggleButton v-model:checked=&quot;bold&quot; variant=&quot;filled&quot; icon=&quot;format_bold&quot;>Bold</MToggleButton>
+  <MToggleButton v-model:checked=&quot;italic&quot; variant=&quot;tonal&quot; icon=&quot;format_italic&quot;>Italic</MToggleButton>
+  <MToggleButton v-model:checked=&quot;underline&quot; variant=&quot;outlined&quot; icon=&quot;format_underlined&quot;>Underline</MToggleButton>
+  <MToggleButton v-model:checked=&quot;elevated&quot; variant=&quot;elevated&quot; icon=&quot;star&quot;>Elevated</MToggleButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MToggleButton } from '@m3ui-vue/m3ui-vue'
+
+const bold = ref(true)
+const italic = ref(false)
+const underline = ref(false)
+const elevated = ref(true)`"
     >
       <div class="flex flex-wrap items-center gap-3">
         <MToggleButton v-model:checked="bold" variant="filled" icon="format_bold">Bold</MToggleButton>

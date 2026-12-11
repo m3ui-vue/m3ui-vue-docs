@@ -7,6 +7,7 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const signaturePad = ref<InstanceType<typeof MSignaturePad>>()
 const signatureLog = ref('')
@@ -39,23 +40,31 @@ const signaturePadEvents: EventDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSignaturePad</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A bordered canvas that captures pointer strokes for signature capture. There's no v-model, since a signature
-      isn't a simple value — read it out via events or the exposed methods.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSignaturePad</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A bordered canvas that captures pointer strokes for signature capture. There's no v-model, since a signature
+        isn't a simple value — read it out via events or the exposed methods.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Signature capture"
       description="clear(), undo(), isEmpty() and toDataURL() are exposed via a template ref — built for 2FA/verification and consent flows."
-      :code="`<MSignaturePad ref=&quot;pad&quot; @end=&quot;onSignatureEnd&quot; />
-<MButton @click=&quot;pad.clear()&quot;>Clear</MButton>
-<MButton @click=&quot;pad.undo()&quot;>Undo</MButton>`"
-      :script="`const pad = ref()
+      :code="`<div class=&quot;flex flex-col items-start gap-3&quot;>
+  <MSignaturePad ref=&quot;signaturePad&quot; @end=&quot;onSignatureEnd&quot; />
+  <div class=&quot;flex items-center gap-2&quot;>
+    <MButton variant=&quot;outlined&quot; size=&quot;sm&quot; icon=&quot;undo&quot; @click=&quot;signaturePad?.undo()&quot;>Undo</MButton>
+    <MButton variant=&quot;outlined&quot; size=&quot;sm&quot; icon=&quot;delete&quot; @click=&quot;signaturePad?.clear()&quot;>Clear</MButton>
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ signatureLog }}</span>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSignaturePad, MButton } from '@m3ui-vue/m3ui-vue'
 
-function onSignatureEnd(dataUrl: string) {
-  // Called after each stroke — dataUrl is a PNG data: URL
-}`"
+const signaturePad = ref<InstanceType<typeof MSignaturePad>>()
+const signatureLog = ref('')
+function onSignatureEnd() { signatureLog.value = '@end fired — signature captured' }`"
     >
       <div class="flex flex-col items-start gap-3">
         <MSignaturePad ref="signaturePad" @end="onSignatureEnd" />

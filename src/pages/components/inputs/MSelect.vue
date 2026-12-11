@@ -7,6 +7,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string | null>('apple')
 const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
@@ -86,24 +87,30 @@ const keys: [string, string][] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSelect</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A single-value dropdown select, docked or as a modal dialog on smaller screens.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSelect</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A single-value dropdown select, docked or as a modal dialog on smaller screens.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic"
       description="Single-value dropdown select."
-      :code="`<template>
-  <MSelect
-    v-model=&quot;value&quot;
-    :options=&quot;[
-      { label: 'Option A', value: 'a' },
-      { label: 'Option B', value: 'b' },
-    ]&quot;
-    label=&quot;Choose one&quot;
-  />
-</template>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;selectVal&quot; :options=&quot;selectOptions&quot; label=&quot;Filled&quot; leading-icon=&quot;list&quot; />
+  <MSelect v-model=&quot;selectVal&quot; :options=&quot;selectOptions&quot; label=&quot;Outlined&quot; variant=&quot;outlined&quot; leading-icon=&quot;list&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
+
+const selectVal = ref<unknown>(null)
+const selectOptions = [
+  { label: 'Option A', value: 'a' },
+  { label: 'Option B', value: 'b' },
+  { label: 'Option C', value: 'c' },
+  { label: 'Disabled', value: 'd', disabled: true },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="selectVal" :options="selectOptions" label="Filled" leading-icon="list" />
@@ -114,8 +121,15 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Tonal (Expressive)"
       description="tonal gives the field M3 Expressive's look, as MTextField's (Compose's roundedShape and tonalColors()): 12dp corners, a filled field on surface-container with no indicator line, an outlined one with a soft outline-variant border and its label inside the box."
-      :code="`<MSelect v-model=&quot;value&quot; label=&quot;Label&quot; tonal />
-<MSelect v-model=&quot;value&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; tonal />
+  <MSelect v-model=&quot;tonalSel&quot; :options=&quot;tonalOpts&quot; label=&quot;Label&quot; variant=&quot;outlined&quot; tonal />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
+
+const tonalSel = ref<string | null>('apple')
+const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MSelect v-model="tonalSel" :options="tonalOpts" label="Label" tonal />
@@ -126,8 +140,15 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Expressive Menu"
       description="By default the list opens in M3 Expressive's look, as in Compose's ExposedDropdownMenuSample: a 16dp box on surface-container-low whose options are shaped by their place, the selected one rounded all round on tertiary-container with a check. :expressive-menu=&quot;false&quot; keeps the baseline menu (4dp corners, flat rows)."
-      :code="`<MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Expressive (default)&quot; />
-<MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Baseline&quot; :expressive-menu=&quot;false&quot; />`"
+      :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Expressive (default)&quot; />
+  <MSelect v-model=&quot;fruit&quot; :options=&quot;options&quot; label=&quot;Baseline&quot; :expressive-menu=&quot;false&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
+
+const fruit = ref<string | null>('apple')
+const options = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MSelect v-model="tonalSel" :options="tonalOpts" label="Expressive (default)" />
@@ -138,16 +159,22 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Object Values"
       description="Values can be any type — objects, arrays, booleans, etc."
-      :code="`<MSelect
-  v-model=&quot;selected&quot;
-  :options=&quot;[
-    { label: 'United States', value: { code: 'US', region: 'Americas' } },
-    { label: 'Germany', value: { code: 'DE', region: 'Europe' } },
-    { label: 'Japan', value: { code: 'JP', region: 'Asia' } },
-  ]&quot;
-  label=&quot;Country&quot;
-  variant=&quot;outlined&quot;
-/>`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;selected&quot; :options=&quot;objectOptions&quot; label=&quot;Country&quot; variant=&quot;outlined&quot; leading-icon=&quot;public&quot; />
+  <div v-if=&quot;selected&quot; class=&quot;flex items-center text-body-medium text-on-surface-variant&quot;>
+    Selected: <code class=&quot;ms-2 rounded bg-surface-container-high px-2 py-1 text-primary&quot;>{{ JSON.stringify(selected) }}</code>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
+
+const selected = ref<unknown>(null)
+const objectOptions = [
+  { label: 'United States', value: { code: 'US', region: 'Americas' } },
+  { label: 'Germany', value: { code: 'DE', region: 'Europe' } },
+  { label: 'Japan', value: { code: 'JP', region: 'Asia' } },
+  { label: 'Brazil', value: { code: 'BR', region: 'Americas' } },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="objectSelectVal" :options="objectOptions" label="Country" variant="outlined" leading-icon="public" />
@@ -160,11 +187,21 @@ const keys: [string, string][] = [
     <ComponentDemo
       title="Clearable & Required"
       description="clearable adds a reset button; required adds an asterisk to the label."
-      :code="`<MSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Choice&quot; :clearable=&quot;true&quot; />
-<MSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Choice&quot; :required=&quot;true&quot; />`"
-      :script="`import { MSelect } from '@m3ui-vue/m3ui-vue'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;selectClearable&quot; :options=&quot;options&quot; label=&quot;Filled&quot; :clearable=&quot;true&quot; leading-icon=&quot;list&quot; />
+  <MSelect v-model=&quot;selectRequired&quot; :options=&quot;options&quot; label=&quot;Required&quot; :required=&quot;true&quot; variant=&quot;outlined&quot; leading-icon=&quot;list&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
 
-const val = ref('a')`"
+const options = [
+  { label: 'Option A', value: 'a' },
+  { label: 'Option B', value: 'b' },
+  { label: 'Option C', value: 'c' },
+  { label: 'Disabled', value: 'd', disabled: true },
+]
+const selectClearable = ref<unknown>('a')
+const selectRequired = ref<unknown>(null)`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="selectClearable" :options="selectOptions" label="Filled" :clearable="true" leading-icon="list" />
@@ -175,7 +212,20 @@ const val = ref('a')`"
     <ComponentDemo
       title="Modal mode"
       description="Opens the options in a dialog instead of a dropdown. Useful for mobile or long option lists."
-      :code='`<MSelect v-model="val" :options="options" label="Choice" mode="modal" />`'
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Filled&quot; mode=&quot;modal&quot; leading-icon=&quot;list&quot; />
+  <MSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Modal Outlined&quot; mode=&quot;modal&quot; variant=&quot;outlined&quot; leading-icon=&quot;list&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSelect } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<unknown>(null)
+const options = [
+  { label: 'Option A', value: 'a' },
+  { label: 'Option B', value: 'b' },
+  { label: 'Option C', value: 'c' },
+  { label: 'Disabled', value: 'd', disabled: true },
+]`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="selectVal" :options="selectOptions" label="Modal Filled" mode="modal" leading-icon="list" />

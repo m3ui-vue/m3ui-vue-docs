@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const skeletonProps: PropDef[] = [
   { name: 'variant', type: "'text' | 'circular' | 'rectangular' | 'rounded'", default: "'text'", description: 'Skeleton shape' },
@@ -17,21 +18,45 @@ const skeletonProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSkeleton</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A loading placeholder shape — text, circular, rectangular, or rounded — with pulse or wave animation.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSkeleton</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A loading placeholder shape — text, circular, rectangular, or rounded — with pulse or wave animation.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Variants"
       description="Different skeleton shapes for various content types."
       :code="`<template>
-  <MSkeleton variant=&quot;text&quot; />
-  <MSkeleton variant=&quot;text&quot; :lines=&quot;3&quot; />
-  <MSkeleton variant=&quot;circular&quot; width=&quot;48px&quot; height=&quot;48px&quot; />
-  <MSkeleton variant=&quot;rectangular&quot; height=&quot;120px&quot; />
-  <MSkeleton variant=&quot;rounded&quot; height=&quot;80px&quot; />
+  <div class=&quot;grid w-full gap-6 sm:grid-cols-2&quot;>
+    <div class=&quot;space-y-4&quot;>
+      <div>
+        <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Text (1 line)</p>
+        <MSkeleton variant=&quot;text&quot; />
+      </div>
+      <div>
+        <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Text (3 lines)</p>
+        <MSkeleton variant=&quot;text&quot; :lines=&quot;3&quot; />
+      </div>
+    </div>
+    <div class=&quot;space-y-4&quot;>
+      <div>
+        <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Circular</p>
+        <MSkeleton variant=&quot;circular&quot; width=&quot;48px&quot; height=&quot;48px&quot; />
+      </div>
+      <div>
+        <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Rectangular</p>
+        <MSkeleton variant=&quot;rectangular&quot; height=&quot;80px&quot; />
+      </div>
+      <div>
+        <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Rounded</p>
+        <MSkeleton variant=&quot;rounded&quot; height=&quot;60px&quot; />
+      </div>
+    </div>
+  </div>
 </template>`"
+      :script="`import { MSkeleton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-6 sm:grid-cols-2">
         <div class="space-y-4">
@@ -64,9 +89,21 @@ const skeletonProps: PropDef[] = [
     <ComponentDemo
       title="Animation"
       description="Pulse (default), wave (a moving shimmer highlight), or none."
-      :code="`<MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;pulse&quot; />
-<MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;wave&quot; />
-<MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;none&quot; />`"
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>pulse</p>
+    <MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;pulse&quot; />
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>wave</p>
+    <MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;wave&quot; />
+  </div>
+  <div>
+    <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>none</p>
+    <MSkeleton variant=&quot;rectangular&quot; height=&quot;60px&quot; animation=&quot;none&quot; />
+  </div>
+</div>`"
+      :script="`import { MSkeleton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="grid w-full gap-4 sm:grid-cols-3">
         <div>
@@ -87,11 +124,17 @@ const skeletonProps: PropDef[] = [
     <ComponentDemo
       title="Shape and Size"
       description="radius matches the corners of what's loading, and Tailwind classes size it: the variant's default size and corners give way to w-*, aspect-*, rounded-* and the like. Here, video thumbnails (aspect-video, radius xl) next to their titles, and an app icon (radius md)."
-      :code="`<div class=&quot;flex gap-4&quot;>
-  <MSkeleton variant=&quot;rounded&quot; radius=&quot;xl&quot; height=&quot;auto&quot; class=&quot;aspect-video w-40 shrink-0&quot; />
-  <div class=&quot;flex-1&quot;><MSkeleton :lines=&quot;3&quot; /></div>
-</div>
-<MSkeleton variant=&quot;rounded&quot; radius=&quot;md&quot; width=&quot;56px&quot; height=&quot;56px&quot; />`"
+      :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>
+  <div v-for=&quot;n in 2&quot; :key=&quot;n&quot; class=&quot;flex gap-4&quot;>
+    <MSkeleton variant=&quot;rounded&quot; radius=&quot;xl&quot; height=&quot;auto&quot; class=&quot;aspect-video w-40 shrink-0&quot; />
+    <div class=&quot;flex-1&quot;><MSkeleton :lines=&quot;3&quot; /></div>
+  </div>
+  <div class=&quot;flex items-center gap-3&quot;>
+    <MSkeleton variant=&quot;rounded&quot; radius=&quot;md&quot; width=&quot;56px&quot; height=&quot;56px&quot; />
+    <div class=&quot;flex-1&quot;><MSkeleton variant=&quot;text&quot; width=&quot;40%&quot; /><MSkeleton variant=&quot;text&quot; width=&quot;25%&quot; class=&quot;mt-2&quot; /></div>
+  </div>
+</div>`"
+      :script="`import { MSkeleton } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex w-full flex-col gap-4">
         <div v-for="n in 2" :key="n" class="flex gap-4">
@@ -109,18 +152,32 @@ const skeletonProps: PropDef[] = [
       title="Card Skeleton"
       description="Compose skeletons to build loading placeholders for real UI."
       :code="`<template>
-  <MCard class=&quot;w-64 p-4&quot;>
-    <div class=&quot;flex items-center gap-3&quot;>
-      <MSkeleton variant=&quot;circular&quot; width=&quot;40px&quot; height=&quot;40px&quot; />
-      <div class=&quot;flex-1 space-y-2&quot;>
-        <MSkeleton variant=&quot;text&quot; width=&quot;60%&quot; />
-        <MSkeleton variant=&quot;text&quot; width=&quot;40%&quot; />
+  <div class=&quot;flex flex-wrap gap-4&quot;>
+    <MCard class=&quot;w-64 p-4&quot;>
+      <div class=&quot;flex items-center gap-3&quot;>
+        <MSkeleton variant=&quot;circular&quot; width=&quot;40px&quot; height=&quot;40px&quot; />
+        <div class=&quot;flex-1 space-y-2&quot;>
+          <MSkeleton variant=&quot;text&quot; width=&quot;60%&quot; />
+          <MSkeleton variant=&quot;text&quot; width=&quot;40%&quot; />
+        </div>
       </div>
-    </div>
-    <MSkeleton variant=&quot;rectangular&quot; height=&quot;120px&quot; class=&quot;mt-4&quot; />
-    <MSkeleton variant=&quot;text&quot; :lines=&quot;2&quot; class=&quot;mt-3&quot; />
-  </MCard>
+      <MSkeleton variant=&quot;rectangular&quot; height=&quot;120px&quot; class=&quot;mt-4&quot; />
+      <MSkeleton variant=&quot;text&quot; :lines=&quot;2&quot; class=&quot;mt-3&quot; />
+    </MCard>
+    <MCard class=&quot;w-64 p-4&quot;>
+      <div class=&quot;flex items-center gap-3&quot;>
+        <MSkeleton variant=&quot;circular&quot; width=&quot;40px&quot; height=&quot;40px&quot; animation=&quot;wave&quot; />
+        <div class=&quot;flex-1 space-y-2&quot;>
+          <MSkeleton variant=&quot;text&quot; width=&quot;60%&quot; animation=&quot;wave&quot; />
+          <MSkeleton variant=&quot;text&quot; width=&quot;40%&quot; animation=&quot;wave&quot; />
+        </div>
+      </div>
+      <MSkeleton variant=&quot;rectangular&quot; height=&quot;120px&quot; class=&quot;mt-4&quot; animation=&quot;wave&quot; />
+      <MSkeleton variant=&quot;text&quot; :lines=&quot;2&quot; class=&quot;mt-3&quot; animation=&quot;wave&quot; />
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MSkeleton, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap gap-4">
         <MCard class="w-64 p-4">

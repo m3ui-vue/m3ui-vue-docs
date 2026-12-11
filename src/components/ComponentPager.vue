@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { MIcon } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MIcon, MShape } from '@m3ui-vue/m3ui-vue'
 import { useRoute } from 'vue-router'
-import { componentPageOrder, groupPageOrders } from '@/nav/sections'
+import { componentPageOrder, groupPageOrders, iconMap } from '@/nav/sections'
+import { identityOf, toneVars, prefersReducedMotion } from './docsIdentity'
 
 const props = defineProps<{ current: string }>()
 const route = useRoute()
@@ -19,37 +20,89 @@ const next = computed(() =>
     ? order.value[index.value + 1]
     : null,
 )
+
+// Each card wears its destination's section: its tone and its shape, which morphs while hovered
+const prevId = computed(() => (prev.value ? identityOf(prev.value.to) : null))
+const nextId = computed(() => (next.value ? identityOf(next.value.to) : null))
+const reduced = prefersReducedMotion()
+const hovered = ref<'prev' | 'next' | null>(null)
+function hover(which: 'prev' | 'next' | null) {
+  if (!reduced) hovered.value = which
+}
 </script>
 
 <template>
   <nav
     v-if="prev || next"
-    class="mt-10 flex items-stretch gap-3 border-t border-outline-variant pt-6"
+    aria-label="More pages"
+    class="mt-16 grid gap-3 sm:grid-cols-2"
   >
     <RouterLink
-      v-if="prev"
+      v-if="prev && prevId"
       :to="prev.to"
-      class="group flex flex-1 flex-col items-start gap-0.5 rounded-xl border border-outline-variant p-4 transition-colors hover:bg-surface-container"
+      v-state-layer
+      v-ripple
+      class="pager-card group relative flex items-center gap-4 overflow-hidden rounded-[2rem] bg-surface-container-high p-5 text-on-surface sm:p-6"
+      :style="toneVars(prevId.tone)"
+      @pointerenter="hover('prev')"
+      @pointerleave="hover(null)"
     >
-      <span class="flex items-center gap-1 text-body-small text-on-surface-variant">
-        <MIcon name="arrow_back" :size="16" />
-        {{ prev.section }}
+      <MShape :shape="hovered === 'prev' ? prevId.alt : prevId.shape" class="h-14 w-14 shrink-0" aria-hidden="true">
+        <span class="pager-mark"><MIcon :name="iconMap[prev.name] ?? 'arrow_back'" :size="26" /></span>
+      </MShape>
+      <span class="flex min-w-0 flex-col gap-0.5">
+        <span class="flex items-center gap-1 text-label-large text-on-surface-variant">
+          <MIcon name="arrow_back" :size="18" class="m3-rtl:-scale-x-100" />
+          Previous · {{ prev.section }}
+        </span>
+        <span class="truncate text-headline-small font-medium tracking-tight">{{ prev.name }}</span>
       </span>
-      <span class="text-title-medium font-medium text-primary group-hover:underline">{{ prev.name }}</span>
     </RouterLink>
-    <div v-else class="flex-1" />
+    <div v-else class="hidden sm:block" />
 
     <RouterLink
-      v-if="next"
+      v-if="next && nextId"
       :to="next.to"
-      class="group flex flex-1 flex-col items-end gap-0.5 rounded-xl border border-outline-variant p-4 text-end transition-colors hover:bg-surface-container"
+      v-state-layer
+      v-ripple
+      class="pager-card is-next group relative flex flex-row-reverse items-center gap-4 overflow-hidden rounded-[2rem] p-5 text-end sm:p-6"
+      :style="toneVars(nextId.tone)"
+      @pointerenter="hover('next')"
+      @pointerleave="hover(null)"
     >
-      <span class="flex items-center gap-1 text-body-small text-on-surface-variant">
-        {{ next.section }}
-        <MIcon name="arrow_forward" :size="16" />
+      <MShape :shape="hovered === 'next' ? nextId.alt : nextId.shape" class="h-14 w-14 shrink-0" aria-hidden="true">
+        <span class="pager-mark"><MIcon :name="iconMap[next.name] ?? 'arrow_forward'" :size="26" /></span>
+      </MShape>
+      <span class="flex min-w-0 flex-1 flex-col items-end gap-0.5">
+        <span class="flex items-center gap-1 text-label-large opacity-80">
+          Next · {{ next.section }}
+          <MIcon name="arrow_forward" :size="18" class="m3-rtl:-scale-x-100" />
+        </span>
+        <span class="max-w-full truncate text-headline-small font-medium tracking-tight">{{ next.name }}</span>
       </span>
-      <span class="text-title-medium font-medium text-primary group-hover:underline">{{ next.name }}</span>
     </RouterLink>
-    <div v-else class="flex-1" />
   </nav>
 </template>
+
+<style scoped>
+.pager-card {
+  min-height: 6.5rem;
+  text-decoration: none;
+}
+.pager-card.is-next {
+  background: var(--tone-container);
+  color: var(--tone-on-container);
+}
+.pager-card:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.pager-mark {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--tone);
+  color: var(--tone-on);
+}
+</style>

@@ -4,6 +4,7 @@ import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const dividerProps: PropDef[] = [
   { name: 'vertical', type: 'boolean', default: 'false', description: 'Render as a vertical divider (fills the height of a flex container)' },
@@ -20,24 +21,43 @@ const dividerProps: PropDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MDivider</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A thin separator line, horizontal or vertical, with an optional centered label.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MDivider</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A thin separator line, horizontal or vertical, with an optional centered label.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Divider"
       description="Horizontal and vertical dividers with optional labels."
       :code="`<template>
-  <MDivider />
-  <MDivider label=&quot;OR&quot; />
-  <MDivider :inset=&quot;true&quot; />
-  <div class=&quot;flex h-10 items-center gap-4&quot;>
-    <span>Left</span>
-    <MDivider :vertical=&quot;true&quot; />
-    <span>Right</span>
+  <div class=&quot;w-full space-y-6&quot;>
+    <div>
+      <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Default</p>
+      <MDivider />
+    </div>
+    <div>
+      <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>With label</p>
+      <MDivider label=&quot;OR&quot; />
+    </div>
+    <div>
+      <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Inset</p>
+      <MDivider :inset=&quot;true&quot; />
+    </div>
+    <div>
+      <p class=&quot;mb-2 text-label-medium text-on-surface-variant&quot;>Vertical</p>
+      <div class=&quot;flex h-10 items-center gap-4&quot;>
+        <span class=&quot;text-body-medium&quot;>Left</span>
+        <MDivider :vertical=&quot;true&quot; />
+        <span class=&quot;text-body-medium&quot;>Center</span>
+        <MDivider :vertical=&quot;true&quot; />
+        <span class=&quot;text-body-medium&quot;>Right</span>
+      </div>
+    </div>
   </div>
 </template>`"
+      :script="`import { MDivider } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-6">
         <div>
@@ -69,9 +89,12 @@ const dividerProps: PropDef[] = [
       title="Thickness and color"
       description="Compose's HorizontalDivider / VerticalDivider parameters: thickness in px and any M3 role or CSS color."
       :code="`<template>
-  <MDivider :thickness=&quot;2&quot; color=&quot;primary&quot; />
-  <MDivider :thickness=&quot;4&quot; color=&quot;tertiary-container&quot; label=&quot;Section&quot; />
+  <div class=&quot;w-full space-y-6&quot;>
+    <MDivider :thickness=&quot;2&quot; color=&quot;primary&quot; />
+    <MDivider :thickness=&quot;4&quot; color=&quot;tertiary-container&quot; label=&quot;Section&quot; />
+  </div>
 </template>`"
+      :script="`import { MDivider } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-6">
         <MDivider :thickness="2" color="primary" />
@@ -83,15 +106,18 @@ const dividerProps: PropDef[] = [
       title="Wavy"
       description="Not in M3 (a plus): the line drawn as the wave of the wavy progress indicators. Works with a label, vertically, and can travel with animated."
       :code="`<template>
-  <MDivider wavy />
-  <MDivider wavy label=&quot;OR&quot; color=&quot;primary&quot; :thickness=&quot;2&quot; />
-  <MDivider wavy animated :wavelength=&quot;20&quot; :amplitude=&quot;2&quot; />
-  <div class=&quot;flex h-16 items-center gap-4&quot;>
-    <span>Left</span>
-    <MDivider wavy vertical />
-    <span>Right</span>
+  <div class=&quot;w-full space-y-6&quot;>
+    <MDivider wavy />
+    <MDivider wavy label=&quot;OR&quot; color=&quot;primary&quot; :thickness=&quot;2&quot; />
+    <MDivider wavy animated :wavelength=&quot;20&quot; :amplitude=&quot;2&quot; />
+    <div class=&quot;flex h-16 items-center gap-4&quot;>
+      <span class=&quot;text-body-medium&quot;>Left</span>
+      <MDivider wavy vertical />
+      <span class=&quot;text-body-medium&quot;>Right</span>
+    </div>
   </div>
 </template>`"
+      :script="`import { MDivider } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full space-y-6">
         <MDivider wavy />

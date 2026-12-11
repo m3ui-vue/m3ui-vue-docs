@@ -12,6 +12,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const treeTableProps: PropDef[] = [
   { name: 'columns', type: 'TreeTableColumn[]', description: 'Column definitions — see the type below' },
@@ -87,31 +88,45 @@ const typeIcon: Record<string, string> = {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MTreeTable</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A hierarchical table for nested data like file systems or org charts — rows can carry a
-      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">children</code> array, and the first
-      column renders the indent and expand/collapse toggle automatically.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MTreeTable</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A hierarchical table for nested data like file systems or org charts — rows can carry a
+        <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">children</code> array, and the first
+        column renders the indent and expand/collapse toggle automatically.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Tree Table"
       description="Hierarchical table with expandable rows for nested data like file systems."
-      :code="`<MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; />`"
-      :script="`const columns = [
+      :code="`<div class=&quot;w-full&quot;>
+  <MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; />
+</div>`"
+      :script="`import { MTreeTable, type TreeTableColumn, type TreeTableRow, MButton } from '@m3ui-vue/m3ui-vue'
+
+const columns: TreeTableColumn[] = [
   { key: 'name', label: 'Name' },
   { key: 'type', label: 'Type', width: 'w-24' },
   { key: 'size', label: 'Size', width: 'w-24', align: 'right' },
 ]
-const rows = [
+const rows: TreeTableRow[] = [
   {
     id: 'src', name: 'src', type: 'folder', size: '—',
     children: [
-      { id: 'btn', name: 'MButton.vue', type: 'vue', size: '4.2 KB' },
-      { id: 'card', name: 'MCard.vue', type: 'vue', size: '2.1 KB' },
+      {
+        id: 'components', name: 'components', type: 'folder', size: '—',
+        children: [
+          { id: 'btn', name: 'MButton.vue', type: 'vue', size: '4.2 KB' },
+          { id: 'card', name: 'MCard.vue', type: 'vue', size: '2.1 KB' },
+          { id: 'dialog', name: 'MDialog.vue', type: 'vue', size: '3.8 KB' },
+        ],
+      },
+      { id: 'index', name: 'index.ts', type: 'ts', size: '1.5 KB' },
     ],
   },
   { id: 'pkg', name: 'package.json', type: 'json', size: '0.8 KB' },
+  { id: 'readme', name: 'README.md', type: 'md', size: '2.3 KB' },
 ]`"
     >
       <div class="w-full">
@@ -122,12 +137,39 @@ const rows = [
     <ComponentDemo
       title="Collapsed by Default, with Expand/Collapse All"
       description="Without defaultExpanded, folders start collapsed. The toolbar slot exposes expandAll/collapseAll helpers for a whole-tree toggle."
-      :code="`<MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot;>
-  <template #toolbar=&quot;{ expandAll, collapseAll }&quot;>
-    <MButton variant=&quot;text&quot; size=&quot;sm&quot; @click=&quot;expandAll()&quot;>Expand all</MButton>
-    <MButton variant=&quot;text&quot; size=&quot;sm&quot; @click=&quot;collapseAll()&quot;>Collapse all</MButton>
-  </template>
-</MTreeTable>`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot;>
+    <template #toolbar=&quot;{ expandAll, collapseAll }&quot;>
+      <MButton variant=&quot;text&quot; size=&quot;sm&quot; @click=&quot;expandAll()&quot;>Expand all</MButton>
+      <MButton variant=&quot;text&quot; size=&quot;sm&quot; @click=&quot;collapseAll()&quot;>Collapse all</MButton>
+    </template>
+  </MTreeTable>
+</div>`"
+      :script="`import { MTreeTable, MButton, type TreeTableColumn, type TreeTableRow } from '@m3ui-vue/m3ui-vue'
+
+const columns: TreeTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'type', label: 'Type', width: 'w-24' },
+  { key: 'size', label: 'Size', width: 'w-24', align: 'right' },
+]
+const rows: TreeTableRow[] = [
+  {
+    id: 'src', name: 'src', type: 'folder', size: '—',
+    children: [
+      {
+        id: 'components', name: 'components', type: 'folder', size: '—',
+        children: [
+          { id: 'btn', name: 'MButton.vue', type: 'vue', size: '4.2 KB' },
+          { id: 'card', name: 'MCard.vue', type: 'vue', size: '2.1 KB' },
+          { id: 'dialog', name: 'MDialog.vue', type: 'vue', size: '3.8 KB' },
+        ],
+      },
+      { id: 'index', name: 'index.ts', type: 'ts', size: '1.5 KB' },
+    ],
+  },
+  { id: 'pkg', name: 'package.json', type: 'json', size: '0.8 KB' },
+  { id: 'readme', name: 'README.md', type: 'md', size: '2.3 KB' },
+]`"
     >
       <div class="w-full">
         <MTreeTable :columns="treeTableColumns" :rows="treeTableRows">
@@ -142,19 +184,49 @@ const rows = [
     <ComponentDemo
       title="Custom Cell & Row Click"
       description="Use cell-<key> to customize a column's rendering (icons here, keyed off the type column) and listen for row-click on any row."
-      :code="`<MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; @row-click=&quot;onRowClick&quot;>
-  <template #cell-type=&quot;{ value }&quot;>
-    <span class=&quot;inline-flex items-center gap-1&quot;>
-      <MIcon :name=&quot;typeIcon[value] ?? 'description'&quot; :size=&quot;16&quot; />
-      {{ value }}
-    </span>
-  </template>
-</MTreeTable>`"
-      :script="`const typeIcon = {
+      :code="`<div class=&quot;w-full space-y-3&quot;>
+  <MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; @row-click=&quot;lastClickedNode = $event.name&quot;>
+    <template #cell-type=&quot;{ value }&quot;>
+      <span class=&quot;inline-flex items-center gap-1&quot;>
+        <MIcon :name=&quot;typeIcon[value] ?? 'description'&quot; :size=&quot;16&quot; />
+        {{ value }}
+      </span>
+    </template>
+  </MTreeTable>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>
+    Last clicked: <strong v-if=&quot;lastClickedNode&quot; class=&quot;text-on-surface&quot;>{{ lastClickedNode }}</strong>
+    <span v-else class=&quot;text-outline&quot;>none yet</span>
+  </p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTreeTable, MIcon, type TreeTableColumn, type TreeTableRow, MButton } from '@m3ui-vue/m3ui-vue'
+
+const columns: TreeTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'type', label: 'Type', width: 'w-24' },
+  { key: 'size', label: 'Size', width: 'w-24', align: 'right' },
+]
+const rows: TreeTableRow[] = [
+  {
+    id: 'src', name: 'src', type: 'folder', size: '—',
+    children: [
+      {
+        id: 'components', name: 'components', type: 'folder', size: '—',
+        children: [
+          { id: 'btn', name: 'MButton.vue', type: 'vue', size: '4.2 KB' },
+          { id: 'card', name: 'MCard.vue', type: 'vue', size: '2.1 KB' },
+          { id: 'dialog', name: 'MDialog.vue', type: 'vue', size: '3.8 KB' },
+        ],
+      },
+      { id: 'index', name: 'index.ts', type: 'ts', size: '1.5 KB' },
+    ],
+  },
+  { id: 'pkg', name: 'package.json', type: 'json', size: '0.8 KB' },
+  { id: 'readme', name: 'README.md', type: 'md', size: '2.3 KB' },
+]
+const lastClickedNode = ref<string | null>(null)
+const typeIcon: Record<string, string> = {
   folder: 'folder', vue: 'code', ts: 'code', json: 'data_object', md: 'description',
-}
-function onRowClick(row) {
-  lastClickedNode.value = row.name
 }`"
     >
       <div class="w-full space-y-3">
@@ -176,7 +248,34 @@ function onRowClick(row) {
     <ComponentDemo
       title="Dense"
       description="Compact row height for data-heavy trees."
-      :code="`<MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; :dense=&quot;true&quot; />`"
+      :code="`<div class=&quot;w-full&quot;>
+  <MTreeTable :columns=&quot;columns&quot; :rows=&quot;rows&quot; :default-expanded=&quot;true&quot; :dense=&quot;true&quot; />
+</div>`"
+      :script="`import { MTreeTable, type TreeTableColumn, type TreeTableRow, MButton } from '@m3ui-vue/m3ui-vue'
+
+const columns: TreeTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'type', label: 'Type', width: 'w-24' },
+  { key: 'size', label: 'Size', width: 'w-24', align: 'right' },
+]
+const rows: TreeTableRow[] = [
+  {
+    id: 'src', name: 'src', type: 'folder', size: '—',
+    children: [
+      {
+        id: 'components', name: 'components', type: 'folder', size: '—',
+        children: [
+          { id: 'btn', name: 'MButton.vue', type: 'vue', size: '4.2 KB' },
+          { id: 'card', name: 'MCard.vue', type: 'vue', size: '2.1 KB' },
+          { id: 'dialog', name: 'MDialog.vue', type: 'vue', size: '3.8 KB' },
+        ],
+      },
+      { id: 'index', name: 'index.ts', type: 'ts', size: '1.5 KB' },
+    ],
+  },
+  { id: 'pkg', name: 'package.json', type: 'json', size: '0.8 KB' },
+  { id: 'readme', name: 'README.md', type: 'md', size: '2.3 KB' },
+]`"
     >
       <div class="w-full">
         <MTreeTable :columns="treeTableColumns" :rows="treeTableRows" :default-expanded="true" :dense="true" />

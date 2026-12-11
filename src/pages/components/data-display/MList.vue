@@ -9,6 +9,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const notify = ref(true)
 
@@ -131,24 +132,31 @@ const ringtone = ref<string | number | null>('chime')
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MList</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A vertical list container (MList) with rich, flexible rows (MListItem) and optional section
-      headers (MListSubheader) or groups (MListGroup) — one-line to three-line items, leading/trailing elements, selection,
-      navigation, segmented, and expandable variants.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MList</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A vertical list container (MList) with rich, flexible rows (MListItem) and optional section
+        headers (MListSubheader) or groups (MListGroup) — one-line to three-line items, leading/trailing elements, selection,
+        navigation, segmented, and expandable variants.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Basic List"
       description="Simple one-line and two-line list items with icons."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; trailing-text=&quot;24&quot; />
-    <MListItem title=&quot;Starred&quot; icon=&quot;star&quot; />
-    <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; />
-    <MListItem title=&quot;Drafts&quot; icon=&quot;drafts&quot; trailing-text=&quot;3&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; trailing-text=&quot;24&quot; />
+        <MListItem title=&quot;Starred&quot; icon=&quot;star&quot; />
+        <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; />
+        <MListItem title=&quot;Drafts&quot; icon=&quot;drafts&quot; trailing-text=&quot;3&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -165,17 +173,42 @@ const ringtone = ref<string | number | null>('chime')
     <ComponentDemo
       title="Selection mode"
       description="multi-select: long-press an item (or tap its avatar) to start selecting, then tap to add or remove items. Long-press and drag across items to check them all at once. With a mouse, hold the button down. A tap opens an item until you're selecting; Space checks one from the keyboard, Escape clears."
-      :code="`<MList v-model:checked=&quot;checked&quot; v-model:selection-mode=&quot;selecting&quot; multi-select>
-  <MListItem
-    v-for=&quot;p in photos&quot;
-    :key=&quot;p.id&quot;
-    :value=&quot;p.id&quot;
-    :title=&quot;p.name&quot;
-    :subtitle=&quot;p.size&quot;
-    :avatar-name=&quot;p.who&quot;
-    @click=&quot;open(p)&quot;
-  />
-</MList>`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md overflow-hidden&quot;>
+  <div class=&quot;flex h-14 items-center gap-2 px-2 transition-colors&quot; :class=&quot;selectingPhotos ? 'bg-secondary-container text-on-secondary-container' : ''&quot;>
+    <template v-if=&quot;selectingPhotos&quot;>
+      <MIconButton icon=&quot;close&quot; label=&quot;Clear&quot; @click=&quot;checkedPhotos = []; selectingPhotos = false&quot; />
+      <span class=&quot;flex-1 text-title-medium&quot;>{{ checkedPhotos.length }} selected</span>
+      <MIconButton icon=&quot;share&quot; label=&quot;Share&quot; />
+      <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; />
+    </template>
+    <span v-else class=&quot;px-2 text-title-medium&quot;>{{ openedPhoto ? \`Opened: \${openedPhoto}\` : 'Photos' }}</span>
+  </div>
+  <MList v-model:checked=&quot;checkedPhotos&quot; v-model:selection-mode=&quot;selectingPhotos&quot; multi-select class=&quot;select-none&quot;>
+    <MListItem
+      v-for=&quot;p in photos&quot;
+      :key=&quot;p.id&quot;
+      :value=&quot;p.id&quot;
+      :title=&quot;p.name&quot;
+      :subtitle=&quot;p.size&quot;
+      :avatar-name=&quot;p.who&quot;
+      @click=&quot;openedPhoto = p.name&quot;
+    />
+  </MList>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+// Multi-select demo
+const photos = [
+  { id: 'p1', name: 'Beach sunset', size: '4.2 MB', who: 'Ana' },
+  { id: 'p2', name: 'Mountain trail', size: '3.1 MB', who: 'Luis' },
+  { id: 'p3', name: 'City at night', size: '5.6 MB', who: 'Marta' },
+  { id: 'p4', name: 'Forest lake', size: '2.8 MB', who: 'Sofía' },
+  { id: 'p5', name: 'Desert road', size: '3.9 MB', who: 'Pablo' },
+]
+const checkedPhotos = ref<(string | number)[]>([])
+const selectingPhotos = ref(false)
+const openedPhoto = ref('')`"
     >
       <MCard variant="outlined" class="w-full max-w-md overflow-hidden">
         <div class="flex h-14 items-center gap-2 px-2 transition-colors" :class="selectingPhotos ? 'bg-secondary-container text-on-secondary-container' : ''">
@@ -204,13 +237,19 @@ const ringtone = ref<string | number | null>('chime')
     <ComponentDemo
       title="Long Press"
       description="@longpress fires when a row is pressed and held, like Compose's ListItem(onLongClick): a secondary action next to the click. long-press-label tells assistive technology what it does; from the keyboard, the context-menu key or Shift+F10."
-      :code="`<MListItem
-  title=&quot;Project notes&quot;
-  icon=&quot;description&quot;
-  long-press-label=&quot;Show options&quot;
-  @click=&quot;open&quot;
-  @longpress=&quot;showOptions&quot;
-/>`"
+      :code="`<div class=&quot;w-full max-w-sm space-y-2&quot;>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MList>
+      <MListItem title=&quot;Project notes&quot; icon=&quot;description&quot; long-press-label=&quot;Show options&quot; @click=&quot;longPressed = 'Opened Project notes'&quot; @longpress=&quot;longPressed = 'Options for Project notes'&quot; />
+      <MListItem title=&quot;Budget 2026&quot; icon=&quot;table_chart&quot; long-press-label=&quot;Show options&quot; @click=&quot;longPressed = 'Opened Budget 2026'&quot; @longpress=&quot;longPressed = 'Options for Budget 2026'&quot; />
+    </MList>
+  </MCard>
+  <p class=&quot;text-body-medium text-on-surface-variant&quot;>{{ longPressed || 'Tap or press and hold a row' }}</p>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'
+
+const longPressed = ref('')`"
     >
       <div class="w-full max-w-sm space-y-2">
         <MCard variant="outlined" class="overflow-hidden">
@@ -227,12 +266,17 @@ const ringtone = ref<string | number | null>('chime')
       title="Two-Line Items"
       description="Items with title and subtitle for additional context."
       :code="`<template>
-  <MList :dividers=&quot;true&quot;>
-    <MListItem title=&quot;Wi-Fi&quot; subtitle=&quot;Connected to HomeNetwork&quot; icon=&quot;wifi&quot; />
-    <MListItem title=&quot;Bluetooth&quot; subtitle=&quot;Galaxy Buds Pro&quot; icon=&quot;bluetooth&quot; />
-    <MListItem title=&quot;Mobile data&quot; subtitle=&quot;4G LTE&quot; icon=&quot;signal_cellular_alt&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList :dividers=&quot;true&quot;>
+        <MListItem title=&quot;Wi-Fi&quot; subtitle=&quot;Connected to HomeNetwork&quot; icon=&quot;wifi&quot; />
+        <MListItem title=&quot;Bluetooth&quot; subtitle=&quot;Galaxy Buds Pro&quot; icon=&quot;bluetooth&quot; />
+        <MListItem title=&quot;Mobile data&quot; subtitle=&quot;4G LTE&quot; icon=&quot;signal_cellular_alt&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -249,25 +293,38 @@ const ringtone = ref<string | number | null>('chime')
       title="Three-Line Items"
       description="Rich items with title, subtitle, and description."
       :code="`<template>
-  <MList :dividers=&quot;'inset'&quot;>
-    <MListItem
-      title=&quot;Alice Brown&quot;
-      subtitle=&quot;Project update&quot;
-      description=&quot;Hey team, just pushed the latest changes to the staging branch. Let me know if you see any issues.&quot;
-      leading=&quot;avatar&quot;
-      avatar-name=&quot;Alice Brown&quot;
-      trailing-text=&quot;3m&quot;
-    />
-    <MListItem
-      title=&quot;Carlos Diaz&quot;
-      subtitle=&quot;Design review&quot;
-      description=&quot;I've uploaded the new mockups for the dashboard. The color scheme follows our M3 guidelines.&quot;
-      leading=&quot;avatar&quot;
-      avatar-name=&quot;Carlos Diaz&quot;
-      trailing-text=&quot;1h&quot;
-    />
-  </MList>
+  <div class=&quot;w-full max-w-md&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList dividers=&quot;inset&quot;>
+        <MListItem
+          title=&quot;Alice Brown&quot;
+          subtitle=&quot;Project update&quot;
+          description=&quot;Hey team, just pushed the latest changes to the staging branch. Let me know if you see any issues.&quot;
+          leading=&quot;avatar&quot;
+          avatar-name=&quot;Alice Brown&quot;
+          trailing-text=&quot;3m&quot;
+        />
+        <MListItem
+          title=&quot;Carlos Diaz&quot;
+          subtitle=&quot;Design review&quot;
+          description=&quot;I've uploaded the new mockups for the dashboard. The color scheme follows our M3 guidelines.&quot;
+          leading=&quot;avatar&quot;
+          avatar-name=&quot;Carlos Diaz&quot;
+          trailing-text=&quot;1h&quot;
+        />
+        <MListItem
+          title=&quot;Eva Flores&quot;
+          subtitle=&quot;Sprint planning&quot;
+          description=&quot;Let's schedule a meeting this week to discuss the roadmap and prioritize the backlog items.&quot;
+          leading=&quot;avatar&quot;
+          avatar-name=&quot;Eva Flores&quot;
+          trailing-text=&quot;2h&quot;
+        />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-md">
         <MCard variant="outlined" class="overflow-hidden">
@@ -305,11 +362,16 @@ const ringtone = ref<string | number | null>('chime')
       title="Overline"
       description="An overline label above the title — e.g. for a category or status tag."
       :code="`<template>
-  <MList :dividers=&quot;true&quot;>
-    <MListItem overline=&quot;URGENT&quot; title=&quot;Server outage&quot; subtitle=&quot;Production down since 10:42&quot; icon=&quot;error&quot; />
-    <MListItem overline=&quot;RESOLVED&quot; title=&quot;Slow queries&quot; subtitle=&quot;Database index added&quot; icon=&quot;check_circle&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList :dividers=&quot;true&quot;>
+        <MListItem overline=&quot;URGENT&quot; title=&quot;Server outage&quot; subtitle=&quot;Production down since 10:42&quot; icon=&quot;error&quot; />
+        <MListItem overline=&quot;RESOLVED&quot; title=&quot;Slow queries&quot; subtitle=&quot;Database index added&quot; icon=&quot;check_circle&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -325,12 +387,18 @@ const ringtone = ref<string | number | null>('chime')
       title="Icon Containers"
       description="Colored icon containers for settings-style lists."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Account&quot; subtitle=&quot;Privacy, security, language&quot; icon=&quot;person&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;primary&quot; trailing-icon=&quot;chevron_right&quot; />
-    <MListItem title=&quot;Notifications&quot; subtitle=&quot;Alerts, sounds, vibration&quot; icon=&quot;notifications&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;secondary&quot; trailing-icon=&quot;chevron_right&quot; />
-    <MListItem title=&quot;Storage&quot; subtitle=&quot;12.4 GB used of 64 GB&quot; icon=&quot;storage&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;tertiary&quot; trailing-icon=&quot;chevron_right&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Account&quot; subtitle=&quot;Privacy, security, language&quot; icon=&quot;person&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;primary&quot; trailing-icon=&quot;chevron_right&quot; />
+        <MListItem title=&quot;Notifications&quot; subtitle=&quot;Alerts, sounds, vibration&quot; icon=&quot;notifications&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;secondary&quot; trailing-icon=&quot;chevron_right&quot; />
+        <MListItem title=&quot;Storage&quot; subtitle=&quot;12.4 GB used of 64 GB&quot; icon=&quot;storage&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;tertiary&quot; trailing-icon=&quot;chevron_right&quot; />
+        <MListItem title=&quot;Battery&quot; subtitle=&quot;87% — About 14h left&quot; icon=&quot;battery_5_bar&quot; leading=&quot;icon-container&quot; icon-container-color=&quot;success&quot; trailing-icon=&quot;chevron_right&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -348,12 +416,22 @@ const ringtone = ref<string | number | null>('chime')
       title="With Switches"
       description="Toggle settings using trailing switches."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Dark Mode&quot; icon=&quot;dark_mode&quot; trailing=&quot;switch&quot; :trailing-value=&quot;darkMode&quot; @update:trailing-value=&quot;darkMode = $event&quot; />
-    <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; trailing=&quot;switch&quot; :trailing-value=&quot;notifications&quot; @update:trailing-value=&quot;notifications = $event&quot; />
-    <MListItem title=&quot;Auto-update&quot; icon=&quot;system_update&quot; trailing=&quot;switch&quot; :trailing-value=&quot;autoUpdate&quot; @update:trailing-value=&quot;autoUpdate = $event&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Dark Mode&quot; icon=&quot;dark_mode&quot; trailing=&quot;switch&quot; :trailing-value=&quot;darkMode&quot; @update:trailing-value=&quot;darkMode = $event&quot; />
+        <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; trailing=&quot;switch&quot; :trailing-value=&quot;notifications&quot; @update:trailing-value=&quot;notifications = $event&quot; />
+        <MListItem title=&quot;Auto-update&quot; icon=&quot;system_update&quot; trailing=&quot;switch&quot; :trailing-value=&quot;autoUpdate&quot; @update:trailing-value=&quot;autoUpdate = $event&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'
+
+const darkMode = ref(false)
+const notifications = ref(true)
+const autoUpdate = ref(false)`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -370,13 +448,25 @@ const ringtone = ref<string | number | null>('chime')
       title="Toggleable Rows"
       description="With toggleable the whole row is the switch or checkbox: a click or Space anywhere on it toggles the value once, and while on, the row takes the selected colors (as M3's toggleable list item does)."
       :code="`<template>
-  <MList>
-    <MListItem v-model:trailing-value=&quot;wifi&quot; toggleable title=&quot;Wi-Fi&quot; icon=&quot;wifi&quot; trailing=&quot;switch&quot; />
-    <MListItem v-model:trailing-value=&quot;bluetooth&quot; toggleable title=&quot;Bluetooth&quot; icon=&quot;bluetooth&quot; trailing=&quot;switch&quot; />
-    <MListItem v-model:trailing-value=&quot;syncPhotos&quot; toggleable title=&quot;Photos&quot; subtitle=&quot;Back up new photos&quot; leading=&quot;checkbox&quot; />
-    <MListItem v-model:trailing-value=&quot;syncContacts&quot; toggleable title=&quot;Contacts&quot; subtitle=&quot;Sync with your account&quot; leading=&quot;checkbox&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem v-model:trailing-value=&quot;wifi&quot; toggleable title=&quot;Wi-Fi&quot; icon=&quot;wifi&quot; trailing=&quot;switch&quot; />
+        <MListItem v-model:trailing-value=&quot;bluetooth&quot; toggleable title=&quot;Bluetooth&quot; icon=&quot;bluetooth&quot; trailing=&quot;switch&quot; />
+        <MListItem v-model:trailing-value=&quot;syncPhotos&quot; toggleable title=&quot;Photos&quot; subtitle=&quot;Back up new photos&quot; leading=&quot;checkbox&quot; />
+        <MListItem v-model:trailing-value=&quot;syncContacts&quot; toggleable title=&quot;Contacts&quot; subtitle=&quot;Sync with your account&quot; leading=&quot;checkbox&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'
+
+// Toggleable rows demo
+const wifi = ref(true)
+const bluetooth = ref(false)
+const syncPhotos = ref(true)
+const syncContacts = ref(false)`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -394,12 +484,21 @@ const ringtone = ref<string | number | null>('chime')
       title="Single Selection with Radios"
       description="In a selectable list, leading='radio' shows which item is selected; the row is the control, so a click on the radio or anywhere on the row selects it. Three-line items line up their leading and trailing parts at the top."
       :code="`<template>
-  <MList selectable :selected=&quot;ringtone&quot; @update:selected=&quot;ringtone = $event&quot;>
-    <MListItem title=&quot;Chime&quot; value=&quot;chime&quot; leading=&quot;radio&quot; />
-    <MListItem title=&quot;Marimba&quot; value=&quot;marimba&quot; leading=&quot;radio&quot; />
-    <MListItem title=&quot;Silent&quot; subtitle=&quot;No sound&quot; description=&quot;Calls and notifications still vibrate if vibration is on&quot; value=&quot;silent&quot; leading=&quot;radio&quot; trailing-icon=&quot;volume_off&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList selectable :selected=&quot;ringtone&quot; @update:selected=&quot;ringtone = $event&quot;>
+        <MListItem title=&quot;Chime&quot; value=&quot;chime&quot; leading=&quot;radio&quot; />
+        <MListItem title=&quot;Marimba&quot; value=&quot;marimba&quot; leading=&quot;radio&quot; />
+        <MListItem title=&quot;Silent&quot; subtitle=&quot;No sound&quot; description=&quot;Calls and notifications still vibrate if vibration is on&quot; value=&quot;silent&quot; leading=&quot;radio&quot; trailing-icon=&quot;volume_off&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'
+
+// Radio selection demo
+const ringtone = ref<string | number | null>('chime')`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -416,15 +515,21 @@ const ringtone = ref<string | number | null>('chime')
       title="Segmented and Expressive Shapes"
       description="Clickable items change shape as you interact, as in Material 3 Expressive: slightly rounder on hover, and rounder still while pressed, focused or selected. In a segmented list each item has its own background and the first and last of each group get round outer corners."
       :code="`<template>
-  <MList segmented selectable :selected=&quot;selected&quot; @update:selected=&quot;selected = $event&quot;>
-    <MListItem title=&quot;Display&quot; subtitle=&quot;Brightness, dark theme&quot; icon=&quot;brightness_6&quot; value=&quot;display&quot; />
-    <MListItem title=&quot;Sound&quot; subtitle=&quot;Volume, do not disturb&quot; icon=&quot;volume_up&quot; value=&quot;sound&quot; />
-    <MListItem title=&quot;Storage&quot; subtitle=&quot;38% used&quot; icon=&quot;storage&quot; value=&quot;storage&quot; />
-    <MListSubheader>Privacy</MListSubheader>
-    <MListItem title=&quot;Location&quot; subtitle=&quot;On for 4 apps&quot; icon=&quot;location_on&quot; value=&quot;location&quot; />
-    <MListItem title=&quot;Permissions&quot; subtitle=&quot;Camera, microphone&quot; icon=&quot;shield&quot; value=&quot;permissions&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm rounded-xl bg-surface-container-low&quot;>
+    <MList segmented selectable :selected=&quot;segSelected&quot; @update:selected=&quot;segSelected = $event&quot;>
+      <MListItem title=&quot;Display&quot; subtitle=&quot;Brightness, dark theme&quot; icon=&quot;brightness_6&quot; value=&quot;display&quot; />
+      <MListItem title=&quot;Sound&quot; subtitle=&quot;Volume, do not disturb&quot; icon=&quot;volume_up&quot; value=&quot;sound&quot; />
+      <MListItem title=&quot;Storage&quot; subtitle=&quot;38% used&quot; icon=&quot;storage&quot; value=&quot;storage&quot; />
+      <MListSubheader>Privacy</MListSubheader>
+      <MListItem title=&quot;Location&quot; subtitle=&quot;On for 4 apps&quot; icon=&quot;location_on&quot; value=&quot;location&quot; />
+      <MListItem title=&quot;Permissions&quot; subtitle=&quot;Camera, microphone&quot; icon=&quot;shield&quot; value=&quot;permissions&quot; />
+    </MList>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MListSubheader } from '@m3ui-vue/m3ui-vue'
+
+const segSelected = ref<string | number | null>('display')`"
     >
       <div class="w-full max-w-sm rounded-xl bg-surface-container-low">
         <MList segmented selectable :selected="segSelected" @update:selected="segSelected = $event">
@@ -442,20 +547,26 @@ const ringtone = ref<string | number | null>('chime')
       title="Settings Screen"
       description="A segmented list styled as a settings page. MListGroup splits it into separate rounded groups, set apart from each other, with an optional title."
       :code="`<template>
-  <MList segmented>
-    <MListItem title=&quot;Dynamic cutout&quot; subtitle=&quot;Show the island for notifications and system events&quot; trailing=&quot;switch&quot; :trailing-value=&quot;cutout&quot; @update:trailing-value=&quot;cutout = $event&quot; />
-    <MListGroup>
-      <MListItem title=&quot;Size &amp;amp; position&quot; subtitle=&quot;Island dimensions, position and live preview&quot; icon=&quot;tune&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-      <MListItem title=&quot;Appearance&quot; subtitle=&quot;Shadow, outline stroke and background colour&quot; icon=&quot;palette&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-      <MListItem title=&quot;Behaviour&quot; subtitle=&quot;How the expanded island collapses and dismisses&quot; icon=&quot;timer&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-      <MListItem title=&quot;Animations&quot; subtitle=&quot;Tune how fast the cutout animates&quot; icon=&quot;animation&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-    </MListGroup>
-    <MListGroup title=&quot;Content&quot;>
-      <MListItem title=&quot;Events&quot; subtitle=&quot;Pick an icon for each notification and system event&quot; icon=&quot;notifications&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-      <MListItem title=&quot;Dynamic tiles&quot; subtitle=&quot;Live tiles the cutout can show, like now-playing music&quot; icon=&quot;grid_view&quot; trailing-icon=&quot;chevron_right&quot; clickable />
-    </MListGroup>
-  </MList>
+  <div class=&quot;w-full max-w-sm rounded-xl bg-surface-container-low&quot;>
+    <MList segmented>
+      <MListItem title=&quot;Dynamic cutout&quot; subtitle=&quot;Show the island for notifications and system events&quot; trailing=&quot;switch&quot; :trailing-value=&quot;cutout&quot; @update:trailing-value=&quot;cutout = $event&quot; />
+      <MListGroup>
+        <MListItem title=&quot;Size &amp;amp; position&quot; subtitle=&quot;Island dimensions, position and live preview&quot; icon=&quot;tune&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+        <MListItem title=&quot;Appearance&quot; subtitle=&quot;Shadow, outline stroke and background colour&quot; icon=&quot;palette&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+        <MListItem title=&quot;Behaviour&quot; subtitle=&quot;How the expanded island collapses and dismisses&quot; icon=&quot;timer&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+        <MListItem title=&quot;Animations&quot; subtitle=&quot;Tune how fast the cutout animates&quot; icon=&quot;animation&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+      </MListGroup>
+      <MListGroup title=&quot;Content&quot;>
+        <MListItem title=&quot;Events&quot; subtitle=&quot;Pick an icon for each notification and system event&quot; icon=&quot;notifications&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+        <MListItem title=&quot;Dynamic tiles&quot; subtitle=&quot;Live tiles the cutout can show, like now-playing music&quot; icon=&quot;grid_view&quot; trailing-icon=&quot;chevron_right&quot; clickable />
+      </MListGroup>
+    </MList>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MListGroup } from '@m3ui-vue/m3ui-vue'
+
+const cutout = ref(true)`"
     >
       <div class="w-full max-w-sm rounded-xl bg-surface-container-low">
         <MList segmented>
@@ -478,15 +589,26 @@ const ringtone = ref<string | number | null>('chime')
       title="Navigation List"
       description="Nav variant with rounded active items, ideal for drawers."
       :code="`<template>
-  <MList :nav=&quot;true&quot; :selectable=&quot;true&quot; :selected=&quot;selected&quot; @update:selected=&quot;selected = $event&quot;>
-    <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; value=&quot;inbox&quot; />
-    <MListItem title=&quot;Starred&quot; icon=&quot;star&quot; value=&quot;starred&quot; />
-    <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; value=&quot;sent&quot; />
-    <MListSubheader>Labels</MListSubheader>
-    <MListItem title=&quot;Important&quot; icon=&quot;label_important&quot; value=&quot;important&quot; />
-    <MListItem title=&quot;Work&quot; icon=&quot;label&quot; value=&quot;work&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-xs&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList :nav=&quot;true&quot; :selectable=&quot;true&quot; :selected=&quot;listSelected&quot; @update:selected=&quot;listSelected = $event&quot;>
+        <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; value=&quot;inbox&quot; />
+        <MListItem title=&quot;Starred&quot; icon=&quot;star&quot; value=&quot;starred&quot; />
+        <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; value=&quot;sent&quot; />
+        <MListSubheader>Labels</MListSubheader>
+        <MListItem title=&quot;Important&quot; icon=&quot;label_important&quot; value=&quot;important&quot; />
+        <MListItem title=&quot;Work&quot; icon=&quot;label&quot; value=&quot;work&quot; />
+      </MList>
+    </MCard>
+    <p v-if=&quot;listSelected&quot; class=&quot;mt-2 text-body-medium text-on-surface-variant&quot;>
+      Selected: {{ listSelected }}
+    </p>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MListSubheader, MCard } from '@m3ui-vue/m3ui-vue'
+
+const listSelected = ref<string | number | null>('inbox')`"
     >
       <div class="w-full max-w-xs">
         <MCard variant="outlined" class="overflow-hidden">
@@ -509,15 +631,21 @@ const ringtone = ref<string | number | null>('chime')
       title="Dense & Sections"
       description="Compact list with subheaders dividing sections."
       :code="`<template>
-  <MList :dense=&quot;true&quot; :dividers=&quot;true&quot;>
-    <MListSubheader>Folders</MListSubheader>
-    <MListItem title=&quot;Photos&quot; icon=&quot;photo_library&quot; trailing-text=&quot;245&quot; />
-    <MListItem title=&quot;Documents&quot; icon=&quot;description&quot; trailing-text=&quot;18&quot; />
-    <MListSubheader>Files</MListSubheader>
-    <MListItem title=&quot;resume.pdf&quot; icon=&quot;picture_as_pdf&quot; trailing-text=&quot;2.4 MB&quot; />
-    <MListItem title=&quot;notes.txt&quot; icon=&quot;text_snippet&quot; trailing-text=&quot;12 KB&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList :dense=&quot;true&quot; :dividers=&quot;true&quot;>
+        <MListSubheader>Folders</MListSubheader>
+        <MListItem title=&quot;Photos&quot; icon=&quot;photo_library&quot; trailing-text=&quot;245&quot; />
+        <MListItem title=&quot;Documents&quot; icon=&quot;description&quot; trailing-text=&quot;18&quot; />
+        <MListItem title=&quot;Downloads&quot; icon=&quot;download&quot; trailing-text=&quot;7&quot; />
+        <MListSubheader>Files</MListSubheader>
+        <MListItem title=&quot;resume.pdf&quot; icon=&quot;picture_as_pdf&quot; trailing-text=&quot;2.4 MB&quot; />
+        <MListItem title=&quot;notes.txt&quot; icon=&quot;text_snippet&quot; trailing-text=&quot;12 KB&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MListSubheader, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -538,12 +666,17 @@ const ringtone = ref<string | number | null>('chime')
       title="Disabled Items"
       description="Items can be individually disabled."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Available&quot; icon=&quot;check_circle&quot; :clickable=&quot;true&quot; />
-    <MListItem title=&quot;Unavailable&quot; icon=&quot;block&quot; :disabled=&quot;true&quot; />
-    <MListItem title=&quot;Premium only&quot; icon=&quot;lock&quot; :disabled=&quot;true&quot; subtitle=&quot;Upgrade to unlock&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Available&quot; icon=&quot;check_circle&quot; :clickable=&quot;true&quot; />
+        <MListItem title=&quot;Unavailable&quot; icon=&quot;block&quot; :disabled=&quot;true&quot; />
+        <MListItem title=&quot;Premium only&quot; icon=&quot;lock&quot; :disabled=&quot;true&quot; subtitle=&quot;Upgrade to unlock&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -560,17 +693,29 @@ const ringtone = ref<string | number | null>('chime')
       title="Expandable Items"
       description="Collapsible children, similar to MNavigationDrawer sections."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; :expandable=&quot;true&quot;>
-      <template #children>
-        <MListItem title=&quot;Primary&quot; icon=&quot;label&quot; />
-        <MListItem title=&quot;Social&quot; icon=&quot;group&quot; />
-        <MListItem title=&quot;Promotions&quot; icon=&quot;local_offer&quot; />
-      </template>
-    </MListItem>
-    <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; />
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Inbox&quot; icon=&quot;inbox&quot; :expandable=&quot;true&quot;>
+          <template #children>
+            <MListItem title=&quot;Primary&quot; icon=&quot;label&quot; />
+            <MListItem title=&quot;Social&quot; icon=&quot;group&quot; />
+            <MListItem title=&quot;Promotions&quot; icon=&quot;local_offer&quot; />
+          </template>
+        </MListItem>
+        <MListItem title=&quot;Starred&quot; icon=&quot;star&quot; :expandable=&quot;true&quot;>
+          <template #children>
+            <MListItem title=&quot;Work&quot; icon=&quot;work&quot; />
+            <MListItem title=&quot;Personal&quot; icon=&quot;person&quot; />
+          </template>
+        </MListItem>
+        <MListItem title=&quot;Sent&quot; icon=&quot;send&quot; />
+        <MListItem title=&quot;Trash&quot; icon=&quot;delete&quot; />
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -599,23 +744,31 @@ const ringtone = ref<string | number | null>('chime')
       title="Controls Inside Rows"
       description="A switch or button in #trailing has its own state layer: pressing it doesn't press the row. On an expandable item the switch doesn't open or close it, and indent narrows the children's indent for small screens."
       :code="`<template>
-  <MList>
-    <MListItem title=&quot;Wi-Fi&quot; icon=&quot;wifi&quot; clickable>
-      <template #trailing>
-        <MIconButton icon=&quot;settings&quot; label=&quot;Wi-Fi settings&quot; />
-      </template>
-    </MListItem>
-    <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; expandable :indent=&quot;12&quot;>
-      <template #trailing>
-        <MSwitch v-model=&quot;notify&quot; />
-      </template>
-      <template #children>
-        <MListItem title=&quot;Sounds&quot; icon=&quot;volume_up&quot; />
-        <MListItem title=&quot;Badges&quot; icon=&quot;circle_notifications&quot; />
-      </template>
-    </MListItem>
-  </MList>
+  <div class=&quot;w-full max-w-sm&quot;>
+    <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+      <MList>
+        <MListItem title=&quot;Wi-Fi&quot; subtitle=&quot;Home network&quot; icon=&quot;wifi&quot; clickable>
+          <template #trailing>
+            <MIconButton icon=&quot;settings&quot; label=&quot;Wi-Fi settings&quot; />
+          </template>
+        </MListItem>
+        <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; expandable :indent=&quot;12&quot;>
+          <template #trailing>
+            <MSwitch v-model=&quot;notify&quot; />
+          </template>
+          <template #children>
+            <MListItem title=&quot;Sounds&quot; icon=&quot;volume_up&quot; clickable />
+            <MListItem title=&quot;Badges&quot; icon=&quot;circle_notifications&quot; clickable />
+          </template>
+        </MListItem>
+      </MList>
+    </MCard>
+  </div>
 </template>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard, MSwitch, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const notify = ref(true)`"
     >
       <div class="w-full max-w-sm">
         <MCard variant="outlined" class="overflow-hidden">
@@ -642,10 +795,29 @@ const ringtone = ref<string | number | null>('chime')
     <ComponentDemo
       title="Segmented"
       description="Each item has its own background and rounded corners, visually grouping them as separate segments."
-      :code="`<MList :segmented=&quot;true&quot; :selectable=&quot;true&quot; v-model:selected=&quot;selected&quot;>
-  <MListItem title=&quot;General&quot; icon=&quot;settings&quot; value=&quot;general&quot; />
-  <MListItem title=&quot;Privacy&quot; icon=&quot;lock&quot; value=&quot;privacy&quot; />
-</MList>`"
+      :code="`<div class=&quot;grid w-full gap-6 sm:grid-cols-2&quot;>
+  <MCard class=&quot;p-0&quot;>
+    <p class=&quot;px-4 pt-4 pb-1 text-title-small font-medium text-on-surface&quot;>Settings</p>
+    <MList :segmented=&quot;true&quot; :selectable=&quot;true&quot; v-model:selected=&quot;listSelected&quot;>
+      <MListItem title=&quot;General&quot; subtitle=&quot;App preferences&quot; icon=&quot;settings&quot; value=&quot;general&quot; />
+      <MListItem title=&quot;Notifications&quot; subtitle=&quot;Alerts and sounds&quot; icon=&quot;notifications&quot; value=&quot;notifications&quot; />
+      <MListItem title=&quot;Privacy&quot; subtitle=&quot;Data and permissions&quot; icon=&quot;lock&quot; value=&quot;privacy&quot; />
+      <MListItem title=&quot;Storage&quot; subtitle=&quot;Manage local data&quot; icon=&quot;storage&quot; value=&quot;storage&quot; />
+    </MList>
+  </MCard>
+  <MCard class=&quot;p-0&quot;>
+    <p class=&quot;px-4 pt-4 pb-1 text-title-small font-medium text-on-surface&quot;>Account</p>
+    <MList :segmented=&quot;true&quot;>
+      <MListItem title=&quot;Profile&quot; subtitle=&quot;fadel@example.com&quot; icon=&quot;person&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+      <MListItem title=&quot;Security&quot; subtitle=&quot;Password and 2FA&quot; icon=&quot;shield&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+      <MListItem title=&quot;Sign out&quot; icon=&quot;logout&quot; :clickable=&quot;true&quot; />
+    </MList>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MCard } from '@m3ui-vue/m3ui-vue'
+
+const listSelected = ref<string | number | null>('inbox')`"
     >
       <div class="grid w-full gap-6 sm:grid-cols-2">
         <MCard class="p-0">
@@ -671,11 +843,28 @@ const ringtone = ref<string | number | null>('chime')
     <ComponentDemo
       title="Flush"
       description="flush drops the padding around the items, so a list lines up with the form fields above or below it instead of sitting 8px inside them."
-      :code="`<MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
-<MList segmented flush>
-  <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; clickable trailing-icon=&quot;chevron_right&quot; />
-  <MListItem title=&quot;Privacy&quot; icon=&quot;lock&quot; clickable trailing-icon=&quot;chevron_right&quot; />
-</MList>`"
+      :code="`<div class=&quot;grid w-full gap-6 sm:grid-cols-2&quot;>
+  <div class=&quot;flex flex-col gap-3&quot;>
+    <p class=&quot;text-label-large text-on-surface-variant&quot;>Default</p>
+    <MTextField v-model=&quot;flushName&quot; label=&quot;Name&quot; />
+    <MList segmented>
+      <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+      <MListItem title=&quot;Privacy&quot; icon=&quot;lock&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+    </MList>
+  </div>
+  <div class=&quot;flex flex-col gap-3&quot;>
+    <p class=&quot;text-label-large text-on-surface-variant&quot;>flush</p>
+    <MTextField v-model=&quot;flushName&quot; label=&quot;Name&quot; />
+    <MList segmented flush>
+      <MListItem title=&quot;Notifications&quot; icon=&quot;notifications&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+      <MListItem title=&quot;Privacy&quot; icon=&quot;lock&quot; :clickable=&quot;true&quot; trailing-icon=&quot;chevron_right&quot; />
+    </MList>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MList, MListItem, MTextField } from '@m3ui-vue/m3ui-vue'
+
+const flushName = ref('')`"
     >
       <div class="grid w-full gap-6 sm:grid-cols-2">
         <div class="flex flex-col gap-3">

@@ -11,6 +11,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const props: PropDef[] = [
   { name: 'items', type: 'T[]', description: 'All the items; only those on screen (plus overscan) are rendered' },
@@ -60,21 +61,51 @@ function loadMore() {
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MVirtualList</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      An <code>MList</code> that only renders the rows on screen, so ten thousand items scroll like ten. Rows can
-      have different heights (each is measured once rendered), it takes MList's selection and selection mode,
-      and <code>end-reached</code> tells you when to load more. Give it a height: it scrolls itself.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MVirtualList</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        An <code>MList</code> that only renders the rows on screen, so ten thousand items scroll like ten. Rows can
+        have different heights (each is measured once rendered), it takes MList's selection and selection mode,
+        and <code>end-reached</code> tells you when to load more. Give it a height: it scrolls itself.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="10,000 rows"
       description="Every fifth row has three lines. Long-press a row to start selecting (multi-select), and jump with scrollToIndex."
-      :code="`<MVirtualList v-model:checked=&quot;checked&quot; :items=&quot;contacts&quot; :item-height=&quot;72&quot; multi-select class=&quot;h-96&quot;>
-  <template #default=&quot;{ item }&quot;>
-    <MListItem :value=&quot;item.id&quot; :title=&quot;item.name&quot; :subtitle=&quot;item.subject&quot; :avatar-name=&quot;item.name&quot; />
-  </template>
-</MVirtualList>`"
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton variant=&quot;tonal&quot; size=&quot;sm&quot; @click=&quot;list?.scrollToIndex(5000, 'center', 'smooth')&quot;>Go to row 5,000</MButton>
+    <MButton variant=&quot;tonal&quot; size=&quot;sm&quot; @click=&quot;list?.scrollToIndex(0)&quot;>Top</MButton>
+    <span class=&quot;self-center text-body-small text-on-surface-variant&quot;>{{ checked.length }} checked</span>
+  </div>
+  <MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+    <MVirtualList ref=&quot;list&quot; v-model:checked=&quot;checked&quot; :items=&quot;contacts&quot; :item-height=&quot;72&quot; multi-select class=&quot;h-96&quot;>
+      <template #default=&quot;{ item }&quot;>
+        <MListItem
+          :value=&quot;item.id&quot;
+          :title=&quot;item.name&quot;
+          :subtitle=&quot;item.subject&quot;
+          :description=&quot;item.long ? 'A longer message that takes a third line, so rows differ in height and are measured.' : undefined&quot;
+          :avatar-name=&quot;item.name&quot;
+        />
+      </template>
+    </MVirtualList>
+  </MCard>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MVirtualList, MListItem, MCard, MButton } from '@m3ui-vue/m3ui-vue'
+
+const NAMES = ['Ana Torres', 'Luis Gómez', 'Marta Ruiz', 'Sofía Lima', 'Pablo Díaz', 'Eva Flores', 'Carlos Vega', 'Lucía Paz']
+const SUBJECTS = ['Design review', 'Release notes', 'Dinner on Saturday?', 'Roadmap Q4', 'Invoice #', 'Flight to Lisbon']
+const make = (from: number, n: number) =>
+  Array.from({ length: n }, (_, k) => {
+    const i = from + k
+    return { id: i, name: NAMES[i % NAMES.length]!, subject: \`\${SUBJECTS[i % SUBJECTS.length]} \${i}\`, long: i % 5 === 0 }
+  })
+const contacts = ref(make(0, 10_000))
+const list = ref<InstanceType<typeof MVirtualList>>()
+const checked = ref<(string | number)[]>([])`"
     >
       <div class="flex w-full max-w-md flex-col gap-3">
         <div class="flex flex-wrap gap-2">
@@ -101,10 +132,38 @@ function loadMore() {
     <ComponentDemo
       title="Infinite feed"
       description="end-reached loads 30 more each time (up to 300), with a loading indicator in #footer."
-      :code="`<MVirtualList :items=&quot;feed&quot; class=&quot;h-80&quot; @end-reached=&quot;loadMore&quot;>
-  <template #default=&quot;{ item }&quot;><MListItem :title=&quot;item.subject&quot; /></template>
-  <template #footer><MLoadingIndicator v-if=&quot;loading&quot; /></template>
-</MVirtualList>`"
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md overflow-hidden&quot;>
+  <MVirtualList :items=&quot;feed&quot; class=&quot;h-80&quot; @end-reached=&quot;loadMore&quot;>
+    <template #default=&quot;{ item }&quot;>
+      <MListItem :title=&quot;item.subject&quot; :subtitle=&quot;item.name&quot; icon=&quot;mail&quot; />
+    </template>
+    <template #footer>
+      <div v-if=&quot;loading&quot; class=&quot;flex justify-center py-4&quot;><MLoadingIndicator /></div>
+    </template>
+  </MVirtualList>
+</MCard>`"
+      :script="`import { ref } from 'vue'
+import { MVirtualList, MListItem, MCard, MLoadingIndicator } from '@m3ui-vue/m3ui-vue'
+
+const NAMES = ['Ana Torres', 'Luis Gómez', 'Marta Ruiz', 'Sofía Lima', 'Pablo Díaz', 'Eva Flores', 'Carlos Vega', 'Lucía Paz']
+const SUBJECTS = ['Design review', 'Release notes', 'Dinner on Saturday?', 'Roadmap Q4', 'Invoice #', 'Flight to Lisbon']
+const make = (from: number, n: number) =>
+  Array.from({ length: n }, (_, k) => {
+    const i = from + k
+    return { id: i, name: NAMES[i % NAMES.length]!, subject: \`\${SUBJECTS[i % SUBJECTS.length]} \${i}\`, long: i % 5 === 0 }
+  })
+
+// Infinite feed
+const feed = ref(make(0, 30))
+const loading = ref(false)
+function loadMore() {
+  if (loading.value || feed.value.length >= 300) return
+  loading.value = true
+  setTimeout(() => {
+    feed.value = [...feed.value, ...make(feed.value.length, 30)]
+    loading.value = false
+  }, 900)
+}`"
     >
       <MCard variant="outlined" class="w-full max-w-md overflow-hidden">
         <MVirtualList :items="feed" class="h-80" @end-reached="loadMore">

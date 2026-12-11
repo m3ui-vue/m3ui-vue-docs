@@ -7,6 +7,7 @@ import SlotsTable from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const circleVal = ref(40)
 // Indeterminate until the size is known, then counting up
@@ -78,20 +79,34 @@ const circleProgressSlots: SlotDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MCircleProgressBar</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A circular progress indicator — a smooth arc, or the M3 Expressive wavy ring that fades between a
-      circle and a bumpy wave near the extremes. The wavy ring goes from indeterminate to a value smoothly: it
-      rotates forward to line up with the start of the track while the arc eases into the value.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MCircleProgressBar</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A circular progress indicator — a smooth arc, or the M3 Expressive wavy ring that fades between a
+        circle and a bumpy wave near the extremes. The wavy ring goes from indeterminate to a value smoothly: it
+        rotates forward to line up with the start of the track while the arc eases into the value.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Circle"
       description="Smooth ring arc — simple and clean."
-      :code="`<MCircleProgressBar variant=&quot;circle&quot; :value=&quot;65&quot; />
-<MCircleProgressBar variant=&quot;circle&quot; :value=&quot;40&quot; color=&quot;secondary&quot; :size=&quot;64&quot; />
-<MCircleProgressBar variant=&quot;circle&quot; :value=&quot;90&quot; color=&quot;tertiary&quot; :size=&quot;56&quot; />`"
-      :script="`import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-8&quot;>
+  <MCircleProgressBar variant=&quot;circle&quot; :value=&quot;value&quot; />
+  <MCircleProgressBar variant=&quot;circle&quot; :value=&quot;value&quot; color=&quot;secondary&quot; :size=&quot;64&quot; />
+  <MCircleProgressBar variant=&quot;circle&quot; :value=&quot;value&quot; color=&quot;tertiary&quot; :size=&quot;56&quot; />
+  <MCircleProgressBar variant=&quot;circle&quot; :value=&quot;value&quot; color=&quot;error&quot; :size=&quot;96&quot; />
+</div>
+<div class=&quot;mt-6 flex items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;remove&quot; @click=&quot;value = Math.max(0, value - 10)&quot;>- 10</MButton>
+  <span class=&quot;w-12 text-center text-title-medium font-medium&quot;>{{ value }}%</span>
+  <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;value = Math.min(100, value + 10)&quot;>+ 10</MButton>
+  <MButton variant=&quot;text&quot; @click=&quot;value = 0&quot;>Reset</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-center gap-8">
         <MCircleProgressBar variant="circle" :value="circleVal" />
@@ -110,10 +125,22 @@ const circleProgressSlots: SlotDef[] = [
     <ComponentDemo
       title="Wavy Circle"
       description="The active arc is a ring of waves (one every 15px) that travel slowly back around it, with the track a gap away from each end. Up to 10% and from 95% the waves smooth out into a plain circle."
-      :code="`<MCircleProgressBar :value=&quot;40&quot; />
-<MCircleProgressBar :value=&quot;75&quot; color=&quot;secondary&quot; />
-<MCircleProgressBar :value=&quot;90&quot; color=&quot;error&quot; :size=&quot;64&quot; />`"
-      :script="`import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-8&quot;>
+  <MCircleProgressBar :value=&quot;value&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; color=&quot;secondary&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; color=&quot;tertiary&quot; :size=&quot;64&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; color=&quot;error&quot; :size=&quot;96&quot; />
+</div>
+<div class=&quot;mt-6 flex items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;remove&quot; @click=&quot;value = Math.max(0, value - 10)&quot;>- 10</MButton>
+  <span class=&quot;w-12 text-center text-title-medium font-medium&quot;>{{ value }}%</span>
+  <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;value = Math.min(100, value + 10)&quot;>+ 10</MButton>
+  <MButton variant=&quot;text&quot; @click=&quot;value = 0&quot;>Reset</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-center gap-8">
         <MCircleProgressBar :value="circleVal" />
@@ -132,11 +159,13 @@ const circleProgressSlots: SlotDef[] = [
     <ComponentDemo
       title="Indeterminate"
       description="When the duration is unknown, use indeterminate: the arc grows and shrinks while it turns, 6 seconds a cycle. The wavy variant spins a wavy arc over its track; the circle variant has no track unless you set trackColor."
-      :code="`<MCircleProgressBar indeterminate />
-<MCircleProgressBar indeterminate variant=&quot;circle&quot; />
-<MCircleProgressBar indeterminate color=&quot;secondary&quot; />
-<MCircleProgressBar indeterminate color=&quot;tertiary&quot; :size=&quot;64&quot; />
-<MCircleProgressBar indeterminate color=&quot;error&quot; :size=&quot;96&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-8&quot;>
+  <MCircleProgressBar indeterminate />
+  <MCircleProgressBar indeterminate variant=&quot;circle&quot; />
+  <MCircleProgressBar indeterminate color=&quot;secondary&quot; />
+  <MCircleProgressBar indeterminate color=&quot;tertiary&quot; :size=&quot;64&quot; />
+  <MCircleProgressBar indeterminate color=&quot;error&quot; :size=&quot;96&quot; />
+</div>`"
       :script="`import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'`"
     >
       <div class="flex flex-wrap items-center gap-8">
@@ -151,7 +180,30 @@ const circleProgressSlots: SlotDef[] = [
     <ComponentDemo
       title="From indeterminate to a value"
       description="Turn indeterminate off once the value is known: the spinning arc rotates forward into place and eases into the value instead of jumping."
-      :code="`<MCircleProgressBar :indeterminate=&quot;!sizeKnown&quot; :value=&quot;progress&quot; />`"
+      :code="`<div class=&quot;flex items-center gap-6&quot;>
+  <MCircleProgressBar :indeterminate=&quot;fetching&quot; :value=&quot;fetched&quot; />
+  <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; @click=&quot;restartFetch&quot;>Start</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
+
+// Indeterminate until the size is known, then counting up
+const fetching = ref(true)
+const fetched = ref(0)
+let fetchTimer = 0
+function restartFetch() {
+  clearInterval(fetchTimer)
+  fetching.value = true
+  fetched.value = 0
+  setTimeout(() => {
+    fetched.value = 35
+    fetching.value = false
+    fetchTimer = window.setInterval(() => {
+      fetched.value = Math.min(100, fetched.value + 10)
+      if (fetched.value >= 100) clearInterval(fetchTimer)
+    }, 500)
+  }, 1800)
+}`"
     >
       <div class="flex items-center gap-6">
         <MCircleProgressBar :indeterminate="fetching" :value="fetched" />
@@ -162,11 +214,47 @@ const circleProgressSlots: SlotDef[] = [
     <ComponentDemo
       title="Play Store download"
       description="Use the default slot to embed any content inside the ring. The percentage label is hidden automatically when the slot is used."
-      :code="`<script setup>
+      :code="`<div class=&quot;flex flex-col items-center gap-4 py-4&quot;>
+  <MCircleProgressBar
+    v-if=&quot;dlPhase !== 'idle' &amp;&amp; dlPhase !== 'installed'&quot;
+    :value=&quot;dlPhase === 'downloading' ? Math.round(dlProgress) : undefined&quot;
+    :indeterminate=&quot;dlPhase === 'installing'&quot;
+    :size=&quot;120&quot;
+    color=&quot;primary&quot;
+  >
+    <div
+      style=&quot;width:58px;height:58px;border-radius:14px;background:#1DB954;display:flex;align-items:center;justify-content:center&quot;
+    >
+      <MIcon name=&quot;headphones&quot; :size=&quot;30&quot; style=&quot;color:white&quot; />
+    </div>
+  </MCircleProgressBar>
+
+  <div
+    v-else
+    style=&quot;width:72px;height:72px;border-radius:16px;background:#1DB954;display:flex;align-items:center;justify-content:center&quot;
+  >
+    <MIcon name=&quot;headphones&quot; :size=&quot;38&quot; style=&quot;color:white&quot; />
+  </div>
+
+  <div class=&quot;text-center&quot;>
+    <p class=&quot;text-title-medium font-medium&quot;>Wavify</p>
+    <p class=&quot;text-body-small text-on-surface-variant&quot;>Music &amp;amp; Podcasts · 48 MB</p>
+  </div>
+
+  <MButton v-if=&quot;dlPhase === 'idle'&quot; variant=&quot;filled&quot; icon=&quot;download&quot; @click=&quot;startInstall&quot;>Install</MButton>
+  <MButton v-else-if=&quot;dlPhase === 'downloading'&quot; variant=&quot;outlined&quot; @click=&quot;cancelDl&quot;>
+    {{ Math.round(dlProgress) }}% · Cancel
+  </MButton>
+  <MButton v-else-if=&quot;dlPhase === 'installing'&quot; variant=&quot;outlined&quot; :disabled=&quot;true&quot;>Installing…</MButton>
+  <MButton v-else variant=&quot;tonal&quot; icon=&quot;open_in_new&quot; @click=&quot;cancelDl&quot;>Open</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+
 type DlPhase = 'idle' | 'downloading' | 'installing' | 'installed'
-const dlPhase    = ref&lt;DlPhase&gt;('idle')
+const dlPhase = ref<DlPhase>('idle')
 const dlProgress = ref(0)
-let dlTimer: ReturnType&lt;typeof setInterval&gt; | null = null
+let dlTimer: ReturnType<typeof setInterval> | null = null
 
 function startInstall() {
   if (dlPhase.value !== 'idle') return
@@ -174,57 +262,22 @@ function startInstall() {
   dlProgress.value = 0
   dlTimer = setInterval(() => {
     const r = Math.random()
-    const inc = r &lt; 0.15 ? 0 : 0.2 + Math.random() * 1.8
+    const inc = r < 0.15 ? 0 : 0.2 + Math.random() * 1.8
     dlProgress.value = Math.min(100, dlProgress.value + inc)
-    if (dlProgress.value &gt;= 100) {
+    if (dlProgress.value >= 100) {
       clearInterval(dlTimer!); dlTimer = null
       setTimeout(() => {
         dlPhase.value = 'installing'
-        setTimeout(() => { dlPhase.value = 'installed' }, 2000)
-      }, 350)
+        setTimeout(() => { dlPhase.value = 'installed' }, 2500)
+      }, 1300)
     }
   }, 40)
 }
 function cancelDl() {
   if (dlTimer) { clearInterval(dlTimer); dlTimer = null }
-  dlPhase.value = 'idle'; dlProgress.value = 0
-}
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;div class=&quot;flex flex-col items-center gap-4&quot;&gt;
-    &lt;!-- ring shown while downloading / installing --&gt;
-    &lt;MCircleProgressBar
-      v-if=&quot;dlPhase !== 'installed'&quot;
-      :value=&quot;dlPhase === 'downloading' ? Math.round(dlProgress) : undefined&quot;
-      :indeterminate=&quot;dlPhase === 'installing'&quot;
-      :size=&quot;120&quot;
-    &gt;
-      &lt;div style=&quot;width:58px;height:58px;border-radius:14px;background:#1DB954;
-                  display:flex;align-items:center;justify-content:center&quot;&gt;
-        &lt;MIcon name=&quot;headphones&quot; :size=&quot;30&quot; style=&quot;color:white&quot; /&gt;
-      &lt;/div&gt;
-    &lt;/MCircleProgressBar&gt;
-
-    &lt;!-- idle / installed: just the icon, larger --&gt;
-    &lt;div v-else style=&quot;width:72px;height:72px;border-radius:16px;background:#1DB954;
-                       display:flex;align-items:center;justify-content:center&quot;&gt;
-      &lt;MIcon name=&quot;headphones&quot; :size=&quot;38&quot; style=&quot;color:white&quot; /&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;text-center&quot;&gt;
-      &lt;p class=&quot;text-title-medium font-medium&quot;&gt;Wavify&lt;/p&gt;
-      &lt;p class=&quot;text-body-small text-on-surface-variant&quot;&gt;Music &amp;amp; Podcasts · 48 MB&lt;/p&gt;
-    &lt;/div&gt;
-
-    &lt;MButton v-if=&quot;dlPhase === 'idle'&quot; variant=&quot;filled&quot; @click=&quot;startInstall&quot;&gt;Install&lt;/MButton&gt;
-    &lt;MButton v-else-if=&quot;dlPhase === 'downloading'&quot; variant=&quot;outlined&quot; @click=&quot;cancelDl&quot;&gt;
-      {{ Math.round(dlProgress) }}%  ·  Cancel
-    &lt;/MButton&gt;
-    &lt;MButton v-else-if=&quot;dlPhase === 'installing'&quot; variant=&quot;outlined&quot; disabled&gt;Installing…&lt;/MButton&gt;
-    &lt;MButton v-else variant=&quot;tonal&quot; icon=&quot;open_in_new&quot; @click=&quot;cancelDl&quot;&gt;Open&lt;/MButton&gt;
-  &lt;/div&gt;
-&lt;/template&gt;`"
+  dlPhase.value = 'idle'
+  dlProgress.value = 0
+}`"
     >
       <div class="flex flex-col items-center gap-4 py-4">
         <MCircleProgressBar
@@ -265,10 +318,22 @@ function cancelDl() {
     <ComponentDemo
       title="Thickness"
       description="Use the thickness prop to scale the ring stroke. Works on both variants and with the slot."
-      :code="`<MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;1&quot; label=&quot;1px&quot; />
-<MCircleProgressBar :value=&quot;60&quot; label=&quot;4px (default)&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;6&quot; label=&quot;6px&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :thickness=&quot;10&quot; label=&quot;10px&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-end gap-8&quot;>
+  <MCircleProgressBar :value=&quot;value&quot; :thickness=&quot;1&quot; label=&quot;1px&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; label=&quot;4px (default)&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; :thickness=&quot;6&quot; label=&quot;6px&quot; color=&quot;secondary&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; :thickness=&quot;10&quot; label=&quot;10px&quot; color=&quot;tertiary&quot; :size=&quot;100&quot; />
+</div>
+<div class=&quot;mt-5 flex items-center gap-3&quot;>
+  <MButton variant=&quot;tonal&quot; icon=&quot;remove&quot; @click=&quot;value = Math.max(0, value - 10)&quot;>- 10</MButton>
+  <span class=&quot;w-12 text-center text-title-medium font-medium&quot;>{{ value }}%</span>
+  <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;value = Math.min(100, value + 10)&quot;>+ 10</MButton>
+  <MButton variant=&quot;text&quot; @click=&quot;value = 0&quot;>Reset</MButton>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar, MButton } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-end gap-8">
         <MCircleProgressBar :value="circleVal" :thickness="1" label="1px" />
@@ -287,9 +352,17 @@ function cancelDl() {
     <ComponentDemo
       title="Custom colors"
       description="color and trackColor also take any CSS color: white over a photo or a video, or a brand color. Without trackColor, a CSS color gets a track of itself at 24%."
-      :code="`<MCircleProgressBar :value=&quot;60&quot; color=&quot;#fff&quot; track-color=&quot;rgb(255 255 255 / 0.3)&quot; />
-<MCircleProgressBar :value=&quot;60&quot; color=&quot;#1db954&quot; />
-<MCircleProgressBar :value=&quot;60&quot; variant=&quot;wavy&quot; color=&quot;#e8590c&quot; track-color=&quot;surface-container-highest&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-center gap-8&quot;>
+  <div class=&quot;flex h-24 w-24 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-700 to-fuchsia-600&quot;>
+    <MCircleProgressBar :value=&quot;value&quot; color=&quot;#fff&quot; track-color=&quot;rgb(255 255 255 / 0.3)&quot; />
+  </div>
+  <MCircleProgressBar :value=&quot;value&quot; color=&quot;#1db954&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; variant=&quot;wavy&quot; color=&quot;#e8590c&quot; track-color=&quot;surface-container-highest&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-center gap-8">
         <div class="flex h-24 w-24 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-700 to-fuchsia-600">
@@ -303,10 +376,16 @@ function cancelDl() {
     <ComponentDemo
       title="Gap and wave"
       description="The M3 parameters of CircularWavyProgressIndicator: gapSize between the ring and the track, and the wavelength, waveSpeed and amplitude (a fraction, or a function of the progress) of the waves."
-      :code="`<MCircleProgressBar :value=&quot;60&quot; variant=&quot;circle&quot; :gap-size=&quot;10&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :wavelength=&quot;8&quot; :size=&quot;64&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :wave-speed=&quot;0&quot; :size=&quot;64&quot; />
-<MCircleProgressBar :value=&quot;98&quot; :amplitude=&quot;1&quot; :size=&quot;64&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-end gap-8&quot;>
+  <MCircleProgressBar :value=&quot;value&quot; variant=&quot;circle&quot; :gap-size=&quot;10&quot; label=&quot;gap-size 10&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; :wavelength=&quot;8&quot; :size=&quot;64&quot; label=&quot;wavelength 8&quot; />
+  <MCircleProgressBar :value=&quot;value&quot; :wave-speed=&quot;0&quot; :size=&quot;64&quot; label=&quot;wave-speed 0&quot; />
+  <MCircleProgressBar :value=&quot;98&quot; :amplitude=&quot;1&quot; :size=&quot;64&quot; label=&quot;amplitude 1 at 98%&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-end gap-8">
         <MCircleProgressBar :value="circleVal" variant="circle" :gap-size="10" label="gap-size 10" />
@@ -319,11 +398,20 @@ function cancelDl() {
     <ComponentDemo
       title="Same size, different wavelength"
       description="wavelength is the length of one wave along the ring, in px (15 by default, CircularProgressIndicatorTokens.ActiveWaveWavelength). The ring fits a whole number of waves, round(circumference / wavelength) and at least 5, so at the same size a shorter wavelength gives more, tighter waves and a longer one fewer, wider ones."
-      :code="`<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;8&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;10&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; />  <!-- 15, the default -->
-<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;20&quot; />
-<MCircleProgressBar :value=&quot;60&quot; :size=&quot;64&quot; :wavelength=&quot;30&quot; />`"
+      :code="`<div class=&quot;flex flex-wrap items-end gap-8&quot;>
+  <MCircleProgressBar
+    v-for=&quot;w in [8, 10, 15, 20, 30]&quot;
+    :key=&quot;w&quot;
+    :value=&quot;value&quot;
+    :size=&quot;64&quot;
+    :wavelength=&quot;w&quot;
+    :label=&quot;w === 15 ? 'wavelength 15 (default)' : \`wavelength \${w}\`&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
+
+const value = ref(40)`"
     >
       <div class="flex flex-wrap items-end gap-8">
         <MCircleProgressBar

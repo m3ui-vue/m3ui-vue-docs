@@ -10,6 +10,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const spotlightOpen = ref(false)
 const spotlightResults = ref<SpotlightResult[]>([])
@@ -73,21 +74,30 @@ const spotlightSearchTypes: TypeDef[] = [
 
 <template>
   <div>
-    <h1 class="mb-2 text-headline-large font-medium">MSpotlightSearch</h1>
-    <p class="mb-8 text-body-large text-on-surface-variant">
-      A spotlight-style search overlay. Unlike MCommandPalette, it doesn't filter internally — you own the
-      results array and update it from the search event, which makes it a natural fit for async/remote search.
-    </p>
+    <PageHeader>
+      <h1 class="mb-2 text-headline-large font-medium">MSpotlightSearch</h1>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        A spotlight-style search overlay. Unlike MCommandPalette, it doesn't filter internally — you own the
+        results array and update it from the search event, which makes it a natural fit for async/remote search.
+      </p>
+    </PageHeader>
 
     <ComponentDemo
       title="Spotlight Search"
       description="A spotlight-style search overlay with filtered results. Press / to open, or use the button below."
-      :code="`<script setup>
-import { ref } from 'vue'
+      :code="`<MButton @click=&quot;open = true&quot;>Open Spotlight</MButton>
+<MSpotlightSearch
+  v-model=&quot;open&quot;
+  :results=&quot;results&quot;
+  placeholder=&quot;Search components...&quot;
+  @search=&quot;onSearch&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSpotlightSearch } from '@m3ui-vue/m3ui-vue'
 import type { SpotlightResult } from '@m3ui-vue/m3ui-vue'
 
 const open = ref(false)
-const results = ref&lt;SpotlightResult[]&gt;([])
+const results = ref<SpotlightResult[]>([])
 
 const allResults: SpotlightResult[] = [
   { id: '1', title: 'MButton', description: 'Action buttons with variants', icon: 'smart_button', category: 'Components' },
@@ -100,21 +110,8 @@ const allResults: SpotlightResult[] = [
 function onSearch(q: string) {
   if (!q.trim()) { results.value = []; return }
   const lower = q.toLowerCase()
-  results.value = allResults.filter(r =&gt;
-    r.title.toLowerCase().includes(lower) || r.description?.toLowerCase().includes(lower)
-  )
-}
-<\/script>
-
-<template>
-  <MButton @click=&quot;open = true&quot;>Open Spotlight</MButton>
-  <MSpotlightSearch
-    v-model=&quot;open&quot;
-    :results=&quot;results&quot;
-    placeholder=&quot;Search components...&quot;
-    @search=&quot;onSearch&quot;
-  />
-</template>`"
+  results.value = allResults.filter(r => r.title.toLowerCase().includes(lower) || r.description?.toLowerCase().includes(lower))
+}`"
     >
       <MButton @click="spotlightOpen = true">Open Spotlight</MButton>
       <MSpotlightSearch
@@ -128,13 +125,27 @@ function onSearch(q: string) {
     <ComponentDemo
       title="Loading State &amp; Debounce"
       description="loading shows a spinner in place of the clear button while an async lookup is in flight; debounce delays the search event so you're not re-querying on every keystroke. Here the 'search' fires 500ms after typing stops and loading tracks that same window."
-      :code="`<MSpotlightSearch
+      :code="`<MButton @click=&quot;open = true&quot;>Open (loading + debounce)</MButton>
+<MSpotlightSearch
   v-model=&quot;open&quot;
-  :results=&quot;results&quot;
+  :results=&quot;[]&quot;
   :loading=&quot;loading&quot;
   :debounce=&quot;300&quot;
   @search=&quot;onSearch&quot;
 />`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSpotlightSearch } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const loading = ref(false)
+// search fires 300ms after typing stops; the spinner stands in for a request
+let loadingTimer: ReturnType<typeof setTimeout> | null = null
+function onSearch(q: string) {
+  if (!q.trim()) { loading.value = false; return }
+  loading.value = true
+  if (loadingTimer) clearTimeout(loadingTimer)
+  loadingTimer = setTimeout(() => { loading.value = false }, 500)
+}`"
     >
       <MButton @click="loadingOpen = true">Open (loading + debounce)</MButton>
       <MSpotlightSearch
