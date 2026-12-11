@@ -37,6 +37,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./clock/ClockExample.vue'),
   },
   {
+    id: 'weather',
+    title: 'Weather',
+    description:
+      'Nimbus, a weather app where the weather is the theme: the whole app re-colors itself from the sky (golden sun, slate rain, violet storms, deep blue nights), the hero shape morphs with it, and scrubbing the hours re-themes it hour by hour. Gauges for UV, wind, pressure and air, a sun path, ten days of ranges, pull to refresh, cities each in their own colors.',
+    icon: 'partly_cloudy_day',
+    uses: ['MScheme', 'MShape', 'MGauge', 'MCircleProgressBar', 'MAnimatedNumber', 'MSparkline', 'MPullToRefresh', 'MBottomSheet', 'MButtonGroup', 'useToast'],
+    component: () => import('./weather/WeatherExample.vue'),
+  },
+  {
     id: 'habits',
     title: 'Habits',
     description:

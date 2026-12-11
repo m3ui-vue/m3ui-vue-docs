@@ -262,6 +262,17 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         <span class="relative h-[60%] w-[30%] rounded-full" :class="n === 1 ? 'bg-primary' : 'bg-on-surface/15'"><span class="absolute top-1/2 aspect-square h-[70%] -translate-y-1/2 rounded-full" :class="n === 1 ? 'end-[8%] bg-on-primary' : 'start-[8%] bg-outline'" /></span>
       </span>
     </div>
+    <!-- Nimbus: a sun shape behind a big temperature, three hours and a range bar -->
+    <div v-else-if="id === 'weather'" class="@container absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col gap-[5%] overflow-hidden rounded-2xl bg-surface p-[6%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <div class="relative flex h-[48%] flex-col justify-end overflow-hidden rounded-[18%] bg-primary-container px-[10%] pb-[8%]">
+        <MShape shape="VerySunny" class="absolute -end-[25%] -top-[30%] aspect-square w-[85%] text-primary/60 transition-transform duration-1000 group-hover:rotate-90" />
+        <span class="relative text-[26cqw] font-light leading-none tracking-[-0.05em] text-on-primary-container">24°</span>
+      </div>
+      <div class="flex justify-between px-[4%]">
+        <span v-for="n in 4" :key="n" class="flex flex-col items-center gap-[20%]"><span class="aspect-square w-[9cqw] rounded-full" :class="n === 1 ? 'bg-primary' : 'bg-on-surface/20'" /><span class="h-[2cqw] w-[8cqw] rounded-full bg-on-surface/25" /></span>
+      </div>
+      <span v-for="n in 2" :key="'r' + n" class="flex h-[7%] items-center gap-[6%] px-[4%]"><span class="h-full w-[18%] rounded-full bg-on-surface/25" /><span class="relative h-[50%] flex-1 rounded-full bg-surface-container-highest"><span class="absolute inset-y-0 rounded-full bg-gradient-to-r from-tertiary to-primary" :class="n === 1 ? 'start-[10%] end-[25%]' : 'start-[30%] end-[8%]'" /></span></span>
+    </div>
     <!-- Pulse: three activity rings and two habit rows -->
     <div v-else-if="id === 'habits'" class="@container absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col items-center gap-[6%] rounded-2xl bg-surface p-[6%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <span class="relative grid aspect-square w-[78%] place-items-center">
