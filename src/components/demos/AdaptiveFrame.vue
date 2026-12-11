@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Docs-only: a resizable "device" frame for the adaptive layout demos, so the layouts can be
 // seen switching on any screen. Presets set the width; the corner handle drags it freely.
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { MSegmentedButton, useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
 
 const props = withDefaults(defineProps<{ height?: string; initial?: 'phone' | 'tablet' | 'desktop' }>(), {
@@ -20,11 +20,13 @@ const width = ref(presets[props.initial])
 function pick(v: string | number | (string | number)[]) {
   preset.value = v
   width.value = presets[v as keyof typeof presets]
-  // A drag writes the inline width itself, which Vue doesn't know about: set it back explicitly.
   if (frame.value) frame.value.style.width = `${width.value}px`
 }
 
+// The width is written only here, never bound in the template: a drag (CSS resize) writes the inline width itself,
+// and a reactive :style would put the preset's back on every re-render (the size label changes while dragging)
 const frame = ref<HTMLElement>()
+onMounted(() => { if (frame.value) frame.value.style.width = `${width.value}px` })
 const { width: measured, widthClass, heightClass } = useWindowSizeClass(frame)
 </script>
 
@@ -40,7 +42,7 @@ const { width: measured, widthClass, heightClass } = useWindowSizeClass(frame)
       <div
         ref="frame"
         class="overflow-hidden rounded-xl border border-outline-variant bg-surface"
-        :style="{ width: `${width}px`, height, minWidth: '320px', resize: 'horizontal' }"
+        :style="{ height, minWidth: '320px', resize: 'horizontal' }"
       >
         <slot />
       </div>
