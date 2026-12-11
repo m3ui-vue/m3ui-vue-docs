@@ -32,6 +32,7 @@ const groups = [
       { name: 'useAutoGrow', description: 'Grow your own textarea with its text, between a minimum and a maximum of rows.' },
       { name: 'useSpring', description: 'Animate numbers on a real spring, with Material 3\'s motion specs, like the components do.' },
       { name: 'useScrollReveal', description: 'Reveal elements in refs as they scroll into view (the engine behind v-reveal).' },
+      { name: 'useScrollSpy', description: 'Track which section of a page is in view and scroll to one (the engine behind MScrollSpy).' },
       { name: 'useConfetti', description: 'A burst of confetti in expressive shapes and your theme\'s colors, for the end of a flow.' },
       { name: 'useFireworks', description: 'Rockets that burst into rings, hearts and flowers of sparks in your theme\'s colors, for the big moments.' },
       { name: 'useReactions', description: 'An emoji or icon that floats up swaying, like reactions over a live stream or a video call.' },

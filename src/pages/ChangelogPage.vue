@@ -33,6 +33,7 @@ const versions: Version[] = [
         'MCascader: cascading select in the select family',
         'MSwipeActions: swipe a row to reveal its actions',
         'MVirtualGrid: virtualized grid with keyboard and selection',
+        'MScrollSpy and useScrollSpy: on-this-page table of contents',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',

@@ -259,6 +259,7 @@ const options: PropDef[] = [
         <li><code>usePageProgress</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3PageProgress</code></li>
         <li><code>useSpring</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Spring</code></li>
         <li><code>useScrollReveal</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ScrollReveal</code></li>
+        <li><code>useScrollSpy</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ScrollSpy</code></li>
         <li><code>useConfetti</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Confetti</code></li>
         <li><code>useFireworks</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Fireworks</code></li>
         <li><code>useReactions</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Reactions</code></li>
