@@ -312,6 +312,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MSelectionBox: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSelectionBox.vue' },
   MResizable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MResizable.vue' },
   MTreeSelect: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTreeSelect.vue' },
+  MGauge: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MGauge.vue' },
   MSwitch: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSwitch.vue' },
   MTable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTable.vue' },
   MTabs: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTabs.vue' },
