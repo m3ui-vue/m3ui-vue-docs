@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import TableMobileDemo from '@/components/demos/TableMobileDemo.vue'
 
 const dataTableProps: PropDef[] = [
   { name: 'columns', type: 'DataTableColumn[]', description: 'Column definitions — see the type below' },
@@ -49,6 +50,9 @@ const dataTableProps: PropDef[] = [
   { name: 'exportLabel', type: 'string', description: 'Label for the export button (defaults to the locale string)' },
   { name: 'noGroupText', type: 'string', description: 'Text for the ungrouped-rows bucket (defaults to the locale string)' },
   { name: 'minHeight', type: 'string', description: "Reserves a fixed min-height for the table area (any valid CSS min-height value) so switching between loading/empty/loaded doesn't visibly resize the table. Off by default." },
+  { name: 'mobileLayout', type: "'table' | 'priority' | 'list'", default: "'table'", description: "How the table lays out once it's narrower than mobileBreakpoint (its own width): 'table' stays a table that scrolls sideways; 'priority' keeps the mobileColumns top-ranked columns and opens each row in place to show the rest and its actions (a tap on the row, or its chevron); 'list' turns the rows into an M3 list whose tap shows every field in a bottom sheet. With a rowClick listener a tap emits it instead, and only the chevron opens a row. A plus, not an M3 pattern" },
+  { name: 'mobileBreakpoint', type: 'number', default: '600', description: "The table width (px) below which mobileLayout applies (M3's compact width class)" },
+  { name: 'mobileColumns', type: 'number', default: '2', description: "How many of the ranked columns mobileLayout='priority' keeps in the table (the list always uses three)" },
 ]
 
 const dataTableEvents: EventDef[] = [
@@ -83,6 +87,7 @@ const dataTableTypes: TypeDef[] = [
       { name: 'align', type: "'left' | 'center' | 'right'", description: 'Text alignment for header and cells' },
       { name: 'pinned', type: "'left' | 'right'", description: 'Pin the column to an edge of the table' },
       { name: 'hidden', type: 'boolean', description: 'Starts hidden; the column menu (columnToggle) can show it' },
+      { name: 'priority', type: 'number', description: 'Where the column ranks in a compact mobileLayout, lowest first: priority keeps the top mobileColumns in the table, list takes the first three as headline, supporting and trailing text. With none ranked, the first two columns' },
       { name: 'render', type: '(value, row, column) => VNodeChild', description: 'Draws the cell: return text or VNodes made with h(). A cell-<key> slot still wins over it' },
     ],
   },
@@ -808,6 +813,34 @@ const viewRowClass = (row: Record<string, any>) => (row.status === 'Inactive' ? 
         />
         <code class="text-body-small text-on-surface-variant">sort: {{ JSON.stringify(viewSort) }} · hidden: {{ JSON.stringify(viewHidden) }}</code>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="On phones (mobileLayout)"
+      description="Once the table is narrower than 600px (its own width, so a narrow column counts too), mobileLayout changes its layout. priority keeps the columns ranked with priority and a tap opens each row in place with the rest of its fields and its actions; list turns the rows into an M3 list (the top three columns as headline, supporting and trailing text) whose tap shows every field in a bottom sheet. Drag the frame's corner or pick a preset to see it switch. Not an M3 pattern: a plus built from M3 lists and sheets."
+      :code="`<MDataTable
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  mobile-layout=&quot;priority&quot;
+  selectable
+>
+  <template #row-actions>
+    <MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; />
+    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; />
+  </template>
+</MDataTable>`"
+      :script="`import { MDataTable, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+// priority ranks the columns a compact layout keeps (lowest first)
+const columns = [
+  { key: 'name', label: 'Name', sortable: true, priority: 1 },
+  { key: 'email', label: 'Email' },
+  { key: 'role', label: 'Role', priority: 2 },
+  { key: 'status', label: 'Status', priority: 3 },
+  { key: 'city', label: 'City' },
+]`"
+    >
+      <TableMobileDemo component="data" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

@@ -11,9 +11,10 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import TableMobileDemo from '@/components/demos/TableMobileDemo.vue'
 
 const tableProps: PropDef[] = [
-  { name: 'columns', type: 'TableColumn[]', description: 'Column definitions: { key, label, sortable?, width?, align? }' },
+  { name: 'columns', type: 'TableColumn[]', description: 'Column definitions: { key, label, sortable?, width?, align?, priority? } (priority ranks the columns a compact mobileLayout keeps, lowest first)' },
   { name: 'rows', type: 'Record<string, any>[]', description: 'Table data rows' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show skeleton loading state' },
   { name: 'emptyText', type: 'string', description: 'Text when no rows (defaults to the locale string)' },
@@ -29,6 +30,9 @@ const tableProps: PropDef[] = [
   { name: 'page', type: 'number', default: '1', description: 'Current page (v-model via update:page)' },
   { name: 'searchPlaceholder', type: 'string', description: 'Placeholder for search input (defaults to the locale string)' },
   { name: 'selectedText', type: 'string', description: 'Text for the selected count badge: a template with {count} (plural blocks allowed, see formatMessage), or a bare word shown after the number (defaults to the locale string)' },
+  { name: 'mobileLayout', type: "'table' | 'priority' | 'list'", default: "'table'", description: "How the table lays out once it's narrower than mobileBreakpoint (its own width): 'table' stays a table that scrolls sideways; 'priority' keeps the mobileColumns top-ranked columns and opens each row in place to show the rest and its actions (a tap on the row, or its chevron); 'list' turns the rows into an M3 list whose tap shows every field in a bottom sheet. With a rowClick listener a tap emits it instead, and only the chevron opens a row. A plus, not an M3 pattern" },
+  { name: 'mobileBreakpoint', type: 'number', default: '600', description: "The table width (px) below which mobileLayout applies (M3's compact width class)" },
+  { name: 'mobileColumns', type: 'number', default: '2', description: "How many of the ranked columns mobileLayout='priority' keeps in the table (the list always uses three)" },
 ]
 
 const tableEvents: EventDef[] = [
@@ -587,6 +591,34 @@ function onFetch(params: TableFetchParams) {
           @update:page="serverPage = $event"
         />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="On phones (mobileLayout)"
+      description="Once the table is narrower than 600px (its own width, so a narrow column counts too), mobileLayout changes its layout. priority keeps the columns ranked with priority and a tap opens each row in place with the rest of its fields and its actions; list turns the rows into an M3 list (the top three columns as headline, supporting and trailing text) whose tap shows every field in a bottom sheet. Drag the frame's corner or pick a preset to see it switch. Not an M3 pattern: a plus built from M3 lists and sheets."
+      :code="`<MTable
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  mobile-layout=&quot;priority&quot;
+  selectable
+>
+  <template #row-actions>
+    <MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; />
+    <MIconButton icon=&quot;delete&quot; label=&quot;Delete&quot; />
+  </template>
+</MTable>`"
+      :script="`import { MTable, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+// priority ranks the columns a compact layout keeps (lowest first)
+const columns = [
+  { key: 'name', label: 'Name', sortable: true, priority: 1 },
+  { key: 'email', label: 'Email' },
+  { key: 'role', label: 'Role', priority: 2 },
+  { key: 'status', label: 'Status', priority: 3 },
+  { key: 'city', label: 'City' },
+]`"
+    >
+      <TableMobileDemo component="table" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
