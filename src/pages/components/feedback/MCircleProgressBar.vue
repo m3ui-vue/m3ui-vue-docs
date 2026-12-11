@@ -69,7 +69,8 @@ const circleProgressProps: PropDef[] = [
   { name: 'wavelength', type: 'number', default: '15', description: 'wavy: length of one wave around the ring, in px; sets how many waves fit (at least 5)' },
   { name: 'waveSpeed', type: 'number', description: 'wavy: how fast the waves travel back around the ring, in px/s. Default one wavelength per second; 0 stops them' },
   { name: 'amplitude', type: 'number | (progress: number) => number', description: 'wavy: wave depth as a fraction (0–1), or a function of the progress (0–1, NaN while indeterminate). Default a plain circle up to 10% and from 95%' },
-  { name: 'label', type: 'string', description: 'Label text below the circle' },
+  { name: 'label', type: 'string', description: "Label text above the circle, and the progress bar's accessible name (what assistive technology reads with the value)" },
+  { name: 'hideLabel', type: 'boolean', default: 'false', description: 'Keep label as the accessible name only, without showing it' },
 ]
 
 const circleProgressSlots: SlotDef[] = [
@@ -426,6 +427,11 @@ const value = ref(40)`"
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
+    <p class="mb-4 text-body-medium text-on-surface-variant">
+      Give every progress indicator a <code>label</code>: it names the progressbar for screen readers. When the
+      surrounding UI already says what's loading (an icon-sized spinner in a button, a ring with custom content),
+      add <code>hide-label</code> to keep the name without showing the text.
+    </p>
     <PropsTable :props="circleProgressProps" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>

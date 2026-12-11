@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MPropertyGrid, MRating, MIcon, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
+import { MPropertyGrid, MRating, MIcon, MSegmentedButton, MCheckbox } from '@m3ui-vue/m3ui-vue'
 import type { PropertyField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -253,6 +253,237 @@ const schema: PropertyField[] = [
   { key: 'open', label: 'Open now', type: 'boolean' },
 ]`
 
+// ── 6. meta ──────────────────────────────────────────────────────────────────────────────────────────
+const button = ref({
+  label: 'Get started',
+  weight: 'medium',
+  fontSize: 18,
+  radius: 20,
+  angle: 135,
+  stops: [{ color: '#6750a4' }, { color: '#b58392' }],
+})
+const buttonMeta: Record<string, Partial<PropertyField>> = {
+  weight: { type: 'segmented', options: [{ label: 'Regular', value: 'regular' }, { label: 'Medium', value: 'medium' }, { label: 'Bold', value: 'bold' }] },
+  fontSize: { label: 'Font size', unit: 'px', min: 10, max: 40 },
+  radius: { unit: 'px', min: 0, max: 48 },
+  angle: { type: 'slider', min: 0, max: 360, step: 5, unit: '°' },
+  'stops.*.color': { label: 'Color' },
+}
+const buttonStyle = computed(() => {
+  const b = button.value
+  return {
+    background: `linear-gradient(${b.angle}deg, ${b.stops.map((s) => s.color).join(', ')})`,
+    borderRadius: `${b.radius}px`,
+    fontWeight: b.weight === 'bold' ? 700 : b.weight === 'medium' ? 500 : 400,
+    fontSize: `${b.fontSize}px`,
+  }
+})
+const metaCode = `<div class="flex w-full flex-wrap items-start gap-4">
+  <div class="flex min-h-40 min-w-56 flex-1 items-center justify-center rounded-lg bg-surface-container-low p-6">
+    <div class="px-6 py-3 text-white" :style="buttonStyle">{{ button.label }}</div>
+  </div>
+  <MPropertyGrid
+    v-model="button"
+    :meta="meta"
+    density="compact"
+    :label-width="96"
+    class="w-80 max-w-full rounded-lg bg-surface-container p-2"
+  />
+</div>`
+const metaScript = `import { computed, ref } from 'vue'
+import { MPropertyGrid, type PropertyField } from '@m3ui-vue/m3ui-vue'
+
+const button = ref({
+  label: 'Get started',
+  weight: 'medium',
+  fontSize: 18,
+  radius: 20,
+  angle: 135,
+  stops: [{ color: '#6750a4' }, { color: '#b58392' }],
+})
+
+// No schema: meta only tunes what inference can't work out, by dot path (* = any array index)
+const meta: Record<string, Partial<PropertyField>> = {
+  weight: { type: 'segmented', options: [{ label: 'Regular', value: 'regular' }, { label: 'Medium', value: 'medium' }, { label: 'Bold', value: 'bold' }] },
+  fontSize: { label: 'Font size', unit: 'px', min: 10, max: 40 },
+  radius: { unit: 'px', min: 0, max: 48 },
+  angle: { type: 'slider', min: 0, max: 360, step: 5, unit: '°' },
+  'stops.*.color': { label: 'Color' },
+}
+
+const buttonStyle = computed(() => {
+  const b = button.value
+  return {
+    background: \`linear-gradient(\${b.angle}deg, \${b.stops.map((s) => s.color).join(', ')})\`,
+    borderRadius: \`\${b.radius}px\`,
+    fontWeight: b.weight === 'bold' ? 700 : b.weight === 'medium' ? 500 : 400,
+    fontSize: \`\${b.fontSize}px\`,
+  }
+})`
+
+// ── 7. Several objects at once ───────────────────────────────────────────────────────────────────────
+type Sticker = { id: string; name: string; position: { x: number; y: number }; size: number; fill: string; visible: boolean }
+const stickers = ref<Sticker[]>([
+  { id: 'sun', name: 'Sun', position: { x: 60, y: 60 }, size: 34, fill: '#f2b705', visible: true },
+  { id: 'sea', name: 'Sea', position: { x: 150, y: 100 }, size: 40, fill: '#1f6feb', visible: true },
+  { id: 'leaf', name: 'Leaf', position: { x: 240, y: 60 }, size: 28, fill: '#2da44e', visible: true },
+])
+const picked = ref(['sun', 'sea'])
+const togglePick = (id: string) => {
+  picked.value = picked.value.includes(id) ? picked.value.filter((p) => p !== id) : [...picked.value, id]
+}
+const selection = computed(() => stickers.value.filter((s) => picked.value.includes(s.id)))
+function applyStickers(next: Record<string, unknown>[]) {
+  const byId = new Map(next.map((s) => [s.id, s as unknown as Sticker]))
+  stickers.value = stickers.value.map((s) => byId.get(s.id) ?? s)
+}
+const stickerSchema: PropertyField[] = [
+  { key: 'name', type: 'text' },
+  { key: 'position', type: 'vector', components: ['x', 'y'] },
+  { key: 'size', type: 'slider', min: 8, max: 60 },
+  { key: 'fill', type: 'color' },
+  { key: 'visible', type: 'boolean' },
+]
+const multiCode = `<div class="flex w-full flex-wrap items-start gap-4">
+  <div class="flex min-w-56 flex-1 flex-col gap-2">
+    <div class="flex flex-wrap gap-x-4">
+      <MCheckbox
+        v-for="s in stickers"
+        :key="s.id"
+        :model-value="picked.includes(s.id)"
+        :label="s.name"
+        @update:model-value="toggle(s.id)"
+      />
+    </div>
+    <svg viewBox="0 0 300 160" class="rounded-lg bg-surface-container-low">
+      <circle
+        v-for="s in stickers"
+        :key="s.id"
+        :cx="s.position.x" :cy="s.position.y" :r="s.size"
+        :fill="s.fill" :opacity="s.visible ? 1 : 0.15"
+        :stroke="picked.includes(s.id) ? 'var(--color-primary)' : 'none'" stroke-width="3"
+      />
+    </svg>
+  </div>
+  <MPropertyGrid
+    v-if="picked.length"
+    :objects="selection"
+    :schema="schema"
+    density="compact"
+    :label-width="88"
+    class="w-80 max-w-full rounded-lg bg-surface-container p-2"
+    @update:objects="apply"
+  />
+  <p v-else class="w-80 max-w-full text-body-medium text-on-surface-variant">Pick a sticker to edit it.</p>
+</div>`
+const multiScript = `import { computed, ref } from 'vue'
+import { MCheckbox, MPropertyGrid, type PropertyField } from '@m3ui-vue/m3ui-vue'
+
+const stickers = ref([
+  { id: 'sun', name: 'Sun', position: { x: 60, y: 60 }, size: 34, fill: '#f2b705', visible: true },
+  { id: 'sea', name: 'Sea', position: { x: 150, y: 100 }, size: 40, fill: '#1f6feb', visible: true },
+  { id: 'leaf', name: 'Leaf', position: { x: 240, y: 60 }, size: 28, fill: '#2da44e', visible: true },
+])
+const picked = ref(['sun', 'sea'])
+const toggle = (id: string) => {
+  picked.value = picked.value.includes(id) ? picked.value.filter((p) => p !== id) : [...picked.value, id]
+}
+
+// The selection goes in as objects; edits come back as the edited copies
+const selection = computed(() => stickers.value.filter((s) => picked.value.includes(s.id)))
+function apply(next: Record<string, unknown>[]) {
+  const byId = new Map(next.map((s) => [s.id, s]))
+  stickers.value = stickers.value.map((s) => (byId.get(s.id) as typeof s) ?? s)
+}
+
+const schema: PropertyField[] = [
+  { key: 'name', type: 'text' },
+  { key: 'position', type: 'vector', components: ['x', 'y'] },
+  { key: 'size', type: 'slider', min: 8, max: 60 },
+  { key: 'fill', type: 'color' },
+  { key: 'visible', type: 'boolean' },
+]`
+
+// ── 8. Drilling into nested data ─────────────────────────────────────────────────────────────────────
+const configPath = ref('server')
+const config = ref({
+  name: 'orders-api',
+  release: '2026-12-11',
+  server: {
+    host: '0.0.0.0',
+    port: 8080,
+    workers: 4,
+    tls: { enabled: true, cert: '/etc/ssl/orders.pem', minVersion: '1.2' },
+  },
+  database: { url: 'postgres://db:5432/orders', pool: { min: 2, max: 20 }, logQueries: false },
+  features: [
+    { flag: 'new-checkout', enabled: true, rollout: 50 },
+    { flag: 'gift-cards', enabled: false, rollout: 0 },
+  ],
+  theme: { accent: '#6750a4', radius: 12 },
+})
+const drillCode = `<p class="text-label-large text-on-surface-variant">
+  Showing: <code>{{ path || '(root)' }}</code>
+</p>
+<MPropertyGrid
+  v-model="config"
+  v-model:path="path"
+  drillable
+  root-label="app.config"
+  density="compact"
+  searchable
+  :collapsed="['server.tls', 'features']"
+/>`
+const drillScript = `import { ref } from 'vue'
+import { MPropertyGrid } from '@m3ui-vue/m3ui-vue'
+
+// Where the inspector is: '' is the root. Setting it moves the inspector there
+const path = ref('server')
+const config = ref({
+  name: 'orders-api',
+  release: '2026-12-11',
+  server: {
+    host: '0.0.0.0',
+    port: 8080,
+    workers: 4,
+    tls: { enabled: true, cert: '/etc/ssl/orders.pem', minVersion: '1.2' },
+  },
+  database: { url: 'postgres://db:5432/orders', pool: { min: 2, max: 20 }, logQueries: false },
+  features: [
+    { flag: 'new-checkout', enabled: true, rollout: 50 },
+    { flag: 'gift-cards', enabled: false, rollout: 0 },
+  ],
+  theme: { accent: '#6750a4', radius: 12 },
+})`
+
+// ── 9. Readonly inspector of a selection ─────────────────────────────────────────────────────────────
+const orders = [
+  { id: 'A-1042', status: 'shipped', carrier: 'DHL', total: 89.9, customer: { country: 'AR', vip: true } },
+  { id: 'A-1043', status: 'shipped', carrier: 'DHL', total: 34.5, customer: { country: 'AR', vip: false } },
+  { id: 'A-1051', status: 'shipped', carrier: 'UPS', total: 120, customer: { country: 'AR', vip: true } },
+]
+const ordersMeta: Record<string, Partial<PropertyField>> = {
+  total: { format: (v) => `$${(v as number).toFixed(2)}` },
+}
+const selectionCode = `<MPropertyGrid
+  :objects="orders"
+  :meta="meta"
+  readonly
+  density="compact"
+  class="w-full max-w-md rounded-lg bg-surface-container-low p-2 font-mono"
+/>`
+const selectionScript = `import { MPropertyGrid, type PropertyField } from '@m3ui-vue/m3ui-vue'
+
+// Three orders picked in a table: shared values print, the rest show as mixed
+const orders = [
+  { id: 'A-1042', status: 'shipped', carrier: 'DHL', total: 89.9, customer: { country: 'AR', vip: true } },
+  { id: 'A-1043', status: 'shipped', carrier: 'DHL', total: 34.5, customer: { country: 'AR', vip: false } },
+  { id: 'A-1051', status: 'shipped', carrier: 'UPS', total: 120, customer: { country: 'AR', vip: true } },
+]
+const meta: Record<string, Partial<PropertyField>> = {
+  total: { format: (v) => \`$\${(v as number).toFixed(2)}\` },
+}`
+
 const shapeTransform = computed(() => {
   const s = shape.value
   return `rotate(${s.rotation} ${s.position.x + s.size.w / 2} ${s.position.y + s.size.h / 2})`
@@ -260,8 +491,13 @@ const shapeTransform = computed(() => {
 
 // ── API ──────────────────────────────────────────────────────────────────────────────────────────────
 const props: PropDef[] = [
-  { name: 'modelValue', type: 'Record<string, unknown>', description: 'The object being edited (v-model). Never mutated: every edit emits a copy where only the changed path is copied' },
-  { name: 'schema', type: 'PropertyField[]', description: 'The properties. Left out, it\'s inferred from modelValue (text, number, boolean, #rrggbb colors, YYYY-MM-DD dates, { x, y } / { w, h } vectors, nested objects, arrays)' },
+  { name: 'modelValue', type: 'Record<string, unknown>', description: 'The object being edited (v-model). Never mutated: every edit emits a copy where only the changed path is copied. Not needed with objects' },
+  { name: 'objects', type: 'Record<string, unknown>[]', description: 'Several objects edited at once (v-model:objects), as when a design tool has more than one layer selected. Values they all share show as usual; values that differ read as mixed (a dash on screen, “Mixed” for screen readers). An edit sets the value on every object; changing one component of a vector leaves each object its own value for the others. Takes over from modelValue' },
+  { name: 'schema', type: 'PropertyField[]', description: 'The properties. Left out, it\'s inferred from modelValue, or from all of objects (text, number, boolean, #rrggbb colors, YYYY-MM-DD dates, { x, y } / { w, h } vectors, nested objects, arrays)' },
+  { name: 'meta', type: 'Record<string, Partial<PropertyField>>', description: "Overrides for single properties by full dot path, merged into the schema or the inferred one; * stands for any array index ('stops.*.color'). Tunes an inferred object without writing a schema: an enum's options, units, limits, labels, format" },
+  { name: 'drillable', type: 'boolean', default: 'false', description: 'Nested objects and arrays get an open button that shows only them, with breadcrumbs back to the root' },
+  { name: 'path', type: 'string', description: "With drillable: the dot path of the nested object or array on show (v-model:path); '' is the root" },
+  { name: 'rootLabel', type: 'string', description: "With drillable: the root's breadcrumb. Defaults to the locale's propertyRoot" },
   { name: 'defaults', type: 'Record<string, unknown>', description: 'Values to reset to: a property whose value differs from its default shows a reset button' },
   { name: 'density', type: "'comfortable' | 'compact'", default: "'comfortable'", description: 'comfortable: the library\'s full fields. compact: 32px design-tool boxes and tighter rows, for tool panels' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'outlined'", description: "Comfortable density's fields: their variant" },
@@ -277,13 +513,21 @@ const props: PropDef[] = [
 ]
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'Record<string, unknown>', description: 'The new object after an edit (a copy)' },
-  { name: 'change', payload: '(path: string, value: unknown, oldValue: unknown)', description: 'A property changed' },
+  { name: 'update:objects', payload: 'Record<string, unknown>[]', description: 'With objects: the new array after an edit (only the objects that changed are copies)' },
+  { name: 'update:path', payload: 'string', description: "With drillable: the nested object or array on show ('' is the root)" },
+  { name: 'change', payload: '(path: string, value: unknown, oldValue: unknown)', description: 'A property changed (with objects, oldValue is undefined when it was mixed)' },
 ]
 const slots: SlotDef[] = [
-  { name: 'field-{path}', description: 'Replaces one property\'s editor, by its full dot path (#[`field-style.fill`] for nested ones). Scope: { field, path, value, update, id, labelId, disabled, readonly, error, density }' },
+  { name: 'field-{path}', description: 'Replaces one property\'s editor, by its full dot path (#[`field-style.fill`] for nested ones). Scope: { field, path, value, update, id, labelId, disabled, readonly, error, density, mixed }: mixed is true when editing objects and the value differs across them (value is then undefined)' },
   { name: 'field', description: 'The editor of every type: \'custom\' property. Same scope' },
   { name: 'group-header', description: 'A group\'s header content, inside its toggle button. Scope: { group, open, count }' },
   { name: 'empty', description: 'Shown when no property is (nothing matched the search)' },
+]
+const exposedRows: PropDef[] = [
+  { name: 'reset(path?)', type: 'void', description: 'Resets one property (by path) to its default, or every top-level property that has one' },
+  { name: 'set(path, value)', type: 'void', description: 'Sets a property by path (an immutable update, emitted like an edit)' },
+  { name: 'drill(path)', type: 'void', description: "With drillable: shows the nested object or array at a path ('' for the root)" },
+  { name: 'errors', type: 'Record<string, string>', description: 'The validation messages by path' },
 ]
 const types: TypeDef[] = [
   {
@@ -407,6 +651,105 @@ const types: TypeDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
+      title="Tuning an inferred object with meta"
+      description="No schema, but some keys need help: a string can't tell it's an enum, numbers want units and limits, and each gradient stop can use a better label (* stands for any array index). meta is merged into the inferred properties by path, so you describe only what inference can't work out."
+      :code="metaCode"
+      :script="metaScript"
+    >
+      <div class="flex w-full flex-wrap items-start gap-4">
+        <div class="flex min-h-40 min-w-56 flex-1 items-center justify-center self-stretch rounded-lg bg-surface-container-low p-6">
+          <div class="max-w-full break-words px-6 py-3 text-center text-white" :style="buttonStyle">{{ button.label }}</div>
+        </div>
+        <MPropertyGrid
+          v-model="button"
+          :meta="buttonMeta"
+          density="compact"
+          :label-width="96"
+          class="w-80 max-w-full rounded-lg bg-surface-container p-2"
+        />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Editing several objects at once"
+      description="Pick more than one sticker and edit them together, as in a design tool: v-model:objects takes the array. Shared values show as usual, values that differ show as mixed, and an edit sets every one. Change only x of the position and each sticker keeps its own y."
+      :code="multiCode"
+      :script="multiScript"
+    >
+      <div class="flex w-full flex-wrap items-start gap-4">
+        <div class="flex min-w-56 flex-1 flex-col gap-2">
+          <div class="flex flex-wrap gap-x-4">
+            <MCheckbox
+              v-for="s in stickers"
+              :key="s.id"
+              :model-value="picked.includes(s.id)"
+              :label="s.name"
+              @update:model-value="togglePick(s.id)"
+            />
+          </div>
+          <svg viewBox="0 0 300 160" class="rounded-lg bg-surface-container-low">
+            <circle
+              v-for="s in stickers"
+              :key="s.id"
+              :cx="s.position.x"
+              :cy="s.position.y"
+              :r="Math.max(1, s.size)"
+              :fill="s.fill"
+              :opacity="s.visible ? 1 : 0.15"
+              :stroke="picked.includes(s.id) ? 'var(--color-primary)' : 'none'"
+              stroke-width="3"
+            />
+          </svg>
+        </div>
+        <MPropertyGrid
+          v-if="picked.length"
+          :objects="selection"
+          :schema="stickerSchema"
+          density="compact"
+          :label-width="88"
+          class="w-80 max-w-full rounded-lg bg-surface-container p-2"
+          @update:objects="applyStickers"
+        />
+        <p v-else class="w-80 max-w-full text-body-medium text-on-surface-variant">Pick a sticker to edit it.</p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Drilling into nested data"
+      description="For deep objects (a JSON config, an API response, a scene graph), drillable gives every nested object and array an open button that shows only it, with breadcrumbs back to the root. v-model:path reports where the inspector is, and setting it moves the inspector there."
+      :code="drillCode"
+      :script="drillScript"
+    >
+      <div class="flex w-full max-w-xl flex-col gap-2">
+        <p class="text-label-large text-on-surface-variant">Showing: <code>{{ configPath || '(root)' }}</code></p>
+        <MPropertyGrid
+          v-model="config"
+          v-model:path="configPath"
+          drillable
+          root-label="app.config"
+          density="compact"
+          searchable
+          :collapsed="['server.tls', 'features']"
+        />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Readonly inspector of a selection"
+      description="readonly plus objects: a devtools-style panel over several records, here three orders picked in a table. Shared values print, values that differ show as mixed."
+      :code="selectionCode"
+      :script="selectionScript"
+    >
+      <MPropertyGrid
+        :objects="orders"
+        :meta="ordersMeta"
+        readonly
+        density="compact"
+        class="w-full max-w-md rounded-lg bg-surface-container-low p-2 font-mono"
+      />
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Custom editors"
       description="#field-rating replaces one property's editor; #field draws every type: 'custom' property. The scope's labelId (or id) keeps the row's label naming your control."
       :code="customCode"
@@ -444,6 +787,9 @@ const types: TypeDef[] = [
     <SlotsTable :slots="slots" />
     <h3 class="mb-3 mt-6 text-title-large font-medium">Types</h3>
     <TypesTable :types="types" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Exposed methods</h3>
+    <PropsTable :props="exposedRows" />
 
     <ComponentPager current="MPropertyGrid" />
   </div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { MGauge, MCard, MButton, MIcon } from '@m3ui-vue/m3ui-vue'
+import { MGauge, MCard, MButton, MIcon, MSlider } from '@m3ui-vue/m3ui-vue'
 import type { GaugeRange } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -176,6 +176,77 @@ const budget = ref(1840)
 const eur = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const
 const spend: GaugeRange[] = [{ to: 2000, color: 'primary', label: 'Within' }, { color: 'error', label: 'Over' }]`
 
+// ── Fills its container (size="fill") ──
+const panelWidth = ref(100)
+const fillCode = `<template>
+  <div class="flex w-full flex-col gap-4">
+    <MSlider v-model="width" :min="60" :max="100" :step="5" label="Panel width" show-value />
+    <MCard variant="filled" class="flex gap-4 p-4" :style="{ width: \`\${width}%\` }">
+      <div class="grid min-w-0 flex-1 grid-cols-2 gap-4">
+        <!-- Circular: the diameter is the container's width -->
+        <MGauge :value="72" size="fill" :ticks="4" unit="%" label="CPU" />
+        <MGauge :value="11.2" :max="16" variant="full" size="fill" unit="GB" label="Memory" color="tertiary" />
+        <!-- A bar: its length is the container's width -->
+        <MGauge :value="64" variant="linear" size="fill" unit="%" label="Disk" class="col-span-2" />
+      </div>
+      <!-- A vertical bar is as tall as its container: give the container a height -->
+      <div class="h-56 shrink-0">
+        <MGauge :value="38.2" :min="34" :max="42" variant="linear" orientation="vertical" bulb size="fill" unit="°C" label="Body" />
+      </div>
+    </MCard>
+  </div>
+</template>`
+const fillScript = `import { ref } from 'vue'
+import { MCard, MGauge, MSlider } from '@m3ui-vue/m3ui-vue'
+
+const width = ref(100)`
+
+// ── Concentric rings ──
+const rings = ref({ move: 420, exercise: 24, stand: 9 })
+function nextDay() {
+  rings.value = {
+    move: Math.round(150 + Math.random() * 450),
+    exercise: Math.round(5 + Math.random() * 30),
+    stand: Math.round(3 + Math.random() * 9),
+  }
+}
+const ringsCode = `<template>
+  <div class="flex flex-wrap items-center justify-center gap-8">
+    <!-- Three full rings in one grid cell, each smaller than the last -->
+    <div class="grid place-items-center">
+      <MGauge
+        :value="move" :max="600" variant="full" wavy :amplitude="2" :thickness="14"
+        :size="220" color="error" :show-value="false" label="Move, kcal" hide-label class="[grid-area:1/1]"
+      />
+      <MGauge
+        :value="exercise" :max="30" variant="full" wavy :amplitude="2" :thickness="14"
+        :size="172" color="success" :show-value="false" label="Exercise, min" hide-label class="[grid-area:1/1]"
+      />
+      <MGauge
+        :value="stand" :max="12" variant="full" wavy :amplitude="2" :thickness="14"
+        :size="124" color="info" :show-value="false" label="Stand, h" hide-label class="[grid-area:1/1]"
+      />
+    </div>
+    <ul class="flex flex-col gap-2 text-body-large">
+      <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-error" />Move {{ move }}/600 kcal</li>
+      <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-success" />Exercise {{ exercise }}/30 min</li>
+      <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-info" />Stand {{ stand }}/12 h</li>
+      <li><MButton variant="tonal" icon="today" @click="nextDay">Next day</MButton></li>
+    </ul>
+  </div>
+</template>`
+const ringsScript = `import { ref } from 'vue'
+import { MButton, MGauge } from '@m3ui-vue/m3ui-vue'
+
+const move = ref(420)
+const exercise = ref(24)
+const stand = ref(9)
+function nextDay() {
+  move.value = Math.round(150 + Math.random() * 450)
+  exercise.value = Math.round(5 + Math.random() * 30)
+  stand.value = Math.round(3 + Math.random() * 9)
+}`
+
 const props: PropDef[] = [
   { name: 'value', type: 'number', description: 'The value; drawn clamped to min–max, shown as it is in the text' },
   { name: 'min', type: 'number', default: '0', description: 'Start of the scale' },
@@ -201,12 +272,14 @@ const props: PropDef[] = [
   { name: 'formatValue', type: '(value: number) => string', description: 'Formats the value; overrides format and unit' },
   { name: 'locale', type: 'string', description: "BCP-47 language for numbers; defaults to the app's locale" },
   { name: 'label', type: 'string', description: 'What it measures: shown under the value (above a bar) and the meter\'s accessible name' },
-  { name: 'size', type: 'number', default: '200 / 240 / 24', description: 'Circular: the diameter. linear: the length. signal: the height (px)' },
+  { name: 'hideLabel', type: 'boolean', default: 'false', description: 'Keep label as the accessible name only, without showing it' },
+  { name: 'size', type: "number | 'fill'", default: '200 / 240 / 24', description: "Circular: the diameter. linear: the length. signal: the height (px). 'fill' (circular, linear): as wide as its container, following it as it resizes; a vertical bar takes its container's height instead (give the container one)" },
   { name: 'thickness', type: 'number', description: 'Stroke width (px). Default 7% of the size for circular variants, 12 for a bar; about half when wavy' },
   { name: 'gapSize', type: 'number', default: '4', description: 'Space between the indicator, the track and range segments (M3 TrackActiveSpace)' },
   { name: 'stopSize', type: 'number', default: '4', description: 'Diameter of the stop indicator at the end of the track; 0 hides it' },
   { name: 'wavy', type: 'boolean', default: 'false', description: 'Draw the filled indicator as the M3 Expressive wave' },
   { name: 'wavelength', type: 'number', description: 'wavy: length of one wave (px)' },
+  { name: 'amplitude', type: 'number', description: 'wavy: how far the wave swings from the track\'s center line (px). Default 0.6 of the thickness (at least 2); a smaller one keeps concentric wavy rings apart' },
   { name: 'bars', type: 'number', default: '4', description: 'signal: how many bars' },
   { name: 'animate', type: 'boolean', default: 'true', description: 'Spring to new values; false, or the system\'s reduced motion, jumps' },
   { name: 'motionScheme', type: "'app' | 'standard' | 'expressive'", default: "'app'", description: "The spring (DefaultSpatial) of the app's motion scheme, or a pinned one; expressive overshoots like a real needle" },
@@ -340,6 +413,57 @@ const slots: SlotDef[] = [
           </template>
         </MGauge>
         <MButton variant="tonal" icon="shopping_cart" @click="budget = Math.round(800 + Math.random() * 1800)">Shop</MButton>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Fills its container"
+      description="size=&quot;fill&quot;: circular gauges and bars take their container's width and follow it as it resizes, so they fit any card or grid column. A vertical bar takes its container's height instead. Drag the slider to narrow the panel."
+      :code="fillCode"
+      :script="fillScript"
+    >
+      <div class="flex w-full flex-col gap-4">
+        <MSlider v-model="panelWidth" :min="60" :max="100" :step="5" label="Panel width" show-value />
+        <MCard variant="filled" class="flex gap-4 p-4" :style="{ width: `${panelWidth}%` }">
+          <div class="grid min-w-0 flex-1 grid-cols-2 gap-4">
+            <MGauge :value="72" size="fill" :ticks="4" unit="%" label="CPU" />
+            <MGauge :value="11.2" :max="16" variant="full" size="fill" unit="GB" label="Memory" color="tertiary" />
+            <MGauge :value="64" variant="linear" size="fill" unit="%" label="Disk" class="col-span-2" />
+          </div>
+          <div class="h-56 shrink-0">
+            <MGauge :value="38.2" :min="34" :max="42" variant="linear" orientation="vertical" bulb size="fill" unit="°C" label="Body" />
+          </div>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Concentric rings"
+      description="Three full wavy rings stacked in one spot, like activity rings: a smaller amplitude keeps the waves apart, and hideLabel leaves each label as the meter's accessible name only, with the legend beside them."
+      :code="ringsCode"
+      :script="ringsScript"
+    >
+      <div class="flex flex-wrap items-center justify-center gap-8">
+        <div class="grid place-items-center">
+          <MGauge
+            :value="rings.move" :max="600" variant="full" wavy :amplitude="2" :thickness="14"
+            :size="220" color="error" :show-value="false" label="Move, kcal" hide-label class="[grid-area:1/1]"
+          />
+          <MGauge
+            :value="rings.exercise" :max="30" variant="full" wavy :amplitude="2" :thickness="14"
+            :size="172" color="success" :show-value="false" label="Exercise, min" hide-label class="[grid-area:1/1]"
+          />
+          <MGauge
+            :value="rings.stand" :max="12" variant="full" wavy :amplitude="2" :thickness="14"
+            :size="124" color="info" :show-value="false" label="Stand, h" hide-label class="[grid-area:1/1]"
+          />
+        </div>
+        <ul class="flex flex-col gap-2 text-body-large">
+          <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-error" />Move {{ rings.move }}/600 kcal</li>
+          <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-success" />Exercise {{ rings.exercise }}/30 min</li>
+          <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-info" />Stand {{ rings.stand }}/12 h</li>
+          <li><MButton variant="tonal" icon="today" @click="nextDay">Next day</MButton></li>
+        </ul>
       </div>
     </ComponentDemo>
 

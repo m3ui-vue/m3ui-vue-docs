@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MTabs } from '@m3ui-vue/m3ui-vue'
+import { MTabs, type TabItem } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -8,6 +8,8 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import EventsTable from '@/components/EventsTable.vue'
+import type { EventDef } from '@/components/EventsTable.vue'
 
 const tabsProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Active tab value (v-model)' },
@@ -18,6 +20,13 @@ const tabsProps: PropDef[] = [
   { name: 'edgePadding', type: 'number', default: '52', description: "Space in px before the first and after the last tab of a scrollable row (Compose's ScrollableTabRow edgePadding, 52dp)" },
   { name: 'minTabWidth', type: 'number', default: '90', description: "Narrowest a tab of a scrollable row gets, whatever its content, in px (Compose's minTabWidth, ScrollableTabRowMinTabWidth = 90dp). Fixed rows ignore it" },
   { name: 'divider', type: 'boolean', default: 'true', description: "The 1px outline-variant divider under the row (Compose's divider)" },
+  { name: 'reorderable', type: 'boolean', default: 'false', description: "Lets the user drag tabs into a new order (after a long press on touch) or move the focused tab with Ctrl+Shift (Cmd+Shift on a Mac) and the arrow keys, Home or End. Bind v-model:tabs to keep the new order. The selected tab stays selected and the indicator rides along with it; a scrollable row scrolls by itself when a dragged tab nears its edges. Disabled tabs can't be picked up. Not part of M3: a plus" },
+]
+
+const tabsEvents: EventDef[] = [
+  { name: 'update:modelValue', payload: 'string | number', description: 'The value of the tab you picked' },
+  { name: 'update:tabs', payload: 'TabItem[]', description: 'With reorderable: the tabs in their new order (v-model:tabs)' },
+  { name: 'reorder', payload: '{ from: number, to: number, tabs: TabItem[] }', description: 'With reorderable: emitted alongside update:tabs with the source and destination indices, e.g. to save the order' },
 ]
 
 const activeTab = ref<string | number>('home')
@@ -92,6 +101,141 @@ const manyTabsDemo = [
   { value: 'tab6', label: 'Changelog' },
   { value: 'tab7', label: 'Docs' },
 ]
+
+// ── Reordering (reorderable) ─────────────────────────────────────────────────────────────────────────
+const board = ref<string | number>('roadmap')
+const boards = ref<TabItem[]>([
+  { value: 'roadmap', label: 'Roadmap' },
+  { value: 'sprint', label: 'Sprint 42', badge: 7 },
+  { value: 'bugs', label: 'Bugs', badgeDot: true },
+  { value: 'design', label: 'Design review' },
+])
+const reorderCode = `<MTabs v-model="board" v-model:tabs="boards" reorderable variant="secondary" />
+<p class="mt-4 text-body-medium text-on-surface-variant">
+  Order: {{ boards.map((b) => b.label).join(' · ') }}
+</p>`
+const reorderScript = `import { ref } from 'vue'
+import { MTabs, type TabItem } from '@m3ui-vue/m3ui-vue'
+
+const board = ref<string | number>('roadmap')
+// v-model:tabs keeps the new order
+const boards = ref<TabItem[]>([
+  { value: 'roadmap', label: 'Roadmap' },
+  { value: 'sprint', label: 'Sprint 42', badge: 7 },
+  { value: 'bugs', label: 'Bugs', badgeDot: true },
+  { value: 'design', label: 'Design review' },
+])`
+
+const openDoc = ref<string | number>('q3')
+const docs = ref<TabItem[]>([
+  { value: 'readme', label: 'README.md', icon: 'description' },
+  { value: 'q3', label: 'Q3 forecast.xlsx', icon: 'table_chart' },
+  { value: 'brand', label: 'Brand guidelines.pdf', icon: 'picture_as_pdf' },
+  { value: 'pitch', label: 'Pitch deck', icon: 'slideshow' },
+  { value: 'notes', label: 'Meeting notes', icon: 'sticky_note_2' },
+  { value: 'hiring', label: 'Hiring plan', icon: 'group_add' },
+  { value: 'okr', label: 'OKRs 2027', icon: 'flag' },
+  { value: 'budget', label: 'Budget', icon: 'savings' },
+])
+const docsCode = `<MTabs
+  v-model="open"
+  v-model:tabs="docs"
+  reorderable
+  scrollable
+  variant="secondary"
+  icon-position="leading"
+  :edge-padding="16"
+/>`
+const docsScript = `import { ref } from 'vue'
+import { MTabs, type TabItem } from '@m3ui-vue/m3ui-vue'
+
+const open = ref<string | number>('q3')
+const docs = ref<TabItem[]>([
+  { value: 'readme', label: 'README.md', icon: 'description' },
+  { value: 'q3', label: 'Q3 forecast.xlsx', icon: 'table_chart' },
+  { value: 'brand', label: 'Brand guidelines.pdf', icon: 'picture_as_pdf' },
+  { value: 'pitch', label: 'Pitch deck', icon: 'slideshow' },
+  { value: 'notes', label: 'Meeting notes', icon: 'sticky_note_2' },
+  { value: 'hiring', label: 'Hiring plan', icon: 'group_add' },
+  { value: 'okr', label: 'OKRs 2027', icon: 'flag' },
+  { value: 'budget', label: 'Budget', icon: 'savings' },
+])`
+
+const FEED_KEY = 'm3ui-docs-feed-order'
+const allFeeds: TabItem[] = [
+  { value: 'for-you', label: 'For you', icon: 'auto_awesome' },
+  { value: 'following', label: 'Following', icon: 'group' },
+  { value: 'local', label: 'Nearby', icon: 'near_me' },
+  { value: 'saved', label: 'Saved', icon: 'bookmark' },
+]
+function storedFeeds(): TabItem[] {
+  try {
+    const order: (string | number)[] = JSON.parse(localStorage.getItem(FEED_KEY) ?? '[]')
+    const tabs = order.map((v) => allFeeds.find((t) => t.value === v)).filter((t): t is TabItem => !!t)
+    return tabs.length === allFeeds.length ? tabs : allFeeds
+  } catch {
+    return allFeeds
+  }
+}
+const feeds = ref<TabItem[]>(storedFeeds())
+const feed = ref<string | number>(feeds.value[0]!.value)
+const feedStatus = ref('Drag a tab to reorder your feeds.')
+function saveFeeds({ from, to, tabs }: { from: number; to: number; tabs: TabItem[] }) {
+  localStorage.setItem(FEED_KEY, JSON.stringify(tabs.map((t) => t.value)))
+  feedStatus.value = `Moved “${tabs[to]!.label}” from position ${from + 1} to ${to + 1}. Saved.`
+}
+const feedsCode = `<MTabs v-model="feed" v-model:tabs="feeds" reorderable @reorder="save" />
+<p class="mt-4 text-body-small text-on-surface-variant">{{ status }}</p>`
+const feedsScript = `import { ref } from 'vue'
+import { MTabs, type TabItem } from '@m3ui-vue/m3ui-vue'
+
+const KEY = 'feed-order'
+const all: TabItem[] = [
+  { value: 'for-you', label: 'For you', icon: 'auto_awesome' },
+  { value: 'following', label: 'Following', icon: 'group' },
+  { value: 'local', label: 'Nearby', icon: 'near_me' },
+  { value: 'saved', label: 'Saved', icon: 'bookmark' },
+]
+const order: (string | number)[] = JSON.parse(localStorage.getItem(KEY) ?? '[]')
+const restored = order.map((v) => all.find((t) => t.value === v)).filter((t): t is TabItem => !!t)
+const feeds = ref<TabItem[]>(restored.length === all.length ? restored : all)
+const feed = ref<string | number>(feeds.value[0]!.value)
+const status = ref('Drag a tab to reorder your feeds.')
+
+// reorder: which tab went where, to persist the order or send it to a backend
+function save({ from, to, tabs }: { from: number; to: number; tabs: TabItem[] }) {
+  localStorage.setItem(KEY, JSON.stringify(tabs.map((t) => t.value)))
+  status.value = \`Moved “\${tabs[to]!.label}” from position \${from + 1} to \${to + 1}. Saved.\`
+}`
+
+const pinnedTab = ref<string | number>('overview')
+const pinnedTabs = ref<TabItem[]>([
+  { value: 'overview', label: 'Overview' },
+  { value: 'activity', label: 'Activity', badge: 12 },
+  { value: 'files', label: 'Files' },
+  { value: 'members', label: 'Members' },
+])
+function onPinnedTabs(next: TabItem[]) {
+  const pinned = next.find((t) => t.value === 'overview')!
+  pinnedTabs.value = [pinned, ...next.filter((t) => t !== pinned)]
+}
+const pinnedCode = `<MTabs v-model="tab" :tabs="tabs" reorderable variant="secondary" @update:tabs="onTabs" />`
+const pinnedScript = `import { ref } from 'vue'
+import { MTabs, type TabItem } from '@m3ui-vue/m3ui-vue'
+
+const tab = ref<string | number>('overview')
+const tabs = ref<TabItem[]>([
+  { value: 'overview', label: 'Overview' },
+  { value: 'activity', label: 'Activity', badge: 12 },
+  { value: 'files', label: 'Files' },
+  { value: 'members', label: 'Members' },
+])
+
+// Keep "Overview" pinned first whatever the user drops in front of it
+function onTabs(next: TabItem[]) {
+  const pinned = next.find((t) => t.value === 'overview')!
+  tabs.value = [pinned, ...next.filter((t) => t !== pinned)]
+}`
 </script>
 
 <template>
@@ -396,8 +540,67 @@ const tabs = [
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Reorderable tabs"
+      description="Drag a tab sideways to change the order; on a phone, press and hold it first. With the keyboard, focus a tab and press Ctrl+Shift (Cmd+Shift on a Mac) with the arrow keys; Home and End jump to the ends. The selected tab keeps its indicator while it moves. Not part of M3: a plus."
+      :code="reorderCode"
+      :script="reorderScript"
+    >
+      <div class="w-full max-w-lg">
+        <MTabs v-model="board" v-model:tabs="boards" reorderable variant="secondary" />
+        <p class="mt-4 text-body-medium text-on-surface-variant">
+          Order: {{ boards.map((b) => b.label).join(' · ') }}
+        </p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Browser-style scrollable tabs"
+      description="A long row of open documents: scrollable plus reorderable. Drag a tab towards either end and the row scrolls on its own so the tab can travel all the way."
+      :code="docsCode"
+      :script="docsScript"
+    >
+      <div class="w-full min-w-0">
+        <MTabs
+          v-model="openDoc"
+          v-model:tabs="docs"
+          reorderable
+          scrollable
+          variant="secondary"
+          icon-position="leading"
+          :edge-padding="16"
+        />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Saving the order"
+      description="reorder tells you which tab went where: handy to persist the order (here in localStorage, so it survives a reload) or send it to a backend."
+      :code="feedsCode"
+      :script="feedsScript"
+    >
+      <div class="w-full max-w-lg">
+        <MTabs v-model="feed" v-model:tabs="feeds" reorderable @reorder="saveFeeds" />
+        <p class="mt-4 text-body-small text-on-surface-variant">{{ feedStatus }}</p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Pinned tab"
+      description="Disabled tabs can't be picked up, but others can be dropped on either side of them. To pin a tab instead, handle update:tabs yourself and keep it first: here Overview always leads, whatever the user drops before it."
+      :code="pinnedCode"
+      :script="pinnedScript"
+    >
+      <div class="w-full max-w-lg">
+        <MTabs v-model="pinnedTab" :tabs="pinnedTabs" reorderable variant="secondary" @update:tabs="onPinnedTabs" />
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="tabsProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
+    <EventsTable :events="tabsEvents" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
     <SlotsTable :slots="tabsSlots" />
