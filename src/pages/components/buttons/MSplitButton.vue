@@ -11,7 +11,7 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
 const splitButtonProps: PropDef[] = [
-  { name: 'label', type: 'string', description: 'Main button label' },
+  { name: 'label', type: 'string', description: 'Main button label (or its content in the #leading slot)' },
   { name: 'icon', type: 'string', description: 'Main button icon' },
   { name: 'variant', type: "'filled' | 'tonal' | 'outlined' | 'elevated'", default: "'tonal'", description: 'Visual style' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Color scheme' },
@@ -19,14 +19,20 @@ const splitButtonProps: PropDef[] = [
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables both parts' },
   { name: 'items', type: 'SplitButtonItem[]', description: 'Dropdown menu items — see the type below' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
+  { name: 'trailingAction', type: 'boolean', default: 'false', description: "The trailing button is a plain action of its own (Compose's TrailingButton(onClick)): it emits trailing-click, opens no menu and never turns into the checked circle. Give it a trailing-label" },
+  { name: 'trailingIcon', type: 'string', default: "'arrow_drop_down'", description: "The trailing button's icon (it turns over while the menu is open)" },
+  { name: 'trailingLabel', type: 'string', description: "The trailing button's accessible name; the locale's Menu by default" },
 ]
 
 const splitButtonSlots: SlotDef[] = [
   { name: '#menu', scope: '{ close: () => void }', description: 'Custom dropdown content. Used instead of items. Call close() to dismiss.' },
+  { name: '#leading', description: "The leading button's content instead of icon and label: an avatar, two lines, anything (Compose's SplitButtonLayout takes any leading button)" },
+  { name: '#trailing', scope: '{ open: boolean }', description: "The trailing button's content instead of the arrow. It's still centered optically against the asymmetric shape" },
 ]
 
 const splitButtonEvents = [
   { name: 'click', payload: 'MouseEvent', description: 'Emitted when the main (left) button is clicked' },
+  { name: 'trailing-click', payload: 'MouseEvent', description: 'Emitted when the trailing button is clicked (with trailing-action, its only effect)' },
 ]
 
 const splitButtonTypes: TypeDef[] = [
@@ -53,7 +59,8 @@ const splitItems = [
     <h1 class="mb-2 text-headline-large font-medium">MSplitButton</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A button split into a main action and a dropdown toggle — click the main part for the primary action, the
-      arrow for alternatives.
+      arrow for alternatives. As in Compose, the arrow sits a little toward the flatter inner side so it looks
+      centered in the asymmetric shape, and moves back to the middle as the corners open.
     </p>
 
     <ComponentDemo
@@ -137,6 +144,29 @@ const splitItems = [
         <MSplitButton label="MD" icon="send" size="md" :items="splitItems" />
         <MSplitButton label="LG" icon="send" size="lg" :items="splitItems" />
         <MSplitButton label="XL" icon="send" size="xl" :items="splitItems" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Trailing action and custom content"
+      description="With trailing-action the trailing button does something of its own instead of opening a menu (Compose's TrailingButton(onClick)). The #leading and #trailing slots take any content."
+      :code="`<MSplitButton label=&quot;Play&quot; icon=&quot;play_arrow&quot; trailing-action trailing-icon=&quot;shuffle&quot; trailing-label=&quot;Shuffle&quot; @click=&quot;play&quot; @trailing-click=&quot;shuffle&quot; />
+
+<MSplitButton variant=&quot;filled&quot; :items=&quot;items&quot;>
+  <template #leading>
+    <img src=&quot;/ana.jpg&quot; alt=&quot;&quot; class=&quot;size-6 rounded-full&quot; />
+    Send to Ana
+  </template>
+</MSplitButton>`"
+    >
+      <div class="flex flex-wrap items-center gap-4">
+        <MSplitButton label="Play" icon="play_arrow" trailing-action trailing-icon="shuffle" trailing-label="Shuffle" />
+        <MSplitButton variant="filled" :items="splitItems">
+          <template #leading>
+            <span class="flex size-6 items-center justify-center rounded-full bg-tertiary text-label-small text-on-tertiary">A</span>
+            Send to Ana
+          </template>
+        </MSplitButton>
       </div>
     </ComponentDemo>
 

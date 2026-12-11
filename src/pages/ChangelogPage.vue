@@ -74,6 +74,7 @@ const versions: Version[] = [
         'MLabel, MSnackbarHost + useSnackbarHost (the M3 snackbar anywhere)',
         'MButtonGroup item kinds (clickable / toggleable / custom), weight, animateWidth',
         'MTopAppBar / MBottomAppBar drag to resize; scrollbar colors and thumb state',
+        'MSplitButton trailing action and leading/trailing slots; optically centered arrow',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
