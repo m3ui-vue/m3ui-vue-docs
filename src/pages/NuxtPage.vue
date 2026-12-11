@@ -247,6 +247,7 @@ const options: PropDef[] = [
         <li><code>useThemeTokens</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ThemeTokens</code></li>
         <li><code>useColorPalette</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ColorPalette</code></li>
         <li><code>useToast</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Toast</code></li>
+        <li><code>useSnackbarHost</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3SnackbarHost</code></li>
         <li><code>useConfirm</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Confirm</code></li>
         <li><code>useUndo</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Undo</code></li>
         <li><code>useNotification</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Notification</code></li>

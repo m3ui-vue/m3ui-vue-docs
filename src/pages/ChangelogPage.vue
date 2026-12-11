@@ -19,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.0.1',
-    date: 'Unreleased',
+    date: '2026-12-11',
     changes: {
       added: [
         'MTable and MDataTable mobileLayout (priority columns with rows that open in place, or an M3 list with a bottom sheet), mobileBreakpoint, mobileColumns, column priority',
