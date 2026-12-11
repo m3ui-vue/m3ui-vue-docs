@@ -72,6 +72,7 @@ const versions: Version[] = [
         'createM3UI({ colorScheme: \'expressive\' }): Compose\'s expressive color scheme',
         'createM3UI({ focusRing: \'inset\' }): Compose\'s inset focus ring on every component',
         'MLabel, MSnackbarHost + useSnackbarHost (the M3 snackbar anywhere)',
+        'MButtonGroup item kinds (clickable / toggleable / custom), weight, animateWidth',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

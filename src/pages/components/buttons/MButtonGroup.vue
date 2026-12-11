@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MButtonGroup, MIcon } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MButtonGroup, MIcon, MMenuItem, MToggleButton } from '@m3ui-vue/m3ui-vue'
 import type { ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
@@ -14,7 +16,8 @@ const buttonGroupProps: PropDef[] = [
   { name: 'modelValue', type: 'T | null | T[]', description: "Selected value (null when none), or values with multiSelect (v-model) — any type, typed after the options' values (MButtonGroup is generic over T)" },
   { name: 'options', type: 'ButtonGroupOption<T>[]', description: 'See the type below' },
   { name: 'variant', type: "'standard' | 'connected'", default: "'standard'", description: 'Standard (separated) or connected (joined)' },
-  { name: 'overflow', type: 'boolean', default: 'false', description: "Options that don't fit the group's width go into a ⋮ menu (Compose's overflowIndicator: a filled icon button), by label and icon; choosing one there selects or toggles it. The first options stay. The group then takes its container's width at most. Horizontal only" },
+  { name: 'overflow', type: 'boolean', default: 'false', description: "Options that don't fit the group's width go into a ⋮ menu (Compose's overflowIndicator: a filled icon button), by label and icon, as plain rows (Compose's DropdownMenuItem, no state shown); choosing one there selects or toggles it. The first options stay. The group then takes its container's width at most; weighted options count at their share of the room. Horizontal only" },
+  { name: 'overflowItemState', type: 'boolean', default: 'false', description: "Not M3: overflow rows of select and toggleable options show their state (a ✓ for multi select and toggles, the selected highlight for single select), as before 2.0.0. Off by default, as Compose's plain DropdownMenuItem rows" },
   { name: 'overflowLabel', type: 'string', description: "Accessible name and tooltip of the ⋮ button — defaults to the locale's moreOptions" },
   { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: "A row or a column (Compose's VerticalButtonGroupSample: 2dp apart when connected, full outer corners on the top and bottom buttons). In a column the buttons share the widest one's width" },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: 'Button size' },
@@ -24,17 +27,25 @@ const buttonGroupProps: PropDef[] = [
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Selected button color, for the filled style' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
   { name: 'checkmark', type: 'boolean', default: 'false', description: "A ✓ in place of a selected button's icon, as the older segmented buttons did. Off by default: like Compose's ToggleButtons, a selected button shows its checkedIcon, or its icon filled" },
+  { name: 'expandedRatio', type: 'number', default: '0.15', description: "How much a pressed button grows, as a fraction of its width, taken from its neighbors (Compose's expandedRatio, ButtonGroupDefaults.ExpandedRatio). 0 turns it off; each neighbor still gives at most its content padding. Standard horizontal groups only" },
 ]
 
 const buttonGroupEvents = [
   { name: 'update:modelValue', payload: 'unknown', description: 'Emitted on selection change — powers v-model' },
+  { name: 'item-click', payload: 'ButtonGroupOption<T>', description: "A kind: 'clickable' option was clicked, in the group or the overflow menu" },
+  { name: 'item-checked-change', payload: '[ButtonGroupOption<T>, boolean]', description: "A kind: 'toggleable' option asks for a new checked state" },
+]
+
+const buttonGroupSlots: SlotDef[] = [
+  { name: '#custom-item', scope: '{ option, index, pressed }', description: "A kind: 'custom' option's content in the group (Compose's buttonGroupContent). With animateWidth on the option, give its root w-full so it follows the press growth" },
+  { name: '#custom-menu-item', scope: '{ option, index, close }', description: "A kind: 'custom' option's row in the overflow menu (Compose's menuContent); close() dismisses the menu" },
 ]
 
 // Keyboard (single select = WAI-ARIA APG radio group)
 const groupKeys: [string, string][] = [
   ['Tab', 'Single select: into the group on the selected button (or the first enabled one), then out. Multi select: each button'],
   ['→ ↓ / ← ↑', 'Single select: the next / previous enabled button, selecting it (wraps; ← → follow the page direction)'],
-  ['Space / Enter', 'Selects (single) or toggles (multi) the focused button'],
+  ['Space / Enter', "Presses the focused button (it morphs and grows as under a finger, as Compose's key presses), then selects (single), toggles (multi or toggleable) or runs it (clickable)"],
 ]
 
 const buttonGroupTypes: TypeDef[] = [
@@ -47,9 +58,46 @@ const buttonGroupTypes: TypeDef[] = [
       { name: 'ariaLabel', type: 'string', description: 'Accessible name of an icon-only option (no label)' },
       { name: 'checkedIcon', type: 'string', description: 'Icon while selected (default: icon, filled)' },
       { name: 'disabled', type: 'boolean', description: 'Disables the option' },
+      { name: 'kind', type: "'select' | 'clickable' | 'toggleable' | 'custom'", description: "As ButtonGroupScope's builders. 'select' (default): part of the v-model selection. 'clickable' (clickableItem): a plain action Button, never selected, always Compose's filled Button whatever buttonVariant. 'toggleable' (toggleableItem): a toggle with its own checked state. 'custom' (customItem): drawn by #custom-item, and in the overflow menu by #custom-menu-item" },
+      { name: 'onClick', type: '() => void', description: "clickable: the action (also emitted as item-click)" },
+      { name: 'checked', type: 'boolean', description: 'toggleable: whether it is checked' },
+      { name: 'onCheckedChange', type: '(checked: boolean) => void', description: 'toggleable: called with the new state (also emitted as item-checked-change)' },
+      { name: 'weight', type: 'number', description: "Compose's Modifier.weight: once any option has one, the group fills its container's width and the weighted options share what the others leave, in proportion. Horizontal only" },
+      { name: 'animateWidth', type: 'boolean', description: "custom: grows when pressed and lets its neighbors compress it (Compose's Modifier.animateWidth). Off by default, so a custom item neither grows nor gives way" },
     ],
   },
 ]
+
+// Compose's ButtonGroupSample: plain action buttons that overflow into the ⋮ menu
+const bgActionLog = ref('')
+const bgActions: ButtonGroupOption<number>[] = Array.from({ length: 10 }, (_, i) => ({
+  value: i,
+  label: String(i),
+  kind: 'clickable',
+  onClick: () => { bgActionLog.value = `Clicked ${i}` },
+}))
+
+// One group mixing actions, toggles and a selection, with weights
+const bgAlign = ref<string | null>('left')
+const bgBold = ref(true)
+const bgItalic = ref(false)
+const bgEditorItems = computed<ButtonGroupOption<string>[]>(() => [
+  { value: 'undo', icon: 'undo', ariaLabel: 'Undo', kind: 'clickable', onClick: () => { bgActionLog.value = 'Undo' } },
+  { value: 'bold', label: 'Bold', icon: 'format_bold', kind: 'toggleable', checked: bgBold.value, onCheckedChange: (c) => { bgBold.value = c }, weight: 1 },
+  { value: 'italic', label: 'Italic', icon: 'format_italic', kind: 'toggleable', checked: bgItalic.value, onCheckedChange: (c) => { bgItalic.value = c }, weight: 1 },
+  { value: 'left', icon: 'format_align_left', ariaLabel: 'Align left' },
+  { value: 'center', icon: 'format_align_center', ariaLabel: 'Center' },
+])
+
+// Compose's ButtonGroupWithCustomItemSample: custom toggle buttons, their own menu rows, expandedRatio = 1
+const bgPlaces = [
+  { value: 'work', label: 'Work', icon: 'work' },
+  { value: 'restaurant', label: 'Restaurant', icon: 'restaurant' },
+  { value: 'home', label: 'Home', icon: 'home' },
+]
+const bgPlaceChecked = ref<Record<string, boolean>>({ work: false, restaurant: false, home: false })
+const bgCustomItems: ButtonGroupOption<string>[] = bgPlaces.map((p) => ({ value: p.value, label: p.label, kind: 'custom', animateWidth: true }))
+const bgPlace = (v: unknown) => bgPlaces.find((p) => p.value === v)!
 
 const bgSingle = ref<string | null>('left')
 const bgMulti = ref<string[]>(['bold', 'italic'])
@@ -155,11 +203,73 @@ const priorityOptions: ButtonGroupOption<Priority>[] = [
 
     <ComponentDemo
       title="Overflow"
-      description="With overflow, the options that don't fit go into a ⋮ menu (Compose's ButtonGroup overflowIndicator). Drag the frame's corner: the first options stay as buttons, the rest show in the menu by label and icon, and choosing one there selects it."
+      description="With overflow, the options that don't fit go into a ⋮ menu (Compose's ButtonGroup overflowIndicator). Drag the frame's corner: the first options stay as buttons, the rest show in the menu by label and icon, and choosing one there selects it. The rows are plain, as Compose's (overflow-item-state shows each one's state)."
       :code="`<MButtonGroup v-model=&quot;day&quot; :options=&quot;days&quot; overflow />`"
     >
       <div class="w-[520px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
         <MButtonGroup v-model="bgDay" :options="bgDays" overflow />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Actions, Toggles and Custom Items"
+      description="Like Compose's ButtonGroupScope, an option's kind makes it a plain action button (clickable, ButtonGroupSample: ten actions overflowing into the ⋮ menu), a toggle with its own checked state (toggleable), so one group mixes actions, toggles and a selection, or custom content with its own menu row (custom, ButtonGroupWithCustomItemSample with expanded-ratio 1). weight shares the row's room like Modifier.weight."
+      :code="`<!-- ButtonGroupSample -->
+<MButtonGroup :model-value=&quot;null&quot; overflow
+  :options=&quot;Array.from({ length: 10 }, (_, i) => ({ value: i, label: String(i), kind: 'clickable', onClick: () => {} }))&quot; />
+
+<!-- Mixed: an action, two weighted toggles, a selection -->
+<MButtonGroup v-model=&quot;align&quot; :options=&quot;[
+  { value: 'undo', icon: 'undo', ariaLabel: 'Undo', kind: 'clickable', onClick: undo },
+  { value: 'bold', label: 'Bold', icon: 'format_bold', kind: 'toggleable', checked: bold, onCheckedChange: (c) => (bold = c), weight: 1 },
+  { value: 'italic', label: 'Italic', icon: 'format_italic', kind: 'toggleable', checked: italic, onCheckedChange: (c) => (italic = c), weight: 1 },
+  { value: 'left', icon: 'format_align_left', ariaLabel: 'Align left' },
+  { value: 'center', icon: 'format_align_center', ariaLabel: 'Center' },
+]&quot; />
+
+<!-- ButtonGroupWithCustomItemSample -->
+<MButtonGroup :model-value=&quot;null&quot; :options=&quot;places.map((p) => ({ value: p.value, kind: 'custom', animateWidth: true }))&quot;
+  :expanded-ratio=&quot;1&quot; overflow>
+  <template #custom-item=&quot;{ option }&quot;>
+    <MToggleButton v-model:checked=&quot;checked[option.value]&quot; :icon=&quot;place(option.value).icon&quot; class=&quot;w-full&quot;>
+      {{ place(option.value).label }}
+    </MToggleButton>
+  </template>
+  <template #custom-menu-item=&quot;{ option, close }&quot;>
+    <MMenuItem :icon=&quot;place(option.value).icon&quot; @click=&quot;close()&quot;>{{ place(option.value).label }}</MMenuItem>
+  </template>
+</MButtonGroup>`"
+    >
+      <div class="flex flex-col gap-6">
+        <div>
+          <p class="mb-2 text-label-medium text-on-surface-variant">Clickable items, overflowing</p>
+          <div class="w-[420px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
+            <MButtonGroup :model-value="null" :options="bgActions" overflow />
+          </div>
+        </div>
+        <div>
+          <p class="mb-2 text-label-medium text-on-surface-variant">Mixed, with weights ({{ bgActionLog || 'nothing clicked' }} · bold {{ bgBold }} · italic {{ bgItalic }} · {{ bgAlign }})</p>
+          <div class="w-[560px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
+            <MButtonGroup v-model="bgAlign" :options="bgEditorItems" />
+          </div>
+        </div>
+        <div>
+          <p class="mb-2 text-label-medium text-on-surface-variant">Custom items, expanded-ratio 1</p>
+          <div class="w-[420px] max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
+            <MButtonGroup :model-value="null" :options="bgCustomItems" :expanded-ratio="1" overflow>
+              <template #custom-item="{ option }">
+                <MToggleButton v-model:checked="bgPlaceChecked[option.value as string]" :icon="bgPlace(option.value).icon" class="w-full">
+                  {{ bgPlace(option.value).label }}
+                </MToggleButton>
+              </template>
+              <template #custom-menu-item="{ option, close }">
+                <MMenuItem :icon="bgPlace(option.value).icon" @click="bgPlaceChecked[option.value as string] = !bgPlaceChecked[option.value as string]; close()">
+                  {{ bgPlace(option.value).label }}
+                </MMenuItem>
+              </template>
+            </MButtonGroup>
+          </div>
+        </div>
       </div>
     </ComponentDemo>
 
@@ -324,6 +434,9 @@ const fileFilters = ref(['images'])
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="buttonGroupEvents" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="buttonGroupSlots" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Types</h3>
     <TypesTable :types="buttonGroupTypes" />
