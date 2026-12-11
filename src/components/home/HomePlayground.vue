@@ -264,7 +264,7 @@ const compactWindow = computed(() => widthClass.value === 'compact')
     <!-- FAB menu -->
     <HomeTile v-reveal name="MFabMenu" :to="`${base}/buttons/mfabmenu`" title="A FAB that unfolds." tone="tertiary" class="@3xl:col-span-2">
       <div class="flex min-h-48 flex-1 items-end justify-end">
-        <MFabMenu v-model="fabOpen" icon="add" :items="fabItems" color="tertiary" aria-label="Create" />
+        <MFabMenu v-model="fabOpen" icon="add" :items="fabItems" color="primary" aria-label="Create" />
       </div>
     </HomeTile>
 
