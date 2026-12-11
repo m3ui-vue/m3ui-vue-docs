@@ -41,6 +41,7 @@ const versions: Version[] = [
         'MSideSheet close button is a 40dp MIconButton',
         'Time input fields replace a full value with the typed digit and move on to the minute',
         'MWindow resizes through the shared resize gesture: Escape restores, Shift keeps proportions',
+        'MFlow: Ctrl / ⌘ + drag toggles nodes with the selection box (it used to pan)',
       ],
       fixed: [
         'MScaffold safeArea pads the content only by the insets its bars leave uncovered',

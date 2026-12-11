@@ -235,7 +235,7 @@ const flowProps: PropDef[] = [
   { name: 'wheel', type: "'pan' | 'zoom'", default: "'pan'", description: 'What the plain wheel does; Ctrl + wheel always zooms' },
   { name: 'zoomOnDoubleClick', type: 'boolean', default: 'true', description: 'A double click on the background zooms in' },
   { name: 'panOnDrag', type: 'boolean', default: 'true', description: 'Dragging the background pans; off, it draws a selection box' },
-  { name: 'selectionOnDrag', type: 'boolean', default: 'false', description: 'Dragging the background draws a selection box (Shift + drag always does)' },
+  { name: 'selectionOnDrag', type: 'boolean', default: 'false', description: 'Dragging the background draws a selection box (Shift + drag always does, adding to the selection; Ctrl / ⌘ + drag toggles what it covers)' },
   { name: 'nodesDraggable / nodesConnectable / elementsSelectable', type: 'boolean', default: 'true', description: 'Switch those interactions off' },
   { name: 'edgesReconnectable', type: 'boolean', default: 'true', description: "Edges can be pulled off a connected input, or by a selected edge's ends, and dropped on another handle (or on nothing, to disconnect)" },
   { name: 'edgesReroutable', type: 'boolean', default: 'false', description: "A selected smoothstep or step edge shows a grip on each segment: drag one sideways to lay the edge out (kept in edge.route), or the leg at either end to add a jog. The route stays square as nodes move, comes along when both ends move together, and goes when an end is reconnected" },
@@ -335,7 +335,7 @@ const types: TypeDef[] = [
       </p>
     </PageHeader>
     <p class="mb-8 text-body-medium text-on-surface-variant">
-      Drag the background to pan, Ctrl + wheel or pinch to zoom, Shift + drag to select several. Drag from a handle to
+      Drag the background to pan, Ctrl + wheel or pinch to zoom, Shift + drag to select several (Ctrl / ⌘ + drag toggles them). Drag from a handle to
       another node to connect. To disconnect, click the edge and its ×, or drag a connected input (or a selected
       edge's end) away and drop it on nothing; dropped on another node, the edge moves there. Drop a node that isn't
       connected onto an edge to put it in between. Delete removes the selection; Ctrl+Z / Ctrl+Shift+Z undo and redo; Ctrl+C, X, V, D and A
