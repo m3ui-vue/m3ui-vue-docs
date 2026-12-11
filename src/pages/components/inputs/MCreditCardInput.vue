@@ -64,6 +64,27 @@ const events: EventDef[] = [
   { name: 'complete', payload: 'CreditCardValue', description: 'Emitted when every field becomes valid' },
   { name: 'brand', payload: 'CardBrand', description: 'Emitted when the detected network changes' },
 ]
+
+const variantsVal = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <div class="flex flex-col gap-2">
+    <p class="text-label-large text-on-surface-variant">Filled</p>
+    <MCreditCardInput v-model="value" :preview="false" variant="filled" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-label-large text-on-surface-variant">Outlined</p>
+    <MCreditCardInput v-model="value" :preview="false" variant="outlined" />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-label-large text-on-surface-variant">Tonal filled</p>
+    <MCreditCardInput v-model="value" :preview="false" variant="filled" tonal />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-label-large text-on-surface-variant">Tonal outlined</p>
+    <MCreditCardInput v-model="value" :preview="false" variant="outlined" tonal />
+  </div>
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MCreditCardInput } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })`
 </script>
 
 <template>
@@ -157,6 +178,32 @@ const card = ref<CreditCardValue>({ number: '', expiry: '', cvc: '' })`"
             <span v-if="b !== 'unknown'" class="rounded-full bg-on-primary px-3 py-1 text-label-large text-primary">{{ name }}</span>
           </template>
         </MCreditCardInput>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <p class="text-label-large text-on-surface-variant">Filled</p>
+          <MCreditCardInput v-model="variantsVal" :preview="false" variant="filled" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class="text-label-large text-on-surface-variant">Outlined</p>
+          <MCreditCardInput v-model="variantsVal" :preview="false" variant="outlined" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class="text-label-large text-on-surface-variant">Tonal filled</p>
+          <MCreditCardInput v-model="variantsVal" :preview="false" variant="filled" tonal />
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class="text-label-large text-on-surface-variant">Tonal outlined</p>
+          <MCreditCardInput v-model="variantsVal" :preview="false" variant="outlined" tonal />
+        </div>
       </div>
     </ComponentDemo>
 

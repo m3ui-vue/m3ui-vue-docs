@@ -88,6 +88,7 @@ const time = ref<string | null>(null)`"
       :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
   <MTimePicker v-model=&quot;time&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
   <MTimePicker v-model=&quot;time&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Outlined tonal&quot; tonal />
   <MTimePicker v-model=&quot;time&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
   <MTimePicker v-model=&quot;time&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
 </div>`"
@@ -99,6 +100,7 @@ const time = ref<string | null>(null)`"
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Filled" variant="filled" />
         <MTimePicker v-model="timeVal" label="Filled tonal" variant="filled" tonal />
+        <MTimePicker v-model="timeVal" label="Outlined tonal" tonal />
         <MTimePicker v-model="timeVal" label="Above" label-position="above" />
         <MTimePicker v-model="timeVal" label="Centered" label-alignment="center" />
       </div>

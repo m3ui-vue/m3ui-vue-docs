@@ -157,7 +157,8 @@ async function loadCategory(option: CascaderOption): Promise<CascaderOption[]> {
 const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
   <MCascader v-model="value" :options="places" label="Filled" hint="Supporting text" />
   <MCascader v-model="value" :options="places" label="Outlined" variant="outlined" leading-icon="location_on" />
-  <MCascader v-model="value" :options="places" label="Tonal" tonal />
+  <MCascader v-model="value" :options="places" label="Tonal filled" tonal />
+  <MCascader v-model="value" :options="places" label="Tonal outlined" variant="outlined" tonal />
   <MCascader v-model="value" :options="places" label="Label above" variant="outlined" label-position="above" />
   <MCascader v-model="value" :options="places" label="Error" error="We don't ship there yet" />
   <MCascader v-model="value" :options="places" label="Disabled" disabled />
@@ -382,7 +383,8 @@ const keys: [string, string][] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MCascader v-model="variantVal" :options="places" label="Filled" hint="Supporting text" />
         <MCascader v-model="variantVal" :options="places" label="Outlined" variant="outlined" leading-icon="location_on" />
-        <MCascader v-model="variantVal" :options="places" label="Tonal" tonal />
+        <MCascader v-model="variantVal" :options="places" label="Tonal filled" tonal />
+        <MCascader v-model="variantVal" :options="places" label="Tonal outlined" variant="outlined" tonal />
         <MCascader v-model="variantVal" :options="places" label="Label above" variant="outlined" label-position="above" />
         <MCascader v-model="variantVal" :options="places" label="Error" error="We don't ship there yet" />
         <MCascader v-model="variantVal" :options="places" label="Disabled" disabled />

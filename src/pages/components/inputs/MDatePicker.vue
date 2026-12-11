@@ -91,6 +91,7 @@ const date = ref<string | null>(null)`"
       :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
   <MDatePicker v-model=&quot;date&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
   <MDatePicker v-model=&quot;date&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Outlined tonal&quot; tonal />
   <MDatePicker v-model=&quot;date&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
   <MDatePicker v-model=&quot;date&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
 </div>`"
@@ -102,6 +103,7 @@ const date = ref<string | null>(null)`"
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDatePicker v-model="dateVal" label="Filled" variant="filled" />
         <MDatePicker v-model="dateVal" label="Filled tonal" variant="filled" tonal />
+        <MDatePicker v-model="dateVal" label="Outlined tonal" tonal />
         <MDatePicker v-model="dateVal" label="Above" label-position="above" />
         <MDatePicker v-model="dateVal" label="Centered" label-alignment="center" />
       </div>

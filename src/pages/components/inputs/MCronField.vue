@@ -46,6 +46,15 @@ const helpers = [
   ['nextCronRuns(expression, count?, from?)', 'The next times it runs, as Dates in local time (within four years).'],
   ['parseCron(expression) / isValidCron(expression)', 'The values each field allows, or null; whether it\'s valid.'],
 ]
+
+const variantsVal = ref<string>('30 8 * * 1-5')
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MCronField v-model="value" :builder="false" :next-runs="0" label="Filled" variant="filled" />
+  <MCronField v-model="value" :builder="false" :next-runs="0" label="Outlined" variant="outlined" />
+  <MCronField v-model="value" :builder="false" :next-runs="0" label="Tonal filled" variant="filled" tonal />
+  <MCronField v-model="value" :builder="false" :next-runs="0" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MCronField } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<string>('30 8 * * 1-5')`
 </script>
 
 <template>
@@ -130,6 +139,20 @@ const described = computed(() => samples.map((e) => ({ expression: e, text: desc
             </tbody>
           </table>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MCronField v-model="variantsVal" :builder="false" :next-runs="0" label="Filled" variant="filled" />
+        <MCronField v-model="variantsVal" :builder="false" :next-runs="0" label="Outlined" variant="outlined" />
+        <MCronField v-model="variantsVal" :builder="false" :next-runs="0" label="Tonal filled" variant="filled" tonal />
+        <MCronField v-model="variantsVal" :builder="false" :next-runs="0" label="Tonal outlined" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

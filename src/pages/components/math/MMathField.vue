@@ -53,6 +53,15 @@ const types: TypeDef[] = [
     ],
   },
 ]
+
+const variantsVal = ref<string>('x^2 + 1')
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MMathField v-model="value" label="Filled" variant="filled" />
+  <MMathField v-model="value" label="Outlined" variant="outlined" />
+  <MMathField v-model="value" label="Tonal filled" variant="filled" tonal />
+  <MMathField v-model="value" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MMathField } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<string>('x^2 + 1')`
 </script>
 
 <template>
@@ -110,6 +119,20 @@ import { MMathField } from '@m3ui-vue/m3ui-vue/math-tex'
 const typed = ref('2(x+1)')`"
     >
       <MMathField v-model="typed" label="Answer" keyboard="always" inputmode="none" class="w-full max-w-md" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MMathField v-model="variantsVal" label="Filled" variant="filled" />
+        <MMathField v-model="variantsVal" label="Outlined" variant="outlined" />
+        <MMathField v-model="variantsVal" label="Tonal filled" variant="filled" tonal />
+        <MMathField v-model="variantsVal" label="Tonal outlined" variant="outlined" tonal />
+      </div>
     </ComponentDemo>
 
     <h3 class="mt-6 mb-3 text-title-large font-medium">Props</h3>

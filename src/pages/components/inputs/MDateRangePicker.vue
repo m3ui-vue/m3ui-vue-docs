@@ -108,6 +108,7 @@ const range = ref<DateRange>({ start: null, end: null })`"
       :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
   <MDateRangePicker v-model=&quot;range&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
   <MDateRangePicker v-model=&quot;range&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Outlined tonal&quot; tonal />
   <MDateRangePicker v-model=&quot;range&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
   <MDateRangePicker v-model=&quot;range&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
 </div>`"
@@ -119,6 +120,7 @@ const range = ref<DateRange>({ start: null, end: null })`"
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MDateRangePicker v-model="dateRange" label="Filled" variant="filled" />
         <MDateRangePicker v-model="dateRange" label="Filled tonal" variant="filled" tonal />
+        <MDateRangePicker v-model="dateRange" label="Outlined tonal" tonal />
         <MDateRangePicker v-model="dateRange" label="Above" label-position="above" />
         <MDateRangePicker v-model="dateRange" label="Centered" label-alignment="center" />
       </div>

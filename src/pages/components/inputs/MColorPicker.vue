@@ -88,6 +88,7 @@ const color = ref('#6750a4')`"
       :code="`<div class=&quot;grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2&quot;>
   <MColorPicker v-model=&quot;color&quot; label=&quot;Filled&quot; variant=&quot;filled&quot; />
   <MColorPicker v-model=&quot;color&quot; label=&quot;Filled tonal&quot; variant=&quot;filled&quot; tonal />
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Outlined tonal&quot; tonal />
   <MColorPicker v-model=&quot;color&quot; label=&quot;Above&quot; label-position=&quot;above&quot; />
   <MColorPicker v-model=&quot;color&quot; label=&quot;Centered&quot; label-alignment=&quot;center&quot; />
 </div>`"
@@ -99,6 +100,7 @@ const color = ref('#6750a4')`"
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MColorPicker v-model="colorVal" label="Filled" variant="filled" />
         <MColorPicker v-model="colorVal" label="Filled tonal" variant="filled" tonal />
+        <MColorPicker v-model="colorVal" label="Outlined tonal" tonal />
         <MColorPicker v-model="colorVal" label="Above" label-position="above" />
         <MColorPicker v-model="colorVal" label="Centered" label-alignment="center" />
       </div>

@@ -24,6 +24,15 @@ const selectProps: PropDef[] = [
   { name: 'rules / validateOn / validateDebounce / name', type: '…', description: 'Validation, as on MTextField (see MForm).' },
 ]
 const selectEvents: EventDef[] = [{ name: 'update:modelValue', payload: 'string | null', description: 'A country was picked (its code), or cleared.' }]
+
+const variantsVal = ref<string | null>('AR')
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MCountrySelect v-model="value" label="Filled" variant="filled" />
+  <MCountrySelect v-model="value" label="Outlined" variant="outlined" />
+  <MCountrySelect v-model="value" label="Tonal filled" variant="filled" tonal />
+  <MCountrySelect v-model="value" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MCountrySelect } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<string | null>('AR')`
 </script>
 
 <template>
@@ -57,6 +66,20 @@ const shipping = ref<string | null>(null)`"
         <MCountrySelect v-model="country" :preferred="['AR', 'UY', 'CL']" clearable />
         <MCountrySelect v-model="shipping" :only="['AR', 'BR', 'CL', 'PY', 'UY']" :flags="false" label="Ships to" variant="outlined" />
         <p class="text-body-small text-on-surface-variant">v-model: <code class="text-primary">{{ JSON.stringify(country) }}</code>, <code class="text-primary">{{ JSON.stringify(shipping) }}</code></p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MCountrySelect v-model="variantsVal" label="Filled" variant="filled" />
+        <MCountrySelect v-model="variantsVal" label="Outlined" variant="outlined" />
+        <MCountrySelect v-model="variantsVal" label="Tonal filled" variant="filled" tonal />
+        <MCountrySelect v-model="variantsVal" label="Tonal outlined" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

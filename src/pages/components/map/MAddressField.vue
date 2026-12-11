@@ -54,6 +54,15 @@ const fieldEvents: EventDef[] = [
   { name: 'update:modelValue', payload: 'MapSearchResult | null', description: 'A place was picked, or the text changed after picking one (null).' },
   { name: 'select', payload: 'MapSearchResult', description: 'A place was picked.' },
 ]
+
+const variantsVal = ref<MapSearchResult | null>(null)
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MAddressField v-model="value" :provider="around" label="Filled" variant="filled" />
+  <MAddressField v-model="value" :provider="around" label="Outlined" variant="outlined" />
+  <MAddressField v-model="value" :provider="around" label="Tonal filled" variant="filled" tonal />
+  <MAddressField v-model="value" :provider="around" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MAddressField } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<MapSearchResult | null>(null)\n// around: a nominatimProvider, as in the first demo`
 </script>
 
 <template>
@@ -143,6 +152,20 @@ function go(p: MapSearchResult) {
         <MMap ref="mapRef" :map-style="STYLE" :center="CORDOBA" :zoom="12" class="h-80 w-full rounded-xl">
           <MMapMarker v-if="place" :lng-lat="place.lngLat" />
         </MMap>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MAddressField v-model="variantsVal" :provider="around" label="Filled" variant="filled" />
+        <MAddressField v-model="variantsVal" :provider="around" label="Outlined" variant="outlined" />
+        <MAddressField v-model="variantsVal" :provider="around" label="Tonal filled" variant="filled" tonal />
+        <MAddressField v-model="variantsVal" :provider="around" label="Tonal outlined" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

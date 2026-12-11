@@ -150,7 +150,8 @@ async function loadFolder(item: TreeSelectItem): Promise<TreeSelectItem[]> {
 const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
   <MTreeSelect v-model="value" :items="departments" label="Filled" hint="Supporting text" />
   <MTreeSelect v-model="value" :items="departments" label="Outlined" variant="outlined" leading-icon="groups" />
-  <MTreeSelect v-model="value" :items="departments" label="Tonal" tonal />
+  <MTreeSelect v-model="value" :items="departments" label="Tonal filled" tonal />
+  <MTreeSelect v-model="value" :items="departments" label="Tonal outlined" variant="outlined" tonal />
   <MTreeSelect v-model="value" :items="departments" label="Label above" variant="outlined" label-position="above" />
   <MTreeSelect v-model="value" :items="departments" label="Error" error="Pick another team" />
   <MTreeSelect v-model="value" :items="departments" label="Disabled" disabled />
@@ -335,7 +336,8 @@ const keys: [string, string][] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTreeSelect v-model="variantVal" :items="departments" label="Filled" hint="Supporting text" />
         <MTreeSelect v-model="variantVal" :items="departments" label="Outlined" variant="outlined" leading-icon="groups" />
-        <MTreeSelect v-model="variantVal" :items="departments" label="Tonal" tonal />
+        <MTreeSelect v-model="variantVal" :items="departments" label="Tonal filled" tonal />
+        <MTreeSelect v-model="variantVal" :items="departments" label="Tonal outlined" variant="outlined" tonal />
         <MTreeSelect v-model="variantVal" :items="departments" label="Label above" variant="outlined" label-position="above" />
         <MTreeSelect v-model="variantVal" :items="departments" label="Error" error="Pick another team" />
         <MTreeSelect v-model="variantVal" :items="departments" label="Disabled" disabled />

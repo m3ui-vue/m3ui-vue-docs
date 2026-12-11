@@ -25,6 +25,15 @@ const selectProps: PropDef[] = [
   { name: 'rules / validateOn / validateDebounce / name', type: '…', description: 'Validation, as on MTextField (see MForm).' },
 ]
 const selectEvents: EventDef[] = [{ name: 'update:modelValue', payload: 'string | null', description: 'A zone was picked (its IANA name), or cleared.' }]
+
+const variantsVal = ref<string | null>('Europe/Madrid')
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MTimezoneSelect v-model="value" label="Filled" variant="filled" />
+  <MTimezoneSelect v-model="value" label="Outlined" variant="outlined" />
+  <MTimezoneSelect v-model="value" label="Tonal filled" variant="filled" tonal />
+  <MTimezoneSelect v-model="value" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<string | null>('Europe/Madrid')`
 </script>
 
 <template>
@@ -59,6 +68,20 @@ const localTime = computed(() =>
         <MTimezoneSelect v-model="zone" detect clearable />
         <p v-if="localTime" class="text-body-medium text-on-surface-variant">Now there: {{ localTime }}</p>
         <MTimezoneSelect v-model="meeting" label="Meeting time zone" variant="outlined" hint="Invitations show it in everyone's own time" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MTimezoneSelect v-model="variantsVal" label="Filled" variant="filled" />
+        <MTimezoneSelect v-model="variantsVal" label="Outlined" variant="outlined" />
+        <MTimezoneSelect v-model="variantsVal" label="Tonal filled" variant="filled" tonal />
+        <MTimezoneSelect v-model="variantsVal" label="Tonal outlined" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 

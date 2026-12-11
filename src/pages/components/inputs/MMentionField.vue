@@ -84,6 +84,15 @@ const keys = [
   ['Enter or Tab', 'Pick (Shift+Enter still breaks the line).'],
   ['Escape', 'Close the list (only it, inside a dialog).'],
 ]
+
+const variantsVal = ref<string>('')
+const variantsCode = `<div class="grid w-full gap-4 sm:grid-cols-2">
+  <MMentionField v-model="value" :sources="sources" label="Filled" variant="filled" />
+  <MMentionField v-model="value" :sources="sources" label="Outlined" variant="outlined" />
+  <MMentionField v-model="value" :sources="sources" label="Tonal filled" variant="filled" tonal />
+  <MMentionField v-model="value" :sources="sources" label="Tonal outlined" variant="outlined" tonal />
+</div>`
+const variantsScript = `import { ref } from 'vue'\nimport { MMentionField } from '@m3ui-vue/m3ui-vue'\n\nconst value = ref<string>('')\n// sources: as in the first demo`
 </script>
 
 <template>
@@ -233,6 +242,20 @@ function parts(m: { text: string; mentions: MentionRef[] }) {
         </div>
         <MButton v-if="messages.length > 1" variant="text" size="sm" class="self-start" @click="messages.splice(1)">Clear the chat</MButton>
       </MCard>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Variants"
+      description="Filled or outlined, each also in M3 Expressive's tonal look (Compose's roundedShape and tonalColors()): 12dp corners, filled on surface-container without an indicator line, outlined with a soft outline-variant border and its label inside the box."
+      :code="variantsCode"
+      :script="variantsScript"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MMentionField v-model="variantsVal" :sources="sources" label="Filled" variant="filled" />
+        <MMentionField v-model="variantsVal" :sources="sources" label="Outlined" variant="outlined" />
+        <MMentionField v-model="variantsVal" :sources="sources" label="Tonal filled" variant="filled" tonal />
+        <MMentionField v-model="variantsVal" :sources="sources" label="Tonal outlined" variant="outlined" tonal />
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
