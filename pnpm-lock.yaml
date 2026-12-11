@@ -51,14 +51,14 @@ importers:
         specifier: ^6.43.11
         version: 6.43.15
       '@m3ui-vue/electron':
-        specifier: ^0.5.0
-        version: 0.5.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(vue@3.5.44(typescript@7.0.2))
+        specifier: ^0.6.0
+        version: 0.6.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(vue@3.5.44(typescript@7.0.2))
       '@m3ui-vue/m3ui-vue':
         specifier: ^2.0.2
         version: 2.0.2(c26ef18c4063a6b5a21229f3c05e5525)
       '@m3ui-vue/tauri':
-        specifier: ^0.3.0
-        version: 0.3.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))
+        specifier: ^0.4.0
+        version: 0.4.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.3.5(jiti@2.7.0))
@@ -317,10 +317,10 @@ packages:
   '@lezer/rust@1.0.3':
     resolution: {integrity: sha512-XxErOjZzQ7yJt1agUT4fu9qQvESZ3acgoxpPaPTPOiUx+duCjaVAtZGFIgphkHxlN05djdVAIOy/wItShMEjqQ==}
 
-  '@m3ui-vue/electron@0.5.0':
-    resolution: {integrity: sha512-0uCFmXq8GjDoMcZpYhXMqkc0bbGm/cEwd/zXZAvOr4pRTcqabJEq0wXqGl2Bcdhx/BE9qKVozRXFKrxHIH3QJg==}
+  '@m3ui-vue/electron@0.6.0':
+    resolution: {integrity: sha512-zUecNEas2LlPMOFw5sLVT1gDdbjlxxKNT7/uB7U+AwaCIp0ScKjmGTTHT6/T/MXTgBYAWVzmAbPMMk+eBsPh4w==}
     peerDependencies:
-      '@m3ui-vue/m3ui-vue': ^1.13.0
+      '@m3ui-vue/m3ui-vue': ^1.13.0 || ^2.0.0
       electron: '>=33'
       vue: ^3.5.0
     peerDependenciesMeta:
@@ -454,10 +454,10 @@ packages:
       vue-chartjs:
         optional: true
 
-  '@m3ui-vue/tauri@0.3.0':
-    resolution: {integrity: sha512-ficFzfiOFBuTSyfszAZMZ9Ytno61K6R8V2yaNFPIUhkmy4K0seHQTGb4utAF7HXJJIT2JT+IXHVuCL6zz7DXuA==}
+  '@m3ui-vue/tauri@0.4.0':
+    resolution: {integrity: sha512-6d2H3jSHvi9pFB39fp/UxWsm7GZVgpS1HAQ0QFcF0hN+lJNw9iq0D7Ov+DWx5BY6J3DfAVuKlcVpooUvgPlLaQ==}
     peerDependencies:
-      '@m3ui-vue/m3ui-vue': ^1.13.0
+      '@m3ui-vue/m3ui-vue': ^1.13.0 || ^2.0.0
       '@tauri-apps/api': '>=2.0.0'
       vue: ^3.5.0
 
@@ -2255,7 +2255,7 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.11
 
-  '@m3ui-vue/electron@0.5.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(vue@3.5.44(typescript@7.0.2))':
+  '@m3ui-vue/electron@0.6.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(vue@3.5.44(typescript@7.0.2))':
     dependencies:
       '@m3ui-vue/m3ui-vue': 2.0.2(c26ef18c4063a6b5a21229f3c05e5525)
       vue: 3.5.44(typescript@7.0.2)
@@ -2308,7 +2308,7 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@m3ui-vue/tauri@0.3.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))':
+  '@m3ui-vue/tauri@0.4.0(@m3ui-vue/m3ui-vue@2.0.2(c26ef18c4063a6b5a21229f3c05e5525))(@tauri-apps/api@2.13.0)(vue@3.5.44(typescript@7.0.2))':
     dependencies:
       '@m3ui-vue/m3ui-vue': 2.0.2(c26ef18c4063a6b5a21229f3c05e5525)
       '@tauri-apps/api': 2.13.0
