@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import AdaptiveFrame from '@/components/demos/AdaptiveFrame.vue'
 
 const toast = useToast()
 const tables = ref<FloorTable[]>([
@@ -40,6 +41,14 @@ function open(t: FloorTable) {
   tables.value = tables.value.map((x) => (x.id === t.id ? { ...x, status: next, badge: next === 'free' ? undefined : x.badge } : x))
 }
 const service = ref<InstanceType<typeof MFloorPlan>>()
+// ── On a phone ──
+const phoneRoom = ref<FloorTable[]>(tables.value.map((t) => ({ ...t })))
+const phonePlan = ref<InstanceType<typeof MFloorPlan>>()
+const phoneMin = ref(true)
+function openOnPhone(t: FloorTable) {
+  const next = order[(order.indexOf(t.status ?? 'free') + 1) % order.length]!
+  phoneRoom.value = phoneRoom.value.map((x) => (x.id === t.id ? { ...x, status: next, badge: next === 'free' ? undefined : x.badge } : x))
+}
 const serviceHighlight = ref<(string | number)[] | null>(null)
 // ── Finding a table, quick actions ──
 const finder = ref<InstanceType<typeof MFloorPlan>>()
@@ -223,6 +232,7 @@ const props: PropDef[] = [
   { name: 'resizeSnap', type: "'grid' | 'subgrid' | 'free'", default: "'free'", description: "How the resize handles of tables and decor step: whole grid squares, the subgrid's step, or not at all. The change steps, not the size, so a table a little smaller than its square keeps that margin" },
   { name: 'cellSize', type: 'number', default: '—', description: "Tables by cell: their x / y are a column and a row (whole numbers from 0), each cell this many plan units; drawn in the middle of their cell (one bigger than a cell starts at its cell's corner and covers the next ones), stepping a cell at a time, and given back in cells everywhere" },
   { name: 'tableOrigin', type: "'center' | 'corner'", default: "'center'", description: "Which point of a table x / y name: its middle, or its top-left corner (unturned)" },
+  { name: 'minScale', type: 'number', default: '—', description: "The smallest scale the plan is drawn at, in px per plan unit (0.6 suits a phone). When fitting it to the component's width would draw it smaller, it is drawn at this scale and pans instead: a drag on empty floor (outside editing, or with a finger) or on a table in service, the wheel, a middle-button drag; with a finger a sideways drag pans and an upright one scrolls the page. The component is then as tall as the plan at this scale (a height of yours wins, and the plan pans up and down too). Arrows, Home / End and focusTable bring a table out of view into it. Works with zoomable (zoom 1 is then minScale). Default: the plan always fits the width" },
   { name: 'zoomable / maxZoom / zoomControls', type: 'boolean / number / boolean', default: 'false / 4 / true', description: 'Zoom and pan: Ctrl + wheel or a pinch zooms, the wheel, two fingers, a middle-button drag or (outside editing, or with a finger and the select tool) a drag on empty floor pans; + / − / whole plan buttons. v-model:zoom holds the level. Zoomed in, dragging near the view\'s edge scrolls it' },
   { name: 'backgroundImage / backgroundBox / backgroundOpacity', type: 'string / { x, y, width, height } / number', default: '— / the whole plan / 0.5', description: 'An image under everything (a scanned floor plan to trace over), in plan units' },
   { name: 'transferable / canTransfer', type: 'boolean / (from, to) => boolean | string', default: 'false / —', description: "In service, a table carried onto another emits transfer (a mouse drags; a finger holds it down first); canTransfer refuses with false or a reason (transfer-refused)" },
@@ -236,7 +246,7 @@ const props: PropDef[] = [
   { name: 'v-model:tool', type: "'select' | 'wall' | 'area' | 'polygon'", default: "'select'", description: 'Editing: select moves things (a drag on empty floor selects tables; Delete removes a picked zone, wall or decor); wall draws one corner per click (double-click or Enter ends, Escape cancels, undo takes back the last corner), joining other walls\' corners nearby; a finger places a corner where it lifts, the next side following it, and a tap on the last corner ends the wall; area drags out a zone; polygon draws a zone of any shape (click its first corner, double-click or Enter to close it)' },
   { name: 'statuses', type: 'Record<string, FloorStatus>', default: 'free, occupied, bill, reserved', description: 'Your statuses: a color (an M3 role like primary or tertiary, or any CSS color), an icon, a name' },
   { name: 'editable', type: 'boolean', default: 'false', description: 'Drag tables (several when selected; by touch, hold one down to add it), turn them by the handle, nudge with the arrows (Shift: 5 steps); Delete, Ctrl+D duplicates, Ctrl+C / Ctrl+V copy and paste at the pointer, Ctrl+A selects all, R / Shift+R turn 15°, Escape lets go, Ctrl+Z / Ctrl+Shift+Z undo and redo. A drag on empty floor selects tables (Shift adds, Ctrl / ⌘ toggles)' },
-  { name: 'width / height', type: 'number', default: '1000 / 600', description: "The plan's size in plan units; it scales to the component's width" },
+  { name: 'width / height', type: 'number', default: '1000 / 600', description: "The plan's size in plan units; it scales to the component's width (not below minScale)" },
   { name: 'grid', type: 'number', default: '10', description: 'Snapping step in plan units (0: none)' },
   { name: 'showGrid', type: 'boolean', default: 'true', description: 'Dots on the grid points while editing' },
   { name: 'subgrid', type: 'number', default: '1', description: 'Snapping steps per grid square for walls, zones and decor: 2 puts them on the points and halfway between them, drawn as smaller dots (tables keep to the grid; arrows on a picked zone, wall or decor move by this step)' },
@@ -263,7 +273,7 @@ const exposed: PropDef[] = [
   { name: 'undo() / redo() / canUndo / canRedo', type: 'function / ComputedRef', description: "The history of the plan's own edits" },
   { name: 'zoomTo(z, px?, py?) / centerOn(x, y, z?)', type: 'function', description: 'Zoom to a level keeping a point of the view in place; center the view on a plan point' },
   { name: 'toSVG() / toPNG(pixelRatio?)', type: 'function', description: 'The plan as a standalone SVG string (theme colors resolved; icons left out) or a PNG Blob' },
-  { name: 'focusTable(id, { zoom? }?)', type: 'function', description: 'Points a table out: zoomed in on it (with zoomable; to zoom, or at least 2×), a pulse around it, the focus. Resolves to the table, or null' },
+  { name: 'focusTable(id, { zoom? }?)', type: 'function', description: 'Points a table out: zoomed in on it (with zoomable; to zoom, or at least 2×; with minScale, brought into view when it is out of it), a pulse around it, the focus. Resolves to the table, or null' },
   { name: "align(edge, ids?) / distribute('x' | 'y', ids?)", type: 'function', description: "Line tables up (left, center, right, top, middle, bottom of their turned boxes) / space three or more evenly; default the selection; locked tables stay put. The toolbar's Arrange menu" },
   { name: 'copy() / paste(at?)', type: 'function', description: 'Copy the selected tables or the picked zone or decor / paste centered on a plan point (default: the pointer), picked; also Ctrl+C / Ctrl+V, across plans' },
   { name: 'selectAll() / rotateSelected(deg)', type: 'function', description: 'What Ctrl+A and R / Shift+R (±15°) do' },
@@ -308,7 +318,8 @@ const types: TypeDef[] = [
       <p class="mb-8 text-body-large text-on-surface-variant">
         A floor plan of tables, for a restaurant, a bar or an event: arrange them, then run service with each table
         colored by its status (yours, by prop), a badge, chairs from its seats, and merged tables drawn as one group. The
-        plan is in its own units and scales to its width, so it fits a phone and a wall screen. Not an M3 spec component.
+        plan is in its own units and scales to its width, so it fits a phone and a wall screen (with minScale, a phone
+        pans a plan too wide to read at its width). Not an M3 spec component.
       </p>
     </PageHeader>
 
@@ -406,6 +417,34 @@ function setStatus(status?: string) {
           <MMenuItem icon="check_circle" @click="setStatus(undefined)">Free</MMenuItem>
         </MContextMenu>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="On a Phone"
+      description="Fitted to a phone's width, a 1000-unit plan is drawn at about 0.3 px per unit: tables too small to read or tap. minScale sets the smallest scale (0.6 suits a phone): below it the plan keeps that size and pans sideways (a drag on empty floor or on a table, a swipe, the wheel), while an upright swipe still scrolls the page; the component is as tall as the plan at that scale. Arrows, Home / End and focusTable bring a table out of view into it. On a touch screen every table (and every seat with seatNumbers, and the editing handles) takes a touch at least 48px wide, M3's minimum touch target; where those of tables close together overlap, the table nearest the finger takes it."
+      flush
+      :code="`<div class=&quot;flex flex-col gap-3 p-3&quot;>
+  <MSwitch v-model=&quot;min&quot; label=&quot;minScale 0.6&quot; :icon=&quot;false&quot; />
+  <MFloorPlanLegend :plan=&quot;plan&quot; interactive />
+  <MFloorPlan ref=&quot;plan&quot; v-model:tables=&quot;tables&quot; :statuses=&quot;statuses&quot; :min-scale=&quot;min ? 0.6 : undefined&quot; @table-click=&quot;open&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MFloorPlan, MFloorPlanLegend, MSwitch, type FloorTable } from '@m3ui-vue/m3ui-vue'
+
+const plan = ref<InstanceType<typeof MFloorPlan>>()
+const min = ref(true)
+const tables = ref<FloorTable[]>([/* the Service demo's tables */])`"
+    >
+      <AdaptiveFrame height="560px" initial="phone">
+        <div class="h-full overflow-y-auto">
+          <div class="flex flex-col gap-3 p-3">
+            <MSwitch v-model="phoneMin" label="minScale 0.6" :icon="false" />
+            <MFloorPlanLegend :plan="phonePlan" interactive />
+            <MFloorPlan ref="phonePlan" v-model:tables="phoneRoom" :statuses="statuses" :min-scale="phoneMin ? 0.6 : undefined" @table-click="openOnPhone" />
+            <p class="text-body-medium text-on-surface-variant">Swipe up and down here: the page scrolls; swipe sideways on the plan: it pans.</p>
+          </div>
+        </div>
+      </AdaptiveFrame>
     </ComponentDemo>
 
     <ComponentDemo

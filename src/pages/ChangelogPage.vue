@@ -38,6 +38,7 @@ const versions: Version[] = [
         'MFormRenderer and MPropertyGrid variant and tonal',
         'MFloorPlan highlight, focusTable, table-contextmenu, keyboard between tables, stats; MFloorPlanLegend',
         'MFloorPlan align / distribute (toolbar Arrange menu), Ctrl+A / C / V, R, Escape, locked items, alignment guides',
+        'MFloorPlan minScale: a readable plan on phones that pans',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
@@ -45,6 +46,8 @@ const versions: Version[] = [
         'MWindow resizes through the shared resize gesture: Escape restores, Shift keeps proportions',
         'MFlow: Ctrl / ⌘ + drag toggles nodes with the selection box (it used to pan)',
         'MFloorPlan: Ctrl / ⌘ + drag toggles tables (it used to add); outside editing the tables are one tab stop',
+        'MFloorPlan: 48px touch targets on tables, seats and handles; a panning drag no longer opens a table',
+        'MDrawCanvas, MLightbox and MDashboardGrid on the shared zoom / resize math',
       ],
       fixed: [
         'MFloorPlan: keys typed into a field in its overlay no longer delete what is selected',
