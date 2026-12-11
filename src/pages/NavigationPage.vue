@@ -8,6 +8,7 @@ const components = [
   { name: 'MMenuBar', description: 'A desktop-style menu bar (File, Edit, View…) of MMenus, with keyboard navigation between titles.' },
   { name: 'MContextMenu', description: 'A right-click context menu using the same item building blocks as MMenu.' },
   { name: 'MBreadcrumbs', description: 'A navigation trail showing the current page\'s hierarchy.' },
+  { name: 'MScrollSpy', description: 'An on-this-page table of contents that marks the section in view and scrolls to the one picked.' },
   { name: 'MStepper', description: 'A horizontal or vertical multi-step wizard.' },
   { name: 'MPagination', description: 'Page navigation: previous/next with a range label, or the page numbers.' },
   { name: 'MLink', description: 'Text link: RouterLink or <a>, external links with icon, new tab and rel handled.' },

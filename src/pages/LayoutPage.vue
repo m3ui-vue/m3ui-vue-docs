@@ -7,6 +7,7 @@ const components = [
   { name: 'MGrid', description: 'A responsive CSS grid with per-breakpoint column counts.' },
   { name: 'MStack', description: 'Flex stack with gap, alignment, and optional dividers between items.' },
   { name: 'MSplitter', description: 'Two resizable panels divided by a draggable handle.' },
+  { name: 'MResizable', description: 'A box resized from any edge or corner, with limits, aspect ratio, steps and the keyboard.' },
   { name: 'MDragHandle', description: 'The Material 3 capsule users drag to resize or move things, like the divider between panes.' },
   { name: 'MMasonry', description: 'Pinterest-style column layout that fills shortest-column-first.' },
   { name: 'MDashboardGrid', description: 'A widget grid people rearrange: drag to move, corner to resize, springs, touch and keyboard.' },

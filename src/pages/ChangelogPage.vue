@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.0.2',
+    date: '2026-12-11',
+    changes: {
+      fixed: [
+        'MDatePickerModal and MDateRangePickerModal mounted open hydrate without a mismatch under SSR (the server rendered no date)',
+      ],
+    },
+  },
+  {
     version: '2.0.1',
     date: '2026-12-11',
     changes: {

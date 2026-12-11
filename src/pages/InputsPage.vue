@@ -21,6 +21,8 @@ const components = [
   { name: 'MMultiSelect', description: 'Multi-value select with removable chips and search.' },
   { name: 'MAutocomplete', description: 'Searchable single-value select with keyboard navigation.' },
   { name: 'MMultiAutocomplete', description: 'Searchable multi-value select with inline chips.' },
+  { name: 'MTreeSelect', description: 'A select over a tree: single or multiple with tri-state checkboxes, search and lazy branches.' },
+  { name: 'MCascader', description: 'A cascading select, one column per level: the value is the path, with search and lazy levels.' },
   { name: 'MTagInput', description: 'Free-form tag entry — type and press Enter or comma.' },
   { name: 'MMentionField', description: 'A text field with @mentions and #tags, from your items or a search of yours.' },
   { name: 'MCronField', description: 'A cron expression editor with schedule controls, a sentence in the app\'s language and the next runs.' },
