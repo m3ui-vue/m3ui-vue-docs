@@ -11,6 +11,8 @@ const components = [
   { name: 'MSwipeActions', description: 'A row that reveals actions when swiped sideways, also reachable by keyboard.' },
   { name: 'MSelectionBox', description: 'Rubber-band selection over any items, with Shift to add and Ctrl / ⌘ to toggle.' },
   { name: 'MZoomable', description: 'A zoom and pan container: pinch, wheel, drag and fling, keyboard, bounds and fit.' },
+  { name: 'MInfiniteCanvas', description: 'An endless surface to pan and zoom: positioned items, grid, snap, marquee selection, minimap.' },
+  { name: 'MConnectionLayer', description: 'Wires between ports on any element: drag, tap or keyboard to connect, with rules and v-model.' },
   { name: 'MTransition', description: 'Material 3 navigation transitions: shared axis and fade through.' },
   { name: 'MContainerTransform', description: 'Whatever you tap (a card, a list item, a FAB) grows into the view it opens, and shrinks back.' },
   { name: 'MTransferList', description: 'Move items between two panels with optional per-panel search.' },
