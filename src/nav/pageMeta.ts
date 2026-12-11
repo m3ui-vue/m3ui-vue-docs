@@ -308,6 +308,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MSubtitle: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSubtitle.vue' },
   MSupportingPane: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSupportingPane.vue' },
   MSwipeToDismiss: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSwipeToDismiss.vue' },
+  MSwipeActions: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSwipeActions.vue' },
   MCascader: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MCascader.vue' },
   MZoomable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MZoomable.vue' },
   MSelectionBox: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSelectionBox.vue' },

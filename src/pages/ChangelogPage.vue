@@ -31,6 +31,7 @@ const versions: Version[] = [
         'MTreeSelect: tree select in the select family',
         'MGauge: arc, semicircle, ring, linear and signal meters',
         'MCascader: cascading select in the select family',
+        'MSwipeActions: swipe a row to reveal its actions',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
