@@ -642,7 +642,7 @@ function sneeze() {
 // ---- Touching him: tap (talk), double tap (sneeze), press and hold (achievements), drag (move) ----
 
 const dragging = ref(false)
-let press: { x: number; y: number; baseX: number; baseY: number; lastX: number; lastT: number; moved: boolean } | null = null
+let press: { x: number; y: number; baseX: number; baseY: number; lastX: number; lastT: number; moved: boolean; grabX?: number; grabY?: number } | null = null
 let holdTimer: ReturnType<typeof setTimeout> | undefined
 let suppressClick = false
 
@@ -671,8 +671,17 @@ function onBodyPointerMove(e: PointerEvent) {
     clearTimeout(holdTimer)
     startDrag()
   }
-  fly.x = press.baseX + dx
-  fly.y = press.baseY + dy
+  // Keep the spot he was grabbed by under the pointer, measured each move: his corner box can change size
+  // mid-drag (the speech bubble appears), and an offset from where he started then drifted up or down
+  const r = body.value?.getBoundingClientRect()
+  if (r) {
+    if (press.grabX === undefined) { press.grabX = press.x - r.left; press.grabY = press.y - r.top }
+    fly.x += e.clientX - press.grabX - r.left
+    fly.y += e.clientY - press.grabY! - r.top
+  } else {
+    fly.x = press.baseX + dx
+    fly.y = press.baseY + dy
+  }
   flySpring.snap()
   // He leans into the move
   // smoothed: the raw per-event velocity is noisy (tiny dt), which made him wobble all over the page
@@ -681,7 +690,7 @@ function onBodyPointerMove(e: PointerEvent) {
   dragTilt += (target - dragTilt) * 0.15
   press.lastX = e.clientX
   press.lastT = e.timeStamp
-  if (mover.value && !reduced()) mover.value.style.rotate = `${dragTilt.toFixed(2)}deg`
+  // (no lean: a rotated box changes the measured rect and fed back into the position above)
 }
 
 function onBodyPointerUp(e: PointerEvent) {
