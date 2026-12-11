@@ -13,11 +13,15 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 const bottomSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
   { name: 'title', type: 'string', description: 'Sheet header title' },
-  { name: 'maxHeight', type: 'string', default: "'60vh'", description: "Tallest the sheet gets, as a CSS length ('480px', '70dvh'); past it the content scrolls. With partial the default is the whole screen" },
-  { name: 'partial', type: 'boolean | number', default: 'false', description: 'Opens a sheet taller than this share of the screen partially expanded (true = half, or a ratio like 0.4); dragging the handle or the content up expands it fully' },
+  { name: 'maxHeight', type: 'string', default: 'the screen below its top safe area', description: "Tallest the sheet gets, as a CSS length ('480px', '70dvh'); past it the content scrolls. By default it can reach the top of the screen (of the parent, inline), as Compose's, which has no cap; before 2.0.0 it was 60vh" },
+  { name: 'partial', type: 'boolean | number', default: 'true', description: "A partially expanded state (true = half, or a ratio like 0.4): the sheet opens there and dragging the handle or the content up expands it fully. Where it rests is set by partialAnchor. On by default, as Compose's ModalBottomSheet and BottomSheet with their default SheetState (rememberBottomSheetState). false = no partial state (skipPartiallyExpanded); :partial=&quot;false&quot; max-height=&quot;60vh&quot; is the sheet before 2.0.0" },
+  { name: 'partialAnchor', type: "'screen' | 'sheet'", default: "'sheet'", description: "How partial places the partially expanded state. 'screen': it shows that share of the screen, and exists only for a sheet taller than that (Compose's legacy rule, rememberModalBottomSheetState). 'sheet': it shows that share of the sheet, at most that share of the screen, and always exists (Compose's current rule, rememberBottomSheetState)" },
   { name: 'expanded', type: 'boolean', default: 'false', description: 'Fully (true) or partially (false) expanded, with partial (v-model:expanded)' },
   { name: 'squareCornersWhenFull', type: 'boolean', default: 'false', description: "Squares the top corners while the expanded sheet fills the screen, as Android's views sheet does" },
   { name: 'safeArea', type: 'boolean', default: 'true', description: "Pads the sheet by the bottom and side safe areas and keeps the top one clear when it fills the screen (viewport-fit=cover, Capacitor)" },
+  { name: 'inline', type: 'boolean', default: 'false', description: "Renders the sheet in place, at the bottom of its parent (which must be positioned and have a height) instead of over the window, as Compose's standalone BottomSheet sits in the layout: its heights are its parent's, and it slides out of the parent's bottom edge. Meant with modal false" },
+  { name: 'maxWidth', type: 'string', default: "'640px'", description: "The sheet's maximum width (Compose's sheetMaxWidth, BottomSheetDefaults.SheetMaxWidth); 'none' spans the whole width" },
+  { name: 'shadowElevation', type: '0 | 1 | 2 | 3 | 4 | 5', default: '0', description: "Shadow elevation level (Compose's shadowElevation, 0 for BottomSheet and ModalBottomSheet: their Level 1 is a tonal elevation, which doesn't tint the surface-container-low color)" },
   { name: 'modal', type: 'boolean', default: 'true', description: "Blocks the page behind a scrim, traps focus and locks its scroll. With false it's Compose's standalone BottomSheet: no scrim, the page stays usable, Escape still closes it" },
   { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: 'Tapping the scrim closes the sheet (Compose: shouldDismissOnClickOutside)' },
   { name: 'dismissOnEscape', type: 'boolean', default: 'true', description: 'Escape (or a back gesture) closes the sheet, or first collapses an expanded one that has a partially expanded state (Compose: shouldDismissOnBackPress)' },
@@ -50,6 +54,7 @@ const sheetDraft = ref(false)
 const draftText = ref('')
 const confirmDiscard = ref(false)
 const sheetStandalone = ref(false)
+const sheetInline = ref(false)
 // Asked on every change the user starts: closing with unsaved text asks first
 function confirmDraft(value: string) {
   if (value !== 'hidden' || !draftText.value) return true
@@ -63,8 +68,8 @@ function confirmDraft(value: string) {
     <h1 class="mb-2 text-headline-large font-medium">MBottomSheet</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A sheet that slides up from the bottom of the screen, capped at a 640px max width and rounded top
-      corners. Supports drag-to-dismiss via the handle bar, or tapping the scrim, and optionally a partially
-      expanded state that expands to the full screen. A drag released more than 56px down, or flung faster than
+      corners. Supports drag-to-dismiss via the handle bar, or tapping the scrim. As Compose's ModalBottomSheet, it
+      opens partially expanded at half its height and expands up to the top of the screen. A drag released more than 56px down, or flung faster than
       125px/s, moves to the next state, as Compose's ModalBottomSheet does; tapping the handle collapses or expands a
       partial sheet and dismisses one without that state. For a standard sheet that stays
       on screen without a scrim, use <RouterLink to="/components/overlays/mbottomsheetscaffold" class="text-primary underline">MBottomSheetScaffold</RouterLink>.
@@ -121,7 +126,7 @@ const open = ref(false)
 
     <ComponentDemo
       title="Partially Expanded"
-      description="With partial, a sheet taller than half the screen opens halfway. Drag the handle or the content up (or scroll the wheel, or tap the handle) to expand it to the full screen; the content scrolls once it's expanded, and dragging it down from the top collapses it again. squareCornersWhenFull squares the corners when it fills the screen."
+      description="By default (partial) a sheet opens showing half its height. Drag the handle or the content up (or scroll the wheel, or tap the handle) to expand it to the full screen; the content scrolls once it's expanded, and dragging it down from the top collapses it again. squareCornersWhenFull squares the corners when it fills the screen."
       :code="`<script setup>
 const open = ref(false)
 const expanded = ref(false)
@@ -291,7 +296,7 @@ function confirmChange(value) {
 
     <ComponentDemo
       title="Standalone (Non-modal) Sheet"
-      description="With :modal=&quot;false&quot; the sheet has no scrim and doesn't trap focus or lock the scroll: the page behind stays usable while it's open (Compose's standalone BottomSheet). It still drags, and Escape still closes it. For a sheet that peeks out of a screen layout, see MBottomSheetScaffold."
+      description="With :modal=&quot;false&quot; the sheet has no scrim and doesn't trap focus or lock the scroll: the page behind stays usable while it's open (Compose's standalone BottomSheet). Like Compose's, it opens partially expanded, at half its height: drag it or tap the handle to expand it. Escape still closes it. For a sheet that peeks out of a screen layout, see MBottomSheetScaffold."
       :code="`<MBottomSheet v-model=&quot;open&quot; title=&quot;Now playing&quot; :modal=&quot;false&quot;>
   ...
 </MBottomSheet>`"
@@ -302,6 +307,24 @@ function confirmChange(value) {
           The page behind this sheet still scrolls and takes clicks: try the button again to close it.
         </p>
       </MBottomSheet>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Inline Sheet"
+      description="inline renders the sheet where it is in the template, at the bottom of its positioned parent, instead of over the window: the parent's height is its full height, and it slides out of the parent's bottom edge (Compose's BottomSheet lives in the layout, not in a window). max-width=&quot;none&quot; spans the parent's width."
+      :code="`<div class=&quot;relative h-80 overflow-hidden rounded-xl bg-surface-container&quot;>
+  <MButton @click=&quot;open = !open&quot;>Toggle</MButton>
+  <MBottomSheet v-model=&quot;open&quot; title=&quot;Filters&quot; :modal=&quot;false&quot; inline max-width=&quot;none&quot;>
+    ...
+  </MBottomSheet>
+</div>`"
+    >
+      <div class="relative h-80 w-full overflow-hidden rounded-xl bg-surface-container p-4">
+        <MButton variant="tonal" @click="sheetInline = !sheetInline">{{ sheetInline ? 'Close' : 'Open' }} Inline Sheet</MButton>
+        <MBottomSheet v-model="sheetInline" title="Filters" :modal="false" inline max-width="none">
+          <MListItem v-for="f in ['Price', 'Rating', 'Distance', 'Open now', 'Delivery', 'Pickup']" :key="f" :title="f" />
+        </MBottomSheet>
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

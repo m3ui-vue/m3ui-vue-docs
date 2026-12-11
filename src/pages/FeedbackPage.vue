@@ -9,6 +9,7 @@ const components = [
   { name: 'MPermissionPrompt', description: 'Explains a permission before the system asks; offers the settings once it is denied for good.' },
   { name: 'MSplash', description: 'A launch screen while the app starts: logo, name, a late loading indicator and an exit.' },
   { name: 'MTooltip', description: 'A hover/focus-triggered label — plain text, or a rich variant with actions.' },
+  { name: 'MLabel', description: 'A label anchored to its content, shown while it\'s pressed, dragged or hovered, or always.' },
   { name: 'MProgressBar', description: 'A linear progress indicator — determinate, indeterminate, or wavy.' },
   { name: 'MPageProgress', description: 'A thin route/page-level loading bar, auto-wired to vue-router.' },
   { name: 'MCircleProgressBar', description: 'A circular progress indicator — smooth arc or the wavy Expressive ring.' },
@@ -18,6 +19,7 @@ const components = [
   { name: 'MExpansionPanel', description: 'A collapsible section with a smooth height animation.' },
   { name: 'MCollapse', description: 'Shows and hides its content with a height animation; inert while closed.' },
   { name: 'MNotificationCenter', description: 'An inbox: grouped by day, unread marked, filter, mark all read, swipe to dismiss.' },
+  { name: 'MSnackbarHost', description: 'M3 snackbars anywhere: a queue you call from any code, shown one at a time.' },
 ]
 </script>
 

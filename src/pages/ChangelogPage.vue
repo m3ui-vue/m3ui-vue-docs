@@ -71,6 +71,7 @@ const versions: Version[] = [
         'v-carousel-parallax directive (Compose\'s carouselParallaxScrollEffect)',
         'createM3UI({ colorScheme: \'expressive\' }): Compose\'s expressive color scheme',
         'createM3UI({ focusRing: \'inset\' }): Compose\'s inset focus ring on every component',
+        'MLabel, MSnackbarHost + useSnackbarHost (the M3 snackbar anywhere)',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
@@ -118,6 +119,7 @@ const versions: Version[] = [
         'MTopAppBar / MBottomAppBar: Compose title inset, centering, baseline padding, snap; icon insets',
         'Minimum interactive size takes layout room (48dp, as Compose): icon buttons, small buttons, chips, controls; app bars/toolbar spacing, docked toolbar align between',
         'Fields: Compose icon slots and label placement, label slides between alignments (cutout too), select check 8dp',
+        'MBottomSheet: no shadow, partial state and full height by default; inline / partialAnchor / maxWidth',
       ],
       fixed: [
         'Fields: the leading icon is centered in comfortable/compact density and multiline',
