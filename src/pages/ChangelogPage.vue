@@ -21,7 +21,20 @@ const versions: Version[] = [
     version: '2.0.3',
     date: 'Unreleased',
     changes: {
+      added: [
+        'MHealthBar, MExperienceBar, MCooldown and MInventoryGrid: game HUD pieces (damage trail, level-up bursts, cooldown sweeps and charges, a drag-and-drop inventory)',
+        'MLogViewer: a virtualized log viewer with levels, search, ANSI colors and follow tail',
+        'MInfiniteCanvas: an endless surface to pan and zoom, with grid, snap, marquee selection and a minimap',
+        'MConnectionLayer and MConnectionPort: wires between ports on any element, by drag, tap or keyboard',
+        'MContextualToolbar: a floating toolbar next to a text selection, an element or a point',
+        'MPropertyGrid as an object inspector: meta, several objects at once, drilling into nested data',
+        'MTabs reorderable: drag tabs or press Ctrl / ⌘ + Shift + arrows',
+        'MGauge size="fill", amplitude and hideLabel; MCircleProgressBar hideLabel',
+        'MToolbar moves between its controls with the arrow keys',
+      ],
       fixed: [
+        'MCircleProgressBar is named by its label for assistive technology',
+        'MSparkline stays inside its padding',
         'MNavigationRail no longer makes a full-height page scroll (its item list hung 8px below the rail)',
         'MShape, MLoadingIndicator, useConfetti, useFireworks and v-sparkle draw a Circle for an unknown shape name instead of crashing',
         'MSlider no longer leaves stray pixels above the track while dragging in Chrome',
