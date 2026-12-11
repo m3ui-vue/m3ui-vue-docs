@@ -32,6 +32,7 @@ const versions: Version[] = [
         'MGauge: arc, semicircle, ring, linear and signal meters',
         'MCascader: cascading select in the select family',
         'MSwipeActions: swipe a row to reveal its actions',
+        'MVirtualGrid: virtualized grid with keyboard and selection',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
