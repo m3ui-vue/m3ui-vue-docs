@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
+import { MFormRenderer, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
 import type { FormSchema } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -37,6 +37,10 @@ const booking: FormSchema = {
 }
 const values = ref<Record<string, unknown>>({})
 const sent = ref<Record<string, unknown> | null>(null)
+const lookValues = ref<Record<string, unknown>>({})
+const look = ref<'filled' | 'outlined'>('outlined')
+const lookCode = `<MSegmentedButton v-model="variant" :options="[{ value: 'filled', label: 'Tonal filled' }, { value: 'outlined', label: 'Tonal outlined' }]" />
+<MFormRenderer v-model="values" :schema="booking" :variant="variant" tonal :actions="false" />`
 
 const props: PropDef[] = [
   { name: 'schema', type: 'FormSchema', description: 'The form: its fields in order, title, description and buttons\' text' },
@@ -47,6 +51,8 @@ const props: PropDef[] = [
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables every field and the buttons' },
   { name: 'actions', type: 'boolean', default: 'true', description: 'Show the submit (and reset) buttons' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'The submit button shows a spinner' },
+  { name: 'variant', type: "'filled' | 'outlined'", default: '—', description: "The text-like fields' variant (text, number, select, autocomplete, phone); left out, each field's own default (filled)" },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "M3 Expressive's tonal fields (Compose's roundedShape + tonalColors()) on every field that has them, the date, time and color triggers included" },
 ]
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'Record<string, unknown>', description: 'A field changed' },
@@ -135,6 +141,17 @@ const sent = ref<Record<string, unknown> | null>(null)`"
       <div class="flex w-full flex-col gap-4">
         <MFormRenderer v-model="values" :schema="booking" class="w-full" @submit="sent = $event" />
         <pre v-if="sent" class="overflow-auto rounded-lg bg-surface-container p-3 font-mono text-body-small">{{ JSON.stringify(sent, null, 2) }}</pre>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Field look"
+      description="variant and tonal reach every field the form renders: tonal gives them M3 Expressive's look (12dp corners and tonal colors), filled or outlined; the date, time and color triggers take tonal too."
+      :code="lookCode"
+    >
+      <div class="flex w-full flex-col gap-4">
+        <MSegmentedButton v-model="look" :options="[{ value: 'filled', label: 'Tonal filled' }, { value: 'outlined', label: 'Tonal outlined' }]" />
+        <MFormRenderer v-model="lookValues" :schema="booking" :variant="look" tonal :actions="false" class="w-full" />
       </div>
     </ComponentDemo>
 

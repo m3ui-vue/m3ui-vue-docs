@@ -35,6 +35,7 @@ const versions: Version[] = [
         'MVirtualGrid: virtualized grid with keyboard and selection',
         'MScrollSpy and useScrollSpy: on-this-page table of contents',
         'MPropertyGrid: property editor / inspector from a schema or the object',
+        'MFormRenderer and MPropertyGrid variant and tonal',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',

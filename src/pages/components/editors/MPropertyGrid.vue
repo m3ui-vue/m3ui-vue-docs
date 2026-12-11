@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MPropertyGrid, MRating, MIcon } from '@m3ui-vue/m3ui-vue'
+import { MPropertyGrid, MRating, MIcon, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
 import type { PropertyField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -85,6 +85,8 @@ const schema: PropertyField[] = [
 ]`
 
 // ── 2. Inferred from a plain object ──────────────────────────────────────────────────────────────────
+const plainLook = ref<'outlined' | 'tonal-outlined' | 'tonal-filled'>('outlined')
+const lookOptions = [{ value: 'outlined', label: 'Outlined' }, { value: 'tonal-outlined', label: 'Tonal outlined' }, { value: 'tonal-filled', label: 'Tonal filled' }]
 const plain = ref({
   title: 'Launch party',
   guests: 42,
@@ -94,7 +96,8 @@ const plain = ref({
   venue: { name: 'Rooftop', floor: 9, size: { width: 20, height: 12 } },
   tags: ['music', 'food'],
 })
-const inferredCode = `<MPropertyGrid v-model="event" class="w-full max-w-lg" />
+const inferredCode = `<!-- variant / tonal: the fields' look (outlined by default; tonal = M3 Expressive) -->
+<MPropertyGrid v-model="event" variant="outlined" tonal class="w-full max-w-lg" />
 <pre class="...">{{ JSON.stringify(event, null, 2) }}</pre>`
 const inferredScript = `import { ref } from 'vue'
 import { MPropertyGrid } from '@m3ui-vue/m3ui-vue'
@@ -261,6 +264,8 @@ const props: PropDef[] = [
   { name: 'schema', type: 'PropertyField[]', description: 'The properties. Left out, it\'s inferred from modelValue (text, number, boolean, #rrggbb colors, YYYY-MM-DD dates, { x, y } / { w, h } vectors, nested objects, arrays)' },
   { name: 'defaults', type: 'Record<string, unknown>', description: 'Values to reset to: a property whose value differs from its default shows a reset button' },
   { name: 'density', type: "'comfortable' | 'compact'", default: "'comfortable'", description: 'comfortable: the library\'s full fields. compact: 32px design-tool boxes and tighter rows, for tool panels' },
+  { name: 'variant', type: "'filled' | 'outlined'", default: "'outlined'", description: "Comfortable density's fields: their variant" },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "M3 Expressive's tonal fields (Compose's roundedShape + tonalColors()) in comfortable density; compact boxes take the same 12dp corners" },
   { name: 'labelWidth', type: 'string | number', default: "'40%'", description: 'The label column\'s width (any CSS length, or px as a number)' },
   { name: 'layout', type: "'auto' | 'columns' | 'stacked'", default: "'auto'", description: 'auto stacks labels over editors when the grid itself is narrower than stackBelow' },
   { name: 'stackBelow', type: 'number', default: '240', description: 'With layout="auto", the grid\'s own width (px) under which labels stack' },
@@ -355,12 +360,13 @@ const types: TypeDef[] = [
 
     <ComponentDemo
       title="Inferred from a plain object"
-      description="No schema: the editors come from the values. The nested venue is a collapsible section (its size a vector), and the tags array adds, removes and reorders rows. Narrow the window: labels stack over the editors when the grid itself gets narrow."
+      description="No schema: the editors come from the values (switch the fields' look above: outlined, or M3 Expressive's tonal, outlined or filled). The nested venue is a collapsible section (its size a vector), and the tags array adds, removes and reorders rows. Narrow the window: labels stack over the editors when the grid itself gets narrow."
       :code="inferredCode"
       :script="inferredScript"
     >
       <div class="flex w-full flex-wrap items-start gap-4">
-        <MPropertyGrid v-model="plain" class="min-w-0 max-w-lg flex-1" />
+        <MSegmentedButton v-model="plainLook" :options="lookOptions" class="w-full" />
+        <MPropertyGrid v-model="plain" :variant="plainLook === 'tonal-filled' ? 'filled' : 'outlined'" :tonal="plainLook !== 'outlined'" class="min-w-0 max-w-lg flex-1" />
         <pre class="min-w-56 flex-1 overflow-auto rounded-lg bg-surface-container p-3 font-mono text-body-small">{{ JSON.stringify(plain, null, 2) }}</pre>
       </div>
     </ComponentDemo>
