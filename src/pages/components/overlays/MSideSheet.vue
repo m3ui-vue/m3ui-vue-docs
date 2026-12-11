@@ -15,6 +15,8 @@ const sideSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
   { name: 'title', type: 'string', description: 'Sheet header title, ignored if the header slot is used' },
   { name: 'width', type: 'string', default: "'w-80'", description: 'Tailwind width class for the panel (capped at max-w-[90vw])' },
+  { name: 'modal', type: 'boolean', default: 'true', description: "true: the modal side sheet, over the page with a scrim. false: the standard side sheet (MDC's Widget.Material3.SideSheet), in the page's layout beside the content, which gives it room as its width springs open (DefaultSpatial); surface color, no elevation, corners or scrim, and no focus trap, scroll lock, Escape or drag" },
+  { name: 'closable', type: 'boolean', default: 'true', description: 'Shows the close button in the header' },
   { name: 'safeArea', type: 'boolean', default: 'true', description: 'Pads the panel by the end, top and bottom safe areas (viewport-fit=cover, Capacitor)' },
   { name: 'detached', type: 'boolean', default: 'false', description: 'Floats the sheet 16px from the screen edges with all four corners rounded (M3 detached side sheet)' },
   { name: 'dismissOnScrim', type: 'boolean', default: 'true', description: 'Tapping the scrim closes the sheet' },
@@ -37,6 +39,7 @@ const sideSheetOpen = ref(false)
 const sideSheetWide = ref(false)
 const sideSheetHeader = ref(false)
 const sideSheetDetached = ref(false)
+const sideSheetStandard = ref(true)
 </script>
 
 <template>
@@ -163,6 +166,33 @@ const open = ref(false)`"
           A detached side sheet keeps a 16px margin from the edges of the screen.
         </p>
       </MSideSheet>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Standard side sheet"
+      description="With :modal=&quot;false&quot; the sheet sits in the layout beside the content, which makes room for it as it opens, and the page stays usable: M3's standard side sheet, in surface with no scrim or elevation."
+      :code="`<div class=&quot;flex h-80&quot;>
+  <div class=&quot;min-w-0 flex-1 p-4&quot;>
+    <MButton variant=&quot;tonal&quot; @click=&quot;open = !open&quot;>Toggle filters</MButton>
+  </div>
+  <MSideSheet v-model=&quot;open&quot; :modal=&quot;false&quot; title=&quot;Filters&quot; width=&quot;w-64&quot;>
+    <p class=&quot;text-body-medium text-on-surface-variant&quot;>Filters for the list beside them.</p>
+  </MSideSheet>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MSideSheet } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(true)`"
+    >
+      <div class="flex h-80 w-full overflow-hidden rounded-xl border border-outline-variant">
+        <div class="min-w-0 flex-1 bg-surface-container-low p-4">
+          <MButton variant="tonal" @click="sideSheetStandard = !sideSheetStandard">Toggle filters</MButton>
+          <p class="mt-4 text-body-medium text-on-surface-variant">The content narrows as the sheet opens beside it.</p>
+        </div>
+        <MSideSheet v-model="sideSheetStandard" :modal="false" title="Filters" width="w-64" :safe-area="false">
+          <p class="text-body-medium text-on-surface-variant">Filters for the list beside them.</p>
+        </MSideSheet>
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

@@ -22,9 +22,11 @@ const versions: Version[] = [
     date: 'Unreleased',
     changes: {
       added: [
+        'MSideSheet modal=false (the standard side sheet, in the layout) and closable',
         'MScrollField maxFlingItems and snapSpring',
       ],
       changed: [
+        'MSideSheet close button is a 40dp MIconButton',
         'Time input fields replace a full value with the typed digit and move on to the minute',
       ],
       fixed: [
