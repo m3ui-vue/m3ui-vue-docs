@@ -30,6 +30,7 @@ const versions: Version[] = [
         'MResizable: resizable box with 8 handles',
         'MTreeSelect: tree select in the select family',
         'MGauge: arc, semicircle, ring, linear and signal meters',
+        'MCascader: cascading select in the select family',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
