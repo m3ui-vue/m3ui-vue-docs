@@ -660,6 +660,7 @@ function onBodyPointerDown(e: PointerEvent) {
   }, 550)
 }
 
+let dragTilt = 0
 function onBodyPointerMove(e: PointerEvent) {
   if (!press) return
   const dx = e.clientX - press.x
@@ -674,11 +675,13 @@ function onBodyPointerMove(e: PointerEvent) {
   fly.y = press.baseY + dy
   flySpring.snap()
   // He leans into the move
-  const dt = Math.max(1, e.timeStamp - press.lastT)
-  const tilt = Math.max(-18, Math.min(18, ((e.clientX - press.lastX) / dt) * 14))
+  // smoothed: the raw per-event velocity is noisy (tiny dt), which made him wobble all over the page
+  const dt = Math.max(8, e.timeStamp - press.lastT)
+  const target = Math.max(-10, Math.min(10, ((e.clientX - press.lastX) / dt) * 6))
+  dragTilt += (target - dragTilt) * 0.15
   press.lastX = e.clientX
   press.lastT = e.timeStamp
-  if (mover.value && !reduced()) mover.value.style.rotate = `${tilt}deg`
+  if (mover.value && !reduced()) mover.value.style.rotate = `${dragTilt.toFixed(2)}deg`
 }
 
 function onBodyPointerUp(e: PointerEvent) {
@@ -688,6 +691,7 @@ function onBodyPointerUp(e: PointerEvent) {
   if (!p?.moved) return
   suppressClick = true
   dragging.value = false
+  dragTilt = 0
   if (mover.value) mover.value.style.rotate = ''
   const left = e.clientX < innerWidth / 2
   const next = `${e.clientY < innerHeight / 2 ? 'top' : 'bottom'}-${left === rtl.value ? 'end' : 'start'}` as Corner
@@ -724,13 +728,13 @@ function onBodyClick(e: MouseEvent) {
   }
   if (e.detail === 0) return poke() // keyboard
   const now = Date.now()
+  // React at once; a quick second click still sneezes (no waiting to tell a single click from a double one)
   if (now - lastTap < 300) {
-    clearTimeout(tapTimer)
     lastTap = 0
     return sneeze()
   }
   lastTap = now
-  tapTimer = setTimeout(poke, 280)
+  poke()
 }
 
 function onBodyContextMenu(e: Event) {
