@@ -27,6 +27,7 @@ const versions: Version[] = [
         'MScrollField maxFlingItems and snapSpring',
         'MZoomable: zoom / pan container (pinch, wheel, fling, keyboard, bounds, fit)',
         'MSelectionBox: rubber-band selection',
+        'MResizable: resizable box with 8 handles',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
