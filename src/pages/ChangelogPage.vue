@@ -18,6 +18,19 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.0.1',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'MScrollField maxFlingItems and snapSpring',
+      ],
+      changed: [
+      ],
+      fixed: [
+      ],
+    },
+  },
+  {
     version: '2.0.0',
     date: '2026-12-11',
     changes: {

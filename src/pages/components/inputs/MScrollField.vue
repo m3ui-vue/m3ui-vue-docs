@@ -14,6 +14,7 @@ import PageHeader from '@/components/PageHeader.vue'
 const hour = ref(12)
 const minute = ref(30)
 const bounce = ref(7)
+const spin = ref(42)
 
 const year = ref(2026)
 
@@ -37,6 +38,8 @@ const scrollFieldProps: PropDef[] = [
   { name: 'height', type: 'number', default: '120', description: 'Height in px. The default shows the selected item with its neighbors cut off; a taller field shows more items' },
   { name: 'itemHeight', type: 'number', default: '52', description: 'Distance between the centers of adjacent items in px; the default leaves a 16px gap between them (200 / 3 gives the spacing before 1.10)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
+  { name: 'maxFlingItems', type: 'number', default: '1', description: "How many items a fling can travel at most (Compose's ScrollFieldDefaults.flingBehavior(maxFlingItems), PagerSnapDistance.atMost). 1 moves a flick on by one item; more lets a fast flick spin through several, as far as Android's spline decay carries it" },
+  { name: 'snapSpring', type: 'Partial<SpringSpec>', default: '{ stiffness: 400, dampingRatio: 1 }', description: "The spring that settles the wheel on an item after a drag or fling (Compose's snapAnimationSpec, StiffnessMediumLow by default)" },
   { name: 'overshoot', type: 'boolean', default: 'false', description: "The selected item grows past its selected size and settles back (Compose's ScrollFieldDefaults.overshootSelectionAnimationSpec: spring, damping 0.4, StiffnessMediumLow) instead of the default FastSpatial spring" },
 ]
 
@@ -98,6 +101,18 @@ import { MScrollField } from '@m3ui-vue/m3ui-vue'
 const bounce = ref(7)`"
     >
       <MScrollField v-model="bounce" :count="100" overshoot label="Value" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Fling through many items"
+      description="maxFlingItems lets a fast flick spin the wheel through several items (up to 25 here) instead of one, and a softer snapSpring settles it more slowly, as Compose's FlingScrollFieldSample."
+      :code="`<MScrollField v-model=&quot;spin&quot; :count=&quot;100&quot; :max-fling-items=&quot;25&quot; :snap-spring=&quot;{ stiffness: 200 }&quot; label=&quot;Value&quot; />`"
+      :script="`import { ref } from 'vue'
+import { MScrollField } from '@m3ui-vue/m3ui-vue'
+
+const spin = ref(42)`"
+    >
+      <MScrollField v-model="spin" :count="100" :max-fling-items="25" :snap-spring="{ stiffness: 200 }" label="Value" />
     </ComponentDemo>
 
     <ComponentDemo
