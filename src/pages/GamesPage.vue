@@ -12,6 +12,10 @@ const components = [
   { name: 'MScratchCard', description: 'A scratch-off cover over any content, cleared by finger or mouse.' },
   { name: 'MPlayingCard', description: 'A French-suited playing card with real pip layouts, a flip to its back and selection.' },
   { name: 'MBetChip', description: 'A casino chip colored by denomination, single or stacked, selectable for a chip rack.' },
+  { name: 'MHealthBar', description: 'A game health bar: a damage trail that drains, a heal flash, shield, segments and low / critical colors.' },
+  { name: 'MExperienceBar', description: 'XP toward the next level, with a level badge that bursts on every level-up, several at once included.' },
+  { name: 'MCooldown', description: 'An ability button with a radial cooldown sweep, the time left, charges and a hotkey.' },
+  { name: 'MInventoryGrid', description: 'An RPG inventory: drag items between slots, swap, stack, multi-cell items, rarities, equipment rules.' },
 ]
 </script>
 
