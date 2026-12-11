@@ -165,7 +165,7 @@ const current = ref('home')`"
 
               <div v-else-if="current === 'explore'">
                 <div class="mb-4 flex flex-wrap gap-2">
-                  <MChip v-for="t in exploreTags" :key="t" :selected="t === exploreTag" @click="exploreTag = t">{{ t }}</MChip>
+                  <MChip clickable v-for="t in exploreTags" :key="t" :selected="t === exploreTag" @click="exploreTag = t">{{ t }}</MChip>
                 </div>
                 <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
                   <div v-for="n in 4" :key="n" class="overflow-hidden rounded-2xl bg-surface-container">

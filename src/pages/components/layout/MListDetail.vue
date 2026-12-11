@@ -351,10 +351,10 @@ const levitateCode = `<MListDetail
       :code="levitateCode"
     >
       <div class="mb-3 flex gap-2">
-        <MChip :selected="contactAlign === 'center'" @click="contactAlign = 'center'">Centered</MChip>
-        <MChip :selected="contactAlign === 'bottom'" @click="contactAlign = 'bottom'">Bottom sheet</MChip>
-        <MChip :selected="contactAlways" @click="contactAlways = !contactAlways">Two panes too</MChip>
-        <MChip :selected="contactResize" @click="contactResize = !contactResize">Resizable</MChip>
+        <MChip clickable :selected="contactAlign === 'center'" @click="contactAlign = 'center'">Centered</MChip>
+        <MChip clickable :selected="contactAlign === 'bottom'" @click="contactAlign = 'bottom'">Bottom sheet</MChip>
+        <MChip clickable :selected="contactAlways" @click="contactAlways = !contactAlways">Two panes too</MChip>
+        <MChip clickable :selected="contactResize" @click="contactResize = !contactResize">Resizable</MChip>
       </div>
       <AdaptiveFrame height="520px" initial="phone">
         <MListDetail

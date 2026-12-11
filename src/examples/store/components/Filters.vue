@@ -42,7 +42,7 @@ const ratings = [
     <section>
       <h3 class="mb-2 text-title-small text-on-surface">Rating</h3>
       <div class="flex flex-wrap gap-2">
-        <MChip v-for="r in ratings" :key="r.value" :selected="filters.minRating === r.value" @click="filters.minRating = r.value">
+        <MChip clickable v-for="r in ratings" :key="r.value" :selected="filters.minRating === r.value" @click="filters.minRating = r.value">
           {{ r.label }}
         </MChip>
       </div>

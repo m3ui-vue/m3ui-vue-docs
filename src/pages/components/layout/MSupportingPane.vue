@@ -175,9 +175,9 @@ const shopCode = `<!-- single-pane="levitate" floats the cart over the product i
       :code="shopCode"
     >
       <div class="mb-3 flex gap-2">
-        <MChip :selected="cartMode === 'sheet'" @click="cartMode = 'sheet'">Sheet</MChip>
-        <MChip :selected="cartMode === 'levitate'" @click="cartMode = 'levitate'">Levitate</MChip>
-        <MChip :selected="cartMode === 'resizable'" @click="cartMode = 'resizable'">Resizable</MChip>
+        <MChip clickable :selected="cartMode === 'sheet'" @click="cartMode = 'sheet'">Sheet</MChip>
+        <MChip clickable :selected="cartMode === 'levitate'" @click="cartMode = 'levitate'">Levitate</MChip>
+        <MChip clickable :selected="cartMode === 'resizable'" @click="cartMode = 'resizable'">Resizable</MChip>
       </div>
       <AdaptiveFrame height="520px" initial="phone">
         <MSupportingPane
@@ -195,7 +195,7 @@ const shopCode = `<!-- single-pane="levitate" floats the cart over the product i
             <h2 class="mb-1 text-headline-small text-on-surface">{{ product.name }}</h2>
             <p class="mb-4 text-title-large text-on-surface">${{ product.price }}</p>
             <div class="mb-4 flex flex-wrap gap-2">
-              <MChip v-for="c in product.colors" :key="c" :selected="c === color" @click="color = c">{{ c }}</MChip>
+              <MChip clickable v-for="c in product.colors" :key="c" :selected="c === color" @click="color = c">{{ c }}</MChip>
             </div>
             <div class="flex flex-wrap gap-2">
               <MButton icon="add_shopping_cart" @click="addToCart">Add to cart</MButton>

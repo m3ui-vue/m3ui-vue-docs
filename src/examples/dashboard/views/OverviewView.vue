@@ -88,7 +88,7 @@ const maxProduct = computed(() => topProducts.value[0]?.revenue ?? 1)
   <div class="flex flex-col gap-6">
     <!-- Period -->
     <div class="flex flex-wrap items-center gap-2">
-      <MChip v-for="p in presets" :key="p.id" :selected="activePreset === p.id" @click="setPreset(p.days)">{{ p.label }}</MChip>
+      <MChip clickable v-for="p in presets" :key="p.id" :selected="activePreset === p.id" @click="setPreset(p.days)">{{ p.label }}</MChip>
       <MDateRangePicker v-model="range" label="Custom range" class="w-full sm:ml-auto sm:w-72" />
     </div>
 

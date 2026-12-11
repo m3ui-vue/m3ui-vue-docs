@@ -54,7 +54,7 @@ function preview(c: Chat) {
 
     <!-- Filters -->
     <div class="flex gap-2 px-4 pb-2">
-      <MChip v-for="f in filters" :key="f.id" :selected="filter === f.id" @click="filter = f.id">
+      <MChip clickable v-for="f in filters" :key="f.id" :selected="filter === f.id" @click="filter = f.id">
         {{ f.label }}<template v-if="f.id === 'unread' && unreadTotal"> · {{ unreadTotal }}</template>
       </MChip>
     </div>

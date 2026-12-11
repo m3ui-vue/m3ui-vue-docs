@@ -58,7 +58,7 @@ const label = (s: string) => s[0]!.toUpperCase() + s.slice(1)
     </p>
 
     <div class="flex flex-wrap gap-2">
-      <MChip v-for="s in statuses" :key="s" :selected="status === s" @click="status = s">
+      <MChip clickable v-for="s in statuses" :key="s" :selected="status === s" @click="status = s">
         {{ s === 'all' ? 'All' : label(s) }} · {{ count(s) }}
       </MChip>
     </div>
