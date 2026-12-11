@@ -27,9 +27,14 @@ function like() {
 const likeFromPhoto = () => !isLiked.value && like()
 const open = () => !props.detail && go({ name: 'post', id: props.id })
 const profile = () => go({ name: 'profile', handle: p.value.author })
-const share = () => {
-  void navigator.clipboard?.writeText(`${location.origin}/examples/feed`)
-  toast.success('Link copied to clipboard', { icon: 'link' })
+// The clipboard can refuse (no permission, the page not focused): say so instead of claiming it worked
+const share = async () => {
+  try {
+    await navigator.clipboard.writeText(`${location.origin}/examples/feed`)
+    toast.success('Link copied to clipboard', { icon: 'link' })
+  } catch {
+    toast.error("Couldn't copy the link", { icon: 'link_off' })
+  }
 }
 const fullDate = computed(() => new Date(p.value.date).toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric', year: 'numeric' }))
 </script>
