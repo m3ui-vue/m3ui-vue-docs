@@ -120,6 +120,7 @@ const collapsibleSelected = ref<string | number>('inbox')
 
 const fullCloseOpen = ref(true)
 const fullCloseSelected = ref<string | number>('inbox')
+const borderSelected = ref<string | number>('inbox')
 
 const collapsedVal = ref(false)
 
@@ -384,6 +385,29 @@ const selected = ref('inbox')`"
             {{ fullCloseOpen ? 'Close' : 'Open' }} Drawer
           </MButton>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Border and Corners (inline)"
+      description="The inline drawer is a plain rectangle with no border, as in Compose (DismissibleDrawerSheet / PermanentDrawerSheet). To separate it from the content, put the classes on the component: they land on its <nav>. border-e draws the edge toward the content (it follows the side and RTL), rounded-e-lg rounds that edge's corners."
+      :code="`<MNavigationDrawer
+  :model-value=&quot;true&quot;
+  :modal=&quot;false&quot;
+  :sections=&quot;sections&quot;
+  class=&quot;border-e border-outline-variant rounded-e-lg&quot;
+/>`"
+    >
+      <div class="flex h-64 w-full overflow-hidden rounded-xl border border-outline-variant">
+        <MNavigationDrawer
+          :model-value="true"
+          :modal="false"
+          :sections="collapsibleSections"
+          :selected="borderSelected"
+          class="border-e border-outline-variant rounded-e-lg"
+          @select="borderSelected = $event"
+        />
+        <div class="flex flex-1 items-center justify-center text-sm text-on-surface-variant">Content</div>
       </div>
     </ComponentDemo>
 

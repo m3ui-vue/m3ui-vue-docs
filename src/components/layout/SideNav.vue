@@ -24,6 +24,7 @@ const selected = computed(() => route.path)
       accordion
       :sections="sections"
       width="18rem"
+      class="border-e border-outline-variant"
     >
       <template #toggle>
         <MIconButton
