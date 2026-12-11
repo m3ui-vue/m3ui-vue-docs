@@ -8,6 +8,7 @@ const components = [
   { name: 'MPropertyGrid', description: 'Edit an object through a schema, or one inferred from it: grouped, searchable, compact for design tools.' },
   { name: 'MJsonEditor', description: 'A JSON-aware editor with live validation and format/minify shortcuts.' },
   { name: 'MJsonViewer', description: 'A read-only, expandable tree view for inspecting JSON data.' },
+  { name: 'MLogViewer', description: 'A virtualized log viewer: levels, search with regex, ANSI colors, follow tail, expandable data.' },
   { name: 'MMarkdown', description: 'Renders markdown source as styled HTML, with syntax-highlighted code blocks.' },
   { name: 'MTerminal', description: 'A terminal emulator built on xterm.js, static or fully interactive.' },
   { name: 'MRichTextEditor', description: 'A WYSIWYG editor built on tiptap with a formatting toolbar.' },
