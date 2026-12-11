@@ -28,6 +28,7 @@ const versions: Version[] = [
         'MZoomable: zoom / pan container (pinch, wheel, fling, keyboard, bounds, fit)',
         'MSelectionBox: rubber-band selection',
         'MResizable: resizable box with 8 handles',
+        'MTreeSelect: tree select in the select family',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
