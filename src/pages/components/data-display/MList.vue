@@ -66,12 +66,14 @@ const listItemProps: PropDef[] = [
   { name: 'expandable', type: 'boolean', default: 'false', description: 'Show an expand/collapse chevron revealing the #children slot' },
   { name: 'expanded', type: 'boolean', description: 'Control the expanded state (v-model:expanded) — otherwise managed internally' },
   { name: 'indent', type: 'number | string', default: '32px', description: 'Indent of the expanded #children: px, or any CSS length. Narrow it on small screens' },
+  { name: 'longPressLabel', type: 'string', description: "What a long press does, for assistive technology (Compose's onLongClickLabel), e.g. \"Show options\"; read as the row's description" },
 ]
 
 const listItemEvents: EventDef[] = [
   { name: 'click', payload: 'MouseEvent', description: 'Fires on any click, including on an expandable item (right before it toggles)' },
   { name: 'update:trailingValue', payload: 'boolean', description: "Fires when a trailing switch/checkbox is toggled (trailing='switch' | 'checkbox'), or when a toggleable row is clicked" },
   { name: 'update:expanded', payload: 'boolean', description: 'Fires when an expandable item is toggled open/closed' },
+  { name: 'longpress', payload: 'PointerEvent | KeyboardEvent', description: "The row was pressed and held (500ms; touch, pen or mouse), like Compose's ListItem(onLongClick); the click the press ends in is swallowed. From the keyboard: the context-menu key or Shift+F10. Not in a multiSelect list, where a long press starts selecting" },
 ]
 
 const listItemSlots: SlotDef[] = [
@@ -117,6 +119,7 @@ const notifications = ref(true)
 const autoUpdate = ref(false)
 const segSelected = ref<string | number | null>('display')
 const cutout = ref(true)
+const longPressed = ref('')
 // Toggleable rows demo
 const wifi = ref(true)
 const bluetooth = ref(false)
@@ -196,6 +199,28 @@ const ringtone = ref<string | number | null>('chime')
           />
         </MList>
       </MCard>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Long Press"
+      description="@longpress fires when a row is pressed and held, like Compose's ListItem(onLongClick): a secondary action next to the click. long-press-label tells assistive technology what it does; from the keyboard, the context-menu key or Shift+F10."
+      :code="`<MListItem
+  title=&quot;Project notes&quot;
+  icon=&quot;description&quot;
+  long-press-label=&quot;Show options&quot;
+  @click=&quot;open&quot;
+  @longpress=&quot;showOptions&quot;
+/>`"
+    >
+      <div class="w-full max-w-sm space-y-2">
+        <MCard variant="outlined" class="overflow-hidden">
+          <MList>
+            <MListItem title="Project notes" icon="description" long-press-label="Show options" @click="longPressed = 'Opened Project notes'" @longpress="longPressed = 'Options for Project notes'" />
+            <MListItem title="Budget 2026" icon="table_chart" long-press-label="Show options" @click="longPressed = 'Opened Budget 2026'" @longpress="longPressed = 'Options for Budget 2026'" />
+          </MList>
+        </MCard>
+        <p class="text-body-medium text-on-surface-variant">{{ longPressed || 'Tap or press and hold a row' }}</p>
+      </div>
     </ComponentDemo>
 
     <ComponentDemo

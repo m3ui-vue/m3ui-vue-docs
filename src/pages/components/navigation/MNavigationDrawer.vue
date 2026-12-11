@@ -17,7 +17,7 @@ const drawerProps: PropDef[] = [
   { name: 'selected', type: 'string | number', description: 'Currently selected item value' },
   { name: 'sections', type: 'DrawerSection[]', description: 'Array of sections (see the types below)' },
   { name: 'title', type: 'string', description: 'Drawer header title (ignored if the #header slot is used)' },
-  { name: 'modal', type: 'boolean', default: 'true', description: 'Modal with a Teleported scrim overlay, or an inline sidebar that participates in normal layout flow' },
+  { name: 'modal', type: 'boolean', default: 'true', description: 'Modal with a Teleported scrim overlay, or an inline sidebar that participates in normal layout flow. The inline sheet is a plain rectangle on surface with no border, like Compose\'s DismissibleDrawerSheet/PermanentDrawerSheet (RectangleShape); add class="border-e border-outline-variant" (or rounded-e-lg) for a divider or corners. The inline <nav> carries data-side="left" or "right", the edge it sits on' },
   { name: 'collapsed', type: 'boolean', default: 'false', description: 'Compact mode (72px) showing only icons — inline variant only. Badges sit on the icon there (a number as a count, text as a dot)' },
   { name: 'collapsedLabels', type: 'boolean', default: 'false', description: 'In collapsed mode, shows each item\'s label under its icon, with the selection on a pill around the icon, like MNavigationRail — nested items included' },
   { name: 'width', type: 'string', description: 'Custom drawer width (e.g. "320px", "25rem"). Defaults to 22.5rem (360px)' },

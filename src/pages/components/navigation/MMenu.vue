@@ -63,6 +63,7 @@ const menuProps: PropDef[] = [
   { name: 'items', type: 'MenuItemData[]', description: "The entries as data instead of slot content: { label, icon, trailingIcon, supportingText, shortcut, disabled, danger, checked, selected, keepOpen, to, href, target, children, divider (true, or 'gap' for an expressive group split), group + title (an MMenuGroup of these entries under that title, its own box in an expressive menu), onSelect, id }. Choosing one calls its onSelect and emits select. The same entries as MMenuBar's." },
   { name: 'modelValue', type: 'boolean', description: "Whether it's open (v-model, Compose's expanded): set it to open or close the menu from outside. Leave it unbound and the trigger alone opens it." },
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
+  { name: 'offset', type: '[number, number]', description: "[x, y] px added to the panel's position (Compose's DropdownMenu offset): x toward the reading direction's end (subtracted right to left), y downward, whichever side it opens on. It still stays inside the window" },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
   { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
   { name: 'speed', type: 'number', default: '1', description: "How fast the panel opens and closes, as a multiple of M3's spring: the same curve, played faster or slower. Desktop-style menus feel right around 1.5 (MMenuBar's default)" },
@@ -168,6 +169,27 @@ const menuKeys: [string, string][] = [
         <MMenuItem icon="person">Profile</MMenuItem>
         <MMenuItem icon="settings">Settings</MMenuItem>
         <MMenuItem icon="logout">Log out</MMenuItem>
+      </MMenu>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Offset"
+      description="offset moves the panel from its usual place by [x, y] px, like Compose's DropdownMenu(offset = DpOffset(x, y)): here 16px toward the end and 8px down. x follows the reading direction."
+      :code="`<MMenu align=&quot;start&quot; :offset=&quot;[16, 8]&quot;>
+  <template #trigger>
+    <MButton variant=&quot;outlined&quot;>Offset menu</MButton>
+  </template>
+  <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
+  <MMenuItem icon=&quot;delete&quot;>Delete</MMenuItem>
+</MMenu>`"
+    >
+      <MMenu align="start" :offset="[16, 8]">
+        <template #trigger>
+          <MButton variant="outlined" icon="expand_more">Offset menu</MButton>
+        </template>
+        <MMenuItem icon="edit">Edit</MMenuItem>
+        <MMenuItem icon="content_copy">Duplicate</MMenuItem>
+        <MMenuItem icon="delete">Delete</MMenuItem>
       </MMenu>
     </ComponentDemo>
 

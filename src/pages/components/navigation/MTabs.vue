@@ -15,6 +15,7 @@ const tabsProps: PropDef[] = [
   { name: 'iconPosition', type: "'top' | 'leading'", default: "'top' (primary), 'leading' (secondary)", description: "Where a tab's icon goes: top, stacked above the label in a 64px tab (Compose's Tab), or leading, beside the label in a 48px tab (Compose's LeadingIconTab)" },
   { name: 'scrollable', type: 'boolean', default: 'false', description: "M3's Fixed vs Scrollable TabRow: false (default) evenly distributes tabs with no scroll (use for 2-5 tabs), true keeps each tab at its natural width (at least 90px) and scrolls horizontally on overflow, keeping the active tab in view (centered on mount and smoothly on every change; use for many tabs)" },
   { name: 'edgePadding', type: 'number', default: '52', description: "Space in px before the first and after the last tab of a scrollable row (Compose's ScrollableTabRow edgePadding, 52dp)" },
+  { name: 'minTabWidth', type: 'number', default: '90', description: "Narrowest a tab of a scrollable row gets, whatever its content, in px (Compose's minTabWidth, ScrollableTabRowMinTabWidth = 90dp). Fixed rows ignore it" },
   { name: 'divider', type: 'boolean', default: 'true', description: "The 1px outline-variant divider under the row (Compose's divider)" },
 ]
 
@@ -194,11 +195,13 @@ const manyTabsDemo = [
 
     <ComponentDemo
       title="Many Tabs (Scrollable)"
-      description="Pass scrollable to opt into M3's ScrollableTabRow instead: tabs keep their natural width (at least 90px) and scroll horizontally when there are too many to fit, with 52px before the first tab and after the last (edgePadding)."
-      :code="`<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable />`"
+      description="Pass scrollable to opt into M3's ScrollableTabRow instead: tabs keep their natural width (at least 90px) and scroll horizontally when there are too many to fit, with 52px before the first tab and after the last (edgePadding). minTabWidth changes the 90px floor (the second row: 140px)."
+      :code="`<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable />
+<MTabs v-model=&quot;active&quot; :tabs=&quot;manyTabs&quot; scrollable :min-tab-width=&quot;140&quot; />`"
     >
-      <div class="w-full max-w-md">
+      <div class="w-full max-w-md space-y-4">
         <MTabs v-model="activeTab" scrollable :tabs="manyTabsDemo" />
+        <MTabs v-model="activeTab" scrollable :min-tab-width="140" :tabs="manyTabsDemo" />
       </div>
     </ComponentDemo>
 
