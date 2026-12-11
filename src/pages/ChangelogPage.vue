@@ -69,6 +69,8 @@ const versions: Version[] = [
         'MListDetail / MSupportingPane: levitated pane; resize fling coasts, 48px handle target',
         'Fields: label alignment, filled picker fields, chip fields keep 56px, wrapper fields pass the look on',
         'v-carousel-parallax directive (Compose\'s carouselParallaxScrollEffect)',
+        'createM3UI({ colorScheme: \'expressive\' }): Compose\'s expressive color scheme',
+        'createM3UI({ focusRing: \'inset\' }): Compose\'s inset focus ring on every component',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',

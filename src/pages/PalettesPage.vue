@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 import {
   MCard,
   MColorPicker,
@@ -40,7 +40,26 @@ app.use(createM3UI({ palette: 'teal', contrast: 'system' }))
 const { contrast, activeContrast, setContrast } = useColorPalette()
 setContrast('high')`
 
-// ── Dynamic color: the user's own seed ──────────────────────────────────────
+// ── Expressive light scheme ─────────────────────────────────────────────────
+const schemeStyleOptions: SegmentedOption[] = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'expressive', label: 'Expressive' },
+]
+// The page's own toggle, put back when leaving so the rest of the docs keep the site's setting
+const initialSchemeStyle = typeof document !== 'undefined' ? document.documentElement.dataset.m3ColorScheme : undefined
+const schemeStyle = ref(initialSchemeStyle === 'expressive' ? 'expressive' : 'standard')
+function setSchemeStyle(v: string) {
+  schemeStyle.value = v
+  if (v === 'expressive') document.documentElement.dataset.m3ColorScheme = 'expressive'
+  else delete document.documentElement.dataset.m3ColorScheme
+}
+onUnmounted(() => setSchemeStyle(initialSchemeStyle === 'expressive' ? 'expressive' : 'standard'))
+const expressiveSchemeCode = `// main.ts: Compose's expressiveLightColorScheme() for the whole app
+app.use(createM3UI({ colorScheme: 'expressive' }))
+
+<!-- or the attribute itself, e.g. in server-rendered HTML -->
+<html data-m3-color-scheme="expressive">`
+
 
 const seedColor = ref(seed.value?.seed ?? '#0b57d0')
 const seedVariant = ref<SchemeVariant>(seed.value?.variant ?? 'tonal-spot')
@@ -350,7 +369,31 @@ const allTokens = [
     <MCodeEditor :model-value="contrastImportCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-3" />
     <MCodeEditor :model-value="contrastApiCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
 
-    <!-- Dynamic color -->
+    <!-- Expressive light scheme -->
+    <h2 id="expressive-scheme" class="mb-2 text-headline-small font-medium">Expressive Light Scheme</h2>
+    <p class="mb-4 text-body-medium text-on-surface-variant">
+      Compose's <code>MaterialExpressiveTheme</code> defaults to <code>expressiveLightColorScheme()</code>: the
+      standard light scheme with text and icons on primary, secondary, tertiary and error containers at tone 30 of
+      their palette instead of tone 10, softer against the container. Those four roles are the only difference, and
+      there's no dark counterpart (Compose pairs it with the regular dark scheme). Opt in with
+      <code>colorScheme: 'expressive'</code>; it follows every built-in palette, applies in light mode at standard
+      contrast only, and leaves dark mode alone. It's not the seed variant <code>expressive</code> below, which picks
+      other hues for the whole scheme. Seed palettes already have tone 30 (Google's color library moved to it), so
+      the switch changes nothing for them. A custom palette follows it if its CSS defines the
+      <code>--color-on-*-fixed-variant</code> roles.
+    </p>
+    <MSegmentedButton :model-value="schemeStyle" :options="schemeStyleOptions" class="mb-4" @update:model-value="setSchemeStyle" />
+    <MCard variant="outlined" class="mb-4 p-5">
+      <p class="mb-4 text-body-medium text-on-surface-variant">Switch to light mode and a built-in palette, then compare the text on the containers.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-md bg-primary-container px-3 py-1.5 text-label-large text-on-primary-container">Primary container</span>
+        <span class="rounded-md bg-secondary-container px-3 py-1.5 text-label-large text-on-secondary-container">Secondary container</span>
+        <span class="rounded-md bg-tertiary-container px-3 py-1.5 text-label-large text-on-tertiary-container">Tertiary container</span>
+        <span class="rounded-md bg-error-container px-3 py-1.5 text-label-large text-on-error-container">Error container</span>
+      </div>
+    </MCard>
+    <MCodeEditor :model-value="expressiveSchemeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-10" />
+
     <h2 id="seed" class="mb-2 text-headline-small font-medium">Your Own Color</h2>
     <p class="mb-4 text-body-medium text-on-surface-variant">
       Pick any color and the library generates the whole scheme from it, light and dark, with Google's own dynamic

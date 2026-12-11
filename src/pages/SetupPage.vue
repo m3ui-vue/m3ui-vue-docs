@@ -98,8 +98,12 @@ app.use(createM3UI({ palette: 'teal' })) // optional — sets initial palette
 // app.use(createM3UI({ palette: 'teal', storagePrefix: 'admin' }))
 // no press ripple anywhere (the state layer stays):
 // app.use(createM3UI({ ripple: false }))
+// Compose's inset two-stroke focus ring instead of the focus state layer / outer ring:
+// app.use(createM3UI({ focusRing: 'inset' }))
 // one motion scheme for the whole app (M3 Expressive's bouncier springs), and reduced motion forced on:
 // app.use(createM3UI({ motionScheme: 'expressive', reducedMotion: 'always' }))
+// Compose's expressiveLightColorScheme() (MaterialExpressiveTheme's colors):
+// app.use(createM3UI({ colorScheme: 'expressive' }))
 app.mount('#app')`
 
 const optionalCode = `// Only import what you need — these have their own entry points
@@ -292,6 +296,13 @@ const optionalDeps = [
           give each one its own <code>storagePrefix</code> so they don't share them (apps on different subdomains are
           already separate). More on the
           <RouterLink to="/composables/usecolorpalette" class="text-primary underline">useColorPalette</RouterLink> page.
+        </p>
+        <p id="focus-ring" class="mb-3 text-body-medium text-on-surface-variant">
+          Keyboard focus is drawn by each component's usual indicator by default. <code>focusRing: 'inset'</code> switches
+          the whole app to Compose's inset focus ring: two strokes inside the component, following its shape
+          (secondary over onSecondary), in place of the focus state layer; <code>data-m3-focus="inset"</code> on any
+          element does it for that part of the page. See
+          <RouterLink to="/directives/v-focus-ring#inset-focus-ring" class="text-primary underline">v-focus-ring</RouterLink>.
         </p>
         <MCodeEditor :model-value="pluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" />
       </div>

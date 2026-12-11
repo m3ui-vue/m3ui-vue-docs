@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { MCard, MIcon, vFocusRing } from '@m3ui-vue/m3ui-vue'
+import { MButton, MCard, MCheckbox, MIcon, MSwitch, vFocusRing } from '@m3ui-vue/m3ui-vue'
+import { ref } from 'vue'
+
+const insetChecked = ref(true)
+const insetOn = ref(false)
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -35,6 +39,7 @@ const types: TypeDef[] = [
     fields: [
       { name: 'disabled', type: 'boolean', description: 'No ring while true' },
       { name: 'color', type: 'string', description: 'Any CSS color or token; defaults to var(--color-secondary)' },
+      { name: 'innerColor', type: 'string', description: "The inner stroke's color in the inset focus ring mode; defaults to var(--color-on-secondary) (color is then the outer stroke)" },
       { name: 'inset', type: 'boolean', description: "Draws the ring inside the element's edge instead of outside it, for elements a parent clips (rows in a rounded list with overflow-hidden)" },
       { name: 'within', type: 'boolean', description: 'Also shows while an element inside it has keyboard focus: a card around a link or a field' },
     ],
@@ -137,6 +142,38 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      id="inset-focus-ring"
+      title="Inset focus ring (Compose)"
+      description="createM3UI({ focusRing: 'inset' }) switches the whole app to Compose's inset focus ring (RippleDefaults.InsetFocusRingThemeConfiguration): a 2dp secondary stroke at the edge over a 3dp onSecondary one, drawn inside the element and following its shape, growing in with the FastSpatial spring, in place of the focus state layer. v-focus-ring and every component follow it. data-m3-focus=&quot;inset&quot; on any element does the same for what's inside it, as here: press Tab through the row."
+      :code="`// main.ts: the whole app
+app.use(createM3UI({ focusRing: 'inset' }))
+
+<!-- or only part of the page -->
+<div data-m3-focus=&quot;inset&quot;>
+  <div v-focus-ring tabindex=&quot;0&quot; class=&quot;rounded-2xl bg-surface-container p-4&quot;>Photos</div>
+  <MButton>Save</MButton>
+  <MCheckbox v-model=&quot;checked&quot; label=&quot;Checkbox&quot; />
+  <MSwitch v-model=&quot;on&quot; />
+</div>`"
+    >
+      <div data-m3-focus="inset" class="flex w-full flex-wrap items-center gap-4">
+        <div
+          v-focus-ring
+          v-state-layer
+          tabindex="0"
+          class="flex cursor-pointer select-none flex-col items-center gap-2 rounded-2xl bg-surface-container p-4 text-label-large outline-none"
+        >
+          <MIcon name="photo_library" class="text-primary" />
+          Photos
+        </div>
+        <MButton>Save</MButton>
+        <MButton variant="outlined">Cancel</MButton>
+        <MCheckbox v-model="insetChecked" label="Checkbox" />
+        <MSwitch v-model="insetOn" />
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
@@ -146,6 +183,10 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
         <li>It's an outline, so it follows the element's rounded corners and takes no space in the layout</li>
         <li>It shows on <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">:focus-visible</code> only: an element that can't take focus needs a <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">tabindex</code>. <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">within</code> uses <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">:has()</code></li>
         <li>The ring's rule is in the library's theme stylesheet (<code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">[data-m3-focus-ring]</code>); the directive sets <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">--m3-focus-ring-color</code> and <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">--m3-focus-ring-offset</code> on the element</li>
+        <li>Under the inset mode (<code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">data-m3-focus="inset"</code> on an ancestor) the ring is an inset outline (outer stroke) plus an inset box-shadow (inner stroke, <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">--m3-focus-ring-inner-color</code>); <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">inset</code> has no effect there, the ring is always inside</li>
+        <li>The ring grows in with FastSpatial and, with <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">createM3UI()</code> installed, shrinks back out with FastEffects when focus leaves, as in Compose</li>
+        <li>The inner stroke starts inside the element's border: a <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">border</code>…<code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">border-4</code> class is subtracted for you; for a border set another way, put its width in <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">--m3-inset-ring-border</code> on the element</li>
+        <li>A focus state layer you paint as a background tint can follow the mode too: write <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">m3-focus-layer:bg-on-surface/10</code> instead of <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">focus-visible:bg-on-surface/10</code> and add <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">data-m3-inset-ring="self"</code> for the ring</li>
         <li>On a component it lands on the component's root element, and Vue ignores it on components with more than one root</li>
       </ul>
     </MCard>
