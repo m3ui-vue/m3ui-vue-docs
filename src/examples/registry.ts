@@ -145,15 +145,6 @@ export const examples: ExampleApp[] = [
     component: () => import('./recipes/RecipesExample.vue'),
   },
   {
-    id: 'files',
-    title: 'Files',
-    description:
-      'A cloud drive where every file opens for real: PDFs you search, zoom and annotate with highlights, notes and drawings, videos and music that play, and photos in a lightbox. Folders, recent, starred and trash with undo, grid or list, multi-select, right-click menus and drag-and-drop uploads.',
-    icon: 'folder_open',
-    uses: ['MPdfViewer', 'MVideoPlayer', 'MAudioPlayer', 'usePdf', 'MNavigationDrawer', 'MBreadcrumbs', 'MSegmentedButton', 'MContextMenu', 'MLightbox', 'MSideSheet', 'MChip', 'useToast'],
-    component: () => import('./files/FilesExample.vue'),
-  },
-  {
     id: 'automations',
     title: 'Automations',
     description:
@@ -163,24 +154,6 @@ export const examples: ExampleApp[] = [
     component: () => import('./automations/AutomationsExample.vue'),
   },
   {
-    id: 'org',
-    title: 'Org Chart',
-    description:
-      'A company\'s org chart that lays itself out: fold and unfold teams, filter by department, search and fly to anyone, open a profile, and drag a person onto someone else to change who they report to as every card springs to its new place.',
-    icon: 'account_tree',
-    uses: ['MFlow', 'layoutTree', 'MFlowControls', 'MFlowMinimap', 'MAvatar', 'MChip', 'MSegmentedButton', 'MSearchField', 'MSideSheet', 'MList', 'useToast'],
-    component: () => import('./org/OrgExample.vue'),
-  },
-  {
-    id: 'maxflow',
-    title: 'Max Flow',
-    description:
-      'Maximum flow, step by step: build a network or pick one, then watch Edmonds–Karp, Dinic or the wave algorithm solve it. Every augmenting path lights up as flow is pushed (backwards when it cancels flow), Dinic shows each phase\'s levels, and the end marks a minimum cut. Step back and forth, or play it.',
-    icon: 'valve',
-    uses: ['MFlow', 'MFlowHandle', 'MFlowControls', 'MAnimatedNumber', 'MSegmentedButton', 'MSelect', 'MNumberField', 'MSlider', 'MProgressBar', 'MSideSheet'],
-    component: () => import('./maxflow/MaxflowExample.vue'),
-  },
-  {
     id: 'roadmap',
     title: 'Roadmap',
     description:
@@ -188,15 +161,6 @@ export const examples: ExampleApp[] = [
     icon: 'view_timeline',
     uses: ['MGantt', 'MGanttControls', 'criticalPath', 'toMsProjectXml', 'MSideSheet', 'MDatePicker', 'MSlider', 'MMenu', 'MAvatar', 'useToast'],
     component: () => import('./roadmap/RoadmapExample.vue'),
-  },
-  {
-    id: 'shifts',
-    title: 'Shifts',
-    description:
-      'A restaurant\'s staff rota for the week: drag shifts to another hour or another person, add them by dragging across empty time, and catch double bookings and anyone over their contracted hours.',
-    icon: 'badge',
-    uses: ['MResourceTimeline', 'MGanttControls', 'MChip', 'MDialog', 'MBottomSheet', 'MTimePicker', 'MDatePicker', 'MSwitch', 'useToast'],
-    component: () => import('./shifts/ShiftsExample.vue'),
   },
   {
     id: 'circuits',

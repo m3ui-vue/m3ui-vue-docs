@@ -116,25 +116,6 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         </span>
       </span>
     </div>
-    <div v-else-if="id === 'files'" class="absolute inset-[12%] flex overflow-hidden rounded-2xl bg-surface-container shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
-      <!-- The drive: a sidebar, folders, and file cards with a PDF page, a photo and a film -->
-      <span class="flex w-[24%] flex-col gap-[6%] p-[4%]">
-        <span class="h-[12%] w-[70%] rounded-lg bg-primary-container" />
-        <span v-for="n in 4" :key="n" class="h-[6%] rounded-full" :class="n === 1 ? 'bg-secondary-container' : 'bg-on-surface/10'" />
-      </span>
-      <span class="m-[3%] ms-0 flex flex-1 flex-col gap-[5%] rounded-xl bg-surface p-[4%]">
-        <span class="flex h-[14%] gap-[4%]">
-          <span v-for="c in ['#4CAF50', '#FFB300', '#29B6F6']" :key="c" class="flex flex-1 items-center gap-[8%] rounded-lg bg-surface-container px-[5%]"><span class="aspect-square h-1/2 rounded-sm" :style="{ background: c }" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
-        </span>
-        <span class="flex flex-1 gap-[4%]">
-          <span class="flex flex-1 flex-col rounded-lg bg-surface-container p-[4%] transition-transform duration-300 group-hover:-translate-y-0.5">
-            <span class="flex flex-1 flex-col gap-[6%] rounded bg-white p-[8%]"><span class="h-[10%] w-3/4 rounded-sm bg-[#24502f]" /><span v-for="n in 4" :key="n" class="h-[5%] rounded-sm bg-black/15" /><span class="h-[5%] w-1/2 rounded-sm bg-[#FFE14D]" /></span>
-          </span>
-          <span class="flex flex-1 flex-col rounded-lg bg-surface-container p-[4%]"><span class="flex-1 rounded bg-gradient-to-b from-[#9fd3ff] to-[#4f9a5a]" /></span>
-          <span class="flex flex-1 flex-col rounded-lg bg-surface-container p-[4%]"><span class="flex flex-1 items-center justify-center rounded bg-gradient-to-br from-[#5b3d7a] to-[#1d1b2e]"><span class="aspect-square w-1/3 rounded-full bg-white/40" /></span></span>
-        </span>
-      </span>
-    </div>
     <div v-else-if="id === 'automations'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <!-- A workflow: a trigger, a condition splitting in two, and the steps after it, joined by curves -->
       <span class="absolute inset-0 bg-[radial-gradient(var(--color-outline-variant)_1px,transparent_1px)] [background-size:10px_10px] opacity-60" />
@@ -147,33 +128,6 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
       <span class="absolute top-[42%] start-[36%] h-[16%] w-[22%] rounded-md border border-outline-variant bg-surface p-[1.5%]"><span class="block aspect-square h-full rounded-sm bg-secondary-container" /></span>
       <span class="absolute top-[19%] start-[68%] h-[16%] w-[24%] rounded-md border border-primary bg-surface p-[1.5%] transition-transform duration-300 group-hover:-translate-y-0.5"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
       <span class="absolute top-[65%] start-[68%] h-[16%] w-[24%] rounded-md border border-outline-variant bg-surface p-[1.5%] opacity-50"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
-    </div>
-    <div v-else-if="id === 'org'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
-      <!-- A tree of people: one at the top, three below, a few under them, joined by right-angled lines -->
-      <svg viewBox="0 0 100 60" class="absolute inset-0 size-full" preserveAspectRatio="none" fill="none">
-        <path d="M50 16 V22 M18 22 H82 M18 22 V28 M50 22 V28 M82 22 V28 M50 38 V42 M38 42 H62 M38 42 V46 M62 42 V46" class="stroke-outline" stroke-width="0.6" />
-      </svg>
-      <span class="absolute top-[8%] start-[38%] flex h-[18%] w-[24%] items-center gap-[6%] rounded-md border border-primary bg-surface px-[2%]"><span class="aspect-square h-[60%] rounded-full bg-primary" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/20" /></span>
-      <span v-for="(x, i) in [6, 38, 70]" :key="x" class="absolute top-[46%] flex h-[18%] w-[24%] items-center gap-[6%] rounded-md border border-outline-variant bg-surface px-[2%] transition-transform duration-300" :class="i === 1 && 'group-hover:-translate-y-0.5'" :style="{ left: `${x}%` }"><span class="aspect-square h-[60%] rounded-full" :class="['bg-tertiary', 'bg-secondary', 'bg-error'][i]" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
-      <span v-for="x in [28, 52]" :key="x" class="absolute top-[76%] flex h-[16%] w-[20%] items-center gap-[6%] rounded-md border border-outline-variant bg-surface px-[2%]" :style="{ left: `${x}%` }"><span class="aspect-square h-[55%] rounded-full bg-secondary/60" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
-    </div>
-    <div v-else-if="id === 'maxflow'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
-      <!-- A small network: source, two middle vertices, sink; one path lit up, the cut dashed -->
-      <svg viewBox="0 0 100 60" class="absolute inset-0 size-full">
-        <g stroke-width="1.6" stroke-linecap="round">
-          <line x1="18" y1="30" x2="46" y2="14" class="stroke-primary" stroke-dasharray="3 2" />
-          <line x1="18" y1="30" x2="46" y2="46" class="stroke-outline" />
-          <line x1="54" y1="14" x2="82" y2="30" class="stroke-primary" stroke-dasharray="3 2" />
-          <line x1="54" y1="46" x2="82" y2="30" class="stroke-tertiary" />
-          <line x1="50" y1="18" x2="50" y2="42" class="stroke-outline" />
-        </g>
-        <circle cx="14" cy="30" r="6" class="fill-tertiary-container" />
-        <circle cx="50" cy="12" r="6" class="fill-secondary-container transition-transform duration-300 group-hover:-translate-y-0.5" />
-        <circle cx="50" cy="48" r="6" class="fill-surface-container-highest" />
-        <circle cx="86" cy="30" r="6" class="fill-primary-container" />
-        <rect x="27" y="17" width="10" height="5" rx="2.5" class="fill-primary-container" />
-        <rect x="63" y="17" width="10" height="5" rx="2.5" class="fill-primary-container" />
-      </svg>
     </div>
     <div v-else-if="id === 'circuits'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <!-- Two switches into an AND gate lighting an LED, one wire on -->
@@ -225,18 +179,6 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
       <span class="absolute top-[48%] start-[46%] h-[7%] w-[16%] rounded-sm bg-primary-container" />
       <span class="absolute top-[61%] start-[66%] h-[7%] w-[18%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
       <span class="absolute top-[73%] start-[86%] size-[5%] rotate-45 rounded-[1px] bg-error" />
-    </div>
-    <div v-else-if="id === 'shifts'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
-      <!-- A rota: people in rows with avatars, shifts as blocks along the week, one double booking -->
-      <span class="absolute inset-y-0 start-0 w-[22%] border-e border-outline-variant bg-surface-container-low" />
-      <span v-for="i in 5" :key="i" class="absolute start-[4%] flex h-[12%] w-[15%] items-center gap-[10%]" :style="{ top: `${4 + i * 17}%` }"><span class="aspect-square h-full rounded-full bg-secondary-container" /><span class="h-[25%] flex-1 rounded-full bg-on-surface/20" /></span>
-      <span
-        v-for="(b, i) in [[1, 26, 14, 'bg-tertiary-container'], [1, 58, 14, 'bg-tertiary-container'], [2, 40, 16, 'bg-primary-container'], [2, 74, 16, 'bg-primary-container'], [3, 30, 10, 'bg-secondary-container'], [3, 62, 10, 'bg-secondary-container'], [4, 48, 18, 'bg-primary-container'], [5, 66, 20, 'bg-surface-container-highest']]"
-        :key="i"
-        class="absolute h-[10%] rounded-sm"
-        :class="[b[3], i === 6 ? 'outline-2 outline-error transition-transform duration-300 group-hover:translate-x-1' : '']"
-        :style="{ top: `${5 + (b[0] as number) * 17}%`, left: `${b[1]}%`, width: `${b[2]}%` }"
-      />
     </div>
     <div v-else-if="id === 'casino'" class="absolute inset-[12%] flex items-center justify-center gap-[6%] rounded-2xl bg-[#0b3b2a] p-[5%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <!-- A felt table: a fan of cards and two chips -->

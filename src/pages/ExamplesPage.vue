@@ -20,8 +20,8 @@ const kinds: { id: Kind; label: string; icon: string; chip: string }[] = [
 ]
 const kindOf: Record<string, Kind> = {
   clock: 'everyday', chat: 'everyday', music: 'everyday', feed: 'everyday', travel: 'everyday', recipes: 'everyday', store: 'everyday', flick: 'everyday',
-  desktop: 'work', mail: 'work', dashboard: 'work', forge: 'work', files: 'work', roadmap: 'work', shifts: 'work', org: 'work', automations: 'work',
-  photo: 'canvas', sketchbook: 'canvas', circuits: 'canvas', maxflow: 'canvas', floor: 'canvas', orvian: 'canvas',
+  desktop: 'work', mail: 'work', dashboard: 'work', forge: 'work', roadmap: 'work', automations: 'work',
+  photo: 'canvas', sketchbook: 'canvas', circuits: 'canvas', floor: 'canvas', orvian: 'canvas',
   casino: 'play',
 }
 const kindFor = (e: ExampleApp) => kinds.find((k) => k.id === (kindOf[e.id] ?? 'everyday'))!
