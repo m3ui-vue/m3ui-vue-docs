@@ -194,6 +194,7 @@ async function moveTo(next: Corner) {
 let pointer: { x: number; y: number } | null = null
 let lastActivity = Date.now()
 let lastTalk = Date.now()
+let wokeAt = Date.now()
 let sleptAt = 0
 
 /** Where (-1…1) a point on the page is, seen from his face */
@@ -215,7 +216,8 @@ const beats: [number, () => void][] = [
   [1, () => express('happy', 'grin', [0, 0], 1200, false, 'happy')],
   [1, () => express('closed', 'o', [0, -0.5], 1300)], // a yawn
   [1, () => express('open', 'o', [0.6, -0.8], 1500, false, 'curious')], // whistling
-  [1, () => (Date.now() - lastActivity > 6000 ? doze() : express('open', 'flat', [-0.7, 0.6], 1100))],
+  // A rare early nap: only after a quiet spell, and never in his first minute up
+  [1, () => (Date.now() - lastActivity > 15000 && Date.now() - wokeAt > 60000 ? doze() : express('open', 'flat', [-0.7, 0.6], 1100))],
   [2, () => {}],
 ]
 const weight = beats.reduce((s, [w]) => s + w, 0)
@@ -264,21 +266,37 @@ function rouse(line?: string) {
   bounce()
   say(line ?? t('roused'))
   lastTalk = Date.now()
-  for (const id of untold.splice(0)) announce(id, 2600)
+  scheduleAnnounce(2600)
   return true
 }
 
 // ---- Reacting to what's done on the page ----
 
 const lastSaid: Record<string, number> = {}
+/** How many times he's talked about each kind of event since he woke up */
+const told: Record<string, number> = {}
+// A pause he keeps between two remarks about the page: closer together, he only pulls a face
+const TALK_GAP = 8000
 interface ReactOpts { cooldown?: number; look?: [number, number]; blush?: boolean; hop?: boolean; mood?: Mood }
-/** Says something about an event, at most every `cooldown` ms for that kind */
+/**
+ * Says something about an event, at most every `cooldown` ms for that kind. Something done to him (`cooldown: 0`)
+ * always gets an answer; the rest only after a pause since he last talked, and less the more he's seen it (always
+ * the first time, then one time in two, one in three…): otherwise he just glances and pulls the face
+ */
 function react(kind: string, line: string, eyes: Eyes, mouth: Mouth, opts: ReactOpts = {}): boolean {
   if (!bamboAwake.value || dragging.value) return false
   const now = Date.now()
   if (now - (lastSaid[kind] ?? 0) < (opts.cooldown ?? 6000)) return false
   lastSaid[kind] = now
   lastActivity = now
+  if (opts.cooldown !== 0 && !asleep.value) {
+    const n = told[kind] ?? 0
+    if (now - lastTalk < TALK_GAP || Math.random() > 1 / (1 + n)) {
+      if (!dancing.value && panel.value !== 'trophies') express(eyes, mouth, opts.look, 1000, opts.blush)
+      return false
+    }
+    told[kind] = n + 1
+  }
   if (rouse(asleep.value ? `${t('roused').split(/(?<=[!?.。！？])\s*/)[0]} ${line}` : undefined)) return true
   lastTalk = now
   if (ducked.value) unduck(true)
@@ -546,24 +564,38 @@ const trophyList = computed(() => {
 })
 const trophyTitle = computed(() => fill(label('trophies_title'), { n: trophyList.value.got.length, total: trophyIds.length }))
 
-let announceAt = 0
-/** Earned while he slept: told when he wakes up */
-const untold: TrophyId[] = []
-/** Earns an achievement; if he's out, he announces it once he's done talking */
+// Achievements earned while he's out wait here and are announced together, never two announcements close together,
+// only once he's been quiet a moment, and not while he sleeps, dances, is carried or lists them
+const pending: TrophyId[] = []
+let lastAnnounce = 0
+let announceTimer: ReturnType<typeof setTimeout> | undefined
+const ANNOUNCE_GAP = 30000
+const QUIET_BEFORE = 4000
+/** Earns an achievement; if he's out, he tells it when the moment comes */
 function award(id: TrophyId, delay = 2400) {
-  if (earn(id) && bamboAwake.value) announce(id, delay)
+  if (earn(id) && bamboAwake.value) {
+    pending.push(id)
+    scheduleAnnounce(delay)
+  }
 }
-function announce(id: TrophyId, delay: number) {
-  announceAt = Math.max(Date.now() + delay, announceAt + 3200)
-  setTimeout(() => {
-    if (!bamboAwake.value || panel.value === 'trophies') return
-    if (asleep.value) return void untold.push(id)
-    express('star', 'grin', [0, 0], 2000, true, 'love')
-    bounce()
-    say(t('unlocked', { name: trophyName(activeLocaleId.value, id) }))
-    lastTalk = Date.now()
-    if (body.value) fireConfetti(body.value, { count: 30, shapes: [trophyShape[id]], velocity: 700, size: 11 })
-  }, announceAt - Date.now())
+function scheduleAnnounce(delay = 0) {
+  if (!pending.length) return
+  clearTimeout(announceTimer)
+  const now = Date.now()
+  announceTimer = setTimeout(announce, Math.max(delay, lastAnnounce + ANNOUNCE_GAP - now, lastTalk + QUIET_BEFORE - now))
+}
+function announce() {
+  if (!bamboAwake.value || !pending.length) return
+  // Listing them already shows the new ones
+  if (panel.value === 'trophies') return void (pending.length = 0)
+  if (asleep.value) return
+  if (dancing.value || dragging.value || Date.now() - lastTalk < QUIET_BEFORE) return scheduleAnnounce(3000)
+  const ids = pending.splice(0)
+  lastAnnounce = lastTalk = Date.now()
+  express('star', 'grin', [0, 0], 2000, true, 'love')
+  bounce()
+  say(ids.length === 1 ? t('unlocked', { name: trophyName(activeLocaleId.value, ids[0]!) }) : t('unlocked_many', { n: ids.length }))
+  if (body.value) fireConfetti(body.value, { count: 30, shapes: ids.map((id) => trophyShape[id]), velocity: 700, size: 11 })
 }
 
 let trophiesTimer: ReturnType<typeof setTimeout> | undefined
@@ -795,7 +827,9 @@ watch(bamboAwake, async (awake) => {
   fly.x = fly.y = 0
   duckSpring.snap()
   flySpring.snap()
-  untold.length = 0
+  pending.length = 0
+  clearTimeout(announceTimer)
+  for (const k of Object.keys(told)) delete told[k]
   if (!awake) return
   reducedMotion.value = reduced()
   measureBar()
@@ -805,7 +839,7 @@ watch(bamboAwake, async (awake) => {
   shape.value = 'Cookie9Sided'
   tone.value = 'primary'
   Object.assign(face, { eyes: 'wide', mouth: 'o', x: 0, y: 0, blush: false })
-  lastActivity = lastTalk = Date.now()
+  lastActivity = lastTalk = wokeAt = Date.now()
   const { firstEver, newDay } = recordWake()
   const line = wakeLine(bamboWakes.value, firstEver, newDay)
   await nextTick()
