@@ -14,10 +14,10 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 const ldProps: PropDef[] = [
   { name: 'showDetail', type: 'boolean', default: 'false', description: 'Whether the detail is the current destination (v-model:showDetail). With one pane it decides which pane shows; with two, both always show' },
   { name: 'listWidth', type: 'string', description: "List pane width with two panes. Defaults to M3's 360px, 412px from the large width class (1200px). With resizable, the width before the first resize" },
-  { name: 'showExtra', type: 'boolean', default: 'false', description: "Whether the extra pane (#extra) is open (v-model:showExtra). From 1200px it sits beside the list and detail; at 840px it takes the list's place; on one pane it takes the whole space (ListDetailPaneScaffold's extra pane)" },
+  { name: 'showExtra', type: 'boolean', default: 'false', description: "Whether the extra pane (#extra) is open (v-model:showExtra). From 1200px it's always shown beside the list and detail, open or not (Compose expands it whenever a partition is free); at 840px, open, it takes the list's place; on one pane it takes the whole space (ListDetailPaneScaffold's extra pane)" },
   { name: 'extraWidth', type: 'string', description: "Extra pane width beside the others. Defaults to M3's 360px, 412px from 1200px" },
-  { name: 'resizable', type: 'boolean', default: 'false', description: "With two panes, a drag handle between them resizes the list (M3's pane expansion). On release a fling coasts on, then settles to the anchor closest to where it would stop (Compose's PaneExpansionState); without a fling, the closest anchor. The handle's touch target is 48px wide. A tap or Enter on the handle goes to the next wider anchor; arrow keys step through the anchors, Home/End jump to the ends" },
-  { name: 'anchors', type: "(number | '${number}%')[]", default: "[0, 360, 412, '50%', '100%']", description: "List widths a resize settles to, in px or as a percentage of the space. 0 hides the list and '100%' the detail (the handle stays, to bring them back)" },
+  { name: 'resizable', type: 'boolean', default: 'false', description: "With exactly two panes shown, a drag handle between them resizes the first one: the list, or the detail when the extra pane took the list's place (M3's pane expansion). No handle with three panes. On release a fling coasts on, then settles to the anchor closest to where it would stop (Compose's PaneExpansionState); without a fling, the closest anchor. The handle's touch target is 48px wide. A tap or Enter on the handle goes to the next anchor along the layout (Compose's nextAnchor), after the last one back to the first; arrow keys step through the anchors, Home/End jump to the ends. The handle is announced as Compose's: 'Pane expansion drag handle', with the anchor it settled to ('Current pane split, 50 percent') and where a tap takes it ('Change pane split to …')" },
+  { name: 'anchors', type: "PaneAnchor[]", default: "[0, 360, 412, '50%', '100%']", description: "Where a resize settles. Numbers and 'NN%' are list widths, in px or as a percentage of the space: 0 hides the list and '100%' the detail (the handle stays, to bring them back). Objects are Compose's PaneExpansionAnchor kinds, positions of the handle from the start edge (where the list ends): { proportion: 0.3 } of the width, { fromStart: 240 } or { fromEnd: 240 } px" },
   { name: 'resizeKey', type: 'string', description: 'Remembers the resized width in localStorage under this key. Without it, a resize lasts until the page reloads, as M3 suggests for supporting panes' },
   { name: 'detailAdapt', type: "'hide' | 'levitate'", default: "'hide'", description: "One pane, detail open: 'hide' shows the detail instead of the list; 'levitate' floats it over the list (M3's levitate adapt strategy), fading in. With two panes it sits beside the list as usual" },
   { name: 'extraAdapt', type: "'hide' | 'levitate'", default: "'hide'", description: "One pane, extra pane open: 'hide' shows it instead of the others; 'levitate' floats it over them" },
@@ -25,6 +25,13 @@ const ldProps: PropDef[] = [
   { name: 'levitateScrim', type: 'boolean', default: 'true', description: 'A scrim behind a levitated pane: blocks the panes under it, keeps focus in the levitated one and dismisses it on click. Escape dismisses it either way' },
   { name: 'levitateWidth', type: 'string', default: "'360px'", description: "Levitated pane width, capped to the layout (M3's default preferred pane width)" },
   { name: 'levitateHeight', type: 'string', default: "'420px'", description: "Levitated pane height, capped to the layout (M3's default preferred pane height). '50%' with levitateAlign='bottom' and a '100%' width makes it a sheet" },
+  { name: 'detailLevitateWhen', type: "'single-pane' | 'always'", default: "'single-pane'", description: "With detailAdapt='levitate', when the detail floats: only with one pane (Compose's onlyIfSinglePane), or with two panes too ('always'): then it stays hidden until it's opened, the extra pane takes the partition it leaves and the list fills the rest" },
+  { name: 'extraLevitateWhen', type: "'single-pane' | 'always'", default: "'single-pane'", description: "With extraAdapt='levitate', when the extra pane floats: only with one pane, or with two panes too ('always')" },
+  { name: 'levitateResize', type: "'top' | 'bottom' | 'start' | 'end'", description: "Lets the user resize a levitated pane by dragging (M3's drag to resize): the edge that stays put. top/bottom resize its height, start/end its width, from 48px up to the layout. A click on the handle (or Enter) goes expanded, collapsed, then back to its size" },
+  { name: 'levitateMinSize', type: 'number', default: '48', description: 'Smallest size of a resized levitated pane, in px' },
+  { name: 'levitateMaxSize', type: 'number', description: 'Largest size of a resized levitated pane, in px. Never more than the layout' },
+  { name: 'levitateHandle', type: 'boolean', default: 'true', description: 'With levitateResize, a drag handle row at the top of the pane. false makes the whole pane drag (outside its controls) and a click on it resize' },
+  { name: 'levitateLabel', type: 'string', description: "Accessible name of the levitated pane (a region). Defaults to M3's pane titles: 'Primary pane' for the detail, 'Tertiary pane' for the extra pane" },
 ]
 const ldEvents: EventDef[] = [
   { name: 'update:showDetail', payload: 'boolean', description: 'Emitted with false when the detail slot calls back(), or a levitated detail is dismissed (scrim, Escape)' },
@@ -34,7 +41,8 @@ const ldEvents: EventDef[] = [
 const ldSlots: SlotDef[] = [
   { name: 'list', scope: '{ twoPane }', description: 'The list pane. Scrolls on its own and keeps its scroll position while the detail is open' },
   { name: 'detail', scope: '{ twoPane, back, levitated }', description: 'The detail pane. back() returns to the list; show a back button only when !twoPane. levitated is true while it floats over the list' },
-  { name: 'extra', scope: '{ twoPane, close, levitated }', description: 'Optional third pane with supplementary content (tasks, a mini calendar…), shown while showExtra is true. close() hides it' },
+  { name: 'extra', scope: '{ twoPane, close, levitated }', description: 'Optional third pane with supplementary content (tasks, a mini calendar…): always shown from 1200px, otherwise while showExtra is true. close() hides it' },
+  { name: 'levitate-handle', scope: '{ state }', description: "The look of a resizable levitated pane's drag handle (default: a 32×4px pill); the row around it still drags and clicks. state is 'default', 'dragged', 'expanded' or 'collapsed'" },
 ]
 
 // Inbox
@@ -155,6 +163,8 @@ const contacts = [
 const contactId = ref(1)
 const contactOpen = ref(false)
 const contactAlign = ref<'center' | 'bottom'>('center')
+const contactAlways = ref(false)
+const contactResize = ref(false)
 const contact = computed(() => contacts.find((c) => c.id === contactId.value)!)
 const levitateCode = `<MListDetail
   v-model:show-detail="open"
@@ -171,8 +181,15 @@ const levitateCode = `<MListDetail
   </template>
 </MListDetail>
 
-<!-- A bottom sheet instead of a centered card -->
-<MListDetail detail-adapt="levitate" levitate-align="bottom" levitate-width="100%" levitate-height="50%" />`
+<!-- A bottom sheet the user resizes by dragging its handle, also with two panes -->
+<MListDetail
+  detail-adapt="levitate"
+  detail-levitate-when="always"
+  levitate-align="bottom"
+  levitate-width="100%"
+  levitate-height="50%"
+  levitate-resize="bottom"
+/>`
 </script>
 
 <template>
@@ -188,7 +205,7 @@ const levitateCode = `<MListDetail
 
     <ComponentDemo
       title="Inbox"
-      description="A mail client. On Phone the message opens over the list with a back arrow; on Desktop the list stays on the left and the open message is highlighted. Unread mails turn read when opened. With resizable, drag the handle between the panes (or tap it, or focus it and use the arrow keys): it settles to 360px, 412px, half, or hides a pane. The Tasks button opens an extra pane: try it on Desktop, Tablet and Phone."
+      description="A mail client. On Phone the message opens over the list with a back arrow; on Desktop the list stays on the left and the open message is highlighted. Unread mails turn read when opened. With resizable, drag the handle between the panes (or tap it, or focus it and use the arrow keys): it settles to 360px, 412px, half, or hides a pane. The Tasks button opens an extra pane on Tablet and Phone; on Desktop it's always beside the other two (no resize handle with three panes)."
       :code="inboxCode"
     >
       <AdaptiveFrame height="560px" initial="desktop">
@@ -330,12 +347,14 @@ const levitateCode = `<MListDetail
 
     <ComponentDemo
       title="Levitated detail"
-      description="With detail-adapt='levitate', a one-pane layout (Phone, Tablet) doesn't replace the list with the detail: the detail floats over it, fading in over a scrim (M3's levitate adapt strategy). Click the scrim or press Escape to dismiss it. Switch the alignment to make it a bottom sheet. On Desktop both panes sit side by side as usual."
+      description="With detail-adapt='levitate', a one-pane layout (Phone, Tablet) doesn't replace the list with the detail: the detail floats over it, fading in over a scrim (M3's levitate adapt strategy). Click the scrim or press Escape to dismiss it. Switch the alignment to make it a bottom sheet. On Desktop both panes sit side by side as usual, unless Two panes too is on (detail-levitate-when='always'): then the list fills the layout and the detail floats over it there as well. With Resizable (levitate-resize), drag the handle at the top of the pane to resize it, from 48px to the whole layout, or click it to go expanded, collapsed and back."
       :code="levitateCode"
     >
       <div class="mb-3 flex gap-2">
         <MChip :selected="contactAlign === 'center'" @click="contactAlign = 'center'">Centered</MChip>
         <MChip :selected="contactAlign === 'bottom'" @click="contactAlign = 'bottom'">Bottom sheet</MChip>
+        <MChip :selected="contactAlways" @click="contactAlways = !contactAlways">Two panes too</MChip>
+        <MChip :selected="contactResize" @click="contactResize = !contactResize">Resizable</MChip>
       </div>
       <AdaptiveFrame height="520px" initial="phone">
         <MListDetail
@@ -344,6 +363,8 @@ const levitateCode = `<MListDetail
           :levitate-align="contactAlign"
           :levitate-width="contactAlign === 'bottom' ? '100%' : undefined"
           :levitate-height="contactAlign === 'bottom' ? '50%' : '320px'"
+          :detail-levitate-when="contactAlways ? 'always' : 'single-pane'"
+          :levitate-resize="contactResize ? 'bottom' : undefined"
           class="h-full bg-surface"
         >
           <template #list="{ twoPane }">
@@ -362,7 +383,7 @@ const levitateCode = `<MListDetail
             </div>
           </template>
           <template #detail="{ twoPane, levitated, back }">
-            <div class="flex h-full flex-col p-4" :class="twoPane ? 'border-s border-outline-variant' : ''">
+            <div class="flex h-full flex-col p-4" :class="twoPane && !levitated ? 'border-s border-outline-variant' : ''">
               <div class="mb-4 flex items-center gap-3">
                 <MAvatar :name="contact.name" :size="56" />
                 <div class="min-w-0 flex-1">

@@ -79,6 +79,7 @@ const versions: Version[] = [
         'Picker fields: dialogTitle, displayMode, fullscreen, confirmText; time picker dialog spacing as Compose',
         'MMenu offset, MTabs minTabWidth, MListItem longpress; MNavigationDrawer inline without border',
         'MSlider change / topToBottom / #thumb / #track / Page Up-Down; MBadge text; MLoadingIndicator shapes (real polygons by default); MCheckbox outlineWidth / checkmarkWidth',
+        'MListDetail / MSupportingPane: resizable levitated pane, per-pane levitate-when, Compose anchors, pane titles; extra pane always shown from 1200px',
       ],
       changed: [
         'MCircleProgressBar thickness is real px (4px default, was drawn at 1.6px)',
