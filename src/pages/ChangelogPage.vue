@@ -2532,21 +2532,22 @@ function seriesIndex(key: string) {
   inset-inline-start: -1.5rem;
   width: 1.25rem;
   height: 1.25rem;
-  translate: -0.25rem 0;
+  /* centered on the thread: its center sits 0.5rem + 2px from the start, this 1.25rem marker's 10px in */
+  translate: 0 0;
   border: 4px solid var(--color-surface);
   border-radius: 9999px;
   background: var(--color-outline);
 }
 :where([dir='rtl']) .version::before {
-  translate: 0.25rem 0;
+  translate: 0 0;
 }
 @container (min-width: 48rem) {
   .version::before {
     inset-inline-start: -2.5rem;
-    translate: 0.375rem 0;
+    translate: 0.625rem 0;
   }
   :where([dir='rtl']) .version::before {
-    translate: -0.375rem 0;
+    translate: -0.625rem 0;
   }
 }
 .version.is-release {
