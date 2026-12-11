@@ -19,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.0.3',
-    date: 'Unreleased',
+    date: '2026-12-11',
     changes: {
       added: [
         'MHealthBar, MExperienceBar, MCooldown and MInventoryGrid: game HUD pieces (damage trail, level-up bursts, cooldown sweeps and charges, a drag-and-drop inventory)',
@@ -31,6 +31,10 @@ const versions: Version[] = [
         'MTabs reorderable: drag tabs or press Ctrl / ⌘ + Shift + arrows',
         'MGauge size="fill", amplitude and hideLabel; MCircleProgressBar hideLabel',
         'MToolbar moves between its controls with the arrow keys',
+      ],
+      changed: [
+        'MFloorPlanInspector draws its fields with MPropertyGrid: labels above the fields',
+        'MContextualToolbar pops in faster',
       ],
       fixed: [
         'MCircleProgressBar is named by its label for assistive technology',
