@@ -312,6 +312,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MVirtualGrid: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MVirtualGrid.vue' },
   MScrollSpy: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MScrollSpy.vue' },
   MCascader: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MCascader.vue' },
+  MPropertyGrid: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MPropertyGrid.vue' },
   MZoomable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MZoomable.vue' },
   MSelectionBox: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSelectionBox.vue' },
   MResizable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MResizable.vue' },

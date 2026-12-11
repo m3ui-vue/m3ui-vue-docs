@@ -34,6 +34,7 @@ const versions: Version[] = [
         'MSwipeActions: swipe a row to reveal its actions',
         'MVirtualGrid: virtualized grid with keyboard and selection',
         'MScrollSpy and useScrollSpy: on-this-page table of contents',
+        'MPropertyGrid: property editor / inspector from a schema or the object',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
