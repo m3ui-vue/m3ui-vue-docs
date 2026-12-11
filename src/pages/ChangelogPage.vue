@@ -25,6 +25,7 @@ const versions: Version[] = [
         'MTable and MDataTable mobileLayout (priority columns with rows that open in place, or an M3 list with a bottom sheet), mobileBreakpoint, mobileColumns, column priority',
         'MSideSheet modal=false (the standard side sheet, in the layout) and closable',
         'MScrollField maxFlingItems and snapSpring',
+        'MZoomable: zoom / pan container (pinch, wheel, fling, keyboard, bounds, fit)',
       ],
       changed: [
         'MSideSheet close button is a 40dp MIconButton',
