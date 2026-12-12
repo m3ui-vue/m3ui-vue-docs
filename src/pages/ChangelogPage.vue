@@ -18,6 +18,26 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.0.4',
+    date: '2026-12-12',
+    changes: {
+      added: [
+        'Tables variant expressive / expressive-contained (MTable, MDataTable, MVirtualTable, MTreeTable) and pagination auto with a compact pager on narrow tables',
+        'MCalendar expressive: views through MScheduler, agenda, auto view, day detail as side pane or sheet, +N, event counts, load tone',
+        'MScheduler toolbar, maxColumns groups and variant',
+        'MFloorPlan fit / maxScale / viewHeight / align, merge labels with actions; MFloorPlanInspector tonal',
+        'MAnimatedNumber from; MStatCard animated, format, locale and #value; MProgressBar hideLabel',
+      ],
+      changed: [
+        'MStatCard shows the trend label only with a trend',
+      ],
+      fixed: [
+        'MTopAppBar exit-until-collapsed no longer bounces on short content',
+        'MFloorPlan grid is back on the plan',
+      ],
+    },
+  },
+  {
     version: '2.0.3',
     date: '2026-12-11',
     changes: {

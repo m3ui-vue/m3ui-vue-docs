@@ -9,6 +9,8 @@ import PageHeader from '@/components/PageHeader.vue'
 
 // Counter
 const count = ref(98)
+// Roll in on mount
+const introKey = ref(0)
 
 // Cart total
 const items = ref([
@@ -77,6 +79,7 @@ const numberProps: PropDef[] = [
   { name: 'locale', type: 'string', description: "BCP-47 language for the format (es-AR for Argentine pesos and separators); defaults to the app's locale (lang)" },
   { name: 'spring', type: '{ dampingRatio: number; stiffness: number }', description: 'The rolling spring; Standard SlowSpatial (an unhurried landing, no visible bounce) by default. motionSprings has the M3 ones' },
   { name: 'animate', type: 'boolean', default: 'true', description: "Roll to new values; false (or the system's reduced motion) jumps to them" },
+  { name: 'from', type: 'number', description: 'Roll in from this value when it first appears (e.g. 0), for a screen drawn once its data is already there; without it the first value shows as it is. A timestamp for times, seconds for durations' },
 ]
 </script>
 
@@ -112,6 +115,32 @@ const count = ref(98)`"
         <MIconButton icon="remove" label="Decrease" variant="tonal" size="md" @click="count--" />
         <MAnimatedNumber :value="count" class="min-w-[3ch] justify-center text-display-large text-primary" />
         <MIconButton icon="add" label="Increase" variant="filled" size="md" @click="count++" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Roll In on Mount"
+      description="A screen drawn once its data has arrived never changes the value, so nothing would roll: from gives the number a starting value to roll in from when it appears. Reduced motion shows the value at once."
+      :code="`<template>
+  <div class=&quot;flex flex-wrap items-center gap-6&quot;>
+    <div :key=&quot;introKey&quot; class=&quot;flex flex-wrap items-baseline gap-6&quot;>
+      <MAnimatedNumber :value=&quot;1284&quot; :from=&quot;0&quot; class=&quot;text-display-medium text-primary&quot; />
+      <MAnimatedNumber :value=&quot;0.873&quot; :from=&quot;0&quot; :format=&quot;{ style: 'percent', maximumFractionDigits: 1 }&quot; class=&quot;text-display-small&quot; />
+    </div>
+    <MButton variant=&quot;tonal&quot; icon=&quot;replay&quot; @click=&quot;introKey++&quot;>Mount again</MButton>
+  </div>
+</template>`"
+      :script="`import { ref } from 'vue'
+import { MAnimatedNumber, MButton } from '@m3ui-vue/m3ui-vue'
+
+const introKey = ref(0)`"
+    >
+      <div class="flex flex-wrap items-center gap-6">
+        <div :key="introKey" class="flex flex-wrap items-baseline gap-6">
+          <MAnimatedNumber :value="1284" :from="0" class="text-display-medium text-primary" />
+          <MAnimatedNumber :value="0.873" :from="0" :format="{ style: 'percent', maximumFractionDigits: 1 }" class="text-display-small" />
+        </div>
+        <MButton variant="tonal" icon="replay" @click="introKey++">Mount again</MButton>
       </div>
     </ComponentDemo>
 

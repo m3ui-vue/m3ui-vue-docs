@@ -36,7 +36,8 @@ const progressProps: PropDef[] = [
   { name: 'wavelength', type: 'number', description: 'wavy: length of one wave in px. Default 40 with a value, 20 while indeterminate' },
   { name: 'waveSpeed', type: 'number', description: 'wavy: how fast the wave travels toward the start, in px/s. Default one wavelength per second; 0 stops it' },
   { name: 'amplitude', type: 'number | (progress: number) => number', description: 'wavy: wave height as a fraction (0–1) of its 3px maximum, or a function of the progress (0–1, NaN while indeterminate). Default flat up to 10% and from 95%, full in between' },
-  { name: 'label', type: 'string', description: 'Label text above the bar' },
+  { name: 'label', type: 'string', description: "Label text above the bar, and the progress bar's accessible name" },
+  { name: 'hideLabel', type: 'boolean', default: 'false', description: 'Keep label as the accessible name only, without showing it' },
 ]
 </script>
 

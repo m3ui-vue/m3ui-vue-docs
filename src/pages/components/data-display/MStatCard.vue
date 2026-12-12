@@ -14,16 +14,23 @@ const statCardProps: PropDef[] = [
   { name: 'value', type: 'string | number', description: 'Main stat value — required' },
   { name: 'icon', type: 'string', description: 'Material Symbol icon shown in a colored container on the right' },
   { name: 'trend', type: 'number', description: 'Percentage change — positive shows green/up, negative red/down, zero neutral/flat' },
-  { name: 'trendLabel', type: 'string', description: 'Text next to the trend indicator (e.g. "vs last month")' },
+  { name: 'trendLabel', type: 'string', description: 'Text next to the trend indicator (e.g. "vs last month"); shown only with a trend' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'", default: "'primary'", description: 'Icon container color' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a skeleton placeholder instead of the value' },
+  { name: 'animated', type: 'boolean', default: 'false', description: 'A numeric value rolls in from 0 when the card appears and rolls to each new value (drawn by MAnimatedNumber, with format and locale). Reduced motion shows it at once' },
+  { name: 'format', type: 'Intl.NumberFormatOptions', description: 'Intl.NumberFormat options for a numeric value (currency, percent, compact…), animated or not' },
+  { name: 'locale', type: 'string', description: "BCP-47 language for format; defaults to the app's locale" },
 ]
 
 const statCardSlots: SlotDef[] = [
-  { name: '#footer', description: 'Extra content appended after the trend indicator/label row (only rendered when trend, trendLabel, or this slot is present)' },
+  { name: '#value', scope: '{ value }', description: 'The value, drawn your way (replaces the text, or the rolling number with animated)' },
+  { name: '#footer', description: 'Extra content appended after the trend indicator/label row (only rendered when trend or this slot is present)' },
 ]
 
 const statLoading = ref(false)
+const covers = ref(128)
+const revenue = ref(18420.5)
+const statKey = ref(0)
 </script>
 
 <template>
@@ -103,6 +110,54 @@ const statLoading = ref(false)`"
             <a href="#" class="text-label-medium text-primary underline" @click.prevent>View report</a>
           </template>
         </MStatCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Animated Value"
+      description="With animated, a numeric value rolls in from 0 when the card appears (a dashboard drawn once its data is already there) and rolls to every new value; format and locale shape it like MAnimatedNumber."
+      :code="`<template>
+  <div class=&quot;flex flex-col gap-4&quot;>
+    <div :key=&quot;statKey&quot; class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+      <MStatCard title=&quot;Covers tonight&quot; :value=&quot;covers&quot; animated icon=&quot;groups&quot; :trend=&quot;6&quot; trend-label=&quot;vs last Friday&quot; />
+      <MStatCard
+        title=&quot;Revenue&quot;
+        :value=&quot;revenue&quot;
+        animated
+        :format=&quot;{ style: 'currency', currency: 'EUR' }&quot;
+        icon=&quot;payments&quot;
+        color=&quot;tertiary&quot;
+      />
+    </div>
+    <div class=&quot;flex flex-wrap gap-2&quot;>
+      <MButton variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;covers += 7; revenue += 315.4&quot;>New booking</MButton>
+      <MButton variant=&quot;text&quot; icon=&quot;replay&quot; @click=&quot;statKey++&quot;>Mount again</MButton>
+    </div>
+  </div>
+</template>`"
+      :script="`import { ref } from 'vue'
+import { MStatCard, MButton } from '@m3ui-vue/m3ui-vue'
+
+const covers = ref(128)
+const revenue = ref(18420.5)
+const statKey = ref(0)`"
+    >
+      <div class="flex flex-col gap-4">
+        <div :key="statKey" class="grid w-full gap-4 sm:grid-cols-2">
+          <MStatCard title="Covers tonight" :value="covers" animated icon="groups" :trend="6" trend-label="vs last Friday" />
+          <MStatCard
+            title="Revenue"
+            :value="revenue"
+            animated
+            :format="{ style: 'currency', currency: 'EUR' }"
+            icon="payments"
+            color="tertiary"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <MButton variant="tonal" icon="add" @click="covers += 7; revenue += 315.4">New booking</MButton>
+          <MButton variant="text" icon="replay" @click="statKey++">Mount again</MButton>
+        </div>
       </div>
     </ComponentDemo>
 
