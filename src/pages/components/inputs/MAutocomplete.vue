@@ -14,6 +14,7 @@ import PageHeader from '@/components/PageHeader.vue'
 const tonalSel = ref<string | null>(null)
 const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
 const autoVal = ref<unknown>(null)
+const autoModeVal = ref<unknown>(null)
 const autoOptions = [
   { label: 'Argentina', value: 'ar' },
   { label: 'Australia', value: 'au' },
@@ -45,7 +46,7 @@ const autocompleteProps: PropDef[] = [
   { name: 'prefix', type: 'string', default: '—', description: "Text before the value, e.g. www. or $ (Compose's prefix). Shown while the field is focused or has a value (always with the label above or always minimized), fading in. Single-line fields only" },
   { name: 'suffix', type: 'string', default: '—', description: "Text after the value, e.g. .com or kg (Compose's suffix); shown like prefix. Single-line fields only" },
   { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The docked list in M3 Expressive's look (Compose's ExposedDropdownMenuSample): 16dp corners on surface-container-low, options shaped by their place (rounder at the ends), the selected ones 12dp all round on tertiary-container with a check. false for the baseline menu (4dp corners, flat rows)" },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
@@ -196,6 +197,28 @@ const options = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MAutocomplete v-model="autoVal" :options="autoOptions" label="Modal Filled" mode="modal" leading-icon="public" />
         <MAutocomplete v-model="autoVal" :options="autoOptions" label="Modal Outlined" mode="modal" variant="outlined" leading-icon="public" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MAutocomplete v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Auto&quot; mode=&quot;auto&quot; leading-icon=&quot;public&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<unknown>(null)
+const options = [
+  { label: 'Argentina', value: 'ar' },
+  { label: 'Australia', value: 'au' },
+  { label: 'Brazil', value: 'br' },
+  // …
+]`"
+    >
+      <div class="w-full sm:w-80">
+        <MAutocomplete v-model="autoModeVal" :options="autoOptions" label="Auto" mode="auto" leading-icon="public" />
       </div>
     </ComponentDemo>
 

@@ -66,6 +66,7 @@ async function loadFolder(item: TreeSelectItem): Promise<TreeSelectItem[]> {
 const file = ref<string | number | null>(null)
 
 const variantVal = ref<string | number | null>('android')
+const autoModeVal = ref<string | number | null>('android')
 
 const form = ref<{ owner: string | number | null; scope: (string | number)[] }>({ owner: null, scope: [] })
 const formLog = ref('')
@@ -211,7 +212,7 @@ const treeSelectProps: PropDef[] = [
   { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it's small" },
   { name: 'labelExpandedAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: 'Horizontal alignment of the label while it rests large in the empty box' },
   { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The list in M3 Expressive's look (16dp corners on surface-container-low, the selected node on tertiary-container with a check). false for the baseline menu" },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (under the field) or modal (a dialog, keyboard included)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'Dropdown mode: docked (under the field) or modal (a dialog, keyboard included); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'A clear button that empties the selection' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -343,6 +344,23 @@ const keys: [string, string][] = [
         <MTreeSelect v-model="variantVal" :items="departments" label="Disabled" disabled />
         <MTreeSelect v-model="variantVal" :items="departments" label="Baseline menu" :expressive-menu="false" />
         <MTreeSelect v-model="variantVal" :items="departments" label="Modal" mode="modal" searchable />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MTreeSelect v-model=&quot;value&quot; :items=&quot;departments&quot; label=&quot;Auto&quot; mode=&quot;auto&quot; searchable />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTreeSelect } from '@m3ui-vue/m3ui-vue'
+
+const value = ref<string | number | null>('android')
+// departments: see the first example`"
+    >
+      <div class="w-full sm:w-80">
+        <MTreeSelect v-model="autoModeVal" :items="departments" label="Auto" mode="auto" searchable />
       </div>
     </ComponentDemo>
 

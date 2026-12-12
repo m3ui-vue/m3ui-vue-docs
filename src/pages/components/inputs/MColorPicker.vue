@@ -9,6 +9,7 @@ import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref('#6750a4')
 const colorVal = ref('#6750a4')
+const autoModeVal = ref('#6750a4')
 const colorCustomPresets = ref('#1976d2')
 const colorAlpha = ref('#6750a4cc')
 const colorAlphaModal = ref('#00000066')
@@ -16,7 +17,7 @@ const colorAlphaModal = ref('#00000066')
 const colorPickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string', description: 'Selected color in hex format (v-model): #rrggbb, or #rrggbbaa when alpha is on and the color isn\'t opaque. Updates live while picking' },
   { name: 'label', type: 'string', description: 'Field label' },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or the same picker as a dialog (its title is the label; the value changes on Confirm)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'How it opens: a panel under the field, or the same picker as a dialog (its title is the label; the value changes on Confirm); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's selectColor" },
   { name: 'presets', type: 'string[]', default: '21-color default set', description: 'Preset color swatches shown in the panel' },
   { name: 'alpha', type: 'boolean', default: 'false', description: 'Adds an opacity slider and an alpha channel to the value' },
@@ -166,6 +167,22 @@ const color = ref('#6750a4')`"
     >
       <div class="w-full sm:w-80">
         <MColorPicker v-model="colorVal" label="Accent" mode="modal" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MColorPicker v-model=&quot;color&quot; label=&quot;Accent&quot; mode=&quot;auto&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MColorPicker } from '@m3ui-vue/m3ui-vue'
+
+const color = ref('#6750a4')`"
+    >
+      <div class="w-full sm:w-80">
+        <MColorPicker v-model="autoModeVal" label="Accent" mode="auto" />
       </div>
     </ComponentDemo>
 

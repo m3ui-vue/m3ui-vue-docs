@@ -11,6 +11,7 @@ import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<string | null>(null)
 const timeVal = ref<string | null>(null)
+const autoModeVal = ref<string | null>(null)
 const timeStep = ref<string | null>(null)
 const scrollVal = ref<string | null>('07:30')
 const typedVal = ref<string | null>(null)
@@ -22,7 +23,7 @@ const timePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected time (HH:MM, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
   { name: 'vibrant', type: 'boolean', default: 'false', description: "M3 Expressive's vibrant picker (Compose's VibrantTimePickerDialog look) in the panel and in the dialog: no headline, surface-container, the dial and fields on surface-container-lowest" },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'How it opens: a panel under the field, or the same picker as a dialog (its title is the label; the value changes on OK)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'How it opens: a panel under the field, or the same picker as a dialog (its title is the label; the value changes on OK); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's 'Select time' ('Enter time' when typing)" },
   { name: 'picker', type: "'dial' | 'scroll'", default: "'dial'", description: "How the time is picked before switching to keyboard input, in the panel and in the dialog: a clock dial, or scroll wheels (MTimeScroll). MTimePickerModal's mode" },
   { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What it opens on (Compose's TimePickerDisplayMode): the picker or the keyboard input. The toggle switches between them (v-model:display-mode keeps the choice)" },
@@ -154,6 +155,22 @@ const modal12Val = ref<string | null>(null)`"
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MTimePicker v-model="timeVal" label="Alarm" mode="modal" />
         <MTimePicker v-model="modal12Val" label="Alarm (12h)" mode="modal" :use24h="false" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MTimePicker v-model=&quot;time&quot; label=&quot;Alarm&quot; mode=&quot;auto&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MTimePicker } from '@m3ui-vue/m3ui-vue'
+
+const time = ref<string | null>(null)`"
+    >
+      <div class="w-full sm:w-80">
+        <MTimePicker v-model="autoModeVal" label="Alarm" mode="auto" />
       </div>
     </ComponentDemo>
 
