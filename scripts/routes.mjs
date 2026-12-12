@@ -46,6 +46,7 @@ const SECTIONS = {
   math: 'MathPage.vue',
   floorplan: 'FloorPlanPage.vue',
   games: 'GamesPage.vue',
+  ai: 'AiChatPage.vue',
 }
 
 const DEFAULT_DESCRIPTION =
