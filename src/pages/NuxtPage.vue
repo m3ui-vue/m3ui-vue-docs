@@ -221,8 +221,11 @@ const options: PropDef[] = [
           <code>MCodeEditor</code>,
           <code>MRichTextEditor</code>,
           <code>MMap</code>,
-          <code>MPdfViewer</code>…) are
-          registered once that dependency is installed. The families of 1.3.0 that need nothing more (media players,
+          <code>MPdfViewer</code>,
+          <code>MParticles</code>,
+          <code>MMath</code>…) are
+          registered once that dependency is installed (<code>katex</code> for MMath and MMathField, from @m3ui-vue/nuxt
+          0.12.0; the rest of the math family needs nothing more). The families of 1.3.0 that need nothing more (media players,
           MFlow, MGantt, the drawing canvas, MFloorPlan, MImageCropper) are registered like any other component.
           With maplibre-gl 6, the module also sets up MapLibre's worker for
           <code>MMap</code> (the
