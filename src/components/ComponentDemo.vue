@@ -40,8 +40,15 @@ const options = computed<ButtonGroupOption<View>[]>(() => {
 const copyValue = computed(() => (view.value === 'script' && props.script ? props.script : props.code))
 const copyLabel = computed(() => (view.value === 'script' && props.script ? 'Copy script' : codeIsScript.value ? 'Copy code' : 'Copy template'))
 
+// The code views are built the first time they're opened, then kept. Every demo used to create one or two hidden
+// CodeMirror editors up front: on a page with 15+ demos that was ~30 editors (~13 ms each) built in a burst right
+// after the page appeared, the stutter seen while it loaded
+const opened = ref<Record<View, boolean>>({ preview: true, template: false, script: false })
+
 function setView(v: View | null) {
-  if (v) view.value = v
+  if (!v) return
+  opened.value[v] = true
+  view.value = v
 }
 </script>
 
@@ -77,7 +84,7 @@ function setView(v: View | null) {
         <slot />
       </div>
 
-      <div v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+      <div v-if="opened.template" v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
         <MCodeEditor
           :model-value="code"
           :language="codeIsScript ? 'typescript' : 'vue'"
@@ -88,7 +95,7 @@ function setView(v: View | null) {
         />
       </div>
 
-      <div v-if="script" v-show="view === 'script'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+      <div v-if="script && opened.script" v-show="view === 'script'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
         <MCodeEditor
           :model-value="script"
           language="typescript"
