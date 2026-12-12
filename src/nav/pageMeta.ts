@@ -315,6 +315,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MSpreadsheet: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSpreadsheet.vue' },
   MStack: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MStack.vue' },
   MStatCard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MStatCard.vue' },
+  MHeroStat: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MHeroStat.vue' },
   MStepper: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MStepper.vue' },
   MSticky: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSticky.vue' },
   MSubtitle: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSubtitle.vue' },
