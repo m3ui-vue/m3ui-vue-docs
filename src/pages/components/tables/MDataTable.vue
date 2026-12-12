@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import TableVariantDemo from '@/components/demos/TableVariantDemo.vue'
 import TableMobileDemo from '@/components/demos/TableMobileDemo.vue'
 
 const dataTableProps: PropDef[] = [
@@ -53,6 +54,8 @@ const dataTableProps: PropDef[] = [
   { name: 'mobileLayout', type: "'table' | 'priority' | 'list'", default: "'table'", description: "How the table lays out once it's narrower than mobileBreakpoint (its own width): 'table' stays a table that scrolls sideways; 'priority' keeps the mobileColumns top-ranked columns and opens each row in place to show the rest and its actions (a tap on the row, or its chevron); 'list' turns the rows into an M3 list whose tap shows every field in a bottom sheet. With a rowClick listener a tap emits it instead, and only the chevron opens a row. A plus, not an M3 pattern" },
   { name: 'mobileBreakpoint', type: 'number', default: '600', description: "The table width (px) below which mobileLayout applies (M3's compact width class)" },
   { name: 'mobileColumns', type: 'number', default: '2', description: "How many of the ranked columns mobileLayout='priority' keeps in the table (the list always uses three)" },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined table; 'expressive' draws the rows as segmented tiles (2dp apart, surface-container) whose corners morph on hover, press, focus and selection (4 → 8 → 16dp, large at the ends), with a tonal search field and a pill on the sorted column; 'expressive-contained' puts those tiles in a rounded surface-container frame. A plus: M3 has no data table spec, so this is built from the M3 Expressive list look" },
+  { name: 'pagination', type: "boolean | 'auto'", default: 'true', description: "true pages the rows with a paginator in the footer; 'auto' hides the paginator while there's only one page; false shows every row, without paging or paginator. Once the table is narrower than mobileBreakpoint the paginator tightens up (no “Page 1 of 3” text)" },
 ]
 
 const dataTableEvents: EventDef[] = [
@@ -262,6 +265,22 @@ const columns = [
           :per-page="5"
         />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; draws the rows as segmented tiles whose corners morph on hover, press, focus and selection; variant=&quot;expressive-contained&quot; puts them in a tonal frame. Not an M3 spec look (M3 has no data table): built from the M3 Expressive list vocabulary. Switch between the three here."
+      :code="`<MDataTable
+  variant=&quot;expressive&quot;
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  v-model=&quot;selected&quot;
+  selectable
+  expandable
+  striped
+/>`"
+    >
+      <TableVariantDemo component="data" />
     </ComponentDemo>
 
     <ComponentDemo

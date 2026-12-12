@@ -16,6 +16,7 @@ const paginationProps: PropDef[] = [
   { name: 'siblings', type: 'number', default: '1', description: 'With pages: how many pages show on each side of the current one before a gap (…)' },
   { name: 'showFirstLast', type: 'boolean', default: 'false', description: 'Adds first-page and last-page buttons at the ends' },
   { name: 'showRange', type: 'boolean', default: 'false', description: 'With pages: also show the range label (“1–10 of 25”)' },
+  { name: 'compact', type: 'boolean', default: 'false', description: "For narrow places (a phone): 'simple' drops the “Page 1 of 3” text (the range already says where you are), 'pages' shows no siblings around the current page and no range label. MTable and MDataTable set it once they're narrower than their mobileBreakpoint" },
 ]
 
 const paginationEvents = [

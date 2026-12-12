@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import TableVariantDemo from '@/components/demos/TableVariantDemo.vue'
 
 const virtualTableProps: PropDef[] = [
   { name: 'columns', type: 'VTableColumn[]', description: 'Column definitions — see the type below' },
@@ -21,6 +22,7 @@ const virtualTableProps: PropDef[] = [
   { name: 'rowKey', type: 'string', default: "'id'", description: 'Unique key field' },
   { name: 'overscan', type: 'number', default: '5', description: 'Extra rows rendered above/below the visible viewport, to reduce blank flashes on fast scroll' },
   { name: 'maxHeight', type: 'string', default: "'500px'", description: 'Scrollable container height (any valid CSS height)' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined table; 'expressive' draws the rows as segmented tiles (2dp apart, surface-container) whose corners morph on hover, press, focus and selection (4 → 8 → 16dp, large at the ends), with a tonal search field and a pill on the sorted column; 'expressive-contained' puts those tiles in a rounded surface-container frame. A plus: M3 has no data table spec, so this is built from the M3 Expressive list look" },
 ]
 
 const virtualTableEvents: EventDef[] = [
@@ -108,6 +110,19 @@ const rows = Array.from({ length: 1000 }, (_, i) => ({
       <div class="w-full">
         <MVirtualTable :columns="virtualColumns" :rows="virtualRows" max-height="400px" />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; draws the rows as segmented tiles whose corners morph on hover, press, focus and selection; variant=&quot;expressive-contained&quot; puts them in a tonal frame. Not an M3 spec look (M3 has no data table): built from the M3 Expressive list vocabulary. Switch between the three here."
+      :code="`<MVirtualTable
+  variant=&quot;expressive&quot;
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  :row-height=&quot;48&quot;
+/>`"
+    >
+      <TableVariantDemo component="virtual" />
     </ComponentDemo>
 
     <ComponentDemo

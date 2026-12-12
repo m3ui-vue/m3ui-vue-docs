@@ -13,6 +13,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import TableVariantDemo from '@/components/demos/TableVariantDemo.vue'
 
 const treeTableProps: PropDef[] = [
   { name: 'columns', type: 'TreeTableColumn[]', description: 'Column definitions — see the type below' },
@@ -22,6 +23,7 @@ const treeTableProps: PropDef[] = [
   { name: 'indent', type: 'number', default: '24', description: 'Indentation per depth level, in px' },
   { name: 'dense', type: 'boolean', default: 'false', description: 'Compact row height' },
   { name: 'emptyText', type: 'string', description: "Text shown when rows is empty. Falls back to the app's configured locale's noResults string" },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined table; 'expressive' draws the rows as segmented tiles (2dp apart, surface-container) whose corners morph on hover, press, focus and selection (4 → 8 → 16dp, large at the ends), with a tonal search field and a pill on the sorted column; 'expressive-contained' puts those tiles in a rounded surface-container frame. A plus: M3 has no data table spec, so this is built from the M3 Expressive list look" },
 ]
 
 const treeTableEvents: EventDef[] = [
@@ -132,6 +134,19 @@ const rows: TreeTableRow[] = [
       <div class="w-full">
         <MTreeTable :columns="treeTableColumns" :rows="treeTableRows" :default-expanded="true" />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; draws the rows as segmented tiles whose corners morph on hover, press, focus and selection; variant=&quot;expressive-contained&quot; puts them in a tonal frame. Not an M3 spec look (M3 has no data table): built from the M3 Expressive list vocabulary. Switch between the three here."
+      :code="`<MTreeTable
+  variant=&quot;expressive&quot;
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  default-expanded
+/>`"
+    >
+      <TableVariantDemo component="tree" />
     </ComponentDemo>
 
     <ComponentDemo
