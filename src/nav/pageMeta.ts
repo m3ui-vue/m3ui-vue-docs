@@ -236,6 +236,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MUnitCircle: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MUnitCircle.vue' },
   MFractionBar: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MFractionBar.vue' },
   MCalculator: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MCalculator.vue' },
+  MTruthTable: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MTruthTable.vue' },
   MStatsSummary: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MStatsSummary.vue' },
   MHistogram: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MHistogram.vue' },
   MBoxPlot: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MBoxPlot.vue' },
