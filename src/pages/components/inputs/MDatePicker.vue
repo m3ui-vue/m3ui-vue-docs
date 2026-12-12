@@ -11,6 +11,7 @@ import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<Date | null>(null)
 const dateVal = ref<string | null>(null)
+const autoModeVal = ref<string | null>(null)
 const dateMinMax = ref<string | null>(null)
 const birthVal = ref<string | null>('1990-05-14')
 const todayIso = new Date().toISOString().slice(0, 10)
@@ -22,7 +23,7 @@ const noWeekends = (iso: string) => ![0, 6].includes(new Date(`${iso}T00:00:00`)
 const datePickerProps: PropDef[] = [
   { name: 'modelValue', type: 'string | null', description: 'Selected date (YYYY-MM-DD, v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: "How it opens: a panel under the field, or the picker as a dialog (Compose's DatePickerDialog: header with the mode toggle, Cancel / OK; its title is the label; the value changes on OK)" },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: "How it opens: a panel under the field, or the picker as a dialog (Compose's DatePickerDialog: header with the mode toggle, Cancel / OK; its title is the label; the value changes on OK); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise" },
   { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's 'Select date'" },
   { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What the dialog (mode=\"modal\") opens on: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
   { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the dialog's header toggle between picking and typing (mode=\"modal\", Compose's showModeToggle)" },
@@ -154,6 +155,22 @@ const date = ref<string | null>(null)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="dateVal" label="Birthday" mode="modal" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Birthday&quot; mode=&quot;auto&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)`"
+    >
+      <div class="w-full sm:w-80">
+        <MDatePicker v-model="autoModeVal" label="Birthday" mode="auto" />
       </div>
     </ComponentDemo>
 

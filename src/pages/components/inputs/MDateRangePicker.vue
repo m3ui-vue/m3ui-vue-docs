@@ -14,13 +14,14 @@ import PageHeader from '@/components/PageHeader.vue'
 
 const tonalSel = ref<{ start: Date | null; end: Date | null }>({ start: null, end: null })
 const dateRange = ref<DateRange>({ start: null, end: null })
+const autoModeVal = ref<DateRange>({ start: null, end: null })
 const typedRange = ref<DateRange>({ start: null, end: null })
 const fullRange = ref<DateRange>({ start: null, end: null })
 
 const dateRangeProps: PropDef[] = [
   { name: 'modelValue', type: 'DateRange', description: 'Selected date range (v-model) — see the type below' },
   { name: 'label', type: 'string', description: 'Field label' },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: "How it opens: a panel under the field, or the range picker as a dialog (Compose's DateRangePicker under a close / Save row; its title is the label; the value changes on Save)" },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: "How it opens: a panel under the field, or the range picker as a dialog (Compose's DateRangePicker under a close / Save row; its title is the label; the value changes on Save); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise" },
   { name: 'dialogTitle', type: 'string', description: "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's 'Select range'" },
   { name: 'displayMode', type: "'picker' | 'input'", default: "'picker'", description: "What the dialog (mode=\"modal\") opens on: the month grid, or the two dates typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time" },
   { name: 'showModeToggle', type: 'boolean', default: 'true', description: "Show the dialog's header toggle between picking and typing (mode=\"modal\", Compose's showModeToggle)" },
@@ -155,6 +156,23 @@ const range = ref<DateRange>({ start: null, end: null })`"
     >
       <div class="w-full sm:w-80">
         <MDateRangePicker v-model="dateRange" label="Trip" mode="modal" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MDateRangePicker v-model=&quot;range&quot; label=&quot;Trip&quot; mode=&quot;auto&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDateRangePicker } from '@m3ui-vue/m3ui-vue'
+import type { DateRange } from '@m3ui-vue/m3ui-vue'
+
+const range = ref<DateRange>({ start: null, end: null })`"
+    >
+      <div class="w-full sm:w-80">
+        <MDateRangePicker v-model="autoModeVal" label="Trip" mode="auto" />
       </div>
     </ComponentDemo>
 

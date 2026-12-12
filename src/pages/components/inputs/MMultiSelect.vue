@@ -14,6 +14,7 @@ import PageHeader from '@/components/PageHeader.vue'
 const tonalSel = ref<string[]>(['apple'])
 const tonalOpts = [{ label: 'Apple', value: 'apple' }, { label: 'Banana', value: 'banana' }, { label: 'Cherry', value: 'cherry' }]
 const multiVal = ref<unknown[]>([])
+const autoModeVal = ref<unknown[]>([])
 const multiOptions = [
   { label: 'Vue', value: 'vue' },
   { label: 'React', value: 'react' },
@@ -56,7 +57,7 @@ const multiSelectProps: PropDef[] = [
   { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it's small: floated (inside the box or on the outlined border, where it's centered between the 16dp paddings), always minimized, or above the box (Compose's TextFieldLabelPosition minimizedAlignment / Above(alignment))" },
   { name: 'labelExpandedAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it rests large in the empty, unfocused box (Compose's expandedAlignment)" },
   { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The docked list in M3 Expressive's look (Compose's ExposedDropdownMenuSample): 16dp corners on surface-container-low, options shaped by their place (rounder at the ends), the selected ones 12dp all round on tertiary-container with a check (instead of a checkbox). false for the baseline menu (4dp corners, flat rows, checkboxes)" },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'Dropdown mode: docked (inline) or modal (dialog); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
   { name: 'errorLabel', type: 'string', description: 'Error message shown when error is true' },
@@ -298,6 +299,28 @@ const options = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Modal Filled" mode="modal" leading-icon="code" />
         <MMultiSelect v-model="multiVal" :options="multiOptions" label="Modal Outlined" mode="modal" variant="outlined" leading-icon="code" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MMultiSelect v-model=&quot;val&quot; :options=&quot;options&quot; label=&quot;Auto&quot; mode=&quot;auto&quot; leading-icon=&quot;code&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<unknown[]>([])
+const options = [
+  { label: 'Vue', value: 'vue' },
+  { label: 'React', value: 'react' },
+  { label: 'Svelte', value: 'svelte' },
+  // …
+]`"
+    >
+      <div class="w-full sm:w-80">
+        <MMultiSelect v-model="autoModeVal" :options="multiOptions" label="Auto" mode="auto" leading-icon="code" />
       </div>
     </ComponentDemo>
 

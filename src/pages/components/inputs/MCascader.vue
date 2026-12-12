@@ -59,6 +59,7 @@ async function loadCategory(option: CascaderOption): Promise<CascaderOption[]> {
 const category = ref<CascaderModel>(null)
 
 const variantVal = ref<CascaderModel>(['uy', 'mvd', 'pocitos'])
+const autoModeVal = ref<CascaderModel>(['uy', 'mvd', 'pocitos'])
 const modalAreas = ref<CascaderModel>([])
 
 const form = ref<{ shipTo: CascaderModel; zones: CascaderModel }>({ shipTo: null, zones: [] })
@@ -231,7 +232,7 @@ const cascaderProps: PropDef[] = [
   { name: 'labelAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: "Horizontal alignment of the label while it's small" },
   { name: 'labelExpandedAlignment', type: "'start' | 'center' | 'end'", default: "'start'", description: 'Horizontal alignment of the label while it rests large in the empty box' },
   { name: 'expressiveMenu', type: 'boolean', default: 'true', description: "The list in M3 Expressive's look (16dp corners on surface-container-low, the picked option on tertiary-container with a check, the active path on secondary-container). false for the baseline menu" },
-  { name: 'mode', type: "'docked' | 'modal'", default: "'docked'", description: 'Dropdown mode: docked (under the field) or modal (a dialog showing one level at a time, keyboard included)' },
+  { name: 'mode', type: "'docked' | 'modal' | 'auto'", default: "'docked'", description: 'Dropdown mode: docked (under the field) or modal (a dialog showing one level at a time, keyboard included); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise' },
   { name: 'clearable', type: 'boolean', default: 'false', description: 'A clear button that empties the selection' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -392,6 +393,24 @@ const keys: [string, string][] = [
         <MCascader v-model="variantVal" :options="places" label="One level at a time" levels="single" />
         <MCascader v-model="variantVal" :options="places" label="Modal" mode="modal" searchable />
         <MCascader v-model="modalAreas" :options="places" label="Modal, multiple" mode="modal" multiple />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Auto mode"
+      description="With mode=&quot;auto&quot; it opens as a dialog on a phone (a window under 600px wide, M3&apos;s compact size class) and docked under the field on wider windows; the window decides, not the field. Narrow the window (or open the page on a phone) and open it again: an open one keeps its mode until it closes."
+      :code="`<div class=&quot;w-full sm:w-80&quot;>
+  <MCascader v-model=&quot;value&quot; :options=&quot;places&quot; label=&quot;Auto&quot; mode=&quot;auto&quot; searchable />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MCascader } from '@m3ui-vue/m3ui-vue'
+import type { CascaderModel } from '@m3ui-vue/m3ui-vue'
+
+const value = ref<CascaderModel>(['uy', 'mvd', 'pocitos'])
+// places: see the first example`"
+    >
+      <div class="w-full sm:w-80">
+        <MCascader v-model="autoModeVal" :options="places" label="Auto" mode="auto" searchable />
       </div>
     </ComponentDemo>
 
