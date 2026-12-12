@@ -38,7 +38,7 @@ const types: TypeDef[] = [
     fields: [
       { name: 'disabled', type: 'boolean', description: 'No ripple while true; bind it to the element\'s disabled state' },
       { name: 'color', type: 'string', description: 'Any CSS color or token (var(--color-primary)); defaults to currentColor' },
-      { name: 'layer', type: '() => HTMLElement | null', description: 'Draw the ripple in this element instead of the host, clipped to its shape (the round layer around a checkbox, say)' },
+      { name: 'layer', type: '(host: HTMLElement) => HTMLElement | null', description: "Draw the ripple in this element instead of the host, clipped to its shape (the round layer around a checkbox, say). It receives the host, so the items of a v-for can point at a part of each one: (el) => el.querySelector('[data-pill]')" },
       { name: 'centered', type: 'boolean', description: 'Grow from the center instead of from the pointer, like a selection control' },
     ],
   },
