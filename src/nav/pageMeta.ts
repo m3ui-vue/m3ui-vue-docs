@@ -232,6 +232,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MMath: { entry: '@m3ui-vue/m3ui-vue/math-tex', source: 'src/components/MMath.vue' },
   MMathField: { entry: '@m3ui-vue/m3ui-vue/math-tex', source: 'src/components/MMathField.vue' },
   MMatrix: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MMatrix.vue' },
+  MNumberLine: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MNumberLine.vue' },
   MStatsSummary: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MStatsSummary.vue' },
   MHistogram: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MHistogram.vue' },
   MBoxPlot: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MBoxPlot.vue' },

@@ -5,6 +5,7 @@ import OverviewGrid from '@/components/OverviewGrid.vue'
 const components = [
   { name: 'MFunctionPlot', description: 'Curves y = f(x), parametric and polar on a grid you pan and pinch: tracing, roots and extremes, areas with their integral, tangents, draggable points.', entry: '/math' },
   { name: 'MMatrix', description: 'A matrix editor between brackets with determinant, inverse, rank and echelon form, every row operation listed in exact fractions.', entry: '/math' },
+  { name: 'MNumberLine', description: 'A number line with ticks labeled in your language, open and closed intervals, rays, and points you drag that snap.', entry: '/math' },
   { name: 'MStatsSummary', description: 'A sample at a glance: count, mean, median, mode, standard deviation, quartiles, min and max, formatted in the app’s language.', entry: '/math' },
   { name: 'MHistogram', description: 'How a sample spreads: bins by rule, count or edges, counts / percents / density, a normal curve, mean and median lines, tooltips.', entry: '/math' },
   { name: 'MBoxPlot', description: 'Box-and-whisker plots to compare groups: quartiles, Tukey whiskers, outliers and the mean, vertical or horizontal.', entry: '/math' },
