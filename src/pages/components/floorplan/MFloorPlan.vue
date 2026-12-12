@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MAvatar, MButton, MContextMenu, MIcon, MMenuItem, MSegmentedButton, MSwitch, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
+import { MAvatar, MButton, MContextMenu, MIcon, MIconButton, MMenuItem, MSegmentedButton, MSwitch, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
 import { MFloorPlan, MFloorPlanLegend, MFloorPlanToolbar, type FloorArea, type FloorDecor, type FloorMerge, type FloorStatus, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -45,6 +45,24 @@ const service = ref<InstanceType<typeof MFloorPlan>>()
 const phoneRoom = ref<FloorTable[]>(tables.value.map((t) => ({ ...t })))
 const phonePlan = ref<InstanceType<typeof MFloorPlan>>()
 const phoneMin = ref(true)
+
+// ── Fitting a box, merge labels and actions ──
+const fitRoom = ref<FloorTable[]>(tables.value.map((t) => ({ ...t })))
+const fitMerges = ref<FloorMerge[]>([{ id: 'm1', tables: [5, 6], label: '5 + 6' }, { id: 'm2', tables: [8, 9], label: 'Window' }])
+const fitPlan = ref<InstanceType<typeof MFloorPlan>>()
+const fitMode = ref<'width' | 'contain'>('contain')
+const fitModes = [{ value: 'width', label: 'width' }, { value: 'contain', label: 'contain' }]
+const fitCap = ref(true)
+const labelPlace = ref<'border' | 'outside' | 'inside'>('outside')
+const labelPlaces = [{ value: 'border', label: 'border' }, { value: 'outside', label: 'outside' }, { value: 'inside', label: 'inside' }]
+function renameMerge(m: FloorMerge) {
+  fitMerges.value = fitMerges.value.map((x) => (x.id === m.id ? { ...x, label: x.label?.endsWith('★') ? x.label.slice(0, -2) : `${x.label} ★` } : x))
+}
+function splitMerge(m: FloorMerge, close: () => void) {
+  close()
+  fitPlan.value?.split(m.id)
+  toast.info(`Split ${m.label}`)
+}
 function openOnPhone(t: FloorTable) {
   const next = order[(order.indexOf(t.status ?? 'free') + 1) % order.length]!
   phoneRoom.value = phoneRoom.value.map((x) => (x.id === t.id ? { ...x, status: next, badge: next === 'free' ? undefined : x.badge } : x))
@@ -232,6 +250,11 @@ const props: PropDef[] = [
   { name: 'resizeSnap', type: "'grid' | 'subgrid' | 'free'", default: "'free'", description: "How the resize handles of tables and decor step: whole grid squares, the subgrid's step, or not at all. The change steps, not the size, so a table a little smaller than its square keeps that margin" },
   { name: 'cellSize', type: 'number', default: '—', description: "Tables by cell: their x / y are a column and a row (whole numbers from 0), each cell this many plan units; drawn in the middle of their cell (one bigger than a cell starts at its cell's corner and covers the next ones), stepping a cell at a time, and given back in cells everywhere" },
   { name: 'tableOrigin', type: "'center' | 'corner'", default: "'center'", description: "Which point of a table x / y name: its middle, or its top-left corner (unturned)" },
+  { name: 'fit', type: "'width' | 'contain' | 'none'", default: "'width'", description: "How the scale comes from the component's box. 'width': from its width, and the box takes the plan's proportions. 'contain': the box keeps its own size (the width it gets and the height of your CSS or viewHeight) and the whole plan fits inside. 'none': scale 1. Then held between minScale and maxScale; the user's zoom multiplies it. The zoom buttons sit on the box's corner, the floor (and the grid while editing) fills the box, and the plan's real edge is marked when there's floor around it" },
+  { name: 'maxScale', type: 'number', default: '—', description: 'The largest scale the fit may give (px per plan unit): past it the plan is drawn at maxScale, placed by align, with floor around it; the box keeps all its room' },
+  { name: 'viewHeight', type: "number | string | 'auto'", default: '—', description: "The box's height when your CSS doesn't give one: px, a CSS length, or 'auto' (the plan's height at its final scale). With fit 'contain' / 'none' and no height anywhere it's 'auto'" },
+  { name: 'align', type: "'center' | 'start'", default: "'center'", description: 'Where the plan sits when the box has room around it' },
+  { name: 'mergeLabelPlacement', type: "'border' | 'outside' | 'inside'", default: "'border'", description: "Where a merge's label goes: on its outline's top edge, above it (below when there's no room above), or inside its top corner. Drawn over the tables, kept in sight while any of the merge is; only the pill takes a pointer" },
   { name: 'minScale', type: 'number', default: '—', description: "The smallest scale the plan is drawn at, in px per plan unit (0.6 suits a phone). When fitting it to the component's width would draw it smaller, it is drawn at this scale and pans instead: a drag on empty floor (outside editing, or with a finger) or on a table in service, the wheel, a middle-button drag; with a finger a sideways drag pans and an upright one scrolls the page. The component is then as tall as the plan at this scale (a height of yours wins, and the plan pans up and down too). Arrows, Home / End and focusTable bring a table out of view into it. Works with zoomable (zoom 1 is then minScale). Default: the plan always fits the width" },
   { name: 'zoomable / maxZoom / zoomControls', type: 'boolean / number / boolean', default: 'false / 4 / true', description: 'Zoom and pan: Ctrl + wheel or a pinch zooms, the wheel, two fingers, a middle-button drag or (outside editing, or with a finger and the select tool) a drag on empty floor pans; + / − / whole plan buttons. v-model:zoom holds the level. Zoomed in, dragging near the view\'s edge scrolls it' },
   { name: 'backgroundImage / backgroundBox / backgroundOpacity', type: 'string / { x, y, width, height } / number', default: '— / the whole plan / 0.5', description: 'An image under everything (a scanned floor plan to trace over), in plan units' },
@@ -283,7 +306,9 @@ const slots: SlotDef[] = [
   { name: 'table', description: 'The inside of a table: { table, status, selected } (it stays upright when the table turns)' },
   { name: 'decor', description: 'The inside of a decor item: { item, kind, picked, scale }' },
   { name: 'area', description: 'The inside of a zone (its label by default): { area, picked, scale }' },
-  { name: 'merge', description: "A merge's label: { merge, tables }" },
+  { name: 'merge-label', description: "The text of a merge's label: { merge, tables }. The plan places it (mergeLabelPlacement) and draws the pill in the merge's colors" },
+  { name: 'merge-actions', description: "A merge's actions: { merge, tables, close }. Shown in a floating toolbar beside its label while it's hovered or focused, or after a tap (touch); Enter on the label moves the focus in, Escape gives it back. Hidden while a table is dragged" },
+  { name: 'merge', description: "Anything of yours on a merge: { merge, tables }, in a box the size of its outline, drawn over the tables. Kept for compatibility: prefer merge-label / merge-actions" },
   { name: 'overlay', description: 'Anything over the plan, positioned with toPx (plan units to pixels): { scale, toPx }' },
 ]
 const types: TypeDef[] = [
@@ -443,6 +468,59 @@ const tables = ref<FloorTable[]>([/* the Service demo's tables */])`"
             <MFloorPlan ref="phonePlan" v-model:tables="phoneRoom" :statuses="statuses" :min-scale="phoneMin ? 0.6 : undefined" @table-click="openOnPhone" />
             <p class="text-body-medium text-on-surface-variant">Swipe up and down here: the page scrolls; swipe sideways on the plan: it pans.</p>
           </div>
+        </div>
+      </AdaptiveFrame>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Fitting a Box, Merge Labels and Actions"
+      description="fit=&quot;contain&quot; keeps the component's own box (here h-[420px] w-full) and fits the whole plan inside it; maxScale stops it from growing past a size on a wide screen (the plan sits in the middle, the floor goes on around it, and a subtle line marks its real edge), minScale keeps it readable on a phone (it pans). The zoom buttons stay on the box's corner. A merge's label goes on its border, above it (outside) or inside its corner, drawn over the tables and kept in sight while any of the merge is; #merge-label gives its text, #merge-actions its actions, in a floating toolbar beside it (hover or focus it, or tap it)."
+      flush
+      :code="`<MFloorPlan
+  ref=&quot;plan&quot;
+  v-model:tables=&quot;tables&quot;
+  v-model:merges=&quot;merges&quot;
+  :statuses=&quot;statuses&quot;
+  fit=&quot;contain&quot;
+  :max-scale=&quot;1.25&quot;
+  :min-scale=&quot;0.8&quot;
+  zoomable
+  merge-label-placement=&quot;outside&quot;
+  class=&quot;h-[420px] w-full&quot;
+>
+  <template #merge-label=&quot;{ merge }&quot;>{{ merge.label }}</template>
+  <template #merge-actions=&quot;{ merge, close }&quot;>
+    <MIconButton icon=&quot;edit&quot; label=&quot;Rename&quot; @click=&quot;rename(merge)&quot; />
+    <MIconButton icon=&quot;link_off&quot; label=&quot;Split&quot; @click=&quot;close(); plan?.split(merge.id)&quot; />
+  </template>
+</MFloorPlan>`"
+    >
+      <AdaptiveFrame height="620px" initial="desktop">
+        <div class="flex h-full flex-col gap-3 overflow-y-auto p-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <MSegmentedButton v-model="fitMode" :options="fitModes" />
+            <MSwitch v-model="fitCap" label="maxScale 1.25 · minScale 0.8" :icon="false" />
+            <MSegmentedButton v-model="labelPlace" :options="labelPlaces" />
+          </div>
+          <MFloorPlan
+            ref="fitPlan"
+            v-model:tables="fitRoom"
+            v-model:merges="fitMerges"
+            :statuses="statuses"
+            :fit="fitMode"
+            :max-scale="fitCap ? 1.25 : undefined"
+            :min-scale="fitCap ? 0.8 : undefined"
+            zoomable
+            :merge-label-placement="labelPlace"
+            :class="fitMode === 'contain' && 'h-[420px]'"
+            class="w-full"
+          >
+            <template #merge-label="{ merge }">{{ merge.label }}</template>
+            <template #merge-actions="{ merge, close }">
+              <MIconButton icon="edit" label="Rename" @click="renameMerge(merge)" />
+              <MIconButton icon="link_off" label="Split" @click="splitMerge(merge, close)" />
+            </template>
+          </MFloorPlan>
         </div>
       </AdaptiveFrame>
     </ComponentDemo>

@@ -23,6 +23,7 @@ const props: PropDef[] = [
   { name: 'plan', type: 'MFloorPlan ref | FloorPlanContext', default: '—', description: "The plan, when the inspector isn't inside its #overlay slot" },
   { name: 'zoneColors', type: 'string[]', default: 'secondary, tertiary, primary, success, error', description: 'Colors offered for zones: M3 roles or CSS colors' },
   { name: 'merging', type: 'boolean', default: 'true', description: 'Merge (several tables) and split (a merged table) buttons' },
+  { name: 'tonal', type: 'boolean', default: 'false', description: "M3 Expressive's tonal fields (passed to its MPropertyGrid)" },
 ]
 const slots: SlotDef[] = [
   { name: 'table', description: "Below a table's fields: { table, update } (update(patch) is an undo step)" },
