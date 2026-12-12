@@ -213,6 +213,26 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         <span class="aspect-square w-6 rounded-lg bg-surface-container-high shadow-elevation-2" />
       </span>
     </div>
+    <!-- A tiny delivery app: a route on a map, the courier on it, the tracking panel below -->
+    <div v-else-if="id === 'delivery'" class="absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <span class="relative h-[52%] bg-surface-container">
+        <svg viewBox="0 0 100 60" preserveAspectRatio="none" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <path d="M0 20 H100 M0 44 H100 M30 0 V60 M70 0 V60" class="stroke-on-surface/10" stroke-width="4" fill="none" />
+          <path d="M18 50 L30 44 L30 20 L70 20 L82 10" class="stroke-primary" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M50 20 L70 20 L82 10" class="stroke-surface" stroke-width="1.5" stroke-dasharray="2 3" fill="none" />
+        </svg>
+        <span class="absolute start-[46%] top-[27%] aspect-square w-[14%] rounded-full bg-primary ring-2 ring-surface" />
+        <span class="absolute end-[12%] top-[10%] aspect-square w-[12%] rounded-full bg-tertiary ring-2 ring-surface" />
+      </span>
+      <span class="-mt-[8%] flex flex-1 flex-col gap-[7%] rounded-t-xl bg-surface p-[8%]">
+        <span class="h-[12%] w-1/2 rounded-full bg-on-surface/25" />
+        <span class="flex h-[8%] gap-[4%]"><span class="flex-[3] rounded-full bg-primary" /><span class="flex-[2] rounded-full bg-on-surface/10" /></span>
+        <span class="flex flex-1 items-center gap-[6%] rounded-lg bg-surface-container p-[5%]">
+          <span class="aspect-square h-full rounded-full bg-tertiary-container" />
+          <span class="h-[30%] flex-1 rounded-full bg-on-surface/15" />
+        </span>
+      </span>
+    </div>
     <!-- A tiny travel app: a hero carousel over a multi-browse row -->
     <div v-else-if="id === 'travel'" class="absolute inset-y-[12%] left-1/2 flex w-[44%] -translate-x-1/2 flex-col gap-[5%] overflow-hidden rounded-2xl bg-surface p-[4%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <span class="flex h-[9%] gap-[5%]">
