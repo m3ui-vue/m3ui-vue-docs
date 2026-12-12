@@ -10,6 +10,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { MIcon, MShape } from '@m3ui-vue/m3ui-vue'
 import { slugify, prefersReducedMotion } from './docsIdentity'
+import { flushDemos, demosPending } from '@/composables/useDemoQueue'
 
 const props = defineProps<{ page: HTMLElement }>()
 
@@ -89,7 +90,16 @@ function spy() {
   })
 }
 
-function go(item: TocItem) {
+// Demos further down mount during idle time (useDemoQueue): mount the rest first, or the target moves while the
+// page scrolls to it
+async function settleDemos() {
+  if (!demosPending()) return
+  flushDemos()
+  await nextTick()
+}
+
+async function go(item: TocItem) {
+  await settleDemos()
   item.el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
   history.replaceState(history.state, '', `#${item.id}`)
   active.value = item.id
@@ -115,7 +125,10 @@ onMounted(async () => {
 
   const hash = decodeURIComponent(location.hash.slice(1))
   const target = hash && items.value.find((i) => i.id === hash)
-  if (target) setTimeout(() => target.el.scrollIntoView({ block: 'start' }), 60)
+  if (target) setTimeout(async () => {
+    await settleDemos()
+    target.el.scrollIntoView({ block: 'start' })
+  }, 60)
 })
 
 onUnmounted(() => {

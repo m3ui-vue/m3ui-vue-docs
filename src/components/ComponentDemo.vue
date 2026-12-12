@@ -2,13 +2,15 @@
 /**
  * One live demo: title + description, a connected button group to switch Preview / Template / Script, a copy button,
  * and the stage (an inset surface inside a tinted frame). API unchanged: `title`, `description?`, `code`, `script?`,
- * `flush?`; the preview is the default slot and stays mounted while the code is showing.
+ * `flush?`, `eager?`; the preview is the default slot and stays mounted while the code is showing. It mounts with the
+ * page when near the viewport, otherwise a moment later (useDemoQueue); the code views are built when first opened.
  */
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { MButtonGroup, MCopyButton } from '@m3ui-vue/m3ui-vue'
 import type { ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import { useNarrow } from './docsIdentity'
+import { queueDemo } from '@/composables/useDemoQueue'
 
 const props = defineProps<{
   title: string
@@ -16,7 +18,19 @@ const props = defineProps<{
   code: string
   script?: string
   flush?: boolean
+  /** Mount the preview with the page instead of when it nears the viewport (a page whose onMounted reads its refs) */
+  eager?: boolean
 }>()
+
+// The preview mounts with the page only when it's near the viewport; the rest come in during idle time (see
+// useDemoQueue). Fifteen demos built in one task froze heavy pages for up to half a second as they opened
+const stage = ref<HTMLElement | null>(null)
+const live = ref(!!props.eager)
+let cancelQueue = () => {}
+onMounted(() => {
+  if (!live.value && stage.value) cancelQueue = queueDemo(stage.value, () => (live.value = true))
+})
+onBeforeUnmount(() => cancelQueue())
 
 type View = 'preview' | 'template' | 'script'
 const view = ref<View>('preview')
@@ -40,8 +54,15 @@ const options = computed<ButtonGroupOption<View>[]>(() => {
 const copyValue = computed(() => (view.value === 'script' && props.script ? props.script : props.code))
 const copyLabel = computed(() => (view.value === 'script' && props.script ? 'Copy script' : codeIsScript.value ? 'Copy code' : 'Copy template'))
 
+// The code views are built the first time they're opened, then kept. Every demo used to create one or two hidden
+// CodeMirror editors up front: on a page with 15+ demos that was ~30 editors (~13 ms each) built in a burst right
+// after the page appeared, the stutter seen while it loaded
+const opened = ref<Record<View, boolean>>({ preview: true, template: false, script: false })
+
 function setView(v: View | null) {
-  if (v) view.value = v
+  if (!v) return
+  opened.value[v] = true
+  view.value = v
 }
 </script>
 
@@ -70,14 +91,15 @@ function setView(v: View | null) {
 
     <div class="demo-frame rounded-[2rem] bg-surface-container p-1.5 sm:p-2">
       <div
+        ref="stage"
         v-show="view === 'preview'"
         class="demo-stage overflow-hidden rounded-[1.625rem] bg-surface"
-        :class="flush ? 'flex flex-col' : 'flex min-h-32 flex-wrap items-center gap-4 p-6 sm:p-8'"
+        :class="[flush ? 'flex flex-col' : 'flex min-h-32 flex-wrap items-center gap-4 p-6 sm:p-8', !live && flush && 'min-h-48']"
       >
-        <slot />
+        <slot v-if="live" />
       </div>
 
-      <div v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+      <div v-if="opened.template" v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
         <MCodeEditor
           :model-value="code"
           :language="codeIsScript ? 'typescript' : 'vue'"
@@ -88,7 +110,7 @@ function setView(v: View | null) {
         />
       </div>
 
-      <div v-if="script" v-show="view === 'script'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
+      <div v-if="script && opened.script" v-show="view === 'script'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
         <MCodeEditor
           :model-value="script"
           language="typescript"
