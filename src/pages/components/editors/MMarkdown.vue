@@ -60,11 +60,21 @@ console.log(greet(admin))
 
 const linkifySource = `Auto-linked when linkify is on: https://m3ui.dev\nNot auto-linked when it's off.\n\nA line break here\nbecomes a <br> when breaks is on.`
 
+const mathSource = `The roots of $ax^2 + bx + c = 0$ are
+
+$$
+x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}
+$$
+
+and a ticket still costs $5 to $10, with \\$ signs kept as they are.`
+const loadKatex = () => import('katex')
+
 const markdownProps: PropDef[] = [
   { name: 'source', type: 'string', description: 'Markdown source text' },
   { name: 'breaks', type: 'boolean', default: 'true', description: 'Convert single newlines to <br>' },
   { name: 'linkify', type: 'boolean', default: 'true', description: 'Auto-detect bare URLs and turn them into links' },
   { name: 'copyCode', type: 'boolean', default: 'false', description: 'Give every fenced code block a copy button that stays visible (without it, only blocks whose info string has copy get one, shown on hover)' },
+  { name: 'math', type: 'boolean | (() => Promise<katex>)', default: 'false', description: "Typesets $…$ inline and $$…$$ as a block with KaTeX: a loader (() => import('katex')), or true to use the KaTeX of /math-tex once the app imports it. Without KaTeX the TeX shows as code, with one console warning" },
 ]
 </script>
 
@@ -175,6 +185,25 @@ const linkifySource = \`Auto-linked when linkify is on: https://m3ui.dev\\nNot a
           <MMarkdown :source="linkifySource" :linkify="false" :breaks="true" />
         </MCard>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Math"
+      description="With math, $…$ is typeset inline and $$…$$ as a centered block by KaTeX. KaTeX stays optional: /markdown never imports it, you hand it a loader (or just math once anything from /math-tex is imported). A $ followed by a space, or a closing one followed by a digit, stays a dollar sign. Import katex/dist/katex.min.css yourself."
+      :code="`<MMarkdown :source=&quot;mathSource&quot; :math=&quot;loadKatex&quot; />`"
+      :script="`import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
+import 'katex/dist/katex.min.css'
+
+const loadKatex = () => import('katex')
+const mathSource = \`The roots of $ax^2 + bx + c = 0$ are
+
+$$
+x = \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}
+$$
+
+and a ticket still costs $5 to $10, with \\\\$ signs kept as they are.\``"
+    >
+      <MMarkdown :source="mathSource" :math="loadKatex" class="w-full" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
