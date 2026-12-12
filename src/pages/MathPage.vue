@@ -8,6 +8,7 @@ const components = [
   { name: 'MNumberLine', description: 'A number line with ticks labeled in your language, open and closed intervals, rays, and points you drag that snap.', entry: '/math' },
   { name: 'MUnitCircle', description: 'Drag an angle round the unit circle and see sine, cosine and tangent as segments, with exact values at the special angles.', entry: '/math' },
   { name: 'MFractionBar', description: 'Fractions as bars or pies you tap to shade, for comparing and finding equivalent fractions, wholes included.', entry: '/math' },
+  { name: 'MCalculator', description: 'A scientific calculator with live preview, degrees or radians, memory, Ans, keyboard input and a history, on expressive buttons.', entry: '/math' },
   { name: 'MStatsSummary', description: 'A sample at a glance: count, mean, median, mode, standard deviation, quartiles, min and max, formatted in the app’s language.', entry: '/math' },
   { name: 'MHistogram', description: 'How a sample spreads: bins by rule, count or edges, counts / percents / density, a normal curve, mean and median lines, tooltips.', entry: '/math' },
   { name: 'MBoxPlot', description: 'Box-and-whisker plots to compare groups: quartiles, Tukey whiskers, outliers and the mean, vertical or horizontal.', entry: '/math' },
