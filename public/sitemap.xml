@@ -309,6 +309,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/inputs/mslotpicker</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/inputs/mswitch</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -445,11 +449,19 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/data-display/mbudgetbar</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/data-display/mcalendarheatmap</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://m3ui.dev/components/data-display/mcard</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/data-display/mcardwallet</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -570,6 +582,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/data-display/mtrackingtimeline</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/data-display/mtransactionlist</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
