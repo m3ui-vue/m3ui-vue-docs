@@ -387,6 +387,7 @@ export const pageMeta: Record<string, PageMeta> = {
   useMapFilter: { entry: '@m3ui-vue/m3ui-vue/map', source: 'src/composables/useMapFilter.ts' },
   useMapLayers: { entry: '@m3ui-vue/m3ui-vue/map', source: 'src/composables/useMapLayers.ts' },
   useMathExpr: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/composables/useMathExpr.ts' },
+  useUnits: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/composables/useUnits.ts' },
   useMediaPlayer: { entry: '@m3ui-vue/m3ui-vue/media', source: 'src/composables/useMediaPlayer.ts' },
   useNotification: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useNotification.ts' },
   usePageProgress: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/usePageProgress.ts' },

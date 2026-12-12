@@ -31,5 +31,11 @@ const components = [
     </PageHeader>
 
     <OverviewGrid :items="components" base="/components/math" />
+
+    <p class="mt-8 text-body-large text-on-surface-variant">
+      Also: <router-link to="/composables/useunits">useUnits</router-link> converts and formats units, and
+      <router-link to="/components/editors/mmarkdown">MMarkdown</router-link> typesets <code>$…$</code> and
+      <code>$$…$$</code> with its <code>math</code> prop.
+    </p>
   </div>
 </template>

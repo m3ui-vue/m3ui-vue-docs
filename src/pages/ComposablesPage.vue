@@ -73,6 +73,7 @@ const groups = [
     title: 'Math (from /math)',
     items: [
       { name: 'useMathExpr', description: 'An expression people type, parsed as it changes: tree, error position, TeX, variables, evaluate, compile, derivative.' },
+      { name: 'useUnits', description: "Unit conversion for lengths, masses, volumes, temperatures, times, speeds, areas and data, formatted in the app's language; best unit and typed quantities." },
     ],
   },
 

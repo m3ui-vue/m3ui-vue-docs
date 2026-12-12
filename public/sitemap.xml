@@ -493,6 +493,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/data-display/mherostat</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/data-display/micon</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -1209,7 +1213,23 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/math/mboxplot</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mcalculator</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mfractionbar</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/math/mfunctionplot</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mhistogram</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -1222,6 +1242,22 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/math/mmatrix</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mnumberline</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mstatssummary</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mtruthtable</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/munitcircle</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -1426,6 +1462,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/composables/useundo</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/composables/useunits</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
