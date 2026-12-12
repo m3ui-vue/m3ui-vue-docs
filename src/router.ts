@@ -225,6 +225,11 @@ const router = createRouter({
       meta: { title: 'Math · Material 3 Vue components' },
     },
     {
+      path: '/components/ai',
+      component: () => import('./pages/AiChatPage.vue'),
+      meta: { title: 'AI chat · Material 3 Vue components' },
+    },
+    {
       path: '/examples',
       component: () => import('./pages/ExamplesPage.vue'),
       meta: { title: 'Examples' },

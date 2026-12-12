@@ -221,6 +221,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/inputs/mdevicetile</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/inputs/mform</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -314,6 +318,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/inputs/mtextfield</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/inputs/mthermostatdial</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -493,6 +501,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/data-display/mherostat</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/data-display/micon</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -502,6 +514,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/data-display/mlist</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/data-display/mmascot</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -570,6 +586,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/data-display/mvirtuallist</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/data-display/mweatherstrip</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -1209,7 +1229,15 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/math/mboxplot</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/math/mfunctionplot</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mhistogram</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -1222,6 +1250,10 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/math/mmatrix</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/math/mstatssummary</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -1298,6 +1330,38 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/games/mspinwheel</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/maimarkdownmessage</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/maimessage</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/mchatthread</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/mpromptinput</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/msuggestionchips</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/mthinking</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/ai/mtoolcallcard</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>

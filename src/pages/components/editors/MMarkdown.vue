@@ -64,6 +64,7 @@ const markdownProps: PropDef[] = [
   { name: 'source', type: 'string', description: 'Markdown source text' },
   { name: 'breaks', type: 'boolean', default: 'true', description: 'Convert single newlines to <br>' },
   { name: 'linkify', type: 'boolean', default: 'true', description: 'Auto-detect bare URLs and turn them into links' },
+  { name: 'copyCode', type: 'boolean', default: 'false', description: 'Give every fenced code block a copy button that stays visible (without it, only blocks whose info string has copy get one, shown on hover)' },
 ]
 </script>
 
