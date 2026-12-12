@@ -97,6 +97,8 @@ app.use(createM3UI({ palette: 'teal' })) // optional — sets initial palette
 // app.use(createM3UI({ motionScheme: 'expressive', reducedMotion: 'always' }))
 // Compose's expressiveLightColorScheme() (MaterialExpressiveTheme's colors):
 // app.use(createM3UI({ colorScheme: 'expressive' }))
+// M3 Expressive everywhere, and props set app-wide (see Global defaults below):
+// app.use(createM3UI({ expressive: true, defaults: { fields: { tonal: true } } }))
 app.mount('#app')`
 
 const optionalCode = `// Only import what you need — these have their own entry points
@@ -117,8 +119,43 @@ import { MFlow } from '@m3ui-vue/m3ui-vue/flow'
 import { MGantt } from '@m3ui-vue/m3ui-vue/gantt'
 import { MDrawCanvas } from '@m3ui-vue/m3ui-vue/draw'`
 
+const defaultsCode = `// main.ts
+app.use(createM3UI({
+  expressive: true,               // M3 Expressive wherever a component has it
+  defaults: {
+    fields: { tonal: true },      // every field: text fields, selects, pickers, forms…
+    MButton: { morph: false },    // by component name
+  },
+}))
+
+// a ref switches them live, e.g. from a settings screen:
+const expressive = ref(false)
+app.use(createM3UI({ expressive }))`
+
+// What expressive: true turns on (EXPRESSIVE_DEFAULTS in the library's _useDefaults.ts)
+const expressiveRows = [
+  { components: 'MButton, MIconButton', prop: 'morph', value: 'true', note: 'The press shape morph (a toggle icon button also squares off when checked, with the vibrant colors).' },
+  { components: 'Fields: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid', prop: 'tonal', value: 'true', note: 'The tonal field: 12dp corners, no indicator line. Composites that draw plain fields (MFloorPlanInspector, table filters, MAddressField…) get it through their inner fields.' },
+  { components: 'MMenu, MContextMenu', prop: 'variant', value: "'expressive'", note: 'The rounder vertical menu (16dp corners).' },
+  { components: 'MTimePicker, MTimePickerModal, MTimePickerInline, MTimeScroll', prop: 'vibrant', value: 'true', note: 'The vibrant time picker.' },
+  { components: 'The whole app', prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
+  { components: 'The whole app', prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
+]
+
+// Every prop defaults can set (M3ComponentDefaults / M3GroupDefaults in the library's types)
+const defaultsRows = [
+  { key: 'fields', props: 'tonal' },
+  { key: 'MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MDatePicker, MDateRangePicker, MColorPicker, MFormRenderer, MPropertyGrid', props: 'tonal' },
+  { key: 'MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect', props: 'tonal, expressiveMenu' },
+  { key: 'MTimePicker', props: 'tonal, vibrant' },
+  { key: 'MTimePickerModal, MTimePickerInline, MTimeScroll', props: 'vibrant' },
+  { key: 'MButton', props: 'morph' },
+  { key: 'MIconButton', props: 'morph, vibrant' },
+  { key: 'MMenu, MContextMenu', props: 'variant' },
+]
+
 // The options main.ts shows, as a quick index above it
-const pluginOptions = ['palette', 'seed', 'storagePrefix', 'ripple', 'focusRing', 'motionScheme', 'reducedMotion', 'colorScheme']
+const pluginOptions = ['palette', 'seed', 'storagePrefix', 'ripple', 'focusRing', 'motionScheme', 'reducedMotion', 'colorScheme', 'expressive', 'defaults']
 
 const optionalDeps = [
   { sub: 'code-editor', components: 'MCodeEditor, MJsonEditor', install: 'pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/lang-cpp @codemirror/lang-rust @codemirror/legacy-modes @codemirror/theme-one-dark' },
@@ -314,6 +351,68 @@ const optionalDeps = [
         </div>
         <GuideCode label="ProfileForm.vue" icon="code" :code="usageCode" language="vue" max-height="500px" />
       </GuideStep>
+    </div>
+
+    <!-- Global defaults -->
+    <div class="mt-20 flex flex-col gap-5">
+      <GuideSection id="global-defaults" title="Global defaults" overline="createM3UI" shape="Cookie9Sided" tone="secondary">
+        <p>
+          The library is standard M3 by default. To make a choice once for the whole app instead of on every component,
+          give <code>createM3UI</code> <code>expressive</code> and/or <code>defaults</code>:
+        </p>
+        <ul class="list-disc space-y-1 ps-6">
+          <li><code>expressive: true</code> turns on M3 Expressive wherever a component has it, like Compose's <code>MaterialExpressiveTheme</code> (table below).</li>
+          <li><code>defaults</code> sets props by group (<code>fields</code>: every field-shaped component, selects and pickers included) or by component name.</li>
+        </ul>
+        <p>
+          A prop you pass to a component always wins. Then come its component's entry in <code>defaults</code>, its group's,
+          <code>expressive</code>, and finally the component's own default. Pass a ref to either option to change them live.
+        </p>
+      </GuideSection>
+      <GuideCode label="main.ts" icon="deployed_code" :code="defaultsCode" language="typescript" />
+
+      <h3 class="text-title-large font-medium">What <code>expressive: true</code> turns on</h3>
+      <div class="overflow-x-auto rounded-xl border border-outline-variant">
+        <table class="w-full text-body-medium">
+          <thead class="bg-surface-container text-start text-label-large text-on-surface-variant">
+            <tr><th class="px-4 py-2 text-start">Components</th><th class="px-4 py-2 text-start">Prop</th><th class="px-4 py-2 text-start">Becomes</th><th class="px-4 py-2 text-start">What changes</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in expressiveRows" :key="r.prop + r.components" class="border-t border-outline-variant align-top">
+              <td class="px-4 py-2">{{ r.components }}</td>
+              <td class="px-4 py-2"><code>{{ r.prop }}</code></td>
+              <td class="px-4 py-2"><code>{{ r.value }}</code></td>
+              <td class="px-4 py-2 text-on-surface-variant">{{ r.note }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-body-medium text-on-surface-variant">
+        Already expressive by default, so unchanged: the selects' docked list (<code>expressiveMenu</code>), MFabMenu's
+        motion, MLoadingIndicator and the wavy progress indicators.
+      </p>
+
+      <h3 class="text-title-large font-medium">What <code>defaults</code> can set</h3>
+      <div class="overflow-x-auto rounded-xl border border-outline-variant">
+        <table class="w-full text-body-medium">
+          <thead class="bg-surface-container text-start text-label-large text-on-surface-variant">
+            <tr><th class="px-4 py-2 text-start">Key</th><th class="px-4 py-2 text-start">Props</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in defaultsRows" :key="r.key" class="border-t border-outline-variant align-top">
+              <td class="px-4 py-2"><code>{{ r.key }}</code></td>
+              <td class="px-4 py-2"><code>{{ r.props }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <GuideCallout tone="info" icon="schema">
+        <p>
+          The option types are exported (<code>M3Defaults</code>, <code>M3ComponentDefaults</code>, <code>M3GroupDefaults</code>), so a
+          typo in a component or prop name is a type error. A composite passes its own value down: <code>MFormRenderer</code>'s
+          fields follow <code>MFormRenderer</code>'s <code>tonal</code> (which follows <code>fields</code>), not an <code>MTextField</code> entry.
+        </p>
+      </GuideCallout>
     </div>
 
     <!-- Optional deps -->
