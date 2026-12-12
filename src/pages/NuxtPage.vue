@@ -147,6 +147,8 @@ const options: PropDef[] = [
   { name: 'themeScript', type: 'boolean', default: 'true', description: 'Inline themeInitScript() in <head>, so the saved theme is on the page before it paints.' },
   { name: 'mapWorker', type: 'boolean', default: 'true', description: 'With maplibre-gl 6 installed, emit MapLibre\'s worker and hand it to MMap (setMapWorker()) in the browser; v6 runs its worker from a file of its own and maps stay blank without it. false to call setMapWorker() yourself. maplibre-gl 5 needs nothing. Module 0.5.0, library 1.6.0.' },
   { name: 'storagePrefix', type: 'string', description: "A prefix for the cookies and stored keys ('shop' → shop-m3-theme…), so apps on one domain under different paths keep their own theme and palette; the server reads the prefixed cookies. Needs @m3ui-vue/m3ui-vue 1.2.2 and @m3ui-vue/nuxt 0.4.0." },
+  { name: 'expressive', type: 'boolean', description: "M3 Expressive across the app, as createM3UI's expressive: morphing buttons, tonal fields, expressive menus, tables and calendar, vibrant time pickers, and expressive motion and color schemes set on <html> from the server render. Needs @m3ui-vue/m3ui-vue 2.1.0." },
+  { name: 'defaults', type: 'M3Defaults', description: "App-wide prop defaults by group (fields: { tonal: true }) or component (MButton: { morph: true }), as createM3UI's defaults; an explicit prop always wins. Needs @m3ui-vue/m3ui-vue 2.1.0." },
 ]
 </script>
 
