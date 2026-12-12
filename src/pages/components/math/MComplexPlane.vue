@@ -95,7 +95,7 @@ const slots: SlotDef[] = [
       description="Drag z and w. A sum shows its parallelogram; a product shows the arguments adding up at the origin while the moduli multiply."
       :code="`<div class=&quot;flex w-full flex-col gap-3&quot;>
   <MSegmentedButton v-model=&quot;op&quot; :options=&quot;ops&quot; />
-  <MComplexPlane v-model:points=&quot;pts&quot; :operations=&quot;operations&quot; :snap=&quot;0.25&quot; class=&quot;w-full&quot; />
+  <MComplexPlane v-model:points=&quot;pts&quot; :operations=&quot;operations&quot; :snap=&quot;0.25&quot; :default-viewport=&quot;{ xMin: -3, xMax: 5, yMin: -1.5, yMax: 4 }&quot; class=&quot;w-full&quot; />
 </div>`"
       :script="`import { computed, ref } from 'vue'
 import { MSegmentedButton } from '@m3ui-vue/m3ui-vue'
@@ -118,7 +118,7 @@ const operations = computed<ComplexOperation[]>(() => [
     >
       <div class="flex w-full flex-col gap-3">
         <MSegmentedButton v-model="op" :options="ops" />
-        <MComplexPlane v-model:points="pts" :operations="operations" :snap="0.25" class="w-full" />
+        <MComplexPlane v-model:points="pts" :operations="operations" :snap="0.25" :default-viewport="{ xMin: -3, xMax: 5, yMin: -1.5, yMax: 4 }" class="w-full" />
       </div>
     </ComponentDemo>
 
