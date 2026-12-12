@@ -8,7 +8,7 @@ import PageHeader from '@/components/PageHeader.vue'
 
 const buttonProps: PropDef[] = [
   { name: 'variant', type: "'filled' | 'tonal' | 'outlined' | 'text' | 'elevated'", default: "'filled'", description: 'Visual style of the button' },
-  { name: 'color', type: "'primary' | 'error' | CSS color", default: "'primary'", description: 'Semantic color or any CSS color string' },
+  { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | CSS color", default: "'primary'", description: "A color role or any CSS color string. A role paints every variant with its own tokens: filled uses the role and its on-color, tonal its container (tertiary → tertiary-container; primary keeps the spec's secondary-container), elevated/outlined/text the role as the label color. Roles other than primary and error are a plus over Compose, whose buttons take colors only through ButtonColors" },
   { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'HTML button type' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner and disables the button' },
@@ -80,6 +80,28 @@ const buttonProps: PropDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
+      title="Color Roles"
+      description="color='secondary' or 'tertiary' paints every variant with that role's own tokens: tonal buttons use the role's container. Not in Compose (a plus): there you'd pass ButtonColors."
+      :code="`<template>
+  <MButton color=&quot;secondary&quot;>Secondary</MButton>
+  <MButton color=&quot;secondary&quot; variant=&quot;tonal&quot;>Tonal</MButton>
+  <MButton color=&quot;secondary&quot; variant=&quot;outlined&quot;>Outlined</MButton>
+  <MButton color=&quot;tertiary&quot;>Tertiary</MButton>
+  <MButton color=&quot;tertiary&quot; variant=&quot;tonal&quot;>Tonal</MButton>
+  <MButton color=&quot;tertiary&quot; variant=&quot;elevated&quot;>Elevated</MButton>
+  <MButton color=&quot;tertiary&quot; variant=&quot;text&quot;>Text</MButton>
+</template>`"
+    >
+      <MButton color="secondary">Secondary</MButton>
+      <MButton color="secondary" variant="tonal">Tonal</MButton>
+      <MButton color="secondary" variant="outlined">Outlined</MButton>
+      <MButton color="tertiary">Tertiary</MButton>
+      <MButton color="tertiary" variant="tonal">Tonal</MButton>
+      <MButton color="tertiary" variant="elevated">Elevated</MButton>
+      <MButton color="tertiary" variant="text">Text</MButton>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Error Color"
       description="Use color='error' for destructive actions."
       :code="`<template>
@@ -103,7 +125,6 @@ const buttonProps: PropDef[] = [
   <MButton color=&quot;#ffeb3b&quot;>Yellow</MButton>
   <MButton color=&quot;#ff9800&quot; variant=&quot;tonal&quot;>Orange</MButton>
   <MButton color=&quot;teal&quot; variant=&quot;tonal&quot;>Teal</MButton>
-  <MButton color=&quot;var(--color-tertiary)&quot; variant=&quot;tonal&quot;>Tertiary token</MButton>
   <MButton color=&quot;teal&quot; variant=&quot;elevated&quot;>Teal</MButton>
 </template>`"
     >
@@ -111,7 +132,6 @@ const buttonProps: PropDef[] = [
       <MButton color="#ffeb3b">Yellow</MButton>
       <MButton color="#ff9800" variant="tonal">Orange</MButton>
       <MButton color="teal" variant="tonal">Teal</MButton>
-      <MButton color="var(--color-tertiary)" variant="tonal">Tertiary token</MButton>
       <MButton color="teal" variant="elevated">Teal</MButton>
     </ComponentDemo>
 

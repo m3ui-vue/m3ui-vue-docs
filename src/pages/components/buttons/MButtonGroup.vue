@@ -28,6 +28,7 @@ const buttonGroupProps: PropDef[] = [
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Selected button color, for the filled style' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
   { name: 'checkmark', type: 'boolean', default: 'false', description: "A ✓ in place of a selected button's icon, as the older segmented buttons did. Off by default: like Compose's ToggleButtons, a selected button shows its checkedIcon, or its icon filled" },
+  { name: 'fill', type: "boolean | 'compact' | number", default: 'false', description: "Full width: the group takes its container's whole width and the options without a weight share it equally (each at weight 1; weighted options keep theirs). true always; 'compact' only while the group's container (its parent) is narrower than 600px, M3's compact width class; a number, while it's narrower than that many px. In a column the buttons stretch to the full width. Like weights, a filled row never overflows. A plus over Compose, where you'd give every item Modifier.weight(1f)" },
   { name: 'expandedRatio', type: 'number', default: '0.15', description: "How much a pressed button grows, as a fraction of its width, taken from its neighbors (Compose's expandedRatio, ButtonGroupDefaults.ExpandedRatio). 0 turns it off; each neighbor still gives at most its content padding. Standard horizontal groups only" },
 ]
 
@@ -101,6 +102,7 @@ const bgCustomItems: ButtonGroupOption<string>[] = bgPlaces.map((p) => ({ value:
 const bgPlace = (v: unknown) => bgPlaces.find((p) => p.value === v)!
 
 const bgSingle = ref<string | null>('left')
+const bgFill = ref<string | null>('left')
 const bgMulti = ref<string[]>(['bold', 'italic'])
 const bgDay = ref<string | null>('mon')
 const bgDays = [
@@ -377,6 +379,32 @@ const place = (v: unknown) => bgPlaces.find((p) => p.value === v)!`"
               </template>
             </MButtonGroup>
           </div>
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Full width"
+      description="fill makes the group take its container's whole width, every button an equal share (as giving each one weight: 1; an option with its own weight keeps it). fill=&quot;compact&quot; does that only while the container is narrower than 600px, M3's compact width: drag the box's corner to see it switch; a number sets your own breakpoint in px. Not in Compose as such (a plus): there you'd put Modifier.weight(1f) on every item."
+      :code="`<MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; variant=&quot;connected&quot; fill />
+
+<div class=&quot;w-full max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4&quot;>
+  <MButtonGroup v-model=&quot;val&quot; :options=&quot;options&quot; fill=&quot;compact&quot; />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButtonGroup } from '@m3ui-vue/m3ui-vue'
+
+const val = ref<string | null>('left')
+const options = [
+  { value: 'left', label: 'Left', icon: 'format_align_left' },
+  { value: 'center', label: 'Center', icon: 'format_align_center' },
+  { value: 'right', label: 'Right', icon: 'format_align_right' },
+]`"
+    >
+      <div class="flex w-full flex-col gap-6">
+        <MButtonGroup v-model="bgFill" :options="bgOptions.slice(0, 3)" variant="connected" fill />
+        <div class="w-full max-w-full resize-x overflow-hidden rounded-xl border border-outline-variant p-4">
+          <MButtonGroup v-model="bgFill" :options="bgOptions.slice(0, 3)" fill="compact" />
         </div>
       </div>
     </ComponentDemo>

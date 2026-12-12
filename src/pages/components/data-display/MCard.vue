@@ -17,6 +17,9 @@ const cardProps: PropDef[] = [
   { name: 'clickable', type: 'boolean', default: 'false', description: 'Makes the card an interactive element — hover/press elevation (varies by variant per M3), a focus ring/border on keyboard focus, and reachable/activatable via Tab + Enter/Space, not just mouse. Controls inside it (buttons, links, fields, data-card-action) keep their own clicks' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disabled visual state (own per-variant color, not just a dimmed one, and content at 38%) and, when combined with clickable, blocks interaction entirely' },
   { name: 'dragged', type: 'boolean', default: 'false', description: "Dragged state (M3 DraggedContainerElevation: elevated Level 4, filled/outlined Level 3, plus the 16% dragged state layer). Set it while your drag code moves the card, e.g. from MDragDropList's dragging" },
+  { name: 'shape', type: "'none' | 'extra-small' | 'small' | 'medium' | 'large' | 'large-increased' | 'extra-large' | 'extra-large-increased' | 'extra-extra-large' | 'full' | CSS radius", default: "'medium'", description: "Corner shape, as Compose's shape parameter: a step of the M3 shape scale (medium 12px is the spec's card shape; large 16, large-increased 20, extra-large 28, extra-large-increased 32, extra-extra-large 48 for expressive layouts; extra-small 4, small 8, none, full) or any CSS border-radius ('24px')" },
+  { name: 'containerColor', type: 'string', description: "Container color, as Compose's CardDefaults.cardColors(containerColor): an M3 role or any CSS color. A disabled card keeps its spec color" },
+  { name: 'contentColor', type: 'string', description: "Content color (text, and icon buttons inside): an M3 role or any CSS color. Defaults to the role meant for containerColor (on-primary-container on primary-container)" },
   { name: 'image', type: 'string', description: 'URL for a full-bleed header image' },
   { name: 'imageAlt', type: 'string', description: 'Alt text for the header image' },
   { name: 'imageHeight', type: 'string', default: "'h-48'", description: 'Tailwind height class for the image' },
@@ -214,6 +217,57 @@ const draggedCard = ref(false)`"
         <MCard variant="elevated" :clickable="true" disabled class="p-6">
           <h3 class="text-title-medium font-medium">Disabled + clickable</h3>
           <p class="mt-1 text-body-medium">No hover, press, or keyboard focus at all</p>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Shape"
+      description="shape picks a step of the M3 shape scale (Compose's shape parameter). medium (12px) is the spec's card shape and the default; the larger steps, including M3 Expressive's increased ones, suit hero and feature cards. Any CSS radius works too."
+      :code="`<template>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+    <MCard variant=&quot;filled&quot; class=&quot;p-6&quot;>medium (default)</MCard>
+    <MCard variant=&quot;filled&quot; shape=&quot;large&quot; class=&quot;p-6&quot;>large</MCard>
+    <MCard variant=&quot;filled&quot; shape=&quot;large-increased&quot; class=&quot;p-6&quot;>large-increased</MCard>
+    <MCard variant=&quot;filled&quot; shape=&quot;extra-large&quot; class=&quot;p-6&quot;>extra-large</MCard>
+    <MCard variant=&quot;filled&quot; shape=&quot;extra-large-increased&quot; class=&quot;p-6&quot;>extra-large-increased</MCard>
+    <MCard variant=&quot;filled&quot; shape=&quot;extra-extra-large&quot; class=&quot;p-6&quot;>extra-extra-large</MCard>
+  </div>
+</template>`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-3">
+        <MCard variant="filled" class="p-6"><p class="text-title-medium font-medium">medium</p><p class="text-body-medium text-on-surface-variant">12px, the default</p></MCard>
+        <MCard variant="filled" shape="large" class="p-6"><p class="text-title-medium font-medium">large</p><p class="text-body-medium text-on-surface-variant">16px</p></MCard>
+        <MCard variant="filled" shape="large-increased" class="p-6"><p class="text-title-medium font-medium">large-increased</p><p class="text-body-medium text-on-surface-variant">20px</p></MCard>
+        <MCard variant="filled" shape="extra-large" class="p-6"><p class="text-title-medium font-medium">extra-large</p><p class="text-body-medium text-on-surface-variant">28px</p></MCard>
+        <MCard variant="filled" shape="extra-large-increased" class="p-6"><p class="text-title-medium font-medium">extra-large-increased</p><p class="text-body-medium text-on-surface-variant">32px</p></MCard>
+        <MCard variant="filled" shape="extra-extra-large" class="p-6"><p class="text-title-medium font-medium">extra-extra-large</p><p class="text-body-medium text-on-surface-variant">48px</p></MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Container color"
+      description="containerColor and contentColor, as Compose's CardDefaults.cardColors(): an M3 role or any CSS color. The content color follows the container's role on its own (on-primary-container on primary-container), and icon buttons inside pick it up."
+      :code="`<template>
+  <div class=&quot;grid w-full gap-4 sm:grid-cols-3&quot;>
+    <MCard variant=&quot;filled&quot; container-color=&quot;primary-container&quot; shape=&quot;extra-large&quot; class=&quot;p-6&quot;>…</MCard>
+    <MCard variant=&quot;filled&quot; container-color=&quot;tertiary-container&quot; shape=&quot;extra-large&quot; class=&quot;p-6&quot;>…</MCard>
+    <MCard container-color=&quot;#1b1b2f&quot; content-color=&quot;#ffffff&quot; shape=&quot;extra-large&quot; class=&quot;p-6&quot;>…</MCard>
+  </div>
+</template>`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-3">
+        <MCard variant="filled" container-color="primary-container" shape="extra-large" class="p-6">
+          <h3 class="text-title-medium font-medium">Primary container</h3>
+          <p class="mt-1 text-body-medium">Content follows on-primary-container</p>
+        </MCard>
+        <MCard variant="filled" container-color="tertiary-container" shape="extra-large" class="p-6">
+          <h3 class="text-title-medium font-medium">Tertiary container</h3>
+          <p class="mt-1 text-body-medium">Content follows on-tertiary-container</p>
+        </MCard>
+        <MCard container-color="#1b1b2f" content-color="#ffffff" shape="extra-large" class="p-6">
+          <h3 class="text-title-medium font-medium">Any CSS color</h3>
+          <p class="mt-1 text-body-medium">With contentColor set by hand</p>
         </MCard>
       </div>
     </ComponentDemo>

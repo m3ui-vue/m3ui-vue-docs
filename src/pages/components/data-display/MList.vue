@@ -26,6 +26,7 @@ const listProps: PropDef[] = [
   { name: 'multiSelect', type: 'boolean', default: 'false', description: "Multi-selection with M3's selection mode: a long press on an item (or a tap on its leading avatar or icon) starts it, then taps check and uncheck items, and a long press dragged across items checks them all. Unchecking the last item or Escape leaves it. Space checks the focused item from the keyboard. Items need a value" },
   { name: 'checked', type: '(string | number)[]', description: "With multiSelect: the checked items' values (v-model:checked)" },
   { name: 'selectionMode', type: 'boolean', description: 'With multiSelect: whether the list is selecting (v-model:selection-mode). Leave it unset and the list manages it; bind it to show a selection toolbar, or set it true to keep the list selecting' },
+  { name: 'containerColor', type: 'string', description: "The items' container color, as Compose's ListItemDefaults.colors / segmentedColors(containerColor): an M3 role (surface-container-lowest for a segmented list inside a surface-container card) or any CSS color. Default: surface-container when segmented, none otherwise. Selected and dragged items keep their own colors" },
   { name: 'flush', type: 'boolean', default: 'false', description: "No padding around the items (8px top and bottom; 8px all round when segmented, 12px sides with nav): rows reach the list's edges, to line up with form fields above or below it" },
 ]
 
@@ -835,6 +836,44 @@ const listSelected = ref<string | number | null>('inbox')`"
             <MListItem title="Profile" subtitle="fadel@example.com" icon="person" :clickable="true" trailing-icon="chevron_right" />
             <MListItem title="Security" subtitle="Password and 2FA" icon="shield" :clickable="true" trailing-icon="chevron_right" />
             <MListItem title="Sign out" icon="logout" :clickable="true" />
+          </MList>
+        </MCard>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Container color"
+      description="containerColor sets the items' background, as Compose's ListItemDefaults.segmentedColors(containerColor): an M3 role or any CSS color. Here a segmented list sits in a filled card (surface-container-highest), where the default surface-container segments sink into it; surface-container-lowest lifts them out. Selected items keep their own color."
+      :code="`<div class=&quot;grid w-full gap-6 sm:grid-cols-2&quot;>
+  <MCard variant=&quot;filled&quot;>
+    <p class=&quot;px-4 pt-4 pb-1 text-title-small font-medium&quot;>Default</p>
+    <MList segmented>
+      <MListItem title=&quot;Wi-Fi&quot; subtitle=&quot;HomeNetwork&quot; icon=&quot;wifi&quot; clickable />
+      <MListItem title=&quot;Bluetooth&quot; subtitle=&quot;Off&quot; icon=&quot;bluetooth&quot; clickable />
+    </MList>
+  </MCard>
+  <MCard variant=&quot;filled&quot;>
+    <p class=&quot;px-4 pt-4 pb-1 text-title-small font-medium&quot;>surface-container-lowest</p>
+    <MList segmented container-color=&quot;surface-container-lowest&quot;>
+      <MListItem title=&quot;Wi-Fi&quot; subtitle=&quot;HomeNetwork&quot; icon=&quot;wifi&quot; clickable />
+      <MListItem title=&quot;Bluetooth&quot; subtitle=&quot;Off&quot; icon=&quot;bluetooth&quot; clickable />
+    </MList>
+  </MCard>
+</div>`"
+    >
+      <div class="grid w-full gap-6 sm:grid-cols-2">
+        <MCard variant="filled">
+          <p class="px-4 pt-4 pb-1 text-title-small font-medium">Default</p>
+          <MList segmented>
+            <MListItem title="Wi-Fi" subtitle="HomeNetwork" icon="wifi" clickable />
+            <MListItem title="Bluetooth" subtitle="Off" icon="bluetooth" clickable />
+          </MList>
+        </MCard>
+        <MCard variant="filled">
+          <p class="px-4 pt-4 pb-1 text-title-small font-medium">surface-container-lowest</p>
+          <MList segmented container-color="surface-container-lowest">
+            <MListItem title="Wi-Fi" subtitle="HomeNetwork" icon="wifi" clickable />
+            <MListItem title="Bluetooth" subtitle="Off" icon="bluetooth" clickable />
           </MList>
         </MCard>
       </div>
