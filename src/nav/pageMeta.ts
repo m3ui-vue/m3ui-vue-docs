@@ -239,6 +239,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MMeterGroup: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MMeterGroup.vue' },
   MTransactionList: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTransactionList.vue' },
   MBudgetBar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MBudgetBar.vue' },
+  MCardWallet: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MCardWallet.vue' },
   MMortgageCalculator: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MMortgageCalculator.vue' },
   MMultiAutocomplete: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MMultiAutocomplete.vue' },
   MMultiSelect: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MMultiSelect.vue' },
