@@ -95,6 +95,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MAudioRecorder: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAudioRecorder.vue' },
   MAutocomplete: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAutocomplete.vue' },
   MAvailabilityCalendar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAvailabilityCalendar.vue' },
+  MSlotPicker: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSlotPicker.vue' },
   MAvatar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAvatar.vue' },
   MAvatarGroup: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAvatarGroup.vue' },
   MBadge: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MBadge.vue' },

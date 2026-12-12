@@ -13,6 +13,7 @@ const components = [
   { name: 'MPosKeypad', description: 'Large touch keypad for amounts, quantities and PINs, with change due and quick amounts.' },
   { name: 'MProductConfigurator', description: 'Variant and extras picker with a live price: sizes, colors, sides, combos.' },
   { name: 'MAvailabilityCalendar', description: 'Booking calendar with nightly prices, booked nights and minimum stays.' },
+  { name: 'MSlotPicker', description: 'Appointment picker: a calendar or a strip of days and the free times of the chosen day, with time zone and booked slots.' },
   { name: 'MCreditCardInput', description: 'Card number, expiry and security code with network detection, validation and a flipping card preview.' },
   { name: 'MPhoneInput', description: 'A phone number with a searchable country selector, formatted as typed and bound as E.164.' },
   { name: 'MPasswordMeter', description: 'A password strength bar that scores length and variety.' },
