@@ -103,6 +103,7 @@ const slots: SlotDef[] = [
     </PageHeader>
 
     <ComponentDemo
+      eager
       title="Build your own"
       description="Every text, the look, the color, the seal and the orientation can be changed here. Sign in the pad to put the signature over the first line, then print."
       :code="`<div class=&quot;flex w-full flex-col gap-4&quot;>

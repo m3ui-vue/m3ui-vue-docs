@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { examples } from './examples/registry'
 import redirects from './redirects.json'
+import { nextTick } from 'vue'
+import { flushDemos } from './composables/useDemoQueue'
 
 // Auto-discovers per-component doc pages from src/pages/components/<section>/<Component>.vue
 // so adding a new component page doesn't require a manual route entry here — the file's own
@@ -297,7 +299,9 @@ router.afterEach((to) => {
   const tryScroll = () => {
     const el = document.querySelector(to.hash)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      // Demos below the fold mount during idle time: mount them now, or the anchor moves while scrolling to it
+      flushDemos()
+      nextTick(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     } else if (attempts++ < 40) {
       setTimeout(tryScroll, 75)
     }
