@@ -327,6 +327,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MResizable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MResizable.vue' },
   MTreeSelect: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTreeSelect.vue' },
   MGauge: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MGauge.vue' },
+  MWeatherStrip: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MWeatherStrip.vue' },
   MDeviceTile: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MDeviceTile.vue' },
   MThermostatDial: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MThermostatDial.vue' },
   MSwitch: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSwitch.vue' },

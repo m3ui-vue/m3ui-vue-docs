@@ -42,6 +42,7 @@ const components = [
   { name: 'MChatBubble', description: 'A chat message bubble with sender, avatar, and read status.' },
   { name: 'MCommentThread', description: 'Comments with nested replies, reactions, mentions, edit and delete.' },
   { name: 'MRelativeTime', description: 'A self-updating "5 minutes ago"-style relative timestamp.' },
+  { name: 'MWeatherStrip', description: 'A forecast: an hourly strip and a daily list whose low-high bars share one scale.' },
 ]
 </script>
 
