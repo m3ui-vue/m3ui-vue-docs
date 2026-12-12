@@ -14,7 +14,7 @@ import type { EventDef } from '@/components/EventsTable.vue'
 // ── Small tiles in a grid ──
 const home = reactive({ lamp: true, plug: false, door: true, camera: true, fan: false, tv: false })
 const smallCode = `<template>
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
+  <div class="grid w-full grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
     <MDeviceTile v-model="home.lamp" type="light" label="Desk lamp" />
     <MDeviceTile v-model="home.plug" type="plug" label="Kettle" />
     <MDeviceTile v-model="home.door" type="lock" label="Front door" />
@@ -35,7 +35,7 @@ const speaker = ref(false)
 const volume = ref(35)
 const blinds = ref(true)
 const largeCode = `<template>
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
+  <div class="grid w-full grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
     <MDeviceTile v-model="ceiling" v-model:level="ceilingLevel" type="light" label="Ceiling light" size="large" />
     <MDeviceTile v-model="speaker" v-model:level="volume" type="speaker" label="Kitchen speaker" size="large" color="tertiary" />
     <MDeviceTile v-model="blinds" type="blinds" label="Blinds" size="large" :status="blinds ? 'Closed' : 'Open'">
@@ -95,7 +95,7 @@ const events: EventDef[] = [
       :code="smallCode"
       :script="smallScript"
     >
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
+      <div class="grid w-full grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
         <MDeviceTile v-model="home.lamp" type="light" label="Desk lamp" />
         <MDeviceTile v-model="home.plug" type="plug" label="Kettle" />
         <MDeviceTile v-model="home.door" type="lock" label="Front door" />
@@ -111,7 +111,7 @@ const events: EventDef[] = [
       :code="largeCode"
       :script="largeScript"
     >
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
+      <div class="grid w-full grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
         <MDeviceTile v-model="ceiling" v-model:level="ceilingLevel" type="light" label="Ceiling light" size="large" />
         <MDeviceTile v-model="speaker" v-model:level="volume" type="speaker" label="Kitchen speaker" size="large" color="tertiary" />
         <MDeviceTile v-model="blinds" type="blinds" label="Blinds" size="large" :status="blinds ? 'Closed' : 'Open'">
