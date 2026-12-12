@@ -135,9 +135,11 @@ app.use(createM3UI({ expressive }))`
 // What expressive: true turns on (EXPRESSIVE_DEFAULTS in the library's _useDefaults.ts)
 const expressiveRows = [
   { components: 'MButton, MIconButton', prop: 'morph', value: 'true', note: 'The press shape morph (a toggle icon button also squares off when checked, with the vibrant colors).' },
-  { components: 'Fields: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid', prop: 'tonal', value: 'true', note: 'The tonal field: 12dp corners, no indicator line. Composites that draw plain fields (MFloorPlanInspector, table filters, MAddressField…) get it through their inner fields.' },
+  { components: 'Fields: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector', prop: 'tonal', value: 'true', note: 'The tonal field: 12dp corners, no indicator line. Composites that draw plain fields (table filters, MAddressField…) get it through their inner fields.' },
   { components: 'MMenu, MContextMenu', prop: 'variant', value: "'expressive'", note: 'The rounder vertical menu (16dp corners).' },
   { components: 'MTimePicker, MTimePickerModal, MTimePickerInline, MTimeScroll', prop: 'vibrant', value: 'true', note: 'The vibrant time picker.' },
+  { components: 'MTable, MDataTable, MVirtualTable, MTreeTable', prop: 'variant', value: "'expressive'", note: 'Rows 2dp apart with corners that round on hover, press and selection.' },
+  { components: 'MCalendar, MScheduler', prop: 'variant', value: "'expressive'", note: 'The expressive calendar and scheduler.' },
   { components: 'The whole app', prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
   { components: 'The whole app', prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
 ]
@@ -145,13 +147,14 @@ const expressiveRows = [
 // Every prop defaults can set (M3ComponentDefaults / M3GroupDefaults in the library's types)
 const defaultsRows = [
   { key: 'fields', props: 'tonal' },
-  { key: 'MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MDatePicker, MDateRangePicker, MColorPicker, MFormRenderer, MPropertyGrid', props: 'tonal' },
+  { key: 'MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MDatePicker, MDateRangePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector', props: 'tonal' },
   { key: 'MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect', props: 'tonal, expressiveMenu' },
   { key: 'MTimePicker', props: 'tonal, vibrant' },
   { key: 'MTimePickerModal, MTimePickerInline, MTimeScroll', props: 'vibrant' },
   { key: 'MButton', props: 'morph' },
   { key: 'MIconButton', props: 'morph, vibrant' },
   { key: 'MMenu, MContextMenu', props: 'variant' },
+  { key: 'MTable, MDataTable, MVirtualTable, MTreeTable, MCalendar, MScheduler', props: 'variant' },
 ]
 
 // The options main.ts shows, as a quick index above it
