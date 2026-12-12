@@ -9,9 +9,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   MAnimatedNumber, MBottomSheet, MButton, MButtonGroup, MCircleProgressBar, MGauge, MIcon, MIconButton,
-  MPullToRefresh, MScheme, MShape, MSparkline, MTooltip, useToast,
+  MPullToRefresh, MScheme, MShape, MSparkline, MTooltip, MWeatherStrip, useToast,
 } from '@m3ui-vue/m3ui-vue'
-import type { ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
+import type { ButtonGroupOption, WeatherDay, WeatherHour } from '@m3ui-vue/m3ui-vue'
 import { exampleSource } from '@/examples/registry'
 import { cities, compass, conditions, fmtHour, forecast, localNow, toF, type City, type Hour } from './data'
 import SunPath from './components/SunPath.vue'
@@ -51,12 +51,16 @@ const localTime = computed(() =>
   localNow(city.value, new Date(tick.value)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))
 const dayName = (d: Date, i: number) => (i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' }))
 
-// Ten-day ranges share one scale, like the weather apps do
-const span = computed(() => {
-  const lo = Math.min(...weather.value.days.map((d) => d.lo))
-  const hi = Math.max(...weather.value.days.map((d) => d.hi))
-  return { lo, hi, size: Math.max(1, hi - lo) }
-})
+// The strip and the ten days, as MWeatherStrip takes them (it converts °C to °F and puts every day on one scale)
+const displayUnit = computed(() => (unit.value === 'c' ? 'celsius' : 'fahrenheit'))
+const stripHours = computed<WeatherHour[]>(() => weather.value.hours.slice(0, 24).map((h, i) => ({
+  label: i === 0 ? undefined : fmtHour(h.hour), icon: conditions[h.condition].icon, condition: conditions[h.condition].label,
+  temp: h.temp, precip: h.precip,
+})))
+const stripDays = computed<WeatherDay[]>(() => weather.value.days.map((d, i) => ({
+  label: dayName(d.date, i), icon: conditions[d.condition].icon, condition: conditions[d.condition].label,
+  min: d.lo, max: d.hi, precip: d.precip,
+})))
 
 const refreshing = ref(false)
 function refresh() {
@@ -134,45 +138,16 @@ const nowHour = computed(() => { const d = localNow(city.value, new Date(tick.va
               :data="weather.hours.map((h) => temp(h.temp))" type="area" smooth color="primary" :stroke-width="2.5"
               label="Temperature over the next 24 hours" class="mt-2 h-14 w-full px-5"
             />
-            <div class="nimbus-strip flex gap-1 overflow-x-auto px-4 pt-2" role="listbox" aria-label="Hours" aria-orientation="horizontal">
-              <button
-                v-for="(h, i) in weather.hours.slice(0, 24)" :key="i" type="button" role="option" :aria-selected="picked === i"
-                class="flex w-16 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-full py-3 transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                :class="picked === i ? 'bg-primary text-on-primary' : 'hover:bg-on-surface/8'"
-                @click="picked = i"
-              >
-                <span class="text-label-medium">{{ i === 0 ? 'Now' : fmtHour(h.hour) }}</span>
-                <MIcon :name="conditions[h.condition].icon" :size="24" :filled="picked === i" />
-                <span class="text-title-medium tabular-nums">{{ temp(h.temp) }}°</span>
-                <span class="text-label-small" :class="h.precip >= 30 ? (picked === i ? '' : 'text-primary') : 'invisible'">{{ h.precip }}%</span>
-              </button>
-            </div>
+            <MWeatherStrip
+              v-model:selected="picked" :hours="stripHours" selectable unit="celsius" :display-unit="displayUnit"
+              hours-label="Hours" class="px-4 pt-2"
+            />
           </section>
 
           <!-- Ten days -->
           <section class="rounded-[32px] bg-surface-container px-2 py-3">
             <h2 class="px-3 pb-1 text-title-medium">10-day forecast</h2>
-            <ul>
-              <li v-for="(d, i) in weather.days" :key="i" class="grid grid-cols-[5.5rem_2rem_2.5rem_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2.5 @md:grid-cols-[6.5rem_2rem_3rem_minmax(0,1fr)]">
-                <span class="text-title-small">{{ dayName(d.date, i) }}</span>
-                <MIcon :name="conditions[d.condition].icon" :size="22" class="text-on-surface-variant" :aria-label="conditions[d.condition].label" />
-                <span class="text-label-medium text-primary">{{ d.precip >= 30 ? `${d.precip}%` : '' }}</span>
-                <span class="flex items-center gap-2 text-body-medium tabular-nums">
-                  <span class="w-8 text-end text-on-surface-variant">{{ temp(d.lo) }}°</span>
-                  <span class="relative h-2 flex-1 rounded-full bg-surface-container-highest">
-                    <span
-                      class="nimbus-range absolute inset-y-0 rounded-full"
-                      :style="{ insetInlineStart: `${((d.lo - span.lo) / span.size) * 100}%`, insetInlineEnd: `${((span.hi - d.hi) / span.size) * 100}%` }"
-                    />
-                    <span
-                      v-if="i === 0" class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface-container bg-on-surface"
-                      :style="{ left: `${((weather.now.temp - span.lo) / span.size) * 100}%` }"
-                    />
-                  </span>
-                  <span class="w-8">{{ temp(d.hi) }}°</span>
-                </span>
-              </li>
-            </ul>
+            <MWeatherStrip :days="stripDays" :current="weather.now.temp" unit="celsius" :display-unit="displayUnit" />
           </section>
         </div>
 
@@ -313,12 +288,6 @@ const nowHour = computed(() => { const d = localNow(city.value, new Date(tick.va
 }
 @keyframes nimbus-spin {
   to { rotate: 360deg; }
-}
-.nimbus-strip {
-  scrollbar-width: none;
-}
-.nimbus-range {
-  background: linear-gradient(to right, var(--color-tertiary), var(--color-primary));
 }
 .nimbus-tile {
   display: flex;

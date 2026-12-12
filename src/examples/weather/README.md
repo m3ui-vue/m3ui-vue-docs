@@ -9,8 +9,8 @@ the whole app re-colors itself from the sky. Phone first, two columns on wide sc
 ```
 weather/
 ├── WeatherExample.vue      the app inside an MScheme seeded by the condition; hero with a morphing MShape and the
-│                           temperature (MAnimatedNumber), the hourly strip (MSparkline + hour chips that scrub the
-│                           hero), ten days of ranges, detail tiles, MPullToRefresh, the cities MBottomSheet
+│                           temperature (MAnimatedNumber), the hourly strip (MSparkline + a selectable MWeatherStrip
+│                           that scrubs the hero), ten days of ranges (MWeatherStrip), detail tiles, MPullToRefresh, the cities MBottomSheet
 ├── data.ts                 conditions (icon, shape, seed color), cities and their climate, the seeded forecast
 └── components/
     └── SunPath.vue         the day's arc from sunrise to sunset with the sun where it is now
@@ -26,6 +26,7 @@ weather/
 - **Gauges fill their tiles.** The UV index, wind, pressure, air quality and feels-like tiles are `MGauge`s
   (semicircle with colored ranges, a compass with a needle, an arc, a bar, a thermometer) with `size="fill"`, so
   they follow the tile's width, and `hide-label`, so their name is read out without being shown twice.
-- **Ten days on one scale.** Every day's range bar shares the week's lowest and highest, so the days compare at a
-  glance; today's bar has a dot for now.
+- **Ten days on one scale.** `MWeatherStrip`'s daily list puts every day's range bar on the week's lowest and
+  highest, so the days compare at a glance; today's bar has a dot for now. The same component draws the hourly
+  strip, `selectable` so tapping an hour scrubs the app to it, and converts °C to °F with `display-unit`.
 - **Cities in their own colors.** The cities sheet wraps each city's card in its own `MScheme`.
