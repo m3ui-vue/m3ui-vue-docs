@@ -69,7 +69,7 @@ const menuProps: PropDef[] = [
   { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
   { name: 'speed', type: 'number', default: '1', description: "How fast the panel opens and closes, as a multiple of M3's spring: the same curve, played faster or slower. Desktop-style menus feel right around 1.5 (MMenuBar's default)" },
   { name: 'maxHeight', type: 'number', default: '400', description: "Tallest the panel gets before it scrolls, in px (Compose's 400dp); it also stays inside the window. Raise it for custom content like an emoji picker" },
-  { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: "'standard' is M3's baseline menu (4dp corners). 'expressive' is M3's rounder 'vertical menu' styling (16dp corners) — combine with <MMenuDivider gap /> to split the panel into independently-rounded groups with a visible gap, instead of a plain divider line." },
+  { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: "'standard' is M3's baseline menu (4dp corners). 'expressive' is M3's rounder 'vertical menu' styling (16dp corners) — combine with <MMenuDivider gap /> to split the panel into independently-rounded groups with a visible gap, instead of a plain divider line. Can be set for the whole app with createM3UI's defaults or expressive (Setup › Global defaults)." },
 ]
 
 const menuDividerProps: PropDef[] = [

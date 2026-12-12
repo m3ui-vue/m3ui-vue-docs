@@ -16,7 +16,7 @@ const buttonProps: PropDef[] = [
   { name: 'iconPos', type: "'leading' | 'trailing'", default: "'leading'", description: 'Which side of the label the icon renders on' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'sm'", description: "M3's 5-tier expressive button sizing (xs: 32px, sm: 40px, md: 56px, lg: 96px, xl: 136px) — lg/xl are meant for hero-style prominent buttons, not everyday UI" },
   { name: 'shape', type: "'rounded' | 'squared'", default: "'rounded'", description: 'Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)' },
-  { name: 'morph', type: 'boolean', default: 'false', description: "M3 Expressive's press morph (Compose's shapes = ButtonDefaults.shapes()): the corners close to the tier's pressed shape while pressed (8px xs/sm, 12px md, 16px lg/xl) and open back, on a spring without bounce" },
+  { name: 'morph', type: 'boolean', default: 'false', description: "M3 Expressive's press morph (Compose's shapes = ButtonDefaults.shapes()): the corners close to the tier's pressed shape while pressed (8px xs/sm, 12px md, 16px lg/xl) and open back, on a spring without bounce. Can be set for the whole app with createM3UI's defaults or expressive (Setup › Global defaults)." },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'href', type: 'string', description: 'A URL: renders an <a href> with the same look and state layer, for external links. Disabled, it is a disabled button with no href. A web plus, not in Compose' },
   { name: 'target', type: 'string', description: "With href: the link's target ('_blank' for a new tab)" },
