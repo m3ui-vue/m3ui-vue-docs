@@ -18,6 +18,7 @@ const components = [
   { name: 'MTypewriter', description: 'Text that types itself out and cycles through phrases behind a blinking caret.' },
   { name: 'MMeterGroup', description: 'Several values sharing one bar with a legend, like a phone\'s storage screen.' },
   { name: 'MTransactionList', description: 'Bank movements grouped by day under sticky headers with daily totals, categories, swipe actions and a virtual mode.' },
+  { name: 'MBudgetBar', description: 'Spending against a budget: category segments, a warning near the limit and an over-budget state.' },
   { name: 'MCalendarHeatmap', description: 'Activity per day as a grid of weeks tinted by how much happened, like a contributions graph.' },
   { name: 'MTimeline', description: 'An event timeline, vertical or horizontal, with icon dots, dates and custom content.' },
   { name: 'MTrackingTimeline', description: 'An order\'s progress: stages, arrival time, delayed and canceled states.' },
