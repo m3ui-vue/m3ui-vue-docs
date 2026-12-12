@@ -7,6 +7,8 @@ import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
+import SlotsTable from '@/components/SlotsTable.vue'
+import type { SlotDef } from '@/components/SlotsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
 
 const toast = useToast()
@@ -16,6 +18,7 @@ const confirmDanger = ref(false)
 const confirmLoading = ref(false)
 
 const noCloseOpen = ref(false)
+const iconOpen = ref(false)
 
 function handleConfirm() {
   confirmLoading.value = true
@@ -35,6 +38,12 @@ const confirmProps: PropDef[] = [
   { name: 'danger', type: 'boolean', default: 'false', description: "Error color on the confirm button, for destructive actions" },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner on the confirm button and disables cancel' },
   { name: 'closable', type: 'boolean', default: 'true', description: "Passed straight through to MDialog's closable — show/hide the header close (X) button" },
+  { name: 'icon', type: 'string', description: "Material Symbol shown above the title, as M3 AlertDialog's icon (24dp, secondary color); it centers the title. The #icon slot takes custom content instead" },
+  { name: 'iconContentColor', type: 'string', description: "Color of the icon, as AlertDialog's iconContentColor (default secondary): an M3 role or any CSS color" },
+]
+
+const confirmSlots: SlotDef[] = [
+  { name: '#icon', description: 'The hero icon, in place of the icon prop (MDialog\'s #icon): centers the title' },
 ]
 
 const confirmEvents: EventDef[] = [
@@ -106,6 +115,37 @@ function handleConfirm() {
     </ComponentDemo>
 
     <ComponentDemo
+      title="With an icon"
+      description="icon puts M3's hero icon above the title, which then centers, as an AlertDialog with an icon. iconContentColor recolors it (secondary by default)."
+      :code="`<MButton variant=&quot;tonal&quot; color=&quot;error&quot; @click=&quot;open = true&quot;>Delete account</MButton>
+<MConfirmDialog
+  v-model=&quot;open&quot;
+  icon=&quot;delete_forever&quot;
+  title=&quot;Delete your account?&quot;
+  message=&quot;Your projects, files and settings will be removed for good.&quot;
+  confirm-label=&quot;Delete&quot;
+  danger
+  @confirm=&quot;open = false; toast.info('Account deleted')&quot;
+/>`"
+      :script="`import { ref } from 'vue'
+import { MConfirmDialog, MButton, useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+const open = ref(false)`"
+    >
+      <MButton variant="tonal" color="error" @click="iconOpen = true">Delete account</MButton>
+      <MConfirmDialog
+        v-model="iconOpen"
+        icon="delete_forever"
+        title="Delete your account?"
+        message="Your projects, files and settings will be removed for good."
+        confirm-label="Delete"
+        danger
+        @confirm="iconOpen = false; toast.info('Account deleted')"
+      />
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Without the close button"
       description="Set closable to false to hide the header X and force the user through Cancel/Confirm."
       :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Sign Out</MButton>
@@ -134,6 +174,9 @@ const open = ref(false)`"
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="confirmProps" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
+    <SlotsTable :slots="confirmSlots" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="confirmEvents" />
