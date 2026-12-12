@@ -5,6 +5,9 @@ import OverviewGrid from '@/components/OverviewGrid.vue'
 const components = [
   { name: 'MFunctionPlot', description: 'Curves y = f(x), parametric and polar on a grid you pan and pinch: tracing, roots and extremes, areas with their integral, tangents, draggable points.', entry: '/math' },
   { name: 'MMatrix', description: 'A matrix editor between brackets with determinant, inverse, rank and echelon form, every row operation listed in exact fractions.', entry: '/math' },
+  { name: 'MStatsSummary', description: 'A sample at a glance: count, mean, median, mode, standard deviation, quartiles, min and max, formatted in the app’s language.', entry: '/math' },
+  { name: 'MHistogram', description: 'How a sample spreads: bins by rule, count or edges, counts / percents / density, a normal curve, mean and median lines, tooltips.', entry: '/math' },
+  { name: 'MBoxPlot', description: 'Box-and-whisker plots to compare groups: quartiles, Tukey whiskers, outliers and the mean, vertical or horizontal.', entry: '/math' },
   { name: 'MMath', description: 'A formula typeset by KaTeX, inline or as a block, from TeX or a plain expression. Also the v-math directive.', entry: '/math-tex' },
   { name: 'MMathField', description: 'A field for typing a formula, with its typeset preview, a symbol keyboard and the parse error where it is.', entry: '/math-tex' },
 ]
@@ -15,7 +18,7 @@ const components = [
     <PageHeader>
       <h1 class="mb-2 text-headline-large font-medium">Math</h1>
       <p class="mb-4 text-body-large text-on-surface-variant">
-        Formulas, plots and matrices for teaching apps, calculators and notebooks. Expressions are read by a parser of
+        Formulas, plots, matrices and descriptive statistics for teaching apps, calculators, notebooks and reports. Expressions are read by a parser of
         the library's own (<code>2x^2 - sin(x)/3</code>, <code>√(1-x²)</code>, <code>|x| + 3!</code>): no
         <code>eval</code>, no dependency; the same parser evaluates, plots, differentiates and writes TeX
         (<router-link to="/composables/usemathexpr">useMathExpr</router-link>).
