@@ -48,6 +48,7 @@ const components = [
   { name: 'MTimeScroll', description: 'Pick a time on two scrolling wheels, hours and minutes, with an AM/PM toggle.' },
   { name: 'MColorPicker', description: 'Inline hue/saturation color picker with preset swatches.' },
   { name: 'MColorPickerModal', description: 'Modal color picker with hex input and preset swatches.' },
+  { name: 'MThermostatDial', description: 'A thermostat dial: drag the ring, wheel or keys; heat, cool, auto and off with their own colors.' },
 ]
 </script>
 
