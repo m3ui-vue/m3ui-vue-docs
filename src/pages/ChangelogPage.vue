@@ -18,6 +18,30 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.1.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'createM3UI({ expressive, defaults }): M3 Expressive app-wide and per-component default props (an explicit prop still wins)',
+        'mode="auto" on the pickers and selects: a dialog on a phone, the docked panel elsewhere',
+        'MButton color roles, MButtonGroup fill, MConfirmDialog icon, MList containerColor, MCard shape and colors, v-ripple layer host',
+        'Stats: MHeroStat, MStatsSummary, MHistogram, MBoxPlot and a stats engine',
+        'AI chat kit (/markdown): messages with streaming markdown, thinking, tool calls, sources and a composer; MMarkdown copyCode and math',
+        'Verticals: MSlotPicker, MTransactionList, MBudgetBar, MCardWallet, MThermostatDial, MDeviceTile, MWeatherStrip, MMascot',
+        'Math: MNumberLine, MUnitCircle, MFractionBar, MCalculator, MTruthTable, useUnits, MPlot3D, MVectorField, MComplexPlane, MGeometryBoard, MGraph, MProofSteps',
+      ],
+      changed: [
+        'Navigation rail and drawer items ripple like Compose',
+        'Shared internals for the select family, pickers, fields, media players and plots (same DOM)',
+        'MEmojiSelector mounts its categories progressively instead of all at once',
+      ],
+      fixed: [
+        'Cron, MSparkline colors, MStack dividers, MSection subtitle, MTreeTable RTL, MSimpleCarousel attrs, MBar double click, MEmojiButton',
+        'MCheckbox native indeterminate, MBreadcrumbs aria-current, MJsonViewer aria-expanded, MJsonEditor alert, MContainer xs',
+      ],
+    },
+  },
+  {
     version: '2.0.4',
     date: '2026-12-12',
     changes: {
