@@ -140,10 +140,14 @@ const schedulerProps: PropDef[] = [
   { name: 'dayViewLabel', type: 'string', description: 'Label of the Day toggle (defaults to the locale string)' },
   { name: 'weekViewLabel', type: 'string', description: 'Label of the Week toggle (defaults to the locale string)' },
   { name: 'allDayLabel', type: 'string', description: 'Label of the all-day row (defaults to the locale string)' },
+  { name: 'toolbar', type: 'boolean', default: 'true', description: 'The header (navigation, title, Day/Week toggle) and the outer frame; false when a parent draws its own (MCalendar does)' },
+  { name: 'maxColumns', type: 'number', description: 'Most overlapping events shown side by side: a busier cluster becomes one block ("6 events · 21:00") that emits groupClick' },
+  { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: 'expressive: rounded tonal blocks without the edge stripe' },
 ]
 
 const schedulerEventsTable: EventDef[] = [
   { name: 'eventClick', payload: 'SchedulerEvent', description: 'An event (in the grid or the all-day row) was clicked' },
+  { name: 'groupClick', payload: '{ date, events }', description: 'A group block (more overlapping events than maxColumns) was clicked' },
   { name: 'slotClick', payload: '{ date: string; hour: number }', description: 'An empty spot in the grid was clicked' },
   { name: 'update:date', payload: 'string', description: 'Navigation changed the date shown (YYYY-MM-DD)' },
   { name: 'update:view', payload: "'week' | 'day'", description: 'The Day/Week toggle (or a day header) changed the view' },
@@ -151,6 +155,7 @@ const schedulerEventsTable: EventDef[] = [
 
 const schedulerSlots: SlotDef[] = [
   { name: 'event', scope: '{ event: SchedulerEvent, allDay: boolean }', description: 'Content of each event block; allDay is true in the all-day row' },
+  { name: 'group', scope: '{ events: SchedulerEvent[], date: string, start: string }', description: 'Content of a group block (more overlapping events than maxColumns)' },
 ]
 
 const schedulerTypes: TypeDef[] = [
@@ -162,7 +167,7 @@ const schedulerTypes: TypeDef[] = [
       { name: 'start', type: 'string', required: true, description: "A date-time ('2026-10-17T09:30'); a date ('2026-10-17') for all-day events" },
       { name: 'end', type: 'string', required: true, description: 'A date-time (exclusive); for all-day events, the last day (inclusive)' },
       { name: 'allDay', type: 'boolean', description: 'Shown in the all-day row. Events that span more than one day go there too' },
-      { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success'", description: 'Block color, primary by default' },
+      { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info' | 'neutral'", description: 'Block color, primary by default' },
     ],
   },
 ]
