@@ -154,6 +154,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./orvian/OrvianExample.vue'),
   },
   {
+    id: 'delivery',
+    title: 'Delivery',
+    description:
+      'Morsel, a food-delivery tracker: orders on their way with live progress, a courier riding real streets on the map, the stages and arrival time as the kitchen cooks and the ride goes on, chat and call the courier, then rate the food and leave a tip. Phone first, side by side on wide screens.',
+    icon: 'takeout_dining',
+    uses: ['MMapRoute', 'MMap', 'MTrackingTimeline', 'MListDetail', 'MChatBubble', 'MBottomSheet', 'MRating', 'MProgressBar', 'MConfirmDialog', 'MShape', 'useConfetti', 'useToast'],
+    component: () => import('./delivery/DeliveryExample.vue'),
+  },
+  {
     id: 'recipes',
     title: 'Recipes',
     description:

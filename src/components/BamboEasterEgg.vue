@@ -10,21 +10,26 @@
 // (bambo/memory), speaks the site's language (bambo/lines), and keeps secrets: the Konami code (party), typing
 // "dance", "sleep" or "achievements", a double click (he sneezes confetti), press and hold (his hidden achievements).
 // Escape or the close button sends him away; asleep for long, he leaves on his own.
+// He also answers in a terminal, like create-m3ui's Bambo: `bambo` in the DevTools console wakes him (bambo/console),
+// `?bambo=create` (a link from create-m3ui) has him recognize you from there, and a visit from a localhost page gets a
+// guess that he scaffolded it.
 // Motion: the corner move and the duck are expressive springs (useSpring, rAF only while they settle), the morphs are
 // MShape's own; everything else is timers and short CSS animations, nothing runs per frame while he idles.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { MIconButton, MShape, fireConfetti, motionSprings, palettes, shouldReduceMotion, useSpring, type ShapeName, type SpringSpec } from '@m3ui-vue/m3ui-vue'
 import BamboFace, { type Eyes, type Mouth } from '@/components/bambo/BamboFace.vue'
-import { bamboAwake, bamboFoundBy, bamboWakes, wakeBambo } from '@/composables/useBambo'
+import { bamboAwake, bamboFoundBy, bamboFromLocalhost, bamboWakes, wakeBambo, type BamboFoundBy } from '@/composables/useBambo'
 import { spotlightOpen } from '@/composables/useSpotlightSearch'
 import { activeLocaleId } from '@/composables/useSiteLocale'
 import { siteDirection } from '@/composables/useSiteDirection'
 import { fill, trophyIds, trophyName, variants, type LineKey, type TrophyId } from '@/composables/bambo/lines'
 import { corners, earn, earned, memory, recordWake, save, setCorner, type Corner } from '@/composables/bambo/memory'
 import { watchDemos, type DemoHit } from '@/composables/bambo/demoWatch'
+import { installBamboConsole } from '@/composables/bambo/console'
 
 const route = useRoute()
+const router = useRouter()
 const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]!
 const between = (a: number, b: number) => a + Math.random() * (b - a)
 const reduced = () => shouldReduceMotion()
@@ -41,8 +46,19 @@ function t(key: LineKey, vars?: Record<string, string | number>): string {
 }
 const label = (key: LineKey) => variants(activeLocaleId.value, key)[0]!
 
+const helloLine: Record<BamboFoundBy, LineKey> = { logo: 'hello_logo', keys: 'hello_keys', terminal: 'hello_terminal', create: 'hello_create', link: 'hello_link' }
+/** A localhost visit gets his guess once, on the first wake */
+let localhostSaid = !bamboFromLocalhost
 function wakeLine(n: number, firstEver: boolean, newDay: boolean): string {
-  if (firstEver) return t(bamboFoundBy.value === 'logo' ? 'hello_logo' : 'hello_keys')
+  const by = bamboFoundBy.value
+  // Called from a terminal or a link, he says how he knows
+  if (by === 'create') return t(firstEver || !memory.trophies['old-pals'] ? 'hello_create' : 'create_again')
+  if (by === 'terminal' || by === 'link') return t(helloLine[by])
+  if (!localhostSaid) {
+    localhostSaid = true
+    return t('localhost')
+  }
+  if (firstEver) return t(helloLine[by])
   if (memory.totalWakes === 9) return t('wake9')
   if (n === 1 && newDay && memory.dayCount > 1) return t('back_day', { day: memory.dayCount })
   if (n === 1 && memory.todayWakes > 1) return t('back_today', { n: memory.todayWakes })
@@ -55,6 +71,7 @@ function chatter(): string {
   const pool = [
     ...variants(loc, 'facts'),
     ...variants(loc, bamboFoundBy.value === 'logo' ? 'hint_keys' : 'hint_logo'),
+    ...(bamboFoundBy.value === 'terminal' ? [] : variants(loc, 'hint_terminal')),
     ...(page.value && route.path !== '/' ? variants(loc, 'fact_page').map((l) => fill(l, { page: page.value! })) : []),
   ]
   return pick(pool.filter((l) => l !== said.value))
@@ -551,7 +568,7 @@ const trophyShape: Record<TrophyId, ShapeName> = {
   'found-logo': 'Cookie9Sided', 'found-keys': 'Square', 'both-ways': 'Arch', 'wake-9': 'Cookie12Sided', 'saw-sleep': 'Bun',
   'palettes-all': 'Flower', konami: 'Burst', words: 'Ghostish', sneeze: 'SoftBurst', moved: 'Arrow', corners: 'Cookie4Sided',
   regular: 'Pill', loyal: 'Heart', 'night-owl': 'SemiCircle', demos: 'Gem', polyglot: 'Clover8Leaf', tourist: 'Diamond',
-  confetti: 'Sunny', curious: 'Clover4Leaf',
+  confetti: 'Sunny', curious: 'Clover4Leaf', terminal: 'PixelCircle', 'old-pals': 'PixelTriangle',
 }
 const panel = ref<'say' | 'trophies'>('say')
 const trophyList = computed(() => {
@@ -849,7 +866,9 @@ watch(bamboAwake, async (awake) => {
     say(line)
   }, 450)
   live()
-  award(bamboFoundBy.value === 'logo' ? 'found-logo' : 'found-keys', 4500)
+  const foundTrophy: Record<BamboFoundBy, TrophyId | null> = { logo: 'found-logo', keys: 'found-keys', terminal: 'terminal', create: 'old-pals', link: null }
+  const found = foundTrophy[bamboFoundBy.value]
+  if (found) award(found, 4500)
   if (memory.trophies['found-logo'] && memory.trophies['found-keys']) award('both-ways', 4500)
   if (memory.totalWakes >= 9) award('wake-9', 4500)
   if (memory.dayCount >= 3) award('regular', 4500)
@@ -899,6 +918,7 @@ function onKey(e: KeyboardEvent) {
 }
 
 let stopDemos: (() => void) | undefined
+let stopConsole: (() => void) | undefined
 onMounted(() => {
   window.addEventListener('keydown', onKey)
   window.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -910,6 +930,33 @@ onMounted(() => {
   document.addEventListener('visibilitychange', onVisibility)
   observer.observe(html, { attributes: true, attributeFilter: ['class', 'data-palette', 'dir'] })
   stopDemos = watchDemos(onDemo)
+  stopConsole = installBamboConsole({
+    wake: () => {
+      if (bamboAwake.value && !asleep.value) return false
+      if (bamboAwake.value) rouse()
+      else wakeBambo('terminal')
+      return true
+    },
+    dance: () => dance(false),
+    party: () => dance(true),
+    sleep: () => {
+      stopDance()
+      react('sleep', t('sleep'), 'closed', 'smile', { cooldown: 0 })
+      setTimeout(doze, reduced() ? 600 : 1600)
+    },
+    achievements: showTrophies,
+    bye: close,
+  })
+  // A link wakes him: ?bambo (shared), ?bambo=create (from create-m3ui). The parameter goes once he's up
+  void router.isReady().then(() => {
+    const q = route.query
+    if (!('bambo' in q)) return
+    const { bambo, ...rest } = q
+    void router.replace({ query: rest, hash: route.hash })
+    setTimeout(() => {
+      if (!bamboAwake.value) wakeBambo(bambo === 'create' ? 'create' : 'link')
+    }, 800)
+  })
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
@@ -922,6 +969,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onVisibility)
   observer.disconnect()
   stopDemos?.()
+  stopConsole?.()
   for (const x of [lifeTimer, faceTimer, selectTimer, resizeTimer, duckTimer, holdTimer, tapTimer, trophiesTimer, danceEnd]) clearTimeout(x)
   clearInterval(typing)
   clearInterval(danceTimer)
