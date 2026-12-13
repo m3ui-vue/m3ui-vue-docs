@@ -16,6 +16,7 @@ const components = [
   { name: 'MExperienceBar', description: 'XP toward the next level, with a level badge that bursts on every level-up, several at once included.' },
   { name: 'MCooldown', description: 'An ability button with a radial cooldown sweep, the time left, charges and a hotkey.' },
   { name: 'MInventoryGrid', description: 'An RPG inventory: drag items between slots, swap, stack, multi-cell items, rarities, equipment rules.' },
+  { name: 'MChessboard', description: 'A playable chessboard on its own rules engine: drag or click, legal moves, promotion, FEN v-model, keyboard.' },
 ]
 </script>
 

@@ -107,6 +107,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MExperienceBar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MExperienceBar.vue' },
   MCooldown: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MCooldown.vue' },
   MInventoryGrid: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MInventoryGrid.vue' },
+  MChessboard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MChessboard.vue' },
   MLogViewer: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MLogViewer.vue' },
   MInfiniteCanvas: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MInfiniteCanvas.vue' },
   MConnectionLayer: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MConnectionLayer.vue' },
