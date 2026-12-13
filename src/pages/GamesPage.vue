@@ -16,6 +16,7 @@ const components = [
   { name: 'MExperienceBar', description: 'XP toward the next level, with a level badge that bursts on every level-up, several at once included.' },
   { name: 'MCooldown', description: 'An ability button with a radial cooldown sweep, the time left, charges and a hotkey.' },
   { name: 'MInventoryGrid', description: 'An RPG inventory: drag items between slots, swap, stack, multi-cell items, rarities, equipment rules.' },
+  { name: 'MCharacterStats', description: 'A character sheet: level and XP, attributes as bars or a radar with gear bonuses, points to spend, equipment.' },
   { name: 'MSkillTree', description: 'A talent tree: prerequisites with lines that light up, points to spend, ranks, unlock bursts, pan and zoom.' },
   { name: 'MQuestTracker', description: 'Quests with checkbox and counter objectives, progress, reward chips, collapse and a completion burst.' },
   { name: 'MAchievementCard', description: 'Locked, in-progress and unlocked achievements with rarity colors, secrets and an unlock celebration.' },
