@@ -110,6 +110,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MSkillTree: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSkillTree.vue' },
   MQuestTracker: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MQuestTracker.vue' },
   MLeaderboard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MLeaderboard.vue' },
+  MDialogueBox: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MDialogueBox.vue' },
   MChessboard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MChessboard.vue' },
   MLogViewer: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MLogViewer.vue' },
   MInfiniteCanvas: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MInfiniteCanvas.vue' },
