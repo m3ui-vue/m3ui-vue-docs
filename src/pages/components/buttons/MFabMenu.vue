@@ -378,7 +378,9 @@ const items = [
         Nothing here yet. Create one from the + button.
       </p>
     </div>
-    <MFabMenu icon=&quot;add&quot; aria-label=&quot;Create&quot; :items=&quot;createItems&quot; class=&quot;absolute end-4 bottom-4&quot; />
+    <div class=&quot;absolute end-4 bottom-4&quot;>
+      <MFabMenu icon=&quot;add&quot; aria-label=&quot;Create&quot; :items=&quot;createItems&quot; />
+    </div>
   </div>
 </div>`"
       :script="`import { ref, computed } from 'vue'
@@ -461,7 +463,10 @@ const createItems: FabMenuItem[] = (['note', 'list', 'memo', 'photo'] as Kind[])
               Nothing here yet. Create one from the + button.
             </p>
           </div>
-          <MFabMenu icon="add" aria-label="Create" :items="createItems" class="absolute end-4 bottom-4" />
+          <!-- MFabMenu's root is relative, which beats an absolute class on it: its own positioned wrapper -->
+          <div class="absolute end-4 bottom-4">
+            <MFabMenu icon="add" aria-label="Create" :items="createItems" />
+          </div>
         </div>
       </div>
     </ComponentDemo>
