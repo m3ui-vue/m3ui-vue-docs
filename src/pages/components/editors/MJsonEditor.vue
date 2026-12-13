@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import { MJsonEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
@@ -38,7 +39,11 @@ const jsonEditorProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look, as MCodeEditor's: 'standard'; 'expressive' (tonal tile, a validity pill, Format and Minify as a connected button group, the parse error in an error-container card); 'expressive-contained' (the same inside a tonal frame). Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xJson = ref<unknown>({ name: 'm3ui-vue', expressive: true, editors: ['code', 'json', 'diff', 'log'], version: { major: 2, minor: 1 } })
 
 const jsonEditorEvents: EventDef[] = [
   { name: 'blur', payload: '—', description: 'Focus left it (wire a validation library\'s touch here)' },
@@ -130,6 +135,16 @@ const jsonEditorDataEs = ref({
           :labels="{ valid: 'Válido', invalid: 'Inválido', format: 'Formatear', minify: 'Minificar' }"
         />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: a validity pill, Format / Minify as a connected button group and parse errors in an error-container card. Break the JSON to see the error state. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MJsonEditor v-model=&quot;data&quot; variant=&quot;expressive&quot; min-height=&quot;180px&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MJsonEditor v-model="xJson" :variant="variant" min-height="180px" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
