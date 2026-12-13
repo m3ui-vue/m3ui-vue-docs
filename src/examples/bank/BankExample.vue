@@ -44,7 +44,7 @@ const toTop = () => page.value?.parentElement?.scrollTo({ top: 0 })
       </Transition>
     </div>
     <template #fab="{ expanded }">
-      <MFab icon="send_money" label="Send" :expanded="expanded || view === 'home'" color="primary" @click="openTransfer()" />
+      <MFab icon="send_money" label="Send" :expanded="expanded" color="primary" @click="openTransfer()" />
     </template>
   </MNavigationSuite>
 
