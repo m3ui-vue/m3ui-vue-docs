@@ -98,7 +98,7 @@ function ask() {
   // …stream the reply into a new assistant message
 }`"
     >
-      <div class="flex w-full max-w-2xl flex-col gap-3">
+      <div class="flex w-full flex-col gap-3">
         <div class="flex flex-wrap items-center gap-3">
           <MButton variant="tonal" icon="send" :disabled="streaming" @click="ask">Ask</MButton>
           <span class="text-body-small text-on-surface-variant">{{ atBottom ? 'Following' : 'Scrolled up' }}</span>

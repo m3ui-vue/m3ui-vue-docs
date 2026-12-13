@@ -69,7 +69,7 @@ function regenerate() {
   active.value = r.node.id
 }`"
     >
-      <div class="flex w-full max-w-xl flex-col gap-4">
+      <div class="flex w-full flex-col gap-4">
         <MAiMessage role="user" content="Write a haiku about autumn" />
         <MAiMessage
           :content="current?.content"

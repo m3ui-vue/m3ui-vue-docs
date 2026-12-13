@@ -109,7 +109,7 @@ const save = () => localStorage.setItem('layout', JSON.stringify(layout.value))`
   </template>
 </MDockLayout>`"
     >
-      <MCard variant="outlined" class="w-full max-w-xs overflow-hidden">
+      <MCard variant="outlined" class="w-full max-w-lg overflow-hidden">
         <MDockLayout v-model="small" :panels="smallPanels" class="h-72">
           <template #default="{ panel }">
             <p class="p-4 text-body-medium text-on-surface-variant">The {{ panel.title.toLowerCase() }} panel.</p>
