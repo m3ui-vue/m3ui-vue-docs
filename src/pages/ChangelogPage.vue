@@ -18,6 +18,17 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.1.1',
+    date: '2026-12-13',
+    changes: {
+      fixed: [
+        'MCodeEditor: fold arrows and line numbers centered on their lines, a folded block shows a themed chip, and the fold tooltips are the library\'s, translated',
+        'Expressive editors: the focus ring goes all the way around in the expressive variant',
+        'MPromptInput: the counter and send button stay inside the box on narrow screens',
+      ],
+    },
+  },
+  {
     version: '2.1.0',
     date: '2026-12-12',
     changes: {
