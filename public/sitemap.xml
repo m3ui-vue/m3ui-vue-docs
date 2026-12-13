@@ -1245,6 +1245,10 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/components/math/mautomaton</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/components/math/mboxplot</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -1314,6 +1318,22 @@
   </url>
   <url>
     <loc>https://m3ui.dev/components/math/mvectorfield</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/education</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/education/mflashcard</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/education/mflashcarddeck</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://m3ui.dev/components/education/mperiodictable</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
@@ -1397,10 +1417,6 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
-    <loc>https://m3ui.dev/components/ai/magentgraph</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
     <loc>https://m3ui.dev/components/ai/maimarkdownmessage</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -1409,27 +1425,7 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
-    <loc>https://m3ui.dev/components/ai/mapprovalrequest</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/mbranchnavigator</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
     <loc>https://m3ui.dev/components/ai/mchatthread</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/mcitedtext</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/mconversationtree</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/mmodelselector</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
@@ -1437,23 +1433,7 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
-    <loc>https://m3ui.dev/components/ai/mresponsecompare</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/msourcecitation</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/msourcelist</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
     <loc>https://m3ui.dev/components/ai/msuggestionchips</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/ai/mtaskexecution</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
@@ -1461,63 +1441,7 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
-    <loc>https://m3ui.dev/components/ai/mtokenmeter</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
     <loc>https://m3ui.dev/components/ai/mtoolcallcard</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mapirequest</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mapiresponse</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mdocklayout</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/meditortabs</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mfileexplorer</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mgitgraph</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mhexeditor</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mmarquee</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mnetworkwaterfall</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mpipelineviewer</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mshortcuteditor</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/components/devtools/mtestrunner</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
@@ -1725,6 +1649,10 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
+    <loc>https://m3ui.dev/examples/tutor</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://m3ui.dev/examples/weather</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -1778,18 +1706,6 @@
   </url>
   <url>
     <loc>https://m3ui.dev/examples/delivery</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/examples/bank</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/examples/smarthome</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://m3ui.dev/examples/booking</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
