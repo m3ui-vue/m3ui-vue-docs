@@ -35,6 +35,7 @@ export const sectionIdentity: Record<string, SectionIdentity> = {
   floorplan: { tone: 'primary', shape: 'Cookie6Sided', alt: 'Cookie12Sided' },
   games: { tone: 'secondary', shape: 'Boom', alt: 'SoftBoom' },
   ai: { tone: 'tertiary', shape: 'Sunny', alt: 'Cookie12Sided' },
+  devtools: { tone: 'primary', shape: 'Slanted', alt: 'Cookie4Sided' },
   composables: { tone: 'tertiary', shape: 'Cookie12Sided', alt: 'Sunny' },
   directives: { tone: 'primary', shape: 'VerySunny', alt: 'Burst' },
   'getting-started': { tone: 'primary', shape: 'Arch', alt: 'Cookie9Sided' },
