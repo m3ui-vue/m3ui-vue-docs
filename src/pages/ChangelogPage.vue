@@ -19,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.1.0',
-    date: 'Unreleased',
+    date: '2026-12-12',
     changes: {
       added: [
         'createM3UI({ expressive, defaults }): M3 Expressive app-wide and per-component default props (an explicit prop still wins)',
