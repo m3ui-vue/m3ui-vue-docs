@@ -37,6 +37,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./clock/ClockExample.vue'),
   },
   {
+    id: 'tutor',
+    title: 'Tutor',
+    description:
+      'Margin, a study notebook: lessons with typeset formulas and live figures (a parabola you shape, the unit circle, a proof revealed step by step), exercises that check themselves (a geometry construction, an automaton to build), flashcards on a spaced-repetition schedule, the periodic table and a calculator one tap away.',
+    icon: 'school',
+    uses: ['MFlashcardDeck', 'MFlashcard', 'MAutomaton', 'MPeriodicTable', 'MGeometryBoard', 'MFunctionPlot', 'MUnitCircle', 'MProofSteps', 'MMath', 'MCalculator', 'MNavigationSuite', 'MCalendarHeatmap'],
+    component: () => import('./tutor/TutorExample.vue'),
+  },
+  {
     id: 'weather',
     title: 'Weather',
     description:

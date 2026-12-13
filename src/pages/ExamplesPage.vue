@@ -20,6 +20,7 @@ const kinds: { id: Kind; label: string; icon: string; chip: string }[] = [
 ]
 const kindOf: Record<string, Kind> = {
   clock: 'everyday', habits: 'everyday', weather: 'everyday', chat: 'everyday', music: 'everyday', feed: 'everyday', travel: 'everyday', recipes: 'everyday', delivery: 'everyday', store: 'everyday', flick: 'everyday',
+  tutor: 'work',
   desktop: 'work', mail: 'work', dashboard: 'work', forge: 'work', roadmap: 'work', automations: 'work',
   photo: 'canvas', sketchbook: 'canvas', circuits: 'canvas', floor: 'canvas', orvian: 'canvas',
   casino: 'play',

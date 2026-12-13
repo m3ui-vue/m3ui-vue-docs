@@ -180,6 +180,20 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
       <span class="absolute top-[61%] start-[66%] h-[7%] w-[18%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
       <span class="absolute top-[73%] start-[86%] size-[5%] rotate-45 rounded-[1px] bg-error" />
     </div>
+    <!-- A notebook page with a formula and a parabola, a flashcard turning beside it -->
+    <div v-else-if="id === 'tutor'" class="absolute inset-[12%] flex items-center gap-[5%] rounded-2xl bg-surface p-[5%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <span class="relative flex h-full flex-[1.4] flex-col gap-[7%] overflow-hidden rounded-xl bg-surface-container-lowest p-[6%]" style="background-image: repeating-linear-gradient(to bottom, transparent 0 13%, color-mix(in srgb, var(--color-primary) 14%, transparent) 13% 14%)">
+        <span class="h-[9%] w-2/3 rounded-full bg-on-surface/70" />
+        <span class="rounded-md bg-surface-container px-[6%] py-[3%] text-center font-serif text-[10px] italic text-on-surface">ax² + bx + c</span>
+        <svg viewBox="0 0 100 50" class="w-full flex-1" aria-hidden="true">
+          <path d="M5 45 Q50 -35 95 45" fill="none" stroke="var(--color-primary)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="50" cy="5" r="4" fill="var(--color-tertiary)" />
+        </svg>
+      </span>
+      <span class="relative flex aspect-[3/4] flex-1 items-center justify-center rounded-xl bg-secondary-container text-on-secondary-container shadow-elevation-1 transition-transform duration-500 [transform:perspective(400px)_rotateY(-14deg)] group-hover:[transform:perspective(400px)_rotateY(14deg)]">
+        <span class="text-[16px] font-semibold">Fe</span>
+      </span>
+    </div>
     <div v-else-if="id === 'casino'" class="absolute inset-[12%] flex items-center justify-center gap-[6%] rounded-2xl bg-[#0b3b2a] p-[5%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
       <!-- A felt table: a fan of cards and two chips -->
       <span class="flex transition-transform duration-500 group-hover:-rotate-3">
