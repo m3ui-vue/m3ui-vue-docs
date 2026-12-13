@@ -327,6 +327,23 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         <span class="h-[30%] w-[20%] rounded-full" :class="n === 1 ? 'bg-success/60' : 'bg-on-surface/30'" />
       </span>
     </div>
+    <!-- Hearth: a thermostat ring over a grid of device tiles, some on -->
+    <div v-else-if="id === 'smarthome'" class="@container absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col items-center gap-[6%] overflow-hidden rounded-2xl bg-surface p-[6%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <span class="relative grid aspect-square w-[62%] place-items-center">
+        <svg viewBox="0 0 100 100" class="absolute inset-0 h-full w-full rotate-[135deg] transition-transform duration-700 group-hover:rotate-[160deg]" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="198 999" class="stroke-surface-container-highest" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="120 999" class="stroke-warning" />
+        </svg>
+        <MShape shape="Cookie9Sided" class="absolute inset-[22%] text-warning-container" />
+        <span class="relative text-[11cqw] font-semibold leading-none text-on-warning-container">21°</span>
+      </span>
+      <span class="grid w-full flex-1 grid-cols-2 gap-[6%]">
+        <span v-for="n in 4" :key="n" class="flex items-center gap-[8%] rounded-[22%] px-[8%]" :class="n === 1 || n === 4 ? 'bg-primary-container' : 'bg-surface-container-high'">
+          <span class="aspect-square w-[26%] rounded-full" :class="n === 1 || n === 4 ? 'bg-primary' : 'bg-on-surface/20'" />
+          <span class="h-[14%] flex-1 rounded-full bg-on-surface/20" />
+        </span>
+      </span>
+    </div>
     <!-- A tiny desktop: two windows and a taskbar -->
     <template v-else>
     <div class="absolute top-[18%] start-[12%] h-[46%] w-[42%] rounded-lg bg-surface shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-1">

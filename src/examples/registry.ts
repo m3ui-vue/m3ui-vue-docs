@@ -172,6 +172,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./bank/BankExample.vue'),
   },
   {
+    id: 'smarthome',
+    title: 'Smart home',
+    description:
+      'Hearth, a smart-home app: every light, plug, lock and blind as a tile you tap or slide, scenes that set the whole house at once, a thermostat dial per room that the room slowly follows, a porch camera with someone at the door, the weather outside and a live energy meter that jumps when you switch things on.',
+    icon: 'home_iot_device',
+    uses: ['MDeviceTile', 'MThermostatDial', 'MWeatherStrip', 'MHeroStat', 'MButtonGroup', 'MStatCard', 'MSparkline', 'MMeterGroup', 'MNavigationSuite', 'MDialog', 'MChip', 'useToast'],
+    component: () => import('./smarthome/SmartHomeExample.vue'),
+  },
+  {
     id: 'recipes',
     title: 'Recipes',
     description:
