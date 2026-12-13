@@ -2,6 +2,7 @@
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import { MMarkdown } from '@m3ui-vue/m3ui-vue/markdown'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
@@ -75,7 +76,11 @@ const markdownProps: PropDef[] = [
   { name: 'linkify', type: 'boolean', default: 'true', description: 'Auto-detect bare URLs and turn them into links' },
   { name: 'copyCode', type: 'boolean', default: 'false', description: 'Give every fenced code block a copy button that stays visible (without it, only blocks whose info string has copy get one, shown on hover)' },
   { name: 'math', type: 'boolean | (() => Promise<katex>)', default: 'false', description: "Typesets $…$ inline and $$…$$ as a block with KaTeX: a loader (() => import('katex')), or true to use the KaTeX of /math-tex once the app imports it. Without KaTeX the TeX shows as code, with one console warning" },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look of its blocks: 'standard'; 'expressive' draws code blocks, quotes, tables and the copy button on tonal surfaces with the increased shape scale (no outlines); 'expressive-contained' also puts the whole document in a tonal card. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xSource = ['## Expressive blocks', '', 'Inline `code` reads as a tonal chip.', '', '> Quotes sit in a rounded tonal block.', '', '```ts copy {2}', 'const greeting = \'Hello\'', 'console.log(greeting)', '```', '', '| Editor | Entry |', '| --- | --- |', '| MCodeEditor | /code-editor |', '| MMarkdown | /markdown |', '', '---', '', 'And a pill rule above.'].join('\n')
 </script>
 
 <template>
@@ -204,6 +209,16 @@ $$
 and a ticket still costs $5 to $10, with \\\\$ signs kept as they are.\``"
     >
       <MMarkdown :source="mathSource" :math="loadKatex" class="w-full" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; restyles the blocks: tonal code blocks with a pill copy button, quotes in SecondaryContainer, segmented tables, a pill rule. variant=&quot;expressive-contained&quot; also sets the document in a tonal card. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MMarkdown :source=&quot;source&quot; variant=&quot;expressive&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MMarkdown :source="xSource" :variant="variant" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

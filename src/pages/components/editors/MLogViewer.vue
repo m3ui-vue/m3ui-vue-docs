@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { MButton, MLogViewer, type LogLevel, type LogLine } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
@@ -119,6 +120,19 @@ const logViewerProps: PropDef[] = [
   { name: 'label', type: 'string', description: "The list's accessible name (default: the locale's)" },
   { name: 'itemHeight', type: 'number', default: '24', description: 'Estimated line height in px before a line is measured' },
   { name: 'overscan', type: 'number', default: '10', description: 'Lines rendered beyond each edge of the view' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined viewer; 'expressive' a tonal tile with level pills in their container colors, rounded lines and a SecondaryContainer active line, toolbar toggles that morph; 'expressive-contained' puts the lines in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
+]
+
+// The Expressive demo
+const xLines: LogLine[] = [
+  { time: Date.now() - 9000, level: 'info', source: 'api', message: 'Server listening on :8080' },
+  { time: Date.now() - 8000, level: 'debug', source: 'db', message: 'Pool ready (10 connections)' },
+  { time: Date.now() - 6000, level: 'info', source: 'api', message: 'GET /users 200 12ms', data: { userAgent: 'Firefox', ip: '10.0.0.4' } },
+  { time: Date.now() - 5000, level: 'warn', source: 'cache', message: 'Miss rate above 40%' },
+  { time: Date.now() - 3000, level: 'error', source: 'api', message: 'POST /orders 500 Internal Server Error', data: { orderId: 1042, reason: 'timeout' } },
+  { time: Date.now() - 2000, level: 'trace', source: 'db', message: 'SELECT * FROM orders WHERE id = $1' },
+  { time: Date.now() - 1000, level: 'fatal', source: 'worker', message: 'Out of memory, restarting' },
+  { time: Date.now(), level: 'info', source: 'worker', message: 'Worker back up' },
 ]
 
 const logViewerEvents: EventDef[] = [
@@ -352,6 +366,16 @@ const lines: LogLine[] = [
         :time-format="{ dateStyle: 'short', timeStyle: 'medium' }"
         class="h-56 w-full [--m3-ansi-2:#00c853] [--m3-ansi-5:#d500f9]"
       />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: level pills in their container colors, rounded lines tinted by level, a SecondaryContainer active line and toolbar toggles that morph. Click a line, or use the arrow keys. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MLogViewer :lines=&quot;lines&quot; variant=&quot;expressive&quot; class=&quot;h-80&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MLogViewer :lines="xLines" :variant="variant" class="h-80" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

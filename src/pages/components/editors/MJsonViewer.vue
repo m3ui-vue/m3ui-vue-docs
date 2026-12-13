@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { MCard, MJsonViewer } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -20,7 +21,11 @@ const jsonViewerProps: PropDef[] = [
   { name: 'rootName', type: 'string', default: "'root'", description: 'Name for the root node' },
   { name: 'expandDepth', type: 'number', default: '2', description: 'Levels to expand by default' },
   { name: 'labels', type: 'JsonViewerLabels', description: "Overrides for the collapsed-node summary text (see the type below) — defaults come from useLocale()" },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined box; 'expressive' a tonal tile with pill toggles whose chevron turns on a spring, count pills on collapsed nodes and tonal booleans / nulls; 'expressive-contained' puts the tree in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xData = { user: { name: 'Ada Lovelace', admin: true, manager: null, tags: ['math', 'engines'] }, stats: { posts: 42, followers: 1815 }, settings: { theme: 'dark', notifications: { email: false, push: true } } }
 
 const jsonViewerTypes: TypeDef[] = [
   {
@@ -99,6 +104,16 @@ const sampleData = {
           />
         </MCard>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: pill toggles whose chevron turns on a spring, count pills on collapsed nodes and tonal booleans and nulls. Open and close a few nodes. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MJsonViewer :data=&quot;data&quot; root-name=&quot;response&quot; variant=&quot;expressive&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MJsonViewer :data="xData" root-name="response" :variant="variant" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

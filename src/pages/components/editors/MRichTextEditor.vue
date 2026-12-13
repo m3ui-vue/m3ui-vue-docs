@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
@@ -33,7 +34,11 @@ const richTextProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined editor; 'expressive' a tonal tile with a floating toolbar of filled toggles that morph round to square when on, a heading pill, tonal quotes and code; 'expressive-contained' puts the document in a surface tile inside a tonal frame, the toolbar on the frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xHtml = ref('<h2>Release notes</h2><p>The editors now come in an <strong>expressive</strong> look, with <code>variant</code>.</p><blockquote>Tonal surfaces, bigger corners, toggles that morph.</blockquote><ul><li>Code and JSON editors</li><li>Diff, log and JSON viewers</li></ul>')
 
 const richTextEvents: EventDef[] = [
   { name: 'blur', payload: '—', description: 'Focus left it (wire a validation library\'s touch here)' },
@@ -164,6 +169,16 @@ const richTextEsContent = ref('<p>Editor con la barra de herramientas <strong>en
           :labels="{ bold: 'Negrita', italic: 'Cursiva', underline: 'Subrayado', link: 'Enlace', image: 'Imagen' }"
         />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: a floating toolbar of filled toggles that morph from round to square when on (M3 Expressive's toolbar), a heading pill, tonal quotes and inline code. Select some text and try the toggles. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MRichTextEditor v-model=&quot;html&quot; variant=&quot;expressive&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MRichTextEditor v-model="xHtml" :variant="variant" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

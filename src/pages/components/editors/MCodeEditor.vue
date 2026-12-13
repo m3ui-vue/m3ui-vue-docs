@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
@@ -37,7 +38,11 @@ const codeEditorProps: PropDef[] = [
   { name: 'validateOn', type: "'blur' | 'input' | 'submit'", default: "'blur'", description: 'When the rules are checked and shown' },
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined editor; 'expressive' a tonal tile with extra-large corners, a language pill, a live cursor-position pill, a tonal copy button that morphs, a line-number pill and a rounded active line; 'expressive-contained' puts the code in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xCode = ref(['function greet(name: string) {', "  const message = 'Hello, ' + name + '!'", '  console.log(message)', '  return message', '}', '', "greet('Material')"].join('\n'))
 
 const codeEditorEvents: EventDef[] = [
   { name: 'blur', payload: '—', description: 'Focus left it (wire a validation library\'s touch here)' },
@@ -172,6 +177,16 @@ const asmCode = ref(\`.global _start\\n\\n.section .text\\n_start:\\n    mov    
         <MCodeEditor v-model="rustCode" language="rust" min-height="140px" max-height="200px" />
         <MCodeEditor v-model="asmCode" language="asm" min-height="140px" max-height="200px" />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; turns the editor into a tonal tile: language and cursor pills in the header, the active line number as a pill, a rounded tonal active line and tertiary selections. variant=&quot;expressive-contained&quot; puts the code in a surface tile inside a tonal frame. Click into the code and move the cursor. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MCodeEditor v-model=&quot;code&quot; language=&quot;typescript&quot; variant=&quot;expressive&quot; min-height=&quot;180px&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MCodeEditor v-model="xCode" language="typescript" :variant="variant" min-height="180px" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

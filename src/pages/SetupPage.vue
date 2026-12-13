@@ -140,6 +140,7 @@ const expressiveRows = [
   { components: 'MTimePicker, MTimePickerModal, MTimePickerInline, MTimeScroll', prop: 'vibrant', value: 'true', note: 'The vibrant time picker.' },
   { components: 'MTable, MDataTable, MVirtualTable, MTreeTable', prop: 'variant', value: "'expressive'", note: 'Rows 2dp apart with corners that round on hover, press and selection.' },
   { components: 'MCalendar, MScheduler', prop: 'variant', value: "'expressive'", note: 'The expressive calendar and scheduler.' },
+  { components: 'Editors: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', prop: 'variant', value: "'expressive'", note: 'Tonal tiles with big corners instead of outlines, pill headers, morphing toolbar toggles (set expressive-contained per component for the framed look).' },
   { components: 'The whole app', prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
   { components: 'The whole app', prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
 ]
@@ -155,6 +156,7 @@ const defaultsRows = [
   { key: 'MIconButton', props: 'morph, vibrant' },
   { key: 'MMenu, MContextMenu', props: 'variant' },
   { key: 'MTable, MDataTable, MVirtualTable, MTreeTable, MCalendar, MScheduler', props: 'variant' },
+  { key: 'MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', props: 'variant' },
 ]
 
 // The options main.ts shows, as a quick index above it

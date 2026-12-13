@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { MSpreadsheet, MSwitch, cellName } from '@m3ui-vue/m3ui-vue'
 import type { SpreadsheetCell, SpreadsheetChange, SpreadsheetValue } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import TypesTable from '@/components/TypesTable.vue'
@@ -76,7 +77,17 @@ const props: PropDef[] = [
   { name: 'format', type: '(value, { row, col, raw }) => string', description: 'How a cell shows its value (currencies, dates…)' },
   { name: 'overscan', type: 'number', default: '6', description: 'Extra rows rendered above and below the ones in view' },
   { name: 'label', type: 'string', description: 'The grid\'s accessible name' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined sheet; 'expressive' a tonal tile with a pill formula bar (a name pill, an fx badge, a rounded field) and the grid in a rounded surface tile, the selection a rounded range in PrimaryContainer with a round fill handle; 'expressive-contained' the same inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xCells = ref<SpreadsheetCell[][]>([
+  ['Item', 'Qty', 'Price', 'Total'],
+  ['Notebook', 3, 4.5, '=B2*C2'],
+  ['Pen', 10, 1.2, '=B3*C3'],
+  ['Backpack', 1, 39, '=B4*C4'],
+  ['', '', 'Sum', '=SUM(D2:D4)'],
+])
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'SpreadsheetCell[][]', description: 'A new array of cells (rows that changed are new arrays, the rest are the same ones)' },
   { name: 'change', payload: 'SpreadsheetChange[]', description: 'Cells written by typing, a paste, the fill handle, a clear, undo or redo: { row, col, value, oldValue }' },
@@ -252,6 +263,16 @@ const lastChange = computed(() => changes.value.at(-1) ?? 'Edit a net amount: VA
       <code>createSheetEvaluator(cells).value(row, col)</code>, plus <code>evaluateFormula</code>, <code>shiftFormula</code>,
       <code>cellName</code>/<code>parseCellName</code> and <code>spreadsheetFunctions</code>.
     </p>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: a pill formula bar (name pill, fx badge, rounded field), the grid in a rounded tile and the selection as a rounded PrimaryContainer range with a round fill handle. Drag across cells to select. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MSpreadsheet v-model=&quot;cells&quot; :rows=&quot;8&quot; :cols=&quot;5&quot; variant=&quot;expressive&quot; class=&quot;h-80&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MSpreadsheet v-model="xCells" :rows="8" :cols="5" :variant="variant" class="h-80" />
+      </EditorVariantPicker>
+    </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
     <PropsTable :props="props" />

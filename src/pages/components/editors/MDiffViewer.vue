@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { MDiffViewer, MTextField } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
@@ -79,7 +80,12 @@ const diffProps: PropDef[] = [
   { name: 'maxHeight', type: 'string', description: 'Limit the height, scrolling inside.' },
   { name: 'highlight', type: '(code: string, language?: string) => string | SyntaxToken[][]', description: 'Syntax highlighting from your own highlighter, called once per whole text: highlighted HTML (highlight.js, Prism, Shiki\'s codeToHtml) or tokens per line ({ text, class?, style? }, e.g. from Shiki\'s codeToTokens). The word marks are laid over it; highlight.js and Prism class names get M3 colors.' },
   { name: 'language', type: 'string', description: 'Passed to highlight.' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined viewer; 'expressive' a tonal tile whose changes are rounded hunks in success / error containers, with count pills, a connected split / unified toggle and pill fold rows; 'expressive-contained' puts the lines in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xBefore = ['import { ref } from \'vue\'', '', 'const count = ref(0)', 'const step = 1', '', 'function increment() {', '  count.value += step', '}', '', 'function reset() {', '  count.value = 0', '}', '', 'export { count, increment, reset }'].join('\n')
+const xAfter = ['import { ref, computed } from \'vue\'', '', 'const count = ref(0)', 'const step = 2', 'const double = computed(() => count.value * 2)', '', 'function increment() {', '  count.value += step', '}', '', 'function reset() {', '  count.value = 0', '}', '', 'export { count, double, increment, reset }'].join('\n')
 const diffEvents: EventDef[] = [{ name: 'update:mode', payload: "'split' | 'unified'", description: 'The view changed from the toggle.' }]
 const diffSlots: SlotDef[] = [{ name: 'header', scope: '{ added, removed }', description: 'The header\'s title area instead of the labels.' }]
 </script>
@@ -231,6 +237,16 @@ const v2 = ref('The quick red fox leaps over the sleepy dog.')`"
         </div>
         <MDiffViewer :original="v1" :modified="v2" mode="unified" :toggle="false" :line-numbers="false" wrap />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot; draws each run of added or removed lines as a rounded hunk in the success / error containers, with count pills, a connected split / unified toggle and pill rows for the folded stretches. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MDiffViewer :original=&quot;before&quot; :modified=&quot;after&quot; original-label=&quot;counter.ts&quot; modified-label=&quot;counter.ts&quot; variant=&quot;expressive&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MDiffViewer :original="xBefore" :modified="xAfter" original-label="counter.ts" modified-label="counter.ts" :context="1" :variant="variant" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
