@@ -22,6 +22,7 @@ const components = [
   { name: 'MLeaderboard', description: 'Ranked players with medals or a podium, the current player pinned, animated rank changes and period tabs.' },
   { name: 'MDialogueBox', description: 'Visual-novel dialogue: portrait, name plate, typewriter text, choices, skip and advance, a history log.' },
   { name: 'MChessboard', description: 'A playable chessboard on its own rules engine: drag or click, legal moves, promotion, FEN v-model, keyboard.' },
+  { name: 'MVirtualGamepad', description: 'An on-screen multi-touch gamepad: joystick with dead zone, D-pad, ABXY, shoulders, analog values.' },
 ]
 </script>
 
