@@ -124,12 +124,14 @@ const props: PropDef[] = [
   { name: 'accept', type: '(item, slot) => boolean', description: 'Whether an item may go on a slot (its top-start cell): for equipment slots' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'No moving items; slots stay focusable' },
   { name: 'label', type: 'string', description: "Name of the grid for screen readers; unset, the locale's 'Inventory'" },
+  { name: 'dragGroup', type: 'string', description: 'Items can be dragged to and from other components with the same group: an MEquipmentPanel (see its page) or another grid. Dropped outside the grid, an item goes to the component under the pointer if it takes it' },
 ]
 const events: EventDef[] = [
   { name: 'update:modelValue', payload: 'items: InventoryItem[]', description: 'The items after a move, swap or stack' },
   { name: 'move', payload: "{ item, from, to, kind: 'move' | 'swap' | 'stack', other? }", description: 'An item was dropped; other is the item it swapped or stacked with' },
   { name: 'reject', payload: '{ item, slot }', description: "An item was dropped where it can't go (accept, outside the grid, over several items)" },
   { name: 'item-click', payload: '{ item, event }', description: 'An item was clicked or tapped (not after a drag)' },
+  { name: 'transfer', payload: "{ item, direction: 'in' | 'out', slot, displaced? }", description: 'An item left for, or arrived from, another component of the same dragGroup; displaced is what came back in a swap (an equipped item replaced)' },
   { name: 'item-contextmenu', payload: '{ item, event, rect }', description: "Right click, the context menu key or Shift+F10 on an item; rect is the item's box on screen, to place a menu opened from the keyboard. Call event.preventDefault() to open your own menu" },
 ]
 const slots: SlotDef[] = [

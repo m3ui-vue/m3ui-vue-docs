@@ -105,6 +105,8 @@ const once = ref<InstanceType<typeof MTypewriter>>()`"
       <li><code>done</code>: the last phrase typed, with <code>loop</code> off</li>
       <li><code>#cursor</code>: replaces the caret</li>
       <li><code>restart()</code> (template ref): starts over from the first phrase</li>
+      <li><code>complete()</code> (template ref): shows the current phrase whole at once, as a "skip" in a dialogue (MDialogueBox does this on click); erasing is left alone</li>
+      <li><code>isTyping()</code> (template ref): whether a phrase is being typed right now</li>
     </ul>
 
     <ComponentPager current="MTypewriter" />

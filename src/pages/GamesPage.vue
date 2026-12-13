@@ -16,6 +16,15 @@ const components = [
   { name: 'MExperienceBar', description: 'XP toward the next level, with a level badge that bursts on every level-up, several at once included.' },
   { name: 'MCooldown', description: 'An ability button with a radial cooldown sweep, the time left, charges and a hotkey.' },
   { name: 'MInventoryGrid', description: 'An RPG inventory: drag items between slots, swap, stack, multi-cell items, rarities, equipment rules.' },
+  { name: 'MEquipmentPanel', description: 'A paper doll: equipment slots around a figure that trade items with an MInventoryGrid by drag and drop.' },
+  { name: 'MCharacterStats', description: 'A character sheet: level and XP, attributes as bars or a radar with gear bonuses, points to spend, equipment.' },
+  { name: 'MSkillTree', description: 'A talent tree: prerequisites with lines that light up, points to spend, ranks, unlock bursts, pan and zoom.' },
+  { name: 'MQuestTracker', description: 'Quests with checkbox and counter objectives, progress, reward chips, collapse and a completion burst.' },
+  { name: 'MAchievementCard', description: 'Locked, in-progress and unlocked achievements with rarity colors, secrets and an unlock celebration.' },
+  { name: 'MLeaderboard', description: 'Ranked players with medals or a podium, the current player pinned, animated rank changes and period tabs.' },
+  { name: 'MDialogueBox', description: 'Visual-novel dialogue: portrait, name plate, typewriter text, choices, skip and advance, a history log.' },
+  { name: 'MChessboard', description: 'A playable chessboard on its own rules engine: drag or click, legal moves, promotion, FEN v-model, keyboard.' },
+  { name: 'MVirtualGamepad', description: 'An on-screen multi-touch gamepad: joystick with dead zone, D-pad, ABXY, shoulders, analog values.' },
 ]
 </script>
 
@@ -27,7 +36,7 @@ const components = [
         Wheels, roulette, slots, dice, coins, scratch cards, playing cards and chips for giveaways, gamification and
         casino-style apps. Each one animates to a result you give it (from your server, for anything with money on it)
         and only draws one itself, with crypto.getRandomValues, when you don't. Results are announced to screen readers
-        in the app's language. Weights and payouts are yours to set; each page has a note on showing the odds and on keeping real-money results on the server. From the main entry point, with no dependencies.
+        in the app's language. Weights and payouts are yours to set; each page has a note on showing the odds and on keeping real-money results on the server. For RPG-style apps and gamified products there are health and XP bars, cooldowns, an inventory and a paper doll that trade items by drag and drop, a character sheet, a skill tree, quests, achievements, a leaderboard and visual-novel dialogue; plus a playable chessboard on its own rules engine and an on-screen touch gamepad. From the main entry point, with no dependencies.
       </p>
     </PageHeader>
 
