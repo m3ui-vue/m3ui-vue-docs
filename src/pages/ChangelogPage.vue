@@ -39,6 +39,7 @@ const versions: Version[] = [
       fixed: [
         'Cron, MSparkline colors, MStack dividers, MSection subtitle, MTreeTable RTL, MSimpleCarousel attrs, MBar double click, MEmojiButton',
         'MSwipeActions: a long swipe no longer shows the other side',
+        'MListItem outside a list no longer shows a bullet',
         'MCheckbox native indeterminate, MBreadcrumbs aria-current, MJsonViewer aria-expanded, MJsonEditor alert, MContainer xs',
       ],
     },
