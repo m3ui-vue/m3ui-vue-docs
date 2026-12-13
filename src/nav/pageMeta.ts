@@ -244,6 +244,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MAutomaton: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MAutomaton.vue' },
   MFlashcard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFlashcard.vue' },
   MFlashcardDeck: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MFlashcardDeck.vue' },
+  MPeriodicTable: { entry: '@m3ui-vue/m3ui-vue/science', source: 'src/components/MPeriodicTable.vue' },
   MStatsSummary: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MStatsSummary.vue' },
   MHistogram: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MHistogram.vue' },
   MBoxPlot: { entry: '@m3ui-vue/m3ui-vue/math', source: 'src/components/MBoxPlot.vue' },
