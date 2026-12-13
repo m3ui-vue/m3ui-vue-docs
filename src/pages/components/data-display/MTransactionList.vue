@@ -161,13 +161,13 @@ const picked = ref<Transaction | null>(null)`"
 
     <ComponentDemo
       title="Swipe actions"
-      description="Swipe a row (or drag it with the mouse): Split on the start side, Delete on the end side, which a long swipe commits. amountColors=&quot;both&quot; shows expenses in the error color."
+      description="Swipe a row (or drag it with the mouse): Split on the start side, Delete on the end side; a long swipe commits either one (full-swipe; pass &quot;start&quot; or &quot;end&quot; for only one side). amountColors=&quot;both&quot; shows expenses in the error color."
       :code="`<MCard variant=&quot;outlined&quot; class=&quot;w-full max-w-md&quot;>
   <MTransactionList
     :transactions=&quot;inbox&quot;
     :categories=&quot;categories&quot;
     :swipe-actions=&quot;actions&quot;
-    full-swipe=&quot;end&quot;
+    full-swipe
     amount-colors=&quot;both&quot;
     @action=&quot;onAction&quot;
   />
@@ -194,7 +194,7 @@ function onAction(action: SwipeAction, tx: Transaction) {
             :transactions="inbox"
             :categories="categories"
             :swipe-actions="actions"
-            full-swipe="end"
+            full-swipe
             amount-colors="both"
             @action="onAction"
           />
