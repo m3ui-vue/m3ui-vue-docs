@@ -28,6 +28,7 @@ const versions: Version[] = [
         'Stats: MHeroStat, MStatsSummary, MHistogram, MBoxPlot and a stats engine',
         'AI chat kit (/markdown): messages with streaming markdown, thinking, tool calls, sources and a composer; MMarkdown copyCode and math',
         'Verticals: MSlotPicker, MTransactionList, MBudgetBar, MCardWallet, MThermostatDial, MDeviceTile, MWeatherStrip, MMascot',
+        'Editors expressive: variant expressive / expressive-contained on MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet and MMarkdown',
         'Math: MNumberLine, MUnitCircle, MFractionBar, MCalculator, MTruthTable, useUnits, MPlot3D, MVectorField, MComplexPlane, MGeometryBoard, MGraph, MProofSteps',
       ],
       changed: [
@@ -37,6 +38,7 @@ const versions: Version[] = [
       ],
       fixed: [
         'Cron, MSparkline colors, MStack dividers, MSection subtitle, MTreeTable RTL, MSimpleCarousel attrs, MBar double click, MEmojiButton',
+        'MSwipeActions: a long swipe no longer shows the other side',
         'MCheckbox native indeterminate, MBreadcrumbs aria-current, MJsonViewer aria-expanded, MJsonEditor alert, MContainer xs',
       ],
     },
