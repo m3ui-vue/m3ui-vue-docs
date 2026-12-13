@@ -27,6 +27,8 @@ const versions: Version[] = [
         'MButton color roles, MButtonGroup fill, MConfirmDialog icon, MList containerColor, MCard shape and colors, v-ripple layer host',
         'Stats: MHeroStat, MStatsSummary, MHistogram, MBoxPlot and a stats engine',
         'AI chat kit (/markdown): messages with streaming markdown, thinking, tool calls, sources and a composer; MMarkdown copyCode and math',
+        'More AI kit: MModelSelector, MTokenMeter, MSourceCitation / MCitedText / MSourceList, MApprovalRequest, MResponseCompare, MConversationTree / MBranchNavigator, MAgentGraph, MTaskExecution',
+        'Example apps: Kestrel (banking), Hearth (smart home), Notch (barbershop booking)',
         'Verticals: MSlotPicker, MTransactionList, MBudgetBar, MCardWallet, MThermostatDial, MDeviceTile, MWeatherStrip, MMascot',
         'Editors expressive: variant expressive / expressive-contained on MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet and MMarkdown',
         'Math: MNumberLine, MUnitCircle, MFractionBar, MCalculator, MTruthTable, useUnits, MPlot3D, MVectorField, MComplexPlane, MGeometryBoard, MGraph, MProofSteps',
