@@ -96,6 +96,7 @@ const events: EventDef[] = [
 
 const slots: SlotDef[] = [
   { name: 'leading', description: 'Buttons at the start of the bottom row, after the attach button' },
+  { name: 'model', scope: '{ disabled }', description: 'Replaces the built-in model picker, e.g. with an MModelSelector (provider groups, capabilities, search)' },
   { name: 'actions', description: 'Buttons in the bottom row, before the send button' },
   { name: 'command', scope: '{ command, active }', description: 'Replaces a command row\'s content' },
   { name: 'attachment', scope: '{ attachment, remove }', description: 'Replaces an attachment tile\'s content' },
