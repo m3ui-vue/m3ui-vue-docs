@@ -1,12 +1,35 @@
+<script lang="ts">
+// Module level: once per page load, not per demo
+let warmed = false
+function warmCodeMirror() {
+  if (warmed || typeof window === 'undefined') return
+  warmed = true
+  const load = () => {
+    void Promise.all([
+      import('@codemirror/view'),
+      import('@codemirror/state'),
+      import('@codemirror/language'),
+      import('@codemirror/commands'),
+      import('@codemirror/lang-vue'),
+      import('@codemirror/lang-javascript'),
+    ]).catch(() => {})
+  }
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(load, { timeout: 4000 })
+  else setTimeout(load, 2000)
+}
+</script>
+
 <script setup lang="ts">
 /**
  * One live demo: title + description, a connected button group to switch Preview / Template / Script, a copy button,
  * and the stage (an inset surface inside a tinted frame). API unchanged: `title`, `description?`, `code`, `script?`,
  * `flush?`, `eager?`; the preview is the default slot and stays mounted while the code is showing. It mounts with the
- * page when near the viewport, otherwise a moment later (useDemoQueue); the code views are built when first opened.
+ * page when near the viewport, otherwise a moment later (useDemoQueue); the code views are built when first opened
+ * (or when the switches are hovered). A preview wider than the stage scrolls sideways with its overflowing edge
+ * faded, and then (or for a `flush` demo) a Full screen button moves the live preview into a layer over the page.
  */
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import { MButtonGroup, MCopyButton } from '@m3ui-vue/m3ui-vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick, useId } from 'vue'
+import { MButtonGroup, MCopyButton, MIconButton } from '@m3ui-vue/m3ui-vue'
 import type { ButtonGroupOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import { useNarrow } from './docsIdentity'
@@ -31,6 +54,60 @@ onMounted(() => {
   if (!live.value && stage.value) cancelQueue = queueDemo(stage.value, () => (live.value = true))
 })
 onBeforeUnmount(() => cancelQueue())
+
+// A preview wider than the stage (a phone showing a horizontal list, a wide board) scrolls sideways instead of being
+// cut off, and the side that has more fades out so it reads as "there's more this way"
+const more = ref({ start: false, end: false })
+function measure() {
+  const el = stage.value
+  if (!el) return
+  const max = el.scrollWidth - el.clientWidth
+  more.value = { start: el.scrollLeft > 1, end: el.scrollLeft < max - 1 }
+}
+const overflowing = computed(() => more.value.start || more.value.end)
+const fade = computed(() => {
+  const { start, end } = more.value
+  if (!start && !end) return undefined
+  const mask = `linear-gradient(to right, ${start ? 'transparent' : '#000'}, #000 32px, #000 calc(100% - 32px), ${end ? 'transparent' : '#000'})`
+  return { maskImage: mask, WebkitMaskImage: mask }
+})
+let ro: ResizeObserver | null = null
+let mo: MutationObserver | null = null
+function watchSize() {
+  const el = stage.value
+  if (!el || typeof ResizeObserver !== 'function') return
+  ro = new ResizeObserver(measure)
+  const observe = () => {
+    ro!.disconnect()
+    ro!.observe(el)
+    for (const child of el.children) ro!.observe(child)
+  }
+  observe()
+  // Children that come and go (v-if inside a demo) are observed too
+  mo = new MutationObserver(() => { observe(); measure() })
+  mo.observe(el, { childList: true })
+}
+watch(live, (v) => { if (v) nextTick(() => { watchSize(); measure() }) }, { immediate: true })
+onBeforeUnmount(() => { ro?.disconnect(); mo?.disconnect() })
+
+// Full screen: the same preview moved (not re-mounted, so it keeps its state) into a layer over the page
+const expanded = ref(false)
+const fullId = `demo-full-${useId()}`
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape' && expanded.value && !e.defaultPrevented) expanded.value = false
+}
+watch(expanded, (v) => {
+  // Runs before the DOM update: the stage keeps the height it had, so the page under the layer doesn't move
+  if (stage.value) stage.value.style.minHeight = v ? `${stage.value.offsetHeight}px` : ''
+  document.documentElement.style.overflow = v ? 'hidden' : ''
+  if (v) window.addEventListener('keydown', onKey)
+  else window.removeEventListener('keydown', onKey)
+  nextTick(measure)
+})
+onBeforeUnmount(() => {
+  if (expanded.value) document.documentElement.style.overflow = ''
+  window.removeEventListener('keydown', onKey)
+})
 
 type View = 'preview' | 'template' | 'script'
 const view = ref<View>('preview')
@@ -59,6 +136,15 @@ const copyLabel = computed(() => (view.value === 'script' && props.script ? 'Cop
 // after the page appeared, the stutter seen while it loaded
 const opened = ref<Record<View, boolean>>({ preview: true, template: false, script: false })
 
+// So the first Template/Script opens at once: CodeMirror's chunks are fetched once the page is idle (they're
+// imports inside MCodeEditor, so the first open used to wait for the download), and hovering or focusing a demo's
+// switches builds that demo's editors ahead of the click
+warmCodeMirror()
+function prepareCode() {
+  opened.value.template = true
+  if (props.script) opened.value.script = true
+}
+
 function setView(v: View | null) {
   if (!v) return
   opened.value[v] = true
@@ -75,7 +161,7 @@ function setView(v: View | null) {
           {{ description }}
         </p>
       </div>
-      <div class="flex shrink-0 items-center gap-1.5">
+      <div class="flex shrink-0 items-center gap-1.5" @pointerenter="prepareCode" @focusin="prepareCode">
         <MButtonGroup
           :model-value="view"
           :options="options"
@@ -85,6 +171,15 @@ function setView(v: View | null) {
           aria-label="Show"
           @update:model-value="setView"
         />
+        <MIconButton
+          v-if="view === 'preview' && (overflowing || flush)"
+          icon="open_in_full"
+          label="Full screen"
+          v-tooltip="'Full screen'"
+          variant="tonal"
+          size="sm"
+          @click="expanded = true"
+        />
         <MCopyButton :value="copyValue" :label="copyLabel" variant="tonal" size="sm" />
       </div>
     </div>
@@ -93,10 +188,15 @@ function setView(v: View | null) {
       <div
         ref="stage"
         v-show="view === 'preview'"
-        class="demo-stage overflow-hidden rounded-[1.625rem] bg-surface"
+        class="demo-stage overflow-x-auto overflow-y-hidden rounded-[1.625rem] bg-surface"
         :class="[flush ? 'flex flex-col' : 'flex min-h-32 flex-wrap items-center gap-4 p-6 sm:p-8', !live && flush && 'min-h-48']"
+        :style="fade"
+        @scroll.passive="measure"
       >
-        <slot v-if="live" />
+        <Teleport v-if="live" :to="`#${fullId}`" :disabled="!expanded" defer>
+          <slot />
+        </Teleport>
+        <p v-if="expanded" class="m-auto text-body-medium text-on-surface-variant">Showing in full screen</p>
       </div>
 
       <div v-if="opened.template" v-show="view === 'template'" class="demo-code overflow-hidden rounded-[1.625rem] bg-surface p-2 sm:p-3">
@@ -123,10 +223,35 @@ function setView(v: View | null) {
         />
       </div>
     </div>
+
+    <Teleport to="body">
+      <Transition name="demo-full">
+        <div v-show="expanded" class="demo-full fixed inset-0 z-[190] flex flex-col bg-surface-container" role="dialog" aria-modal="true" :aria-label="title">
+          <div class="flex h-16 shrink-0 items-center gap-2 px-4">
+            <MIconButton icon="close" label="Close full screen" @click="expanded = false" />
+            <h2 class="min-w-0 truncate text-title-large text-on-surface">{{ title }}</h2>
+          </div>
+          <div
+            :id="fullId"
+            class="mx-2 mb-2 min-h-0 flex-1 overflow-auto rounded-[1.625rem] bg-surface"
+            :class="flush ? 'flex flex-col' : 'flex flex-wrap items-center gap-4 p-6 sm:p-8 [align-content:safe_center] [justify-content:safe_center]'"
+          />
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
 <style scoped>
+.demo-full-enter-active,
+.demo-full-leave-active {
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1), transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.demo-full-enter-from,
+.demo-full-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
 .demo-title {
   letter-spacing: -0.01em;
 }
