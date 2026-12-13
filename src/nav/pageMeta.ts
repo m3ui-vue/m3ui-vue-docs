@@ -109,6 +109,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MInventoryGrid: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MInventoryGrid.vue' },
   MSkillTree: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MSkillTree.vue' },
   MQuestTracker: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MQuestTracker.vue' },
+  MAchievementCard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MAchievementCard.vue' },
   MLeaderboard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MLeaderboard.vue' },
   MDialogueBox: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MDialogueBox.vue' },
   MChessboard: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MChessboard.vue' },

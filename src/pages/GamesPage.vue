@@ -18,6 +18,7 @@ const components = [
   { name: 'MInventoryGrid', description: 'An RPG inventory: drag items between slots, swap, stack, multi-cell items, rarities, equipment rules.' },
   { name: 'MSkillTree', description: 'A talent tree: prerequisites with lines that light up, points to spend, ranks, unlock bursts, pan and zoom.' },
   { name: 'MQuestTracker', description: 'Quests with checkbox and counter objectives, progress, reward chips, collapse and a completion burst.' },
+  { name: 'MAchievementCard', description: 'Locked, in-progress and unlocked achievements with rarity colors, secrets and an unlock celebration.' },
   { name: 'MLeaderboard', description: 'Ranked players with medals or a podium, the current player pinned, animated rank changes and period tabs.' },
   { name: 'MDialogueBox', description: 'Visual-novel dialogue: portrait, name plate, typewriter text, choices, skip and advance, a history log.' },
   { name: 'MChessboard', description: 'A playable chessboard on its own rules engine: drag or click, legal moves, promotion, FEN v-model, keyboard.' },
