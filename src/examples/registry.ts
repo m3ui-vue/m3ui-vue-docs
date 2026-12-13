@@ -163,6 +163,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./delivery/DeliveryExample.vue'),
   },
   {
+    id: 'bank',
+    title: 'Bank',
+    description:
+      'Kestrel, a personal banking app: the total balance as a hero number, accounts and a savings goal, a wallet of cards you swipe and flip (freeze, limits, contactless), three months of activity to search, filter and swipe (split or hide), budgets per category that warn and go hatched past the limit, and money sent in three steps.',
+    icon: 'account_balance',
+    uses: ['MHeroStat', 'MCardWallet', 'MTransactionList', 'MBudgetBar', 'MMeterGroup', 'MHistogram', 'MStatCard', 'MSparkline', 'MNavigationSuite', 'MBottomSheet', 'MDialog', 'MResult', 'useConfetti'],
+    component: () => import('./bank/BankExample.vue'),
+  },
+  {
     id: 'recipes',
     title: 'Recipes',
     description:

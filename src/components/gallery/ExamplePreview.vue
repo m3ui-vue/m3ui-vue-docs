@@ -307,6 +307,26 @@ withDefaults(defineProps<{ id: string; icon?: string; showIcon?: boolean }>(), {
         <span class="h-[30%] flex-1 rounded-full bg-on-surface/25" />
       </span>
     </div>
+    <!-- Kestrel: a balance hero, a card peeking from the wallet, two movements -->
+    <div v-else-if="id === 'bank'" class="@container absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col gap-[5%] overflow-hidden rounded-2xl bg-surface p-[6%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+      <div class="relative flex h-[34%] flex-col justify-end overflow-hidden rounded-[16%] bg-primary-container px-[9%] pb-[7%]">
+        <MShape shape="Cookie12Sided" class="absolute -end-[18%] -top-[35%] aspect-square w-[70%] text-primary/25 transition-transform duration-1000 group-hover:rotate-45" />
+        <span class="relative h-[14%] w-[40%] rounded-full bg-on-primary-container/30" />
+        <span class="relative mt-[6%] text-[17cqw] font-semibold leading-none tracking-[-0.04em] text-on-primary-container">$19k</span>
+      </div>
+      <div class="relative h-[26%]">
+        <span class="absolute inset-x-[10%] top-0 h-full rounded-[10%] bg-secondary-container" />
+        <span class="absolute inset-x-0 top-[14%] flex h-full flex-col justify-between rounded-[10%] bg-tertiary-container p-[6%] transition-transform duration-500 group-hover:-translate-y-[6%]">
+          <span class="h-[14%] w-[30%] rounded-full bg-on-tertiary-container/40" />
+          <span class="h-[12%] w-[55%] rounded-full bg-on-tertiary-container/25" />
+        </span>
+      </div>
+      <span v-for="n in 2" :key="n" class="mt-[2%] flex h-[9%] items-center gap-[6%]">
+        <span class="aspect-square h-full rounded-full" :class="n === 1 ? 'bg-success-container' : 'bg-tertiary-container'" />
+        <span class="h-[30%] flex-1 rounded-full bg-on-surface/20" />
+        <span class="h-[30%] w-[20%] rounded-full" :class="n === 1 ? 'bg-success/60' : 'bg-on-surface/30'" />
+      </span>
+    </div>
     <!-- A tiny desktop: two windows and a taskbar -->
     <template v-else>
     <div class="absolute top-[18%] start-[12%] h-[46%] w-[42%] rounded-lg bg-surface shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-1">
