@@ -163,6 +163,33 @@ export const examples: ExampleApp[] = [
     component: () => import('./delivery/DeliveryExample.vue'),
   },
   {
+    id: 'bank',
+    title: 'Bank',
+    description:
+      'Kestrel, a personal banking app: the total balance as a hero number, accounts and a savings goal, a wallet of cards you swipe and flip (freeze, limits, contactless), three months of activity to search, filter and swipe (split or hide), budgets per category that warn and go hatched past the limit, and money sent in three steps.',
+    icon: 'account_balance',
+    uses: ['MHeroStat', 'MCardWallet', 'MTransactionList', 'MBudgetBar', 'MMeterGroup', 'MHistogram', 'MStatCard', 'MSparkline', 'MNavigationSuite', 'MBottomSheet', 'MDialog', 'MResult', 'useConfetti'],
+    component: () => import('./bank/BankExample.vue'),
+  },
+  {
+    id: 'smarthome',
+    title: 'Smart home',
+    description:
+      'Hearth, a smart-home app: every light, plug, lock and blind as a tile you tap or slide, scenes that set the whole house at once, a thermostat dial per room that the room slowly follows, a porch camera with someone at the door, the weather outside and a live energy meter that jumps when you switch things on.',
+    icon: 'home_iot_device',
+    uses: ['MDeviceTile', 'MThermostatDial', 'MWeatherStrip', 'MHeroStat', 'MButtonGroup', 'MStatCard', 'MSparkline', 'MMeterGroup', 'MNavigationSuite', 'MDialog', 'MChip', 'useToast'],
+    component: () => import('./smarthome/SmartHomeExample.vue'),
+  },
+  {
+    id: 'booking',
+    title: 'Booking',
+    description:
+      'Notch, a barbershop\'s booking app: services with extras, a barber or whoever is free first, a time from each barber\'s real diary (booked times struck through, loaded like an API), a summary beside the steps, then your visits with a countdown, reschedule, cancel with Undo, ratings and book again.',
+    icon: 'content_cut',
+    uses: ['MSlotPicker', 'MStepper', 'MCountdown', 'MRating', 'MShape', 'MChip', 'MTextField', 'MConfirmDialog', 'MDialog', 'MResult', 'MNavigationSuite', 'useConfetti'],
+    component: () => import('./booking/BookingExample.vue'),
+  },
+  {
     id: 'recipes',
     title: 'Recipes',
     description:
