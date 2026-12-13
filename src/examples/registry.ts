@@ -181,6 +181,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./smarthome/SmartHomeExample.vue'),
   },
   {
+    id: 'booking',
+    title: 'Booking',
+    description:
+      'Notch, a barbershop\'s booking app: services with extras, a barber or whoever is free first, a time from each barber\'s real diary (booked times struck through, loaded like an API), a summary beside the steps, then your visits with a countdown, reschedule, cancel with Undo, ratings and book again.',
+    icon: 'content_cut',
+    uses: ['MSlotPicker', 'MStepper', 'MCountdown', 'MRating', 'MShape', 'MChip', 'MTextField', 'MConfirmDialog', 'MDialog', 'MResult', 'MNavigationSuite', 'useConfetti'],
+    component: () => import('./booking/BookingExample.vue'),
+  },
+  {
     id: 'recipes',
     title: 'Recipes',
     description:
