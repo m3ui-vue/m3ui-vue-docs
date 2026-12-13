@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { MCard } from '@m3ui-vue/m3ui-vue'
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 import ComponentDemo from '@/components/ComponentDemo.vue'
+import EditorVariantPicker from '@/components/demos/EditorVariantPicker.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -46,7 +47,11 @@ const terminalProps: PropDef[] = [
   { name: 'readonly', type: 'boolean', default: 'false', description: 'Disable input' },
   { name: 'title', type: 'string', default: "'Terminal'", description: 'Title bar text' },
   { name: 'minHeight', type: 'string', default: "'300px'", description: 'Minimum height' },
+  { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined terminal; 'expressive' a tonal tile with extra-large corners, an icon badge and the terminal drawn on the same tonal surface; 'expressive-contained' draws it on a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
 ]
+
+// The Expressive demo
+const xTerminalLines = ['$ pnpm add @m3ui-vue/m3ui-vue', 'Packages: +1', 'Done in 1.4s', '$ pnpm dev', '  VITE ready in 312 ms', '  Local: http://localhost:5173/']
 
 const terminalEvents: EventDef[] = [
   { name: 'input', payload: 'string', description: 'Emitted for every raw keystroke/data chunk xterm receives (not readonly)' },
@@ -146,6 +151,16 @@ function runTerminalCommand(input: string) {
           @line="runTerminalCommand"
         />
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: a tonal tile with an icon badge, the terminal painted on the same tonal surface (it follows palette and dark mode). variant=&quot;expressive-contained&quot; puts it on a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default."
+      :code="`<MTerminal :lines=&quot;lines&quot; readonly title=&quot;dev server&quot; variant=&quot;expressive&quot; min-height=&quot;180px&quot; />`"
+    >
+      <EditorVariantPicker v-slot="{ variant }">
+        <MTerminal :lines="xTerminalLines" readonly title="dev server" :variant="variant" min-height="180px" />
+      </EditorVariantPicker>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>
