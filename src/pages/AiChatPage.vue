@@ -12,6 +12,17 @@ const components = [
   { name: 'MSuggestionChips', description: 'A row of prompt suggestions that scrolls sideways or wraps.' },
   { name: 'MThinking', description: 'The model\'s reasoning collapsed to one line: "Thinking…" while it runs, "Thought for 12s" after.' },
   { name: 'MToolCallCard', description: 'A tool call with its status, duration, arguments and result as JSON trees.' },
+  { name: 'MModelSelector', description: 'A model picker grouped by provider, with search, capability chips, context size and speed / cost hints.' },
+  { name: 'MTokenMeter', description: 'How full the context window is, by system, history, attachments and output, as a bar or a compact ring.' },
+  { name: 'MSourceCitation', description: 'An inline [1] marker that previews its source (site, title, snippet) on hover or tap.' },
+  { name: 'MCitedText', description: 'Text whose [n] markers become citations, also while it streams.' },
+  { name: 'MSourceList', description: 'The sources under an answer, as rows or a sideways row of cards.' },
+  { name: 'MApprovalRequest', description: 'An agent asking to run a tool: risk level, editable JSON arguments, approve, deny or always allow.' },
+  { name: 'MTaskExecution', description: 'An agent\'s plan as a live checklist with substeps, elapsed times, logs and a progress header.' },
+  { name: 'MAgentGraph', description: 'A multi-agent run on MFlow: live node status, animated messages in flight, details on click.', entry: '/flow' },
+  { name: 'MResponseCompare', description: 'Responses side by side to pick the better one, with a word diff and ratings.' },
+  { name: 'MConversationTree', description: 'A map of a branching conversation; click a dot to jump to that branch.' },
+  { name: 'MBranchNavigator', description: 'The ‹ 2/3 › switch between a message\'s edited or regenerated versions.' },
 ]
 </script>
 
@@ -24,13 +35,14 @@ const components = [
         They don't talk to any model: you stream the reply from your backend and append each chunk to a message's
         <code>content</code>; the components take care of the cursor, the auto-scroll, the stop button and the rest.
         Everything is in the main entry except <code>MAiMarkdownMessage</code>, which lives in
-        <code>@m3ui-vue/m3ui-vue/markdown</code> so markdown-it stays optional.
+        <code>@m3ui-vue/m3ui-vue/markdown</code> so markdown-it stays optional, and <code>MAgentGraph</code>, which
+        is drawn on MFlow and lives in <code>@m3ui-vue/m3ui-vue/flow</code>.
       </p>
     </PageHeader>
 
     <ComponentDemo
       title="A whole assistant"
-      description="Pick a suggestion or type a message. Replies stream in, with the Reasoning model's thinking first and, for the weather, a tool call. Try the stop button mid-reply, scroll up while it streams, type / or @ in the composer, switch the model, and drop or paste an image."
+      description="Pick a suggestion or type a message. Replies stream in, with Lumen Reasoning's thinking first; the weather calls a tool and cites its sources, and cleaning up branches asks for your approval first. Regenerate a reply and step between its versions, watch the context ring fill (Pocket Nano's 8K fills fast), try the stop button mid-reply, type / or @, switch the model, and drop or paste an image."
       flush
       :code="`<MChatThread ref=&quot;thread&quot; :busy=&quot;streaming&quot; class=&quot;flex-1&quot; content-class=&quot;mx-auto flex max-w-3xl flex-col gap-6 p-4&quot;>
   <template v-for=&quot;m in messages&quot; :key=&quot;m.id&quot;>
@@ -45,7 +57,14 @@ const components = [
       @regenerate=&quot;regenerate(m)&quot;
     >
       <MThinking v-if=&quot;m.thinking&quot; :status=&quot;m.thinking.status&quot; :content=&quot;m.thinking.content&quot; />
+      <MApprovalRequest v-if=&quot;m.approval&quot; v-model:status=&quot;m.approval.status&quot; v-bind=&quot;m.approval&quot; @approve=&quot;(args) => resume(m, args)&quot; @deny=&quot;cancel(m)&quot; />
       <MToolCallCard v-for=&quot;t in m.tools&quot; :name=&quot;t.name&quot; :status=&quot;t.status&quot; :args=&quot;t.args&quot; :result=&quot;t.result&quot; />
+      <template #footer>
+        <MSourceList v-if=&quot;m.sources&quot; :sources=&quot;m.sources&quot; variant=&quot;cards&quot; />
+      </template>
+      <template #actions>
+        <MBranchNavigator v-if=&quot;m.versions&quot; :nodes=&quot;versionNodes(m)&quot; :node-id=&quot;m.version&quot; :active=&quot;m.version&quot; @update:active=&quot;(id) => showVersion(m, id)&quot; />
+      </template>
     </MAiMarkdownMessage>
   </template>
 </MChatThread>
@@ -54,8 +73,6 @@ const components = [
 <MPromptInput
   v-model=&quot;text&quot;
   v-model:attachments=&quot;attachments&quot;
-  v-model:model=&quot;model&quot;
-  :models=&quot;models&quot;
   :commands=&quot;commands&quot;
   :streaming=&quot;streaming&quot;
   :max-length=&quot;2000&quot;
@@ -63,9 +80,19 @@ const components = [
   accept=&quot;image/*,.pdf,.txt,.md&quot;
   @send=&quot;send&quot;
   @stop=&quot;stop&quot;
-/>`"
+>
+  <template #model=&quot;{ disabled }&quot;>
+    <MModelSelector v-model=&quot;model&quot; :models=&quot;models&quot; :disabled=&quot;disabled&quot; />
+  </template>
+  <template #actions>
+    <MTokenMeter :limit=&quot;contextLimit&quot; :segments=&quot;tokens&quot; variant=&quot;ring&quot; label=&quot;Context window&quot; />
+  </template>
+</MPromptInput>`"
       :script="`import { nextTick, ref } from 'vue'
-import { MAiMessage, MChatThread, MPromptInput, MSuggestionChips, MThinking, MToolCallCard } from '@m3ui-vue/m3ui-vue'
+import {
+  MAiMessage, MApprovalRequest, MBranchNavigator, MChatThread, MModelSelector, MPromptInput,
+  MSourceList, MSuggestionChips, MThinking, MTokenMeter, MToolCallCard,
+} from '@m3ui-vue/m3ui-vue'
 import { MAiMarkdownMessage } from '@m3ui-vue/m3ui-vue/markdown'
 
 const messages = ref([])

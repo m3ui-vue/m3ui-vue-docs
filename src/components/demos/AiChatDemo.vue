@@ -1,18 +1,26 @@
 <script setup lang="ts">
-// The AI chat kit's full demo: a thread with streamed markdown replies, reasoning and tool call cards, suggestion
-// chips and the composer (models, attachments, slash commands, stop). Replies are canned and "streamed" with timers.
+// The AI chat kit's full demo: a thread with streamed markdown replies, reasoning and tool call cards, an approval
+// request, sources, regenerated versions, suggestion chips and the composer (model selector, context meter,
+// attachments, slash commands, stop). Replies are canned and "streamed" with timers.
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import {
   MAiMessage,
+  MApprovalRequest,
+  MBranchNavigator,
   MChatThread,
   MIconButton,
+  MModelSelector,
   MPromptInput,
+  MSourceList,
   MSuggestionChips,
   MThinking,
+  MTokenMeter,
   MToolCallCard,
+  type AiModel,
+  type AiSource,
+  type ConversationNode,
   type PromptAttachment,
   type PromptCommand,
-  type PromptModel,
 } from '@m3ui-vue/m3ui-vue'
 import { MAiMarkdownMessage } from '@m3ui-vue/m3ui-vue/markdown'
 
@@ -22,27 +30,46 @@ interface ToolRun {
   args: unknown
   result?: unknown
 }
-interface Message {
-  id: number
-  role: 'user' | 'assistant'
+interface Approval {
+  tool: string
+  description: string
+  args: unknown
+  status: 'pending' | 'approved' | 'denied' | 'always'
+}
+// What a reply shows; kept per version so regenerating doesn't lose the earlier answers
+interface Reply {
   content: string
-  streaming?: boolean
   thinking?: { status: 'running' | 'done'; content: string }
   tools?: ToolRun[]
-  attachments?: PromptAttachment[]
+  approval?: Approval
+  sources?: AiSource[]
   feedback?: 'up' | 'down' | null
+}
+interface Message extends Reply {
+  id: number
+  role: 'user' | 'assistant'
+  streaming?: boolean
+  attachments?: PromptAttachment[]
   prompt?: string
+  /** Earlier and current versions (after a regenerate), and which one shows */
+  versions?: (Reply & { id: string })[]
+  version?: string
 }
 interface Script {
   thinking: string
   tool?: { name: string; args: unknown; result: unknown }
+  approval?: { tool: string; description: string; args: unknown; result: unknown; denied: string }
+  sources?: AiSource[]
   answer: string
 }
 
-const models: PromptModel[] = [
-  { value: 'flash', label: 'Flash', description: 'Fast answers for everyday questions', icon: 'bolt' },
-  { value: 'pro', label: 'Pro', description: 'Deeper answers, a bit slower', icon: 'auto_awesome' },
-  { value: 'reason', label: 'Reasoning', description: 'Thinks step by step first', icon: 'psychology' },
+const models: AiModel[] = [
+  { value: 'flash', label: 'Lumen Flash', provider: 'Lumen', providerIcon: 'auto_awesome', description: 'Fast answers for everyday questions', capabilities: ['vision', 'tools'], context: 128_000, speed: 3, cost: 1 },
+  { value: 'pro', label: 'Lumen Pro', provider: 'Lumen', providerIcon: 'auto_awesome', description: 'Deeper answers, a bit slower', capabilities: ['vision', 'tools', 'web'], context: 1_000_000, speed: 2, cost: 2 },
+  { value: 'reason', label: 'Lumen Reasoning', provider: 'Lumen', providerIcon: 'auto_awesome', description: 'Thinks step by step first', capabilities: ['reasoning', 'tools'], context: 200_000, speed: 1, cost: 3, badge: 'New' },
+  { value: 'fjord', label: 'Fjord Large', provider: 'Fjord', description: 'Open weights, strong at code', capabilities: ['code', 'tools'], context: 256_000, speed: 2, cost: 2 },
+  { value: 'fjord-coder', label: 'Fjord Coder', provider: 'Fjord', description: 'Small and quick for completions', capabilities: ['code'], context: 64_000, speed: 3, cost: 1 },
+  { value: 'nano', label: 'Pocket Nano', provider: 'On device', providerIcon: 'smartphone', description: 'Runs in your browser; a tiny context fills up fast', context: 8_000, speed: 3, cost: 1 },
 ]
 const commands: PromptCommand[] = [
   { trigger: '/', value: 'summarize', description: 'Summarize a text or a page', icon: 'summarize' },
@@ -54,6 +81,7 @@ const commands: PromptCommand[] = [
 ]
 const suggestions = [
   { label: 'Write a Vue counter', value: '/code A Vue 3 counter component with a reset button', icon: 'code' },
+  { label: 'Clean up old branches', value: 'Delete the merged branches older than 30 days', icon: 'delete_sweep' },
   { label: 'Weather in Lisbon', value: '/weather What should I wear in Lisbon this weekend?', icon: 'partly_cloudy_day' },
   { label: 'Compare frameworks', value: 'Compare Vue, React and Svelte in a table', icon: 'table_chart' },
   { label: 'Explain M3 color roles', value: 'Explain Material 3 color roles briefly', icon: 'palette' },
@@ -99,6 +127,11 @@ A few notes:
         Sunday: { high: 18, low: 13, sky: 'showers', rain: '70%' },
       },
     },
+    sources: [
+      { title: 'Lisbon 7-day forecast', url: 'https://www.ipma.pt/en/otempo/prev.localidade.hora/', site: 'IPMA', snippet: 'Saturday sunny with a moderate north wind; showers likely from Sunday morning.' },
+      { title: 'What to pack for Lisbon in spring', url: 'https://www.visitlisboa.com/en', site: 'Visit Lisboa', snippet: 'Layers and comfortable, grippy shoes: the hills and calçada get slippery in the rain.' },
+      { title: 'Lisbon climate by month', url: 'https://en.wikipedia.org/wiki/Lisbon#Climate', site: 'Wikipedia', snippet: 'Mild winters and warm summers; spring days average 18–22 °C.' },
+    ],
     answer: `Lisbon looks mild this weekend:
 
 | Day | High | Low | Sky |
@@ -107,6 +140,21 @@ A few notes:
 | Sunday | 18 °C | 13 °C | Showers likely |
 
 **What to wear:** a T-shirt with a light jacket for Saturday (the north wind makes evenings cool), and a rain jacket plus closed shoes for Sunday. Lisbon's hills and cobblestones get slippery when wet.`,
+  },
+  branches: {
+    thinking:
+      'Deleting branches can\'t be undone from here, so I must ask before running the tool. List the merged branches older than 30 days and show them in the arguments so the user can drop any they want to keep.',
+    approval: {
+      tool: 'delete_branches',
+      description: 'Deletes 3 merged branches from origin. They can only be restored from a local clone.',
+      args: { repo: 'm3ui-vue/m3ui-vue', branches: ['old-ui', 'spike-carousel', 'fix-1234'], mergedOnly: true, olderThanDays: 30 },
+      result: { deleted: 3, remote: 'origin' },
+      denied: 'Okay, I left every branch where it was. Say the word if you want to delete only some of them.',
+    },
+    answer: `Done: the merged branches older than 30 days are gone from \`origin\`.
+
+- Your local clones still have them until you run \`git fetch --prune\`.
+- \`main\` and every open pull request's branch were never on the list.`,
   },
   table: {
     thinking:
@@ -136,6 +184,7 @@ The rule of thumb: put content in the role's *on* color, and the pair stays read
 
 function pick(prompt: string): Script {
   const p = prompt.toLowerCase()
+  if (p.includes('branch')) return scripts.branches!
   if (p.includes('/weather') || p.includes('weather') || p.includes('wear')) return scripts.weather!
   if (p.includes('/code') || (p.includes('vue') && p.includes('component')) || p.includes('counter')) return scripts.code!
   if (p.includes('compare') || p.includes('table')) return scripts.table!
@@ -155,9 +204,11 @@ const later = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms))
 function stop() {
   timers.forEach(clearTimeout)
   timers = []
+  waiting.clear()
   const last = messages.value.at(-1)
   if (last?.role === 'assistant') {
     last.streaming = false
+    if (last.approval?.status === 'pending') last.approval.status = 'denied'
     if (last.thinking?.status === 'running') last.thinking.status = 'done'
     last.tools?.forEach((t) => { if (t.status === 'running') { t.status = 'error'; t.result = 'Cancelled' } })
   }
@@ -187,18 +238,44 @@ function streamThinking(msg: Message, full: string, done: () => void) {
   step()
 }
 
+// Approvals waiting for the user, by message id
+const waiting = new Map<number, (approved: boolean, args?: unknown) => void>()
+
 function reply(msg: Message, prompt: string) {
   const s = pick(prompt)
   streaming.value = true
   msg.streaming = true
   msg.content = ''
   msg.tools = undefined
+  msg.approval = undefined
+  msg.sources = undefined
   msg.feedback = null
-  const answer = () => streamText(msg, s.answer, () => {
+  const finish = () => {
     msg.streaming = false
     streaming.value = false
+    saveVersion(msg)
+  }
+  const answer = (text = s.answer) => streamText(msg, text, () => {
+    if (s.sources && text === s.answer) msg.sources = s.sources
+    finish()
   })
   const tool = () => {
+    if (s.approval) {
+      const a = s.approval
+      msg.approval = { tool: a.tool, description: a.description, args: a.args, status: 'pending' }
+      waiting.set(msg.id, (approved, args) => {
+        waiting.delete(msg.id)
+        if (!approved) return answer(a.denied)
+        const run: ToolRun = { name: a.tool, status: 'running', args }
+        msg.tools = [run]
+        later(1600, () => {
+          msg.tools![0]!.status = 'done'
+          msg.tools![0]!.result = a.result
+          answer()
+        })
+      })
+      return
+    }
     if (!s.tool) return answer()
     const run: ToolRun = { name: s.tool.name, status: 'running', args: s.tool.args }
     msg.tools = [run]
@@ -232,10 +309,53 @@ function send(value: string, files: PromptAttachment[]) {
   reply(live, value)
 }
 
+// ── Versions: regenerating keeps the earlier replies, and MBranchNavigator switches between them ──
+const snapshot = (m: Message): Reply => ({ content: m.content, thinking: m.thinking, tools: m.tools, approval: m.approval, sources: m.sources, feedback: m.feedback })
+function saveVersion(m: Message) {
+  const v = m.versions?.find((x) => x.id === m.version)
+  if (v) Object.assign(v, snapshot(m))
+}
 function regenerate(m: Message) {
   if (streaming.value) return
+  if (!m.versions) {
+    m.versions = [{ id: `${m.id}-1`, ...snapshot(m) }]
+    m.version = `${m.id}-1`
+  }
+  saveVersion(m)
+  const id = `${m.id}-${m.versions.length + 1}`
+  m.versions.push({ id, content: '' })
+  m.version = id
   reply(m, m.prompt ?? '')
 }
+// Each message's versions as a tiny conversation tree: siblings under the message
+const versionNodes = (m: Message): ConversationNode[] => [
+  { id: `q${m.id}`, parentId: null },
+  ...(m.versions ?? []).map((v) => ({ id: v.id, parentId: `q${m.id}` })),
+]
+function showVersion(m: Message, id: string | undefined) {
+  const v = m.versions?.find((x) => x.id === id)
+  if (!v || streaming.value) return
+  saveVersion(m)
+  m.version = v.id
+  Object.assign(m, { content: v.content, thinking: v.thinking, tools: v.tools, approval: v.approval, sources: v.sources, feedback: v.feedback })
+}
+
+function decide(m: Message, approved: boolean, args?: unknown) {
+  waiting.get(m.id)?.(approved, args)
+}
+
+// ── The context meter: a rough estimate (about 4 characters a token) ──
+const contextLimit = computed(() => models.find((x) => x.value === model.value)?.context ?? 128_000)
+const tokens = computed(() => {
+  const history = messages.value.reduce((n, m) => n + Math.ceil(m.content.length / 4) + (m.thinking ? Math.ceil(m.thinking.content.length / 4) : 0), 0)
+  const files = messages.value.reduce((n, m) => n + (m.attachments?.length ?? 0), 0) + attachments.value.length
+  return [
+    { key: 'system', tokens: 1_200 },
+    { key: 'history', tokens: history + Math.ceil(text.value.length / 4) },
+    { key: 'attachments', tokens: files * 1_500 },
+    { key: 'output', tokens: Math.min(4_096, Math.round(contextLimit.value * 0.1)) },
+  ]
+})
 
 function useSuggestion(value: string) {
   send(value, [])
@@ -292,10 +412,35 @@ function clear() {
           avatar-icon="auto_awesome"
           @regenerate="regenerate(m)"
         >
-          <div v-if="m.thinking || m.tools?.length" class="mb-3 flex flex-col gap-2">
+          <div v-if="m.thinking || m.tools?.length || m.approval" class="mb-3 flex flex-col gap-2">
             <MThinking v-if="m.thinking" :status="m.thinking.status" :content="m.thinking.content" />
+            <MApprovalRequest
+              v-if="m.approval"
+              v-model:status="m.approval.status"
+              :tool="m.approval.tool"
+              :description="m.approval.description"
+              :args="m.approval.args"
+              risk="high"
+              editable
+              :allow-always="false"
+              @approve="(args) => decide(m, true, args)"
+              @deny="decide(m, false)"
+            />
             <MToolCallCard v-for="(t, i) in m.tools" :key="i" :name="t.name" :status="t.status" :args="t.args" :result="t.result" />
           </div>
+          <template #footer>
+            <MSourceList v-if="m.sources" :sources="m.sources" variant="cards" class="mt-3" />
+          </template>
+          <template #actions>
+            <MBranchNavigator
+              v-if="m.versions"
+              :nodes="versionNodes(m)"
+              :node-id="m.version!"
+              :active="m.version"
+              :disabled="streaming"
+              @update:active="showVersion(m, $event)"
+            />
+          </template>
         </MAiMarkdownMessage>
       </template>
     </MChatThread>
@@ -310,8 +455,6 @@ function clear() {
       <MPromptInput
         v-model="text"
         v-model:attachments="attachments"
-        v-model:model="model"
-        :models="models"
         :commands="commands"
         :streaming="streaming"
         :max-length="2000"
@@ -321,7 +464,14 @@ function clear() {
         placeholder="Ask Lumen, or type / for commands"
         @send="send"
         @stop="stop"
-      />
+      >
+        <template #model="{ disabled }">
+          <MModelSelector v-model="model" :models="models" :disabled="disabled" />
+        </template>
+        <template #actions>
+          <MTokenMeter :limit="contextLimit" :segments="tokens" variant="ring" label="Context window" />
+        </template>
+      </MPromptInput>
       <p class="mt-2 text-center text-body-small text-on-surface-variant">Replies are canned and streamed with timers; nothing leaves your browser.</p>
     </div>
   </div>
