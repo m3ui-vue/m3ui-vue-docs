@@ -2,7 +2,8 @@
 // Bambo, the easter egg (see useBambo.ts). He bounces in from his corner and types a line like he does in the terminal.
 // While he's out he has a life of his own: every few seconds a random beat (a look to one side, a glance at the
 // pointer, a wink, a yawn, a whistle), and when nothing happens for a while he dozes off (as a Bun, with floating z's).
-// His body is an MShape that spring-morphs with his mood: Heart happy, SoftBurst surprised, Boom scared, Bun asleep.
+// He's an MMascot (the library's character, grown out of him): his body is an MShape that spring-morphs with his
+// mood (Heart happy, SoftBurst surprised, Boom scared, Ghostish sad, Bun asleep), his mouth moves while he types.
 // He reacts to what's done on the page (theme, palette, direction, language, navigating, scrolling, copying,
 // searching, selecting, clicking, leaving the tab, resizing) and to people trying the component demos (bambo/demoWatch).
 // He can be dragged to any corner and stays there (also across visits); while the page scrolls he ducks out of the way,
@@ -17,8 +18,7 @@
 // MShape's own; everything else is timers and short CSS animations, nothing runs per frame while he idles.
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { MIconButton, MShape, fireConfetti, motionSprings, palettes, shouldReduceMotion, useSpring, type ShapeName, type SpringSpec } from '@m3ui-vue/m3ui-vue'
-import BamboFace, { type Eyes, type Mouth } from '@/components/bambo/BamboFace.vue'
+import { MIconButton, MMascot, MShape, fireConfetti, motionSprings, palettes, shouldReduceMotion, useSpring, type MascotEyes as Eyes, type MascotMood, type MascotMouth as Mouth, type ShapeName, type SpringSpec } from '@m3ui-vue/m3ui-vue'
 import { bamboAwake, bamboFoundBy, bamboFromLocalhost, bamboWakes, wakeBambo, type BamboFoundBy } from '@/composables/useBambo'
 import { spotlightOpen } from '@/composables/useSpotlightSearch'
 import { activeLocaleId } from '@/composables/useSiteLocale'
@@ -98,8 +98,10 @@ function say(line: string) {
 
 // ---- His face, body shape and color ----
 
-type Mood = 'calm' | 'happy' | 'excited' | 'surprised' | 'scared' | 'dizzy' | 'curious' | 'love'
+type Mood = 'calm' | 'happy' | 'excited' | 'surprised' | 'scared' | 'dizzy' | 'curious' | 'love' | 'sad' | 'music'
 const moodShape: Record<Mood, ShapeName> = {
+  sad: 'Ghostish',
+  music: 'Cookie12Sided',
   calm: 'Cookie9Sided',
   happy: 'Heart',
   love: 'Heart',
@@ -114,6 +116,12 @@ const face = reactive({ eyes: 'open' as Eyes, mouth: 'smile' as Mouth, x: 0, y: 
 const shape = ref<ShapeName>('Cookie9Sided')
 const tone = ref<Tone>('primary')
 const asleep = ref(false)
+// His body is an MMascot: his face is set here (eyes, mouth, look, blush, shape, tone), the mood only brings its
+// extras (hearts, sparkles, headphones and notes, a sweat drop, a tremble, a tilt, the z's, the dance) and never its
+// entrance hop: he hops himself
+const mood = ref<Mood>('calm')
+const mascot = ref<InstanceType<typeof MMascot>>()
+const mascotMood = computed<MascotMood>(() => (asleep.value ? 'sleeping' : dancing.value ? 'dance' : mood.value === 'calm' ? 'idle' : mood.value))
 
 /** Sets the face (where he looks, -1…1; his mood's shape), then back to the resting face after `ms` */
 let faceTimer: ReturnType<typeof setTimeout> | undefined
@@ -122,13 +130,18 @@ function express(eyes: Eyes, mouth: Mouth, look: [number, number] = [0, 0], ms =
   if (!dancing.value) {
     shape.value = moodShape[mood]
     tone.value = color
+    moodNow(mood)
   }
   clearTimeout(faceTimer)
   if (ms > 0) faceTimer = setTimeout(rest, ms)
 }
+function moodNow(m: Mood) {
+  mood.value = m
+}
 function rest() {
   if (asleep.value || dancing.value) return
   if (ducked.value) return peekFace()
+  moodNow('calm')
   Object.assign(face, { eyes: 'open', mouth: 'smile', x: 0, y: 0, blush: false })
   shape.value = 'Cookie9Sided'
   tone.value = 'primary'
@@ -383,6 +396,7 @@ const duckSpring = useSpring(
   duckSpec,
 )
 function peekFace() {
+  moodNow('calm')
   Object.assign(face, { eyes: 'open', mouth: 'flat', x: 0, y: isTop.value ? 1 : -1, blush: false })
   shape.value = 'Cookie9Sided'
   tone.value = 'primary'
@@ -525,13 +539,13 @@ def(['slider-min'], { line: 'd_min', eyes: 'closed', mouth: 'flat', chance: 0.7 
 def(['slider'], { line: 'd_slider', eyes: 'side', mouth: 'smile', chance: 0.25 })
 def(['carousel-swipe', 'carousel-move', 'swipe', 'page'], { line: 'd_swipe', eyes: 'side', mouth: 'grin', mood: 'excited', chance: 0.7 })
 def(['form-done', 'done', 'complete', 'date-pick', 'color-pick', 'drag-drop', 'loading-done', 'loading-full', 'upload-done', 'copy-install'], { line: 'd_done', eyes: 'happy', mouth: 'grin', mood: 'happy', hop: true, chance: 0.9 })
-def(['form-error', 'error'], { line: 'd_error', eyes: 'wide', mouth: 'o', mood: 'scared', chance: 0.8 })
+def(['form-error', 'error'], { line: 'd_error', eyes: 'sad', mouth: 'frown', mood: 'sad', chance: 0.8 })
 def(['button-press', 'press', 'fab', 'split-action', 'toolbar-action'], { line: 'd_press', eyes: 'wide', mouth: 'smile', mood: 'surprised', chance: 0.3 })
 def(['loading', 'progress'], { line: 'd_loading', eyes: 'side', mouth: 'o', mood: 'dizzy', chance: 0.7 })
 def(['palette', 'palette-change', 'seed-change', 'theme', 'theme-cycle', 'color'], { line: 'd_palette', eyes: 'happy', mouth: 'grin', mood: 'excited', hop: true, chance: 0.8 })
 def(['shape', 'shape-morph', 'morph'], { line: 'd_shape', eyes: 'wide', mouth: 'grin', hop: true, chance: 0.85 })
 def(['toast', 'snackbar', 'notification'], { line: 'd_toast', eyes: 'wide', mouth: 'o', mood: 'surprised', chance: 0.6 })
-def(['play', 'media', 'music'], { line: 'd_play', eyes: 'happy', mouth: 'tongue', mood: 'excited', chance: 0.6 })
+def(['play', 'media', 'music'], { line: 'd_play', eyes: 'closed', mouth: 'smile', mood: 'music', chance: 0.6 })
 def(['rating', 'star'], { line: 'd_rating', eyes: 'star', mouth: 'grin', mood: 'love', chance: 0.7 })
 def(['text-typed', 'typing'], { line: 'd_type', eyes: 'side', mouth: 'smile', mood: 'curious', chance: 0.4 })
 const genericReaction: Reaction = { line: 'd_generic', eyes: 'open', mouth: 'smile', chance: 0.5 }
@@ -634,6 +648,7 @@ function showTrophies() {
 // ---- Secrets inside the secret: party, dance, sneeze ----
 
 const dancing = ref(false)
+watch([mascotMood, mascot], ([m]) => mascot.value?.express(m === 'idle' ? null : m, { duration: 0, action: 'none' }), { flush: 'post' })
 let danceTimer: ReturnType<typeof setInterval> | undefined
 let danceEnd: ReturnType<typeof setTimeout> | undefined
 function dance(party: boolean) {
@@ -675,6 +690,7 @@ function sneeze() {
   if (rouse()) return
   stopDance()
   clearTimeout(faceTimer)
+  moodNow('calm')
   Object.assign(face, { eyes: 'closed', mouth: 'o', x: 0, y: -0.4, blush: false })
   shape.value = 'Puffy'
   setTimeout(() => {
@@ -769,6 +785,7 @@ function startDrag() {
   stopDance()
   lastActivity = lastTalk = Date.now()
   clearTimeout(faceTimer)
+  moodNow('calm')
   Object.assign(face, { eyes: 'wide', mouth: 'o', x: 0, y: 0, blush: false })
   shape.value = 'SoftBurst'
   if (Date.now() - (lastSaid.drag ?? 0) > 8000) {
@@ -853,6 +870,7 @@ watch(bamboAwake, async (awake) => {
   pokes = 0
   panel.value = 'say'
   asleep.value = false
+  moodNow('calm')
   shape.value = 'Cookie9Sided'
   tone.value = 'primary'
   Object.assign(face, { eyes: 'wide', mouth: 'o', x: 0, y: 0, blush: false })
@@ -1035,14 +1053,11 @@ const showBubble = computed(() => !asleep.value && !ducked.value)
           <div ref="clipper" class="relative shrink-0">
             <div ref="ducker">
               <div ref="hopper" class="relative">
-                <span v-if="asleep" class="bambo-zzz pointer-events-none absolute -top-6 end-0 text-title-large font-medium text-primary" aria-hidden="true">
-                  <span>z</span><span>z</span><span>Z</span>
-                </span>
                 <button
                   ref="body"
                   type="button"
                   class="bambo-body relative block size-24 shrink-0 cursor-grab touch-none select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  :class="{ 'bambo-asleep': asleep, 'bambo-lifted': dragging, 'bambo-dance': dancing && !reducedMotion }"
+                  :class="{ 'bambo-lifted': dragging }"
                   :aria-label="label(asleep ? 'ui_aria_asleep' : 'ui_aria_awake')"
                   @click="onBodyClick"
                   @pointerdown="onBodyPointerDown"
@@ -1054,8 +1069,19 @@ const showBubble = computed(() => !asleep.value && !ducked.value)
                   @pointerenter="onHover(true)"
                   @pointerleave="onHover(false)"
                 >
-                  <MShape :shape="shape" :fill="`var(--color-${tone})`" :speed="1.4" :animate="!reducedMotion" class="bambo-shape absolute inset-0 size-full drop-shadow-md" />
-                  <BamboFace v-bind="face" :ink="`var(--color-on-${tone})`" />
+                  <MMascot
+                    ref="mascot"
+                    class="bambo-mascot absolute inset-0 drop-shadow-md"
+                    :size="96"
+                    :shape="shape"
+                    :color="tone"
+                    :eyes="face.eyes"
+                    :mouth="face.mouth"
+                    :blush="face.blush"
+                    :look="[face.x, face.y]"
+                    :follow-pointer="false"
+                    :talking="panel === 'say' && text.length < said.length"
+                  />
                 </button>
               </div>
             </div>
@@ -1075,15 +1101,14 @@ const showBubble = computed(() => !asleep.value && !ducked.value)
   50% { opacity: 0; }
 }
 
-/* His body takes his mood's color smoothly; pressed he squishes, dragged he's lifted */
-.bambo-shape :deep(path) { transition: fill 350ms cubic-bezier(0.2, 0, 0, 1); }
+/* Pressed he squishes, dragged he's lifted */
 .bambo-body {
   transition: scale 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
   -webkit-tap-highlight-color: transparent;
 }
 .bambo-body:active:not(.bambo-lifted) { scale: 0.92; transition-duration: 120ms; }
 .bambo-lifted { scale: 1.14; cursor: grabbing; }
-.bambo-lifted .bambo-shape { filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.25)); }
+.bambo-lifted .bambo-mascot { filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.25)); }
 .bambo-mover { transition: rotate 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 
 /* A little hop when something happens */
@@ -1095,31 +1120,6 @@ const showBubble = computed(() => !asleep.value && !ducked.value)
   100% { transform: none; }
 }
 
-/* Dancing (typed "dance", the Konami code): rotate/translate, apart from the hop's transform and the lift's scale */
-.bambo-dance { animation: bambo-dance 380ms cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
-@keyframes bambo-dance {
-  from { rotate: -12deg; translate: -4px 0; }
-  to { rotate: 12deg; translate: 4px -10px; }
-}
-
-/* Asleep: breathing slowly, the z's floating up one after another */
-.bambo-asleep { animation: bambo-breathe 3s ease-in-out infinite; }
-@keyframes bambo-breathe {
-  50% { transform: scale(1.03, 0.97) translateY(2px); }
-}
-.bambo-zzz > span {
-  position: absolute;
-  inset-inline-end: 0;
-  opacity: 0;
-  animation: bambo-z 2.4s ease-out infinite;
-}
-.bambo-zzz > span:nth-child(2) { animation-delay: 0.8s; font-size: 0.85em; }
-.bambo-zzz > span:nth-child(3) { animation-delay: 1.6s; font-size: 1.15em; }
-@keyframes bambo-z {
-  0% { transform: translate(0, 10px) scale(0.6); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translate(calc(18px * var(--m3-dir, 1)), -34px) scale(1.1); opacity: 0; }
-}
 
 /* The achievement rows pop in one after another */
 .bambo-trophy { animation: bambo-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
@@ -1152,9 +1152,7 @@ const showBubble = computed(() => !asleep.value && !ducked.value)
   .bambo-enter-active .bambo-bubble,
   .bambo-bubble-enter-active,
   .bambo-trophy,
-  .bambo-hop,
-  .bambo-asleep { animation-duration: 0.01s; animation-iteration-count: 1; }
+  .bambo-hop { animation-duration: 0.01s; animation-iteration-count: 1; }
   .bambo-body, .bambo-mover { transition: none; }
-  .bambo-zzz > span { animation: none; opacity: 1; position: static; }
 }
 </style>

@@ -18,6 +18,17 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.2.1',
+    date: '2026-12-15',
+    changes: {
+      added: [
+        'MMascot: sixteen moods (new: excited, love, sad, cry, angry, scared, dizzy, curious, playful, music, dance), each with its own entrance and extras',
+        'MMascot: eyes, mouth and blush apart from the mood; express() and play() reactions from a template ref',
+        'MMascot: talking, lively, dancing, sleepAfter and interactive, with poke, doze and wake events',
+      ],
+    },
+  },
+  {
     version: '2.2.0',
     date: '2026-12-15',
     changes: {
