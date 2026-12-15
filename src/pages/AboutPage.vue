@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // About: a poster hero (the h1 + intro <p> pair stays first and plain: scripts/routes.mjs reads it for the meta
-// description), the numbers, the principles, what comes from Material and what goes beyond it, Tailwind, the story
-// and the license. Built from the same pieces as the home (HomeSectionHead, useInView) and the page headers (bold
-// tone blocks, MShape marks, 40-48px corners).
+// description), the numbers, the principles, what comes from Material and what goes beyond it, Tailwind, the story,
+// the license and FadelLabs (who makes it). Built from the same pieces as the home (HomeSectionHead, useInView) and
+// the page headers (bold tone blocks, MShape marks, 40-48px corners).
 import { computed, defineAsyncComponent, onUnmounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { MAnimatedNumber, MButton, MChip, MIcon, MShape, vReveal } from '@m3ui-vue/m3ui-vue'
@@ -167,9 +167,10 @@ const customCode = `<!-- No library component here: only Tailwind classes from t
 const history = [
   { date: '2021', title: 'Material Design 3 comes out', description: 'I wanted it in my Vue projects, but couldn\'t find an implementation that matched what I was looking for.', icon: 'auto_awesome', shape: 'Sunny' as ShapeName, tone: 'primary' },
   { date: '2021 – 2026', title: 'Components scattered across apps', description: 'I kept building components locally for each app, and sometimes used Quasar because it was more mature.', icon: 'folder_copy', shape: 'Clover4Leaf' as ShapeName, tone: 'secondary' },
-  { date: 'June 2026', title: 'One library instead of many copies', description: 'v0.1.0: the idea was to stop recreating the same components in every project and keep them in one place.', icon: 'rocket_launch', shape: 'Cookie6Sided' as ShapeName, tone: 'tertiary' },
+  { date: 'June 2026', title: 'One library instead of many copies', description: 'v0.1.0, born together with FadelLabs: the idea was to stop recreating the same components in every project and keep them in one place, to build its SaaS products on.', icon: 'rocket_launch', shape: 'Cookie6Sided' as ShapeName, tone: 'tertiary' },
   { date: '2026', title: 'Growing from real apps', description: 'Floating windows, map layer controls, editors and layout components came over from apps I had already built.', icon: 'construction', shape: 'Gem' as ShapeName, tone: 'secondary' },
-  { date: 'October 2026', title: '1.0: all of M3 core', description: 'Every Material Design 3 core component in the library, reviewed against the official Compose source.', icon: 'verified', shape: 'Cookie9Sided' as ShapeName, tone: 'primary' },
+  { date: 'October 2026', title: '1.0: all of M3 core', description: 'Every Material Design 3 core component in the library, reviewed against the official Compose source.', icon: 'verified', shape: 'Cookie9Sided' as ShapeName, tone: 'secondary' },
+  { date: 'December 2026', title: '2.0: M3 Expressive', description: 'Everything new Google added in Material 3 Expressive: tonal fields, morphing buttons, the vibrant time picker, button groups that overflow into a menu, the determinate loading indicator, tooltip carets and more, ported from the Compose source.', icon: 'auto_awesome_motion', shape: 'SoftBurst' as ShapeName, tone: 'primary' },
 ]
 
 // ── Community ──
@@ -476,8 +477,8 @@ const community = [
             library's code, which installing it from npm already does.
           </p>
           <p class="text-body-medium opacity-80">
-            It's a personal project, not a business, and it doesn't try to compete with other UI libraries. I made it
-            public in case it's useful to others. Bug reports and ideas are welcome on
+            It was born to build FadelLabs' products and it's public in case it's useful to others too; it doesn't try
+            to compete with other UI libraries. Bug reports and ideas are welcome on
             <a href="https://github.com/m3ui-vue/m3ui-vue" target="_blank" rel="noopener" class="underline">GitHub</a>.
           </p>
         </div>
@@ -517,6 +518,28 @@ const community = [
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ══ FADELLABS ═════════════════════════════════════════════ -->
+    <section
+      v-reveal
+      class="relative isolate flex flex-col gap-5 overflow-hidden rounded-[40px] bg-surface-container-high px-6 py-8 text-on-surface @3xl:flex-row @3xl:items-center @3xl:gap-8 @3xl:px-10"
+      aria-labelledby="about-fadellabs"
+    >
+      <MShape shape="Clover8Leaf" class="pointer-events-none absolute -end-12 -top-14 -z-10 h-56 w-56 text-primary opacity-10" aria-hidden="true" />
+      <span class="relative flex size-20 shrink-0 items-center justify-center" aria-hidden="true">
+        <MShape shape="Cookie12Sided" class="absolute inset-0 size-full text-primary" />
+        <MIcon name="science" :size="36" class="relative text-on-primary" />
+      </span>
+      <div class="min-w-0">
+        <p class="text-label-large font-medium uppercase tracking-[0.12em] text-primary">Powered by</p>
+        <h2 id="about-fadellabs" class="text-[clamp(2rem,5cqw,2.75rem)] font-bold leading-none tracking-[-0.04em]">FadelLabs</h2>
+        <p class="mt-2 max-w-2xl text-body-large text-on-surface-variant">
+          FadelLabs is the company where I build SaaS products, and M3UI Vue was born alongside it: I started the
+          library to build FadelLabs' apps, and they still run on it every day. That's where it comes from, and it
+          changes nothing about how it works: it stays open source, MIT and free for everyone.
+        </p>
       </div>
     </section>
 
