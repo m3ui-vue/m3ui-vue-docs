@@ -18,6 +18,31 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.2.0',
+    date: '2026-12-15',
+    changes: {
+      added: [
+        'Commerce section: MPrice, MQuantityStepper, MProductCard, MCartItem and MOrderSummary',
+        'useFullscreen: fullscreen for an element; overlays follow it inside',
+        'MFloorPlan: drag to pan, Space + drag, double-click zoom, Alt off the grid, animated zoom, a compact zoom pill with fullscreen, #zoom-controls; useFloorPlanContext',
+        'MFloorPlanInspector: a header with icon actions, sizes in the plan\'s measure, side and overlay placements',
+        'MTopAppBar contentWidth, colors and data-scrolled; MNavigationSuite contentShape="panel" and a #top-bar slot',
+        'MNumberField localized, MWindow sizes in any CSS length, MTabs badgeMax and an app-wide MBadge max',
+      ],
+      changed: [
+        'MFloorPlan: a drag on the floor pans (Shift + drag selects); minScale is the starting scale, not a floor',
+        'MMenu follows its trigger on scroll instead of closing',
+        'Tooltips open on focus only from keyboard navigation',
+        'MTabs labels wrap to two lines',
+        'MTopAppBar beside its list pads the list instead of being sticky; your bg-* classes win over its color',
+      ],
+      fixed: [
+        'MRating readonly keeps its colors',
+        'A filled or tonal field without a label centers its value',
+      ],
+    },
+  },
+  {
     version: '2.1.1',
     date: '2026-12-13',
     changes: {

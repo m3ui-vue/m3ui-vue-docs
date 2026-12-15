@@ -13,7 +13,7 @@ const badgeProps: PropDef[] = [
   { name: 'text', type: 'string', description: "Short text for a large badge, such as \"New\" or \"!\" (Compose's Badge(content)); takes the place of count" },
   { name: 'dot', type: 'boolean', default: 'false', description: 'Show a small dot instead of a number' },
   { name: 'color', type: "'primary' | 'error' | 'secondary' | 'tertiary'", default: "'error'", description: 'Badge color' },
-  { name: 'max', type: 'number', default: '99', description: 'Max value before showing "N+"' },
+  { name: 'max', type: 'number', default: '99', description: 'Max value before showing "N+". Can be set for the whole app with createM3UI({ defaults: { MBadge: { max } } }) (Setup › Global defaults), which tab badges follow too' },
   { name: 'position', type: "'top-end' | 'top-start' | 'bottom-end' | 'bottom-start' | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-end'", description: 'Corner where the badge is placed. start/end follow the reading direction (top-end is the top right, or the top left right to left); left/right are always that corner' },
   { name: 'overlap', type: "'inside' | 'outside' | 'edge'", default: "'edge'", description: 'How much the badge overlaps the content' },
 ]

@@ -45,6 +45,7 @@ const numberFieldProps: PropDef[] = [
   { name: 'stepper', type: 'boolean', default: 'true', description: 'Show +/- buttons' },
   { name: 'fieldBg', type: 'string', description: 'Overrides the auto-detected background color used to cut the floating label out of the outlined border' },
   { name: 'debounce', type: 'number', default: '0', description: 'Delay (ms) before firing the @debounced event' },
+  { name: 'localized', type: 'boolean', default: 'false', description: "Shows and takes the number with the app language's decimal separator (6,4 in Spanish, as the rest of the library formats numbers), instead of the browser's number input, which follows the browser's language. Typing accepts both , and .; phones show the decimal keypad. Can be set for the whole app (Setup › Global defaults)" },
 ]
 
 const numberFieldEvents: EventDef[] = [

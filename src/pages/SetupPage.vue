@@ -157,6 +157,9 @@ const defaultsRows = [
   { key: 'MMenu, MContextMenu', props: 'variant' },
   { key: 'MTable, MDataTable, MVirtualTable, MTreeTable, MCalendar, MScheduler', props: 'variant' },
   { key: 'MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', props: 'variant' },
+  { key: 'MPrice (so every price of MProductCard, MCartItem, MOrderSummary)', props: 'currency, currencyDisplay, trimZeros' },
+  { key: 'MBadge (tab badges too)', props: 'max' },
+  { key: 'MNumberField', props: 'localized' },
 ]
 
 // The options main.ts shows, as a quick index above it
