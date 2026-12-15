@@ -21,15 +21,15 @@ export function wakeBambo(by: BamboFoundBy) {
 
 let clicks = 0
 let reset: ReturnType<typeof setTimeout> | undefined
-/** On the logo: nine clicks in a row, less than a second and a half apart */
-export function logoClicked() {
+/** On the logo: nine clicks in a row, less than a second and a half apart. True when this click woke him */
+export function logoClicked(): boolean {
   clicks++
   clearTimeout(reset)
   reset = setTimeout(() => (clicks = 0), 1500)
-  if (clicks >= 9) {
-    clicks = 0
-    wakeBambo('logo')
-  }
+  if (clicks < 9) return false
+  clicks = 0
+  wakeBambo('logo')
+  return true
 }
 
 /** Whether this visit came from a page on localhost (a dev server: maybe an app create-m3ui made) */

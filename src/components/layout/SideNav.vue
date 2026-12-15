@@ -85,6 +85,17 @@ function onLogo() {
   logoClicked()
   if (route.path !== '/') router.push('/')
 }
+// In the modal drawer going home closes it (any route change does), which cut the nine clicks short: there it goes
+// home once the clicks stop, and if they wake Bambo the drawer closes so he can be seen
+let drawerHome: ReturnType<typeof setTimeout> | undefined
+function onDrawerLogo() {
+  clearTimeout(drawerHome)
+  if (logoClicked()) return emit('update:modalOpen', false)
+  drawerHome = setTimeout(() => {
+    if (route.path !== '/') router.push('/')
+    else emit('update:modalOpen', false)
+  }, 450)
+}
 </script>
 
 <template>
@@ -163,7 +174,7 @@ function onLogo() {
               aria-label="M3UI Vue home"
               class="relative flex size-12 shrink-0 cursor-pointer select-none items-center justify-center text-primary focus-visible:outline-none"
               v-focus-ring
-              @click="onLogo"
+              @click="onDrawerLogo"
               @pointerenter="logoHover = true"
               @pointerleave="logoHover = false"
             >
