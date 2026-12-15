@@ -262,6 +262,7 @@ const options: PropDef[] = [
         <li><code>useFieldBg</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FieldBg</code></li>
         <li><code>useDebounce</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Debounce</code></li>
         <li><code>useAutoGrow</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3AutoGrow</code></li>
+        <li><code>useFullscreen</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Fullscreen</code></li>
         <li><code>usePageProgress</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3PageProgress</code></li>
         <li><code>useSpring</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Spring</code></li>
         <li><code>useScrollReveal</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ScrollReveal</code></li>
@@ -279,6 +280,7 @@ const options: PropDef[] = [
         <li><code>useFlowNode</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FlowNode</code></li>
         <li><code>useGantt</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Gantt</code></li>
         <li><code>useFloorPlan</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FloorPlan</code></li>
+        <li><code>useFloorPlanContext</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FloorPlanContext</code></li>
         <li><code>useDrawing</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Drawing</code></li>
         <li><code>useResourceTimeline</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ResourceTimeline</code></li>
         </ul>

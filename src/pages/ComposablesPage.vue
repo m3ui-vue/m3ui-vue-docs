@@ -30,6 +30,7 @@ const groups = [
       { name: 'haptics', description: 'The haptic feedback components ask for, played through navigator.vibrate or your own native handler.' },
       { name: 'useDebounce', description: 'Debounce a function, cancelled automatically when the component unmounts.' },
       { name: 'useAutoGrow', description: 'Grow your own textarea with its text, between a minimum and a maximum of rows.' },
+      { name: 'useFullscreen', description: 'Put the page in fullscreen and follow the user leaving it, with a fallback for iPhone.' },
       { name: 'useSpring', description: 'Animate numbers on a real spring, with Material 3\'s motion specs, like the components do.' },
       { name: 'useScrollReveal', description: 'Reveal elements in refs as they scroll into view (the engine behind v-reveal).' },
       { name: 'useScrollSpy', description: 'Track which section of a page is in view and scroll to one (the engine behind MScrollSpy).' },

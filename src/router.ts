@@ -207,6 +207,11 @@ const router = createRouter({
       meta: { title: 'Gantt · Material 3 Vue components' },
     },
     {
+      path: '/components/commerce',
+      component: () => import('./pages/CommercePage.vue'),
+      meta: { title: 'Commerce · Material 3 Vue components' },
+    },
+    {
       path: '/components/floorplan',
       component: () => import('./pages/FloorPlanPage.vue'),
       meta: { title: 'Floor plan · Material 3 Vue components' },

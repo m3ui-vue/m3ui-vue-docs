@@ -46,6 +46,7 @@ const SECTIONS = {
   math: 'MathPage.vue',
   education: 'EducationPage.vue',
   floorplan: 'FloorPlanPage.vue',
+  commerce: 'CommercePage.vue',
   games: 'GamesPage.vue',
   ai: 'AiChatPage.vue',
   devtools: 'DevToolsPage.vue',

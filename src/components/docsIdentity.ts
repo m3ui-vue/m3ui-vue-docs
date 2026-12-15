@@ -33,6 +33,7 @@ export const sectionIdentity: Record<string, SectionIdentity> = {
   draw: { tone: 'secondary', shape: 'Bun', alt: 'Heart' },
   math: { tone: 'tertiary', shape: 'Diamond', alt: 'PuffyDiamond' },
   floorplan: { tone: 'primary', shape: 'Cookie6Sided', alt: 'Cookie12Sided' },
+  commerce: { tone: 'tertiary', shape: 'Cookie9Sided', alt: 'Clover4Leaf' },
   games: { tone: 'secondary', shape: 'Boom', alt: 'SoftBoom' },
   ai: { tone: 'tertiary', shape: 'Sunny', alt: 'Cookie12Sided' },
   devtools: { tone: 'primary', shape: 'Slanted', alt: 'Cookie4Sided' },
