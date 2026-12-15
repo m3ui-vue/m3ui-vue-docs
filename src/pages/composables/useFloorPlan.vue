@@ -22,6 +22,9 @@ const api: PropDef[] = [
   { name: 'removeSelected() / removeTables(ids) / duplicate()', type: 'function', description: 'Delete and Ctrl+D' },
   { name: 'merge(ids?, label?) / split(idOrTable)', type: 'function', description: 'Join tables (canMerge may refuse) and split them' },
   { name: 'undo() / redo() / canUndo / canRedo', type: 'function / ComputedRef', description: 'History' },
+  { name: 'align(edge, ids?) / distribute(axis, ids?)', type: 'function', description: 'Line tables up, space three or more evenly' },
+  { name: 'zoom / zoomable / canZoomIn / canZoomOut / canFit', type: 'ComputedRef', description: "The zoom level (1: the whole plan) and what the zoom buttons can do" },
+  { name: 'zoomIn() / zoomOut() / fitView()', type: 'function', description: 'What the zoom buttons do, on a spring: for zoom controls of your own' },
 ]
 </script>
 
@@ -33,6 +36,12 @@ const api: PropDef[] = [
         The enclosing MFloorPlan's state and actions, from a component in its <code>#overlay</code> slot. Outside it, the
         plan's template ref has the same as <code>plan.context</code> (that's how MFloorPlanToolbar and MFloorPlanInspector
         work anywhere). Every change made through it is a step of the plan's undo history.
+      </p>
+      <p class="mb-8 text-body-large text-on-surface-variant">
+        For a control that may sit inside the plan or anywhere else, <code>useFloorPlanContext(plan?)</code> takes the
+        plan's template ref (or its context, a getter, nothing) and gives a computed context: the plan given, else the
+        enclosing one, else <code>null</code>. MFloorPlanToolbar, MFloorPlanInspector and MFloorPlanLegend use it for
+        their <code>plan</code> prop.
       </p>
     </PageHeader>
 

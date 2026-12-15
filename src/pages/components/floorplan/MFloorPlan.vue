@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MAvatar, MButton, MContextMenu, MIcon, MIconButton, MMenuItem, MSegmentedButton, MSwitch, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
+import { MAvatar, MButton, MContextMenu, MIcon, MIconButton, MMenuItem, MSegmentedButton, MSwitch, MTextField, useFullscreen, useToast } from '@m3ui-vue/m3ui-vue'
 import { MFloorPlan, MFloorPlanLegend, MFloorPlanToolbar, type FloorArea, type FloorDecor, type FloorMerge, type FloorStatus, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -136,6 +136,7 @@ const bigWalls = ref<FloorWall[]>([{ id: 'w', points: [[60, 60], [800, 60], [800
 const bigDecor = ref<FloorDecor[]>([{ id: 'd', kind: 'door', x: 280, y: 700 }, { id: 'v', kind: 'window', x: 60, y: 300, rotation: 90, width: 120 }])
 const bigTool = ref<'select' | 'wall' | 'area' | 'polygon'>('select')
 const bigZoom = ref(1)
+const { isFullscreen: bigFull } = useFullscreen()
 // A faint blueprint to trace over (any image URL works)
 const blueprint = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><g fill="none" stroke="#3b6ea5" stroke-width="2"><path d="M60 60H800V360H500V700H60Z"/><path d="M840 60H1180V460H840Z" stroke-dasharray="10 6"/><path d="M60 300h-30M60 420h-30" /></g><g fill="#3b6ea5" font-family="sans-serif" font-size="22"><text x="120" y="120">DINING 7.4 × 6.4 m</text><text x="880" y="110">TERRACE</text></g></svg>')}`
 const showBlueprint = ref(true)
@@ -162,6 +163,20 @@ const selection = ref<(string | number)[]>([])
 const grid = ref(true)
 
 // ── A plan of cells: snapping and picking, to play with ──────────────────────────────────────────────────
+// The floor as a canvas
+const canvasDrag = ref<'select' | 'pan'>('pan')
+const canvasFitSelect = ref(false)
+const canvasEditing = ref(true)
+const canvasSelection = ref<(string | number)[]>([])
+const canvasTables = ref<FloorTable[]>([
+  { id: 1, label: '1', x: 150, y: 150, shape: 'round', seats: 4 },
+  { id: 2, label: '2', x: 330, y: 150, shape: 'square', seats: 4 },
+  { id: 3, label: '3', x: 510, y: 150, shape: 'square', seats: 4 },
+  { id: 4, label: '4', x: 150, y: 390, shape: 'rect', seats: 6 },
+  { id: 5, label: '5', x: 390, y: 390, shape: 'rect', seats: 6 },
+  { id: 6, label: '6', x: 750, y: 270, shape: 'round', seats: 8 },
+  { id: 7, label: '7', x: 870, y: 480, shape: 'square', seats: 2 },
+])
 const cellPlan = ref<InstanceType<typeof MFloorPlan>>()
 const cellSize = ref(60)
 const cellSnap = ref<'point' | 'cell'>('cell')
@@ -255,23 +270,26 @@ const props: PropDef[] = [
   { name: 'viewHeight', type: "number | string | 'auto'", default: '—', description: "The box's height when your CSS doesn't give one: px, a CSS length, or 'auto' (the plan's height at its final scale). With fit 'contain' / 'none' and no height anywhere it's 'auto'" },
   { name: 'align', type: "'center' | 'start'", default: "'center'", description: 'Where the plan sits when the box has room around it' },
   { name: 'mergeLabelPlacement', type: "'border' | 'outside' | 'inside'", default: "'border'", description: "Where a merge's label goes: on its outline's top edge, above it (below when there's no room above), or inside its top corner. Drawn over the tables, kept in sight while any of the merge is; only the pill takes a pointer" },
-  { name: 'minScale', type: 'number', default: '—', description: "The smallest scale the plan is drawn at, in px per plan unit (0.6 suits a phone). When fitting it to the component's width would draw it smaller, it is drawn at this scale and pans instead: a drag on empty floor (outside editing, or with a finger) or on a table in service, the wheel, a middle-button drag; with a finger a sideways drag pans and an upright one scrolls the page. The component is then as tall as the plan at this scale (a height of yours wins, and the plan pans up and down too). Arrows, Home / End and focusTable bring a table out of view into it. Works with zoomable (zoom 1 is then minScale). Default: the plan always fits the width" },
-  { name: 'zoomable / maxZoom / zoomControls', type: 'boolean / number / boolean', default: 'false / 4 / true', description: 'Zoom and pan: Ctrl + wheel or a pinch zooms, the wheel, two fingers, a middle-button drag or (outside editing, or with a finger and the select tool) a drag on empty floor pans; + / − / whole plan buttons. v-model:zoom holds the level. Zoomed in, dragging near the view\'s edge scrolls it' },
+  { name: 'minScale', type: 'number', default: '—', description: "The smallest scale the plan is drawn at, in px per plan unit (0.6 suits a phone). When fitting it to the component's width would draw it smaller, it is drawn at this scale and pans instead: a drag on empty floor (outside editing, or with a finger) or on a table in service, the wheel, a middle-button drag; with a finger a sideways drag pans and an upright one scrolls the page. The component is then as tall as the plan at this scale (a height of yours wins, and the plan pans up and down too). Arrows, Home / End and focusTable bring a table out of view into it. It's where the plan starts, not a floor: with zoomable, zoom 1 is minScale and the user can still zoom out below 1 to the whole plan (buttons, wheel, pinch), and the whole-plan button goes there. Default: the plan always fits the width" },
+  { name: 'zoomable / maxZoom / zoomControls', type: 'boolean / number / boolean', default: 'false / 4 / true', description: 'Zoom and pan: Ctrl + wheel or a pinch zooms, the wheel, two fingers, a middle-button drag or (outside editing, or with a finger and the select tool) a drag on empty floor pans; + / − / whole plan buttons in a compact pill (tooltips to the left, above the measure labels), which move the view on a spring (the wheel and a pinch follow the hand at once). v-model:zoom holds the level. Zoomed in, dragging near the view\'s edge scrolls it' },
   { name: 'backgroundImage / backgroundBox / backgroundOpacity', type: 'string / { x, y, width, height } / number', default: '— / the whole plan / 0.5', description: 'An image under everything (a scanned floor plan to trace over), in plan units' },
   { name: 'transferable / canTransfer', type: 'boolean / (from, to) => boolean | string', default: 'false / —', description: "In service, a table carried onto another emits transfer (a mouse drags; a finger holds it down first); canTransfer refuses with false or a reason (transfer-refused)" },
   { name: 'overlap', type: "'allow' | 'warn' | 'prevent'", default: "'warn'", description: 'Tables on top of each other while editing: outlined, also refused (a move or resize that would cause it is undone), or ignored' },
   { name: 'seatNumbers', type: 'boolean', default: 'false', description: 'Numbers the chairs (from the top-left, clockwise); in service a click on one emits seat-click' },
-  { name: 'measure', type: '{ unit, per, decimals? }', default: '—', description: "Real lengths: per plan units make one unit. While editing, the picked wall's or zone's sides, the wall being drawn and the picked table's or decor's size are labeled; the inspector's sizes are in the unit" },
+  { name: 'measure', type: '{ unit, per, decimals?, step? }', default: '—', description: "Real lengths: per plan units make one unit. While editing, the picked wall's or zone's sides, the wall being drawn and the picked table's or decor's size are labeled; MFloorPlanInspector's sizes are in the unit, step its fields' step (default: the smallest the decimals show). Cells work too: { unit: 'cells', per: 60, decimals: 1, step: 0.5 }" },
   { name: 'decorKinds', type: 'Record<string, FloorDecorKind>', default: '—', description: "Decor kinds of yours ({ label, icon, width, height, shape: 'box' | 'round' | 'bar' | 'door' | 'window' | 'text', color }), or the built-in ones restyled. door draws an opening with its leaf and swing, window a framed pane; both cut the wall under them" },
   { name: 'v-model:areas', type: 'FloorArea[]', default: '[]', description: 'Zones behind the tables (hall, terrace, VIP): { id, label?, x, y, width, height, color? }. Editing: drag to move, any corner to resize' },
   { name: 'v-model:walls', type: 'FloorWall[]', default: '[]', description: 'Walls through their points ({ id, points, thickness? }). Editing: drag a wall or, once picked, a corner; double-click adds a corner, Delete removes the picked one. Corners land on the plan\'s edges and corners nearby, and walls stop at the edges' },
   { name: 'v-model:decor', type: 'FloorDecor[]', default: '[]', description: 'Doors, windows, plants, columns, restroom, kitchen, register, stairs, text, and kinds of yours; editing drags, resizes (by the corner, along the item\'s own axes when turned, the opposite corner staying put) and turns them (handle)' },
-  { name: 'v-model:tool', type: "'select' | 'wall' | 'area' | 'polygon'", default: "'select'", description: 'Editing: select moves things (a drag on empty floor selects tables; Delete removes a picked zone, wall or decor); wall draws one corner per click (double-click or Enter ends, Escape cancels, undo takes back the last corner), joining other walls\' corners nearby; a finger places a corner where it lifts, the next side following it, and a tap on the last corner ends the wall; area drags out a zone; polygon draws a zone of any shape (click its first corner, double-click or Enter to close it)' },
+  { name: 'v-model:tool', type: "'select' | 'wall' | 'area' | 'polygon'", default: "'select'", description: 'Editing: select moves things (a drag on empty floor pans and Shift + drag selects tables, see floorDrag; Delete removes a picked zone, wall or decor); wall draws one corner per click (double-click or Enter ends, Escape cancels, undo takes back the last corner), joining other walls\' corners nearby; a finger places a corner where it lifts, the next side following it, and a tap on the last corner ends the wall; area drags out a zone; polygon draws a zone of any shape (click its first corner, double-click or Enter to close it)' },
   { name: 'statuses', type: 'Record<string, FloorStatus>', default: 'free, occupied, bill, reserved', description: 'Your statuses: a color (an M3 role like primary or tertiary, or any CSS color), an icon, a name' },
   { name: 'editable', type: 'boolean', default: 'false', description: 'Drag tables (several when selected; by touch, hold one down to add it), turn them by the handle, nudge with the arrows (Shift: 5 steps); Delete, Ctrl+D duplicates, Ctrl+C / Ctrl+V copy and paste at the pointer, Ctrl+A selects all, R / Shift+R turn 15°, Escape lets go, Ctrl+Z / Ctrl+Shift+Z undo and redo. A drag on empty floor selects tables (Shift adds, Ctrl / ⌘ toggles)' },
   { name: 'width / height', type: 'number', default: '1000 / 600', description: "The plan's size in plan units; it scales to the component's width (not below minScale)" },
   { name: 'grid', type: 'number', default: '10', description: 'Snapping step in plan units (0: none)' },
-  { name: 'showGrid', type: 'boolean', default: 'true', description: 'Dots on the grid points while editing' },
+  { name: 'showGrid', type: "boolean | 'always'", default: 'true', description: "Dots on the grid points: while editing (true), also in service ('always': the room drawn on its tiles), or never" },
+  { name: 'floorDrag', type: "'pan' | 'select'", default: "'pan'", description: "What a drag on empty floor does while editing with the select tool. 'pan', as a canvas and as MFlow: a drag pans the view (zoomed in, or drawn at minScale; with the whole plan in view there's nothing to pan: see fitDragSelect), Shift + drag selects tables with a rectangle (adding; Ctrl / ⌘ toggles), a finger held still for a moment then dragged selects too (a dot shows when it's ready). 'select' (the default before 2.2.0): a mouse drag selects with a rectangle, a finger pans. A click or tap on the floor deselects; the cursor grabs where a drag would pan" },
+  { name: 'v-model:fullscreen', type: 'boolean', default: '—', description: "Bound, a fullscreen button joins the zoom pill (after a divider) and flips it. The plan doesn't go fullscreen itself, which would leave a toolbar or inspector beside it out: your app decides what grows, e.g. with useFullscreen(). Unbound, no button" },
+  { name: 'fitDragSelect', type: 'boolean', default: 'false', description: "With floorDrag 'pan' and the whole plan in view (nothing to pan), a plain mouse drag on the floor selects with a rectangle instead of doing nothing. Zoomed in, it pans again" },
   { name: 'subgrid', type: 'number', default: '1', description: 'Snapping steps per grid square for walls, zones and decor: 2 puts them on the points and halfway between them, drawn as smaller dots (tables keep to the grid; arrows on a picked zone, wall or decor move by this step)' },
   { name: 'tableSnap', type: "'point' | 'cell'", default: "'point'", description: "Where a table's middle snaps: a grid point, or with 'cell' the middle of a grid square, so tables sit in the squares between the points and step a square at a time while walls, zones and decor snap to the points (a plan of cells)" },
   { name: 'chairs', type: 'boolean', default: 'true', description: 'Draw chairs from seats' },
@@ -289,14 +307,14 @@ const events: EventDef[] = [
   { name: 'table-contextmenu', payload: 'FloorTable, MouseEvent', description: "A right click on a table, or (outside editing, without transferable) a finger held on it: open a menu of quick actions at the event's position. The browser's own menu stays closed while you listen" },
 ]
 const exposed: PropDef[] = [
-  { name: 'context', type: 'FloorPlanContext', description: "Everything useFloorPlan() returns: pass the plan's ref to MFloorPlanToolbar / MFloorPlanInspector outside it" },
+  { name: 'context', type: 'FloorPlanContext', description: "Everything useFloorPlan() returns, zoom included (zoom, zoomIn(), zoomOut(), fitView(), canZoomIn / canZoomOut / canFit): pass the plan's ref to MFloorPlanToolbar / MFloorPlanInspector outside it, or to useFloorPlanContext() for controls of your own" },
   { name: 'merge(ids?, label?) / split(idOrTable)', type: 'function', description: 'Merge tables (default: the selection, plus what they are merged with) / split a merge' },
   { name: 'addTable(t?) / addDecor(kind, d?) / update(kind, id, patch)', type: 'function', description: 'Add and change items, each an undo step' },
   { name: 'removeSelected() / removeTables(ids) / duplicate()', type: 'function', description: 'What Delete and Ctrl+D do' },
   { name: 'undo() / redo() / canUndo / canRedo', type: 'function / ComputedRef', description: "The history of the plan's own edits" },
-  { name: 'zoomTo(z, px?, py?) / centerOn(x, y, z?)', type: 'function', description: 'Zoom to a level keeping a point of the view in place; center the view on a plan point' },
+  { name: 'zoomTo(z, px?, py?, animate?) / centerOn(x, y, z?)', type: 'function', description: "Zoom to a level keeping a point of the view in place (at once, or on a spring with animate, as the + / − buttons do); center the view on a plan point (on a spring). The spring is the app's motion scheme's, and nothing is laid out again until it settles; with reduced motion they jump" },
   { name: 'toSVG() / toPNG(pixelRatio?)', type: 'function', description: 'The plan as a standalone SVG string (theme colors resolved; icons left out) or a PNG Blob' },
-  { name: 'focusTable(id, { zoom? }?)', type: 'function', description: 'Points a table out: zoomed in on it (with zoomable; to zoom, or at least 2×; with minScale, brought into view when it is out of it), a pulse around it, the focus. Resolves to the table, or null' },
+  { name: 'focusTable(id, { zoom? }?)', type: 'function', description: 'Points a table out: zoomed in on it (with zoomable; to zoom, or at least 2×; with minScale, brought into view when it is out of it), the view springs there; a pulse around it, the focus. Resolves to the table, or null' },
   { name: "align(edge, ids?) / distribute('x' | 'y', ids?)", type: 'function', description: "Line tables up (left, center, right, top, middle, bottom of their turned boxes) / space three or more evenly; default the selection; locked tables stay put. The toolbar's Arrange menu" },
   { name: 'copy() / paste(at?)', type: 'function', description: 'Copy the selected tables or the picked zone or decor / paste centered on a plan point (default: the pointer), picked; also Ctrl+C / Ctrl+V, across plans' },
   { name: 'selectAll() / rotateSelected(deg)', type: 'function', description: 'What Ctrl+A and R / Shift+R (±15°) do' },
@@ -310,6 +328,21 @@ const slots: SlotDef[] = [
   { name: 'merge-actions', description: "A merge's actions: { merge, tables, close }. Shown in a floating toolbar beside its label while it's hovered or focused, or after a tap (touch); Enter on the label moves the focus in, Escape gives it back. Hidden while a table is dragged" },
   { name: 'merge', description: "Anything of yours on a merge: { merge, tables }, in a box the size of its outline, drawn over the tables. Kept for compatibility: prefer merge-label / merge-actions" },
   { name: 'overlay', description: 'Anything over the plan, positioned with toPx (plan units to pixels): { scale, toPx }' },
+  { name: 'zoom-controls', description: 'Controls of your own in place of the zoom toolbar (bottom right, with zoomable): { zoom, canZoomIn, canZoomOut, canFit, zoomIn, zoomOut, fitView, fullscreen, toggleFullscreen }. The same actions are on the context, for a toolbar elsewhere' },
+]
+const gestures: PropDef[] = [
+  { name: 'Drag on the floor', type: 'mouse', description: "Pans the view (zoomed in, or drawn at minScale); with the whole plan in view, nothing (with fitDragSelect, a rectangle that selects tables). floorDrag='select' makes it always the rectangle" },
+  { name: 'Shift / Ctrl / ⌘ + drag', type: 'mouse', description: 'A rectangle that adds to the selection / toggles what it covers' },
+  { name: 'Space + drag', type: 'mouse', description: 'Pans from anywhere, over tables too' },
+  { name: 'Wheel / Ctrl + wheel / double-click', type: 'mouse', description: 'Pans / zooms about the pointer / zooms in on the floor (Shift: out), on a spring' },
+  { name: 'Click on a zone', type: 'mouse, finger', description: "Picks it; a zone that isn't picked is floor (a drag on it pans or selects), so zones covering the room leave it workable. Once picked it drags and resizes" },
+  { name: 'Drag / hold still then drag', type: 'finger', description: 'Pans (or scrolls the page when there is nothing to pan) / a rectangle that adds to the selection; holding a table adds it' },
+  { name: 'Two fingers', type: 'finger', description: 'Pinch to zoom and pan' },
+  { name: 'Alt while dragging or resizing', type: 'keys', description: 'Leaves the grid' },
+  { name: '+ / − / 0', type: 'keys', description: 'Zoom in / out / back to the whole plan (also in service)' },
+  { name: 'V / W / Z / P', type: 'keys', description: 'Select, wall, zone, zone of any shape tools (editing)' },
+  { name: 'Arrows / R / Delete / Escape', type: 'keys', description: 'Nudge (Shift: 5 steps) / turn 15° (Shift: back) / remove / let go' },
+  { name: 'Ctrl + A / C / V / D / Z / Shift+Z', type: 'keys', description: 'Select all, copy, paste at the pointer, duplicate, undo, redo' },
 ]
 const types: TypeDef[] = [
   { name: 'FloorTable', fields: [
@@ -589,6 +622,80 @@ const selection = ref<(string | number)[]>([])`"
     </ComponentDemo>
 
     <ComponentDemo
+      title="The Floor as a Canvas"
+      description="Zoom in with + (or the + key, or a double-click) and drag the floor to move around, as in a design tool or MFlow; with the whole plan in view there's nothing to pan, and fitDragSelect makes a drag select there instead. Space + drag pans over tables too; Shift + drag (or, with a finger, hold still a moment and then drag) selects tables with a rectangle, and a click on the floor deselects. The zoom buttons and the whole-plan button move the view on a spring. showGrid always keeps the grid when Editing is off, as a room drawn on its tiles."
+      flush
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+  <div class=&quot;flex flex-wrap items-center gap-x-6 gap-y-3&quot;>
+    <div class=&quot;flex items-center gap-2&quot;>
+      <span class=&quot;text-label-large text-on-surface-variant&quot;>floorDrag</span>
+      <MSegmentedButton v-model=&quot;canvasDrag&quot; :options=&quot;[{ value: 'select', label: 'select' }, { value: 'pan', label: 'pan' }]&quot; />
+    </div>
+    <MSwitch v-model=&quot;canvasFitSelect&quot; label=&quot;fitDragSelect&quot; :icon=&quot;false&quot; />
+    <MSwitch v-model=&quot;canvasEditing&quot; label=&quot;Editing&quot; :icon=&quot;false&quot; />
+    <span class=&quot;text-body-medium text-on-surface-variant&quot;>{{ canvasSelection.length }} selected</span>
+  </div>
+  <MFloorPlan
+    v-model:tables=&quot;canvasTables&quot;
+    v-model:selection=&quot;canvasSelection&quot;
+    :editable=&quot;canvasEditing&quot;
+    :floor-drag=&quot;canvasDrag&quot;
+    :fit-drag-select=&quot;canvasFitSelect&quot;
+    zoomable
+    :grid=&quot;60&quot;
+    :subgrid=&quot;2&quot;
+    show-grid=&quot;always&quot;
+    :rotatable=&quot;false&quot;
+    label=&quot;A room to move around&quot;
+    class=&quot;border border-outline-variant&quot;
+  />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MSegmentedButton, MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MFloorPlan, type FloorTable } from '@m3ui-vue/m3ui-vue'
+
+const canvasDrag = ref<'select' | 'pan'>('pan')
+const canvasFitSelect = ref(false)
+const canvasEditing = ref(true)
+const canvasSelection = ref<(string | number)[]>([])
+const canvasTables = ref<FloorTable[]>([
+  { id: 1, label: '1', x: 150, y: 150, shape: 'round', seats: 4 },
+  { id: 2, label: '2', x: 330, y: 150, shape: 'square', seats: 4 },
+  { id: 3, label: '3', x: 510, y: 150, shape: 'square', seats: 4 },
+  { id: 4, label: '4', x: 150, y: 390, shape: 'rect', seats: 6 },
+  { id: 5, label: '5', x: 390, y: 390, shape: 'rect', seats: 6 },
+  { id: 6, label: '6', x: 750, y: 270, shape: 'round', seats: 8 },
+  { id: 7, label: '7', x: 870, y: 480, shape: 'square', seats: 2 },
+])`"
+    >
+      <div class="flex flex-col gap-3 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-label-large text-on-surface-variant">floorDrag</span>
+            <MSegmentedButton v-model="canvasDrag" :options="[{ value: 'select', label: 'select' }, { value: 'pan', label: 'pan' }]" />
+          </div>
+          <MSwitch v-model="canvasFitSelect" label="fitDragSelect" :icon="false" />
+          <MSwitch v-model="canvasEditing" label="Editing" :icon="false" />
+          <span class="text-body-medium text-on-surface-variant">{{ canvasSelection.length }} selected</span>
+        </div>
+        <MFloorPlan
+          v-model:tables="canvasTables"
+          v-model:selection="canvasSelection"
+          :editable="canvasEditing"
+          :floor-drag="canvasDrag"
+          :fit-drag-select="canvasFitSelect"
+          zoomable
+          :grid="60"
+          :subgrid="2"
+          show-grid="always"
+          :rotatable="false"
+          label="A room to move around"
+          class="border border-outline-variant"
+        />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="A Plan of Cells"
       description="Play with how tables snap and how they're picked while editing. tableSnap cell puts a table's middle in the middle of a grid square (the wall still snaps to the points), so tables step a square at a time; point puts it on a point. subgrid 2 lets the wall (and zones and decor) also stop halfway between the points, drawn as smaller dots, while tables keep to the grid. resizeSnap makes a table's corner handle (pick one table with selectable none) step by grid squares, subgrid steps, or freely. selectable multiple keeps a click toggling tables in and out of the selection while editing, and a drag moves the table pressed on its own: tap a few, bring them together, then Merge."
       flush
@@ -752,9 +859,9 @@ const canTransfer = (_: FloorTable, to: FloorTable) => (to.status ? \`Table \${t
 
     <ComponentDemo
       title="Zoom, Shapes, Measures and Export"
-      description="A 12 × 8 m room in centimeters (measure: 100 units a meter), over a blueprint to trace. Ctrl + wheel or a pinch zooms, the wheel or two fingers pan, and so do the buttons. The dining room is a zone of any shape: draw one with the shape tool (click its corners, then its first corner), or double-click a zone's edge for a new corner; corners join walls' corners nearby. Pick a wall or a zone to see its sides measured, drag on empty floor to select tables, and resize a table by its corner. Tables 3 and 4 overlap, so they're outlined. Then download it as SVG or PNG."
+      description="A 12 × 8 m room in centimeters (measure: 100 units a meter), over a blueprint to trace. Ctrl + wheel or a pinch zooms, the wheel or two fingers pan, and so do the buttons. The dining room is a zone of any shape: draw one with the shape tool (click its corners, then its first corner), or double-click a zone's edge for a new corner; corners join walls' corners nearby. Pick a wall or a zone to see its sides measured, drag on empty floor to select tables, and resize a table by its corner. Tables 3 and 4 overlap, so they're outlined. Then download it as SVG or PNG, or take the whole block fullscreen with the button under the zoom (v-model:fullscreen with useFullscreen)."
       flush
-      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot;>
+      :code="`<div class=&quot;flex flex-col gap-3 p-4 sm:p-6&quot; :class=&quot;bigFull && 'fixed inset-0 z-100 bg-surface'&quot;>
   <div class=&quot;flex flex-wrap items-center gap-3&quot;>
     <MFloorPlanToolbar :plan=&quot;bigPlan&quot; :tables=&quot;[]&quot; />
     <MSwitch v-model=&quot;showBlueprint&quot; label=&quot;Blueprint&quot; :icon=&quot;false&quot; />
@@ -771,6 +878,8 @@ const canTransfer = (_: FloorTable, to: FloorTable) => (to.status ? \`Table \${t
     v-model:decor=&quot;bigDecor&quot;
     v-model:tool=&quot;bigTool&quot;
     v-model:zoom=&quot;bigZoom&quot;
+    v-model:fullscreen=&quot;bigFull&quot;
+    :fit=&quot;bigFull ? 'contain' : 'width'&quot;
     :width=&quot;1200&quot;
     :height=&quot;800&quot;
     :grid=&quot;20&quot;
@@ -781,10 +890,11 @@ const canTransfer = (_: FloorTable, to: FloorTable) => (to.status ? \`Table \${t
     :background-opacity=&quot;0.35&quot;
     label=&quot;A room in meters&quot;
     class=&quot;border border-outline-variant&quot;
+    :class=&quot;bigFull && 'min-h-0 flex-1'&quot;
   />
 </div>`"
       :script="`import { ref } from 'vue'
-import { MButton, MSwitch } from '@m3ui-vue/m3ui-vue'
+import { MButton, MSwitch, useFullscreen } from '@m3ui-vue/m3ui-vue'
 import { MFloorPlan, MFloorPlanToolbar, type FloorArea, type FloorDecor, type FloorTable, type FloorWall } from '@m3ui-vue/m3ui-vue'
 
 const bigPlan = ref<InstanceType<typeof MFloorPlan>>()
@@ -804,6 +914,8 @@ const bigWalls = ref<FloorWall[]>([{ id: 'w', points: [[60, 60], [800, 60], [800
 const bigDecor = ref<FloorDecor[]>([{ id: 'd', kind: 'door', x: 280, y: 700 }, { id: 'v', kind: 'window', x: 60, y: 300, rotation: 90, width: 120 }])
 const bigTool = ref<'select' | 'wall' | 'area' | 'polygon'>('select')
 const bigZoom = ref(1)
+// The plan's fullscreen button: the whole page goes fullscreen and this block covers it, its toolbar included
+const { isFullscreen: bigFull } = useFullscreen()
 // A faint blueprint to trace over (any image URL works)
 const blueprint = \`data:image/svg+xml;utf8,\${encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1200&quot; height=&quot;800&quot; viewBox=&quot;0 0 1200 800&quot;><g fill=&quot;none&quot; stroke=&quot;#3b6ea5&quot; stroke-width=&quot;2&quot;><path d=&quot;M60 60H800V360H500V700H60Z&quot;/><path d=&quot;M840 60H1180V460H840Z&quot; stroke-dasharray=&quot;10 6&quot;/><path d=&quot;M60 300h-30M60 420h-30&quot; /></g><g fill=&quot;#3b6ea5&quot; font-family=&quot;sans-serif&quot; font-size=&quot;22&quot;><text x=&quot;120&quot; y=&quot;120&quot;>DINING 7.4 × 6.4 m</text><text x=&quot;880&quot; y=&quot;110&quot;>TERRACE</text></g></svg>')}\`
 const showBlueprint = ref(true)
@@ -817,7 +929,7 @@ function download(name: string, blob: Blob) {
 const exportSvg = () => download('floor-plan.svg', new Blob([bigPlan.value!.toSVG()], { type: 'image/svg+xml' }))
 const exportPng = async () => download('floor-plan.png', await bigPlan.value!.toPNG(2))`"
     >
-      <div class="flex flex-col gap-3 p-4 sm:p-6">
+      <div class="flex flex-col gap-3 p-4 sm:p-6" :class="bigFull && 'fixed inset-0 z-100 bg-surface'">
         <div class="flex flex-wrap items-center gap-3">
           <MFloorPlanToolbar :plan="bigPlan" :tables="[]" />
           <MSwitch v-model="showBlueprint" label="Blueprint" :icon="false" />
@@ -834,6 +946,8 @@ const exportPng = async () => download('floor-plan.png', await bigPlan.value!.to
           v-model:decor="bigDecor"
           v-model:tool="bigTool"
           v-model:zoom="bigZoom"
+          v-model:fullscreen="bigFull"
+          :fit="bigFull ? 'contain' : 'width'"
           :width="1200"
           :height="800"
           :grid="20"
@@ -844,6 +958,7 @@ const exportPng = async () => download('floor-plan.png', await bigPlan.value!.to
           :background-opacity="0.35"
           label="A room in meters"
           class="border border-outline-variant"
+          :class="bigFull && 'min-h-0 flex-1'"
         />
       </div>
     </ComponentDemo>
@@ -1026,11 +1141,17 @@ const customWalls = [{ id: 'w', points: [[20, 20], [980, 20], [980, 580], [20, 5
     <SlotsTable :slots="slots" />
     <h3 class="mt-6 mb-3 text-title-large font-medium">Exposed</h3>
     <PropsTable :props="exposed" />
+    <h3 class="mt-6 mb-3 text-title-large font-medium">Gestures and Keys</h3>
+    <PropsTable :props="gestures" />
     <h3 class="mt-6 mb-3 text-title-large font-medium">Restyling</h3>
     <p class="mb-3 text-body-medium text-on-surface-variant">
       Custom properties on the plan (or any parent): <code>--m3-floor-wall</code>, <code>--m3-floor-wall-picked</code>,
-      <code>--m3-floor-chair</code>, <code>--m3-floor-merge</code>, <code>--m3-floor-merge-label</code>. Its own
-      background, corners and size are plain CSS on the root; your classes win.
+      <code>--m3-floor-chair</code>, <code>--m3-floor-merge</code>, <code>--m3-floor-merge-label</code>. Shapes scale
+      with the plan, so a table looks the same at any zoom: <code>--m3-floor-table-round</code> (a share of a table's
+      shorter side, 0.3), <code>--m3-floor-zone-radius</code> (20), <code>--m3-floor-merge-radius</code> (30) and
+      <code>--m3-floor-chair-radius</code> (6), in plan units. What's picked wears a ring that stays 2px on screen:
+      <code>--m3-floor-sel</code> (its color) and <code>--m3-floor-sel-width</code>. Its own background, corners and size
+      are plain CSS on the root; your classes win.
     </p>
     <h3 class="mt-6 mb-3 text-title-large font-medium">Types</h3>
     <TypesTable :types="types" />
