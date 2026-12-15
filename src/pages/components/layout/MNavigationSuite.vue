@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MNavigationSuite, MFab, MCard, MIcon, MSegmentedButton, MChip, MAvatar, MListItem, MIconButton, MButton } from '@m3ui-vue/m3ui-vue'
+import { MNavigationSuite, MFab, MCard, MIcon, MSegmentedButton, MChip, MAvatar, MListItem, MIconButton, MButton, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 import type { NavigationSuiteItem, NavigationSuiteLayout, SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -28,7 +28,8 @@ const suiteProps: PropDef[] = [
   { name: 'colors', type: 'NavigationSuiteColors', description: "The navigations' colors (Compose's NavigationSuiteColors): shortNavigationBar/navigationBar/navigationRail/navigationDrawer + ContainerColor/ContentColor, each passed to that component's containerColor/contentColor" },
   { name: 'expanded', type: 'boolean', default: 'false', description: "Expands the rail (v-model:expanded), e.g. from a menu button in #menu: labels beside the icons. In the layout by default (the content gives way); over the content with modal" },
   { name: 'modal', type: 'boolean', default: 'false', description: "The expanded rail opens as a panel over the content, with a scrim, instead of pushing it (MNavigationRail's modal): the collapsed rail stays put, so nothing reflows. An extension: Compose's NavigationSuiteScaffold has no modal rail" },
-  { name: 'railDivider', type: 'boolean', default: 'true', description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none." },
+  { name: 'contentShape', type: "'flat' | 'panel'", default: "'flat'", description: "How the content sits next to a rail or drawer. 'panel': the rail, the #top-bar and what's around the content are one frame (containerColor, default surface-container) and the content is a surface panel with its corner by the rail rounded (28dp), as Google's web apps do. With the bar at the bottom (phones) it stays flat. Not in Compose" },
+  { name: 'railDivider', type: 'boolean', default: "true (false with contentShape panel)", description: "The line between the rail and the content (MNavigationRail's divider). M3 draws none. Off by default with contentShape panel, where the panel is the edge" },
 ]
 
 const suiteEvents: EventDef[] = [
@@ -37,7 +38,8 @@ const suiteEvents: EventDef[] = [
 ]
 
 const suiteSlots: SlotDef[] = [
-  { name: 'default', scope: '{ layout }', description: 'The app content. It scrolls on its own and keeps its state when the navigation swaps. layout is the navigation in use' },
+  { name: 'default', scope: '{ layout, topBar }', description: "The app content. It scrolls on its own and keeps its state when the navigation swaps. layout is the navigation in use; topBar the selector of the #top-bar area, for a page's own bar: <Teleport defer :to=\"topBar\">" },
+  { name: 'top-bar', description: "A top app bar above the content, outside its scroll. An MTopAppBar there (or teleported there) follows the content's scroll with no scrollTarget, collapsing without a sticky overlap, and with contentShape panel wears the frame's color" },
   { name: 'menu', scope: '{ expanded }', description: 'A menu button over the FAB in the rail\'s header (the rail only; the bar has none). expanded: whether this copy is in an expanded rail (a modal rail renders it in the collapsed rail and in its panel)' },
   { name: 'fab', scope: '{ expanded }', description: 'Primary action, e.g. an MFab: in the rail\'s (or drawer\'s) header, or floating above the bar (fabAlign). expanded as in menu (false above the bar): bind it to an extended MFab\'s expanded' },
 ]
@@ -101,6 +103,12 @@ const visibleLayout = ref<NavigationSuiteLayout>('rail')
 const visibleLayoutOptions: SegmentedOption<NavigationSuiteLayout>[] = [
   { value: 'rail', label: 'rail' },
   { value: 'bar', label: 'bar' },
+]
+const current6 = ref<string | number>('home')
+const panelShape = ref<'flat' | 'panel'>('panel')
+const panelShapeOptions: SegmentedOption<'flat' | 'panel'>[] = [
+  { value: 'flat', label: 'Flat' },
+  { value: 'panel', label: 'Panel' },
 ]
 const current5 = ref<string | number>('home')
 const current2 = ref<string | number>('explore')
@@ -451,6 +459,57 @@ const menuModeOptions: SegmentedOption<'layout' | 'modal'>[] = [
             </template>
             <template #fab="{ expanded: wide }">
               <MFab icon="edit" label="New trip" :expanded="wide" />
+            </template>
+          </MNavigationSuite>
+        </AdaptiveFrame>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Content in a Panel"
+      description="contentShape panel: the rail and the top bar make one frame and the content is a surface panel, its corner by the rail rounded. Each page brings its own bar and teleports it to the suite's #top-bar (the topBar slot prop); there it follows the content's scroll on its own and collapses without covering it. Narrow the frame to Phone and the panel flattens under a bottom bar."
+      :code="`<MNavigationSuite v-model=&quot;current6&quot; :items=&quot;items&quot; :content-shape=&quot;panelShape&quot; :rail-divider=&quot;false&quot; class=&quot;h-full&quot;>
+  <template #default=&quot;{ topBar }&quot;>
+    <Teleport defer :to=&quot;topBar&quot;>
+      <MTopAppBar title=&quot;Trips&quot; subtitle=&quot;12 saved&quot; variant=&quot;medium&quot; flexible scroll-behavior=&quot;exit-until-collapsed&quot;>
+        <template #actions>
+          <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+        </template>
+      </MTopAppBar>
+    </Teleport>
+    <div class=&quot;grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 p-4&quot;>
+      <MCard v-for=&quot;(c, i) in [...cards, ...cards, ...cards]&quot; :key=&quot;i&quot; variant=&quot;filled&quot; class=&quot;flex flex-col gap-3 p-4&quot;>
+        <MIcon :name=&quot;c.icon&quot; class=&quot;text-primary&quot; />
+        <span class=&quot;text-title-small text-on-surface&quot;>{{ c.title }}</span>
+      </MCard>
+    </div>
+  </template>
+</MNavigationSuite>`"
+      :script="`import { ref } from 'vue'
+import { MNavigationSuite, MTopAppBar, MCard, MIcon, MIconButton } from '@m3ui-vue/m3ui-vue'
+
+const current6 = ref<string | number>('home')
+const panelShape = ref<'flat' | 'panel'>('panel')
+// items and cards as in the demos above`"
+    >
+      <div class="flex w-full min-w-0 flex-col gap-3">
+        <MSegmentedButton v-model="panelShape" :options="panelShapeOptions" />
+        <AdaptiveFrame height="560px" initial="tablet">
+          <MNavigationSuite v-model="current6" :items="items" :content-shape="panelShape" :rail-divider="false" class="h-full">
+            <template #default="{ topBar }">
+              <Teleport defer :to="topBar">
+                <MTopAppBar title="Trips" subtitle="12 saved" variant="medium" flexible scroll-behavior="exit-until-collapsed">
+                  <template #actions>
+                    <MIconButton icon="search" label="Search" />
+                  </template>
+                </MTopAppBar>
+              </Teleport>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 p-4">
+                <MCard v-for="(c, i) in [...cards, ...cards, ...cards]" :key="i" variant="filled" class="flex flex-col gap-3 p-4">
+                  <MIcon :name="c.icon" class="text-primary" />
+                  <span class="text-title-small text-on-surface">{{ c.title }}</span>
+                </MCard>
+              </div>
             </template>
           </MNavigationSuite>
         </AdaptiveFrame>

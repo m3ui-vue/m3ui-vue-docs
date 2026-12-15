@@ -24,8 +24,10 @@ const topAppBarProps: PropDef[] = [
   { name: 'navigationLabel', type: 'string', description: "Accessible label for the navigation icon — defaults to the locale's \"Menu\"; override when navigationIcon is a back arrow instead" },
   { name: 'elevated', type: 'boolean', default: 'false', description: 'Swaps both container color (surface → surface-container) and elevation (level 0 → level 2), matching the real M3 on-scroll container tokens rather than just adding a shadow' },
   { name: 'bordered', type: 'boolean', default: 'false', description: 'Add a bottom border (border-outline-variant)' },
-  { name: 'scrollBehavior', type: "'pinned' | 'enter-always' | 'exit-until-collapsed'", description: "How the bar reacts to scrollTarget scrolling. pinned stays put and takes the scrolled color once content moves under it; enter-always hides (a medium/large bar collapses to the small one) while scrolling down and returns as soon as you scroll up; exit-until-collapsed collapses a medium/large bar with the content and expands it only back at the top. A bar left half-way snaps open or closed once the scroll stops and the finger lifts (exit-until-collapsed scrolls the content with it). The last two make the bar sticky: put it at the top of the scrolling element (or of the page). exit-until-collapsed stays expanded when the content can't scroll as far as the collapse travels" },
-  { name: 'scrollTarget', type: 'HTMLElement | string | null', default: 'null (the window)', description: 'What scrollBehavior follows: an element or a CSS selector for it' },
+  { name: 'scrollBehavior', type: "'pinned' | 'enter-always' | 'exit-until-collapsed'", description: "How the bar reacts to scrollTarget scrolling. pinned stays put and takes the scrolled color once content moves under it; enter-always hides (a medium/large bar collapses to the small one) while scrolling down and returns as soon as you scroll up; exit-until-collapsed collapses a medium/large bar with the content and expands it only back at the top. A bar left half-way snaps open or closed once the scroll stops and the finger lifts (exit-until-collapsed scrolls the content with it). The last two make the bar sticky: put it at the top of the scrolling element (or of the page). A bar outside the element it follows (above it, as in MNavigationSuite's #top-bar) isn't sticky: the element gets a top padding as large as the bar has collapsed, so the content still moves with the finger and the scroll range holds still. exit-until-collapsed stays expanded when the content can't scroll as far as the collapse travels" },
+  { name: 'contentWidth', type: 'string | number', default: 'undefined', description: "Caps the navigation, titles and actions to a centered column of this width (a number is px) while the bar, its color and shadow, spans the whole width: for pages whose content is a centered column on wide screens. Not in M3. Also --m3-app-bar-content-width on the bar or a parent" },
+  { name: 'scrollTarget', type: 'HTMLElement | string | null', default: 'null', description: "What scrollBehavior follows: an element or a CSS selector for it. Unset, the content of the MNavigationSuite the bar is in, or else the window" },
+  { name: 'colors', type: '{ containerColor?, scrolledContainerColor? }', description: "The container colors (Compose's TopAppBarColors): containerColor at rest, scrolledContainerColor once content scrolls under it (a medium/large bar blends between them as it collapses). Each an M3 role (surface-container) or any CSS color; unset ones keep surface / surface-container. Also --m3-app-bar-container / --m3-app-bar-scrolled-container on the bar or a parent" },
   { name: 'dragResize', type: 'boolean', default: 'true', description: "With enter-always or exit-until-collapsed, dragging the bar itself collapses or expands it (hides or shows a single-row bar), then flings and snaps it as a scroll does (Compose's appBarDragModifier). The bar takes the gesture: a drag that starts on it doesn't scroll the page. false turns it off" },
 ]
 
@@ -337,6 +339,34 @@ const actions = computed<AppBarRowItem[]>(() => [
           </MTopAppBar>
         </div>
         <p class="mt-2 text-body-small text-on-surface-variant">Drag the frame's bottom-right corner to resize it.</p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Content in a Column"
+      description="On a wide screen, a page whose content is a centered column keeps the bar full width (its scrolled color and shadow reach the edges, as M3 draws it) and lines the bar's content up with the column through contentWidth. Not in M3."
+      :code="`<MCard variant=&quot;outlined&quot; class=&quot;overflow-hidden&quot;>
+  <MTopAppBar title=&quot;Orders&quot; subtitle=&quot;Today&quot; variant=&quot;medium&quot; flexible elevated navigation-icon=&quot;menu&quot; :content-width=&quot;480&quot;>
+    <template #actions>
+      <MIconButton icon=&quot;search&quot; label=&quot;Search&quot; />
+    </template>
+  </MTopAppBar>
+  <div class=&quot;mx-auto flex h-24 max-w-[480px] items-center rounded-lg bg-surface-container-low px-4 text-body-medium text-on-surface-variant&quot;>
+    The page's 480px column
+  </div>
+</MCard>`"
+    >
+      <div class="w-full">
+        <MCard variant="outlined" class="overflow-hidden pb-4">
+          <MTopAppBar title="Orders" subtitle="Today" variant="medium" flexible elevated navigation-icon="menu" :content-width="480">
+            <template #actions>
+              <MIconButton icon="search" label="Search" />
+            </template>
+          </MTopAppBar>
+          <div class="mx-auto mt-4 flex h-24 max-w-[480px] items-center rounded-lg bg-surface-container-low px-4 text-body-medium text-on-surface-variant">
+            The page's 480px column
+          </div>
+        </MCard>
       </div>
     </ComponentDemo>
 
