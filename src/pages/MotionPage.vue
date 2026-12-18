@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MButton, MCard, MIcon, MSegmentedButton, motionDurations, motionEasings } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MButton, MCard, MIcon, MSegmentedButton, MSwitch, motionDurations, motionEasings, useReducedMotion } from '@m3ui-vue/m3ui-vue'
 import SpringDragDemo from '@/components/demos/SpringDragDemo.vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
@@ -15,7 +15,7 @@ import StylesNext from '@/components/guide/styles/StylesNext.vue'
 // ── Easings ──────────────────────────────────────────────────────────────────────────────────────
 const appMotionCode = `// main.ts: one scheme for the whole app, as M3 recommends
 app.use(createM3UI({ motionScheme: 'expressive' }))
-// an in-app "reduce motion" setting, on top of the device's
+// reduced motion by default for this app (a kiosk), on top of the device's setting
 app.use(createM3UI({ reducedMotion: 'always' }))
 
 // your own animations follow the same choices
@@ -23,6 +23,30 @@ import { getMotionScheme, shouldReduceMotion, motionSprings } from '@m3ui-vue/m3
 const spring = motionSprings[getMotionScheme()].defaultSpatial
 if (shouldReduceMotion()) jumpToEnd()
 else animate(spring)`
+
+const reduceCode = `<script setup lang="ts">
+import { computed } from 'vue'
+import { MSwitch, useReducedMotion } from '@m3ui-vue/m3ui-vue'
+
+// An accessibility setting in the app: stored like the theme, applied at once
+const { mode, reduced } = useReducedMotion()
+const always = computed({
+  get: () => mode.value === 'always',
+  set: (on) => { mode.value = on ? 'always' : 'system' },
+})
+<\/script>
+
+<template>
+  <label>Reduce motion <MSwitch v-model="always" /></label>
+  <!-- reduced: also true when the device's setting is on -->
+  <MyChart :animate="!reduced" />
+</template>`
+
+const { mode: motionMode, reduced } = useReducedMotion()
+const reduceAlways = computed({
+  get: () => motionMode.value === 'always',
+  set: (on: boolean) => { motionMode.value = on ? 'always' : 'system' },
+})
 
 const easings = [
   { cls: 'ease-emphasized', key: 'emphasized', use: 'Most transitions: things that begin and end on screen' },
@@ -201,6 +225,29 @@ ease(0.5)                              // progress through the curve at half tim
       </p>
       <GuideCode label="main.ts" icon="javascript">
         <MCodeEditor variant="expressive" :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
+      </GuideCode>
+
+      <h3 class="mb-2 mt-8 text-title-medium font-medium">A "reduce motion" setting in your app</h3>
+      <p class="mb-3 text-body-medium text-on-surface-variant">
+        <code>useReducedMotion()</code> switches it while the app runs: <code>mode</code> is the choice
+        (<code>'system'</code> follows the device, <code>'always'</code> reduces whatever it says), stored like the
+        theme and winning over <code>createM3UI</code>'s default; <code>reduced</code> is whether motion is reduced
+        right now, the device's setting included, for your own animations. With it on, the components drop their
+        springs and slides, and CSS transitions end at once; loading indicators keep moving, since one standing still
+        would say nothing is happening. There's no "never": an app shouldn't animate against the user's setting.
+      </p>
+      <MCard variant="filled" class="mb-4 flex flex-wrap items-center gap-4 p-4">
+        <MIcon name="motion_photos_off" class="text-on-surface-variant" />
+        <div class="min-w-48 flex-1">
+          <p class="text-body-large text-on-surface">Reduce motion</p>
+          <p class="text-body-small text-on-surface-variant">
+            This whole site, now: open a menu or a dialog to see. {{ reduced ? 'Motion is reduced' : 'Motion is on' }}{{ reduced && !reduceAlways ? ' (by your device)' : '' }}.
+          </p>
+        </div>
+        <MSwitch v-model="reduceAlways" />
+      </MCard>
+      <GuideCode label="Settings.vue" icon="code">
+        <MCodeEditor variant="expressive" :model-value="reduceCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="360px" />
       </GuideCode>
     </StyleSection>
 

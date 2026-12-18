@@ -30,6 +30,7 @@ const versions: Version[] = [
         'MRouteTransition: page transitions with presets switchable at runtime (M3 fade, fade through, shared axis, container transform, plus ink, bloom, cube, doors, page turn, portal, morph, liquid, shatter, fold, curtain, slash…); useRouteTransition(router) and defineTransitionPreset',
         'useFormat and createFormatter: numbers, money, percent, compact, bytes, units, dates, relative times, durations, lists and plurals in the app language',
         'useAnnounce and announce: screen reader messages through live regions the whole app shares, moved into an open dialog; the drag-and-drop lists, Kanban, tabs, MResizable and MDice use them',
+        'useReducedMotion: an in-app "reduce motion" setting switchable at runtime and stored; createM3UI({ reducedMotion }) is now its default',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',

@@ -262,6 +262,7 @@ const options: PropDef[] = [
         <li><code>useLocale</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Locale</code></li>
         <li><code>useFormat</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Format</code></li>
         <li><code>useAnnounce</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Announce</code></li>
+        <li><code>useReducedMotion</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3ReducedMotion</code></li>
         <li><code>useDevice</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Device</code></li>
         <li><code>useWindowSizeClass</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3WindowSizeClass</code></li>
         <li><code>useFieldBg</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FieldBg</code></li>
