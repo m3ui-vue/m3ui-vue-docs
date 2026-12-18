@@ -421,6 +421,7 @@ export const pageMeta: Record<string, PageMeta> = {
   MTrackingTimeline: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTrackingTimeline.vue' },
   MTransferList: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTransferList.vue' },
   MTransition: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTransition.vue' },
+  MRouteTransition: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MRouteTransition.vue' },
   MTree: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTree.vue' },
   MTreeTable: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTreeTable.vue' },
   MTypewriter: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTypewriter.vue' },
