@@ -10,6 +10,7 @@ const groups = [
       { name: 'useThemeTokens', description: 'The theme\'s colors as strings for canvases and charts, kept current across theme changes.' },
       { name: 'useColorPalette', description: 'Switch the color palette at runtime, or generate one from a seed color.' },
       { name: 'useLocale', description: 'The built-in UI strings in the app language, for your own components.' },
+      { name: 'useFormat', description: 'Numbers, money, dates, relative times, durations, lists and plurals in the app language.' },
     ],
   },
   {

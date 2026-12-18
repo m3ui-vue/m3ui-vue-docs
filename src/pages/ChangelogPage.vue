@@ -28,6 +28,7 @@ const versions: Version[] = [
         'MExpansionPanel expressive: tonal tiles with big corners; side by side they join into a group and the open one springs apart',
         'useHotkeys and useHotkeyRegistry: shortcuts and sequences per component, quiet under a dialog, listed for a command palette (MCommandPalette hotkeys), a cheat sheet or a live rebinding editor',
         'MRouteTransition: page transitions with presets switchable at runtime (M3 fade, fade through, shared axis, container transform, plus ink, bloom, cube, doors, page turn, portal, morph, liquid, shatter, fold, curtain, slash…); useRouteTransition(router) and defineTransitionPreset',
+        'useFormat and createFormatter: numbers, money, percent, compact, bytes, units, dates, relative times, durations, lists and plurals in the app language',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',

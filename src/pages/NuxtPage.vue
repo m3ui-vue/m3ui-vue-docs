@@ -260,6 +260,7 @@ const options: PropDef[] = [
         <li><code>useRouteTransition</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3RouteTransition</code></li>
         <li><code>useNotification</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Notification</code></li>
         <li><code>useLocale</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Locale</code></li>
+        <li><code>useFormat</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Format</code></li>
         <li><code>useDevice</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Device</code></li>
         <li><code>useWindowSizeClass</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3WindowSizeClass</code></li>
         <li><code>useFieldBg</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3FieldBg</code></li>

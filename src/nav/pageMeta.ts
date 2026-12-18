@@ -447,6 +447,7 @@ export const pageMeta: Record<string, PageMeta> = {
   useFlow: { entry: '@m3ui-vue/m3ui-vue/flow', source: 'src/composables/useFlow.ts' },
   useGantt: { entry: '@m3ui-vue/m3ui-vue/gantt', source: 'src/composables/useGantt.ts' },
   useLocale: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useLocale.ts' },
+  useFormat: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useFormat.ts' },
   useMap: { entry: '@m3ui-vue/m3ui-vue/map', source: 'src/composables/useMap.ts' },
   useMapFilter: { entry: '@m3ui-vue/m3ui-vue/map', source: 'src/composables/useMapFilter.ts' },
   useMapLayers: { entry: '@m3ui-vue/m3ui-vue/map', source: 'src/composables/useMapLayers.ts' },

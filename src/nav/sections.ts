@@ -8,7 +8,7 @@ export const iconMap: Record<string, string> = {
   MDatePickerModal: 'event', MDateRangePickerModal: 'date_range', MDatePickerInline: 'calendar_month', MDateRangePickerInline: 'calendar_view_week',
   MTimePicker: 'schedule', MTimePickerModal: 'schedule', MTimePickerInline: 'schedule', MTimeScroll: 'more_time',
   MColorPicker: 'palette', MColorPickerModal: 'palette',
-  MAlert: 'warning', useToast: 'chat_bubble', useConfirm: 'help', useUndo: 'undo', useHotkeys: 'keyboard', MAvatarGroup: 'group', MVirtualList: 'format_list_bulleted', MReactions: 'add_reaction', MCommentThread: 'forum', useNotification: 'notifications_active',
+  MAlert: 'warning', useToast: 'chat_bubble', useConfirm: 'help', useUndo: 'undo', useHotkeys: 'keyboard', useFormat: 'translate', MAvatarGroup: 'group', MVirtualList: 'format_list_bulleted', MReactions: 'add_reaction', MCommentThread: 'forum', useNotification: 'notifications_active',
   MDialog: 'open_in_new', MConfirmDialog: 'help', MPermissionPrompt: 'shield_person', MSplash: 'rocket_launch', MTooltip: 'info', MLabel: 'label',
   MProgressBar: 'linear_scale', MPageProgress: 'route', MCircleProgressBar: 'donut_large', MSpinner: 'progress_activity', MLoadingIndicator: 'blur_on', MPullToRefresh: 'swipe_down_alt', MExpansionPanel: 'expand_more', MCollapse: 'unfold_less', MNotificationCenter: 'notifications', MSnackbarHost: 'call_to_action',
   MCard: 'crop_square', MChip: 'label', MBadge: 'notifications', MAvatar: 'account_circle',
@@ -48,7 +48,7 @@ export const iconMap: Record<string, string> = {
 
 // Top-level groups outside Components (Composables, Directives): one page per entry under
 // src/pages/<group>/<name>.vue, routed at /<group>/<lowercased name>.
-export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useToast', 'useConfirm', 'useUndo', 'useHotkeys', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'haptics', 'useDebounce', 'useAutoGrow', 'useFullscreen', 'useSpring', 'useScrollReveal', 'useScrollSpy', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan', 'useMathExpr', 'useUnits']
+export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useFormat', 'useToast', 'useConfirm', 'useUndo', 'useHotkeys', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'haptics', 'useDebounce', 'useAutoGrow', 'useFullscreen', 'useSpring', 'useScrollReveal', 'useScrollSpy', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan', 'useMathExpr', 'useUnits']
 export const directiveNames = ['v-ripple', 'v-state-layer', 'v-tooltip', 'v-focus-ring', 'v-scroll-elevation', 'v-scrollbar', 'v-carousel-parallax', 'v-long-press', 'v-swipe', 'v-click-outside', 'v-skeleton', 'v-sparkle', 'v-reveal']
 
 // Deprecated public components: still documented, flagged in the drawer (and on their page)
