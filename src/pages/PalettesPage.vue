@@ -663,15 +663,17 @@ const allTokens = [
           <div class="flex flex-col gap-6">
             <GuideCommand :code="customGenerateCode" />
             <GuideCode label="main.css" icon="css" :code="customImportCode" language="css" />
-            <MExpansionPanel title="Or from a script, or by hand" subtitle="paletteCss() in Node, or the properties written yourself" icon="code" variant="expressive">
-            <p class="mb-4 text-body-medium text-on-surface-variant">
-              <code>paletteCss()</code> from <code>@m3ui-vue/m3ui-vue/color</code> (no Vue, runs in Node) returns the
-              same stylesheet, for build scripts that make many palettes. Or write the properties yourself:
-            </p>
-            <GuideCode label="build-palettes.ts" icon="javascript" :code="customScriptCode" language="typescript" class="mb-4" />
-            <GuideCode label="main.css" icon="css">
-              <MCodeEditor :model-value="customPaletteCode" language="css" :readonly="true" :line-numbers="true" variant="expressive" min-height="200px" max-height="500px" />
-            </GuideCode>
+            <MExpansionPanel title="Or from a script, or by hand" subtitle="paletteCss() in Node, or the properties written yourself" icon="code" variant="expressive" unmount-on-close>
+              <div class="flex flex-col gap-4">
+                <p class="text-body-medium text-on-surface-variant">
+                  <code>paletteCss()</code> from <code>@m3ui-vue/m3ui-vue/color</code> (no Vue, runs in Node) returns the
+                  same stylesheet, for build scripts that make many palettes. Or write the properties yourself:
+                </p>
+                <GuideCode label="build-palettes.ts" icon="javascript" :code="customScriptCode" language="typescript" />
+                <GuideCode label="main.css" icon="css">
+                  <MCodeEditor :model-value="customPaletteCode" language="css" :readonly="true" :line-numbers="true" variant="expressive" min-height="200px" max-height="500px" />
+                </GuideCode>
+              </div>
             </MExpansionPanel>
           </div>
         </StyleStep>
