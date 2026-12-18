@@ -29,6 +29,7 @@ const versions: Version[] = [
         'useHotkeys and useHotkeyRegistry: shortcuts and sequences per component, quiet under a dialog, listed for a command palette (MCommandPalette hotkeys), a cheat sheet or a live rebinding editor',
         'MRouteTransition: page transitions with presets switchable at runtime (M3 fade, fade through, shared axis, container transform, plus ink, bloom, cube, doors, page turn, portal, morph, liquid, shatter, fold, curtain, slash…); useRouteTransition(router) and defineTransitionPreset',
         'useFormat and createFormatter: numbers, money, percent, compact, bytes, units, dates, relative times, durations, lists and plurals in the app language',
+        'useAnnounce and announce: screen reader messages through live regions the whole app shares, moved into an open dialog; the drag-and-drop lists, Kanban, tabs, MResizable and MDice use them',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',
