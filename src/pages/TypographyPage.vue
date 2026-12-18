@@ -211,7 +211,7 @@ document.documentElement.style.removeProperty('--font-sans')`
         </div>
       </div>
       <GuideCode label="theme.css" icon="css">
-        <MCodeEditor :model-value="defaultsCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+        <MCodeEditor variant="expressive" :model-value="defaultsCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
       </GuideCode>
     </StyleSection>
 
@@ -278,7 +278,7 @@ document.documentElement.style.removeProperty('--font-sans')`
           </button>
         </div>
         <GuideCode :label="activeMono.label" icon="code">
-          <MCodeEditor :model-value="monoSample" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
+          <MCodeEditor variant="expressive" :model-value="monoSample" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
         </GuideCode>
       </div>
     </StyleSection>
@@ -294,16 +294,16 @@ document.documentElement.style.removeProperty('--font-sans')`
             <code>@fontsource/*</code> so no third-party requests are made:
           </p>
           <GuideCode label="Terminal" icon="terminal">
-            <MCodeEditor :model-value="fontsourceInstallCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="80px" />
+            <MCodeEditor variant="expressive" :model-value="fontsourceInstallCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="80px" />
           </GuideCode>
           <GuideCode label="main.css" icon="css" class="mt-3">
-            <MCodeEditor :model-value="fontsourceCssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+            <MCodeEditor variant="expressive" :model-value="fontsourceCssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
           </GuideCode>
           <p class="mb-3 mt-5 text-body-medium text-on-surface-variant">
             Or with your own font files and <code>@font-face</code>:
           </p>
           <GuideCode label="main.css" icon="css">
-            <MCodeEditor :model-value="fontFaceCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" />
+            <MCodeEditor variant="expressive" :model-value="fontFaceCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="400px" />
           </GuideCode>
         </StyleStep>
 
@@ -313,7 +313,7 @@ document.documentElement.style.removeProperty('--font-sans')`
             In your main stylesheet, after importing the theme:
           </p>
           <GuideCode label="main.css" icon="css">
-            <MCodeEditor :model-value="overrideCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
+            <MCodeEditor variant="expressive" :model-value="overrideCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
           </GuideCode>
         </StyleStep>
       </div>
@@ -329,7 +329,7 @@ document.documentElement.style.removeProperty('--font-sans')`
           </div>
         </div>
         <GuideCode class="bg-surface-container-lowest!">
-          <MCodeEditor :model-value="runtimeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+          <MCodeEditor variant="expressive" :model-value="runtimeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
         </GuideCode>
       </div>
     </StyleSection>

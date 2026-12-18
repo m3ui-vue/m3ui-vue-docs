@@ -2,10 +2,12 @@
 import { computed, onUnmounted, ref } from 'vue'
 import {
   MChip,
+  MExpansionPanel,
   MColorPicker,
   generateScheme,
   schemeToCss,
   MButton,
+  MButtonGroup,
   MFab,
   MIcon,
   MIconButton,
@@ -17,7 +19,7 @@ import {
   useColorPalette,
   useTheme,
 } from '@m3ui-vue/m3ui-vue'
-import type { SegmentedOption, SchemeVariant, ShapeName } from '@m3ui-vue/m3ui-vue'
+import type { ButtonGroupOption, SegmentedOption, SchemeVariant, ShapeName } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import palettesCss from '@m3ui-vue/m3ui-vue/palettes?raw'
 import StylesHero from '@/components/guide/styles/StylesHero.vue'
@@ -25,6 +27,7 @@ import StyleSection from '@/components/guide/styles/StyleSection.vue'
 import StyleStep from '@/components/guide/styles/StyleStep.vue'
 import GuideCallout from '@/components/guide/GuideCallout.vue'
 import GuideCode from '@/components/guide/GuideCode.vue'
+import GuideCommand from '@/components/guide/GuideCommand.vue'
 import SchemePoster from '@/components/guide/styles/SchemePoster.vue'
 import StylesNext from '@/components/guide/styles/StylesNext.vue'
 
@@ -153,7 +156,7 @@ async function copyPaletteCSS(id: string) {
   setTimeout(() => { copiedPalette.value = null }, 2000)
 }
 
-const themeOptions: SegmentedOption[] = [
+const themeOptions: ButtonGroupOption<string>[] = [
   { value: 'light', label: 'Light', icon: 'light_mode' },
   { value: 'dark', label: 'Dark', icon: 'dark_mode' },
   { value: 'system', label: 'System', icon: 'brightness_auto' },
@@ -279,6 +282,19 @@ const customPaletteCode = `/* Add this to your main CSS file, after the m3ui imp
   --color-inverse-on-surface: #2F3036;
   --color-inverse-primary: #0057B8;
 }`
+
+const customGenerateCode = `pnpm create @m3ui-vue palette brand '#0B6E4F'`
+
+const customImportCode = `/* main.css, after the library's palettes */
+@import '@m3ui-vue/m3ui-vue/palettes';
+@import './palette-brand.css';`
+
+const customScriptCode = `// A build script (Node), e.g. one palette per customer
+import { writeFile } from 'node:fs/promises'
+import { paletteCss } from '@m3ui-vue/m3ui-vue/color'
+
+const css = await paletteCss('brand', '#0B6E4F', { variant: 'vibrant' })
+await writeFile('src/palette-brand.css', css)`
 
 const customUsageCode = `import { useColorPalette } from '@m3ui-vue/m3ui-vue'
 
@@ -417,10 +433,10 @@ const allTokens = [
       </p>
       <div class="grid gap-4 lg:grid-cols-2">
         <GuideCode label="main.css" icon="css">
-          <MCodeEditor :model-value="contrastImportCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
+          <MCodeEditor variant="expressive" :model-value="contrastImportCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
         </GuideCode>
         <GuideCode label="main.ts" icon="javascript">
-          <MCodeEditor :model-value="contrastApiCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
+          <MCodeEditor variant="expressive" :model-value="contrastApiCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="190px" />
         </GuideCode>
       </div>
     </StyleSection>
@@ -457,7 +473,7 @@ const allTokens = [
         </div>
       </div>
       <GuideCode label="main.ts" icon="javascript" class="mt-4">
-        <MCodeEditor :model-value="expressiveSchemeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
+        <MCodeEditor variant="expressive" :model-value="expressiveSchemeCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" />
       </GuideCode>
     </StyleSection>
 
@@ -504,13 +520,13 @@ const allTokens = [
         <div class="min-w-0">
           <h3 class="mb-2 text-title-medium font-medium">From the plugin</h3>
           <GuideCode>
-            <MCodeEditor :model-value="seedPluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+            <MCodeEditor variant="expressive" :model-value="seedPluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
           </GuideCode>
         </div>
         <div class="min-w-0">
           <h3 class="mb-2 text-title-medium font-medium">At runtime</h3>
           <GuideCode>
-            <MCodeEditor :model-value="seedRuntimeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+            <MCodeEditor variant="expressive" :model-value="seedRuntimeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
           </GuideCode>
         </div>
       </div>
@@ -574,7 +590,7 @@ const allTokens = [
         <StyleStep n="1">
           <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Import the CSS</h3>
           <GuideCode label="main.css" icon="css">
-            <MCodeEditor :model-value="installCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+            <MCodeEditor variant="expressive" :model-value="installCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
           </GuideCode>
         </StyleStep>
 
@@ -586,21 +602,21 @@ const allTokens = [
             <code>palette</code> on every later boot.
           </p>
           <GuideCode label="main.ts" icon="javascript">
-            <MCodeEditor :model-value="pluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+            <MCodeEditor variant="expressive" :model-value="pluginCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
           </GuideCode>
           <p class="mb-3 mt-5 text-body-medium text-on-surface-variant">
             To force a fixed palette that always wins regardless of what's stored, pass
             <code>persistPalette: false</code>:
           </p>
           <GuideCode label="main.ts" icon="javascript">
-            <MCodeEditor :model-value="pluginFixedCode" language="typescript" :readonly="true" :line-numbers="false" min-height="80px" max-height="200px" />
+            <MCodeEditor variant="expressive" :model-value="pluginFixedCode" language="typescript" :readonly="true" :line-numbers="false" min-height="80px" max-height="200px" />
           </GuideCode>
         </StyleStep>
 
         <StyleStep n="2b" shape="Cookie6Sided">
           <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2b. </span>Or switch at runtime</h3>
           <GuideCode>
-            <MCodeEditor :model-value="usageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+            <MCodeEditor variant="expressive" :model-value="usageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
           </GuideCode>
           <p class="mt-4 text-body-medium text-on-surface-variant">
             Selection is persisted to <code>localStorage</code> by default. Toggle that at runtime with
@@ -620,7 +636,7 @@ const allTokens = [
             their own dark bar); an installed app (Add to Home screen) still gets it.
           </p>
           <GuideCode label="main.ts" icon="javascript">
-            <MCodeEditor :model-value="themeColorCode" language="typescript" :readonly="true" :line-numbers="false" min-height="40px" max-height="120px" />
+            <MCodeEditor variant="expressive" :model-value="themeColorCode" language="typescript" :readonly="true" :line-numbers="false" min-height="40px" max-height="120px" />
           </GuideCode>
         </StyleStep>
       </div>
@@ -630,23 +646,39 @@ const allTokens = [
     <StyleSection id="custom-palette" toc="Custom Palette" n="08" overline="Bring your brand" shape="Gem" tone="secondary">
       <h2 class="mb-4 text-headline-small font-medium">Custom Palette</h2>
       <p class="mb-4 text-body-large text-on-surface-variant">
-        You can create your own palette by defining CSS custom properties under a
-        <code>data-palette</code> attribute selector.
-        Define both light and dark variants. Use the
-        <a href="https://m3.material.io/theme-builder" target="_blank" class="text-primary underline">Material Theme Builder</a>
-        to generate tokens from a seed color.
+        A palette is a set of CSS custom properties under a <code>data-palette</code> attribute selector, in light
+        and dark. Make one from your brand's color with one command, in the project's folder: it writes the whole
+        stylesheet, medium and high contrast included, with the same colors the library would generate in the
+        browser, so nothing is computed or downloaded when the app loads.
       </p>
       <div class="mt-8">
         <StyleStep n="1">
-          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Define the palette in your CSS</h3>
-          <GuideCode label="main.css" icon="css">
-            <MCodeEditor :model-value="customPaletteCode" language="css" :readonly="true" :line-numbers="true" min-height="200px" max-height="500px" />
-          </GuideCode>
+          <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">1. </span>Generate it from one color</h3>
+          <p class="mb-3 text-body-medium text-on-surface-variant">
+            Run it without arguments to be asked for the ID, the color and how it spreads (<code>--variant</code>:
+            tonal-spot, vibrant, expressive, fidelity…), or pass them. It writes <code>src/palette-brand.css</code>
+            (<code>--out</code> to change it, <code>--no-contrast</code> to skip the contrast levels). Needs
+            <code>@m3ui-vue/m3ui-vue</code> 2.3.0 or later in the project.
+          </p>
+          <div class="flex flex-col gap-6">
+            <GuideCommand :code="customGenerateCode" />
+            <GuideCode label="main.css" icon="css" :code="customImportCode" language="css" />
+            <MExpansionPanel title="Or from a script, or by hand" subtitle="paletteCss() in Node, or the properties written yourself" icon="code" variant="expressive">
+            <p class="mb-4 text-body-medium text-on-surface-variant">
+              <code>paletteCss()</code> from <code>@m3ui-vue/m3ui-vue/color</code> (no Vue, runs in Node) returns the
+              same stylesheet, for build scripts that make many palettes. Or write the properties yourself:
+            </p>
+            <GuideCode label="build-palettes.ts" icon="javascript" :code="customScriptCode" language="typescript" class="mb-4" />
+            <GuideCode label="main.css" icon="css">
+              <MCodeEditor :model-value="customPaletteCode" language="css" :readonly="true" :line-numbers="true" variant="expressive" min-height="200px" max-height="500px" />
+            </GuideCode>
+            </MExpansionPanel>
+          </div>
         </StyleStep>
         <StyleStep n="2" shape="Cookie6Sided">
           <h3 class="mb-2 text-title-medium font-medium"><span class="sr-only">2. </span>Activate it</h3>
           <GuideCode>
-            <MCodeEditor :model-value="customUsageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+            <MCodeEditor variant="expressive" :model-value="customUsageCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
           </GuideCode>
         </StyleStep>
         <StyleStep n="3" shape="Cookie7Sided" last>
@@ -660,7 +692,7 @@ const allTokens = [
             <code>palette</code>.
           </p>
           <GuideCode label="main.ts" icon="javascript">
-            <MCodeEditor :model-value="customListCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
+            <MCodeEditor variant="expressive" :model-value="customListCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="240px" />
           </GuideCode>
         </StyleStep>
       </div>
@@ -688,8 +720,8 @@ const allTokens = [
         <div class="min-w-0">
           <h3 class="mb-3 text-title-medium font-medium" style="margin-top: 0">Try it</h3>
           <div class="theme-try flex flex-wrap items-center gap-4">
-            <div class="max-w-full overflow-x-auto rounded-full bg-surface p-1 text-on-surface">
-              <MSegmentedButton v-model="theme" :options="themeOptions" />
+            <div class="max-w-full overflow-x-auto">
+              <MButtonGroup v-model="theme" :options="themeOptions" variant="connected" selection-required />
             </div>
             <span class="text-body-large">
               Current: <strong>{{ theme }}</strong>
@@ -700,7 +732,7 @@ const allTokens = [
 
       <h3 class="mb-2 text-title-medium font-medium">Usage</h3>
       <GuideCode>
-        <MCodeEditor :model-value="darkModeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
+        <MCodeEditor variant="expressive" :model-value="darkModeCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" />
       </GuideCode>
 
       <GuideCallout tone="info" icon="info" class="mt-6">
@@ -718,7 +750,7 @@ const allTokens = [
 
       <h3 class="mb-2 text-title-medium font-medium">In your templates</h3>
       <GuideCode>
-        <MCodeEditor :model-value="darkModeCssCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
+        <MCodeEditor variant="expressive" :model-value="darkModeCssCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
       </GuideCode>
     </StyleSection>
 

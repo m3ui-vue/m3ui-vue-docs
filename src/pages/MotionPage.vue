@@ -200,7 +200,7 @@ ease(0.5)                              // progress through the curve at half tim
         your own animations follow the same choices.
       </p>
       <GuideCode label="main.ts" icon="javascript">
-        <MCodeEditor :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
+        <MCodeEditor variant="expressive" :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
       </GuideCode>
     </StyleSection>
 
@@ -320,10 +320,10 @@ const { snap } = useSpring(
       <h2 class="mb-4 mt-10 text-headline-small font-medium">Using them</h2>
       <div class="grid gap-4 lg:grid-cols-2">
         <GuideCode label="CSS" icon="css">
-          <MCodeEditor :model-value="cssCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
+          <MCodeEditor variant="expressive" :model-value="cssCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
         </GuideCode>
         <GuideCode label="JavaScript" icon="javascript">
-          <MCodeEditor :model-value="jsCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
+          <MCodeEditor variant="expressive" :model-value="jsCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="220px" />
         </GuideCode>
       </div>
     </StyleSection>

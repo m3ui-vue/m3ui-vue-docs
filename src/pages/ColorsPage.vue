@@ -213,13 +213,13 @@ const primary = getComputedStyle(document.documentElement)
         <div class="min-w-0">
           <h3 class="mb-2 text-title-medium font-medium">Tailwind utilities</h3>
           <GuideCode>
-            <MCodeEditor :model-value="tailwindCode" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
+            <MCodeEditor variant="expressive" :model-value="tailwindCode" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
           </GuideCode>
         </div>
         <div class="min-w-0">
           <h3 class="mb-2 text-title-medium font-medium">Plain CSS</h3>
           <GuideCode>
-            <MCodeEditor :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
+            <MCodeEditor variant="expressive" :model-value="cssCode" language="css" :readonly="true" :line-numbers="false" min-height="60px" max-height="260px" />
           </GuideCode>
         </div>
       </div>
@@ -244,7 +244,7 @@ const primary = getComputedStyle(document.documentElement)
       </GuideCallout>
       <h3 class="mb-2 text-title-medium font-medium">From JavaScript</h3>
       <GuideCode>
-        <MCodeEditor :model-value="jsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
+        <MCodeEditor variant="expressive" :model-value="jsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="60px" max-height="200px" />
       </GuideCode>
     </StyleSection>
 

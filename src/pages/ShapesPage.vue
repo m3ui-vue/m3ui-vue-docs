@@ -146,11 +146,11 @@ const usageCode = `<div class="rounded-xl-increased bg-surface-container-high p-
         after the imports, to change every component and utility that uses it.
       </p>
       <GuideCode label="theme.css" icon="css">
-        <MCodeEditor :model-value="tokensCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
+        <MCodeEditor variant="expressive" :model-value="tokensCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
       </GuideCode>
       <h3 class="mb-4 text-headline-small font-medium">Using them</h3>
       <GuideCode>
-        <MCodeEditor :model-value="usageCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
+        <MCodeEditor variant="expressive" :model-value="usageCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
       </GuideCode>
     </StyleSection>
 
@@ -175,7 +175,7 @@ const usageCode = `<div class="rounded-xl-increased bg-surface-container-high p-
         </div>
       </div>
       <GuideCode class="mt-4">
-        <MCodeEditor :model-value="elevationCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="160px" />
+        <MCodeEditor variant="expressive" :model-value="elevationCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="160px" />
       </GuideCode>
     </StyleSection>
 

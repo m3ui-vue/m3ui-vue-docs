@@ -188,11 +188,11 @@ const adaptCode = `<!-- Wider margins from the medium breakpoint up -->
         after the imports, to change every utility that uses it.
       </p>
       <GuideCode label="theme.css" icon="css">
-        <MCodeEditor :model-value="tokensCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
+        <MCodeEditor variant="expressive" :model-value="tokensCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" />
       </GuideCode>
       <h3 class="mb-4 text-headline-small font-medium">Using them</h3>
       <GuideCode>
-        <MCodeEditor :model-value="usageCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
+        <MCodeEditor variant="expressive" :model-value="usageCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" />
       </GuideCode>
     </StyleSection>
 
@@ -205,7 +205,7 @@ const adaptCode = `<!-- Wider margins from the medium breakpoint up -->
         to follow an element's own width.
       </p>
       <GuideCode>
-        <MCodeEditor :model-value="adaptCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
+        <MCodeEditor variant="expressive" :model-value="adaptCode" language="vue" :readonly="true" :line-numbers="false" min-height="50px" max-height="120px" />
       </GuideCode>
     </StyleSection>
 
