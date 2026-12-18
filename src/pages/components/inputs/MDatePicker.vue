@@ -16,6 +16,8 @@ const dateMinMax = ref<string | null>(null)
 const birthVal = ref<string | null>('1990-05-14')
 const todayIso = new Date().toISOString().slice(0, 10)
 const typedVal = ref<string | null>(null)
+const monthVal = ref<string | null>(null)
+const monthModalVal = ref<string | null>(null)
 const weekdayVal = ref<string | null>(null)
 // Compose's SelectableDates sample: no weekends
 const noWeekends = (iso: string) => ![0, 6].includes(new Date(`${iso}T00:00:00`).getDay())
@@ -31,6 +33,7 @@ const datePickerProps: PropDef[] = [
   { name: 'min', type: 'string', description: 'Minimum selectable date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum selectable date (YYYY-MM-DD)' },
   { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid (opened from the month title) offers; years with no day inside min/max are disabled' },
+  { name: 'monthPicker', type: 'boolean', default: 'false', description: 'Split the month title into a month button (a grid of the twelve months, to jump to one in one tap) and a year button (the year grid). Not in M3, whose pickers only jump by year; settable app-wide with createM3UI({ defaults: { MDatePicker: { monthPicker: true } } })' },
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },
@@ -188,6 +191,25 @@ const today = new Date().toISOString().slice(0, 10)`"
     >
       <div class="w-full sm:w-80">
         <MDatePicker v-model="birthVal" label="Birth date" mode="modal" :max="todayIso" :year-range="[1920, 2100]" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Month Selection"
+      description="month-picker splits the month title in two: the month opens a grid of the twelve months, to jump to one in one tap instead of stepping with the arrows, and the year opens the year grid. Months with no day inside min/max are disabled, this month is outlined and arrow keys move through the grid. A plus on M3, whose pickers only jump by year: off by default, or on app-wide with createM3UI({ defaults: { MDatePicker: { monthPicker: true } } })."
+      :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
+  <MDatePicker v-model=&quot;date&quot; label=&quot;Docked&quot; month-picker />
+  <MDatePicker v-model=&quot;date2&quot; label=&quot;Dialog&quot; mode=&quot;modal&quot; month-picker />
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MDatePicker } from '@m3ui-vue/m3ui-vue'
+
+const date = ref<string | null>(null)
+const date2 = ref<string | null>(null)`"
+    >
+      <div class="grid w-full gap-4 sm:grid-cols-2">
+        <MDatePicker v-model="monthVal" label="Docked" month-picker />
+        <MDatePicker v-model="monthModalVal" label="Dialog" mode="modal" month-picker />
       </div>
     </ComponentDemo>
 

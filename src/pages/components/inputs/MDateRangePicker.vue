@@ -31,6 +31,7 @@ const dateRangeProps: PropDef[] = [
   { name: 'min', type: 'string', description: 'Minimum date (YYYY-MM-DD)' },
   { name: 'max', type: 'string', description: 'Maximum date (YYYY-MM-DD)' },
   { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'The years offered: in the panel, by the year grid (opened from the month title; years with no day inside min/max disabled); in the dialog, the months its list scrolls through' },
+  { name: 'monthPicker', type: 'boolean', default: 'false', description: 'Split the month title into a month button (a grid of the twelve months, to jump to one in one tap) and a year button (the year grid), in the docked panel (the dialog\'s months scroll). Not in M3, whose pickers only jump by year; settable app-wide with createM3UI({ defaults: { MDateRangePicker: { monthPicker: true } } })' },
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the picker' },

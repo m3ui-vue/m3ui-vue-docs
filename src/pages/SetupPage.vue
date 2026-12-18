@@ -148,7 +148,9 @@ const expressiveRows = [
 // Every prop defaults can set (M3ComponentDefaults / M3GroupDefaults in the library's types)
 const defaultsRows = [
   { key: 'fields', props: 'tonal' },
-  { key: 'MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MDatePicker, MDateRangePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector', props: 'tonal' },
+  { key: 'MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector', props: 'tonal' },
+  { key: 'MDatePicker, MDateRangePicker', props: 'tonal, monthPicker' },
+  { key: 'MDatePickerModal, MDatePickerInline', props: 'monthPicker' },
   { key: 'MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect', props: 'tonal, expressiveMenu' },
   { key: 'MTimePicker', props: 'tonal, vibrant' },
   { key: 'MTimePickerModal, MTimePickerInline, MTimeScroll', props: 'vibrant' },

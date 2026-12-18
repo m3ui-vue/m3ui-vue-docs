@@ -30,6 +30,7 @@ const props: PropDef[] = [
   { name: 'selectableDates', type: '(iso: string) => boolean', description: "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed" },
   { name: 'selectableYears', type: '(year: number) => boolean', description: 'Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled in the year grid, with all its days' },
   { name: 'yearRange', type: '[number, number]', default: '[1900, 2100]', description: 'First and last year the year grid offers and a typed date may fall in' },
+  { name: 'monthPicker', type: 'boolean', default: 'false', description: 'Split the month title into a month button (a grid of the twelve months, to jump to one in one tap) and a year button (the year grid). Not in M3, whose pickers only jump by year; settable app-wide with createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })' },
   { name: 'locale', type: 'string', description: "Locale for month/day names and the typed date's order. Falls back to the app's configured locale (createM3UI({ locale }))" },
   { name: 'prevMonthLabel', type: 'string', description: "Aria label for the previous-month button — defaults to the current locale's string" },
   { name: 'nextMonthLabel', type: 'string', description: "Aria label for the next-month button — defaults to the current locale's string" },

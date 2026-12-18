@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.2.2',
+    date: '2026-12-17',
+    changes: {
+      added: [
+        'Date pickers monthPicker: the month title splits into a month button (a grid of the twelve months) and a year button, to jump to a month in one tap',
+      ],
+    },
+  },
+  {
     version: '2.2.1',
     date: '2026-12-15',
     changes: {
