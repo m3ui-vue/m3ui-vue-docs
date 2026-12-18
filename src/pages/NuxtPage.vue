@@ -255,6 +255,8 @@ const options: PropDef[] = [
         <li><code>useSnackbarHost</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3SnackbarHost</code></li>
         <li><code>useConfirm</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Confirm</code></li>
         <li><code>useUndo</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Undo</code></li>
+        <li><code>useHotkeys</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Hotkeys</code></li>
+        <li><code>useHotkeyRegistry</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3HotkeyRegistry</code></li>
         <li><code>useNotification</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Notification</code></li>
         <li><code>useLocale</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Locale</code></li>
         <li><code>useDevice</code> <span class="arrow">&rarr;</span> <code class="is-new">useM3Device</code></li>

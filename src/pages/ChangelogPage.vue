@@ -26,9 +26,14 @@ const versions: Version[] = [
         'MCodeEditor cursorPosition: show or hide the expressive cursor-position pill',
         'Palettes from one color: pnpm create @m3ui-vue palette <id> <color> writes the stylesheet (light, dark, contrast levels); paletteCss() and the Node-safe @m3ui-vue/m3ui-vue/color entry',
         'MExpansionPanel expressive: tonal tiles with big corners; side by side they join into a group and the open one springs apart',
+        'useHotkeys and useHotkeyRegistry: shortcuts and sequences per component, quiet under a dialog, listed for a command palette (MCommandPalette hotkeys), a cheat sheet or a live rebinding editor',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',
+      ],
+      fixed: [
+        'MCodeEditor: long code could scroll into a blank gap after a click, or show nothing when created inside a closed panel',
+        'Shortcuts on a symbol (?) now fire whatever keyboard layout needs Shift to type it',
       ],
     },
   },

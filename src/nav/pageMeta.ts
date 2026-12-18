@@ -463,6 +463,7 @@ export const pageMeta: Record<string, PageMeta> = {
   useThemeTokens: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useThemeTokens.ts' },
   useToast: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useToast.ts' },
   useUndo: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useUndo.ts' },
+  useHotkeys: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useHotkeys.ts' },
   useWindowSizeClass: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useWindowSizeClass.ts' },
   'v-carousel-parallax': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vCarouselParallax.ts' },
   'v-click-outside': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vClickOutside.ts' },
