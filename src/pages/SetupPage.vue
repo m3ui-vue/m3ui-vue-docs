@@ -141,6 +141,7 @@ const expressiveRows = [
   { components: 'MTable, MDataTable, MVirtualTable, MTreeTable', prop: 'variant', value: "'expressive'", note: 'Rows 2dp apart with corners that round on hover, press and selection.' },
   { components: 'MCalendar, MScheduler', prop: 'variant', value: "'expressive'", note: 'The expressive calendar and scheduler.' },
   { components: 'Editors: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', prop: 'variant', value: "'expressive'", note: 'Tonal tiles with big corners instead of outlines, pill headers, morphing toolbar toggles (set expressive-contained per component for the framed look).' },
+  { components: 'MExpansionPanel', prop: 'variant', value: "'expressive'", note: 'Tonal tiles with extra-large corners; panels side by side join into a group and the open one springs apart.' },
   { components: 'The whole app', prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
   { components: 'The whole app', prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
 ]
@@ -159,6 +160,7 @@ const defaultsRows = [
   { key: 'MMenu, MContextMenu', props: 'variant' },
   { key: 'MTable, MDataTable, MVirtualTable, MTreeTable, MCalendar, MScheduler', props: 'variant' },
   { key: 'MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', props: 'variant' },
+  { key: 'MExpansionPanel', props: 'variant' },
   { key: 'MPrice (so every price of MProductCard, MCartItem, MOrderSummary)', props: 'currency, currencyDisplay, trimZeros' },
   { key: 'MBadge (tab badges too)', props: 'max' },
   { key: 'MNumberField', props: 'localized' },

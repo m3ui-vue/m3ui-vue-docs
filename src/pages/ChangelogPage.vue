@@ -25,6 +25,7 @@ const versions: Version[] = [
         '@m3ui-vue/m3ui-vue/testing: helpers to test your app (mountM3, finishAnimations, mockRect, drag, longPress, swipe, press…), with a new Testing guide',
         'MCodeEditor cursorPosition: show or hide the expressive cursor-position pill',
         'Palettes from one color: pnpm create @m3ui-vue palette <id> <color> writes the stylesheet (light, dark, contrast levels); paletteCss() and the Node-safe @m3ui-vue/m3ui-vue/color entry',
+        'MExpansionPanel expressive: tonal tiles with big corners; side by side they join into a group and the open one springs apart',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',

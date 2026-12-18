@@ -17,6 +17,13 @@ const panel2 = ref(false)
 const panel3 = ref(false)
 
 const uncontrolledDisabled = ref(true)
+const faq = ref<number | null>(0)
+const faqItems = [
+  { title: 'Shipping', icon: 'local_shipping', answer: 'Orders leave the warehouse within two working days.' },
+  { title: 'Returns', icon: 'undo', answer: 'Send it back within 30 days, unused, for a full refund.' },
+  { title: 'Warranty', icon: 'verified', answer: 'Two years on every product, parts and labor.' },
+  { title: 'Payment', icon: 'credit_card', answer: 'Cards, bank transfer and cash on delivery.' },
+]
 
 const panelProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'Panel header text (or the #title slot)' },
@@ -27,7 +34,7 @@ const panelProps: PropDef[] = [
   { name: 'expandable', type: 'boolean', default: 'true', description: 'false: a plain header row with nothing to open (no chevron, not a button), not dimmed like disabled' },
   { name: 'flush', type: 'boolean', default: 'false', description: 'The body with no padding, for edge-to-edge content such as a list' },
   { name: 'unmountOnClose', type: 'boolean', default: 'false', description: 'Unmount the body while closed (MCollapse\'s)' },
-  { name: 'variant', type: "'outlined' | 'filled' | 'elevated'", default: "'outlined'", description: 'Visual style of the panel container' },
+  { name: 'variant', type: "'outlined' | 'filled' | 'elevated' | 'expressive'", default: "'outlined'", description: "Visual style of the panel container. 'expressive': a tonal tile with extra-large corners; panels side by side join into a group (2dp apart, small inner corners) and an open one turns secondary-container and springs apart. Not an M3 spec look (M3 has no expansion panel): built from the M3 Expressive vocabulary of segmented lists. createM3UI({ expressive: true }) makes it the default." },
 ]
 
 const panelEvents: EventDef[] = [
@@ -104,6 +111,51 @@ const panel3 = ref(false)`"
         <MExpansionPanel title="Outlined" variant="outlined">Outlined content.</MExpansionPanel>
         <MExpansionPanel title="Filled" variant="filled">Filled content.</MExpansionPanel>
         <MExpansionPanel title="Elevated" variant="elevated">Elevated content.</MExpansionPanel>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="variant=&quot;expressive&quot;: tonal tiles with extra-large corners. Panels placed one after another join into a group; the open one turns secondary-container and springs apart from its neighbors, the body sitting in a tile of its own. Our plus: M3 has no expansion panel."
+      :code="`<template>
+  <div class=&quot;w-full&quot;>
+    <MExpansionPanel
+      v-for=&quot;(q, i) in questions&quot;
+      :key=&quot;q.title&quot;
+      variant=&quot;expressive&quot;
+      :title=&quot;q.title&quot;
+      :icon=&quot;q.icon&quot;
+      :model-value=&quot;open === i&quot;
+      @update:model-value=&quot;open = $event ? i : null&quot;
+    >
+      {{ q.answer }}
+    </MExpansionPanel>
+  </div>
+</template>`"
+      :script="`import { ref } from 'vue'
+import { MExpansionPanel } from '@m3ui-vue/m3ui-vue'
+
+// One open at a time, like an accordion
+const open = ref<number | null>(0)
+const questions = [
+  { title: 'Shipping', icon: 'local_shipping', answer: 'Orders leave the warehouse within two working days.' },
+  { title: 'Returns', icon: 'undo', answer: 'Send it back within 30 days, unused, for a full refund.' },
+  { title: 'Warranty', icon: 'verified', answer: 'Two years on every product, parts and labor.' },
+  { title: 'Payment', icon: 'credit_card', answer: 'Cards, bank transfer and cash on delivery.' },
+]`"
+    >
+      <div class="w-full">
+        <MExpansionPanel
+          v-for="(q, i) in faqItems"
+          :key="q.title"
+          variant="expressive"
+          :title="q.title"
+          :icon="q.icon"
+          :model-value="faq === i"
+          @update:model-value="faq = $event ? i : null"
+        >
+          {{ q.answer }}
+        </MExpansionPanel>
       </div>
     </ComponentDemo>
 
