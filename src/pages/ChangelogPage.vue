@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.3.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        '@m3ui-vue/m3ui-vue/testing: helpers to test your app (mountM3, finishAnimations, mockRect, drag, longPress, swipe, press…), with a new Testing guide',
+      ],
+    },
+  },
+  {
     version: '2.2.2',
     date: '2026-12-17',
     changes: {

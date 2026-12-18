@@ -117,6 +117,11 @@ const router = createRouter({
       meta: { title: 'Community' },
     },
     {
+      path: '/getting-started/testing',
+      component: () => import('./pages/TestingPage.vue'),
+      meta: { title: 'Testing' },
+    },
+    {
       path: '/getting-started/plugins',
       component: () => import('./pages/PluginsPage.vue'),
       meta: { title: 'Plugins' },

@@ -98,6 +98,7 @@ export const sections: DrawerSection[] = [
     items: [
       { value: '/getting-started/i18n', label: 'i18n', icon: 'translate', to: '/getting-started/i18n' },
       { value: '/getting-started/rtl', label: 'Right to left', icon: 'format_textdirection_r_to_l', to: '/getting-started/rtl' },
+      { value: '/getting-started/testing', label: 'Testing', icon: 'science', to: '/getting-started/testing' },
       { value: '/getting-started/plugins', label: 'Plugins', icon: 'extension', to: '/getting-started/plugins' },
       { value: '/getting-started/ai', label: 'AI agents', icon: 'smart_toy', to: '/getting-started/ai' },
     ],
