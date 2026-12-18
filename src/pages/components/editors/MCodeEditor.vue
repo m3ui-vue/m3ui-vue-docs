@@ -24,7 +24,7 @@ const asmCode = ref(`.global _start\n\n.section .text\n_start:\n    mov     $1, 
 const codeEditorProps: PropDef[] = [
   { name: 'modelValue', type: 'string', description: 'Editor content (v-model)' },
   { name: 'language', type: "'javascript' | 'typescript' | 'json' | 'html' | 'css' | 'python' | 'vue' | 'c' | 'cpp' | 'rust' | 'asm' | 'plain'", default: "'javascript'", description: 'Syntax language' },
-  { name: 'readonly', type: 'boolean', default: 'false', description: 'Read-only mode' },
+  { name: 'readonly', type: 'boolean', default: 'false', description: 'Read-only mode. No line is marked as the active one, and the expressive cursor pill is hidden unless cursorPosition is set' },
   { name: 'lineNumbers', type: 'boolean', default: 'true', description: 'Show line numbers' },
   { name: 'theme', type: "'light' | 'dark'", default: "'light'", description: 'Color theme' },
   { name: 'minHeight', type: 'string', default: "'200px'", description: 'Minimum editor height' },
@@ -39,6 +39,7 @@ const codeEditorProps: PropDef[] = [
   { name: 'validateDebounce', type: 'number', description: "Wait this long (ms) after the value stops changing before re-checking: one request for an async rule, not one per key. Defaults to its MForm's" },
   { name: 'name', type: 'string', description: 'The key of this field in its MForm' },
   { name: 'variant', type: "'standard' | 'expressive' | 'expressive-contained'", default: "'standard'", description: "The look: 'standard' is the outlined editor; 'expressive' a tonal tile with extra-large corners, a language pill, a live cursor-position pill, a tonal copy button that morphs, a line-number pill and a rounded active line; 'expressive-contained' puts the code in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default." },
+  { name: 'cursorPosition', type: 'boolean', default: '!readonly', description: 'Expressive variants: show the cursor-position pill (Ln 1, Col 1) in the header. Shown by default when the code can be edited, hidden when readonly.' },
 ]
 
 // The Expressive demo

@@ -23,6 +23,10 @@ const versions: Version[] = [
     changes: {
       added: [
         '@m3ui-vue/m3ui-vue/testing: helpers to test your app (mountM3, finishAnimations, mockRect, drag, longPress, swipe, press…), with a new Testing guide',
+        'MCodeEditor cursorPosition: show or hide the expressive cursor-position pill',
+      ],
+      changed: [
+        'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',
       ],
     },
   },

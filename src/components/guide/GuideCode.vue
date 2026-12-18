@@ -47,6 +47,7 @@ withDefaults(defineProps<{
           :language="(language as any)"
           :readonly="true"
           :line-numbers="false"
+          variant="expressive"
           min-height="40px"
           :max-height="maxHeight"
         />
