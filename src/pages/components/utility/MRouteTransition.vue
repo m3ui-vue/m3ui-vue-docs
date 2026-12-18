@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { MRouteTransition, MChip, MIconButton, MIcon, MButton, useRouteTransition } from '@m3ui-vue/m3ui-vue'
+import { computed, reactive, ref } from 'vue'
+import { MRouteTransition, MChip, MIconButton, MIcon, MButton, MSwitch, useRouteTransition } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import SlotsTable from '@/components/SlotsTable.vue'
@@ -41,11 +41,12 @@ function goBack() {
 }
 
 // A settings app many levels deep: long lists, breadcrumbs that jump back several levels at once
-interface SettingsNode { id: string; title: string; icon: string; children?: SettingsNode[] }
-const sectionsOf: [string, string][] = [
-  ['Network', 'wifi'], ['Display', 'brightness_6'], ['Sound', 'volume_up'], ['Notifications', 'notifications'],
-  ['Apps', 'apps'], ['Storage', 'storage'], ['Privacy', 'privacy_tip'], ['Security', 'lock'],
-  ['Accessibility', 'accessibility_new'], ['Battery', 'battery_full'], ['Location', 'location_on'], ['System', 'settings'],
+interface SettingsNode { id: string; title: string; icon: string; color: string; children?: SettingsNode[] }
+const sectionsOf: [string, string, string][] = [
+  ['Network', 'wifi', '#2F6E8F'], ['Display', 'brightness_6', '#C27A2C'], ['Sound', 'volume_up', '#7B4FA0'],
+  ['Notifications', 'notifications', '#B4432F'], ['Apps', 'apps', '#3F7D4E'], ['Storage', 'storage', '#5B6B7F'],
+  ['Privacy', 'privacy_tip', '#A23A5B'], ['Security', 'lock', '#2E7D7A'], ['Accessibility', 'accessibility_new', '#4D5FB0'],
+  ['Battery', 'battery_full', '#6E8B2F'], ['Location', 'location_on', '#B0562E'], ['System', 'settings', '#6B5B95'],
 ]
 const itemsOf: [string, string][] = [
   ['General', 'tune'], ['Advanced', 'construction'], ['Shortcuts', 'keyboard'], ['Defaults', 'restart_alt'],
@@ -53,21 +54,24 @@ const itemsOf: [string, string][] = [
   ['Usage', 'data_usage'], ['Limits', 'speed'], ['Schedule', 'schedule'], ['Profiles', 'person'],
   ['Language', 'translate'], ['Updates', 'system_update'],
 ]
-function branch(id: string, depth: number): SettingsNode[] {
+function branch(id: string, depth: number, color: string): SettingsNode[] {
   return itemsOf.map(([title, icon], i) => ({
     id: `${id}/${title.toLowerCase()}`,
     title,
     icon,
-    // The first five rows open another level, down to five levels
-    children: depth < 4 && i < 5 ? branch(`${id}/${title.toLowerCase()}`, depth + 1) : undefined,
+    color,
+    // The first five rows open another level, four levels in all; the last level is switches
+    children: depth < 4 && i < 5 ? branch(`${id}/${title.toLowerCase()}`, depth + 1, color) : undefined,
   }))
 }
 const settingsRoot: SettingsNode = {
   id: 'settings',
   title: 'Settings',
   icon: 'settings',
-  children: sectionsOf.map(([title, icon]) => ({ id: `settings/${title.toLowerCase()}`, title, icon, children: branch(`settings/${title.toLowerCase()}`, 2) })),
+  color: '#6750A4',
+  children: sectionsOf.map(([title, icon, color]) => ({ id: `settings/${title.toLowerCase()}`, title, icon, color, children: branch(`settings/${title.toLowerCase()}`, 2, color) })),
 }
+const switches = reactive<Record<string, boolean>>({})
 const trail = ref<SettingsNode[]>([settingsRoot])
 const deepDirection = ref<'forward' | 'back'>('forward')
 const deepPage = computed(() => trail.value[trail.value.length - 1]!)
@@ -278,7 +282,7 @@ function goBack() { direction.value = 'back'; stack.value = stack.value.slice(0,
 
     <ComponentDemo
       title="Many levels deep"
-      description="A settings app five levels deep, with long lists. Scroll, go in, go back: each list is where you left it, also going back before the transition ends, or several levels at once from the breadcrumbs. It plays the preset picked above."
+      description="A settings app four levels deep, each level with its own look, and long lists. Scroll, go in, go back: each list is where you left it, also going back before the transition ends, or several levels at once from the breadcrumbs. It plays the preset picked above."
       :code="`<MRouteTransition :preset=&quot;preset&quot; :direction=&quot;direction&quot; class=&quot;h-[520px]&quot;>
   <section :key=&quot;page.id&quot; class=&quot;h-full overflow-y-auto&quot;>
     <nav>
@@ -297,24 +301,61 @@ function back(to = trail.value.length - 2) { direction.value = 'back'; trail.val
       <div class="mx-auto w-full max-w-[380px] overflow-hidden rounded-[32px] border border-outline-variant bg-surface shadow-elevation-2">
         <MRouteTransition :preset="preset" :direction="deepDirection" class="h-[520px]">
           <section :key="deepPage.id" class="flex h-full flex-col overflow-y-auto bg-surface">
-            <div class="sticky top-0 z-10 bg-surface px-2 pb-2 pt-3">
+            <div v-if="trail.length === 1" class="px-5 pb-4 pt-8">
+              <h3 class="text-display-small text-on-surface">Settings</h3>
+              <div class="mt-4 flex h-12 items-center gap-3 rounded-full bg-surface-container-high px-4 text-on-surface-variant">
+                <MIcon name="search" />
+                <span class="text-body-large">Search settings</span>
+              </div>
+            </div>
+            <div
+              v-else-if="trail.length === 2"
+              class="flex h-48 shrink-0 flex-col justify-between p-3 text-white"
+              :style="{ background: `linear-gradient(160deg, ${deepPage.color}bb, ${deepPage.color})` }"
+            >
+              <MIconButton icon="arrow_back" label="Back" class="!text-white" @click="deepBack()" />
+              <div class="flex items-end gap-3 px-2 pb-1">
+                <MIcon :name="deepPage.icon" :size="44" class="opacity-85" />
+                <p class="text-headline-medium font-medium">{{ deepPage.title }}</p>
+              </div>
+            </div>
+            <div
+              v-else
+              class="sticky top-0 z-10 px-2 pb-2 pt-3"
+              :style="{ background: trail.length === 3 ? `color-mix(in srgb, ${deepPage.color} 18%, var(--color-surface))` : 'var(--color-surface-container)' }"
+            >
               <div class="flex items-center gap-1">
-                <MIconButton v-if="trail.length > 1" icon="arrow_back" label="Back" @click="deepBack()" />
+                <MIconButton icon="arrow_back" label="Back" @click="deepBack()" />
                 <h3 class="px-2 text-title-large font-medium text-on-surface">{{ deepPage.title }}</h3>
               </div>
-              <nav v-if="trail.length > 1" class="flex flex-wrap items-center gap-0.5 px-2 pt-1 text-label-medium text-on-surface-variant">
-                <template v-for="(n, i) in trail" :key="n.id">
-                  <MIcon v-if="i" name="chevron_right" :size="16" />
-                  <button
-                    type="button"
-                    class="cursor-pointer rounded-full px-1.5 py-0.5 hover:bg-on-surface/8 disabled:cursor-default disabled:font-medium disabled:text-primary disabled:hover:bg-transparent"
-                    :disabled="i === trail.length - 1"
-                    @click="deepBack(i)"
-                  >{{ n.title }}</button>
-                </template>
-              </nav>
             </div>
-            <div class="flex flex-col px-2 pb-3">
+            <nav v-if="trail.length > 1" class="flex flex-wrap items-center gap-0.5 px-4 py-2 text-label-medium text-on-surface-variant">
+              <template v-for="(n, i) in trail" :key="n.id">
+                <MIcon v-if="i" name="chevron_right" :size="16" />
+                <button
+                  type="button"
+                  class="cursor-pointer rounded-full px-1.5 py-0.5 hover:bg-on-surface/8 disabled:cursor-default disabled:font-medium disabled:text-primary disabled:hover:bg-transparent"
+                  :disabled="i === trail.length - 1"
+                  @click="deepBack(i)"
+                >{{ n.title }}</button>
+              </template>
+            </nav>
+
+            <div v-if="trail.length === 1" class="flex flex-col px-2 pb-3">
+              <button
+                v-for="item in deepPage.children"
+                :key="item.id"
+                type="button"
+                class="flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl px-3 text-start text-on-surface hover:bg-on-surface/8"
+                @click="deepOpen(item)"
+              >
+                <span class="flex size-10 items-center justify-center rounded-full text-white" :style="{ background: item.color }">
+                  <MIcon :name="item.icon" :size="22" />
+                </span>
+                <span class="flex-1 text-body-large">{{ item.title }}</span>
+              </button>
+            </div>
+            <div v-else-if="trail.length === 2" class="flex flex-col px-2 pb-3">
               <button
                 v-for="item in deepPage.children"
                 :key="item.id"
@@ -327,6 +368,34 @@ function back(to = trail.value.length - 2) { direction.value = 'back'; trail.val
                 <span class="flex-1 text-body-large">{{ item.title }}</span>
                 <MIcon v-if="item.children" name="chevron_right" class="text-on-surface-variant" />
               </button>
+            </div>
+            <div v-else-if="trail.length === 3" class="grid grid-cols-2 gap-3 px-4 pb-4">
+              <button
+                v-for="item in deepPage.children"
+                :key="item.id"
+                type="button"
+                class="flex aspect-[4/3] flex-col justify-between rounded-3xl p-3 text-start text-on-surface enabled:cursor-pointer"
+                :style="{ background: item.children ? `color-mix(in srgb, ${item.color} 22%, var(--color-surface-container))` : 'var(--color-surface-container)' }"
+                :disabled="!item.children"
+                @click="deepOpen(item)"
+              >
+                <MIcon :name="item.icon" :size="28" :style="{ color: item.color }" />
+                <span class="text-title-small font-medium">{{ item.title }}</span>
+              </button>
+            </div>
+            <div v-else class="mx-4 mb-4 overflow-hidden rounded-3xl bg-surface-container-low">
+              <label
+                v-for="item in deepPage.children"
+                :key="item.id"
+                class="flex min-h-16 cursor-pointer items-center gap-4 border-b border-outline-variant/40 px-4 last:border-0"
+              >
+                <MIcon :name="item.icon" class="text-on-surface-variant" />
+                <span class="flex-1">
+                  <span class="block text-body-large text-on-surface">{{ item.title }}</span>
+                  <span class="block text-body-small text-on-surface-variant">{{ switches[item.id] ? 'On' : 'Off' }}</span>
+                </span>
+                <MSwitch v-model="switches[item.id]" />
+              </label>
             </div>
           </section>
         </MRouteTransition>
