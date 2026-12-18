@@ -40,6 +40,48 @@ function goBack() {
   stack.value = stack.value.slice(0, -1)
 }
 
+// A settings app many levels deep: long lists, breadcrumbs that jump back several levels at once
+interface SettingsNode { id: string; title: string; icon: string; children?: SettingsNode[] }
+const sectionsOf: [string, string][] = [
+  ['Network', 'wifi'], ['Display', 'brightness_6'], ['Sound', 'volume_up'], ['Notifications', 'notifications'],
+  ['Apps', 'apps'], ['Storage', 'storage'], ['Privacy', 'privacy_tip'], ['Security', 'lock'],
+  ['Accessibility', 'accessibility_new'], ['Battery', 'battery_full'], ['Location', 'location_on'], ['System', 'settings'],
+]
+const itemsOf: [string, string][] = [
+  ['General', 'tune'], ['Advanced', 'construction'], ['Shortcuts', 'keyboard'], ['Defaults', 'restart_alt'],
+  ['History', 'history'], ['Permissions', 'admin_panel_settings'], ['Backups', 'backup'], ['Sync', 'sync'],
+  ['Usage', 'data_usage'], ['Limits', 'speed'], ['Schedule', 'schedule'], ['Profiles', 'person'],
+  ['Language', 'translate'], ['Updates', 'system_update'],
+]
+function branch(id: string, depth: number): SettingsNode[] {
+  return itemsOf.map(([title, icon], i) => ({
+    id: `${id}/${title.toLowerCase()}`,
+    title,
+    icon,
+    // The first five rows open another level, down to five levels
+    children: depth < 4 && i < 5 ? branch(`${id}/${title.toLowerCase()}`, depth + 1) : undefined,
+  }))
+}
+const settingsRoot: SettingsNode = {
+  id: 'settings',
+  title: 'Settings',
+  icon: 'settings',
+  children: sectionsOf.map(([title, icon]) => ({ id: `settings/${title.toLowerCase()}`, title, icon, children: branch(`settings/${title.toLowerCase()}`, 2) })),
+}
+const trail = ref<SettingsNode[]>([settingsRoot])
+const deepDirection = ref<'forward' | 'back'>('forward')
+const deepPage = computed(() => trail.value[trail.value.length - 1]!)
+function deepOpen(node: SettingsNode) {
+  if (!node.children) return
+  deepDirection.value = 'forward'
+  trail.value = [...trail.value, node]
+}
+function deepBack(to = trail.value.length - 2) {
+  if (to < 0 || to >= trail.value.length - 1) return
+  deepDirection.value = 'back'
+  trail.value = trail.value.slice(0, to + 1)
+}
+
 const groups = [
   { label: 'Material 3', names: ['fade', 'fade-through', 'shared-axis-x', 'shared-axis-y', 'shared-axis-z', 'container-transform'] },
   { label: 'Showier', names: ['ink', 'bloom', 'stack', 'cube', 'doors', 'page-turn', 'portal', 'blinds'] },
@@ -95,6 +137,7 @@ const props: PropDef[] = [
   { name: 'preset', type: 'string', default: 'useRouteTransition().preset', description: 'The preset to play: a built-in name or one added with defineTransitionPreset. A route\'s meta.transition wins over it' },
   { name: 'direction', type: "'forward' | 'back'", default: 'the router\'s', description: 'Play it forward or in reverse. Defaults to the last navigation\'s direction when the router was passed to useRouteTransition(router)' },
   { name: 'appear', type: 'boolean', default: 'false', description: 'Animate the first view too' },
+  { name: 'restoreScroll', type: 'boolean', default: 'true', description: 'Going back, scroll the view (and anything scrollable in it) to where it was left, as the browser\'s back button does, also when going back before the transition ends. Views going forward start at the top' },
 ]
 const slots: SlotDef[] = [
   { name: 'default', description: 'The current view, with a key that changes with it (a RouterView slot\'s component keyed by route.path). Both views share the container while they animate' },
@@ -230,6 +273,63 @@ function goBack() { direction.value = 'back'; stack.value = stack.value.slice(0,
             </section>
           </MRouteTransition>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Many levels deep"
+      description="A settings app five levels deep, with long lists. Scroll, go in, go back: each list is where you left it, also going back before the transition ends, or several levels at once from the breadcrumbs. It plays the preset picked above."
+      :code="`<MRouteTransition :preset=&quot;preset&quot; :direction=&quot;direction&quot; class=&quot;h-[520px]&quot;>
+  <section :key=&quot;page.id&quot; class=&quot;h-full overflow-y-auto&quot;>
+    <nav>
+      <button v-for=&quot;(n, i) in trail&quot; :key=&quot;n.id&quot; @click=&quot;back(i)&quot;>{{ n.title }}</button>
+    </nav>
+    <button v-for=&quot;item in page.children&quot; :key=&quot;item.id&quot; @click=&quot;open(item)&quot;>{{ item.title }}</button>
+  </section>
+</MRouteTransition>`"
+      :script="`const trail = ref([root])
+const direction = ref<'forward' | 'back'>('forward')
+const page = computed(() => trail.value.at(-1))
+function open(node) { direction.value = 'forward'; trail.value = [...trail.value, node] }
+// From a breadcrumb: back several levels in one go
+function back(to = trail.value.length - 2) { direction.value = 'back'; trail.value = trail.value.slice(0, to + 1) }`"
+    >
+      <div class="mx-auto w-full max-w-[380px] overflow-hidden rounded-[32px] border border-outline-variant bg-surface shadow-elevation-2">
+        <MRouteTransition :preset="preset" :direction="deepDirection" class="h-[520px]">
+          <section :key="deepPage.id" class="flex h-full flex-col overflow-y-auto bg-surface">
+            <div class="sticky top-0 z-10 bg-surface px-2 pb-2 pt-3">
+              <div class="flex items-center gap-1">
+                <MIconButton v-if="trail.length > 1" icon="arrow_back" label="Back" @click="deepBack()" />
+                <h3 class="px-2 text-title-large font-medium text-on-surface">{{ deepPage.title }}</h3>
+              </div>
+              <nav v-if="trail.length > 1" class="flex flex-wrap items-center gap-0.5 px-2 pt-1 text-label-medium text-on-surface-variant">
+                <template v-for="(n, i) in trail" :key="n.id">
+                  <MIcon v-if="i" name="chevron_right" :size="16" />
+                  <button
+                    type="button"
+                    class="cursor-pointer rounded-full px-1.5 py-0.5 hover:bg-on-surface/8 disabled:cursor-default disabled:font-medium disabled:text-primary disabled:hover:bg-transparent"
+                    :disabled="i === trail.length - 1"
+                    @click="deepBack(i)"
+                  >{{ n.title }}</button>
+                </template>
+              </nav>
+            </div>
+            <div class="flex flex-col px-2 pb-3">
+              <button
+                v-for="item in deepPage.children"
+                :key="item.id"
+                type="button"
+                class="flex min-h-14 items-center gap-4 rounded-2xl px-4 text-start text-on-surface enabled:cursor-pointer enabled:hover:bg-on-surface/8"
+                :disabled="!item.children"
+                @click="deepOpen(item)"
+              >
+                <MIcon :name="item.icon" class="text-on-surface-variant" />
+                <span class="flex-1 text-body-large">{{ item.title }}</span>
+                <MIcon v-if="item.children" name="chevron_right" class="text-on-surface-variant" />
+              </button>
+            </div>
+          </section>
+        </MRouteTransition>
       </div>
     </ComponentDemo>
 
