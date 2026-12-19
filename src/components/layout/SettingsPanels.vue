@@ -6,7 +6,8 @@
  * closes), so this only emits `seed`.
  */
 import { computed } from 'vue'
-import { MIcon, MSegmentedButton, MTooltip, useColorPalette, useTheme } from '@m3ui-vue/m3ui-vue'
+import { MIcon, MSegmentedButton, MTooltip, useColorPalette, useReducedMotion, useTheme } from '@m3ui-vue/m3ui-vue'
+import { siteMotionScheme, setSiteMotionScheme } from '@/composables/useSiteMotion'
 import { activeLocaleId, localeOptions, setSiteLocale } from '@/composables/useSiteLocale'
 import { siteDirection, setSiteDirection } from '@/composables/useSiteDirection'
 import {
@@ -46,6 +47,23 @@ const directionOptions = [
 const directionModel = computed({
   get: () => siteDirection.value as string,
   set: (v: string) => setSiteDirection(v as 'ltr' | 'rtl'),
+})
+const motionSchemeOptions = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'expressive', label: 'Expressive' },
+]
+const motionSchemeModel = computed({
+  get: () => siteMotionScheme.value as string,
+  set: (v: string) => setSiteMotionScheme(v as 'standard' | 'expressive'),
+})
+const { mode: motionMode } = useReducedMotion()
+const reduceOptions = [
+  { value: 'system', label: 'Follow device' },
+  { value: 'always', label: 'Always' },
+]
+const reduceModel = computed({
+  get: () => motionMode.value as string,
+  set: (v: string) => { motionMode.value = v as 'system' | 'always' },
 })
 const contrastOptions = [
   { value: 'standard', label: 'Default' },
@@ -148,6 +166,13 @@ const contrastModel = computed({
           <MIcon v-if="activeMonoFontId === f.id" name="check" :size="18" class="shrink-0" />
         </button>
       </div>
+    </section>
+
+    <section v-if="all">
+      <h3 class="mb-3 text-title-small font-medium text-on-surface-variant">Motion scheme</h3>
+      <MSegmentedButton v-model="motionSchemeModel" :options="motionSchemeOptions" class="w-full" />
+      <h3 class="mb-3 mt-4 text-title-small font-medium text-on-surface-variant">Reduce motion</h3>
+      <MSegmentedButton v-model="reduceModel" :options="reduceOptions" class="w-full" />
     </section>
 
     <section v-if="show('language')">

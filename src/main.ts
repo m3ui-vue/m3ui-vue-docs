@@ -12,6 +12,7 @@ import router from './router'
 import { siteLocale } from './composables/useSiteLocale'
 import './composables/useSiteFont' // applies the saved font before mount
 import './composables/useSiteDirection' // applies the saved reading direction before mount
+import { siteMotionScheme } from '@/composables/useSiteMotion'
 
 const app = createApp(App)
 app.use(router)
@@ -20,5 +21,5 @@ setPdfWorker(pdfWorker)
 // maplibre-gl 6 runs its worker from its own file, which a bundler has to be told about (MMap)
 setMapWorker(mapWorker)
 // 2.0.0 is the Expressive release: the site wears Compose's expressive color scheme and the bouncier motion scheme
-app.use(createM3UI({ locale: siteLocale, themeColor: 'surface', colorScheme: 'expressive', motionScheme: 'expressive' }))
+app.use(createM3UI({ locale: siteLocale, themeColor: 'surface', colorScheme: 'expressive', motionScheme: siteMotionScheme.value }))
 app.mount('#app')

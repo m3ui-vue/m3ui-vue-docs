@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /*
  * The page's top bar: a large M3 search bar pill (opens MSpotlightSearch) and, from the expanded size class up,
- * the site settings as a floating MToolbar (theme, direction, palette, font, language, GitHub). Narrower, the
+ * the site settings as a floating MToolbar (theme, direction, palette, font, motion, language, GitHub). Narrower, the
  * settings collapse into one "Customize" button that opens them all in a bottom sheet.
  */
 import { computed, ref } from 'vue'
@@ -19,6 +19,7 @@ import {
   MToolbar,
   MTooltip,
   useColorPalette,
+  useReducedMotion,
   useTheme,
   useWindowSizeClass,
 } from '@m3ui-vue/m3ui-vue'
@@ -37,6 +38,7 @@ import {
   setSiteMonoFont,
 } from '@/composables/useSiteFont'
 import { activeLocaleId, localeOptions, setSiteLocale } from '@/composables/useSiteLocale'
+import { siteMotionScheme, setSiteMotionScheme } from '@/composables/useSiteMotion'
 
 const props = defineProps<{ layout: 'compact' | 'rail' | 'docked'; panelOpen: boolean }>()
 defineEmits<{ menuClick: [] }>()
@@ -60,6 +62,10 @@ function openSeedPicker() {
   if (seed.value) seedDraft.value = seed.value.seed
   seedPickerOpen.value = true
 }
+
+// Motion: the scheme (docs-only, useSiteMotion) and the library's own reduced-motion choice
+const { mode: motionMode } = useReducedMotion()
+const setMotionMode = (v: unknown) => { motionMode.value = v as 'system' | 'always' }
 
 const sheetOpen = ref(false)
 function openSheet() {
@@ -177,6 +183,19 @@ const githubPath =
               <span :style="{ fontFamily: fontStack(f, 'mono') }">{{ f.label }}</span>
             </MMenuItem>
           </div>
+        </MMenuGroup>
+      </MMenu>
+      <MMenu variant="expressive" align="end">
+        <template #trigger="{ open }">
+          <MIconButton icon="motion_mode" label="Motion" morph :class="open && 'bg-on-surface/8'" />
+        </template>
+        <MMenuGroup title="Motion scheme" :model-value="siteMotionScheme" @update:model-value="(v: unknown) => setSiteMotionScheme(v as 'standard' | 'expressive')">
+          <MMenuItem value="standard" icon="animation" supporting-text="Calm springs, the M3 default" keep-open>Standard</MMenuItem>
+          <MMenuItem value="expressive" icon="motion_mode" supporting-text="Bouncier springs, M3 Expressive" keep-open>Expressive</MMenuItem>
+        </MMenuGroup>
+        <MMenuGroup title="Reduce motion" :model-value="motionMode" @update:model-value="setMotionMode">
+          <MMenuItem value="system" icon="devices" supporting-text="Follows the device's setting" keep-open>Follow device</MMenuItem>
+          <MMenuItem value="always" icon="motion_photos_off" supporting-text="Cuts animations down" keep-open>Always</MMenuItem>
         </MMenuGroup>
       </MMenu>
       <MMenu variant="expressive" align="end" :max-height="560">
