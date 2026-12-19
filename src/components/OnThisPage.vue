@@ -106,6 +106,8 @@ async function go(item: TocItem) {
 }
 
 let ro: ResizeObserver | null = null
+// Switching the direction moves the page column's free side without resizing anything: place the aside again
+let dirObserver: MutationObserver | null = null
 let settle: ReturnType<typeof setTimeout> | undefined
 
 onMounted(async () => {
@@ -117,6 +119,8 @@ onMounted(async () => {
   ro = new ResizeObserver(() => place())
   ro.observe(props.page)
   if (scroller) ro.observe(scroller)
+  dirObserver = new MutationObserver(() => place())
+  dirObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] })
   window.addEventListener('resize', place, { passive: true })
   // Scroll events don't bubble: listen in the capture phase to hear the app's scrolling <main>
   document.addEventListener('scroll', spy, { capture: true, passive: true })
@@ -133,6 +137,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   ro?.disconnect()
+  dirObserver?.disconnect()
   clearTimeout(settle)
   cancelAnimationFrame(frame)
   window.removeEventListener('resize', place)
