@@ -31,6 +31,7 @@ const versions: Version[] = [
         'useFormat and createFormatter: numbers, money, percent, compact, bytes, units, dates, relative times, durations, lists and plurals in the app language',
         'useAnnounce and announce: screen reader messages through live regions the whole app shares, moved into an open dialog; the drag-and-drop lists, Kanban, tabs, MResizable and MDice use them',
         'useReducedMotion: an in-app "reduce motion" setting switchable at runtime and stored; createM3UI({ reducedMotion }) is now its default',
+        'Dev-mode checks: console warnings while you develop for missing stylesheets, the library loaded twice, unnamed controls, unknown palettes, locale keys or defaults, and repeated ids (createM3UI devChecks)',
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',
@@ -40,6 +41,7 @@ const versions: Version[] = [
         'MCodeEditor: long code could scroll into a blank gap after a click, or show nothing when created inside a closed panel',
         'Shortcuts on a symbol (?) now fire whatever keyboard layout needs Shift to type it',
         'MSimpleCarousel: right to left, the next arrow jumped to the last item',
+        'Dialogs no longer close when a press that started inside (a slider dragged out) ends on the scrim',
       ],
     },
   },
