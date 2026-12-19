@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.3.1',
+    date: '2026-12-19',
+    changes: {
+      fixed: [
+        'MDataTable and MTable checkboxes="hover", expressive: the rows and the header no longer start cut short until hovered; only the checkbox fades',
+      ],
+    },
+  },
+  {
     version: '2.3.0',
     date: '2026-12-18',
     changes: {
