@@ -14,6 +14,7 @@ const components = [
   { name: 'MInfiniteCanvas', description: 'An endless surface to pan and zoom: positioned items, grid, snap, marquee selection, minimap.' },
   { name: 'MConnectionLayer', description: 'Wires between ports on any element: drag, tap or keyboard to connect, with rules and v-model.' },
   { name: 'MTransition', description: 'Material 3 navigation transitions: shared axis and fade through.' },
+  { name: 'MRouteTransition', description: 'Animated page changes for vue-router: 23 presets switchable at runtime, playing backward when you go back mid-way.' },
   { name: 'MContainerTransform', description: 'Whatever you tap (a card, a list item, a FAB) grows into the view it opens, and shrinks back.' },
   { name: 'MTransferList', description: 'Move items between two panels with optional per-panel search.' },
   { name: 'MHotkeys', description: 'Registers global keyboard shortcuts, with an optional on-screen overlay.' },
