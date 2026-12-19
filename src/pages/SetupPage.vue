@@ -167,7 +167,10 @@ const defaultsRows = [
 ]
 
 // The options main.ts shows, as a quick index above it
-const pluginOptions = ['palette', 'seed', 'storagePrefix', 'ripple', 'focusRing', 'motionScheme', 'reducedMotion', 'colorScheme', 'expressive', 'defaults']
+const devWarningCode = `[Vue warn]: [m3ui] MIconButton: has no accessible name, so screen readers announce it as an unnamed control. Pass \`label\` (or aria-label)
+  at <MIconButton icon="delete">
+  at <TrashList>`
+const pluginOptions = ['palette', 'seed', 'storagePrefix', 'ripple', 'focusRing', 'motionScheme', 'reducedMotion', 'colorScheme', 'expressive', 'defaults', 'devChecks']
 
 const optionalDeps = [
   { sub: 'code-editor', components: 'MCodeEditor, MJsonEditor', install: 'pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/lang-cpp @codemirror/lang-rust @codemirror/legacy-modes @codemirror/theme-one-dark' },
@@ -479,6 +482,26 @@ const optionalDeps = [
         which you can override:
       </p>
       <GuideCode label="main.css" icon="css" :code="safeAreaCode" language="css" />
+    </div>
+
+    <!-- Dev checks -->
+    <div class="mt-20 flex flex-col gap-5">
+      <GuideSection id="dev-checks" title="Warnings while you develop" overline="Dev checks" shape="Sunny" tone="tertiary">
+        <p>
+          While you develop, the library warns in the browser console about mistakes that don't throw but leave the app
+          broken or hard to use, each once, with the component trace that says where. A production build runs none of
+          them (your bundler replaces <code>process.env.NODE_ENV</code>), and <code>createM3UI({ devChecks: false })</code>
+          silences them.
+        </p>
+      </GuideSection>
+      <ul class="guide-prose list-disc space-y-1 ps-6">
+        <li><strong>A stylesheet that isn't loaded</strong>: the theme (no colors at all) or the component styles (no transitions or ripples).</li>
+        <li><strong>The library loaded twice</strong> (two versions in <code>node_modules</code>): theme, palette, dialogs' stacking and language end up split.</li>
+        <li><strong>Controls without an accessible name</strong>: MIconButton, an icon-only MFab or MToggleButton, a field without a <code>label</code>, a dialog without a <code>title</code> (pass <code>aria-label</code> where there's no visible text).</li>
+        <li><strong>Unknown values</strong>: a palette nothing defines, locale keys the library doesn't use (a typo), <code>defaults</code> entries no component reads.</li>
+        <li><strong>Repeated ids</strong>: options or tabs that share a value, rows, cards or tree nodes that share an id.</li>
+      </ul>
+      <GuideCode label="Console" icon="terminal" :code="devWarningCode" language="text" />
     </div>
   </div>
 </template>
