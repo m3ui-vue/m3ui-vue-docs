@@ -34,10 +34,12 @@ const versions: Version[] = [
       ],
       changed: [
         'MCodeEditor readonly: no active line and no cursor-position pill (unless cursorPosition is set), so code samples read clean',
+        'Reduced motion: more components jump instead of animating when the move isn\'t the user\'s finger (MShape morphs, toggle buttons, carousel arrows, keyboard reorders, sheet handle, scroll field); MShader holds a still frame',
       ],
       fixed: [
         'MCodeEditor: long code could scroll into a blank gap after a click, or show nothing when created inside a closed panel',
         'Shortcuts on a symbol (?) now fire whatever keyboard layout needs Shift to type it',
+        'MSimpleCarousel: right to left, the next arrow jumped to the last item',
       ],
     },
   },
