@@ -31,6 +31,7 @@ const versions: Version[] = [
         'useFormat and createFormatter: numbers, money, percent, compact, bytes, units, dates, relative times, durations, lists and plurals in the app language',
         'useAnnounce and announce: screen reader messages through live regions the whole app shares, moved into an open dialog; the drag-and-drop lists, Kanban, tabs, MResizable and MDice use them',
         'useReducedMotion: an in-app "reduce motion" setting switchable at runtime and stored; createM3UI({ reducedMotion }) is now its default',
+        'Date pickers with monthPicker: the arrows step the year while the month grid is open',
         'Dev-mode checks: console warnings while you develop for missing stylesheets, the library loaded twice, unnamed controls, unknown palettes, locale keys or defaults, and repeated ids (createM3UI devChecks)',
       ],
       changed: [

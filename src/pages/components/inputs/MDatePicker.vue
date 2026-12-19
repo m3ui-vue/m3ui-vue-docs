@@ -196,7 +196,7 @@ const today = new Date().toISOString().slice(0, 10)`"
 
     <ComponentDemo
       title="Month Selection"
-      description="month-picker splits the month title in two: the month opens a grid of the twelve months, to jump to one in one tap instead of stepping with the arrows, and the year opens the year grid. Months with no day inside min/max are disabled, this month is outlined and arrow keys move through the grid. A plus on M3, whose pickers only jump by year: off by default, or on app-wide with createM3UI({ defaults: { MDatePicker: { monthPicker: true } } })."
+      description="month-picker splits the month title in two: the month opens a grid of the twelve months, to jump to one in one tap instead of stepping with the arrows (while it is open, the arrows step the year), and the year opens the year grid. Months with no day inside min/max are disabled, this month is outlined and arrow keys move through the grid. A plus on M3, whose pickers only jump by year: off by default, or on app-wide with createM3UI({ defaults: { MDatePicker: { monthPicker: true } } })."
       :code="`<div class=&quot;grid w-full gap-4 sm:grid-cols-2&quot;>
   <MDatePicker v-model=&quot;date&quot; label=&quot;Docked&quot; month-picker />
   <MDatePicker v-model=&quot;date2&quot; label=&quot;Dialog&quot; mode=&quot;modal&quot; month-picker />
