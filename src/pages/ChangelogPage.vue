@@ -18,6 +18,17 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.3.3',
+    date: '2026-12-20',
+    changes: {
+      fixed: [
+        'MTabs: a scrollable row with an inline tabs array no longer jumps when you pick a far tab (the smooth scroll was cut short, so the indicator seemed to leap the wrong way)',
+        'MTabs: the indicator eases off from its first frame instead of leaping ahead',
+        'MScrollable (indicator and interactive scrollbars) and v-scrollbar: shrinking content near the end clamps the scroll at once, instead of creeping back 2px per frame',
+      ],
+    },
+  },
+  {
     version: '2.3.2',
     date: '2026-12-19',
     changes: {
