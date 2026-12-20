@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.3.2',
+    date: '2026-12-19',
+    changes: {
+      fixed: [
+        'MRouteTransition: sticky elements inside the routed pages stick again (the wrapper clips with overflow: clip, so it is no longer their scroll container)',
+      ],
+    },
+  },
+  {
     version: '2.3.1',
     date: '2026-12-19',
     changes: {
