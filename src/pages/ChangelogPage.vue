@@ -18,6 +18,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.3.4',
+    date: '2026-12-22',
+    changes: {
+      fixed: [
+        'MTextField: an outlined multiline field with its label inside the box (tonal, or label-position="inside") shows its top border again',
+      ],
+    },
+  },
+  {
     version: '2.3.3',
     date: '2026-12-20',
     changes: {

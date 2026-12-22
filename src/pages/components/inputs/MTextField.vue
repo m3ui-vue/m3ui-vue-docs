@@ -47,6 +47,7 @@ const affixMin = ref(false)
 const tonalOutlined = ref('')
 const tonalIcons = ref('Ada')
 const tonalError = ref('way too long a name')
+const tonalNotes = ref('')
 
 const textFieldExposed: PropDef[] = [
   { name: 'focus(options?) / blur()', type: 'function', description: 'Focus the field, or take focus away' },
@@ -183,6 +184,8 @@ const query = ref('')`"
   <MTextField v-model=&quot;tonalError&quot; label=&quot;Username&quot; error=&quot;Text input too long&quot; variant=&quot;outlined&quot; tonal />
   <MTextField model-value=&quot;Disabled&quot; label=&quot;Label&quot; disabled tonal />
   <MTextField model-value=&quot;Disabled&quot; label=&quot;Label&quot; disabled variant=&quot;outlined&quot; tonal />
+  <MTextField v-model=&quot;tonalNotes&quot; label=&quot;Notes&quot; multiline :rows=&quot;3&quot; tonal />
+  <MTextField v-model=&quot;tonalNotes&quot; label=&quot;Notes&quot; multiline :rows=&quot;3&quot; variant=&quot;outlined&quot; tonal />
 </div>`"
       :script="`import { ref } from 'vue'
 import { MTextField } from '@m3ui-vue/m3ui-vue'
@@ -190,7 +193,8 @@ import { MTextField } from '@m3ui-vue/m3ui-vue'
 const tonalFilled = ref('')
 const tonalOutlined = ref('')
 const tonalIcons = ref('Ada')
-const tonalError = ref('way too long a name')`"
+const tonalError = ref('way too long a name')
+const tonalNotes = ref('')`"
     >
       <div class="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <MTextField v-model="tonalFilled" label="Label" tonal />
@@ -201,6 +205,8 @@ const tonalError = ref('way too long a name')`"
         <MTextField v-model="tonalError" label="Username" error="Text input too long" variant="outlined" tonal />
         <MTextField model-value="Disabled" label="Label" disabled tonal />
         <MTextField model-value="Disabled" label="Label" disabled variant="outlined" tonal />
+        <MTextField v-model="tonalNotes" label="Notes" multiline :rows="3" tonal />
+        <MTextField v-model="tonalNotes" label="Notes" multiline :rows="3" variant="outlined" tonal />
       </div>
     </ComponentDemo>
 
