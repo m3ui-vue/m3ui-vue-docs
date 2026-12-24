@@ -19,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.4.0',
-    date: 'Unreleased',
+    date: '2026-12-24',
     changes: {
       added: [
         'MTour across pages: steps with a route, waiting for their target; it steps aside as a pill if you go elsewhere, and resumes',
