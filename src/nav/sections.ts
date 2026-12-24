@@ -31,7 +31,7 @@ export const iconMap: Record<string, string> = {
   MChatBubble: 'chat_bubble', MBottomSheet: 'drag_handle', MBottomSheetScaffold: 'vertical_split', MSideSheet: 'dock_to_right', MLoadingOverlay: 'hourglass_top', MWindow: 'picture_in_picture', MBar: 'web_asset',
   MTable: 'table_chart', MDataTable: 'table_view', MFilterBuilder: 'filter_alt', MTreeTable: 'account_tree', MVirtualTable: 'view_list', MSpreadsheet: 'grid_on',
   MFileUpload: 'upload_file', MImageCropper: 'crop', MDragDropList: 'drag_indicator', MTransferList: 'swap_horiz',
-  MScheme: 'format_paint', MHotkeys: 'keyboard', MInfiniteScroll: 'all_inclusive', MTour: 'tour', useDevice: 'devices',
+  MScheme: 'format_paint', MHotkeys: 'keyboard', MInfiniteScroll: 'all_inclusive', MTour: 'tour', MTourBeacon: 'fiber_new', MTourChecklist: 'checklist', useTour: 'tour', useDevice: 'devices',
   MCodeEditor: 'code', MDiffViewer: 'difference', MJsonEditor: 'data_object', MJsonViewer: 'data_array',
   MMarkdown: 'article', MTerminal: 'terminal', MRichTextEditor: 'format_bold',
   MCalendar: 'calendar_month', MScheduler: 'event_note', MKanban: 'view_kanban',
@@ -43,13 +43,13 @@ export const iconMap: Record<string, string> = {
   MGitGraph: 'commit', MHexEditor: 'hexagon', MFileExplorer: 'folder_open', MDockLayout: 'dashboard_customize', MEditorTabs: 'tab',
   MSkillTree: 'account_tree', MLeaderboard: 'leaderboard', MQuestTracker: 'flag', MDialogueBox: 'chat_bubble', MChessboard: 'chess', MAchievementCard: 'trophy', MVirtualGamepad: 'sports_esports', MCharacterStats: 'person', MEquipmentPanel: 'shield_person',
   useTheme: 'dark_mode', useThemeTokens: 'format_paint', useColorPalette: 'palette', useLocale: 'translate', usePageProgress: 'route', useDebounce: 'timer', haptics: 'vibration', useAutoGrow: 'expand', useFullscreen: 'fullscreen', useScrollReveal: 'animation', useScrollSpy: 'toc', useSpring: 'animation', useConfetti: 'celebration', useFireworks: 'flare', useReactions: 'add_reaction', useFieldBg: 'format_color_fill', useMap: 'map', useMapLayers: 'layers', useMapFilter: 'filter_alt',
-  'v-ripple': 'touch_app', 'v-reveal': 'animation', 'v-state-layer': 'layers', 'v-tooltip': 'tooltip', 'v-focus-ring': 'center_focus_strong', 'v-scroll-elevation': 'vertical_align_top', 'v-scrollbar': 'unfold_more', 'v-carousel-parallax': 'view_carousel', 'v-long-press': 'touch_app', 'v-swipe': 'swipe', 'v-click-outside': 'ads_click', 'v-skeleton': 'view_day', 'v-sparkle': 'auto_awesome',
+  'v-ripple': 'touch_app', 'v-reveal': 'animation', 'v-state-layer': 'layers', 'v-tooltip': 'tooltip', 'v-focus-ring': 'center_focus_strong', 'v-scroll-elevation': 'vertical_align_top', 'v-scrollbar': 'unfold_more', 'v-carousel-parallax': 'view_carousel', 'v-long-press': 'touch_app', 'v-swipe': 'swipe', 'v-click-outside': 'ads_click', 'v-skeleton': 'view_day', 'v-sparkle': 'auto_awesome', 'v-tour-step': 'tour',
 }
 
 // Top-level groups outside Components (Composables, Directives): one page per entry under
 // src/pages/<group>/<name>.vue, routed at /<group>/<lowercased name>.
-export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useFormat', 'useAnnounce', 'useToast', 'useConfirm', 'useUndo', 'useHotkeys', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'haptics', 'useDebounce', 'useAutoGrow', 'useFullscreen', 'useSpring', 'useScrollReveal', 'useScrollSpy', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan', 'useMathExpr', 'useUnits']
-export const directiveNames = ['v-ripple', 'v-state-layer', 'v-tooltip', 'v-focus-ring', 'v-scroll-elevation', 'v-scrollbar', 'v-carousel-parallax', 'v-long-press', 'v-swipe', 'v-click-outside', 'v-skeleton', 'v-sparkle', 'v-reveal']
+export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useFormat', 'useAnnounce', 'useToast', 'useConfirm', 'useUndo', 'useTour', 'useHotkeys', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'haptics', 'useDebounce', 'useAutoGrow', 'useFullscreen', 'useSpring', 'useScrollReveal', 'useScrollSpy', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan', 'useMathExpr', 'useUnits']
+export const directiveNames = ['v-ripple', 'v-state-layer', 'v-tooltip', 'v-focus-ring', 'v-scroll-elevation', 'v-scrollbar', 'v-carousel-parallax', 'v-long-press', 'v-swipe', 'v-click-outside', 'v-skeleton', 'v-sparkle', 'v-reveal', 'v-tour-step']
 
 // Deprecated public components: still documented, flagged in the drawer (and on their page)
 export const deprecatedNames = new Set(['MDatePickerModal', 'MDateRangePickerModal', 'MTimePickerModal', 'MColorPickerModal'])
@@ -145,7 +145,7 @@ export const sections: DrawerSection[] = [
       { value: '/components/tables', label: 'Tables', icon: 'table_chart', to: '/components/tables',
         children: ch('/components/tables', ['MTable', 'MDataTable', 'MTreeTable', 'MVirtualTable', 'MSpreadsheet', 'MFilterBuilder']) },
       { value: '/components/utility', label: 'Utility', icon: 'build', to: '/components/utility',
-        children: ch('/components/utility', ['MScheme', 'MFileUpload', 'MImageCropper', 'MDragDropList', 'MSwipeToDismiss', 'MSwipeActions', 'MZoomable', 'MInfiniteCanvas', 'MSelectionBox', 'MConnectionLayer', 'MTransferList', 'MTransition', 'MRouteTransition', 'MContainerTransform', 'MHotkeys', 'MInfiniteScroll', 'MTour']) },
+        children: ch('/components/utility', ['MScheme', 'MFileUpload', 'MImageCropper', 'MDragDropList', 'MSwipeToDismiss', 'MSwipeActions', 'MZoomable', 'MInfiniteCanvas', 'MSelectionBox', 'MConnectionLayer', 'MTransferList', 'MTransition', 'MRouteTransition', 'MContainerTransform', 'MHotkeys', 'MInfiniteScroll', 'MTour', 'MTourBeacon', 'MTourChecklist']) },
       { value: '/components/editors', label: 'Editors', icon: 'code', to: '/components/editors',
         children: ch('/components/editors', ['MCodeEditor', 'MDiffViewer', 'MJsonEditor', 'MJsonViewer', 'MPropertyGrid', 'MLogViewer', 'MMarkdown', 'MTerminal', 'MRichTextEditor']) },
       { value: '/components/advanced', label: 'Advanced', icon: 'auto_awesome', to: '/components/advanced',

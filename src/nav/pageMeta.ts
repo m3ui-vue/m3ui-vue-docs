@@ -417,6 +417,8 @@ export const pageMeta: Record<string, PageMeta> = {
   MToolbar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MToolbar.vue' },
   MTooltip: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTooltip.vue' },
   MTopAppBar: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTopAppBar.vue' },
+  MTourBeacon: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTourBeacon.vue' },
+  MTourChecklist: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTourChecklist.vue' },
   MTour: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTour.vue' },
   MTrackingTimeline: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTrackingTimeline.vue' },
   MTransferList: { entry: '@m3ui-vue/m3ui-vue', source: 'src/components/MTransferList.vue' },
@@ -465,6 +467,7 @@ export const pageMeta: Record<string, PageMeta> = {
   useTheme: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useTheme.ts' },
   useThemeTokens: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useThemeTokens.ts' },
   useToast: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useToast.ts' },
+  useTour: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useTour.ts' },
   useUndo: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useUndo.ts' },
   useHotkeys: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useHotkeys.ts' },
   useWindowSizeClass: { entry: '@m3ui-vue/m3ui-vue', source: 'src/composables/useWindowSizeClass.ts' },
@@ -480,4 +483,5 @@ export const pageMeta: Record<string, PageMeta> = {
   'v-sparkle': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vSparkle.ts' },
   'v-state-layer': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vStateLayer.ts' },
   'v-swipe': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vSwipe.ts' },
+  'v-tour-step': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vTourStep.ts' },
   'v-tooltip': { entry: '@m3ui-vue/m3ui-vue', source: 'src/directives/vTooltip.ts' },}

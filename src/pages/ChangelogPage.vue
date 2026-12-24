@@ -18,6 +18,23 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.4.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'MTour across pages: steps with a route, waiting for their target; it steps aside as a pill if you go elsewhere, and resumes',
+        'MTour mode="tutorial": learn by doing, with steps that move on when each thing is done, skip what already is, and hint only if you get stuck',
+        'MTour branches (choices, next), conditions (when), async beforeEnter and afterLeave, several targets, images and video, a mascot',
+        'useTour, defineTour and MTourHost: tours started from anywhere, remembered, resumed after a reload; automatic ones wait for a good moment, with a "Not now"',
+        'MTourBeacon (a dot on something new), MTourChecklist (getting started) and the v-tour-step directive',
+      ],
+      changed: [
+        'MTour: the target shows through a hole in the scrim that glides between steps, instead of being lifted; the card docks to the screen edge on phones (compact-layout="anchored" for the old way); focus is trapped and given back',
+        'MMascot talking: the mood\'s own mouth moves, with no circle over it',
+      ],
+    },
+  },
+  {
     version: '2.3.4',
     date: '2026-12-22',
     changes: {

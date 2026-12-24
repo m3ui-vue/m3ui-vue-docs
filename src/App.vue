@@ -3,11 +3,12 @@ import { onMounted, ref } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppShell from '@/components/layout/AppShell.vue'
 import BamboEasterEgg from '@/components/BamboEasterEgg.vue'
-import { palettes, useColorPalette, MPageProgress, MSpotlightSearch } from '@m3ui-vue/m3ui-vue'
+import { palettes, useColorPalette, MPageProgress, MTourHost, MSpotlightSearch } from '@m3ui-vue/m3ui-vue'
 import type { SpotlightResult } from '@m3ui-vue/m3ui-vue'
 import { pageProgressPosition, pageProgressThickness, pageProgressColor } from '@/composables/usePageProgressDemo'
 import { spotlightOpen } from '@/composables/useSpotlightSearch'
 import { searchIndex } from '@/nav/sections'
+import '@/tours'
 
 const route = useRoute()
 const router = useRouter()
@@ -50,6 +51,8 @@ function onSpotlightSelect(result: SpotlightResult) {
       </Transition>
     </RouterView>
   </AppShell>
+  <!-- Tours started with useTour() (src/tours.ts): out here so they go on while the pages change -->
+  <MTourHost />
   <!-- Bambo hides here: not in the example apps, which take the keyboard for themselves -->
   <BamboEasterEgg v-if="!route.meta.fullscreen" />
 </template>

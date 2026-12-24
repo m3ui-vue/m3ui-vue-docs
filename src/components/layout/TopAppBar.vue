@@ -112,6 +112,7 @@ const githubPath =
       v-ripple
       v-focus-ring
       aria-keyshortcuts="/"
+      data-tour="docs-search"
       @click="spotlightOpen = true"
     >
       <MIcon name="search" :size="24" class="shrink-0 text-on-surface" />

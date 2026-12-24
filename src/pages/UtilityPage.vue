@@ -19,7 +19,9 @@ const components = [
   { name: 'MTransferList', description: 'Move items between two panels with optional per-panel search.' },
   { name: 'MHotkeys', description: 'Registers global keyboard shortcuts, with an optional on-screen overlay.' },
   { name: 'MInfiniteScroll', description: 'Emits an event to load more content as the user scrolls near the bottom.' },
-  { name: 'MTour', description: 'A guided, step-by-step walkthrough that highlights elements on the page.' },
+  { name: 'MTour', description: 'Guided tours and hands-on tutorials: across routes, with branches, waiting for what each step needs.' },
+  { name: 'MTourBeacon', description: 'A pulsing dot on something new that explains it to who asks, and is gone once read.' },
+  { name: 'MTourChecklist', description: 'Getting started: what there is to learn, how much is done, and a short tour for each.' },
 ]
 </script>
 

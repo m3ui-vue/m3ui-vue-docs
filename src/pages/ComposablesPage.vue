@@ -20,6 +20,7 @@ const groups = [
       { name: 'useToast', description: 'Programmatic, imperative toast messages — no component to mount.' },
       { name: 'useConfirm', description: 'await confirm({ title, message }) — a confirmation dialog as a promise, nothing to mount.' },
       { name: 'useUndo', description: 'Undo and redo with an "Undo" snackbar and Ctrl+Z; commit an action once Undo is gone.' },
+      { name: 'useTour', description: 'Start tours from anywhere, across pages, remembered; automatic ones wait for a good moment.' },
       { name: 'useHotkeys', description: 'Keyboard shortcuts and g-then-i sequences per component; a registry for palettes, cheat sheets and rebinding.' },
       { name: 'useNotification', description: 'Programmatic notifications with squared corners, actions, and positioning.' },
       { name: 'usePageProgress', description: 'Drive the MPageProgress top bar by hand: start, set a percentage, done.' },
