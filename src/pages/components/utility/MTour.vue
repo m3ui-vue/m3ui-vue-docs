@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MTour, MButton, MSwitch, MTextField, useTour, vTourStep } from '@m3ui-vue/m3ui-vue'
+import { MDialog, MTour, MButton, MMultiSelect, MSwitch, MTextField, useTour, vTourStep } from '@m3ui-vue/m3ui-vue'
 import type { TourStep } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
@@ -179,6 +179,38 @@ const customSteps: TourStep[] = [
   { target: '#tour-custom-1', title: 'Paso 1', content: 'Etiquetas de botón personalizadas.', placement: 'bottom' },
   { target: '#tour-custom-2', title: 'Paso 2', content: 'Se cierra al pulsar "Listo".', placement: 'bottom' },
 ]
+
+const hoursOpen = ref(false)
+const hoursTour = ref(false)
+const hoursMode = ref<'tour' | 'tutorial'>('tour')
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const services = ref<string[]>(['dinner'])
+const serviceOptions = [{ value: 'lunch', label: 'Lunch' }, { value: 'dinner', label: 'Dinner' }]
+const hoursSteps: TourStep[] = [
+  { target: '@hours-services', title: 'Services', content: 'What you serve.' },
+  { target: '@hours-days', title: 'Opening hours', content: 'Taller than the dialog: only what shows is lit. Scroll it.' },
+  { target: '@hours-note', title: 'A note', content: 'Further down: the tour scrolls to it.' },
+]
+function showHours(mode: 'tour' | 'tutorial') {
+  hoursMode.value = mode
+  hoursOpen.value = true
+  setTimeout(() => { hoursTour.value = true }, 400)
+}
+const hoursCode = `<MDialog v-model="open" title="Opening hours" max-height="420px">
+  <MMultiSelect v-model="services" v-tour-step="'hours-services'" label="Services" :options="options" />
+  <div v-tour-step="'hours-days'">
+    <div v-for="day in days" :key="day" class="flex h-16 items-center justify-between">
+      <span>{{ day }}</span><span>12:00 – 23:00</span>
+    </div>
+  </div>
+  <MTextField v-model="note" v-tour-step="'hours-note'" label="Note" />
+</MDialog>
+<MTour v-model="tour" :steps="steps" />`
+const hoursScript = `const steps: TourStep[] = [
+  { target: '@hours-services', title: 'Services', content: 'What you serve.' },
+  { target: '@hours-days', title: 'Opening hours', content: 'Taller than the dialog: only what shows is lit.' },
+  { target: '@hours-note', title: 'A note', content: 'Further down: the tour scrolls to it.' },
+]`
 </script>
 
 <template>
@@ -224,6 +256,29 @@ const tourSteps: TourStep[] = [
         </div>
         <MButton @click="tourOpen = true">Start Tour</MButton>
         <MTour v-model="tourOpen" :steps="tourSteps" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Inside a Scrolling Dialog"
+      description="Only the part of the target that its scroll containers leave in sight is lit. Scrolled out completely, the highlight goes away and the card waits by the edge it left through. A target taller than its container is scrolled to its start."
+      :code="hoursCode"
+      :script="hoursScript"
+    >
+      <div class="flex flex-wrap gap-4">
+        <MButton icon="schedule" @click="showHours('tour')">Tour</MButton>
+        <MButton variant="outlined" icon="school" @click="showHours('tutorial')">Tutorial</MButton>
+        <MDialog v-model="hoursOpen" title="Opening hours" max-height="420px">
+          <MMultiSelect v-model="services" v-tour-step="'hours-services'" label="Services" :options="serviceOptions" />
+          <div v-tour-step="'hours-days'" class="my-4">
+            <div v-for="day in days" :key="day" class="flex h-16 items-center justify-between">
+              <span>{{ day }}</span><span>12:00 – 23:00</span>
+            </div>
+          </div>
+          <MTextField v-model="note" v-tour-step="'hours-note'" label="Note" />
+          <template #actions><MButton variant="text" @click="hoursOpen = false">Close</MButton></template>
+        </MDialog>
+        <MTour v-model="hoursTour" :steps="hoursSteps" :mode="hoursMode" />
       </div>
     </ComponentDemo>
 

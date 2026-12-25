@@ -18,6 +18,16 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.4.1',
+    date: '2026-12-24',
+    changes: {
+      fixed: [
+        'MTour: the highlight is cut to the part of the target you can see inside its scroll containers, goes away when it is scrolled out (the card waits by that edge), and a target taller than its container is scrolled to its start',
+        'MSelect, MMultiSelect, the autocompletes, MTreeSelect, MCascader, MAddressField and MMentionField have a single root: v-tour-step, other directives and v-show work on them',
+      ],
+    },
+  },
+  {
     version: '2.4.0',
     date: '2026-12-24',
     changes: {

@@ -19,6 +19,8 @@ const code = `<MButton v-tour-step="'new-order'" icon="add">New order</MButton>
         Names an element for tours, so their steps point at it with <code>'@name'</code>. It's the same as writing
         <code>data-tour="name"</code>. Several elements can share a name, such as an action that's in the rail on a
         computer and in the bottom bar on a phone: the tour takes the one on screen.
+        Vue only runs directives on components with a single root node: on one with more (MFab, MMenu, MRating,
+        MSearchBar…) write <code>data-tour="name"</code>, which every component takes.
       </p>
     </PageHeader>
     <ComponentDemo
