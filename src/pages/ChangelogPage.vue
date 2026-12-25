@@ -18,6 +18,23 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.4.2',
+    date: '2026-12-24',
+    changes: {
+      added: [
+        'MTour: required steps, with no "Skip step" button, for the ones the rest of a tutorial depends on',
+        'MTour and MTourHost: the actions slot gets waits, true while the step waits for the user to do something',
+      ],
+      changed: [
+        'MTour: jumping back with goTo() forgets the steps after that one, so Previous no longer leads forward again',
+      ],
+      fixed: [
+        'MTour: keyboard focus is not lost when a step to be done comes up, screen readers read a first one too, and a card without buttons has no empty space',
+        'MTourHost: its slots are typed and listed in the API reference',
+      ],
+    },
+  },
+  {
     version: '2.4.1',
     date: '2026-12-24',
     changes: {

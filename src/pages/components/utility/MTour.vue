@@ -41,7 +41,7 @@ const tourSlots: SlotDef[] = [
   { name: 'media', scope: '{ step, index }', description: "Replaces the step's image or video" },
   { name: 'indicator', scope: '{ index, count }', description: 'Replaces the "2 / 5" over the step' },
   { name: 'progress', scope: '{ index, count }', description: 'Replaces the progress dots' },
-  { name: 'actions', scope: '{ step, index, isFirst, isLast, busy, done, next, prev, close, choose }', description: 'Replaces the buttons' },
+  { name: 'actions', scope: '{ step, index, isFirst, isLast, busy, done, waits, next, prev, close, choose }', description: 'Replaces the buttons. waits: the step has an advanceOn the user hasn\'t met yet, so there\'s no Next to offer' },
   { name: 'paused', scope: '{ step, index, count, resume, close }', description: 'Replaces the pill shown while paused' },
 ]
 
@@ -74,6 +74,7 @@ const tourTypes: TypeDef[] = [
       { name: 'next', type: 'string | number | null | (ctx) => …', description: 'The step that follows, by id or index; null ends the tour there' },
       { name: 'choices', type: 'TourChoice[]', description: 'Answers offered in place of Next: { label, icon?, value?, next? }' },
       { name: 'advanceOn', type: "'click' | 'input' | 'change' | 'submit' | { event, target?, filter? } | (ctx) => boolean", description: 'Moves on when the user does it. A condition is reactive, and a step already done is passed over' },
+      { name: 'required', type: 'boolean', default: 'false', description: 'With advanceOn: no "Skip step" button while the step waits. The tour can still be closed or go back, and your own next() and goTo() work. Coming back to it, a condition already met offers Next; an event has to happen again' },
       { name: 'hint', type: 'string', description: 'More help, shown only once the step has been up for hintAfter' },
       { name: 'image / video / imageAlt', type: 'string', description: 'A picture or a muted looping video over the text' },
       { name: 'mood', type: 'MascotMood', description: "The mascot's mood in this step" },
@@ -112,6 +113,59 @@ const tutorialScript = `const steps: TourStep[] = [
   { target: '@note-save', title: 'Save', content: 'And that is all there is to it.', advanceOn: 'click' },
   { title: 'Your first note!', content: 'You learned it by doing it.', placement: 'bottom', mood: 'excited' },
 ]`
+
+// Required steps: the ones the rest depends on can't be skipped
+const formTour = ref<InstanceType<typeof MTour> | null>(null)
+const formTourOpen = ref(false)
+const formOpen = ref(false)
+const formName = ref('')
+const people = ref<string[]>([])
+const formSteps: TourStep[] = [
+  { id: 'open', target: '@form-add', title: 'Press Add', content: 'The next steps are in its form, so this one can\'t be skipped.', advanceOn: () => formOpen.value, required: true },
+  { target: '@form-name', title: 'What\'s their name?', content: 'This one you can skip.', advanceOn: 'input' },
+  { id: 'save', target: '@form-save', title: 'Save', content: 'Or cancel, and the tutorial goes back to the start.', advanceOn: () => false, required: true },
+  { id: 'end', title: 'Done!', content: 'And it really was saved.', placement: 'bottom' },
+]
+function startForm() {
+  formName.value = ''
+  formOpen.value = false
+  formTourOpen.value = true
+}
+function saveForm() {
+  people.value.push(formName.value.trim() || 'No name')
+  formOpen.value = false
+  formTour.value?.goTo('end')
+}
+function cancelForm() {
+  formOpen.value = false
+  formTour.value?.goTo('open')
+}
+const formCode = `<MButton v-tour-step="'form-add'" @click="formOpen = true">Add</MButton>
+
+<MDialog v-model="formOpen" title="New person" persistent>
+  <MTextField v-model="name" v-tour-step="'form-name'" label="Name" />
+  <template #actions>
+    <MButton variant="text" @click="cancel">Cancel</MButton>
+    <MButton v-tour-step="'form-save'" @click="save">Save</MButton>
+  </template>
+</MDialog>
+
+<MTour ref="tour" v-model="open" :steps="steps" mode="tutorial" />`
+const formScript = `const steps: TourStep[] = [
+  { id: 'open', target: '@form-add', title: 'Press Add', advanceOn: () => formOpen.value, required: true },
+  { target: '@form-name', title: 'What\'s their name?', advanceOn: 'input' },
+  // Saving moves it on from the code
+  { id: 'save', target: '@form-save', title: 'Save', advanceOn: () => false, required: true },
+  { id: 'end', title: 'Done!', placement: 'bottom' },
+]
+function save() {
+  formOpen.value = false
+  tour.value?.goTo('end')
+}
+function cancel() {
+  formOpen.value = false
+  tour.value?.goTo('open') // Previous doesn't lead back into the closed form
+}`
 
 // Branches: a question decides the rest
 const branchOpen = ref(false)
@@ -303,6 +357,27 @@ const tourSteps: TourStep[] = [
         <MButton v-tour-step="'note-save'" :icon="saved ? 'check' : 'save'" @click="saved = true">{{ saved ? 'Saved' : 'Save' }}</MButton>
         <MButton variant="outlined" icon="school" @click="startTutorial">Teach me</MButton>
         <MTour v-model="tutorialOpen" :steps="tutorialSteps" mode="tutorial" mascot />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Required Steps"
+      description="required takes the &quot;Skip step&quot; button away from a step the rest depends on. The tutorial can still be closed, minimized or go back, and your code can move it with next() and goTo(). Jumping back to an earlier step forgets the ones after it: cancel the form and see that there's no Previous."
+      :code="formCode"
+      :script="formScript"
+    >
+      <div class="flex w-full flex-wrap items-center gap-4">
+        <MButton v-tour-step="'form-add'" icon="person_add" @click="formOpen = true">Add</MButton>
+        <MButton variant="outlined" icon="school" @click="startForm">Teach me</MButton>
+        <span class="text-body-medium text-on-surface-variant">{{ people.length ? people.join(', ') : 'Nobody yet' }}</span>
+        <MDialog v-model="formOpen" title="New person" persistent>
+          <MTextField v-model="formName" v-tour-step="'form-name'" label="Name" />
+          <template #actions>
+            <MButton variant="text" @click="cancelForm">Cancel</MButton>
+            <MButton v-tour-step="'form-save'" @click="saveForm">Save</MButton>
+          </template>
+        </MDialog>
+        <MTour ref="formTour" v-model="formTourOpen" :steps="formSteps" mode="tutorial" />
       </div>
     </ComponentDemo>
 
