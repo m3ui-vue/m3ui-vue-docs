@@ -18,6 +18,20 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.4.3',
+    date: '2026-12-28',
+    changes: {
+      changed: [
+        'esLocale addresses the user as "tú" throughout, and deLocale as "du"',
+      ],
+      fixed: [
+        'MAnimatedNumber: digits read left to right on right-to-left pages (351 showed as 153), so in MPrice, MStatCard, MHeroStat, MLeaderboard and MHealthBar too',
+        'MCountdown: the inline variant without labels keeps its order on right-to-left pages',
+        'Text that was always in English comes from the locale: MTerminal\'s title, the options of a new MFormBuilder field, and names read by screen readers in MEmojiButton, MDashboardGrid and MInfiniteCanvas',
+      ],
+    },
+  },
+  {
     version: '2.4.2',
     date: '2026-12-24',
     changes: {
