@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "Estrutura de app completa: slots de gaveta, cabeçalho, conteúdo, rodapé e FAB.",
+ "xvq98qiq": "Estrutura do app",
+ "6g0j122h": "Layout de app completo com slots de gaveta, cabeçalho, conteúdo, rodapé e FAB. Use a prop height para colocá-lo dentro de um contêiner em vez de preencher a área visível.",
+ "5kvm6yen": "Gaveta à direita",
+ "3zmrx6nf": "Use drawerRight para colocar a gaveta no lado direito. Combine com MNavigationDrawer side=\"right\" para ter a borda correta.",
+ "flge978l": "Altura do contêiner (valor CSS). Use \"100%\" para ajustar ao pai em vez da área visível.",
+ "n13qj8dv": "Coloca o slot da gaveta no lado direito do layout",
+ "nswuemzp": "Navegação lateral (por exemplo, MNavigationDrawer). Use a prop drawerRight para colocá-la à direita.",
+ "xylsem3q": "Barra superior (por exemplo, MTopAppBar)",
+ "2cvd44gy": "Conteúdo principal com rolagem",
+ "o7vig4up": "Barra inferior ou área de status",
+ "wgp0oy5h": "Elementos flutuantes (por exemplo, MFab) renderizados fora da área de rolagem"
+}

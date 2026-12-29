@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Nachkommastellen der Kurse",
+ "3cmlge65": "Ein Live-Orderbuch für eine Börse oder einen Handelsbildschirm: Verkaufs- und Kaufaufträge mit Mengen, laufenden Summen und Tiefenbalken, dazwischen der letzte Preis und der Spread. Ändert sich die Menge eines Niveaus, blinkt es auf; <0>step</0> fasst Niveaus zu gröberen Stufen zusammen, und ein Klick auf ein Niveau löst ein Event aus, um etwa den Preis in einem Auftragsformular zu füllen.",
+ "jzv3chxn": "Live-Orderbuch mit Gruppierung",
+ "qlo9mf93": "Ein simulierter Feed, jede Sekunde aktualisiert. Ändere die Gruppierung; klicke auf ein Niveau, um seinen Preis ins Auftragsformular zu übernehmen.",
+ "ivs4qi01": "Geteiltes Layout",
+ "d4pxhjha": "layout=\"split\" stellt Kauf- und Verkaufsaufträge nebeneinander, die Tiefenbalken wachsen von der Mitte aus. Weniger Niveaus für ein kompaktes Widget.",
+ "jvihgffr": "Erforderlich. Kaufaufträge als [price, size], in beliebiger Reihenfolge",
+ "esqkjqe8": "Erforderlich. Verkaufsaufträge als [price, size], in beliebiger Reihenfolge",
+ "7u3jpkp6": "Angezeigte Niveaus pro Seite",
+ "60zlweoz": "Fasst Preise zu Stufen dieser Größe zusammen (Kaufaufträge werden ab-, Verkaufsaufträge aufgerundet)",
+ "jih5c1o7": "Nachkommastellen der Mengen",
+ "6uxe2a4j": "Zuletzt gehandelter Preis in der Mitte; sein Pfeil richtet sich nach dem vorherigen Wert",
+ "cttjyegs": "Verkaufs- über Kaufaufträgen oder nebeneinander",
+ "ggcrahun": "Lässt Niveaus aufblinken, deren Menge sich geändert hat",
+ "3hmoihsl": "Farbe der Kaufaufträge",
+ "yicficpc": "Farbe der Verkaufsaufträge",
+ "wdcvmoir": "Ersetzt die Zeile mit letztem Preis und Spread",
+ "rmbkhnua": "Ein Niveau wurde angeklickt"
+}

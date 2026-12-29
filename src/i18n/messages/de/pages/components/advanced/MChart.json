@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "Ein dünner Wrapper um Chart.js – Linien-, Balken-, Kreis-, Ring- und Netzdiagramme, deren Farben für Legende, Tooltip und Achsen automatisch dem aktiven M3-Theme folgen (hell/dunkel und jeder Palettenwechsel). Verfügbar über den Einstiegspunkt <0>/chart</0>.",
+ "yu5d7rq0": "MChart braucht Chart.js und vue-chartjs als Peer-Dependencies. Installiere sie mit: <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Folgt Theme und Palette",
+ "jw9p3ybm": "MChart gestaltet Achsen, Gitter, Legende und Tooltips nach dem aktuellen Theme und gibt auch Datensätzen ohne eigene Farben die des Themes: der Reihe nach primary, tertiary, secondary, success, error und outline (bei Kreis- und Ringdiagrammen pro Segment). Mit colors bestimmst du deine eigene Reihenfolge, aus M3-Rollen oder beliebigen CSS-Farben. Alles färbt sich um, wenn sich Theme, Palette oder Kontrast ändern: Stell sie hier um und fahr dann über einen Punkt.",
+ "iu4m4jav": "Balken und Linien",
+ "k7h6wtij": "Diagramme mit mehreren Datensätzen und eigenen Farben pro Reihe.",
+ "hbapr4gs": "Kreis und Ring",
+ "7p47im32": "Runde Diagramme mit unterschiedlichen Farben pro Segment.",
+ "icndgwam": "Netz",
+ "kkj7bixw": "Vergleichsdiagramm mit mehreren Achsen, ideal zum Vergleich von Funktionsumfängen.",
+ "dqn5umdo": "Eigene Optionen",
+ "3aoygn9a": "options wird tief mit den themenabhängigen Standardwerten von MChart zusammengeführt, du gibst also nur an, was du überschreiben willst – hier wird die Legende ausgeblendet.",
+ "17hkg3qz": "Diagrammtyp. Erforderlich – es gibt keinen Standardwert.",
+ "dbjq2ka1": "Datenobjekt von Chart.js mit labels und datasets. Erforderlich – es gibt keinen Standardwert.",
+ "l1stlwni": "Optionen von Chart.js, tief zusammengeführt mit den M3-Standardwerten von MChart (Farben für Legende, Tooltip und Achsen, die automatisch dem aktiven Theme folgen)",
+ "a6kmk9kr": "Höhe des Diagramms",
+ "nqufggit": "Farben für Datensätze ohne eigene, der Reihe nach (eine pro Reihe, bei Kreis- und Ringdiagrammen pro Segment): Namen von M3-Rollen oder beliebige CSS-Farben. Sie folgen dem Theme. Eigene Farben eines Datensatzes haben immer Vorrang"
+}

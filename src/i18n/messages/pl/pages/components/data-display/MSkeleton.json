@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "Kształt zastępczy na czas ładowania – tekst, koło, prostokąt lub prostokąt zaokrąglony – z animacją pulsu lub fali.",
+ "1uakzubt": "Różne kształty skeletonu dla różnych typów treści.",
+ "w4h91rem": "Animacja",
+ "4wt5h7ms": "Puls (domyślnie), fala (przesuwający się połysk) lub brak.",
+ "wbsnod18": "Kształt i rozmiar",
+ "szskj4v8": "radius dopasowuje narożniki do ładowanej treści, a klasy Tailwind ustalają rozmiar: domyślny rozmiar i narożniki wariantu ustępują klasom w-*, aspect-*, rounded-* i podobnym. Tutaj miniatury filmów (aspect-video, radius xl) obok tytułów i ikona aplikacji (radius md).",
+ "4rqvv4sx": "Skeleton karty",
+ "nzq0rvkb": "Składaj skeletony w kształty zastępcze dla prawdziwego interfejsu.",
+ "5c4h6pbf": "Kształt skeletonu",
+ "hhmeiz4x": "Szerokość CSS (domyślnie 100% lub 40px dla circular)",
+ "d9yweh26": "Wysokość CSS (domyślnie 14px dla text, 40px dla circular, w pozostałych przypadkach 100px)",
+ "ror03fu0": "Liczba wierszy tekstu (tylko wariant text) – ostatni wiersz ma 60% szerokości",
+ "cj00g093": "Styl animacji",
+ "fcml2acj": "Promień narożników: stopień kształtu M3 (none, xs 4px, sm 8px, md 12px, lg 16px, xl 28px, full) lub dowolna długość CSS, aby pasował do zastępowanej karty lub miniatury. Domyślnie taki jak w wariancie (działa też klasa Tailwind rounded-*)"
+}

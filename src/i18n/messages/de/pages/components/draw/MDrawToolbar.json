@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Rückgängig und Wiederholen",
+ "vj2vkeui": "Eine schwebende Toolbar für einen MDrawCanvas: Auswählen und Verschieben, Stifte, Radierer, Formen (mit Umschalter für die Füllung), Text, Farben (Farbfelder und eine Farbauswahl für alle anderen), Größen, Rückgängig und Wiederholen sowie Löschen, solange etwas ausgewählt ist. Setze sie in den Standard-Slot des Canvas; sie sitzt unten in der Mitte (gestalte ihr Wurzelelement, um sie zu versetzen). Aus <0>/draw</0>.",
+ "b4ehesuj": "Eigene Werkzeuge und Farben",
+ "4ktzdd2c": "Weniger Werkzeuge, eine eigene Palette und im Slot end ein Fit-Button, der fitView() des Canvas aufruft.",
+ "u17r9pe6": "Die angebotenen Werkzeuge. Stifte, Radierer und Formen teilen sich je einen Button (er merkt sich das zuletzt gewählte) mit einem Menü für die übrigen",
+ "9ignod4b": "Farbfelder",
+ "gr3n9n7s": "Angebotene Größen",
+ "pth43lw3": "Ein Button, der MColorPickerModal für jede beliebige Farbe öffnet; er zeigt die Farbe, solange sie keinem der Farbfelder entspricht",
+ "k8orawlp": "Eigene Steuerelemente am Anfang",
+ "k6x7bjv9": "Eigene Steuerelemente am Ende"
+}

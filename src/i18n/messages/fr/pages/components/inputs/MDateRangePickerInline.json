@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "Le titre au-dessus de la date en grand",
+ "up6ar2td": "Le sélecteur de plage de dates posé dans la page, le <0>DateRangePicker</0> de Compose : un en-tête avec le titre, la plage en grand et un bouton pour passer à la saisie des deux dates, au-dessus des mois : les jours de la semaine fixes en haut et tous les mois de yearRange les uns sous les autres, à faire défiler (VerticalMonthsList de Compose ; ni flèches ni grille des années). En mode calendrier, il mesure 568dp de haut (ContainerHeight) ; donnez-lui une classe de hauteur pour changer cela. Un clic commence la plage, le suivant la termine, et un jour antérieur la recommence. Pour un champ qui l’ouvre, utilisez MDateRangePicker ; pour une boîte de dialogue, MDateRangePicker avec mode=\"modal\" (le même contenu).",
+ "brnx8arr": "Sélecteur de plage de dates",
+ "rubnermc": "Choisissez un début et une fin ; la bande les relie. Choisir à nouveau commence une nouvelle plage.",
+ "ibf39j7b": "Saisie de la plage de dates",
+ "kdluwpn0": "display-mode=\"input\" commence par le DateRangeInput de Compose : les champs de début et de fin côte à côte. Une fin antérieure au début affiche « Invalid date range input » et la plage ne change pas.",
+ "wsbeb0dk": "Plage sélectionnée (v-model) — voir le type DateRange sur la page de MDateRangePicker. Change à chaque étape : end vaut null tant que la plage n’est choisie qu’à moitié",
+ "56wrz3kt": "La grille du mois, ou les deux dates saisies dans l’ordre de la locale (DisplayMode de Compose). v-model:display-mode conserve le choix du bouton bascule",
+ "4egyrffe": "Le titre au-dessus de la plage en grand ; false le masque. Par défaut : le « Sélectionner la plage » de la locale (« Saisir des dates » pendant la saisie)",
+ "dxhkapx1": "Affiche la plage en grand (« Start date - End date » tant qu’il n’y en a pas)",
+ "0vhxkx9t": "Les jours qui peuvent être choisis, en plus de min/max (SelectableDates.isSelectableDate de Compose) ; false affiche le jour désactivé et le refuse à la saisie",
+ "htrcejmu": "Les années qui peuvent être choisies (SelectableDates.isSelectableYear) : une année exclue est désactivée avec tous ses jours",
+ "iktyyv1h": "Les mois que parcourt la liste (tous les mois de ces années) et les années acceptées pour une date saisie",
+ "nwrxqz6t": "Locale pour les noms des mois et des jours et pour l’ordre des dates saisies. À défaut, la locale configurée dans l’application (createM3UI({ locale }))",
+ "fx3dmx9x": "La plage à chaque étape — alimente v-model",
+ "s1tolg5f": "Le texte en grand : « start - end » par défaut"
+}

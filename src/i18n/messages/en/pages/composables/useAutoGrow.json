@@ -1,0 +1,14 @@
+{
+ "dfnw2rpw": "Makes your own <0><textarea></0> grow with its text: a chat composer, a comment box, a post editor. Rows are measured from the textarea's own line height, padding and border, so it works however you style it. For a labeled form field, MTextField's <1>autoGrow</1> does the same.",
+ "1ad4e4rx": "Chat composer",
+ "t6v338ff": "One line to start, up to five, then it scrolls. Enter sends (Shift+Enter breaks the line) and the field shrinks back once it's cleared.",
+ "6sfelewn": "It sets the textarea's height and overflow inline; leave its height to it (no h-* or max-h-* classes)",
+ "qhnk54r1": "Width changes rewrap the text, so it measures again when the textarea gets wider or narrower",
+ "tj3ap698": "Call it inside <0>setup</0>: it lets go of the textarea when the component unmounts",
+ "pu41rahk": "Grows a <textarea> with its text, between minRows and maxRows rows, scrolling past the last one",
+ "kycwjdpx": "The textarea: a template ref works, and so does one that appears later (in a dialog)",
+ "duhmvbjj": "Fewest rows it shrinks to (default 1)",
+ "lm9kc0va": "Most rows it grows to; past them it scrolls. Unset grows without limit",
+ "i940icjf": "The text, when it changes without typing (cleared after sending, an emoji inserted): the height follows it. Typing is followed on its own",
+ "q1gniihs": "Measures again, for anything else that changes the text or its style"
+}

@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Schaltet die Seite ins Vollbild und bemerkt, wenn es verlassen wird. Nicht ein einzelnes Element, sondern die ganze Seite geht ins Vollbild: Der Teil deines Layouts, der wachsen soll, tut das per CSS, während Menüs, Dialoge und Tooltips drumherum weiter funktionieren. Ohne Fullscreen API (iPhone) wechselt <0>isFullscreen</0> trotzdem und Escape schaltet es aus, sodass ein Layout, das per CSS wächst, auch dort funktioniert; ebenso, wenn der Browser ablehnt (ein iframe ohne allowfullscreen). Ein Escape, das zuerst einen Dialog oder ein Menü schließt, verlässt das Vollbild nicht.",
+ "7qn06ua8": "Ein Panel, das den Bildschirm einnimmt",
+ "wz62epdg": "Solange isFullscreen aktiv ist, bedeckt das Panel den Bildschirm. Öffne im Vollbild das Menü: Es erscheint darüber.",
+ "1egu035k": "Browser erlauben Vollbild nur nach einer Nutzergeste: Rufe <0>enter</0> oder <1>toggle</1> aus einem Klick oder einem Tastendruck auf. Bei Ablehnung ändert sich nur der Zustand, wie ohne die API",
+ "mjijm2i3": "Mit einem eigenen Element als <0>target</0> ziehen die Menüs, Tooltips, Dialoge und Effekte der Bibliothek in dieses um, solange es im Vollbild ist (dann wird nur dieses Element gezeichnet)",
+ "wwnf5nfd": "Verschwindet die aufrufende Komponente, endet auch das Vollbild",
+ "sxvakkrl": "Vollbild für die Seite oder eines ihrer Elemente; bemerkt, wenn es verlassen wird (Esc, Zurück-Geste)",
+ "dpl5os6o": "Was ins Vollbild geht. Standard: die ganze Seite (<html>). Dein Layout entscheidet, was wächst, und nach <body> teleportierte Dialoge und Menüs bleiben sichtbar",
+ "xwdtjfki": "Wahr im Vollbild. Beschreibbar: Setzen startet oder beendet es, v-model:fullscreen von MFloorPlan kann es also direkt übernehmen. Oder lass dein Layout damit wachsen",
+ "sekei9xs": "Ob der Browser die Fullscreen API hat (false in Safari auf dem iPhone)",
+ "6xq7whlb": "Fragt den Browser (aus einem Klick oder Tastendruck: sonst lehnen Browser ab) und blendet auf Smartphones seine Navigationsoberfläche aus"
+}

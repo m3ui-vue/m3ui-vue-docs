@@ -66,7 +66,7 @@ const events: EventDef[] = [
 
     <ComponentDemo
       title="A workspace"
-      description="Drag a tab (Terminal, say) out of its row onto the editors' right half, or onto the very edge of the workspace. Drag the dividers. Double-click an empty part of a tab row, or use its ⤢ button, to maximize a group (Escape restores). Right-click a tab for Split right / Split down without dragging. The Layout JSON panel shows the v-model as it changes; Save and Restore keep it in localStorage. Escape cancels a drag."
+      description="Drag a tab (Terminal, say) out of its row onto the editors' right half, or onto the very edge of the workspace. Drag the dividers. Double-click an empty part of a tab row, or use its ⤢ button, to maximize a group (Escape restores). Right-click a tab for Split right / Split down without dragging. The Layout JSON panel shows the v-model as it changes; Save layout and Restore keep it in localStorage. Escape cancels a drag."
       flush
       :code="`<MDockLayout v-model=&quot;layout&quot; v-model:maximized=&quot;maximized&quot; :panels=&quot;panels&quot; class=&quot;h-[600px]&quot;>
   <template #explorer><MTree :nodes=&quot;tree&quot; /></template>

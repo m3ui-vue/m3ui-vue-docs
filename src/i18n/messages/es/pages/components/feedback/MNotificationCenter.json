@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "Una bandeja de entrada: notificaciones agrupadas por día con tiempos relativos, las no leídas marcadas, un filtro Todas / No leídas, Marcar todo como leído, y deslizar (o un botón, o Delete) para descartar. La lista es el v-model. Va donde la pongas: un menú bajo una campana, una hoja lateral, una página. Para avisos pasajeros está <0>useNotification()</0>.",
+ "hf43281k": "Bajo una campana",
+ "b30w9ngk": "La campana muestra cuántas hay sin leer. Abre una, deslízala de lado (o pasa el puntero para ver sus botones), filtra las no leídas o simula que llega una nueva.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model): leer y descartar la modifican.",
+ "yal6zf75": "El título del encabezado; por defecto, \"Notificaciones\", el texto del locale; vacío oculta el encabezado.",
+ "6voo1uxl": "El filtro Todas / No leídas.",
+ "2wxy99nn": "Deslizar de lado, el botón de descartar o Delete quitan una.",
+ "twdn156v": "Limita la altura de la lista, con scroll adentro (los encabezados de día quedan fijos).",
+ "diwzdpge": "Se hizo clic (o Enter): también se marca como leída.",
+ "25v4trrv": "Se descartó.",
+ "fhyo93c5": "Cambió la lista.",
+ "goj6wztj": "El contenido de una notificación.",
+ "maf2npgg": "Lo que se muestra cuando no hay nada que listar."
+}

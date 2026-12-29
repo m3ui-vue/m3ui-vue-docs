@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "Icône Material Symbols de début",
+ "l0ce555x": "Éléments compacts pour des filtres, de la saisie ou des actions — tons sémantiques nommés ou toute couleur CSS, avec icône, clic, sélection et suppression facultatifs. Avec <0>type</0>, c’est l’un des quatre chips de Material 3 : assist, filter, input ou suggestion.",
+ "ib7ahg52": "Chips Material 3",
+ "bgey6t7s": "Avec type, MChip est l’un des quatre chips de Material 3. Les chips d’assistance lancent une action ; les chips de suggestion en proposent une ; les chips de filtre basculent (v-model:selected) avec une coche qui apparaît en glissant ; les chips de saisie contiennent quelque chose que l’utilisateur a saisi, avec un avatar et un bouton de suppression. Les chips d’assistance, de filtre et de suggestion existent aussi en version surélevée.",
+ "0u8o6wxi": "Tons",
+ "ur0t7j90": "Tons sémantiques nommés et couleurs CSS personnalisées.",
+ "oqo4ip37": "Avec icônes et interaction",
+ "wsza0eap": "Chips cliquables, sélectionnables et désactivés. La forme d’un chip sélectionné se transforme en pilule complète.",
+ "wjvr8076": "Chips supprimables",
+ "65uajpw8": "Des chips que l’on peut retirer grâce à l’événement remove.",
+ "1i1h8qsp": "Ton de couleur ou toute chaîne de couleur CSS",
+ "ac8t0ja4": "État sélectionné/actif — à la sélection, la forme du chip passe d’un rectangle arrondi à une pilule complète",
+ "bvi2fe8e": "Affiche un bouton de suppression (X)",
+ "qprx6ioa": "Fait du chip un <button> interactif avec retour au survol, à l’appui et au focus (sinon, il est rendu en simple <span>)",
+ "ri1q926u": "L’un des quatre chips de Material 3, au style de la spécification et toujours interactif (tone ne s’applique pas) : assist (une action), filter (activé ou non avec v-model:selected ; une coche apparaît en glissant à la sélection), input (une saisie de l’utilisateur, avec un slot #avatar et removable), suggestion. Ne la définissez pas pour le chip générique coloré par tone",
+ "pexqrnuy": "Chips assist, filter et suggestion : surface-container-low avec l’élévation 1 au lieu d’un contour",
+ "40fghv50": "Chips avec type : une icône Material Symbols de fin (p. ex. arrow_drop_down sur un chip de filtre qui ouvre un menu)",
+ "mfsnzir5": "Émis lorsqu’on clique sur un chip cliquable et non désactivé",
+ "rmmur78v": "Émis lorsqu’on clique sur le bouton de suppression (X) (removable uniquement)",
+ "1y4e9ord": "Chips de filtre et de saisie : émis au clic avec le nouvel état de sélection — alimente v-model:selected"
+}

@@ -1,0 +1,16 @@
+{
+ "odfrhd9i": "The state behind <0>MPageProgress</0>, the thin loading bar at the top of the page. MPageProgress follows vue-router navigations by itself; call this to show it for anything else: a fetch, a save, an upload.",
+ "dsexcwse": "Around async work",
+ "tuw7kwtn": "start() when the work begins and done() when it ends. Watch the top of this page.",
+ "xkwizv4n": "Real progress",
+ "5953inhp": "When the work reports how far it got, set() the percentage instead of letting it trickle. progress and isActive are refs, so you can show the same value elsewhere.",
+ "p9cns1h5": "There is one bar for the whole app: overlapping <0>start()</0> calls restart it, and the first <1>done()</1> completes it",
+ "p214hfcj": "It works without any component mounted, but nothing shows unless an <0>MPageProgress</0> (or your own bar reading <1>progress</1>) is on the page",
+ "080r1snk": "To drive MPageProgress only by hand, turn off its router wiring with <0>:auto=\"false\"</0>",
+ "i1g6pnjx": "Returned object — module-level state, so MPageProgress and every call site stay in sync",
+ "cqwmm71m": "Current percentage, 0–100",
+ "jqo0zxum": "Whether the bar is showing",
+ "5hpbbu9v": "Shows the bar at 5% and trickles it toward 90% while the work runs",
+ "sekhcolq": "Sets a real percentage (clamped to 0–100), for work that reports progress",
+ "3cowlt9p": "Fills the bar and hides it 200ms later"
+}

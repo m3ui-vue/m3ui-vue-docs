@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Mode sélection",
+ "41nirvgb": "Le gestionnaire, avec les valeurs par défaut",
+ "ixokdh3l": "Le gestionnaire et ses réglages",
+ "vt3ywa6p": "Inactif tant que la valeur est true",
+ "dfvscqbn": "Appelle une fonction lorsqu’un élément est maintenu appuyé, avec un doigt, un stylet ou la souris. Un bouton maintenu ne déclenche pas de clic en plus, le menu d’appui prolongé du navigateur reste fermé et un déplacement du doigt (un défilement) annule l’appui.",
+ "l81q0vkf": "Cliquez sur le bouton, puis maintenez-le appuyé. L’attribut data-long-pressing le rétrécit pendant l’appui.",
+ "hc4z1xm9": "Le comportement habituel sur un téléphone : maintenir l’appui sur une photo lance la sélection, puis chaque toucher sélectionne. Faire défiler la grille ne la déclenche pas.",
+ "gejtqd4l": "Seul le bouton principal compte (clic gauche, toucher, stylet). Le gestionnaire reçoit le <0>pointerdown</0> qui a commencé l’appui, pour sa position",
+ "qvicp80h": "Une fois l’appui prolongé déclenché, le clic qui le termine est absorbé, tout comme le menu contextuel du navigateur (et la bulle copier/partager d’iOS)",
+ "uiiou8mg": "Au toucher, un défilement déplace le doigt au-delà de la tolérance : faire défiler une liste d’éléments à appui prolongé ne les déclenche donc pas",
+ "mn52cfgl": "Ce que v-long-press accepte",
+ "uhbkeml4": "Appelé une fois l’appui maintenu assez longtemps, avec le pointerdown qui l’a commencé",
+ "mc9wmqqd": "Durée de l’appui, en ms (500 par défaut)",
+ "z3tp316c": "Distance (px) que le pointeur peut parcourir avant que le geste compte comme un défilement ou un glissement et annule l’appui (10 par défaut)",
+ "wkvf366w": "Une courte vibration au déclenchement, si l’appareil le permet (true par défaut)",
+ "1294cq9t": "Aussi avec une souris (true par défaut) ; false le réserve au toucher et au stylet"
+}

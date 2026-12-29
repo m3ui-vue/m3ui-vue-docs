@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "A composable that reactively tracks whether the viewport is mobile-sized, backed by a single shared window resize listener regardless of how many components call it. With server rendering it starts from the viewport <0>createM3UI({ initialState: { viewport } })</0> was given (the Nuxt module keeps it in a cookie), so a phone gets its mobile markup from the server on instead of switching after it loads.",
+ "yryfrgiz": "Mobile Detection",
+ "0ol7ba2p": "Reactive composable that tracks whether the viewport is mobile-sized (< 768px).",
+ "q60061u7": "Breakpoint is fixed at <0>768px</0>, not currently configurable",
+ "h7nwp8cs": "The resize listener is shared — only one is ever attached to <0>window</0> regardless of how many components call <1>useDevice()</1>, ref-counted internally",
+ "uy43nq7d": "The listener is automatically removed once the last consumer unmounts, and re-attached (with a fresh read) if a new consumer mounts afterward",
+ "206vkcer": "The object returned by useDevice().",
+ "pl6u9ipt": "true when window.innerWidth is below the 768px breakpoint. Right from the first render in the browser; with server rendering, the viewport createM3UI was given (the Nuxt module's viewport cookie), else false"
+}

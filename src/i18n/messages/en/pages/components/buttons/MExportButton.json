@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "Disables the button",
+ "uwoxqikl": "Serializes the data prop and triggers a real browser download — no dependencies.",
+ "vdc730w6": "Export to CSV / JSON",
+ "javk43fg": "CSV fields are escaped (commas, quotes, newlines).",
+ "faqv8yoh": "Array of objects to export",
+ "mxvdtwyd": "Export format",
+ "t2qngu43": "Filename without extension — the extension is added automatically",
+ "hu20pu00": "Button label (overridden by the default slot); defaults to the locale's export string",
+ "wl1eu9ag": "Leading Material Symbol icon",
+ "mvsgpycv": "Visual style (same as MButton)",
+ "hv03b541": "Replaces the label text prop",
+ "38tn6jva": "Emitted after a successful download is triggered",
+ "pok6yvin": "Emitted if serialization or the download trigger fails"
+}

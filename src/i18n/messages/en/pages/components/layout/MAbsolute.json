@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Declarative absolute positioning without Tailwind classes. Supports manual offsets, placement shortcuts, and per-axis control. Pair it with <0>MRelative</0> as the positioning parent.",
+ "57cp7sf0": "Manual Offsets",
+ "bcjg9j4p": "Use top, right, bottom, left props for precise positioning.",
+ "3hy17z7w": "Inset Overlay",
+ "5zodrsar": "Use inset to fill the entire parent.",
+ "xpmxeqql": "Placement Shortcuts",
+ "asyrfqfg": "Use placement to position in corners, edges, or center without manual offsets.",
+ "ryb9xxcq": "Separate X / Y Offsets",
+ "uzgbo4tm": "Use offsetX and offsetY to set different distances per axis. They override the general offset prop.",
+ "bt2xnmw2": "Preset corner/edge placement",
+ "8mtcymgj": "Distance from edges when using placement (applies to both axes)",
+ "0jwi15vk": "Horizontal offset — overrides offset for the X axis",
+ "v8f3u6r4": "Vertical offset — overrides offset for the Y axis",
+ "drr2pv8l": "Top offset (number = px). Defaults to 8px when neither placement nor any of top/right/bottom/left is set",
+ "mctq5pqu": "Right offset",
+ "xru168f6": "Bottom offset",
+ "nensv0s6": "Left offset. Defaults to 8px when neither placement nor any of top/right/bottom/left is set",
+ "ydcyhucv": "Set all sides to 0"
+}

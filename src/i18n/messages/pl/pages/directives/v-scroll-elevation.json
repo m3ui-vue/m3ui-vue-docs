@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Twój własny nagłówek lub pasek narzędzi reaguje na przewijaną pod nim treść tak jak górny pasek aplikacji M3: gdy treść odsunie się od góry, przyjmuje kolor kontenera po przewinięciu (surface-container), a gdy wróci – odzyskuje poprzedni. Dostaje też atrybut <0>data-scrolled</0> do wszystkiego innego, co chcesz zmienić. Jeśli potrzebujesz pełnego paska aplikacji, robi to już <1>scrollBehavior</1> w MTopAppBar.",
+ "lzin2crb": "Nagłówek nad listą",
+ "40eritzh": "Przewiń listę: nagłówek przyjmuje kolor po przewinięciu, a dzięki transition-colors zmienia go płynnie.",
+ "xzfl3tvp": "Własny wygląd po przewinięciu",
+ "fc5y4826": "Z color: false ustawia tylko data-scrolled, więc wyglądem steruje wariant data-scrolled: z Tailwinda: tutaj cień i linia oddzielająca, po 40px.",
+ "bp90gyyl": "Po przewinięciu kolor jest ustawiany w stylu inline, więc ma pierwszeństwo przed klasą <0>bg-*</0> elementu, a na samej górze znów ustępuje jej miejsca",
+ "unpxcz39": "W M3 przewijanie zmienia tylko kolor (bez cienia); jeśli twój projekt go potrzebuje, dodaj cień przez <0>data-scrolled:</0>",
+ "t4rd8wtl": "Ref szablonu lub selektor, którego nie ma jeszcze przy montowaniu elementu, zostanie odnaleziony przy następnym renderowaniu",
+ "bra5uxxh": "Co przyjmuje v-scroll-elevation",
+ "6lrzwf34": "Śledzi okno",
+ "gaz8vj88": "Wyłączone (to samo co { disabled: true })",
+ "q6rpa7fh": "Śledzi element znaleziony przez ten selektor (to samo co { target })",
+ "hzg625g1": "To, co się przewija: element (może być ref szablonu), selektor CSS lub okno (domyślnie)",
+ "mh9zlk5i": "O ile (px) trzeba przewinąć, aby element uznać za przewinięty (domyślnie 0: dowolne przewinięcie)",
+ "7yjjs7cu": "Tło po przewinięciu (domyślnie var(--color-surface-container), kolor paska aplikacji M3 po przewinięciu); false nie zmienia koloru, więc [data-scrolled] stylujesz samodzielnie",
+ "hehokssz": "Wywoływane, gdy zmienia się stan przewinięcia",
+ "s78ldnyr": "Przestaje śledzić przewijanie, gdy true"
+}

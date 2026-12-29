@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "Un graphique en chandeliers (OHLC) pour les actions, les cryptomonnaies, les matières premières ou un taux de change, en simple SVG et sans bibliothèque de graphiques : chandeliers, volume, moyennes mobiles, dernier cours et un réticule avec les valeurs du chandelier. Faites glisser ou balayez pour remonter dans le temps, Ctrl + molette ou pincement pour zoomer ; quand le graphique a le focus, les flèches déplacent le réticule et <0>+</0>/<1>-</1> zooment. Il ne fait pas partie du point d’entrée <2>/chart</2>, il n’a donc pas besoin de chart.js.",
+ "kar4johs": "Cours quotidiens d’une action",
+ "p0v5zyiu": "Un an de chandeliers quotidiens avec des moyennes mobiles à 20 et 50 jours. reset() ramène la vue aux derniers chandeliers.",
+ "kuqbbzrc": "Flux en direct",
+ "y7wlr1pg": "Des chandeliers d’une minute mis à jour deux fois par seconde : remplacer le dernier chandelier le fait bouger, en ajouter un commence la minute suivante. La vue reste calée sur le plus récent tant qu’il est visible.",
+ "tqknll1e": "Obligatoire. { time, open, high, low, close, volume? }, du plus ancien au plus récent",
+ "q95mf4ts": "Hauteur en px (la largeur suit le conteneur)",
+ "zwx0tbfs": "Barres de volume sous les chandeliers, si les données contiennent le volume",
+ "n4p9kwao": "Périodes des moyennes mobiles simples, par exemple [20, 50]",
+ "tqy8ntzt": "Nombre de chandeliers visibles au départ (les derniers)",
+ "cd6kergd": "Couleur des chandeliers haussiers",
+ "8lu5oyiz": "Couleur des chandeliers baissiers",
+ "jxalj6du": "Décimales des cours",
+ "jsqri187": "Code ISO 4217 pour afficher les cours en devise",
+ "ooonv92n": "Ligne en pointillés et libellé au dernier cours de clôture",
+ "x5zfr4ew": "Remplace la légende O/H/L/C",
+ "dcjvlax8": "Le chandelier sous le réticule"
+}

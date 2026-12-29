@@ -1,0 +1,15 @@
+{
+ "9htk00ac": "Un point sur un <0>MMap</0> : une épingle dans le primary du thème ou votre propre contenu, déplaçable avec sa position en v-model, et un popup à vous qui s’ouvre au clic.",
+ "sxbk3slw": "Marqueurs et épingles",
+ "vnfxnvdg": "Des marqueurs avec votre propre contenu et un popup chacun, et des épingles ajoutées en cliquant sur la carte (faites-les glisser : leur position est un v-model).",
+ "842b06br": "Position (v-model avec draggable). Obligatoire.",
+ "svhcp6jd": "La couleur de l’épingle, une valeur de couleur simple (MapLibre l’écrit comme attribut SVG, où var() ne fonctionne pas). Par défaut, le primary du thème ; ignorée avec un contenu personnalisé.",
+ "3tozuw2k": "Permet à l’utilisateur de le faire glisser.",
+ "jc2k9pdk": "La partie posée sur lngLat. Par défaut, la pointe de l’épingle (le placement propre à MapLibre) et le centre d’un contenu personnalisé.",
+ "xa6jhavw": "Décalage en pixels. Celui de l’épingle par défaut, [0, -14] dans MapLibre, est ce qui place sa pointe sur lngLat.",
+ "mpnf2dmv": "Rotation en degrés.",
+ "lx1fapvb": "Déplacé vers une nouvelle position (draggable) : alimente v-model:lng-lat.",
+ "03kj664q": "Un clic sur le marqueur.",
+ "7su8amqf": "Le marqueur lui-même, à la place de l’épingle (n’importe quel élément, ancré selon anchor).",
+ "ahoebsqj": "Contenu d’un popup qui s’ouvre au clic sur le marqueur."
+}

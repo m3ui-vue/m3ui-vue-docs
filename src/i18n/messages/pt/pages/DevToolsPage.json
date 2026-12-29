@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Componentes para ferramentas de desenvolvimento, IDEs e consoles de administração: um grafo de commits, um editor hexadecimal, um explorador de arquivos, um espaço de trabalho com painéis acopláveis e abas de editor, um cliente de API, um painel de rede, um explorador de testes, um pipeline de CI, a configuração de atalhos e mais, feitos com partes do Material 3 (nenhum deles é um componente da especificação do M3). Eles exibem e editam os dados que você passa e emitem eventos; nada aqui faz solicitações nem executa testes por conta própria. Tudo na entrada principal, sem dependências: as faixas do grafo de commits, a árvore de painéis e o inspetor de bytes são pequenos motores da própria biblioteca, exportados também como funções comuns.",
+ "hinibtkr": "Um histórico de commits com seu grafo: faixas, curvas de branch e merge em cores de destaque, refs como chips, datas com Intl. Virtualizado.",
+ "xj070qu4": "Dados binários em hexadecimal e ASCII lado a lado: edição por nibble, ir até um deslocamento, grupos de bytes e um inspetor de dados, little ou big endian.",
+ "3xlxbke8": "Uma visualização de gerenciador de arquivos: árvore de pastas, lista ou grade, trilha de navegação, ícones por tipo de arquivo, seleção múltipla, renomear ali mesmo e arrastar para mover.",
+ "yzvsykaf": "Um espaço de trabalho de IDE com painéis acopláveis em abas: arraste uma aba para dividir ou unir grupos, maximize e salve o layout como JSON.",
+ "oe1h2ng2": "Abas de editor: ponto de alterações não salvas que vira fechar, abas fixadas, arrastar para reordenar, fechar com o clique do meio, menus de mais opções e de contexto.",
+ "rvv5a0jx": "Um construtor de solicitações no estilo do Postman: método, URL sincronizada com seus parâmetros, autenticação, cabeçalhos e corpo, e depois Enviar.",
+ "ij0q1qgr": "A resposta: status por classe, tempo e tamanho, o corpo formatado, bruto ou em prévia, cabeçalhos e cookies.",
+ "crcxz69h": "Um registro de rede no estilo DevTools com uma cascata de DNS, conexão, TLS, espera e download, virtualizado.",
+ "xju9nlix": "Um explorador de testes: suítes e testes com status e durações, filtros e falhas com um diff.",
+ "904b07yo": "Um pipeline de CI como fases de jobs com conectores, durações ao vivo, novas tentativas e execuções manuais.",
+ "24oxzf2a": "Configuração de atalhos de teclado: grave um atalho pressionando as teclas, com conflitos, pesquisa e redefinição.",
+ "87djguk4": "Um letreiro sem fim de logotipos, manchetes ou cards, que pausa ao passar o cursor e se esmaece nas bordas."
+}

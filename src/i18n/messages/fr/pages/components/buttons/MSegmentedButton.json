@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "Sélection multiple",
+ "stft8ac4": "Autorise plusieurs sélections",
+ "lmgrnerv": "Émis au changement de sélection — alimente v-model",
+ "oh57uwff": "Une rangée de segments réunis pour choisir parmi un petit ensemble d’options liées — à sélection unique ou multiple.",
+ "ul5as39v": "Sélection unique",
+ "2dymoabz": "Un seul segment peut être actif à la fois. Les segments se partagent la largeur à égalité ; celui qui est sélectionné montre une coche qui surgit sur un ressort pendant que son libellé glisse de côté pour rester centré.",
+ "z0q61pr5": "Plusieurs segments peuvent être actifs en même temps. Avec une icône, l’icône et la coche se remplacent en fondu enchaîné.",
+ "guh5bos1": "Valeur sélectionnée, ou valeurs avec multiSelect (v-model) ; typées d’après les valeurs des options (MSegmentedButton est générique sur V extends string | number)",
+ "bz9325ii": "Densité du bouton",
+ "ncnhhmrb": "Couleur du segment sélectionné",
+ "0prhyxf4": "Dans un MForm ou avec rules, un segment doit être sélectionné",
+ "if71uj9z": "Valeur de l’option. Typez les options (SegmentedOption<'a' | 'b'>[], ou as const) et v-model reçoit ce type",
+ "o44pqbhl": "Texte du segment",
+ "iozs62l6": "Nom de l’icône Material Symbols. Affichée tant que le segment n’est pas sélectionné ; remplacée par la coche en fondu enchaîné à la sélection",
+ "8f9gly2z": "Désactive le segment"
+}

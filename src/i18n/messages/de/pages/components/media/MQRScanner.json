@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "Das Seitenverhältnis der Vorschau.",
+ "2nvvvi7k": "Fehler bei der Kamera; die Komponente sagt das bereits selbst.",
+ "ijmpp3fr": "Liest QR-Codes und Barcodes mit der Kamera, durch einen M3-Sucher, der bei jedem Treffer aufblitzt. Verwendet den BarcodeDetector des Browsers (Chrome und Edge, unter Android und auf dem Desktop); für Browser ohne ihn (Firefox, Safari auf dem Desktop) übergibst du einen eigenen Detektor wie jsQR, sonst meldet die Komponente, dass der Browser es nicht kann. Braucht https (oder localhost): Probier es auf einem Smartphone mit einem beliebigen QR-Code aus.",
+ "mn3hv31i": "Scannen und Treffer auflisten",
+ "ajkg8kok": "Schalte die Kamera ein und richte sie auf einen QR-Code: Jeder Treffer landet in der Liste (Links lassen sich öffnen). Derselbe Code wird zwei Sekunden lang nicht wiederholt.",
+ "lhmqg5pd": "Der zuletzt gelesene Code (v-model).",
+ "fa916iak": "Wonach BarcodeDetector sucht: 'qr_code', 'ean_13', 'code_128', 'data_matrix'…",
+ "4ztwr1nh": "Dein Lesemodul für Browser ohne BarcodeDetector (Firefox, Safari auf dem Desktop): (frame: ImageData) => { rawValue, format } | null, z. B. jsQR(frame.data, frame.width, frame.height).",
+ "wlg9ydle": "Stoppt die Kamera nach dem ersten Code.",
+ "ceyu6l67": "Wie oft gesucht wird, in ms.",
+ "txz3gwa0": "Welche Kamera.",
+ "s86w3gzt": "Startet beim Mounten statt per Klick auf den Button.",
+ "8m55jw4w": "{ rawValue, format }: Ein Code wurde gelesen (derselbe wird 2 s lang nicht wiederholt).",
+ "8t3iwo15": "Ein Code wurde gelesen (sein Text)."
+}

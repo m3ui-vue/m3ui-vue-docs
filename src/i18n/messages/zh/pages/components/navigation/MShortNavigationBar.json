@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "当前项的值，v-model",
+ "ijt4wlb8": "导航栏各项的数组（参见下方的类型）",
+ "k8nnd925": "当页面绘制到底部和两侧的安全区域（手势栏、刘海）之下时，为导航栏添加相应内边距。如果导航栏不在屏幕底部，请关闭",
+ "2yvyee6l": "把选中项的图标绘制为填充样式（Material Symbols 的 FILL 轴，200ms 平滑过渡），无需另外指定 selectedIcon。这是额外提供的功能，Compose 中没有。项的 selectedIcon 优先；项自己的 fillSelected 会覆盖此设置",
+ "u42gupoc": "容器颜色，同 Compose 的 containerColor：M3 角色（'surface-container-high'）或任意 CSS 颜色（'transparent' 表示无）",
+ "m33psn3l": "内容颜色（Compose 的 contentColor）：文字颜色和 --m3-content-color。默认为与 containerColor 搭配的角色（contentColorFor）；各项保持自己的颜色",
+ "drrczgx7": "点击某一项时触发，用于支持 v-model",
+ "g65yh8lf": "该项选中时显示的图标（Compose 换用填充图标）；默认为 icon",
+ "4lxlz74d": "为该项覆盖导航栏的 fillSelected（额外提供的功能，Compose 中没有）",
+ "yy79yhj0": "图标上显示的数字徽标",
+ "tbs1xuql": "显示小圆点徽标，而不是数字",
+ "rq8wxap4": "不可选择：图标和标签变暗到 38%，没有悬停效果",
+ "ip8jg1b7": "M3 Expressive 的较矮导航栏（64dp，MNavigationBar 则为经典的 80dp）。它是真正独立的组件，而不只是尺寸变体。",
+ "5jzkhjy8": "等宽排列：小屏幕",
+ "7ltm3lu9": "默认方式：各项从一端到另一端填满导航栏，图标在上方，与手机竖屏时完全一样。selectedIcon 在选中该项时换用另一个图标（Alerts）。",
+ "2hnsy79z": "居中 + 图标在起始侧：中等屏幕",
+ "v2a9nqev": "arrangement='centered' 把各项集中到中间，而不是拉伸；iconPosition='start' 把图标放在标签旁，共用一个胶囊。在手机横屏或折叠屏/平板上，建议两者一起使用。",
+ "9vnxnj5t": "禁用项",
+ "cpntda7u": "在项上设置 disabled 会使其不可选择：图标和标签变暗到 38%，没有悬停效果，例如当前账号尚不可用的版块。",
+ "6psyudlr": "'equal' 从一端到另一端填满导航栏（小屏幕）；'centered' 把各项集中到中间，建议用于中等/横向屏幕",
+ "9nagnb11": "'top' 把图标叠放在标签上方；'start' 把图标放在标签旁，共用一个更宽的胶囊，通常与 arrangement='centered' 搭配"
+}

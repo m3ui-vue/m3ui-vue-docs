@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "标题前的 Material Symbol",
+ "vc0dz084": "带可撕副券的票券：登机牌、汽车票或火车票、演唱会或电影票、优惠券。一条带两个缺口的齿孔线隔开副券，那里通常放要扫描的码：在它的 slot 中放入 <0>MQRCode</0> 或 <1>MBarcode</1> 即可。缺口是真正镂空的（使用 mask），因此票券可以放在任何背景上。",
+ "w9u6g8uq": "登机牌",
+ "oa2901dc": "纵向，像手机钱包中那样：带时间的航线、突出座位的各个字段，副券中是二维码。",
+ "a8bzxdsg": "活动入场券与汽车票",
+ "vywbpc5x": "横向，副券在右侧。使用自定义头部和颜色；汽车票使用 transport=\"directions_bus\"。",
+ "8cq4o1xw": "彩色横条中的标题：航空公司、活动、电影",
+ "imbqazrl": "标题下方的一行文字",
+ "uct7wd28": "横条颜色：颜色角色（primary、secondary、tertiary、error、success）或任意 CSS 颜色",
+ "l3o680yo": "{ code, name?, time? }，行程起点",
+ "bhj31lha": "{ code, name?, time? }，行程终点",
+ "89z8cakw": "from 与 to 之间的 Material Symbol（directions_bus、train、directions_boat…）",
+ "zm6q5try": "{ label, value, strong? }，以网格排布",
+ "g4nyvbmh": "副券在主体旁边，或像手机登机牌那样在主体下方",
+ "y8ccpagh": "横向时副券的宽度",
+ "4rff6mkr": "齿孔线处缺口的半径，单位 px",
+ "2l3x4sns": "替换横条中的标题行（logo、状态 chip）",
+ "ihf5tyn2": "主体的内容，位于行程和字段下方",
+ "ydrkf2k3": "可撕副券的内容：二维码、条形码、编号"
+}

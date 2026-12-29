@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Sélecteur de date",
+ "0bpxe19f": "Dates sélectionnables",
+ "g4e7wru1": "Le sélecteur de date posé dans la page, le <0>DatePicker</0> de Compose : un en-tête avec le titre, la date choisie en grand et un bouton pour passer à la saisie au clavier, au-dessus de la grille du mois. La valeur change aussitôt, sans bouton OK. Pour un champ qui l’ouvre, utilisez MDatePicker ; pour une boîte de dialogue avec Cancel / OK, MDatePicker mode=\"modal\" (le même contenu).",
+ "frzvyush": "Choisissez un jour : c’est la valeur. Le titre du mois ouvre la grille des années ; le crayon passe à la saisie de la date au clavier.",
+ "3uncps05": "Saisie de la date",
+ "81f0v677": "display-mode=\"input\" commence par le DateInput de Compose : uniquement des chiffres, les séparateurs de la locale affichés pendant la saisie, et une erreur sous le champ quand la date n’existe pas, sort de yearRange ou n’est pas autorisée.",
+ "82h1hfeh": "L’exemple SelectableDates de Compose : selectableDates bloque les samedis et les dimanches, selectableYears autorise les années à partir de 2023 (les précédentes sont désactivées dans la grille des années).",
+ "6isjp7uc": "Sans en-tête",
+ "m1m1zio1": "title, show-headline et show-mode-toggle à false ne laissent que le calendrier, comme Compose avec title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Date sélectionnée au format YYYY-MM-DD (v-model). Change dès qu’un jour est choisi ou qu’une date valide est saisie en entier ; null tant que la date saisie est incomplète ou non autorisée",
+ "yvjf6up8": "La grille du mois, ou la date saisie dans l’ordre de la locale (DisplayMode de Compose). v-model:display-mode conserve le choix du bouton bascule",
+ "okp1kj9q": "Le titre au-dessus de la date en grand ; false le masque (title = null de Compose). Par défaut : le « Sélectionner la date » de la locale",
+ "hplmifkv": "Affiche en grand la date choisie (« Selected date » / « Entered date » tant qu’il n’y en a pas)",
+ "3emxhsa4": "Les jours qui peuvent être choisis, en plus de min/max (SelectableDates.isSelectableDate de Compose) : appelée avec chaque jour au format YYYY-MM-DD ; false l’affiche désactivé et le refuse à la saisie",
+ "z3ewe4vl": "Première et dernière années proposées par la grille des années et acceptées pour une date saisie",
+ "i5et8s96": "Divise le titre du mois en un bouton de mois (une grille des douze mois, pour en atteindre un d’un seul geste) et un bouton d’année (la grille des années). Absent de M3, dont les sélecteurs ne sautent que d’année en année ; réglable pour toute l’application avec createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale pour les noms des mois et des jours et pour l’ordre de la date saisie. À défaut, la locale configurée dans l’application (createM3UI({ locale }))",
+ "ax5u4eiz": "La date choisie — alimente v-model",
+ "qub1y2aa": "Le titre au-dessus de la date en grand",
+ "6rsu1m3g": "Le texte en grand : par défaut, la date choisie"
+}

@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "用专属的配色方案为其内容着色，方案由种子色或图片的主色生成：即 Material You 的内容取色，让专辑、菜品或头像照片为自己的页面上色。其中所有 M3 class 和组件都使用该方案，浅色或深色与应用的其余部分一致，而应用的其余部分保留自己的调色板。它也可以使用库中的某套调色板。它只设置文字颜色，不设置背景。",
+ "ntanoa1g": "由种子色生成",
+ "i25ebiua": "选择一个种子色：MScheme 内的一切都会随之变化，包括按钮、chip、开关和滑块。周围的页面保留你的调色板。",
+ "n31wtylu": "由图片生成",
+ "u0dighbb": "使用 image 时，照片的主色成为种子色，选取方式与 Android 从壁纸取色相同。slot 会收到读取到的种子色。",
+ "0cnoj6ap": "你自己的照片",
+ "jfrk8141": "seedFromImage() 从 URL、img、ImageBitmap 或用户选择的文件中读取种子色。不会上传任何内容：照片在浏览器中读取。",
+ "z75v7i8a": "使用 palette 时，一块内容会采用库中的某套调色板，而不是生成的方案：主题选择器因此可以同时展示所有主题。点击其中一个即可应用到整个网站。",
+ "wxqk1e08": "对话框、动作条和菜单都会跟随",
+ "bbt06dhs": "从 MScheme 内部打开的界面虽然会 teleport 到 body，但仍使用它的方案：对话框、底部动作条和侧边面板、菜单、工具提示，以及选择器的弹出层。",
+ "zbk3hfwn": "同一个种子色以六种方式展开。tonal-spot 是 Android 的默认方式；content 和 fidelity 在容器中保留种子色本身。",
+ "s31wlz0z": "seedFromImage 和 seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> 返回一个 Promise，结果为图片的种子色（<1>#rrggbb</1>）：可以传给 MScheme 的 <2>seed</2>、<3>generateScheme()</3>，或传给 <4>useColorPalette().setSeed()</4>，用壁纸为整个应用着色。它接受 URL、<5><img></5>、<6>ImageBitmap</6> 或 <7>Blob</7>，并在读取前缩小图片，因此大照片也很快。<8>seedFromPixels(rgba)</8> 的作用相同，但使用原始 RGBA 字节（canvas 的 <9>ImageData.data</9>、视频帧）。",
+ "osals9z2": "用来生成方案的种子色（#rrggbb）",
+ "7oa0rtlc": "图片 URL，其主色成为种子色，选取方式与 Android 从壁纸取色相同。跨源图片需要 CORS 响应头。两者都设置时 seed 优先",
+ "tgs4s0jh": "某套调色板（useColorPalette().palettes，包括自定义的），通过它自己的 CSS 仅应用于该元素，使用标准对比度。设置了 seed 或 image 时以它们为准",
+ "n5y8w9et": "种子色如何展开为方案；content 和 fidelity 让种子色本身最明显",
+ "jq2u2sw1": "对比度级别：0 标准，0.5 中，1 高（-1 降低）",
+ "xcza3ax0": "要渲染的元素",
+ "w1o1l5as": "从 image 读取到的种子色",
+ "izapuxyg": "内容。接收 { seed, ready }：当前使用的种子色（图片读取完成后为图片的种子色），以及方案是否已应用"
+}

@@ -1,0 +1,18 @@
+{
+ "d77iy455": "Um quiz para um curso, um onboarding ou um treinamento, uma pergunta de cada vez: escolha única e múltipla, verdadeiro/falso, ordenação de itens e respostas digitadas que ignoram maiúsculas, acentos e espaços extras. As perguntas podem valer mais pontos e trazer uma explicação. Os resultados mostram a pontuação, aprovado / reprovado e uma revisão de cada resposta.",
+ "qwp0rekl": "Quiz de curso com retorno imediato",
+ "ji13gevz": "Todos os tipos de pergunta, uma de 2 pontos e nota de corte de 70%.",
+ "q3zur2oj": "Prova com tempo, respostas no final",
+ "b18jbd5a": "feedback=\"end\" avança sem revelar nada; um limite de 60 segundos encerra o quiz sozinho. O tempo começa a contar quando o quiz é montado, então monte-o quando a prova começar.",
+ "g3uq4mgx": "Obrigatório. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Verifica cada resposta na hora, ou revela tudo nos resultados",
+ "7fikb6m1": "Embaralha as perguntas a cada tentativa",
+ "07rpxp8g": "Embaralha as opções das perguntas de escolha",
+ "net9mu99": "Porcentagem necessária para ser aprovado; sem ela não há aprovado / reprovado",
+ "k3nzypsm": "Segundos para o quiz inteiro; ele termina quando se esgotam",
+ "d0d3zn5c": "Lista cada pergunta com a resposta dada e a correta nos resultados",
+ "1zjimkce": "Oferece tentar de novo",
+ "i07z8lz7": "Substitui a tela de resultados",
+ "yloy4nxb": "Uma pergunta foi respondida",
+ "k0naqd0b": "{ score, total, percent, passed, answers } quando o quiz termina"
+}

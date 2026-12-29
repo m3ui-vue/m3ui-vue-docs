@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "A front and back body silhouette with regions to mark: where it hurts, an injury, a rash, an injection site. Each tap moves a region one level up and back to unmarked; with the keyboard, Enter cycles, a digit sets the level and Delete clears. Sides are the patient's, so on the front view their right shoulder is on your left. Region names come from the locale (<0>shoulder-right</0> reads \"Shoulder, right\").",
+ "wxg3yjqd": "Pain assessment",
+ "hs3ad5x1": "Three levels with names. The list beside the map uses the select event's translated labels.",
+ "xgs6rn9q": "Injection sites, front only",
+ "sk34j0xk": "levels 1 is a plain selection; levelColors picks the color, and disabledRegions keeps the head and neck out.",
+ "bkal408x": "Marked regions: id → level (v-model)",
+ "xepa25qp": "Levels a tap cycles through; 1 is a plain on/off selection",
+ "gubk40c4": "Color per level. Defaults to the error color, stronger for higher levels",
+ "8pzfrzdd": "Names of the levels for the legend and screen readers",
+ "e18d1uqd": "Which side(s) to draw",
+ "4ucfod7d": "Region ids that can't be marked",
+ "3pl6fdq2": "Shows the marks without changing them",
+ "lgf7p2xa": "Replaces the levels legend",
+ "s3lev6kl": "The marked regions",
+ "c771dpos": "A region changed (level 0 = cleared)"
+}

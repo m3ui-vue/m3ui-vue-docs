@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "Les calques d’un MDrawCanvas, celui du haut d’abord : touchez-en un pour dessiner dessus, affichez-le ou masquez-le, verrouillez-le (son contenu ne peut plus être effacé, sélectionné ni déplacé), double-cliquez pour le renommer, réordonnez avec les flèches, ajoutez ou supprimez (la suppression emporte son contenu). Il modifie le <0>v-model:layers</0> du canvas. Placé en haut à droite par défaut. Depuis <1>/draw</1>.",
+ "r5jtsss0": "Un arrière-plan verrouillé",
+ "r2rlnq5b": "Le calque d’arrière-plan est verrouillé : dessinez sur Ink par-dessus, effacez librement, et le ciel reste. Masquez Tree pour voir derrière."
+}

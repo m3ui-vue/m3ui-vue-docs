@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "넘침 처리",
+ "09maka7c": "Material 3의 하단 앱 바입니다. 작은 화면 아래쪽에 탐색과 주요 작업을 두고, 끝에 FAB을 추가할 수 있습니다. <0>flexible</0>을 사용하면 Material 3 Expressive의 유연한 하단 앱 바가 되어 높이가 낮아지고 작업 버튼이 전체에 고르게 펼쳐집니다. 콘텐츠를 아래로 스크롤하는 동안 숨길 수도 있습니다.",
+ "t3do71sh": "FAB이 있는 하단 앱 바",
+ "n4zgpva7": "surface-container 위의 80px 높이 바로, 시작 쪽에 작업 버튼, 끝에 FAB이 있습니다. FAB은 바에 맞춰 secondary 색상을 사용하며 그림자 없이 평평하게 놓입니다.",
+ "ibg065ok": "MAppBarRow를 바의 콘텐츠로 사용합니다(Compose의 BottomAppBarWithOverflow). FAB 옆에 들어가지 않는 작업 버튼은 ⋮ 메뉴로 이동합니다. 프레임의 모서리를 드래그해 보세요.",
+ "t0vqnfsj": "유연한 하단 앱 바",
+ "5bko7xdu": "M3 Expressive의 유연한 바입니다. 높이는 64px이고 작업 버튼이 전체에 고르게 펼쳐집니다. 간격 배치를 골라 보세요. 두 번째 바는 primary-container를 사용한 생동감 있는 바입니다.",
+ "l4q7qt80": "스크롤 시 숨기기(exit-always)",
+ "ryx4aprv": "목록을 스크롤해 보세요. 콘텐츠가 내려가면 바가 접히고 다시 올라오면 돌아오며, 바가 있던 공간은 목록이 차지합니다. 중간에 멈추면 더 가까운 쪽으로 스냅됩니다. scroll-target이 없으면 창을 따릅니다.",
+ "tcrvom0g": "M3 Expressive의 FlexibleBottomAppBar: 80px 대신 64px, 좌우 안쪽 여백 16px, 바 전체에 펼쳐진 작업 버튼, FAB slot 없음",
+ "y95ly3dm": "작업 버튼을 펼치는 방식. fixed는 48px 상자 사이에 32px 간격을 두고 가운데 정렬함(아이콘 버튼 사이는 40px). Compose의 FlexibleFixedHorizontalArrangement",
+ "7nhprogz": "컨테이너 색상: surface-container, 또는 생동감 있는 바를 위한 색상별 컨테이너",
+ "ra5u2y9a": "exit-always는 콘텐츠를 아래로 스크롤하는 동안 바를 접고 위로 스크롤하면 다시 표시함. 중간에 멈추면 더 가까운 쪽으로 스냅됨",
+ "kmj8fgjw": "exit-always가 따르는 대상: 요소 또는 요소를 가리키는 CSS 선택자",
+ "lzzvbef5": "exit-always일 때, 바 자체를 아래로 드래그하면 접히고 위로 드래그하면 돌아오며, 스크롤할 때처럼 플링과 스냅이 적용됨(Compose의 appBarDragModifier). 제스처는 바가 가져가므로 바에서 시작한 드래그는 페이지를 스크롤하지 않음. false이면 꺼짐",
+ "a04jro0i": "작업 버튼. 보통 MIconButton",
+ "8dgqyr3q": "표준 바 끝에 있는 FAB. M3의 하단 앱 바 FAB처럼, 여기 넣은 MFab은 secondary가 되고 그림자가 없어짐"
+}

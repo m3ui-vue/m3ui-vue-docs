@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Edita o que está escolhido em um MFloorPlan: uma mesa (nome, lugares, forma, tamanho, ângulo; separar sua junção), várias mesas (juntá-las), uma zona (nome, cor, tamanho), uma parede (espessura, um canto para excluir) ou decoração (nome, tamanho, ângulo, o lado de uma porta). Um cabeçalho dá o nome do que está escolhido e reúne suas ações como botões de ícone: bloquear (para que fique onde está enquanto o resto é editado), duplicar, excluir e fechar. O ângulo aceita os ângulos retos com um toque e gira 15° com os botões ao lado; os tamanhos estão no <0>measure</0> da planta (metros, células…). Um slot por tipo adiciona campos seus, com um <1>update</1> que entra no histórico de desfazer da planta. Todos os controles têm uma área de toque de 48px.",
+ "p4q2e6iu": "Um campo próprio",
+ "878minah": "Escolha uma mesa: o slot #table adiciona um interruptor Wheelchair access, guardado em table.data. Use Shift + clique em duas mesas para juntá-las.",
+ "uxdtthz1": "Sobre a planta, em células",
+ "0faxxbul": "placement overlay: um card sobre o canto da planta que aparece enquanto algo está escolhido, sem tirar espaço dela. O measure da planta é em células de 60 unidades, com passo de meia célula. No celular, o card ocupa a parte inferior e se recolhe até o cabeçalho.",
+ "cgpm90qw": "A planta, quando o inspetor não está dentro do slot #overlay dela",
+ "a2h4qiuj": "Cores oferecidas para as zonas: papéis do M3 ou cores CSS",
+ "uvrlyu6r": "Botões de juntar (várias mesas) e separar (uma junção)",
+ "oio1068r": "Os campos tonais do M3 Expressive",
+ "caaggkvv": "inline: só o conteúdo, em um contêiner seu. side: um painel sempre presente (ao lado da planta, ou abaixo dela no celular), que diz o que fazer enquanto nada está escolhido. overlay: um card flutuante que só aparece enquanto algo está escolhido, para colocar sobre a planta como irmão dela (não no slot #overlay, que se move com o deslocamento); no celular, tem a largura do contêiner e se recolhe até o cabeçalho",
+ "hh3w85ax": "Layout para celular: o card flutuante em toda a largura, com recolher no lugar de fechar",
+ "je6bfmhx": "Abaixo dos campos de uma mesa: { table, update } (update(patch) é uma etapa que se pode desfazer)",
+ "7fvsv406": "Abaixo dos campos de várias mesas escolhidas: { ids }",
+ "pyt3ddm7": "Abaixo dos campos de uma zona: { area, update }",
+ "v6lajo0f": "Abaixo dos campos de uma parede: { wall, update }",
+ "f24s35up": "Abaixo dos campos de um item de decoração: { item, kind, update }",
+ "pbmnt3v0": "Quando nada está escolhido (inline e side)"
+}

@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "浮动标签文字",
+ "dsj5vteo": "输入框的占位文字",
+ "ooteiocx": "输入框下方的帮助文字",
+ "nyixjxak": "Material Symbol 图标名称（也可在 #leading slot 中放任意内容）",
+ "cbjjxjjv": "触发 @debounced 事件前的延迟（ms）",
+ "vi9dgix5": "显示全部清除按钮",
+ "sx0u7ikw": "键入内容后按 Enter 或逗号，即可添加自由格式的标签。输入框为空时按 Backspace 会移除最后一个标签。",
+ "ro1la7uk": "标签输入",
+ "awr911mr": "键入内容后按 Enter 或逗号添加标签。Backspace 移除最后一个标签。",
+ "tp2jvn0a": "标签上限与必填",
+ "ewe668z5": "maxTags 限制可添加的标签数量；required 在输入框标签上添加星号。",
+ "9027g0l0": "对标签变化进行防抖。标签立即出现，但 @debounced 会在用户停止添加/移除后才触发。",
+ "wkh5klaf": "标签数组（v-model）",
+ "7z2p708q": "允许的最大标签数",
+ "p3sbn7fe": "允许重复标签",
+ "nxdpopq0": "添加或移除标签时触发，用于支持 v-model",
+ "m31ek8q0": "标签列表停止变化 debounce ms 后触发（仅当 debounce > 0）"
+}

@@ -1,0 +1,4 @@
+{
+ "xnnwawth": "Dá nome a um elemento para os tours, para que suas etapas apontem para ele com <0>'@name'</0>. É o mesmo que escrever <1>data-tour=\"name\"</1>. Vários elementos podem ter o mesmo nome, como uma ação que fica na coluna de navegação no computador e na barra inferior no celular: o tour usa o que está na tela. O Vue só executa diretivas em componentes com um único nó raiz: em um com mais (MFab, MMenu, MRating, MSearchBar…), escreva <2>data-tour=\"name\"</2>, que todos os componentes aceitam.",
+ "7phql4gs": "Dê um nome ao elemento e depois aponte para ele por esse nome."
+}

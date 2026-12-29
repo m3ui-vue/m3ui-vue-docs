@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "Floating label text",
+ "dsj5vteo": "Input placeholder",
+ "ooteiocx": "Helper text below field",
+ "nyixjxak": "Material Symbol icon name (or any content in the #leading slot)",
+ "cbjjxjjv": "Delay (ms) before firing the @debounced event",
+ "vi9dgix5": "Show a clear-all button",
+ "sx0u7ikw": "Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag.",
+ "ro1la7uk": "Tag Input",
+ "awr911mr": "Type and press Enter or comma to add tags. Backspace removes the last tag.",
+ "tp2jvn0a": "Max tags & Required",
+ "ewe668z5": "maxTags caps how many tags can be added; required adds an asterisk to the label.",
+ "9027g0l0": "Debounce tag changes. Tags appear instantly but @debounced fires after the user stops adding/removing.",
+ "wkh5klaf": "Array of tags (v-model)",
+ "7z2p708q": "Max number of tags allowed",
+ "p3sbn7fe": "Allow duplicate tags",
+ "nxdpopq0": "Emitted whenever a tag is added or removed — powers v-model",
+ "m31ek8q0": "Emitted debounce ms after the tag list stops changing (only when debounce > 0)"
+}

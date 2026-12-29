@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "Fuera de un MMap (un panel lateral), pásale el mapa: su ref de template o un getter que lo devuelva (() => props.map). Dentro de uno, llámalo sin nada",
+ "ytad84vz": "El MMap (su ref de template) o su contexto; hasta que se monta, el resultado está vacío y onReady espera",
+ "kwbgybkb": "Las capas del estilo de un MMap tal como las describe su adaptador, con su visibilidad y opacidad: para un panel de capas o un selector de mapa base propios. Es el estado que usan MMapLayers y MMapBaseLayers, compartido, así que todo se mantiene sincronizado. Disponible desde el punto de entrada <0>/map</0>.",
+ "aou0evxo": "Un panel de capas propio",
+ "an3kr90f": "Chips de filtro para las capas del estilo de muestra, un control deslizante de opacidad y el mapa base como botón segmentado, hechos con componentes de la librería sobre useMapLayers. Al ocultar Districts también se oculta su contorno: los hijos siguen a su capa.",
+ "zwba4kp4": "Identificar con una interfaz propia",
+ "8km4114g": "identifyFeatures() hace lo que hace MMapIdentify al hacer clic, y devuelve los resultados: muéstralos donde quieras (MMapFeatureInfo los dibuja como tarjetas).",
+ "nq2g8aoc": "Dentro de un <MMap> con un adaptador. El estado es compartido: MMapLayers, MMapBaseLayers y tu interfaz se mantienen sincronizados",
+ "u7wm55wn": "El modelo del estilo según el adaptador: título, grupos, capas",
+ "uo6n748n": "Sus capas (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "La visibilidad de una capa; sus hijos la siguen",
+ "hrvr2b9o": "La opacidad de una capa, en las propiedades paint de su tipo; sus hijos la siguen",
+ "6zauwpp0": "Las capas listadas de un grupo, o con null las que no tienen grupo",
+ "qlspoil0": "Un grupo entero a la vez",
+ "yrbg22gj": "Los mapas base, el que se muestra y el cambio entre ellos (null: ninguno)",
+ "r126yrbi": "Lo que MMapIdentify lista al hacer clic, para una interfaz propia: las features de las capas identificables en un punto, la de más arriba primero",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, con los valores formateados según los fields de la capa",
+ "97ipguej": "El formato que usan los componentes: una máscara (#,###.00: separación de miles y decimales, según el <html lang> de la página), y después prefix y suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

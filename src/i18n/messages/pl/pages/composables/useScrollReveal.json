@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "Silnik, na którym działa v-reveal, dla elementów trzymanych w refach: kafelków z v-for, sekcji budowanej w kodzie. Pojawiają się na sprężynach Material 3, gdy wjeżdżają w widok podczas przewijania, a gdy wchodzi kilka naraz – kaskadowo. Przy ograniczonym ruchu nie działa.",
+ "uipu18kw": "Siatka z refa v-for",
+ "aklqlpd4": "Przewiń do siatki albo odtwórz efekt ponownie: kafelki wyrastają jeden po drugim.",
+ "jp0t5534": "Odsłania elementy, gdy wjeżdżają w widok podczas przewijania; kończy, gdy komponent zostaje odmontowany",
+ "ehxkgrv3": "Element, ref szablonu, ich tablica (ref v-for) albo getter. Elementy dodane później też są uwzględniane",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: zobacz v-reveal",
+ "5d62a635": "Kończy obserwację; to, co odsłonięto, pozostaje widoczne"
+}

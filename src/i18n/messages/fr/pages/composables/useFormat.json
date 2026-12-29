@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Nombres, montants, pourcentages, tailles, unités, dates, temps relatifs, durées, listes et pluriels, écrits comme les écrit la langue de l’application. Un seul endroit au lieu d’un formateur <0>Intl</0> par composant : chacun est construit une fois puis réutilisé, les montants suivent la même règle que les composants de prix de la bibliothèque (AR$, MX$, US$ au lieu d’un simple $), et les templates suivent d’eux-mêmes un changement de langue. <1>createFormatter(lang)</1> fait de même en dehors de Vue.",
+ "4pobm3lr": "Tous les formateurs, dans n’importe quelle langue",
+ "igsi1ku8": "Choisissez une langue et déplacez le curseur : une même valeur passe par tous les formateurs.",
+ "bb21oxad": "Dans un composant",
+ "l9i5hal8": "Des formateurs dans la langue de l’application (useFormat, d’après createM3UI({ locale })) ou dans celle que vous indiquez (createFormatter, sans Vue). Construits sur Intl, chaque formateur étant mis en cache ; pour une langue inconnue d’Intl, l’anglais est utilisé",
+ "ch0kaw2z": "La langue dans laquelle il écrit",
+ "b8mja5z5": "Un nombre ; les options d’Intl.NumberFormat sont transmises",
+ "h9mys1bp": "Un montant : les devises au symbole dollar indiquent leur pays (AR$, MX$, US$) sauf si display est défini (narrowSymbol : un simple $) ; sans devise, deux décimales. trimZeros retire les décimales d’un montant entier. La même règle que MPrice",
+ "wciurheb": "0.2 → 20 %, avec digits décimales (0)",
+ "cwpfozce": "1.3M ; display long : 1.3 million",
+ "po08wf3d": "Dans la plus grande unité qui la garde ≥ 1 : 5.3 MB",
+ "6zbuyrat": "Une unité des helpers d’unités (km, °C, m²…) ou un nom d’unité Intl (kilometer-per-hour, liter) ; display short, long ou narrow",
+ "pb02w22l": "Un objet Date, des ms depuis l’epoch ou une chaîne ISO, selon un préréglage (short, medium (par défaut), long, full, time, datetime) ou des options d’Intl.DateTimeFormat. Une date non valide donne une chaîne vide",
+ "oowpu824": "Dans l’unité qu’une personne emploierait : 3 minutes ago, tomorrow, in 2 weeks. numeric always : in 1 day",
+ "j4f270zc": "short (par défaut), long, narrow ou digital (1:30:00) ; les parties nulles sont omises",
+ "w0dz1g7e": "a, b and c ; type or : a, b or c ; type unit : a, b, c",
+ "1yvsnd0r": "La forme qui convient au nombre selon les règles de pluriel de la langue ({ one, few, many, other… }) ; # est le nombre, écrit comme l’écrit la langue ; zero, s’il est fourni, sert pour exactement 0"
+}

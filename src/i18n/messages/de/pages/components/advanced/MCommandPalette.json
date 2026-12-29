@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "Eine durchsuchbare Befehlspalette für die Tastatur – gruppierte Befehle, Teilstringsuche ohne Unschärfe und ein globales Tastenkürzel (standardmäßig Cmd/Strg+K).",
+ "ihayjxcl": "Befehlspalette",
+ "ckvpsjq6": "Eine durchsuchbare Befehlspalette mit Unterstützung für Tastenkürzel. Drücke Strg+K, um sie zu öffnen, oder verwende den Button unten.",
+ "aoi7dk09": "Eigener Text",
+ "k6f8x4zx": "placeholder, noResultsText und die Hinweise zum Navigieren, Auswählen und Schließen im Footer lassen sich unabhängig von der aktiven Locale überschreiben – praktisch für Formulierungen, die zu deiner App passen.",
+ "gaiufbf2": "Offen/geschlossen (v-model). Erforderlich – es gibt keinen Standardwert.",
+ "fwua2cfp": "Zu durchsuchende Befehle (siehe den Typ unten). Erforderlich – es gibt keinen Standardwert.",
+ "t3n681in": "Platzhalter des Suchfelds – ohne Angabe ersatzweise der Text der Locale",
+ "mszh1a3f": "Text des leeren Zustands – ohne Angabe ersatzweise der Text der Locale",
+ "f5jt421y": "Taste des globalen Tastenkürzels, zusammen mit Cmd/Strg, zum Ein- und Ausblenden der Palette",
+ "5c5sxfhw": "Hinweistext im Footer für die Pfeiltasten – ohne Angabe ersatzweise der Text der Locale",
+ "b42o2zjs": "Hinweistext im Footer für Enter – ohne Angabe ersatzweise der Text der Locale",
+ "pvf1slvg": "Hinweistext im Footer für Escape – ohne Angabe ersatzweise der Text der Locale",
+ "wrhtdwbt": "Wird beim Öffnen und Schließen ausgelöst – Grundlage für v-model",
+ "maln5sbs": "Wird ausgelöst, wenn ein Eintrag gewählt wird (Klick oder Enter) – noch vor dem eigenen Callback onSelect des Eintrags",
+ "z2r081l5": "Angezeigter Text, wird auch mit der Suchanfrage abgeglichen",
+ "p36kub7z": "Rechts angezeigtes Tastenkürzel (nur Anzeige, ohne Funktion)",
+ "41fgd7va": "Gruppenüberschrift, unter der der Eintrag steht, wird auch mit der Suchanfrage abgeglichen",
+ "w6lg5i8k": "Schließt den Eintrag ganz aus der gefilterten Ergebnisliste aus",
+ "riebkvzt": "Wird aufgerufen, direkt nachdem das Event select ausgelöst und die Palette geschlossen wurde"
+}

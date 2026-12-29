@@ -1,0 +1,15 @@
+{
+ "3uojpehq": "Macht ein Foto mit der Kamera des Geräts: eine Live-Vorschau, ein Auslöser, der Wechsel zwischen Front- und Rückkamera, danach „Wiederholen“ oder „Foto verwenden“. Das Foto kommt als Blob zum Hochladen und als Data-URL zum Anzeigen heraus. Die Kamera startet nur auf Knopfdruck (oder mit autostart) und stoppt, sobald das Foto verwendet wird oder die Komponente verschwindet; eine verweigerte Berechtigung wird gemeldet. Braucht https (oder localhost). Probier es auf einem Smartphone aus.",
+ "y3zvbq3w": "Ein Profilfoto",
+ "m5m0gtft": "Schalte die Kamera ein, mach das Foto und verwende oder wiederhole es. Auf einem Smartphone startet die Rückkamera, und der Button zum Wechseln erscheint.",
+ "iw7qxo8h": "Eine Template-Ref stellt <0>start()</0>, <1>stop()</1> und <2>capture()</2> bereit.",
+ "92qk2p56": "Das verwendete Foto (v-model) als Data-URL.",
+ "od2p25vg": "Mit welcher Kamera es losgeht: der Rückkamera oder der Selfie-Kamera (Vorschau gespiegelt, gespeichert ohne Spiegelung).",
+ "z4gph9og": "Das Seitenverhältnis der Vorschau.",
+ "cmvhlc8f": "Format und Qualität des Fotos.",
+ "sd46t0gq": "Die angeforderte Auflösung (die längere Seite, als Idealwert).",
+ "2rd7e7mr": "Startet die Kamera beim Mounten statt per Klick auf den Button (der Browser fragt so oder so nach der Berechtigung).",
+ "pcjbweco": "Das verwendete Foto oder null nach dem Wiederholen.",
+ "32kn1gzy": "{ blob, dataUrl, width, height }: Lade den Blob hoch.",
+ "2nvvvi7k": "Fehler bei der Kamera; die Komponente sagt das bereits selbst."
+}

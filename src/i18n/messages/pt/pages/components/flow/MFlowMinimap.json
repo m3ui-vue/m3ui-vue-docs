@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Onde fica sobre a tela",
+ "wte4q2vt": "Uma pequena visão geral de um MFlow: cada nó como um bloco, com a parte visível contornada. Clique ou arraste nela para levar a visualização até lá; a roda sobre ela controla o zoom. Coloque-o no slot padrão do MFlow. Vem de <0>/flow</0>.",
+ "5e5y0q1c": "Colorido por status",
+ "2ttgbada": "Um pipeline mais longo que a tela: o minimapa colore cada fase pelo status com nodeColor (concluída, em execução, em espera).",
+ "9anurzbh": "O tamanho, em px",
+ "jsg93pee": "O preenchimento de um nó, qualquer cor CSS; padrão: outline-variant, primary quando selecionado",
+ "pjbqn001": "Clicar ou arrastar nele move a visualização",
+ "79glc2yr": "A roda sobre ele controla o zoom"
+}

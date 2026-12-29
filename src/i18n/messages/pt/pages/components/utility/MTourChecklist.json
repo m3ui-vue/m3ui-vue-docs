@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "Uma linha abaixo do título",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "Em vez de um tour longo que ninguém termina: o que vale a pena aprender, quanto já foi feito e um tour ou tutorial curto para cada item, em qualquer ordem e a qualquer momento.",
+ "81ispafk": "Clique em um item para iniciar seu tour. Ao terminá-lo, o item é marcado, e isso fica salvo.",
+ "awijqkdi": "O que há para fazer; veja o tipo abaixo",
+ "6ldzxrn5": "Padrão: o texto do locale, 'Primeiros passos' em português",
+ "2k90x5as": "Só o cabeçalho e o progresso (v-model:collapsed); sem ela, a lista guarda o próprio estado",
+ "uts0nlkz": "Um X para dispensá-la de vez (o evento dismiss)",
+ "3xg94ns6": "Um item foi clicado. O tour dele também começa, se houver um registrado",
+ "jd9krfjz": "O último item acaba de ser concluído",
+ "xm6vomdc": "O X foi clicado: oculte a lista",
+ "smk4ww64": "Recolhida ou expandida (v-model:collapsed)",
+ "12hta71m": "Substitui o texto de um item",
+ "1ojslhuu": "Exibido abaixo do cabeçalho quando tudo está concluído",
+ "su41s7s3": "Sua chave e, por padrão, o tour que ele inicia",
+ "hs151wy4": "O que fazer",
+ "m0n3rfl2": "Exibido até o item ser concluído",
+ "hntlxv1d": "O tour que ele inicia, quando não é id",
+ "innucwc6": "Para quando o app sabe mais que o tour (o pedido já existe). Padrão: o tour foi concluído"
+}

@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "Un emoji o un icono que aparece y se aleja flotando con un vaivén, como suben las reacciones en una transmisión en vivo o una videollamada. Toca una y otra vez para que salgan en cadena. Cada una la anima el compositor del navegador, en una capa sobre la página que ignora los clics y los lectores de pantalla; con movimiento reducido solo aparecen y desaparecen con un fundido donde empiezan.",
+ "i2r4d5x1": "Reacciones con emojis",
+ "8pszj1gm": "Pasa el evento de clic y sube flotando desde el puntero.",
+ "57xzav3l": "Un botón de me gusta",
+ "a8bebxpl": "Con cada toque, un icono sale flotando del centro del botón, relleno y en su color.",
+ "npt7ubin": "Un puñado, y más grandes",
+ "5jdpn39m": "count envía varias a la vez, un poco separadas; size, distance, duration y sway definen cómo flotan. Un icono toma el color primario del esquema en el que empieza.",
+ "7pepm5uf": "Devuelve react(). fireReaction(origin, content, options?) es lo mismo como función común, fuera de los componentes",
+ "s97e2qte": "Hace subir el contenido flotando desde el puntero de un clic (desde el elemento si el clic es de teclado), desde el centro de un elemento o desde un punto en píxeles del viewport; con undefined empieza en la zona inferior central de la pantalla",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "Cualquier texto: un emoji, '+1', una palabra corta",
+ "262w842b": "Un Material Symbol, relleno salvo con filled: false, en color o en el primario del tema donde empieza (el del MScheme si está dentro de uno)",
+ "2def9vob": "Cuántas suben flotando juntas, un poco separadas (1)",
+ "mx2g88px": "Tamaño en px (32)",
+ "xjntpjel": "Hasta dónde sube, en px (260)",
+ "je3k4hdl": "Cuánto tiempo flota, en ms (2200)",
+ "xy18wc3e": "Cuánto se balancea hacia cada lado, en px (20)"
+}

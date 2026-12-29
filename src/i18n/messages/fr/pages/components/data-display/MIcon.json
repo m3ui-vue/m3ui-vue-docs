@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Affiche un glyphe Material Symbols Outlined d’après son nom. La couleur suit celle du texte environnant (définissez-la avec une classe Tailwind text-*).",
+ "c66l5q7j": "Icônes",
+ "fgu0077d": "Affiche des Material Symbols Outlined. Parcourez toutes les icônes sur fonts.google.com/icons.",
+ "afj9q770": "Donnez aux icônes n’importe quelle taille en pixels.",
+ "tgz6fl3a": "filled passe le glyphe à sa version pleine. Material 3 l’utilise pour les icônes sélectionnées, par exemple l’onglet actif d’une barre de navigation.",
+ "07qi4zv5": "Graisse et grade",
+ "c9hrg6q7": "La police Material Symbols est variable : weight règle le trait (100–700), grade ajuste finement son épaisseur sans changer la taille (-50 pour des icônes claires sur fond sombre, jusqu’à 200 pour accentuer), opticalSize adapte le trait à une taille (20–48). Pour ces axes, la police doit être chargée avec eux, comme le fait le lien de la page Configuration.",
+ "z2n8oyeb": "Nom du Material Symbol (par exemple \"settings\", \"favorite\"), obligatoire",
+ "hy1zd7s0": "Taille de l’icône en px",
+ "3j36j7hd": "Glyphe plein (l’axe FILL de la police), comme M3 dessine une icône sélectionnée. La police doit être chargée avec FILL, comme dans Configuration",
+ "bg4nlc4g": "Épaisseur du trait, l’axe wght de la police : de 100 (fin) à 700 (gras) ; 400 par défaut",
+ "6z1hhp4u": "Grade, l’axe GRAD : de -50 (plus léger, pour des icônes claires sur fond sombre) à 200 (plus épais, pour accentuer) ; 0 par défaut",
+ "e6o3lar5": "Taille optique, l’axe opsz (20–48) : le trait adapté à cette taille. Suit size par défaut",
+ "dofp2zw1": "Inverse le glyphe en miroir dans un layout de droite à gauche. Par défaut, seules les icônes qui pointent dans le sens du texte le sont (flèches, chevrons, envoyer, annuler, rétablir, listes…) ; true ou false l’impose pour celle-ci",
+ "hr0weaas": "Ce que l’icône signifie, quand rien à côté ne le dit : elle devient une image portant ce nom. Sans lui, l’icône est décorative et masquée aux lecteurs d’écran, qui liraient sinon son nom (par exemple \"arrow_drop_down\")"
+}

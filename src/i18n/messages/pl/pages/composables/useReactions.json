@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "Emoji lub ikona, która wyskakuje i odpływa, kołysząc się, tak jak reakcje unoszące się nad transmisją na żywo lub rozmową wideo. Stukaj raz za razem, aby popłynął ich cały strumień. Każdą animuje kompozytor przeglądarki, w warstwie nad stroną, która ignoruje kliknięcia i czytniki ekranu; przy ograniczonym ruchu tylko pojawiają się i zanikają w miejscu startu.",
+ "i2r4d5x1": "Reakcje emoji",
+ "8pszj1gm": "Przekaż zdarzenie kliknięcia, a emoji popłynie w górę od wskaźnika.",
+ "57xzav3l": "Przycisk polubienia",
+ "a8bebxpl": "Przy każdym stuknięciu ze środka przycisku wypływa ikona, wypełniona i w swoim kolorze.",
+ "npt7ubin": "Kilka naraz i większe",
+ "5jdpn39m": "count wysyła kilka naraz, w niewielkich odstępach; size, distance, duration i sway określają, jak płyną. Ikona przyjmuje kolor primary schematu, w którym startuje.",
+ "7pepm5uf": "Zwraca react(). fireReaction(origin, content, options?) to to samo w postaci zwykłej funkcji, do użycia poza komponentami",
+ "s97e2qte": "Wypuszcza treść w górę od wskaźnika przy kliknięciu (od elementu, gdy kliknięto klawiaturą), od środka elementu albo od punktu w pikselach okna przeglądarki; undefined zaczyna na środku dolnej części ekranu",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "Dowolny tekst: emoji, '+1', krótkie słowo",
+ "262w842b": "Material Symbol, wypełniony, chyba że podano filled: false, w kolorze z color albo w primary motywu w miejscu startu (wewnątrz MScheme – jego własnym)",
+ "2def9vob": "Ile wypływa razem, w niewielkich odstępach (1)",
+ "mx2g88px": "Rozmiar w px (32)",
+ "xjntpjel": "Jak wysoko się wznosi, w px (260)",
+ "je3k4hdl": "Jak długo płynie, w ms (2200)",
+ "xy18wc3e": "Jak daleko wychyla się na boki, w px (20)"
+}

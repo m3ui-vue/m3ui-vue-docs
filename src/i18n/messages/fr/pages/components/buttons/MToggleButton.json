@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "Le bouton bascule autonome de M3 Expressive — sa forme passe d’une pilule à des coins plus carrés quand on le coche, et se resserre encore pendant l’appui, le tout sur un vrai ressort. À distinguer de MSegmentedButton/MButtonGroup, qui sont des groupes d’options — ici, il s’agit d’un seul bouton.",
+ "bhs9tfoy": "Bascule de base",
+ "tmbxiwfv": "Cliquez pour sentir la transformation de forme — pilule quand il n’est pas coché, carré quand il l’est, un instant plus resserré pendant l’appui.",
+ "vto03r7u": "filled, tonal, elevated et outlined — outlined est l’exception : coché, il se remplit d’une couleur de surface inversée au lieu d’un ton primaire ou secondaire.",
+ "lrcjgt9l": "Les cinq tailles expressives de MButton (de xs à xl).",
+ "ii69nw92": "Indique si le bouton est coché/sélectionné — v-model",
+ "cmgcxatf": "Style visuel, avec les mêmes noms que MButton",
+ "8u6n5xlz": "Les mêmes cinq tailles expressives que MButton",
+ "v0i9l4ei": "Nom de l’icône Material Symbols affichée avant le libellé",
+ "m2po064q": "Émis au clic — alimente v-model:checked"
+}

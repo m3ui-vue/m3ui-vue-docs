@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "日付ピッカー",
+ "0bpxe19f": "選択できる日付",
+ "g4e7wru1": "ページ内に直接配置する日付ピッカーで、Compose の <0>DatePicker</0> にあたります。タイトル、見出しとしての選択日、入力への切り替えボタンを持つヘッダーの下に、月グリッドが並びます。OK ボタンはなく、値はすぐに変わります。フィールドから開くには MDatePicker を、キャンセル / OK 付きのダイアログには MDatePicker mode=\"modal\"（中身は同じ）を使ってください。",
+ "frzvyush": "日を選ぶと、それがそのまま値になります。月のタイトルで年グリッドが開き、鉛筆のアイコンで日付の入力に切り替わります。",
+ "3uncps05": "日付の入力",
+ "81f0v677": "display-mode=\"input\" は Compose の DateInput で始まります。数字だけを受け付け、入力に合わせて locale の区切り文字を表示します。日付が存在しない、yearRange の範囲外である、または許可されていない場合は、フィールドの下にエラーを表示します。",
+ "82h1hfeh": "Compose の SelectableDates のサンプルです。selectableDates は土曜日と日曜日を選べないようにし、selectableYears は 2023 年以降を許可します（それより前の年は年グリッドで無効になります）。",
+ "6isjp7uc": "ヘッダーなし",
+ "m1m1zio1": "title、show-headline、show-mode-toggle をすべて false にすると、カレンダーだけが残ります。Compose で title = null, headline = null, showModeToggle = false とした場合と同じです。",
+ "n43ydts2": "YYYY-MM-DD 形式の選択中の日付（v-model）。日を選ぶか、有効な日付を最後まで入力するとすぐに変わる。入力途中の日付や許可されていない日付の間は null",
+ "yvjf6up8": "月グリッド、または locale の順序での日付の入力（Compose の DisplayMode）。v-model:display-mode で切り替えた選択を保持できる",
+ "okp1kj9q": "見出しの上のタイトル。false で非表示（Compose の title = null）。デフォルトは locale の「日付を選択」",
+ "hplmifkv": "選択した日付の見出しを表示する（日付がない間は「選択した日付」/「入力した日付」）",
+ "3emxhsa4": "min / max に加えて、どの日を選べるか（Compose の SelectableDates.isSelectableDate）。各日を YYYY-MM-DD で渡して呼び出され、false を返すと無効として表示し、入力されても拒否する",
+ "z3ewe4vl": "年グリッドに並べ、日付の入力でも受け付ける最初の年と最後の年",
+ "i5et8s96": "月のタイトルを月ボタン（12 か月のグリッド。1 回のタップで目的の月へ移動）と年ボタン（年グリッド）に分ける。年単位でしか移動できない M3 のピッカーにはない機能。createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } }) でアプリ全体に設定できる",
+ "kj7uytim": "月名と曜日名、および入力する日付の順序に使う locale。指定がなければアプリに設定された locale（createM3UI({ locale })）を使う",
+ "ax5u4eiz": "選択した日付。v-model を支える",
+ "qub1y2aa": "見出しの上のタイトル",
+ "6rsu1m3g": "見出し。デフォルトは選択した日付"
+}

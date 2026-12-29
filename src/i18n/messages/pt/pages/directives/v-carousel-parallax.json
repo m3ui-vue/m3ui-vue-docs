@@ -1,0 +1,11 @@
+{
+ "mca86gst": "O carouselParallaxScrollEffect do Compose: nos itens de uma fileira ou coluna simples com rolagem, cada item é mascarado ao se aproximar das bordas e seu conteúdo se desloca contra a rolagem, um parallax que cria um carrossel sem contenção e de várias proporções (itens de tamanhos diferentes). A intensidade depende da proporção do item, como no Compose.",
+ "qqp918w3": "Fileira de várias proporções",
+ "pgmdkzxv": "Uma fileira com rolagem horizontal de imagens de larguras diferentes, cada uma com v-carousel-parallax=\"28\". Role: os itens que entram e saem são mascarados, e a imagem deles desliza.",
+ "bl4o9zdh": "Um port do <0>Modifier.carouselParallaxScrollEffect</0> do Compose (fórmulas de máscara, translação e intensidade), desenhado com <1>clip-path</1> e <2>translate</2>; espelhado da direita para a esquerda",
+ "5zv83ovo": "Vai nos itens de qualquer contêiner com rolagem, não no MCarousel, cujos itens têm todos o mesmo tamanho e são mascarados por suas keylines",
+ "691sr8ve": "O que v-carousel-parallax aceita",
+ "gpgvgywi": "Raio dos cantos da máscara (px ou qualquer medida CSS), o shape do Compose",
+ "xmelzk4a": "Desligado",
+ "5w75wh04": "radius, scroller (elemento, seletor ou janela; padrão: o ancestral com rolagem mais próximo), disabled"
+}

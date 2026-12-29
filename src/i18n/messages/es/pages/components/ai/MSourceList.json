@@ -1,0 +1,15 @@
+{
+ "z8o1vsg0": "Las fuentes en las que se apoya una respuesta de IA, numeradas como sus marcas <0>MSourceCitation</0>: filas apiladas con el sitio, el título y un fragmento, o una fila horizontal de tarjetas pequeñas. Cada una abre su página en una pestaña nueva. No es un componente de M3; está construido con piezas de M3.",
+ "41c9jzq6": "Lista",
+ "vcm6tmj0": "Filas con el sitio, el título y el fragmento; la tercera fuente está resaltada, como cuando el puntero está sobre su marca.",
+ "il0o3zkk": "Tarjetas",
+ "lctjfudk": "Una fila de tarjetas con scroll horizontal, para ponerla encima o debajo de una respuesta.",
+ "prl43xdm": "Las fuentes, en orden de cita (el tipo está en la página de MSourceCitation)",
+ "yhjswrbg": "Filas apiladas, o una fila de tarjetas pequeñas con scroll horizontal",
+ "8z80jhdw": "Texto del encabezado",
+ "bqnddq9f": "Muestra los fragmentos (list)",
+ "b2kjjued": "El número de la fuente que se resalta (p. ej., la de la marca bajo el puntero)",
+ "g59ohjge": "Se siguió una fuente (se abre en una pestaña nueva)",
+ "qdoql4zo": "Reemplaza el texto del encabezado",
+ "d75yfjse": "Reemplaza el contenido de una fuente"
+}

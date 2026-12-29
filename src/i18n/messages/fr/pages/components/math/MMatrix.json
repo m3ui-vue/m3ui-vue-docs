@@ -1,0 +1,21 @@
+{
+ "a0v6j156": "Une matrice entre crochets, modifiable, avec son algèbre en dessous. Les cellules acceptent des nombres, des fractions et des expressions (<0>1/3</0>, <1>-2.5</1>, <2>√2</2>, <3>pi/4</3>) ; une cellule qui ne s’évalue pas encore garde son texte, souligné comme erreur. Les flèches passent d’une cellule à l’autre, Entrée descend, et un bloc collé depuis un tableur se remplit à partir de la cellule où il arrive. Depuis <4>/math</4> ; les calculs sont aussi exportés (<5>matrixDeterminant</5>, <6>matrixInverse</6>, <7>matrixRref</7>…).",
+ "xpj4tc6s": "Éditeur avec outils",
+ "fldvgbfq": "Choisissez une opération : l’inverse et la forme échelonnée détaillent chaque opération sur les lignes, en fractions exactes.",
+ "zbl395re": "Quelques outils, parenthèses",
+ "9belbgk1": "tools accepte une liste ; brackets round, bar ou none.",
+ "ax6nv53p": "Lecture seule",
+ "f3qb7f16": "Pour montrer un résultat. augmented trace la barre de la matrice augmentée d’un système ; fractions désactivé affiche des décimales.",
+ "n333udpu": "La matrice, des lignes de nombres (v-model)",
+ "ymj5tsqz": "L’affiche sans permettre de la modifier",
+ "zumcqvc1": "Boutons pour ajouter et supprimer des lignes et des colonnes",
+ "gqsbbkv7": "Limites du redimensionnement (et du collage)",
+ "6wbya3ln": "Les délimiteurs qui l’entourent (bar pour un déterminant)",
+ "wiw1x744": "Affiche les valeurs en fractions quand c’en sont (1/3), sinon en décimales",
+ "6y40h67i": "Nom affiché avant elle (A =), aussi son nom accessible",
+ "1smjj94w": "Une ligne verticale avant cette colonne, pour [A | b]",
+ "2clotzp2": "Les opérations proposées en dessous, sous forme de chips de filtre",
+ "8oom7sw3": "Détaille les opérations sur les lignes de l’inverse, du rang et de la forme échelonnée",
+ "uwaev9xm": "Largeur d’une cellule, en caractères (les cellules grandissent avec la saisie)",
+ "x0didafl": "Après chaque modification valide, collage ou redimensionnement"
+}

@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Material Symbol icon",
+ "yqqtav5u": "A star rating input with half increments and any Material Symbol icon. Not part of the official M3 spec, so it's built from M3 primitives: filled/outlined icon pairs, a state layer on hover/press, and a focus ring. Click or drag to rate (drag past the first icon to clear), or use the arrow keys, <0>Home</0> and <1>End</1> when focused.",
+ "89uzwut2": "Star rating with half increments and custom icons.",
+ "aow3wnyj": "Custom color & size",
+ "4m7e2avw": "color accepts any CSS color string, not just the 4 M3 roles — and size controls the star's pixel dimensions.",
+ "8yyybpk9": "Custom icons",
+ "27l8f0ix": "icon accepts any Material Symbol: the unfilled part uses its outlined glyph and the filled part uses its FILL 1 glyph, so half values work with every icon. Each row below is interactive with half increments.",
+ "yjr099td": "Fractional display",
+ "3prsq6br": "Any fractional value renders exactly, which suits showing an average. Works with any icon, not just star.",
+ "cnmp3d1g": "Emitted when the user rates by click, drag or keyboard (v-model). Dragging past the first icon emits 0",
+ "7qhmjz9l": "Current rating (v-model)",
+ "uqkcdwxr": "Maximum stars",
+ "xau7719l": "Star size in px",
+ "9kvbsi05": "Display-only: not focusable, exposed as role=\"img\" with the value as its label",
+ "0hrix7nj": "One of the 4 M3 roles ('primary' | 'secondary' | 'tertiary' | 'error'), or any other CSS color string",
+ "ht5tgb7q": "Allow half-star values (click the left half of an icon). Fractional values always render exactly, with or without this prop",
+ "thi532g6": "Inside an MForm or with rules, 0 (not rated) fails"
+}

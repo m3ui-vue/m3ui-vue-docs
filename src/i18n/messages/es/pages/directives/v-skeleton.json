@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Convierte el elemento real en su propio marcador de carga: conserva su tamaño y sus esquinas, oculta su contenido y toma el tinte y la animación de MSkeleton, así el layout no salta cuando llegan los datos. Sin un skeleton aparte que mantener sincronizado con el marcado real.",
+ "dl8dm1p8": "Tarjeta de perfil",
+ "uoy3qou7": "Cada parte de la tarjeta es su propio marcador de carga; la tarjeta que las rodea se queda.",
+ "oznkciay": "Texto provisional mientras cargan los datos",
+ "c0lsway3": "Antes de que existan los datos, renderiza las filas con texto provisional: le da tamaño a cada marcador de carga, así la lista conserva el alto que va a tener.",
+ "l7951vle": "El contenido sigue en el layout, solo que invisible: es lo que le da tamaño al marcador de carga. Un elemento vacío no tiene ninguno, así que ponle texto provisional o un tamaño",
+ "gq1lxi92": "Durante la carga, el fondo, el color de texto, el borde y la sombra del elemento ceden su lugar al marcador de carga, ignora el puntero y queda como <0>aria-busy</0>",
+ "qds4cjty": "Las esquinas vienen del elemento: <0>rounded-full</0> en una línea de texto da la forma de píldora de la variante text de MSkeleton. Un texto en línea que deba ser solo tan ancho como su contenido necesita un padre en línea o con <1>items-start</1>",
+ "8fp10qqp": "Con movimiento reducido no se anima. Para marcadores de carga sin un elemento real detrás, usa <0>MSkeleton</0>",
+ "wjpnrkad": "Qué acepta v-skeleton",
+ "rcfgsceg": "Muestra el marcador de carga mientras sea true (animación pulse)",
+ "rrv1c3g9": "La carga y la animación",
+ "knz09sp6": "Muestra el marcador de carga mientras sea true",
+ "8dy148wg": "Las animaciones de MSkeleton ('pulse' por defecto)"
+}

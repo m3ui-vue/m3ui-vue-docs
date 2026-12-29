@@ -1,0 +1,9 @@
+{
+ "l9xihqs5": "Un punto de conexión para tus propios nodos (dentro de un slot <0>#node-<type></0>): arrastra desde él hasta el punto de otro nodo para conectarlos. Se centra en el lado de su nodo; muévelo a donde quieras con tus clases o estilos, porque se mide donde termina ubicado. Dale a cada uno un <1>id</1> cuando un nodo tenga varios. Mientras se arrastra una conexión, el punto en el que encajaría pasa a primary, o a error si <2>isValidConnection</2> lo rechaza. Se importa desde <3>/flow</3>.",
+ "qspu3x9q": "Puertos con tipo",
+ "ugmmwbyt": "Nodos con un puerto por señal, apilados a los lados con clases. isValidConnection solo permite unir video con video y audio con audio: prueba a conectar el audio de la cámara a la entrada de video del mezclador.",
+ "xkeau2th": "source: las aristas salen de él. target: las aristas llegan",
+ "vc8ux5qi": "El lado en el que se centra, y por donde salen las aristas; por defecto, según direction de MFlow. 'auto' se ubica en el centro del nodo (o donde lo pongas) y cada arista sale o llega por el lado que mira a su otro extremo: un punto de empalme, un nodo central",
+ "j0850rhm": "Necesario cuando un nodo tiene varios de un mismo tipo; las aristas lo nombran en sourceHandle / targetHandle",
+ "janhgfu0": "Desactivado, solo ancla aristas (y se dibuja invisible), y arrastrarlo mueve su nodo: desactívalo mientras está seleccionado un nodo cubierto por su punto de conexión (un punto de empalme) para poder moverlo. Un toque en un punto conectable selecciona su nodo; arrastrar desde él conecta"
+}

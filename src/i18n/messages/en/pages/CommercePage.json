@@ -1,0 +1,8 @@
+{
+ "okquhfmn": "The pieces of a shop: prices, product cards, a cart and its totals, which go with MProductConfigurator (a product's options), MCreditCardInput, MTrackingTimeline and MReceipt. Every price is drawn by MPrice, so one app-wide default, <0>createM3UI({ defaults: { MPrice: { currency: 'EUR' } } })</0>, sets the currency of the whole store. From the main entry point, with no dependencies; the cart's state stays yours.",
+ "ix7rfzvc": "A price in the app language and currency, with the previous one struck through, the discount, a unit, raised cents, Free, and a rolling total.",
+ "xc2gbq1b": "A compact − 2 + pill you can also type into, that turns its − into a delete at the minimum.",
+ "olt6f1iq": "A product with its pictures, badges, rating and price, a favorite toggle, and an add button that becomes a stepper.",
+ "b7u5s4ws": "A cart line: thumbnail, options, stepper and a total that rolls; read-only for an order review.",
+ "a7leeosy": "Subtotal, discount, shipping, taxes and total, a coupon field and the checkout button."
+}

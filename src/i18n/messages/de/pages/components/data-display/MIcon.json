@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Rendert eine Glyphe aus Material Symbols Outlined anhand ihres Namens. Die Farbe folgt der umgebenden Textfarbe (setze sie mit einer Tailwind-Klasse text-*).",
+ "c66l5q7j": "Icons",
+ "fgu0077d": "Rendert Material Symbols Outlined. Alle Icons findest du unter fonts.google.com/icons.",
+ "afj9q770": "Skaliere Icons auf jede beliebige Pixelgröße.",
+ "tgz6fl3a": "filled wechselt zur gefüllten Version der Glyphe. Material 3 verwendet sie für ausgewählte Icons, z. B. für den aktiven Tab einer Navigationsleiste.",
+ "07qi4zv5": "Strichstärke und Grad",
+ "c9hrg6q7": "Die Schrift Material Symbols ist variabel: weight legt die Strichstärke fest (100–700), grade passt sie fein an, ohne die Größe zu ändern (-50 für helle Icons auf dunklem Hintergrund, bis 200 zur Betonung), opticalSize stimmt den Strich auf eine Größe ab (20–48). Dafür muss die Schrift mit diesen Achsen geladen sein, wie es der Link in der Einrichtung tut.",
+ "z2n8oyeb": "Name des Material Symbols (z. B. \"settings\", \"favorite\") – erforderlich",
+ "hy1zd7s0": "Icon-Größe in px",
+ "3j36j7hd": "Gefüllte Glyphe (die Achse FILL der Schrift), wie M3 ein ausgewähltes Icon zeichnet. Die Schrift muss mit FILL geladen sein, wie in der Einrichtung",
+ "bg4nlc4g": "Strichstärke, die Achse wght der Schrift: 100 (dünn) bis 700 (fett); Standard ist 400",
+ "6z1hhp4u": "Grad, die Achse GRAD: -50 (leichter, für helle Icons auf dunklem Grund) bis 200 (kräftiger, zur Betonung); Standard ist 0",
+ "e6o3lar5": "Optische Größe, die Achse opsz (20–48): der auf diese Größe abgestimmte Strich. Folgt standardmäßig size",
+ "dofp2zw1": "Spiegelt die Glyphe in einem Rechts-nach-links-Layout. Standardmäßig gilt das nur für Icons, die der Textrichtung folgen (Pfeile, Chevrons, Senden, Rückgängig, Wiederholen, Listen…); true oder false erzwingt es für dieses eine",
+ "hr0weaas": "Was das Icon bedeutet, wenn nichts daneben es sagt: Es wird zu einem Bild mit diesem Namen. Ohne Angabe ist das Icon dekorativ und vor Screenreadern verborgen, die sonst seinen Namen vorlesen würden (z. B. \"arrow_drop_down\")"
+}

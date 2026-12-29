@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Seitennavigation: Zurück/Weiter mit automatisch berechneter Bereichsangabe oder die Seitenzahlen selbst (variant=\"pages\"). Die Texte („1–10 von 25“, „Seite 1 von 3“ und die Beschriftungen der Buttons) kommen aus der Locale der App.",
+ "b8o7pr7t": "Seitennavigation",
+ "jxhirajg": "Seitennavigation mit automatisch berechnetem Seitenbereich.",
+ "j61plxem": "Seitenzahlen",
+ "pwv3vlyw": "variant=\"pages\" zeigt die erste und die letzte Seite, die aktuelle mit siblings Seiten auf jeder Seite und eine Lücke (…) nur dort, wo sie zwei oder mehr Seiten verbirgt, sodass die Leiste beim Blättern ihre Breite behält. showFirstLast ergänzt Buttons zum Springen an die Enden (in beiden Varianten); showRange ergänzt die Bereichsangabe.",
+ "a42orl9h": "Kleine Gesamtzahl",
+ "3k6amkr8": "Ist total kleiner als perPage, gibt es nur eine Seite, und beide Buttons bleiben deaktiviert.",
+ "zktx2lhe": "Aktuelle Seite (ab 1 gezählt)",
+ "riyf444f": "Elemente pro Seite",
+ "sxw8nbfc": "Gesamtzahl der Elemente",
+ "p94hobmr": "simple: Bereichsangabe + Zurück/Weiter. pages: die Seitenzahlen zwischen Zurück und Weiter",
+ "0k20je2y": "Mit pages: wie viele Seiten auf jeder Seite der aktuellen zu sehen sind, bevor eine Lücke (…) kommt",
+ "dcpzqdib": "Fügt an den Enden Buttons für die erste und die letzte Seite hinzu",
+ "gd4pmw54": "Mit pages: zeigt zusätzlich die Bereichsangabe („1–10 von 25“)",
+ "68u1k6za": "Für schmale Stellen (ein Smartphone): 'simple' lässt den Text „Seite 1 von 3“ weg (die Bereichsangabe sagt schon, wo du bist), 'pages' zeigt keine Nachbarn der aktuellen Seite und keine Bereichsangabe. MTable und MDataTable setzen die Prop, sobald sie schmaler als ihr mobileBreakpoint sind",
+ "awayqm3b": "Wird ausgelöst, wenn ein Seiten-Button angeklickt wird – steuere damit page für eine Zwei-Wege-Bindung wie mit v-model"
+}

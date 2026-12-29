@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "Mały wskaźnik w postaci liczby, tekstu lub kropki, nałożony na inny element, np. przycisk z ikoną lub awatar.",
+ "x1z7ty1e": "Plakietka",
+ "ryyjbm7k": "Plakietki z liczbą, wskaźniki w postaci kropki i warianty kolorów.",
+ "4fr7rsak": "Tekst i własna treść",
+ "orrhxhjb": "Podobnie jak Badge(content) z Compose, duża plakietka może zawierać dowolną krótką treść: tekst albo ikonę ze slotu #content.",
+ "w9jlixlo": "Położenie",
+ "2vwktb4n": "Umieść plakietkę w dowolnym rogu propem position.",
+ "ximz7f67": "Nachodzenie",
+ "ina0jw4e": "Określ, jak bardzo plakietka nachodzi na treść: outside, edge lub inside.",
+ "gl0rnipv": "Liczba na plakietce",
+ "nqim3w56": "Krótki tekst dużej plakietki, np. „Nowe” lub „!” (Badge(content) z Compose); zajmuje miejsce count",
+ "mpe7uapl": "Pokazuje małą kropkę zamiast liczby",
+ "tjrsfha7": "Kolor plakietki",
+ "3a190nh7": "Maksymalna wartość, powyżej której widać \"N+\". Można ustawić dla całej aplikacji przez createM3UI({ defaults: { MBadge: { max } } }) (Konfiguracja › Globalne wartości domyślne); dotyczy to też plakietek w zakładkach",
+ "0q4pvhaf": "Róg, w którym znajduje się plakietka. start/end zależą od kierunku czytania (top-end to prawy górny róg, a od prawej do lewej lewy górny); left/right to zawsze ten sam róg",
+ "e8d90ygv": "Jak bardzo plakietka nachodzi na treść",
+ "t1wdckmx": "Element, na którym leży plakietka",
+ "nl4ljuxg": "Krótka własna treść dużej plakietki (ikona, ostylowany tekst), jak Badge(content) z Compose; samo jej podanie pokazuje plakietkę, w miejscu text/count"
+}

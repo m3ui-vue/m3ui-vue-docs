@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "Un nombre, une heure ou une durée dont les chiffres défilent jusqu’à leur nouvelle valeur sur un ressort, comme un compteur kilométrique : chaque chiffre défile de son côté, vers le haut quand la valeur augmente et vers le bas quand elle diminue, et les chiffres qui apparaissent ou disparaissent s’ouvrent et se ferment. Tout format <0>Intl</0> dans la langue de votre application : devises, pourcentages, unités, nombres compacts, heures et dates. Les lecteurs d’écran lisent la valeur, pas les chiffres. Donnez-lui taille et couleur comme à du texte.",
+ "qhfqcr4y": "Compteur",
+ "9ggn964h": "Passez de 99 → 100 pour voir un nouveau chiffre s’ouvrir, et de 100 → 99 pour le voir se fermer.",
+ "jd58nxrl": "Défiler au montage",
+ "1vxjmvg6": "Un écran dessiné une fois ses données arrivées ne change jamais la valeur, donc rien ne défilerait : from donne au nombre une valeur de départ depuis laquelle défiler à son apparition. Avec les animations réduites, la valeur s’affiche d’emblée.",
+ "vyt3hane": "Devise",
+ "jd3h87gc": "Le total d’un panier en euros : les séparateurs et le symbole suivent la locale.",
+ "xif9fs1k": "Valeur en direct",
+ "yhzzoj8g": "Un prix mis à jour toutes les deux secondes : les chiffres qui n’ont pas changé restent immobiles.",
+ "w2qpvbuc": "N’importe quel format",
+ "1c040ti6": "Choisissez un format : devises avec le symbole et les séparateurs de chaque pays, pourcentages, nombres compacts et unités. Tout ce qu’accepte Intl.NumberFormat fonctionne.",
+ "uxfhnmcx": "Horloge et minuteur",
+ "co33uqnp": "Une Date défile comme une heure (Intl.DateTimeFormat, au format horaire de votre locale) ; type=\"duration\" affiche des secondes en m:ss, avec les heures au-delà d’une heure. Les dizaines de minutes et de secondes ne parcourent que 0-5 : 59 → 00 ne fait donc qu’un pas.",
+ "639jki20": "La valeur : un nombre, une Date pour les heures, ou des secondes pour une durée",
+ "dw0md2q7": "number (Intl.NumberFormat), datetime (Intl.DateTimeFormat ; une Date ou un timestamp) ou duration (des secondes en h:mm:ss, les heures seulement s’il y en a). Par défaut, datetime pour une Date, number sinon",
+ "drc1hb45": "Options Intl selon le type : { style: 'currency', currency: 'EUR' }, { style: 'percent' }, { style: 'unit', unit: 'celsius' }, { notation: 'compact' } pour les nombres ; { timeStyle: 'medium' } (par défaut), { hour: '2-digit', minute: '2-digit' }, { dateStyle: 'short' } pour les heures. Sans effet sur les durées. Les devises au signe dollar indiquent leur pays (AR$, MX$, US$) dans toutes les langues ; définissez currencyDisplay pour obtenir le résultat d’Intl ('symbol' donne le peso local avec un simple $)",
+ "8thui66j": "Langue BCP-47 du format (es-AR pour les pesos argentins et leurs séparateurs) ; par défaut, celle de la locale de l’application (lang)",
+ "e7714gej": "Le ressort du défilement ; par défaut, SlowSpatial Standard (une arrivée sans hâte, sans rebond visible). motionSprings contient ceux de M3",
+ "2h9hnz4y": "Fait défiler jusqu’aux nouvelles valeurs ; false (ou les animations réduites du système) y passe directement",
+ "6gouyyk4": "Défile depuis cette valeur à sa première apparition (p. ex. 0), pour un écran dessiné quand ses données sont déjà là ; sans elle, la première valeur s’affiche telle quelle. Un timestamp pour les heures, des secondes pour les durées"
+}

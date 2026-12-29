@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Transforma o elemento real no seu próprio placeholder de carregamento: ele mantém o tamanho e os cantos, oculta o conteúdo e recebe a tonalidade e a animação do MSkeleton, então o layout não salta quando os dados chegam. Sem uma marcação de skeleton à parte para manter em sintonia com a real.",
+ "dl8dm1p8": "Card de perfil",
+ "uoy3qou7": "Cada parte do card é seu próprio placeholder; o card em volta permanece.",
+ "oznkciay": "Texto provisório enquanto os dados carregam",
+ "c0lsway3": "Antes de os dados existirem, renderize as linhas com texto provisório: ele dá o tamanho de cada placeholder, então a lista mantém a altura que vai ter.",
+ "l7951vle": "O conteúdo continua no layout, só que invisível: é ele que dá o tamanho ao placeholder. Um elemento vazio não tem tamanho, então dê a ele um texto provisório ou medidas",
+ "gq1lxi92": "Durante o carregamento, o fundo, a cor do texto, a borda e a sombra do elemento dão lugar ao placeholder, ele ignora o ponteiro e fica com <0>aria-busy</0>",
+ "qds4cjty": "Os cantos vêm do elemento: <0>rounded-full</0> em uma linha de texto dá a forma de pílula da variante text do MSkeleton. Um texto que deve ter só a própria largura precisa ser inline ou ter um pai <1>items-start</1>",
+ "8fp10qqp": "Com movimento reduzido, não há animação. Para placeholders sem um elemento real por trás, use <0>MSkeleton</0>",
+ "wjpnrkad": "O que v-skeleton aceita",
+ "rcfgsceg": "Mostra o placeholder enquanto for true (animação pulse)",
+ "rrv1c3g9": "O carregamento e a animação",
+ "knz09sp6": "Mostra o placeholder enquanto for true",
+ "8dy148wg": "As animações do MSkeleton (padrão: 'pulse')"
+}

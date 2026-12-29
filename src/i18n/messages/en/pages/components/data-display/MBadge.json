@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "A small numeric, text or dot indicator overlaid on another element, such as an icon button or avatar.",
+ "x1z7ty1e": "Badge",
+ "ryyjbm7k": "Numeric badges, dot indicators, and color variants.",
+ "4fr7rsak": "Text and Custom Content",
+ "orrhxhjb": "Like Compose's Badge(content), a large badge can hold any short content: text, or an icon through the #content slot.",
+ "w9jlixlo": "Position",
+ "2vwktb4n": "Place the badge on any corner with the position prop.",
+ "ximz7f67": "Overlap",
+ "ina0jw4e": "Control how much the badge overlaps the content: outside, edge, or inside.",
+ "gl0rnipv": "Numeric badge value",
+ "nqim3w56": "Short text for a large badge, such as \"New\" or \"!\" (Compose's Badge(content)); takes the place of count",
+ "mpe7uapl": "Show a small dot instead of a number",
+ "tjrsfha7": "Badge color",
+ "3a190nh7": "Max value before showing \"N+\". Can be set for the whole app with createM3UI({ defaults: { MBadge: { max } } }) (Setup › Global defaults), which tab badges follow too",
+ "0q4pvhaf": "Corner where the badge is placed. start/end follow the reading direction (top-end is the top right, or the top left right to left); left/right are always that corner",
+ "e8d90ygv": "How much the badge overlaps the content",
+ "t1wdckmx": "The element the badge sits on",
+ "nl4ljuxg": "Short custom content for a large badge (an icon, styled text), like Compose's Badge(content); shows the badge on its own, in place of text/count"
+}

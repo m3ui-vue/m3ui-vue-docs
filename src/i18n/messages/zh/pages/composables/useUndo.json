@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "为应用中的操作提供撤销和重做，并在每次操作后显示 Material 的“撤销”snackbar，就像 Gmail 提示“会话已归档 · 撤销”那样。<0>run()</0> 执行操作并记住如何撤销；<1>undo()</1> 和 <2>redo()</2> 在历史记录中前后移动，也可以使用 Ctrl/Cmd+Z。带有 <3>commit</3> 的操作在不再提供撤销之后才最终生效，因此删除操作可以稍后再通知你的服务器。",
+ "3d7laqpa": "任务",
+ "8nw7umle": "删除一个任务：它会立即消失，而下方的请求要等 snackbar 关闭（或你删除另一个任务）时才会发送。可以通过 snackbar、按钮或 Ctrl+Z 撤销；勾选任务同样可以撤销，但不显示 snackbar。",
+ "fkh1gk57": "返回以下函数。请在组件的 setup 中调用",
+ "tft9odyv": "执行操作并将其记住。带有 label 时，显示含“撤销”的 snackbar",
+ "4bglbe9g": "撤销上一次操作",
+ "azqsuwfh": "再次执行最近撤销的操作",
+ "l8ih6aqr": "清空历史记录，并提交所有等待中的操作",
+ "4ar77n3k": "用于启用“撤销”和“重做”按钮",
+ "3vnntt6p": "执行操作（重做时再次执行）",
+ "bf62is95": "撤销该操作",
+ "d8575qtt": "发生了什么（“邮件已归档”），显示在含“撤销”的 snackbar 中。未设置时不显示 snackbar",
+ "d83qpz9h": "在不再提供撤销之后（snackbar 已关闭，或执行了下一个操作）让操作最终生效：在 do 仅隐藏该项的情况下，在这里向服务器发送请求。操作已撤销时绝不会调用",
+ "h9sczdr0": "最多保留的操作数（50）",
+ "o78znm6k": "Ctrl/Cmd+Z 撤销，Ctrl/Cmd+Shift+Z 或 Ctrl+Y 重做，文本框内除外。true（默认）在 window 上监听，传入元素则仅在该元素内监听，false 则完全不监听",
+ "z3lfoiw8": "snackbar 的停留时间（ms）（6000）",
+ "pbvag28e": "自行显示 snackbar，例如使用 MScaffold 的 showSnackbar()；如果按下了“撤销”，则 resolve 为 true。默认使用 useToast()"
+}

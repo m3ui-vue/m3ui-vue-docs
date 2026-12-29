@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "La poignée de Material 3 : la petite capsule à faire glisser pour redimensionner ou déplacer quelque chose, le plus souvent le séparateur entre deux volets. Au repos, c’est une fine pilule de la couleur outline ; quand on la tient ou qu’on la fait glisser, elle grandit et passe en on-surface. Elle ne fait que dessiner la poignée : le glissement est à implémenter par vos soins (MSplitter l’utilise pour son séparateur).",
+ "r0gu5k4j": "Orientations",
+ "8qycw5mp": "Maintenez une poignée appuyée pour voir son apparence à l’appui.",
+ "09d1t4ev": "Redimensionner un volet",
+ "1867l4gy": "Placez la poignée dans l’espace de 24px entre deux volets et passez dragging tant que le pointeur est enfoncé.",
+ "xdztmrbr": "vertical est une capsule haute, à faire glisser sur le côté (entre des volets côte à côte) ; horizontal en est une large, à faire glisser vers le haut et le bas",
+ "9ndkx45e": "Affiche l’apparence de glissement pendant que le parent fait glisser"
+}

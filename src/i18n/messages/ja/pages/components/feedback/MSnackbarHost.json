@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "<0>MScaffold</0> なしで使う M3 の snackbar です（Compose の <1>SnackbarHost</1> と <2>SnackbarHostState</2>）。<3>useSnackbarHost()</3> はキューを作り、どのコードからでも <4>showSnackbar()</4> を呼べます。この呼び出しは前の snackbar を待ち、自分の snackbar がどう閉じたかで解決されます。<5>MSnackbarHost</5> は snackbar をひとつずつ、フェードと拡大縮小で出し入れしながら表示し、それぞれの時間が過ぎると閉じます。Compose と同じく、ホストは位置を決めません。snackbar を出したい場所に置いてください（例: <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>）。モジュールレベルで作ればひとつのキューをアプリ全体で使え、コンポーネント内で作れば、アンマウント時に残りが破棄されます。<7>MScaffold</7> も同じホストを使い、キューを受け取れます（<8>snackbar-host-state</8>）。色付きの toast（success、warning、error）については <9>useToast()</9> を参照してください。",
+ "j9ewyirn": "どこにでも",
+ "29e8q5y3": "ボタンを押してみてください。各 snackbar は前のものが終わるのを待ちます。「Undo」を押すと、Promise が 'action' で解決されます。",
+ "f6za6ghw": "表示するキュー（Compose の hostState）。useSnackbarHost() で作る。指定しなければホストが自身のキューを作り、テンプレート参照の showSnackbar() で使える",
+ "112t01fp": "snackbar が閉じたときに、その閉じ方とともに発行",
+ "da3vdnwm": "snackbar を独自に描画する（Compose の SnackbarHost(snackbar = ...)）。data は表示中の snackbar の { message, actionLabel, withDismissAction, duration, actionOnNewLine }。ひとつずつ、アニメーション付きで、同じ場所に表示される点は変わらない",
+ "orvf5kvn": "表示中や待機中のものの後に snackbar を表示し、どう閉じたかで解決される。アクションが押されたか、閉じられたか（時間切れ、閉じるボタン、dismiss()）",
+ "pslc1jxd": "表示中の snackbar（Compose の currentSnackbarData）。リアクティブ",
+ "bzq1a8l0": "表示中のものを、アクションが押されたものとして閉じる（'action'）",
+ "z8j4u9du": "表示中のものを閉じる（'dismissed'）。次に待っているものが続く",
+ "5u5py2lg": "表示中のものを閉じ、待機中のものも破棄する",
+ "mutgpug4": "テキストボタン。押すと 'action' で解決される",
+ "fnn8maxa": "閉じる（✕）ボタン",
+ "y5nzuw6g": "4 秒、10 秒、閉じられるまで、または ms。デフォルトは short、アクションがあれば indefinite（Compose と同じ）。ポインターが snackbar の上にある間や、フォーカスが中にある間は時間が進まない",
+ "23q65q7o": "アクション（と閉じるボタン）を別の行に置く。長いメッセージやラベル向け"
+}

@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "Die Karte des umgebenden MMap, für eigene Steuerelemente, Ebenen und Werkzeuge: Map und Modul von MapLibre, Listener, die sich selbst aufräumen, eine Möglichkeit, deine Ebenen nach einem Stilwechsel wieder hinzuzufügen, und eine gemeinsame Markierung dafür, welchem Werkzeug die Klicks auf die Karte gehören. Die Kartenkomponenten bauen darauf auf. Verfügbar über den Einstiegspunkt <0>/map</0>.",
+ "w1xcd39a": "Ein eigenes Werkzeug",
+ "hghn87y0": "Ein Werkzeug in den Steuerelementen der Karte, das Nadeln setzt (es bekommt M3-Aussehen und Tooltips wie die integrierten). Solange es aktiv ist, gehören ihm über activeTool die Klicks, die Abfrage der Beispielebenen wartet also; schalte es aus, und ein Klick auf einen Bezirk zeigt wieder dessen Daten.",
+ "vcus7tkx": "Deine eigenen Ebenen",
+ "q5bmetl2": "Ein Stilwechsel (mapStyle von MMap) verwirft alle Quellen und Ebenen, die nicht aus dem Stil stammen: Füge deine in onReady hinzu und erneut, wenn sich styleVersion ändert, so wie MMapGeoJson es tut.",
+ "09n9ob67": "Theme-Farben in deinen Ebenen",
+ "s3hm3bx2": "Steuerelemente, Popups und alles in HTML bekommen das Theme per CSS. Was MapLibre auf seinen Canvas zeichnet, braucht reine Farbwerte: Lies sie aus den Tokens des Themes, und erneut, wenn sich Theme, Palette oder Kontrast ändern. Genau das tun die Standardebenen von MMapGeoJson und MMapMeasure.",
+ "b9xagkx9": "Übergib ihm außerhalb eines MMap (in einem Seitenbereich) die Karte: ihre Template-Ref oder einen Getter dafür (() => props.map). Innerhalb rufst du es ohne Argumente auf",
+ "ytad84vz": "Der MMap (seine Template-Ref) oder sein Kontext; bis er gemountet ist, bleibt das Ergebnis leer und onReady wartet",
+ "r61jyqas": "Innerhalb von <MMap> oder mit übergebener Karte (sonst wirft es einen Fehler); seine Listener verschwinden, wenn die Komponente entfernt wird",
+ "nt6hmynd": "Map von MapLibre, sobald ihr Stil geladen ist (davor und auf dem Server undefined)",
+ "xida9h7l": "Das von MMap geladene Modul maplibre-gl: seine Klassen (Marker, Popup, LngLatBounds…), ohne dass du es selbst importierst",
+ "9nbhnauq": "Führt fn aus, sobald die Karte existiert (sofort, wenn sie es schon tut), aber nicht, bevor die Komponente gemountet ist, damit Template-Refs vorhanden sind",
+ "q7sn9pp8": "Ein Event-Listener für die Karte (click, moveend, style.load…)",
+ "x9rdj133": "Ein Listener für die Objekte einer Ebene (click, mouseenter, mousemove…; e.features enthält sie). An die Ebenen-ID gebunden, übersteht er Stilwechsel",
+ "1a4zp6ig": "Wird bei jedem Laden eines Stils erhöht: Beobachte ihn, um deine Quellen und Ebenen nach einem Stilwechsel wieder hinzuzufügen",
+ "wfqxp1uf": "Das Werkzeug, dem die Klicks auf die Karte gehören (MMapMeasure setzt 'measure'). Setze es, solange deins sie braucht, und danach zurück auf null: MMapIdentify wartet währenddessen"
+}

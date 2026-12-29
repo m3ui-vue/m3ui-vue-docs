@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "Une palette de commandes avec recherche, pilotée au clavier : commandes groupées, recherche par sous-chaîne sans approximation, et un raccourci global (Cmd/Ctrl+K par défaut).",
+ "ihayjxcl": "Palette de commandes",
+ "ckvpsjq6": "Une palette de commandes avec recherche et raccourci clavier. Appuyez sur Ctrl+K pour l’ouvrir, ou utilisez le bouton ci-dessous.",
+ "aoi7dk09": "Textes personnalisés",
+ "k6f8x4zx": "placeholder, noResultsText et les indications du pied (naviguer, sélectionner, fermer) peuvent tous être remplacés indépendamment de la locale active : utile pour des formulations propres à l’application.",
+ "gaiufbf2": "État ouvert ou fermé (v-model). Obligatoire — il n’y a pas de valeur par défaut.",
+ "fwua2cfp": "Commandes parmi lesquelles chercher (voir le type ci-dessous). Obligatoire — il n’y a pas de valeur par défaut.",
+ "t3n681in": "Texte indicatif du champ de recherche — à défaut, le texte de la locale",
+ "mszh1a3f": "Texte de l’état vide — à défaut, le texte de la locale",
+ "f5jt421y": "Touche du raccourci clavier global, combinée avec Cmd/Ctrl, pour ouvrir ou fermer la palette",
+ "5c5sxfhw": "Indication du pied pour les flèches — à défaut, le texte de la locale",
+ "b42o2zjs": "Indication du pied pour Entrée — à défaut, le texte de la locale",
+ "pvf1slvg": "Indication du pied pour Échap — à défaut, le texte de la locale",
+ "wrhtdwbt": "Émis à l’ouverture et à la fermeture — alimente v-model",
+ "maln5sbs": "Émis lorsqu’un élément est choisi (clic ou Entrée) — avant l’exécution du callback onSelect de l’élément",
+ "z2r081l5": "Texte affiché, également comparé à la recherche",
+ "p36kub7z": "Libellé du raccourci clavier affiché à droite (pour l’affichage uniquement, il n’est pas branché)",
+ "41fgd7va": "Titre du groupe où figure l’élément, également comparé à la recherche",
+ "w6lg5i8k": "Exclut entièrement l’élément de la liste filtrée",
+ "riebkvzt": "Appelé juste après l’émission de l’événement select et la fermeture de la palette"
+}

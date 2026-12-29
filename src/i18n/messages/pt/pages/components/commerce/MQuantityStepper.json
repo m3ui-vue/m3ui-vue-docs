@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "Um controle de quantidade compacto, \"− 2 +\" em uma pílula, para linhas de carrinho e cards de produto. O número pode ser digitado: é um spinbutton, então as setas avançam um passo, Page Up e Page Down avançam dez, e Home e End vão aos limites. Com <0>removable</0>, o − vira um botão de excluir no mínimo. Não é um componente da especificação do M3: são botões de ícone em uma pílula tonal, com contorno ou preenchida.",
+ "b9dp50dm": "Variantes e tamanhos",
+ "2466sl8o": "Tonal (secondary container) por padrão, outlined para uma linha mais discreta, filled para dar ênfase; 40 ou 32px de altura. max detém o + no estoque.",
+ "0smquks9": "Remover no mínimo",
+ "ualnhqeh": "removable transforma o − em um botão de excluir no mínimo, que emite remove: a quantidade de uma linha do carrinho nunca chega a zero sozinha.",
+ "in8ex2oy": "Por peso",
+ "ctgew2ff": "Um step decimal (o balcão de frios, tecido por metro) mantém seus próprios decimais: aqui, 0.1 + 0.2 é 0.3.",
+ "0rcjbx2h": "Obrigatório. A quantidade (v-model)",
+ "zt7loedw": "A quantidade mínima",
+ "oeu4mvcv": "A máxima (o estoque)",
+ "j2jptm19": "O que um passo soma; um número digitado é arredondado para ele",
+ "e2asj4db": "No mínimo, o − vira um botão de excluir que emite remove",
+ "neph3fha": "A pílula: secondary container, um contorno ou primary",
+ "6v7he91c": "32 ou 40px de altura",
+ "fj8jmqwm": "De que é a quantidade, para as tecnologias assistivas (o nome do produto)",
+ "zlu4tsr8": "A nova quantidade, limitada a min…max e arredondada para step",
+ "wj7mrhmp": "O botão de excluir no mínimo foi pressionado (removable)"
+}

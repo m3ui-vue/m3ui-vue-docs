@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "Mały kołowy spinner ładowania – standardowy pierścień lub falisty wariant M3 Expressive. Większy wskaźnik ładowania, który przekształca kształt, to MLoadingIndicator.",
+ "1tpdqkp8": "Spinnery",
+ "defikkze": "Standardowe i faliste spinnery ładowania w różnych rozmiarach.",
+ "cjgcxpr7": "Wewnątrz przycisku",
+ "uxamobr6": "Częsty wzorzec – gdy działanie trwa, wstaw spinner dopasowany rozmiarem do sąsiedniego tekstu. (Prop loading w MButton robi to już za ciebie – tu pokazujemy sam element składowy.)",
+ "lwcy35ro": "Rozmiar w px",
+ "lbmc7efr": "Falisty styl animacji M3 Expressive – pierścień obraca się, a wzdłuż jego linii biegnie fala, zamiast zwykłego obrotu",
+ "5yfj4d1b": "aria-label dla roli status spinnera – w razie braku używany jest tekst z locale („Ładowanie”)"
+}

@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Renderiza um glifo do Material Symbols Outlined pelo nome. A cor acompanha a do texto ao redor (defina-a com uma classe text-* do Tailwind).",
+ "c66l5q7j": "Ícones",
+ "fgu0077d": "Renderiza o Material Symbols Outlined. Veja todos os ícones em fonts.google.com/icons.",
+ "afj9q770": "Dimensione os ícones para qualquer tamanho em pixels.",
+ "tgz6fl3a": "filled troca o glifo pela versão preenchida. O Material 3 a usa nos ícones selecionados, por exemplo na aba ativa de uma barra de navegação.",
+ "07qi4zv5": "Peso e grau",
+ "c9hrg6q7": "A fonte Material Symbols é variável: weight define o traço (100–700), grade ajusta a espessura sem mudar o tamanho (-50 para ícones claros em fundo escuro, até 200 para dar ênfase) e opticalSize define o traço ajustado para um tamanho (20–48). Os eixos exigem que a fonte seja carregada com eles, como faz o link em Configuração.",
+ "z2n8oyeb": "Nome do Material Symbol (por exemplo, \"settings\", \"favorite\"), obrigatório",
+ "hy1zd7s0": "Tamanho do ícone em px",
+ "3j36j7hd": "Glifo preenchido (o eixo FILL da fonte), como o M3 desenha um ícone selecionado. Exige a fonte carregada com FILL, como em Configuração",
+ "bg4nlc4g": "Peso do traço, o eixo wght da fonte: de 100 (fino) a 700 (negrito); o padrão é 400",
+ "6z1hhp4u": "Grau, o eixo GRAD: de -50 (mais leve, para ícones claros em fundo escuro) a 200 (mais pesado, para dar ênfase); o padrão é 0",
+ "e6o3lar5": "Tamanho óptico, o eixo opsz (20–48): o traço ajustado para esse tamanho. Por padrão, acompanha size",
+ "dofp2zw1": "Espelha o glifo em um layout da direita para a esquerda. Por padrão, só são espelhados os ícones que apontam no sentido do texto (setas, chevrons, enviar, desfazer, refazer, listas…); true ou false força o comportamento neste",
+ "hr0weaas": "O que o ícone significa, quando nada ao lado o diz: ele vira uma imagem com este nome. Sem isso, o ícone é decorativo e fica oculto para leitores de tela, que do contrário leriam seu nome (por exemplo, \"arrow_drop_down\")"
+}

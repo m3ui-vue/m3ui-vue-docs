@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Muestra un skeleton en lugar del valor",
+ "wdurpenx": "Una tarjeta de métrica compacta: título, valor, icono opcional y un indicador de tendencia, con un skeleton de carga incluido.",
+ "ogjp346d": "Tarjetas de métricas",
+ "kf25uzyb": "Muestra métricas clave con indicadores de tendencia e iconos.",
+ "6mxjqq7e": "Estado de carga",
+ "uzskcl67": "Tarjeta de métrica con un skeleton mientras se cargan los datos.",
+ "o7afpol4": "Slot footer",
+ "rdkmq916": "Usa el slot #footer para agregar contenido junto a la fila de tendencia: un enlace, una métrica secundaria, lo que quieras.",
+ "35do9mlr": "Valor animado",
+ "3k36q75g": "Con animated, un valor numérico llega rodando desde 0 cuando aparece la tarjeta (un panel de datos que se dibuja cuando sus datos ya están) y rueda hasta cada nuevo valor; format y locale le dan forma como en MAnimatedNumber.",
+ "stij0shz": "Texto de la etiqueta de la métrica — obligatorio",
+ "lym823kl": "Valor principal de la métrica — obligatorio",
+ "ta31czii": "Icono de Material Symbols que se muestra a la derecha en un contenedor de color",
+ "3k79kfw2": "Cambio porcentual — positivo se muestra en verde/arriba, negativo en rojo/abajo, cero neutro/estable",
+ "197rgnav": "Texto junto al indicador de tendencia (p. ej. \"vs. mes anterior\"); solo se muestra si hay tendencia",
+ "icmnl83x": "Color del contenedor del icono",
+ "iirtaaer": "Un valor numérico llega rodando desde 0 cuando aparece la tarjeta y rueda hasta cada nuevo valor (dibujado por MAnimatedNumber, con format y locale). Con movimiento reducido se muestra de inmediato",
+ "w5d5641j": "Opciones de Intl.NumberFormat para un valor numérico (moneda, porcentaje, compacto…), animado o no",
+ "oxtsetue": "Idioma BCP-47 para format; por defecto, el locale de la app",
+ "2e6u95y3": "El valor, dibujado a tu manera (reemplaza el texto, o el número que rueda con animated)",
+ "9s66xzlc": "Contenido adicional después de la fila del indicador de tendencia y su etiqueta (solo se renderiza si hay trend o se usa este slot)"
+}

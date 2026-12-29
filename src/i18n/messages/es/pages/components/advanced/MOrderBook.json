@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Decimales de los precios",
+ "3cmlge65": "Un libro de órdenes en vivo para una pantalla de exchange o de trading: ventas y compras con sus tamaños, totales acumulados y barras de profundidad, y entre ellas el último precio y el spread. Los niveles cuyo tamaño cambia destellan, <0>step</0> agrupa los niveles en tramos más amplios, y un clic en un nivel lo emite, p. ej., para completar el precio de un formulario de orden.",
+ "jzv3chxn": "Libro en vivo con agrupación",
+ "qlo9mf93": "Datos simulados que se actualizan cada segundo. Cambia la agrupación; haz clic en un nivel para usar su precio en el formulario de orden.",
+ "ivs4qi01": "Layout dividido",
+ "d4pxhjha": "layout=\"split\" pone compras y ventas una al lado de la otra, con las barras de profundidad creciendo desde el centro. Menos niveles para un widget compacto.",
+ "jvihgffr": "Obligatorio. Órdenes de compra como [price, size], en cualquier orden",
+ "esqkjqe8": "Obligatorio. Órdenes de venta como [price, size], en cualquier orden",
+ "7u3jpkp6": "Niveles que se muestran por lado",
+ "60zlweoz": "Agrupa los precios en tramos de este tamaño (las compras se redondean hacia abajo, las ventas hacia arriba)",
+ "jih5c1o7": "Decimales de los tamaños",
+ "6uxe2a4j": "Último precio negociado, en el centro; su flecha depende del valor anterior",
+ "cttjyegs": "Ventas encima de las compras, o lado a lado",
+ "ggcrahun": "Hace destellar los niveles cuyo tamaño cambió",
+ "3hmoihsl": "Color de las compras",
+ "yicficpc": "Color de las ventas",
+ "wdcvmoir": "Reemplaza la fila del último precio y el spread",
+ "rmbkhnua": "Clic en un nivel"
+}

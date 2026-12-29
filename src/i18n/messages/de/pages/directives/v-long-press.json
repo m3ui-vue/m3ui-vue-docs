@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Auswahlmodus",
+ "41nirvgb": "Der Handler, mit den Standardwerten",
+ "ixokdh3l": "Der Handler und seine Einstellungen",
+ "vt3ywa6p": "Ausgeschaltet, solange true",
+ "dfvscqbn": "Ruft eine Funktion auf, wenn ein Element gedrückt gehalten wird, mit Finger, Stift oder Maus. Ein lange gedrückter Button löst nicht zusätzlich einen Klick aus, das browsereigene Menü für langes Drücken bleibt geschlossen, und eine Bewegung des Fingers (Scrollen) bricht ab.",
+ "l81q0vkf": "Klicke auf den Button und halte ihn dann gedrückt. Über das Attribut data-long-pressing schrumpft er, solange du hältst.",
+ "hc4z1xm9": "Das übliche Muster auf dem Smartphone: Ein Foto gedrückt halten startet die Auswahl, danach wählt jedes Tippen aus. Scrollen über das Raster löst es nicht aus.",
+ "gejtqd4l": "Nur die Haupttaste zählt (Linksklick, Touch, Stift). Der Handler bekommt das <0>pointerdown</0>, mit dem das Drücken begann, um dessen Position zu kennen",
+ "qvicp80h": "Nach dem Auslösen wird der Klick geschluckt, mit dem das Drücken endet, ebenso das Kontextmenü des Browsers (und das Kopieren/Teilen-Menü von iOS)",
+ "uiiou8mg": "Bei Touch bewegt Scrollen den Finger über die Toleranz hinaus. Scrollen über eine Liste mit lange drückbaren Elementen löst sie also nicht aus",
+ "mn52cfgl": "Was v-long-press akzeptiert",
+ "uhbkeml4": "Wird aufgerufen, sobald lange genug gedrückt wurde, mit dem pointerdown, das den Anfang machte",
+ "mc9wmqqd": "Wie lange gedrückt werden muss, in ms (Standard: 500)",
+ "z3tp316c": "Wie weit (px) sich der Zeiger bewegen darf, bevor es als Scrollen oder Ziehen gilt und abbricht (Standard: 10)",
+ "wkvf366w": "Eine kurze Vibration beim Auslösen, wo das Gerät sie unterstützt (Standard: true)",
+ "1294cq9t": "Auch mit der Maus (Standard: true); false gilt nur für Touch und Stift"
+}

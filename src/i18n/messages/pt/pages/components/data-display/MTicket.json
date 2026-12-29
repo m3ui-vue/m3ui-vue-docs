@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Material Symbol antes do título",
+ "vc0dz084": "Um bilhete com canhoto destacável: um cartão de embarque, uma passagem de ônibus ou trem, um ingresso de show ou cinema, um cupom. Uma linha perfurada com dois recortes separa o canhoto, que costuma trazer o código a ser lido: coloque um <0>MQRCode</0> ou <1>MBarcode</1> no slot dele. Os recortes são reais (uma máscara), então o bilhete funciona sobre qualquer fundo.",
+ "w9u6g8uq": "Cartão de embarque",
+ "oa2901dc": "Vertical, como a carteira do celular o mostra: trajeto com horários, campos com o assento em destaque e um QR no canhoto.",
+ "a8bzxdsg": "Ingresso de evento e passagem de ônibus",
+ "vywbpc5x": "Horizontal, com o canhoto à direita. Cabeçalho e cor personalizados; a passagem de ônibus usa transport=\"directions_bus\".",
+ "8cq4o1xw": "Título na faixa colorida: a companhia aérea, o evento, o filme",
+ "imbqazrl": "Uma linha abaixo do título",
+ "uct7wd28": "Cor da faixa: um papel (primary, secondary, tertiary, error, success) ou qualquer cor CSS",
+ "l3o680yo": "{ code, name?, time? } do ponto de partida",
+ "bhj31lha": "{ code, name?, time? } do ponto de chegada",
+ "89z8cakw": "Material Symbol entre a origem e o destino (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } em uma grade",
+ "g4nyvbmh": "Canhoto ao lado da parte principal ou abaixo dela, como um cartão de embarque no celular",
+ "y8ccpagh": "Largura do canhoto na orientação horizontal",
+ "4rff6mkr": "Raio dos recortes da perfuração, em px",
+ "2l3x4sns": "Substitui a linha do título na faixa (um logotipo, um chip de status)",
+ "ihf5tyn2": "Conteúdo da parte principal, abaixo do trajeto e dos campos",
+ "ydrkf2k3": "Conteúdo do canhoto destacável: um QR, um código de barras, um número"
+}

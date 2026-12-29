@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Udostępniane (przez ref szablonu)",
+ "vnd44ayr": "Canvas z obramowaniem, który rejestruje pociągnięcia wskaźnika, aby zebrać podpis. Nie ma v-model, bo podpis nie jest prostą wartością – odczytaj go przez zdarzenia lub udostępniane metody.",
+ "l37fnwne": "Zbieranie podpisu",
+ "kuq828c9": "clear(), undo(), isEmpty() i toDataURL() są udostępniane przez ref szablonu – z myślą o 2FA, weryfikacji i wyrażaniu zgód.",
+ "ydshlxix": "Szerokość canvasu w px",
+ "1eb2o8jn": "Wysokość canvasu w px",
+ "6lbuwrir": "Grubość linii",
+ "1727s7k5": "Kolor linii",
+ "r4qdzy66": "Kolor tła canvasu",
+ "o8ufdrtj": "Styl obramowania kontenera",
+ "ibc9algg": "Wyłącza rysowanie",
+ "hvd2j31x": "Wewnątrz MForm lub z rules wymaga złożenia podpisu (jego wartością w formularzu jest data: URL z obrazem PNG)",
+ "d0ux6874": "Emitowane przy pierwszym pointerdown nowego pociągnięcia",
+ "7u03uc2j": "Emitowane po zakończeniu pociągnięcia, z data: URL canvasu w formacie PNG",
+ "915pyz5v": "Emitowane razem z end, a także po undo() – z tym samym data: URL jako payload"
+}

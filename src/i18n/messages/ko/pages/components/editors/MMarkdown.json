@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "줄바꿈 하나를 <br>로 변환",
+ "e4a5db6c": "마크다운 소스를 스타일이 적용된 HTML로 렌더링합니다. 제목, 목록, 표, 인용문, 링크, 펜스 코드 블록을 지원하며, 코드 블록에는 구문 강조, 줄 강조, 복사 버튼을 선택해 쓸 수 있습니다.",
+ "mv4zkp83": "마크다운 렌더러",
+ "e8s6wij9": "구문 강조, 목록, 링크 등을 갖춘 마크다운 콘텐츠를 렌더링합니다. 코드에 색상을 입히려면 highlight.js를 설치하세요.",
+ "7skjo8or": "줄바꿈 및 링크 변환",
+ "ie5ioqp2": "linkify를 끄면 일반 텍스트 URL이 링크가 아니라 그대로 렌더링됩니다. breaks는 줄바꿈 하나를 <br>로 바꿀지 정합니다.",
+ "kc91wko2": "math를 사용하면 KaTeX가 $…$는 인라인으로, $$…$$는 가운데 정렬된 블록으로 조판합니다. KaTeX는 계속 선택 사항입니다. /markdown은 KaTeX를 직접 가져오지 않으며, 로더를 전달하면 됩니다(/math-tex에서 무엇이든 가져온 뒤라면 math만 지정해도 됩니다). 뒤에 공백이 오는 $나, 뒤에 숫자가 오는 닫는 $는 달러 기호로 남습니다. katex/dist/katex.min.css는 직접 가져오세요.",
+ "kgpsbm4p": "variant=\"expressive\"는 블록의 스타일을 바꿉니다. 알약 모양 복사 버튼이 있는 토널 코드 블록, SecondaryContainer 색상의 인용문, 분할된 표, 알약 모양 구분선을 사용합니다. variant=\"expressive-contained\"는 문서도 토널 카드에 담습니다. M3 사양의 스타일은 아닙니다(M3에는 편집기 컴포넌트가 없습니다). 표와 캘린더에 쓰인 M3 Expressive의 표현 방식으로 만들었습니다. createM3UI({ expressive: true })를 사용하면 기본값이 됩니다.",
+ "o0jbqkxt": "마크다운 소스 텍스트",
+ "njiuycb5": "일반 텍스트 URL을 자동으로 감지해 링크로 변환",
+ "n7k1p7nr": "모든 펜스 코드 블록에 항상 보이는 복사 버튼 추가(없으면 정보 문자열에 copy가 있는 블록에만 추가되며 호버할 때 표시)",
+ "bqzxmjqj": "KaTeX로 $…$는 인라인, $$…$$는 블록으로 조판: 로더(() => import('katex')) 또는, 앱이 /math-tex를 가져온 뒤라면 그 KaTeX를 쓰는 true. KaTeX가 없으면 TeX가 코드로 표시되고 콘솔 경고가 한 번 나타남",
+ "28xjkvnk": "블록의 스타일: 'standard', 'expressive'는 코드 블록, 인용문, 표, 복사 버튼을 더 큰 모양 스케일의 토널 표면에 그림(윤곽선 없음), 'expressive-contained'는 문서 전체도 토널 카드에 담음. M3 사양의 스타일은 아님(M3에는 편집기 컴포넌트가 없음). 표와 캘린더에 쓰인 M3 Expressive의 표현 방식으로 만듦. createM3UI({ expressive: true })를 사용하면 기본값이 됨."
+}

@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "Snackbary M3 bez <0>MScaffold</0> (<1>SnackbarHost</1> i <2>SnackbarHostState</2> z Compose). <3>useSnackbarHost()</3> tworzy kolejkę, na której dowolny kod może wywołać <4>showSnackbar()</4>; wywołanie czeka na poprzedni snackbar, a jego promise zwraca informację o tym, jak własny został zamknięty. <5>MSnackbarHost</5> pokazuje je po jednym, z przenikaniem i skalowaniem przy wejściu i wyjściu, i zamyka każdy po upływie jego czasu. Tak jak w Compose, host niczego nie pozycjonuje: umieść go tam, gdzie mają się pojawiać snackbary, np. <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. Kolejka utworzona na poziomie modułu obsługuje całą aplikację; gdy powstaje w komponencie, to, co w niej zostało, jest odrzucane przy jego odmontowaniu. <7>MScaffold</7> używa tego samego hosta i też przyjmuje kolejkę (<8>snackbar-host-state</8>). Kolorowe toasty (sukces, ostrzeżenie, błąd) znajdziesz w <9>useToast()</9>.",
+ "j9ewyirn": "W dowolnym miejscu",
+ "29e8q5y3": "Naciskaj przyciski: każdy snackbar czeka na poprzedni. Undo kończy promise z wartością 'action'.",
+ "f6za6ghw": "Kolejka do pokazania (hostState z Compose), z useSnackbarHost(). Bez niej host tworzy własną, dostępną przez showSnackbar() na refie szablonu",
+ "112t01fp": "Snackbar został zamknięty, wraz z informacją, w jaki sposób",
+ "da3vdnwm": "Pozwala samodzielnie narysować snackbar (SnackbarHost(snackbar = ...) z Compose). data to dane widocznego: { message, actionLabel, withDismissAction, duration, actionOnNewLine }. Snackbary nadal pojawiają się po jednym, z animacją, w tym samym miejscu",
+ "orvf5kvn": "Pokazuje snackbar po wszystkich już widocznych lub oczekujących i zwraca sposób jego zamknięcia: naciśnięto działanie albo został odrzucony (upływ czasu, przycisk zamykania, dismiss())",
+ "pslc1jxd": "Snackbar widoczny na ekranie (currentSnackbarData z Compose), reaktywny",
+ "bzq1a8l0": "Zamyka widoczny snackbar tak, jakby naciśnięto jego działanie ('action')",
+ "z8j4u9du": "Zamyka widoczny snackbar ('dismissed'); po nim pojawia się następny w kolejce",
+ "5u5py2lg": "Zamyka widoczny snackbar i odrzuca oczekujące",
+ "mutgpug4": "Przycisk tekstowy; naciśnięcie zwraca 'action'",
+ "fnn8maxa": "Przycisk zamykania (✕)",
+ "y5nzuw6g": "4s, 10s, do zamknięcia albo liczba ms. Domyślnie short, a z działaniem indefinite (tak jak w Compose). Czas nie płynie, gdy wskaźnik jest nad snackbarem lub fokus znajduje się w jego wnętrzu",
+ "23q65q7o": "Umieszcza działanie (i przycisk zamykania) w osobnej linii, dla długiego komunikatu lub długiej etykiety"
+}

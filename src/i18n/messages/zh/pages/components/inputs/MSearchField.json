@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "胶囊形搜索输入框，用于就地筛选列表、表格或商品网格。与 MSearchBar 不同，它不会展开成结果视图，只是一个输入框，采用 M3 搜索栏的颜色和形状。",
+ "bvit50gs": "筛选列表",
+ "2xbadm45": "用 v-model 绑定文字，筛选下方的任何内容。有文字时会显示清除按钮；Escape 也能清除文字，文字为空时，Escape 会离开输入框并继续传递（这样外层的对话框或菜单就会关闭）。",
+ "pu8ub65u": "lg 是 M3 的 56px 搜索栏；md（48px）和 sm（40px，body-medium 文字）适合工具栏和紧凑的头部。",
+ "apyrq5lw": "Slots、颜色和 Enter",
+ "6d3w0ka2": "#leading 和 #trailing 可放置按钮或头像，就像手机应用的搜索栏。你的类优先于默认样式（这里用了更深的容器），按 Enter 时触发 @search。",
+ "agi2i51l": "<0>class</0> 和 <1>style</1> 应用于胶囊形外框；其他所有属性（<2>name</2>、<3>autocomplete</3>、aria-*、@focus 之类的监听器）都应用于 input。模板引用暴露 <4>focus()</4>、<5>blur()</5> 和 <6>inputEl</6>。",
+ "4in7g1wg": "文字（v-model）",
+ "203slnyg": "占位文字。默认为 locale 中的 search",
+ "i7qvyg0r": "没有可见标签时的无障碍名称。默认为占位文字",
+ "m0qpvcov": "前置图标，使用 Material Symbol。设为 '' 则不显示",
+ "ygpwmp6y": "高度：sm 40px（body-medium 文字）、md 48px、lg 56px（M3 的搜索栏）",
+ "e9vwcern": "有文字时显示清除按钮",
+ "t77n1czb": "按 Escape 清空输入框（并阻止该按键关闭外层的对话框或菜单）；输入框为空时则离开输入框，并让按键继续传递",
+ "njdqm14l": "每次按键时触发，值为当前文字，用于支持 v-model",
+ "bxn8khd9": "按下 Enter 时触发，附带当前文字",
+ "ynsrv5oo": "通过清除按钮（或 Escape）清空输入框时触发",
+ "ta07vglt": "替换搜索图标（头像、菜单或返回按钮…）",
+ "o3fomos4": "清除按钮后面的额外内容（麦克风按钮、头像、筛选菜单…）"
+}

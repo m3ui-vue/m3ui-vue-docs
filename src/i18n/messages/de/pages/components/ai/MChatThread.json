@@ -1,0 +1,16 @@
+{
+ "npyanksi": "Die scrollende Spalte eines Chats. Sie bleibt unten, während Nachrichten und gestreamter Text eintreffen, hört auf zu folgen, sobald jemand zum Lesen nach oben scrollt, und zeigt dann einen FAB, der zum Neuesten zurückspringt (und wieder folgt). Gib ihr eine Höhe (<0>flex-1</0> in einer Spalte oder einen festen Wert) und rufe nach dem Senden <1>scrollToBottom()</1> auf, damit die eigene Nachricht immer zu sehen ist. Keine M3-Komponente.",
+ "fw48dgyp": "Folgen und zurückspringen",
+ "d3xg2s1c": "Stell eine Frage: Die lange Antwort streamt, und der Verlauf folgt ihr. Scroll währenddessen nach oben: Das Folgen endet, und der FAB erscheint; drücke ihn, um zurückzuspringen.",
+ "jq9vycmu": "Folgt neuem Inhalt, solange die Ansicht ganz unten ist",
+ "dznph0p7": "Abstand zum Ende (px), der noch als ganz unten zählt",
+ "da79lr7b": "Zeigt nach dem Hochscrollen den FAB, der zum Neuesten springt",
+ "s766egsp": "Klassen für die Box um die Nachrichten (Innenabstand, maximale Breite, Abstand)",
+ "saqejvmw": "Eine Antwort streamt: markiert den Verlauf als beschäftigt, damit Screenreader sie erst vollständig vorlesen",
+ "cpysj8sn": "Die Ansicht hat das Ende erreicht oder verlassen",
+ "xa2hmi2m": "Die Nachrichten",
+ "tolk7ahs": "Ersetzt den FAB, der zum Neuesten springt",
+ "wmyk4ml7": "Scrollt zur neuesten Nachricht und folgt wieder; rufe es nach dem Senden auf",
+ "tj3979ue": "Ob die Ansicht ganz unten ist (und folgt)",
+ "lqpc63fi": "Folgt nach einer Änderung, die nicht erkannt werden konnte, bis ganz nach unten, falls die Ansicht dort war"
+}

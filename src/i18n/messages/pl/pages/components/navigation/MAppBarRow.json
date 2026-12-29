@@ -1,0 +1,19 @@
+{
+ "q1ists29": "Rząd działań paska aplikacji, który zwija to, co się nie mieści, do menu dodatkowych opcji ⋮ (<0>AppBarRow</0> z M3 Expressive). Umieść go w działaniach komponentu <1>MTopAppBar</1>, <2>MBottomAppBar</2> lub <3>MToolbar</3>: dopóki elementy się mieszczą, pozostają po kolei przyciskami z ikoną i dymkiem, a reszta pojawia się w menu pod swoimi etykietami. Do pionowego paska narzędzi użyj <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Adaptacyjne działania",
+ "qpe1ljnh": "Przeciągnij róg ramki: działania, które się nie mieszczą, przechodzą do menu ⋮. Przełączniki zachowują stan w obu miejscach.",
+ "bew4c5pq": "Maksymalna liczba elementów",
+ "vfwbfz5o": "maxItemCount ogranicza liczbę działań w pasku bez względu na ilość miejsca: przy 3 widać dwa, a trzecie miejsce zajmuje przycisk ⋮.",
+ "zk7g2she": "W pływającym pasku narzędzi",
+ "poz3qgo2": "Pływający pasek narzędzi dopasowuje rozmiar do zawartości, więc nadaj rzędowi max-width: zwinie się to, co się w nim nie mieści.",
+ "krtdrpir": "Własne elementy",
+ "4wuqxt6l": "Element z custom: true jest rysowany w pasku przez slot #item, a w menu przez #menu-item (customItem z Compose).",
+ "8j8ceerb": "Działania, od najważniejszego. Każde z nich: `label` (dymek, nazwa dostępnościowa i tekst w menu), `icon`, `onClick`, `checked` + `onCheckedChange` dla przełącznika, `disabled`, `key`, `custom` (rysowane przez sloty)",
+ "4a21ecbl": "Najwięcej elementów w pasku, zanim reszta trafi do menu. Gdy jest ich więcej, widać najwyżej maxItemCount − 1: ostatnie miejsce zajmuje przycisk ⋮",
+ "d31aatom": "Układa je z góry na dół i dopasowuje do wysokości (tak działa MAppBarColumn)",
+ "0j65f09k": "Nazwa dostępnościowa i dymek przycisku ⋮",
+ "d7n0z0h4": "Rysuje w pasku element z `custom`. Propsy: `{ item }`",
+ "8fmcx4wx": "Rysuje w menu dodatkowych opcji element z `custom`. Propsy: `{ item, close }`",
+ "2wsyks79": "Kliknięto element, w pasku lub w menu (po jego własnym onClick)",
+ "ucs45qf9": "Przełączono element przełączany (po jego własnym onCheckedChange)"
+}

@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "Eine Ebenenliste aus den Konventionen des Stils, gelesen vom Adapter der <0>MMap</0>: einklappbare Gruppen mit teilweiser Sichtbarkeit und Anzahl, zu jeder Ebene Sichtbarkeit, Deckkraft, Beschreibung, Legende und Download, dazu eine Suche. Setz sie, wohin du willst: wie hier in ein aufklappendes <1>MMapControl</1>, ein Side Sheet, einen Drawer oder über <2>map</2> in ein Panel neben der Karte. <3>useMapLayers()</3> liefert denselben Zustand für eine eigene Liste.",
+ "snykzaat": "Eine Ebenenliste in einem Bedienelement",
+ "ssxg9gjg": "Ein Beispielstil mit den Orvian-Konventionen: Der Ebenen-Button klappt zur Liste auf. Zeig, verbirg und blende Ebenen und Gruppen ab, öffne eine für ihre Legende und Deckkraft. Probiere es im Vollbild aus.",
+ "juutnc0z": "Neben der Karte",
+ "0mla2vyw": "Außerhalb der MMap bekommt die Liste (und MMapBaseLayers) die Karte über deren Template-Ref. Bis die Karte gemountet ist, zeigen sie nichts an.",
+ "z5h255ee": "Zeigt das Suchfeld.",
+ "g7mob4r0": "Gruppen sind anfangs eingeklappt.",
+ "kayp7yic": "Die Karte, wenn die Liste außerhalb steht (ein seitliches Panel): die Template-Ref der MMap. Innerhalb der MMap nicht nötig.",
+ "ff9jvet1": "Zusätzliche Buttons in einer aufgeklappten Ebene. Scope: layer, visible."
+}

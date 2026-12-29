@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -101,10 +102,10 @@ const modes: PropDef[] = [
 ]
 
 const permissions: PropDef[] = [
-  { name: 'm3ui:default', type: 'the plugin', description: "The desktop's button layout, and switching decorations / taking the native menu away in a running window" },
-  { name: 'allow-minimize, -toggle-maximize, -close, -start-dragging', type: 'the bar', description: 'Its buttons, and dragging the window from it' },
-  { name: 'allow-set-decorations, -set-title-bar-style', type: 'the bar', description: 'Applying its controls mode to the window' },
-  { name: 'allow-set-theme', type: 'the bar', description: 'Keeping the native frame, dialogs and menus on useTheme() (syncNativeTheme)' },
+  { name: 'm3ui:default', type: tr('the plugin'), description: "The desktop's button layout, and switching decorations / taking the native menu away in a running window" },
+  { name: 'allow-minimize, -toggle-maximize, -close, -start-dragging', type: tr('the bar'), description: 'Its buttons, and dragging the window from it' },
+  { name: 'allow-set-decorations, -set-title-bar-style', type: tr('the bar'), description: 'Applying its controls mode to the window' },
+  { name: 'allow-set-theme', type: tr('the bar'), description: 'Keeping the native frame, dialogs and menus on useTheme() (syncNativeTheme)' },
   { name: 'allow-set-progress-bar, -set-badge-count, -request-user-attention', type: 'useTauriWindow()', description: 'Only if you use progress, badges or attention' },
 ]
 
@@ -115,12 +116,12 @@ const pieces = [
 ]
 
 const support: PropDef[] = [
-  { name: 'Button layout', type: 'Linux (plugin)', description: 'From GTK\'s gtk-decoration-layout, live: GNOME\'s default is close alone; elementary puts it at the start. All three at the end elsewhere' },
-  { name: 'Native menus', type: 'all', description: "The window's menu bar on Windows and Linux, the screen's menu bar on macOS" },
-  { name: 'Native theme', type: 'all', description: 'App-wide on macOS and Linux' },
-  { name: 'Taskbar progress', type: 'Windows, macOS, Linux (libunity)', description: "'indeterminate' animates on Windows; elsewhere it shows as a full bar" },
-  { name: 'Badge', type: 'macOS, some Linux launchers', description: 'Not on Windows' },
-  { name: 'Attention', type: 'all', description: "Flashes the taskbar button (Windows, Linux) or bounces the dock (macOS) until the window gets focus" },
+  { name: tr('Button layout'), type: 'Linux (plugin)', description: 'From GTK\'s gtk-decoration-layout, live: GNOME\'s default is close alone; elementary puts it at the start. All three at the end elsewhere' },
+  { name: tr('Native menus'), type: 'all', description: "The window's menu bar on Windows and Linux, the screen's menu bar on macOS" },
+  { name: tr('Native theme'), type: 'all', description: 'App-wide on macOS and Linux' },
+  { name: tr('Taskbar progress'), type: 'Windows, macOS, Linux (libunity)', description: "'indeterminate' animates on Windows; elsewhere it shows as a full bar" },
+  { name: tr('Badge'), type: 'macOS, some Linux launchers', description: 'Not on Windows' },
+  { name: tr('Attention'), type: 'all', description: "Flashes the taskbar button (Windows, Linux) or bounces the dock (macOS) until the window gets focus" },
 ]
 </script>
 

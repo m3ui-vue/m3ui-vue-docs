@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "El botón de alternancia independiente de M3 Expressive: transforma su propia forma entre una píldora y esquinas cuadradas al activarse, y se aplasta aún más mientras se presiona, todo con un resorte real. No es lo mismo que MSegmentedButton/MButtonGroup, que son grupos de opciones: este es un solo botón.",
+ "bhs9tfoy": "Alternancia básica",
+ "tmbxiwfv": "Haz clic para sentir la transformación: píldora si está desactivado, cuadrado si está activado, y por un momento más ajustado mientras lo presionas.",
+ "vto03r7u": "filled, tonal, elevated y outlined. outlined es la excepción: al activarse se rellena con un color de superficie invertida en lugar de un tono primario o secundario.",
+ "lrcjgt9l": "La misma escala expresiva de 5 tamaños que usa MButton (de xs a xl).",
+ "ii69nw92": "Si el botón está activado/seleccionado — v-model",
+ "cmgcxatf": "Estilo visual, con los mismos nombres que en MButton",
+ "8u6n5xlz": "La misma escala expresiva de 5 tamaños que MButton",
+ "v0i9l4ei": "Nombre del icono de Material Symbols que se muestra antes de la etiqueta",
+ "m2po064q": "Se emite al hacer clic — hace funcionar v-model:checked"
+}

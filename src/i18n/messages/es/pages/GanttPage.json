@@ -1,0 +1,6 @@
+{
+ "ugivunih": "Planificación en una línea de tiempo con zoom de horas a años: un diagrama de Gantt para las tareas y el orden del que dependen, y una línea de tiempo de recursos para saber quién o qué está ocupado y cuándo. Con programación automática, la ruta crítica, e importación y exportación a CSV, JSON y Microsoft Project. Desde el punto de entrada /gantt, sin dependencias.",
+ "qslwdgg3": "Un diagrama de Gantt: tareas en un árbol junto a barras que arrastras, redimensionas y enlazas, con programación automática, la ruta crítica y líneas base.",
+ "bafm7ps1": "Personas, mesas o salas en filas con sus reservas a lo largo del tiempo: turnos, reservas, superposiciones y conflictos.",
+ "9hn8fgxz": "La barra de herramientas con escala, zoom, hoy, plegar y deshacer, para cualquiera de los dos."
+}

@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Überlauf",
+ "09maka7c": "Die untere App-Leiste von Material 3: Navigation und wichtige Aktionen am unteren Rand kleiner Bildschirme, mit optionalem FAB am Ende. Mit <0>flexible</0> wird sie zur flexiblen unteren App-Leiste von Material 3 Expressive: niedriger und mit Aktionen, die sich über die Leiste verteilen. Sie kann sich ausblenden, während der Inhalt nach unten scrollt.",
+ "t3do71sh": "Untere App-Leiste mit FAB",
+ "n4zgpva7": "80px hoch auf surface-container, Aktionen am Anfang und ein FAB am Ende. Der FAB nimmt die Sekundärfarbe der Leiste an und liegt flach auf ihr.",
+ "ibg065ok": "Eine MAppBarRow als Inhalt der Leiste (Composes BottomAppBarWithOverflow): Aktionen, die neben dem FAB keinen Platz finden, wandern in ein ⋮-Menü. Zieh an der Ecke des Rahmens.",
+ "t0vqnfsj": "Flexible untere App-Leiste",
+ "5bko7xdu": "Die flexible Leiste von M3 Expressive: 64px, mit Aktionen, die sich über die Leiste verteilen. Wähle, wie sie verteilt werden; die zweite Leiste ist eine lebhafte auf primary-container.",
+ "l4q7qt80": "Beim Scrollen ausblenden (exit-always)",
+ "ryx4aprv": "Scrolle die Liste: Die Leiste klappt ein, wenn der Inhalt nach unten läuft, und kehrt zurück, wenn er wieder nach oben kommt; ihren Platz überlässt sie der Liste. Hältst du auf halbem Weg an, rastet sie am näheren Ende ein. Ohne scroll-target folgt sie dem Fenster.",
+ "tcrvom0g": "FlexibleBottomAppBar von M3 Expressive: 64px statt 80px, 16px seitlicher Innenabstand, Aktionen über die Leiste verteilt, kein FAB-Slot",
+ "y95ly3dm": "Wie die Aktionen verteilt werden; fixed zentriert sie mit 32px zwischen ihren 48px-Boxen (40px zwischen Icon-Buttons), Composes FlexibleFixedHorizontalArrangement",
+ "7nhprogz": "Containerfarbe: surface-container oder der Container einer Farbe für eine lebhafte Leiste",
+ "ra5u2y9a": "exit-always klappt die Leiste ein, während der Inhalt nach unten scrollt, und holt sie zurück, wenn er nach oben scrollt; auf halbem Weg losgelassen, rastet sie am näheren Ende ein",
+ "kmj8fgjw": "Wem exit-always folgt: ein Element oder ein CSS-Selektor dafür",
+ "lzzvbef5": "Mit exit-always klappt die Leiste ein, wenn man sie selbst nach unten zieht, und kommt beim Ziehen nach oben zurück; danach gleitet sie aus und rastet ein wie beim Scrollen (Composes appBarDragModifier). Die Leiste übernimmt die Geste: Ein Ziehen, das auf ihr beginnt, scrollt die Seite nicht. false schaltet es ab",
+ "a04jro0i": "Die Aktionen, meist MIconButtons",
+ "8dgqyr3q": "Ein FAB am Ende der Standardleiste. Ein MFab wird hier sekundär und verliert seinen Schatten, wie der FAB in der unteren App-Leiste von M3"
+}

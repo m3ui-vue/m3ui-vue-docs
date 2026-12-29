@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Cohetes que suben desde la parte inferior de la pantalla y estallan: al modo clásico, con chispas que salen del centro en todas direcciones dejando estelas y caen mientras se apagan, o dispuestas sobre las formas expresivas de Material 3: anillos, corazones, flores, estrellas. En los colores de tu tema, para los grandes momentos: un hito, un lanzamiento, un año nuevo. Comparte con useConfetti el canvas sobre la página, que ignora los clics y los lectores de pantalla y desaparece cuando se apaga la última chispa, y no hace nada cuando el sistema pide movimiento reducido.",
+ "tfegieqv": "Un puñado de cohetes, lanzados uno tras otro: en su mayoría estallidos clásicos, con una forma de vez en cuando.",
+ "ix2k70qy": "Cuántos",
+ "t74exyrg": "count define cuántos cohetes suben, lanzados uno tras otro.",
+ "emqmq2sy": "Formas y colores",
+ "caegfzkn": "Elige cómo se ven los estallidos, clásicos o con una forma, y sus colores.",
+ "3wceu2f6": "Un espectáculo que dura",
+ "fy27dyy9": "Con duration sigue lanzando durante ese tiempo, y count son los cohetes por segundo. Con Infinity sigue hasta que llamas a la función que devuelve launch().",
+ "44pfty7j": "Lucen más sobre una superficie oscura: en modo claro, los colores pálidos de los contenedores se pierden en la página. Pasa tus propios colores (o úsalos en modo oscuro) para un espectáculo más vistoso.",
+ "5fmoetcn": "Devuelve launch(). launchFireworks(options?) es lo mismo como función común, fuera de los componentes",
+ "9k9r9bkx": "Lanza cohetes desde la parte inferior de la pantalla que estallan en lo alto. Devuelve una función que detiene antes de tiempo un espectáculo con duration; lo que ya está en el aire termina",
+ "2dhqkn8v": "Cuántos cohetes (6, lanzados en cerca de un segundo y medio); con duration, cohetes por segundo",
+ "f6kyr3zm": "Cómo se ven los estallidos, uno elegido por estallido: 'classic' (chispas que salen del centro dejando estelas y caen mientras se apagan) o una forma de MShape sobre la que se disponen las chispas: Circle (un anillo, con otro más pequeño dentro), Heart, Flower, Sunny, Clover4Leaf… Por defecto: casi todos clásicos, con una forma de vez en cuando",
+ "l5iaaqt4": "Cualquier color CSS, uno por estallido (a veces dos). Por defecto: primary, secondary, tertiary y sus contenedores",
+ "mb6diur6": "Radio del estallido en px. Por defecto: un sexto del lado menor de la pantalla, entre 70 y 180",
+ "w8jwts7z": "Sigue lanzando durante este tiempo, en ms; count pasa a ser cohetes por segundo. Con Infinity sigue hasta llamar al stop() devuelto"
+}

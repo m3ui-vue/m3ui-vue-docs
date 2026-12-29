@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "Die Legende zu den Status eines MFloorPlan: Farbe, Icon und Name jedes Status, wie viele Tische ihn haben und die belegten Plätze. Interaktiv filtert sie den Plan: Wählst du einen Status, werden seine Tische hervorgehoben und die übrigen abgedunkelt. Sie liest die stats des Plans, die du auch für eine eigene Zusammenfassung verwenden kannst (<0>plan.stats</0> oder <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Status, Anzahl und Plätze",
+ "rt8ikizr": "Wähle einen Status: Seine Tische bleiben, die übrigen werden abgedunkelt. Wähle ihn noch einmal, um wieder alle zu sehen.",
+ "u5o5n8es": "Eine Spalte neben dem Plan",
+ "7y5dyktl": "orientation=\"vertical\", nur die gewünschten Status, ohne Anzahl; liest den Plan oben über dessen Ref: Eine Legende kann überall sitzen.",
+ "ndi2evih": "Der Plan, wenn die Legende nicht in dessen Slot #overlay sitzt",
+ "co49blty": "Wie viele Tische den jeweiligen Status haben",
+ "pt2f130x": "Die belegten von allen Plätzen (aus activeSeats der Tische)",
+ "5ad7cmu9": "Wird ein Status gewählt, hebt der Plan seine Tische hervor (v-model:highlight des Plans; die übrigen werden abgedunkelt); noch einmal gewählt, wird das aufgehoben",
+ "0xxrfnrf": "Nur diese Statusschlüssel, in dieser Reihenfolge",
+ "6jkuop9r": "Eine umbrechende Zeile oder eine Spalte",
+ "hsv9n80d": "Ein Status wurde gewählt (interactive), oder null, wenn er erneut gewählt wurde, um die Hervorhebung aufzuheben",
+ "ciuhtdah": "Ein Status: { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "Nach den Status und der Zusammenfassung der Plätze"
+}

@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "Reações com emoji abaixo de uma publicação, um comentário ou uma mensagem: um chip por emoji com sua contagem, preenchido quando você é uma das pessoas que reagiram, e um botão com reações rápidas e o seletor de emojis completo. Pressionar um chip ou escolher um emoji alterna sua reação. (Para reações que flutuam sobre uma chamada de vídeo, veja <0>useReactions</0>.)",
+ "yenl5ai9": "Em uma publicação",
+ "yloiw7ga": "Pressione um chip para adicionar ou retirar sua reação; o botão de adicionar abre o seletor.",
+ "jjl45npa": "Em um chat",
+ "9fyxk62l": "size=\"small\" para balões de chat.",
+ "6hmn0vsy": "As reações (v-model). Com v-model, ele faz a contagem para você",
+ "vittldfq": "Um botão que abre as reações rápidas e o seletor de emojis",
+ "5kqpeh2q": "Reações de um toque no topo do seletor",
+ "uwj3n5fv": "Exibe só as contagens",
+ "kdr3zphz": "Chips small (24px) cabem em balões de chat; medium têm 32px",
+ "lp2gfhao": "As reações depois que uma foi alternada",
+ "swg6nj1r": "Um emoji foi alternado: envie-o ao seu servidor",
+ "lkr9rmxt": "O emoji",
+ "yq97b9ds": "Quantas pessoas reagiram com ele",
+ "ed03c6p3": "O usuário atual é uma delas (o chip fica preenchido)",
+ "j8aji1y5": "Quem reagiu, no tooltip do chip"
+}

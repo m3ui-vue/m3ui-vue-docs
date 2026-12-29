@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Pila flex con espacio, alineación y divisores opcionales entre elementos.",
+ "o4c7ww6q": "Permite que los elementos pasen a otra línea",
+ "o5lt030l": "Pila horizontal",
+ "ejznnhy3": "Layout en fila con control del espacio y la alineación.",
+ "tj02ss6f": "Pila vertical",
+ "thslt528": "Layout en columna que apila los elementos verticalmente.",
+ "8tw3919q": "Con divisores",
+ "cnhw72xn": "Divisores automáticos entre los elementos de la pila — la prop gap se ignora y se usa el espaciado propio del divisor.",
+ "xhrr227u": "Dirección de la pila",
+ "1kbhozvz": "Espacio entre elementos (se ignora cuando divider es true)",
+ "uh6y8yg3": "Alineación en el eje transversal",
+ "ficwob8u": "Alineación en el eje principal",
+ "qcadmc61": "Muestra divisores entre los elementos en vez de un espacio",
+ "51jnnn66": "Usa inline-flex"
+}

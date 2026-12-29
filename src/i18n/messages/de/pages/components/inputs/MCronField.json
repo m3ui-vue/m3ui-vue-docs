@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Hilfsfunktionen",
+ "wap8eqte": "Ein Editor für Cron-Ausdrücke, für den niemand Cron im Kopf haben muss: Bedienelemente für die üblichen Zeitpläne, für alles andere der Ausdruck selbst, ein Satz in der Sprache der App, der sagt, was er bedeutet, und die nächsten Ausführungen. Die Namen von Tagen und Monaten kommen vom Browser, in der Sprache der Locale. Sind beide Tagesfelder gesetzt, genügt es wie bei crontab, dass ein Tag zu einem davon passt.",
+ "5pgobzn1": "Ein geplanter Job",
+ "vtsn2r0g": "Ein nächtliches Backup, täglich um 2:00. Wechsle zu „Wöchentlich“ und wähle Tage oder zu „Benutzerdefiniert“ und tippe einen beliebigen Ausdruck; der Satz und die nächsten Ausführungen ziehen mit.",
+ "cf41clzu": "Ohne den Builder, dazu die Hilfsfunktionen",
+ "e9fr8qdq": "Mit ausgeschaltetem builder bleiben der Ausdruck und sein Satz. Darunter describeCron() mit ein paar Ausdrücken, in der Sprache dieser Website: Wechsle sie in der oberen Leiste.",
+ "ydyp2sa7": "Der Ausdruck (v-model): Minute Stunde Tag-des-Monats Monat Wochentag, mit *, Bereichen a-b, Schritten */n, Listen, Namen (JAN, MON) und Makros (@daily, @weekly, @monthly, @yearly, @hourly). Nur gültige Ausdrücke werden ausgegeben.",
+ "8vrbv8ib": "Bedienelemente für die üblichen Zeitpläne über dem Ausdruck: alle paar Minuten, stündlich, täglich, wöchentlich an bestimmten Tagen, monatlich an einem Tag; alles andere ist „Benutzerdefiniert“.",
+ "uo2ttagx": "Wie viele kommende Ausführungen darunter aufgelistet werden (0: keine).",
+ "jdkb8my5": "Die Beschriftung des Felds; standardmäßig „Cron-Ausdruck“ aus der Locale.",
+ "fav0l1hl": "Stil aller Felder (auch der Uhrzeitauswahl).",
+ "kvn7py8o": "Deaktiviert die Komponente.",
+ "t26998f6": "In einem MForm oder mit rules muss ein Ausdruck gesetzt sein",
+ "r2aa2t3x": "Der Ausdruck hat sich geändert (nur gültige; solange der Text ungültig ist, zeigt das Feld stattdessen einen Fehler).",
+ "z8z9f6gj": "Ein Satz in der Sprache der Locale: describeCron('0 9 * * 1-5', useLocale()) → „Um 09:00, Montag bis Freitag“. null, wenn ungültig.",
+ "nhk45556": "Die nächsten Ausführungszeiten, als Dates in Ortszeit (innerhalb von vier Jahren).",
+ "s3q3v8bb": "Die Werte, die jedes Feld zulässt, oder null; ob der Ausdruck gültig ist."
+}

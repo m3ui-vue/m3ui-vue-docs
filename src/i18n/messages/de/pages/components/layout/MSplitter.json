@@ -1,0 +1,13 @@
+{
+ "a5k3942p": "Zwei Panels mit änderbarer Größe, getrennt durch einen ziehbaren Balken mit dem Ziehgriff von Material 3 (MDragHandle). Der Griff wächst und wird dunkler, solange du ihn hältst, und funktioniert auch per Tastatur: Fokussiere ihn mit Tab und nimm die Pfeiltasten (mit Umschalt in Schritten von 10 %) oder Pos1/Ende.",
+ "u610ynab": "Horizontaler Splitter",
+ "bowd2mkk": "Zieh den Griff, um die Größe zweier Panels nebeneinander zu ändern.",
+ "5itmn51u": "Vertikaler Splitter",
+ "ccigyvon": "Oberes und unteres Panel, vertikal zu ziehen.",
+ "euir1f3g": "Richtung der Teilung",
+ "15gxbnsm": "Anfängliche Aufteilung in Prozent",
+ "z2ldv2ik": "Kleinster Anteil eines Panels in Prozent",
+ "gruw8aap": "Größter Anteil eines Panels in Prozent",
+ "rp05qrhv": "Inhalt des ersten Panels (links/oben)",
+ "61q8yn1w": "Inhalt des zweiten Panels (rechts/unten)"
+}

@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Diâmetro em px",
+ "ecg30q7v": "Uma moeda lançada em 3D: sobe em parábola, gira, cresce ao se aproximar do olho e cai. <0>flip('tails')</0> cai nesse lado; <1>flip()</1> sorteia um com <2>crypto.getRandomValues</2>. As palavras seguem o idioma do app (Cara/Cruz, Pile/Face, Kopf/Zahl…), e <3>#heads</3>/<4>#tails</4> aceitam qualquer face.",
+ "9i5pe845": "Cara ou coroa",
+ "rmyn0f5q": "Toque na moeda; o placar conta os resultados.",
+ "ffsix2qg": "Faces próprias",
+ "fgxt7wl5": "Um sorteio de início de jogo com slots para cada lado, na cor primária.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1>: as duas faces",
+ "3ncdtrxs": "<0>flip(side?)</0>: lança a moeda e resolve com o lado em que ela caiu",
+ "jo1u9m1u": "O lado à mostra (v-model)",
+ "tz3uuc05": "Cor da moeda: um papel do M3 ou qualquer cor CSS (padrão: dourada)",
+ "edha6o6l": "Ícone da cara",
+ "i41w0wjh": "Ícone da coroa",
+ "kns4gu4x": "Milissegundos no ar",
+ "uyj87zy6": "Tocar na moeda a lança (ela passa a ser um botão)",
+ "i1aellhp": "Sem lançamentos",
+ "4mdu22un": "A moeda caiu",
+ "jm7vqmbb": "Um lançamento começa, com o lado em que ela vai cair"
+}

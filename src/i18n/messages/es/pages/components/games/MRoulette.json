@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "Una ruleta, europea o americana, con las casillas en el orden real. La rueda gira hacia un lado y la bola hacia el otro; la bola cae de la pista, rebota en los separadores, entra en su casilla y viaja con ella mientras la rueda se frena. <0>spin(number)</0> la hace caer donde digas (desde tu servidor, si hay apuestas reales); <1>spin()</1> sortea una casilla con <2>crypto.getRandomValues</2>. Combínala con MRouletteTable y <3>settleRoulette()</3>.",
+ "qbqtwejx": "Rueda e historial",
+ "6tzspa0n": "Cambia de variante; los últimos diez números aparecen debajo.",
+ "ht3a454s": "Un número que eliges, con colores del tema",
+ "0zglxf6t": "spin(17) siempre cae en el 17. Casillas en los colores error y tertiary de la paleta.",
+ "gm6hosnm": "Sin un número, <0>spin()</0> sortea todas las casillas con la misma probabilidad, como una rueda justa: la ventaja de la casa sale de los pagos (<1>settleRoulette()</1> paga 35 a 1 sobre 37 o 38 casillas), no de la rueda.",
+ "tggqt4y5": "<0>#center</0>: contenido sobre el centro de la rueda",
+ "12hpgbq5": "<0>spin(number?)</0>: lanza la bola y se resuelve con el número en que se detiene",
+ "9nd3mmvg": "<0>reset()</0>: la bola vuelve a la pista, sin ningún número marcado",
+ "2ay9gru2": "Reglas exportadas para el cliente y el servidor: <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Un cero (37 casillas) o doble cero (38), en el orden real de las casillas",
+ "x46958wc": "Diámetro en px; sin definir, 320px o el ancho que le dé una clase",
+ "ux6b2u85": "Milisegundos desde el lanzamiento hasta que la bola se detiene",
+ "cck7memu": "Colores de las casillas; por defecto, el rojo, negro y verde de casino",
+ "ayadkfwr": "Mantiene el último número con un contorno en la rueda",
+ "9s4lq1k9": "Nombre accesible (por defecto, el del locale)",
+ "ofgujsp8": "Se lanza la bola, con la casilla en la que va a caer",
+ "iz4mqsno": "La bola se detuvo"
+}

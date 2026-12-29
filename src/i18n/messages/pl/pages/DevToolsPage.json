@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Komponenty do narzędzi programistycznych, IDE i konsoli administracyjnych: graf commitów, edytor szesnastkowy, eksplorator plików, obszar roboczy z dokowanymi panelami i zakładki edytora, klient API, panel sieci, eksplorator testów, pipeline CI, ustawienia skrótów klawiszowych i nie tylko, zbudowane z części Material 3 (żaden z nich nie jest komponentem ze specyfikacji M3). Pokazują i edytują dane, które im przekażesz, i emitują zdarzenia; nic tutaj samo nie wysyła żądań ani nie uruchamia testów. Wszystko w głównym punkcie wejścia, bez zależności: tory grafu commitów, drzewo dokowania i inspektor bajtów to małe silniki własne biblioteki, eksportowane także jako zwykłe funkcje.",
+ "hinibtkr": "Historia commitów z grafem: tory, krzywe gałęzi i scaleń w kolorach akcentu, refy jako chipy, daty z Intl. Zwirtualizowana.",
+ "xj070qu4": "Dane binarne obok siebie w hex i ASCII: edycja po półbajcie, przejście do przesunięcia, grupy bajtów i inspektor danych, little lub big endian.",
+ "3xlxbke8": "Widok menedżera plików: drzewo folderów, lista lub siatka, ścieżka nawigacji, ikony typów plików, zaznaczanie wielu, zmiana nazwy w miejscu i przenoszenie przeciąganiem.",
+ "yzvsykaf": "Obszar roboczy IDE z dokowanymi panelami w zakładkach: przeciągnij zakładkę, aby podzielić lub połączyć grupy, zmaksymalizuj panel i zapisz układ jako JSON.",
+ "oe1h2ng2": "Zakładki edytora: kropka niezapisanych zmian, która zamienia się w zamykanie, przypięte zakładki, zmiana kolejności przeciąganiem, zamykanie środkowym przyciskiem, menu dodatkowych opcji i menu kontekstowe.",
+ "rvv5a0jx": "Kreator żądań w stylu Postmana: metoda, URL zsynchronizowany z parametrami, uwierzytelnianie, nagłówki i treść, a na koniec Send.",
+ "ij0q1qgr": "Odpowiedź: status według klasy, czas i rozmiar, treść sformatowana, surowa lub w podglądzie, nagłówki i pliki cookie.",
+ "crcxz69h": "Dziennik sieci jak w DevTools, z kaskadą DNS, połączenia, TLS, oczekiwania i pobierania, zwirtualizowany.",
+ "xju9nlix": "Eksplorator testów: zestawy i testy ze stanem i czasem trwania, filtry i niepowodzenia z porównaniem różnic.",
+ "904b07yo": "Pipeline CI jako etapy zadań z łącznikami, czasem trwania na żywo, ponawianiem i ręcznym uruchamianiem.",
+ "24oxzf2a": "Ustawienia skrótów klawiszowych: nagraj skrót, naciskając go, z konfliktami, wyszukiwaniem i resetowaniem.",
+ "87djguk4": "Niekończący się pasek z logo, nagłówkami lub kartami, zatrzymywany po najechaniu, wygaszony przy krawędziach."
+}

@@ -1,0 +1,19 @@
+{
+ "q1ists29": "Une rangée d’actions de barre d’application qui regroupe ce qui ne tient pas dans un menu à développer ⋮ (le <0>AppBarRow</0> de M3 Expressive). Placez-la dans les actions d’un <1>MTopAppBar</1>, d’un <2>MBottomAppBar</2> ou d’un <3>MToolbar</3> : tant qu’ils tiennent, les éléments restent, dans l’ordre, des boutons icônes avec infobulle, et les autres s’affichent dans le menu sous leur libellé. Pour une barre d’outils verticale, utilisez <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Actions adaptatives",
+ "qpe1ljnh": "Faites glisser le coin du cadre : les actions qui ne tiennent pas passent dans le menu ⋮. Les boutons bascules gardent leur état aux deux endroits.",
+ "bew4c5pq": "Nombre maximal d’éléments",
+ "vfwbfz5o": "maxItemCount limite les actions de la barre quelle que soit la place : avec 3, deux s’affichent et la troisième place revient au bouton ⋮.",
+ "zk7g2she": "Dans une barre d’outils flottante",
+ "poz3qgo2": "Une barre d’outils flottante s’adapte à son contenu ; donnez donc un max-width à la rangée : ce qui n’y tient pas passe dans le menu.",
+ "krtdrpir": "Éléments personnalisés",
+ "4wuqxt6l": "Un élément avec custom: true est dessiné par le slot #item dans la barre et par #menu-item dans le menu (customItem de Compose).",
+ "8j8ceerb": "Les actions, de la plus importante à la moins importante. Pour chacune : `label` (infobulle, nom accessible et texte du menu), `icon`, `onClick`, `checked` + `onCheckedChange` pour un bouton bascule, `disabled`, `key`, `custom` (dessiné par les slots)",
+ "4a21ecbl": "Nombre maximal d’éléments dans la barre avant que les autres passent dans le menu. S’il y en a davantage, maxItemCount − 1 au plus s’affichent : la dernière place est celle du bouton ⋮",
+ "d31aatom": "Les empile de haut en bas et s’adapte à la hauteur (ce que fait MAppBarColumn)",
+ "0j65f09k": "Nom accessible et infobulle du bouton ⋮",
+ "d7n0z0h4": "Dessine un élément `custom` dans la barre. Props : `{ item }`",
+ "8fmcx4wx": "Dessine un élément `custom` dans le menu à développer. Props : `{ item, close }`",
+ "2wsyks79": "Un élément a reçu un clic, dans la barre ou dans le menu (après son propre onClick)",
+ "ucs45qf9": "Un élément à bascule a changé d’état (après son propre onCheckedChange)"
+}

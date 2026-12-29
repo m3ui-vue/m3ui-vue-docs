@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "Małe gwiazdki, które migoczą nad elementem, aby przyciągnąć wzrok do czegoś nowego lub wyjątkowego: nowej funkcji, planu premium, nagrody. Są rysowane w warstwie nad elementem, która ignoruje kliknięcia i czytniki ekranu, zatrzymują się, gdy element jest poza ekranem, i nie pojawiają się, gdy w systemie włączono ograniczony ruch.",
+ "msz2mwbr": "Dodaj v-sparkle do dowolnego elementu.",
+ "py7d4m5c": "Przy najechaniu",
+ "488em5u4": "'hover' migocze tylko wtedy, gdy wskaźnik jest nad elementem albo wewnątrz jest fokus z klawiatury.",
+ "rmkjqdrv": "Kolory, kształty i częstotliwość",
+ "nb1pecaq": "Własne kolory, kształty MShape zamiast gwiazdek, więcej iskierek lub większe.",
+ "l6030m6f": "Włączanie i wyłączanie",
+ "a1vzlm0a": "Powiąż false (albo { disabled }), aby zatrzymać efekt; iskierki, które już się pojawiły, dokończą animację.",
+ "3xyj8gj0": "Co przyjmuje v-sparkle",
+ "96w586li": "Migocze cały czas, w kolorach primary i tertiary motywu",
+ "txjy81f9": "Bez iskierek (to samo co { disabled: true })",
+ "abtdg7wz": "Tylko gdy wskaźnik jest nad elementem lub fokus jest w jego wnętrzu (to samo co { trigger })",
+ "m2yfgrdc": "W podanym kolorze CSS (to samo co { color })",
+ "f53ngcpd": "Bez iskierek, gdy true",
+ "arubvhbx": "'always' (domyślnie) albo tylko przy najechaniu lub fokusie",
+ "d8gxlvi0": "Dowolne kolory CSS lub tokeny, jeden losowany dla każdej iskierki. Domyślnie: var(--color-primary) i var(--color-tertiary), więc otaczający MScheme zmienia ich kolor",
+ "t6knk7u1": "Rozmiar iskierki w px, każda trochę większa lub mniejsza (14)",
+ "0e2077x2": "Liczba iskierek na sekundę (3)",
+ "gmha1i9d": "Kształty MShape zamiast czteroramiennej gwiazdki (Heart, Sunny, Flower…)"
+}

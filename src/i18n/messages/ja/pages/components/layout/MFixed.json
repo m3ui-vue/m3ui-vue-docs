@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "角や辺へのプリセット配置",
+ "8mtcymgj": "placement を使うときの端からの距離（両方の軸に適用）",
+ "0jwi15vk": "水平方向のオフセット。X 軸で offset を上書きする",
+ "v8f3u6r4": "垂直方向のオフセット。Y 軸で offset を上書きする",
+ "mctq5pqu": "右のオフセット",
+ "xru168f6": "下のオフセット",
+ "ydcyhucv": "すべての辺を 0 にする",
+ "wa41k6h4": "API は MAbsolute と同じですが、<0>position: fixed</0> を使います。位置指定された祖先要素ではなく、ビューポートを基準に要素を配置します。",
+ "qbtdr56n": "固定配置",
+ "quglx8jg": "MFixed を使うと、要素をビューポートに固定できます。MAbsolute と同じ placement、offset、offsetX、offsetY の prop に対応しています。",
+ "r2z3b0l7": "上のオフセット（数値 = px）",
+ "zqechkmx": "左のオフセット"
+}

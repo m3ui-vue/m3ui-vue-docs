@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Capa superpuesta a pantalla completa con scrim y teleport al body.",
+ "l21xk63w": "Capa superpuesta a pantalla completa con scrim y teleport al body. Es una pieza genérica de bajo nivel: el contenido depende totalmente de ti, mediante el slot por defecto.",
+ "m1nsfpvx": "Capa superpuesta",
+ "egb9mhd6": "Visor a pantalla completa",
+ "9qftcsv7": "Sin scrim, tus clases pintan y organizan la capa de contenido (se aplican a ella, sobre el scrim, no al wrapper teletransportado), así que se convierte en un visor de fotos o historias. closeOnEscape y lockScroll hacen lo que necesita un modal; Escape va a lo último que se abrió, así que con el diálogo abierto cierra primero el diálogo. transition reproduce tu propia entrada y salida.",
+ "o2l8xeuu": "Controla la visibilidad (v-model)",
+ "zavupfqi": "Muestra el fondo oscuro",
+ "8bcpibyb": "Se cierra con Escape. Comparte la pila de Escape de la librería con MDialog y las hojas, así que un diálogo o menú abierto encima recibe Escape primero",
+ "1zx4wowi": "Bloquea el scroll de la página mientras está abierta (compartido con las demás superficies modales de la librería, así que se pueden apilar sin problemas)",
+ "rpznxlao": "Nombre de una <Transition> (tus clases CSS) que se reproduce en vez del fundido por defecto. La capa usa teleport, así que define las clases globalmente (un <style> sin scoped, o :global() en uno con scoped)",
+ "s4jzyyfg": "Se emite con false cuando se hace clic en el scrim (o se presiona Escape con closeOnEscape), para que funcione v-model"
+}

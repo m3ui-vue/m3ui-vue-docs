@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "Une formule composée par KaTeX, au fil d’une phrase ou en bloc. Un TeX erroné affiche son code source dans la couleur d’erreur, avec le message en infobulle. Le rendu fonctionne aussi côté serveur. Depuis <0>/math-tex</0>, qui nécessite <1>katex</1> :",
+ "zp1oy3kd": "En ligne et en bloc",
+ "tqlvimyl": "En ligne, elle suit la taille et la couleur du texte ; display la centre en style display, avec un tag facultatif.",
+ "ldns14at": "À partir d’une expression",
+ "uuzwrova": "expr prend ce qu’on tape dans une calculatrice et écrit le TeX (mathToTeX).",
+ "1ured8m3": "TeX en direct",
+ "940vwowi": "Saisissez du TeX : en cas d’erreur, le code source reste visible dans la couleur d’erreur.",
+ "x1n5nn6z": "La directive v-math",
+ "xjzb9pbo": "Compose le texte de l’élément lui-même, ou le TeX qu’on lui donne. .display pour un bloc.",
+ "rcc1aavq": "La formule en TeX",
+ "6jyznvm9": "Ou une simple expression (2x^2 - sqrt(x)/3), écrite en TeX pour vous ; ignorée quand tex est défini",
+ "in6yxdvt": "Un bloc centré à part, en style display, au lieu d’être en ligne",
+ "08y2xhds": "Vos propres macros TeX : { '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "Ce qu’écrit KaTeX : du HTML composé et du MathML masqué pour les lecteurs d’écran, seulement du HTML, ou seulement du MathML (sans feuille de style, à l’apparence plus simple)",
+ "9i5ljkwu": "Numéro d’équation à la fin d’une formule en bloc",
+ "7d50af9g": "Le message de KaTeX quand le TeX n’est pas analysable, null dès qu’il l’est à nouveau"
+}

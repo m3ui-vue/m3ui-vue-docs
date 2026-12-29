@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "바코드를 인라인 SVG로 렌더링합니다. <0>/barcode</0> 진입점에서 제공합니다.",
+ "q9vlhdre": "피어 의존성 필요",
+ "ey8pkbpb": "MBarcode에는 피어 의존성으로 jsbarcode가 필요합니다. 다음 명령으로 설치하세요: <0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "바코드 생성기",
+ "fmpbow4h": "jsbarcode(선택적 피어 의존성)를 통해 인라인 SVG로 렌더링하며, /barcode 진입점에서 제공합니다. CODE128, EAN13, EAN8, UPC, CODE39, ITF14, MSI, pharmacode, codabar 등을 지원합니다.",
+ "390urs5z": "표시 옵션",
+ "cce2kqog": "displayValue는 사람이 읽을 수 있는 텍스트의 표시 여부를, margin은 여백 영역의 크기(px)를 정하고, fontSize는 텍스트가 표시될 때의 크기를 조절합니다.",
+ "ol0qt5yi": "인코딩할 데이터. 필수이며 기본값 없음.",
+ "fgrl25rz": "바코드 종류: 'CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF14', 'MSI', 'pharmacode', 'codabar' 및 jsbarcode가 지원하는 그 밖의 형식",
+ "x5vt50hb": "가장 좁은 막대의 너비(px)",
+ "ifvdob97": "막대 높이(px)",
+ "7mx3xtcm": "막대 아래에 인코딩된 텍스트 표시",
+ "fvwhcgob": "막대 색상",
+ "9m8zki7f": "배경 색상",
+ "axzhy9aw": "바코드 둘레의 여백 영역(px)",
+ "n59d4dxy": "표시되는 값의 글꼴 크기",
+ "zitrki2m": "svg의 aria-label. 기본값은 value",
+ "ulgy97hq": "value가 지정한 형식에 맞지 않을 때 SVG 대신 표시(예: 숫자가 아닌 EAN13)"
+}

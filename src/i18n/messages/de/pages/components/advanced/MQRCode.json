@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Peer-Dependency erforderlich",
+ "ol0qt5yi": "Zu codierende Daten. Erforderlich – es gibt keinen Standardwert.",
+ "zitrki2m": "aria-label des SVGs. Standardmäßig value",
+ "yy1hx8fq": "Rendert einen QR-Code als Inline-SVG – scharf in jeder Größe, ohne Canvas oder Bilddateien. Verfügbar über den Einstiegspunkt <0>/qrcode</0>, das Haupt-Bundle wird dadurch also nie größer.",
+ "h4mjzunu": "MQRCode braucht qrcode-generator als Peer-Dependency. Installiere es mit: <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "QR-Code-Generator",
+ "1zqdm1eg": "Grundlegende Verwendung: ein Wert, eine Größe und entweder eine barrierefreie Beschriftung oder ersatzweise der Wert selbst als aria-label.",
+ "jdwi6cef": "Stil der Module",
+ "j4ei8j1k": "moduleStyle steuert die Module selbst, unabhängig von rounded (das nur den Container betrifft). 'square' (Standard) ist das klassische scannbare Raster; 'dots' rundet jedes Modul ab – allerdings nur an Ecken, an denen kein Nachbarmodul anliegt, zusammenhängende Blöcke wie die Quadrate der Suchmuster bleiben also geschlossen. Beide lassen sich gleich gut scannen.",
+ "qet4hn6h": "size legt Breite und Höhe in Pixeln fest – der Code wird neu gezeichnet (nicht skaliert), die Module bleiben also in jeder Größe und in beiden Stilen scharf.",
+ "f40270ky": "Farben, Rand und Rundung",
+ "56o49ekb": "color/background färben Module und Hintergrund um, margin steuert die Ruhezone (in Modulen), und rounded schaltet den Eckenradius des Containers ein oder aus.",
+ "19hlv7ty": "Breite und Höhe in Pixeln (quadratisch)",
+ "t7vwqmkg": "Ruhezone um den Code, in Modulen",
+ "0m6xqo86": "Höhere Stufen verkraften mehr Beschädigung oder Verdeckung, der Code wird dafür dichter",
+ "szfpw8z0": "Farbe der dunklen Module",
+ "6ygzxlc1": "Farbe der hellen Module / des Hintergrunds",
+ "ag4c52bh": "Rundet die äußeren Ecken des Containers ab",
+ "yqyuidya": "Klassisches scannbares Pixelraster oder abgerundete Module (\"dots\") für einen weicheren Look – weiterhin vollständig scannbar",
+ "u8855o73": "Erscheint anstelle des SVGs, wenn value zu lang ist, um es mit dem gewählten errorCorrectionLevel zu codieren"
+}

@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "An on-screen touch gamepad for web games on phones and tablets: an analog joystick with a dead zone (or a D-pad), ABXY (or A / B) face buttons, shoulder buttons, select / start and an optional right stick. Made for several fingers at once: each cluster tracks its own pointer, a finger can slide across the face buttons or the D-pad (diagonals press two directions), and the stick springs back when let go. Read it with events (<0>stick</0>, <1>press</1>, <2>release</2>) or poll <3>state()</3> from your game loop. Haptic feedback on press. Every control is also a real button for keyboards and screen readers (Space / Enter hold it, arrows push a focused stick). Stays left-to-right in RTL pages. Not an M3 spec component. Best tried on a touch screen.",
+ "6cclaziy": "Fly the Ship",
+ "gnq3zzt0": "The page polls state() every frame: the stick steers, hold B to boost, A fires. The readout shows the analog values after the dead zone.",
+ "l6zml2m6": "Retro D-pad",
+ "0jafvget": "left=\"dpad\" and right=\"ab\", read through press events: each press steps the hero one tile (slide your thumb around the pad).",
+ "cacp35js": "Twin Stick",
+ "o75f3c1j": "Both sticks, shoulders and menu buttons, read through events (try two thumbs at once).",
+ "dpnpe6wm": "Through a template ref: <0>state()</0> returns <1>{ left, right, buttons }</1> (the sticks and a Set of the buttons held) for a game loop, and <2>isPressed(button)</2>.",
+ "6mlrhic2": "The left cluster",
+ "kku5bihb": "Face buttons",
+ "pc09zvpg": "A second analog stick beside the face buttons",
+ "1rh5ocib": "L and R shoulder buttons",
+ "ndc4ejq0": "Select and start in the middle",
+ "xvyqcw9e": "Fraction of the stick radius that reads as 0 (values outside are rescaled to 0…1)",
+ "6lmf4e5e": "Size of the controls",
+ "vfat955v": "A tap of haptic feedback per press (the library's haptic(), replaceable by a native shell)",
+ "xkremrbb": "Accessible name (default: the locale's \"Gamepad\")",
+ "iya5nmao": "A stick moved: x right / y down in -1…1 (like the Gamepad API), angle in degrees",
+ "34e26n2x": "A button went down: 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "A button came up",
+ "b7yp75sj": "A face button's content instead of its letter"
+}

@@ -1,0 +1,16 @@
+{
+ "285w5id2": "M3 Expressive 加载指示器：在欠阻尼弹簧的驱动下，不断在各种圆润形状（柔和爆发形、曲奇、五边形、胶囊、太阳、椭圆）之间变形，同时缓慢旋转。有普通和带容器（圆形背景）两种变体。这些形状是真正的 MaterialShapes 多边形，与 Compose 绘制的一致。",
+ "aaja9z38": "加载指示器",
+ "w0upuqqb": "各种颜色的普通形状，以及带容器（圆形背景）的变体。",
+ "bzc4rf14": "size prop 控制整体占用的大小（带容器时，活动形状会在容器内按比例缩小）。",
+ "vx0jsrjm": "设置 progress（0 到 1）后，指示器会显示任务的完成程度，与 Compose 的确定型 LoadingIndicator 相同：圆形逐渐变成柔和爆发形，同时逆时针转半圈。可用普通或带容器的变体。",
+ "q1e8wl1l": "自定义形状",
+ "m9rd7cy3": "shapes 接受任意 MaterialShapes 名称序列，类似 Compose 的 LoadingIndicator(polygons)：不确定型会在其中循环（最后一个变回第一个），确定型则随 progress 增长从第一个变到最后一个。",
+ "cnspph1a": "整体占用的大小，单位 px。活动形状在其中内缩（比例为 38/48），带容器时则缩放到该尺寸的 55%。",
+ "h5eu88tt": "用填充的圆形容器包裹形状，并把形状的颜色从 X 角色改为 OnXContainer 角色",
+ "y2txxgjj": "活动形状的颜色（带容器时也包括容器）",
+ "8dyw1rks": "指示器 status 角色的 aria 标签，省略时回退到 locale 中的文字（“加载中”）",
+ "heykyy33": "使其成为确定型（Compose 的 LoadingIndicator(progress)）：0 到 1，超出范围会被限制。圆形随进度增长变形为柔和爆发形，并逆时针旋转，最多 180°；变化按 ProgressIndicatorDefaults.ProgressAnimationSpec 平滑过渡。对辅助技术而言是 progressbar。不设置则为不确定型的循环",
+ "gmz6j7o4": "进度变化是平滑过渡，还是立即绘制（适合本身已跟随实时输入的值，例如手指）",
+ "k8udyvzz": "你自己的 M3 形状序列（MShape 接受的 MaterialShapes 名称，至少两个），代替默认的七个，类似 Compose 的 LoadingIndicator(polygons)：循环播放，或配合 progress 在整个范围内从第一个变到最后一个。与默认形状一样，由真正的多边形绘制"
+}

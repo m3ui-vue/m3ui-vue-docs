@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "분 단위",
+ "mdwegmtt": "Material 3 Expressive의 스크롤 시간 선택기입니다. 시 휠과 분 휠이 나란히 놓이고, 12시간 모드에서는 오전/오후 토글이 추가됩니다. 드래그, 플릭, 마우스 휠, 화살표 키로 조작하세요. 휠이 돌아가는 대로 값이 업데이트되므로, 확인 단계가 필요하면 대화상자나 양식 안에 넣으세요. 확인/취소와 키보드 입력이 있는 완성된 대화상자가 필요하면 <1>mode=\"modal\" picker=\"scroll\"</1>을 지정한 <0>MTimePicker</0>를 사용하세요.",
+ "wxne7j0o": "휠에 무엇이 표시되든 값은 항상 24시간 형식의 HH:MM입니다. 오전과 오후는 앱의 언어로 표시됩니다.",
+ "k1l06dau": "use24h는 00–23을 표시하고 오전/오후 토글을 없앱니다.",
+ "6kb2gyko": "minuteStep은 분 휠에 그 배수만 표시합니다. 예를 들어 예약을 15분 단위로 받을 수 있습니다.",
+ "mzqlfuff": "컨테이너 없이, 토글 포함",
+ "3apl64hz": "toggle slot을 채우면 Compose의 컨테이너 없는 TimeScroll이 됩니다. 휠이 더 높아지고, 옆 열에 오전/오후 알약과 그 아래 slot의 컨트롤이 놓입니다. mode=\"scroll\"과 toggle을 지정한 MTimePickerInline은 이를 키보드 입력과 연결해 줍니다.",
+ "qm7fxf5j": "vibrant는 M3 Expressive 모양을 사용합니다. 구분 기호가 더 좁아지고, 오전/오후 묶음이 휠만큼 높아집니다.",
+ "fdjdeam2": "24시간 형식 HH:MM의 선택한 시간(v-model). null이면 오전 12:00 표시(24시간 모드에서는 00:00)",
+ "m7l5q3fb": "오전/오후가 있는 1–12 대신 24시간 휠(00–23) 사용",
+ "fsoxup61": "분 증가 단위. 분 휠에 그 배수만 표시",
+ "s3j5f628": "휠과 오전/오후 토글 비활성화",
+ "lzan685t": "M3 Expressive의 생동감 있는 모양(Compose의 TimeScroll(shapes = …)): 16dp 구분 기호와 8dp 떨어진 56 × 120dp 오전/오후 묶음(표준: 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "Compose의 컨테이너 없는 TimeScroll(toggle = …): 더 높은 휠(136dp, 항목 간격 60dp) 옆 열에서 오전/오후 아래에 놓이는 컨트롤. 예: 키보드 입력으로 전환하는 아이콘 버튼. MTimePickerInline의 toggle prop이 사용",
+ "y6hy3okt": "휠이나 오전/오후가 바뀔 때마다의 시간(24시간 형식 HH:MM)"
+}

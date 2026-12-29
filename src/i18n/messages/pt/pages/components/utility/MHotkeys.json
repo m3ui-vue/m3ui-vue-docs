@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Registra atalhos de teclado globais enquanto está montado, com uma sobreposição opcional na tela que os lista agrupados por categoria.",
+ "6cwzlzxk": "Alguns atalhos são do navegador",
+ "ubtzaitf": "O navegador trata algumas combinações por conta própria e nunca as passa à página, então um atalho nelas não dispara. Ctrl/Cmd+N, T, W, Q e Tab, além de Ctrl+Shift+N e Ctrl+Shift+P (nova janela privativa no Firefox), não podem ser assumidas de jeito nenhum. Outras abrem antes ferramentas do navegador em pelo menos um deles: Ctrl+Shift+A, C, I, J, K, O, D, Del. Prefira combinações que o navegador deixa livres, como Ctrl/Cmd+K, Ctrl/Cmd+/, Shift+letra ou teclas simples, e teste-as no Firefox e no Chrome.",
+ "eaamvzil": "Atalhos de teclado",
+ "9absz9uz": "Registre atalhos de teclado globais com uma sobreposição que os agrupa pelo campo group. Experimente Ctrl/Cmd+S, Ctrl/Cmd+/ ou Ctrl/Cmd+K em qualquer ponto desta página.",
+ "cs14a4a1": "Sequências",
+ "ict4nfa3": "Separe os passos com espaços para ter atalhos no estilo do Gmail: 'g i' dispara quando i vem depois de g em até um segundo. Uma tecla que continua uma sequência pertence a ela, então o atalho simples n abaixo não dispara com o n de uma sequência. Como as teclas simples, as sequências sem modificador são ignoradas enquanto se digita em um campo.",
+ "0y8bk02b": "Atalho desativado",
+ "0zpc8lm5": "Definir disabled em um atalho o mantém listado na sobreposição (esmaecido), mas ele deixa de disparar: útil para ativar e desativar atalhos conforme a situação sem reconstruir o array.",
+ "r6wdl8mu": "Array de combinações de teclas a registrar globalmente (veja o tipo abaixo)",
+ "keemxqfl": "Renderiza uma lista visível dos atalhos registrados (caso contrário, o componente é invisível e só escuta)",
+ "p35k8er1": "Combinação de teclas, por exemplo 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' é Cmd no Mac e Ctrl nos demais), ou uma sequência delas separadas por espaços: 'g i' é g e depois i em até um segundo",
+ "xkzoght1": "Nome exibido na sobreposição",
+ "7b3774b6": "Callback chamado quando a combinação é pressionada",
+ "d3kgj4ww": "Agrupa atalhos relacionados na sobreposição",
+ "e4bsjvbe": "Desativa temporariamente este atalho sem removê-lo do array"
+}

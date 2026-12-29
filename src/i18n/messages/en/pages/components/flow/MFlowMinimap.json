@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Where it sits over the canvas",
+ "wte4q2vt": "A small overview of an MFlow: every node as a block, the part in view outlined. Click or drag in it to move the view there; the wheel over it zooms. Put it in MFlow's default slot. From <0>/flow</0>.",
+ "5e5y0q1c": "Colored by Status",
+ "2ttgbada": "A pipeline longer than the canvas: the minimap colors each stage by its status with nodeColor (done, running, waiting).",
+ "9anurzbh": "Its size, px",
+ "jsg93pee": "A node's fill, any CSS color; default outline-variant, primary when selected",
+ "pjbqn001": "Click or drag in it to move the view",
+ "79glc2yr": "The wheel over it zooms"
+}

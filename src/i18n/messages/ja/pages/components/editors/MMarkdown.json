@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "単独の改行を <br> に変換する",
+ "e4a5db6c": "markdown のソースを、スタイル付きの HTML として描画します。見出し、リスト、表、引用、リンク、そしてフェンス付きコードブロックに対応し、シンタックスハイライト、行のハイライト、コピーボタンも付けられます。",
+ "mv4zkp83": "Markdown レンダラー",
+ "e8s6wij9": "シンタックスハイライト、リスト、リンクなどを含む markdown を描画します。コードに色を付けるには highlight.js をインストールしてください。",
+ "7skjo8or": "改行とリンク化",
+ "ie5ioqp2": "linkify をオフにすると、裸の URL はリンクではなく通常のテキストになります。breaks は、単独の改行を <br> にするかどうかを決めます。",
+ "kc91wko2": "math を付けると、KaTeX が $…$ を行内に、$$…$$ を中央揃えのブロックに組版します。KaTeX は任意のままです。/markdown が import することはなく、ローダーを渡します（/math-tex から何かを import していれば、math だけで済みます）。直後に空白がある $ や、直後に数字がある閉じの $ は、ドル記号のままです。katex/dist/katex.min.css は別途 import してください。",
+ "kgpsbm4p": "variant=\"expressive\" はブロックの見た目を変えます。ピル型のコピーボタンが付いたトーナルのコードブロック、SecondaryContainer の引用、セグメント化された表、ピル型の罫線です。variant=\"expressive-contained\" は、さらに文書全体をトーナルのカードに収めます。M3 の仕様にある見た目ではなく（M3 にエディターのコンポーネントはありません）、テーブルやカレンダーが使う M3 Expressive の表現から組み立てたものです。createM3UI({ expressive: true }) でデフォルトになります。",
+ "o0jbqkxt": "markdown のソーステキスト",
+ "njiuycb5": "裸の URL を自動で検出し、リンクにする",
+ "n7k1p7nr": "すべてのフェンス付きコードブロックに、常に見えるコピーボタンを付ける（指定しなければ、info string に copy があるブロックだけに付き、ホバー時に表示される）",
+ "bqzxmjqj": "KaTeX で $…$ を行内に、$$…$$ をブロックに組版する。ローダー（() => import('katex')）を渡すか、true にすると、アプリが /math-tex を import した後にその KaTeX を使う。KaTeX がなければ TeX をコードとして表示し、コンソールに 1 回だけ警告を出す",
+ "28xjkvnk": "ブロックの見た目。'standard'、'expressive'（コードブロック、引用、表、コピーボタンを、大きめの角を持つトーナルのサーフェスに枠線なしで描く）、'expressive-contained'（さらに文書全体をトーナルのカードに収める）。M3 の仕様にある見た目ではなく（M3 にエディターのコンポーネントはない）、テーブルやカレンダーが使う M3 Expressive の表現から組み立てたもの。createM3UI({ expressive: true }) でデフォルトになる"
+}

@@ -1,0 +1,19 @@
+{
+ "agtz9pxv": "Animiert Zahlen mit einer echten Feder, so wie sich die Komponenten der Bibliothek selbst bewegen: Gib die Zielwerte an und eine Funktion, die sie schreibt. Anders als ein CSS-Übergang behält eine Feder, die mitten in der Bewegung ein neues Ziel bekommt, ihre Geschwindigkeit und steuert einfach das neue Ziel an. Verwende die Vorgaben aus <0>motionSprings</0>.",
+ "d0cjds3h": "Wachsen mit Feder",
+ "ot5ke3ym": "Klicke mehrmals, auch während der Bewegung: Die Karte steuert ohne Ruck um. Breite, Höhe und Eckenradius sind drei Werte an einer expressiven Feder.",
+ "ccufsfeh": "Dem Zeiger folgen",
+ "yyvhztxp": "Bewege den Zeiger über die Fläche: Das Ziel ändert sich bei jeder Bewegung, und die Feder jagt ihm mitsamt ihrer Geschwindigkeit hinterher. So läuft sie etwas nach und schwingt leicht über, statt abrupt stehen zu bleiben.",
+ "d7j3swcc": "Hochzählen",
+ "41v5jxhp": "Eine Zahl, die mit einer Effektfeder (ohne Überschwingen) zu ihrem neuen Wert federt und den gerundeten Wert als Text schreibt. Reset springt mit snap() auf null, statt herunterzuzählen.",
+ "wbq1kcx7": "Equalizer",
+ "n2x7d4zm": "Zwölf Werte in einem einzigen Aufruf von useSpring, alle 180ms mit zufälligen neuen Zielen. Jeder behält zwischen den Zielen seine eigene Geschwindigkeit, und die schnelle expressive Feder lässt sie hüpfen.",
+ "o6yj1288": "Schreibe Stile in <0>apply</0>, nicht über ein reaktives <1>:style</1> für dieselbe Eigenschaft: Vue würde den gebundenen Wert bei jedem Rendern erneut setzen",
+ "x5qwijc3": "Auch steife Federn bleiben stabil: Gerechnet wird in Schritten von 4ms, sodass ein ausgelassener Frame sie nicht explodieren lässt",
+ "3ub81tax": "Die Schleife endet, sobald alle Werte zur Ruhe gekommen sind, und wenn die Komponente entfernt wird",
+ "z42uxyn0": "Federt eine Liste von Zahlen zu target(), sobald es sich ändert, und ruft apply einmal pro Frame auf. Rufe es in setup auf",
+ "x3n68m85": "Die Zielwerte, reaktiv gelesen: Bei einer Änderung startet die Feder neu (und behält ihre Geschwindigkeit)",
+ "on4l0591": "Schreibt die aktuellen Werte, z. B. in den Stil eines Elements. Läuft beim Mounten mit den Startwerten, danach während der Bewegung in jedem Frame",
+ "hb90xu2p": "dampingRatio und stiffness; standardmäßig die schnelle räumliche Feder des Standardschemas. Nimm eine aus motionSprings",
+ "u1tpfv0n": "Springt ohne Animation zum Ziel (z. B. nach einer Layoutänderung)"
+}

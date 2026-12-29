@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Annuler et rétablir pour les actions de votre application, avec la snackbar « Annuler » de Material après chacune, comme Gmail affiche « Conversation archivée · Annuler ». <0>run()</0> effectue une action et retient comment l’annuler ; <1>undo()</1> et <2>redo()</2> parcourent l’historique, aussi avec Ctrl/Cmd+Z. Une action avec <3>commit</3> ne devient définitive que lorsque l’annulation n’est plus proposée : une suppression peut donc attendre avant d’être transmise à votre serveur.",
+ "3d7laqpa": "Tâches",
+ "8nw7umle": "Supprimez une tâche : elle disparaît aussitôt, et la requête ci-dessous n’est envoyée qu’à la fermeture de la snackbar (ou lorsque vous en supprimez une autre). Annulez depuis la snackbar, les boutons ou Ctrl+Z ; cocher une tâche est aussi annulable, sans snackbar.",
+ "fkh1gk57": "Renvoie les fonctions ci-dessous. À appeler dans le setup d’un composant",
+ "tft9odyv": "Effectue l’action et la retient. Avec un label, affiche une snackbar avec « Annuler »",
+ "4bglbe9g": "Annule la dernière action",
+ "azqsuwfh": "Effectue à nouveau la dernière action annulée",
+ "l8ih6aqr": "Oublie l’historique et valide ce qui est en attente",
+ "4ar77n3k": "Pour activer les boutons d’annulation et de rétablissement",
+ "3vnntt6p": "L’effectue (et la refait au rétablissement)",
+ "bf62is95": "L’annule",
+ "d8575qtt": "Ce qui s’est passé (\"Message archived\"), affiché dans une snackbar avec « Annuler ». Sans lui, pas de snackbar",
+ "d83qpz9h": "La rend définitive une fois que l’annulation n’est plus proposée (la snackbar s’est fermée ou l’action suivante est arrivée) : la requête à votre serveur, alors que do n’a fait que masquer l’élément. Jamais appelé si l’action a été annulée",
+ "h9sczdr0": "Nombre maximal d’actions conservées (50)",
+ "o78znm6k": "Ctrl/Cmd+Z annule, Ctrl/Cmd+Shift+Z ou Ctrl+Y rétablit, sauf dans les champs de texte. true (par défaut) écoute sur la fenêtre, un élément seulement à l’intérieur de celui-ci, false pas du tout",
+ "z3lfoiw8": "Durée d’affichage de la snackbar, en ms (6000)",
+ "pbvag28e": "Pour afficher vous-même la snackbar, p. ex. avec showSnackbar() de MScaffold ; résolvez avec true si « Annuler » a été actionné. useToast() par défaut"
+}

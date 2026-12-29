@@ -1,0 +1,17 @@
+{
+ "35kmqjwy": "Uruchamia funkcję, gdy naciśnięcie trafi poza element: do zamykania własnego panelu, popovera lub edytora w tekście. Menu, listy wyboru i okna dialogowe biblioteki już robią to same.",
+ "n3hgrrqn": "Zamykanie panelu",
+ "8bshtuwm": "Otwórz panel i kliknij gdziekolwiek indziej. Przycisk przełączający jest wykluczony, więc kliknięcie go przełącza panel, zamiast zamykać go i otwierać od nowa.",
+ "afn2rvrq": "Edycja w miejscu",
+ "e8wdg75d": "Kliknij tytuł, aby go edytować; kliknięcie gdziekolwiek indziej kończy edycję. Z event: 'click' nie kończy jej zaznaczenie tekstu i zwolnienie przycisku poza polem.",
+ "0s2ltwd5": "Nasłuchiwanie zaczyna się po zdarzeniu, które zamontowało element, więc kliknięcie otwierające panel nie zamyka go od razu",
+ "jp2ngwhj": "Liczy się tylko główny przycisk (lewy przycisk myszy, dotyk, pióro): kliknięcie prawym przyciskiem na zewnątrz niczego nie zamyka",
+ "t41ciovd": "Treść, którą element teleportuje w inne miejsce (np. menu otwarte w panelu), nie znajduje się w nim w DOM: dodaj jej selektor do <0>exclude</0>",
+ "b9shziiq": "Co przyjmuje v-click-outside",
+ "41nirvgb": "Handler, z wartościami domyślnymi",
+ "ixokdh3l": "Handler i jego ustawienia",
+ "m6cq781e": "Wywoływane ze zdarzeniem, które trafiło poza element",
+ "ree37ctp": "Elementy lub selektory CSS, które też liczą się jako wnętrze: przycisk przełączający panel, popup teleportowany przez panel do <body>",
+ "3nlk4448": "'pointerdown' (domyślnie) reaguje na początek naciśnięcia, tak jak menu; 'click' na jego koniec, więc wyjście wskaźnikiem poza element przy zaznaczaniu tekstu się nie liczy",
+ "vt3ywa6p": "Nieaktywna, gdy true"
+}

@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "Um gráfico de velas (OHLC) para ações, cripto, commodities ou uma taxa de câmbio, em SVG puro, sem biblioteca de gráficos: velas, volume, médias móveis, o último preço e uma mira com os valores da vela. Arraste ou deslize para voltar no tempo, Ctrl + roda do mouse ou pinça para o zoom; com o gráfico em foco, as setas movem a mira e <0>+</0>/<1>-</1> mudam o zoom. Não faz parte da entrada <2>/chart</2>, então não precisa do chart.js.",
+ "kar4johs": "Preços diários de ações",
+ "p0v5zyiu": "Um ano de velas diárias com médias móveis de 20 e 50 dias. reset() traz a visualização de volta às velas mais recentes.",
+ "kuqbbzrc": "Dados ao vivo",
+ "y7wlr1pg": "Velas de um minuto atualizadas duas vezes por segundo: substituir a última vela a move, adicionar uma começa o minuto seguinte. A visualização fica presa à mais recente enquanto ela estiver à vista.",
+ "tqknll1e": "Obrigatório. { time, open, high, low, close, volume? }, do mais antigo ao mais recente",
+ "q95mf4ts": "Altura em px (a largura segue o contêiner)",
+ "zwx0tbfs": "Barras de volume abaixo das velas, quando os dados têm volume",
+ "n4p9kwao": "Períodos das médias móveis simples, por exemplo [20, 50]",
+ "tqy8ntzt": "Velas visíveis no início (as mais recentes)",
+ "cd6kergd": "Cor das velas de alta",
+ "8lu5oyiz": "Cor das velas de baixa",
+ "jxalj6du": "Casas decimais dos preços",
+ "jsqri187": "Código ISO 4217 para formatar os preços como dinheiro",
+ "ooonv92n": "Linha tracejada e rótulo no último fechamento",
+ "x5zfr4ew": "Substitui a legenda O/H/L/C",
+ "dcjvlax8": "A vela sob a mira"
+}

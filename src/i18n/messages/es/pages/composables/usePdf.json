@@ -1,0 +1,19 @@
+{
+ "ph95mk01": "Carga un PDF con pdf.js y expone lo que necesita un visor: sus páginas y sus tamaños, el índice, los metadatos, una búsqueda de texto en todas las páginas, miniaturas, descarga e impresión, y el flujo de contraseña. MPdfViewer está construido sobre él; úsalo para una cuadrícula de miniaturas, una búsqueda o un visor propio. Disponible desde el punto de entrada <0>/pdf</0>, con <1>pdfjs-dist</1> instalado.",
+ "fqztn0fi": "Miniaturas y búsqueda",
+ "qpmd3j1g": "Cada página como imagen, y una búsqueda en todo el documento con cada coincidencia en su contexto.",
+ "pbddao2d": "El PDF; uno nuevo reemplaza el documento",
+ "x4q6cbxj": "Una contraseña para probar primero (needsPassword se ocupa del resto)",
+ "35s478kr": "Envía cookies con una URL de otro origen",
+ "bmdalfka": "La URL del worker de pdf.js, o setPdfWorker() una sola vez para toda la app",
+ "qthio35j": "El proxy del documento de pdf.js y el módulo pdfjs-dist, una vez cargados",
+ "dcd0slv3": "Estado de carga, progreso de la descarga (de 0 a 1) y el fallo",
+ "wzn1dvve": "El flujo de contraseña de un archivo cifrado",
+ "r0mnogoq": "Cantidad de páginas y el tamaño de cada una en puntos (se completa en segundo plano)",
+ "v4jih8ad": "Los marcadores, con su página ya resuelta; título, autor, fechas…",
+ "204ujvw8": "Todas las coincidencias en todas las páginas, con su contexto (por defecto, sin distinguir mayúsculas ni acentos)",
+ "n0p83s61": "Una imagen de una página como object URL, en caché",
+ "w4mkvptf": "El texto indexado de una página, o el proxy de página de pdf.js",
+ "9ixdnqsu": "Del destino de un enlace a una página",
+ "mog102oc": "Los bytes del archivo; guardarlo; imprimirlo"
+}

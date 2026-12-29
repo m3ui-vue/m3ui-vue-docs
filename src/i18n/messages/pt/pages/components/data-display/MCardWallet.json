@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "Uma carteira de cartões de pagamento, como o Google Wallet ou a tela de cartões de um app de banco. O cartão selecionado fica à frente de uma pilha (ou de um carrossel); deslize para os lados para percorrê-los, e eles se acomodam no lugar com uma mola. Cada cartão mostra a bandeira, os últimos quatro dígitos, o titular e a validade sobre uma cor tonal, com uma forma expressiva do M3 que se abre quando o cartão chega à frente. Toque no cartão da frente para virá-lo. As setas do teclado movem entre os cartões, e Enter vira um.",
+ "g3pps629": "Seus cartões",
+ "d6ueszgx": "Deslize a pilha (ou arraste-a com o mouse), toque em um ponto ou toque no cartão da frente para ver o verso.",
+ "7t9zvr2m": "Carrossel, cores e formas",
+ "tz6v6y54": "layout=\"carousel\" coloca os cartões lado a lado. Cada cartão escolhe sua cor tonal e sua forma expressiva.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Só os últimos quatro dígitos são exibidos; a bandeira é detectada a partir de number quando brand é omitido. color é um papel principal (desenhado como seu contêiner tonal) ou qualquer papel ou cor CSS; shape é uma forma expressiva do M3",
+ "6mopys15": "O id do cartão selecionado (v-model)",
+ "pcygbquj": "O cartão da frente mostra o verso (v-model:flipped)",
+ "49qnex3p": "Os outros despontam atrás do cartão da frente, ou ficam lado a lado com os vizinhos nas bordas",
+ "cx0nl0fz": "Tocar no cartão da frente (ou Enter / Espaço) o vira",
+ "8g0jjozq": "Pontos abaixo dos cartões",
+ "cunvckb0": "Nome acessível do grupo",
+ "6ikesmp8": "O nome da bandeira de um cartão, p. ex., um logotipo",
+ "3k9vj0uy": "A frente inteira de um cartão",
+ "3fxteh1d": "O verso de um cartão",
+ "aa8k1ipf": "O id do cartão selecionado",
+ "0oy21fwl": "O cartão da frente foi virado para o verso ou de volta"
+}

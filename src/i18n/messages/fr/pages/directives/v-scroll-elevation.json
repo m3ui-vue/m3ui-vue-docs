@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Votre propre en-tête ou barre d’outils réagit au contenu qui défile dessous, comme la barre d’application supérieure de M3 : dès que le contenu quitte le haut, l’élément prend la couleur de conteneur du défilement (surface-container), puis retrouve la sienne quand le contenu revient. Il reçoit aussi un attribut <0>data-scrolled</0> pour tout ce que vous voulez changer d’autre. Pour une barre d’application complète, le <1>scrollBehavior</1> de MTopAppBar le fait déjà.",
+ "lzin2crb": "En-tête au-dessus d’une liste",
+ "40eritzh": "Faites défiler la liste : l’en-tête prend la couleur du défilement, en fondu grâce à transition-colors.",
+ "xzfl3tvp": "Votre propre apparence au défilement",
+ "fc5y4826": "Avec color: false, elle ne fait que définir data-scrolled, et la variante data-scrolled: de Tailwind se charge du style : ici, une ombre et un séparateur, après 40px.",
+ "bp90gyyl": "La couleur est appliquée en ligne pendant le défilement : elle l’emporte donc sur la classe <0>bg-*</0> de l’élément, qui reprend ses droits une fois en haut",
+ "unpxcz39": "M3 ne change que la couleur au défilement (pas d’ombre) ; ajoutez-en une avec <0>data-scrolled:</0> si votre design le demande",
+ "t4rd8wtl": "Une ref de template ou un sélecteur qui n’existe pas encore au montage de l’élément est pris en compte au rendu suivant",
+ "bra5uxxh": "Ce qu’accepte v-scroll-elevation",
+ "6lrzwf34": "Suit la fenêtre",
+ "gaz8vj88": "Désactivé (équivaut à { disabled: true })",
+ "q6rpa7fh": "Suit l’élément que trouve ce sélecteur (équivaut à { target })",
+ "hzg625g1": "Ce qui défile : un élément (une ref de template convient), un sélecteur CSS ou la fenêtre (par défaut)",
+ "mh9zlk5i": "Distance (px) à faire défiler avant que l’élément soit considéré comme défilé (0 par défaut : au moindre défilement)",
+ "7yjjs7cu": "Le fond pendant le défilement (var(--color-surface-container) par défaut, la couleur de la barre d’application de M3 après défilement) ; false ne change aucune couleur : à vous de styliser [data-scrolled]",
+ "hehokssz": "Appelé lorsque l’état de défilement change",
+ "s78ldnyr": "Cesse de suivre le défilement tant que la valeur est true"
+}

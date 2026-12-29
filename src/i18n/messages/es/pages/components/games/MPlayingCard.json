@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "Un botón (también si tiene un listener de click)",
+ "yiu4sp8n": "Atenuada y sin respuesta al clic",
+ "7hqmw42z": "Una carta de la baraja francesa: índices en las esquinas, símbolos dispuestos como en un mazo real, un palo grande en el as, una letra enmarcada en las figuras y un comodín. <0>faceDown</0> le da la vuelta con un giro 3D, el dorso es un patrón en un color de rol o lo que quieras con <1>#back</1>, y <2>selected</2> la eleva para elegir cartas de una mano. Los lectores de pantalla anuncian “Reina de corazones” (“Queen of hearts”, “Herz-Dame”…).",
+ "s27gbai8": "El palo completo",
+ "wbyqo1fv": "Los símbolos del 2 al 10, el as, las figuras y el comodín.",
+ "0oa0sadi": "Una mano",
+ "epik9oyt": "Repartida boca abajo y descubierta carta a carta; toca las cartas para elegir las que conservas.",
+ "x6rm5d89": "Dorsos",
+ "mfwl2vy3": "Toca para darles la vuelta. Un color de rol, o tu propio diseño con #back.",
+ "hlbn3aow": "<0>click</0>: se presionó una carta clicable",
+ "xoywoxv8": "<0>#back</0>: el dorso de la carta",
+ "t6n3dnin": "<0>#face</0>: reemplaza toda la cara (<1>{ rank, suit }</1>), para mazos propios",
+ "obi57w41": "El valor de la carta",
+ "9r7j6pd7": "Se ignora en el comodín",
+ "gecru0ks": "Muestra el dorso; al cambiarlo, la carta gira en 3D",
+ "05tcmcb4": "Ancho en px; el alto sigue la proporción de póker, 2.5 × 3.5",
+ "we1xb7m0": "Color del dorso: un rol de M3 o cualquier color CSS",
+ "2qyrc074": "Elevada, con un contorno primary",
+ "35yjro1y": "Corazones y diamantes",
+ "11fwzonz": "Picas y tréboles"
+}

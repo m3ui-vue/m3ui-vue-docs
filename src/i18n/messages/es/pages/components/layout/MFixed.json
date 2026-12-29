@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Ubicación predefinida en una esquina o un borde",
+ "8mtcymgj": "Distancia a los bordes al usar placement (se aplica a ambos ejes)",
+ "0jwi15vk": "Desplazamiento horizontal; reemplaza offset en el eje X",
+ "v8f3u6r4": "Desplazamiento vertical; reemplaza offset en el eje Y",
+ "mctq5pqu": "Desplazamiento derecho",
+ "xru168f6": "Desplazamiento inferior",
+ "ydcyhucv": "Pone todos los lados en 0",
+ "wa41k6h4": "La misma API que MAbsolute, pero usa <0>position: fixed</0>. Posiciona los elementos respecto del viewport, no de un ancestro posicionado.",
+ "qbtdr56n": "Posicionamiento fijo",
+ "quglx8jg": "Usa MFixed para fijar elementos al viewport. Admite las mismas props placement, offset, offsetX y offsetY que MAbsolute.",
+ "r2z3b0l7": "Desplazamiento superior (número = px)",
+ "zqechkmx": "Desplazamiento izquierdo"
+}

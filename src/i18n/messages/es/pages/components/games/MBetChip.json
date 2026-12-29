@@ -1,0 +1,15 @@
+{
+ "wbxotbza": "Una ficha de casino con su valor, coloreada según su denominación como en la mayoría de los casinos, o con un rol o color tuyo. Apílalas con <0>stack</0>; como botones con <1>selected</1> forman la bandeja donde el jugador elige cuánto apuesta cada toque en MRouletteTable.",
+ "m2xzamtq": "Bandeja de fichas",
+ "pywrn22q": "Elige el valor de la apuesta.",
+ "9x0tbqhe": "Pilas, colores y texto",
+ "2oodfdmh": "<0>click</0>: se presionó una ficha clicable",
+ "n0duvz2s": "El valor de la ficha (es su nombre accesible, y define su color si no se indica color)",
+ "8uv3ybfj": "Un rol de M3 o cualquier color CSS; sin definir, según la denominación: 1 blanco, 5 rojo, 25 verde, 100 negro, 500 violeta, 1000 naranja, 5000 gris azulado",
+ "wsakbfck": "Diámetro en px",
+ "szrnrpz3": "Fichas apiladas (se dibujan hasta 12)",
+ "bgwjl7op": "Elevada, con un anillo primary",
+ "36cuia9v": "Un botón (también si tiene un listener de click)",
+ "yiu4sp8n": "Atenuada y sin respuesta al clic",
+ "wmx84uj8": "Texto de la ficha; sin definir, el valor en forma compacta según el locale (1K, 2,5 mil…)"
+}

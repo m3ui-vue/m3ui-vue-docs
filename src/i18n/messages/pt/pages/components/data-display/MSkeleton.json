@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "Uma forma que ocupa o lugar do conteúdo durante o carregamento (de texto, circular, retangular ou arredondada), com animação de pulso ou de onda.",
+ "1uakzubt": "Diferentes formas de skeleton para vários tipos de conteúdo.",
+ "w4h91rem": "Animação",
+ "4wt5h7ms": "Pulso (padrão), onda (um brilho que se desloca) ou nenhuma.",
+ "wbsnod18": "Forma e tamanho",
+ "szskj4v8": "radius acompanha os cantos do que está carregando, e as classes do Tailwind definem o tamanho: o tamanho e os cantos padrão da variante dão lugar a w-*, aspect-*, rounded-* e similares. Aqui, miniaturas de vídeo (aspect-video, radius xl) ao lado dos títulos e um ícone de app (radius md).",
+ "4rqvv4sx": "Skeleton de card",
+ "nzq0rvkb": "Combine skeletons para montar o estado de carregamento de interfaces reais.",
+ "5c4h6pbf": "Forma do skeleton",
+ "hhmeiz4x": "Largura CSS (padrão: 100%, ou 40px para circular)",
+ "d9yweh26": "Altura CSS (padrão: 14px para text, 40px para circular, 100px nos demais)",
+ "ror03fu0": "Número de linhas de texto (só na variante text); a última linha é renderizada com 60% da largura",
+ "cj00g093": "Estilo da animação",
+ "fcml2acj": "Raio dos cantos: um nível de forma do M3 (none, xs 4px, sm 8px, md 12px, lg 16px, xl 28px, full) ou qualquer medida CSS, para combinar com o card ou a miniatura que ele substitui. Padrão: o da variante (uma classe rounded-* do Tailwind também funciona)"
+}

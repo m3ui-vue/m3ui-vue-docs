@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "Selección de año",
+ "huss0rt8": "Escribir la fecha",
+ "0bpxe19f": "Fechas seleccionables",
+ "3emxhsa4": "Qué días se pueden elegir, además de min/max (SelectableDates.isSelectableDate de Compose): se llama con cada día como YYYY-MM-DD; false lo muestra deshabilitado y lo rechaza al escribirlo",
+ "s9umuugt": "MDatePickerModal sigue funcionando, pero se quitará en una versión mayor futura. Usa en su lugar <0>MDatePicker</0> con <1>mode=\"modal\"</1> (un campo que abre este mismo diálogo), o <2>MDatePickerInline</2> dentro de un <3>MDialog</3>.",
+ "615cs1n6": "Un selector de fecha modal y centrado, el DatePickerDialog de Compose alrededor de un DatePicker: la cuadrícula del mes o, con el botón del encabezado, la fecha escrita en el orden del locale, y después Cancelar / Aceptar. Su interior es el mismo que el de MDatePickerInline (el selector integrado en la página) y el de mode=\"modal\" de MDatePicker.",
+ "neqdldoz": "Selector de fecha modal",
+ "dsshfq4u": "Selector de fecha modal con modos de calendario y de teclado. Alterna entre el calendario y el campo de texto con el icono de editar. Toca el título del mes para saltar a otro año.",
+ "0zr9fjut": "El título del mes (con ▾) abre una cuadrícula de años, como en M3: elige uno para saltar a él conservando el mes y luego elige el día. Las flechas recorren la cuadrícula. Aquí, una fecha de nacimiento: yearRange ofrece de 1920 a 2100 y max (hoy) deshabilita los años posteriores a este, como hace Compose con sus fechas seleccionables.",
+ "0cgq6chl": "display-mode=\"input\" lo abre en el DateInput de Compose: un campo con borde que solo acepta dígitos y dibuja los separadores del locale (DD/MM/YYYY en España, MM/DD/YYYY en EE. UU.). Una fecha que no existe, que queda fuera de yearRange o que no está permitida muestra el error de Compose y deja OK deshabilitado. El icono de calendario del encabezado vuelve a la cuadrícula.",
+ "mwti69si": "selectableDates decide día por día cuáles se pueden elegir, además de min/max (SelectableDates de Compose): aquí, solo días hábiles. Si escribes un fin de semana, se rechaza con \"Fecha no permitida\". selectableYears hace lo mismo con años enteros.",
+ "smqpgey4": "Fecha seleccionada en formato YYYY-MM-DD (v-model)",
+ "5vboexvk": "Primer y último año que ofrece la cuadrícula de años (se abre desde el título del mes) y entre los que puede caer una fecha escrita; los años sin ningún día dentro de min/max quedan deshabilitados",
+ "jahi5svu": "Divide el título del mes en un botón de mes (una cuadrícula con los doce meses, para saltar a uno con un toque) y un botón de año (la cuadrícula de años). No está en M3, cuyos selectores solo saltan por año; se puede definir para toda la app con createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })",
+ "tbyr53t8": "El modo en que se abre: la cuadrícula del mes o la fecha escrita en el orden del locale (initialDisplayMode = DisplayMode.Input de Compose). v-model:display-mode conserva para la próxima vez lo elegido con el botón",
+ "mm2wv1or": "Se emite cuando se confirma una fecha — hace funcionar v-model"
+}

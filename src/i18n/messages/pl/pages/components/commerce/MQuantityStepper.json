@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "Kompaktowy licznik ilości, „− 2 +” w pigułce, do pozycji koszyka i kart produktów. Liczbę można wpisać: to spinbutton, więc strzałki zmieniają ją o krok, Page Up i Page Down o dziesięć kroków, a Home i End przechodzą do granic. Z <0>removable</0> − zamienia się przy minimum w przycisk usuwania. To nie jest komponent ze specyfikacji M3: to przyciski z ikoną na pigułce tonalnej, z obramowaniem lub wypełnionej.",
+ "b9dp50dm": "Warianty i rozmiary",
+ "2466sl8o": "Domyślnie tonalny (secondary container), outlined jest spokojniejszy, a filled mocniej się wyróżnia; wysokość 40 lub 32px. max zatrzymuje + na stanie magazynowym.",
+ "0smquks9": "Usuwanie przy minimum",
+ "ualnhqeh": "removable zamienia − przy minimum w przycisk usuwania, który emituje remove: ilość w pozycji koszyka nigdy sama nie spada do zera.",
+ "in8ex2oy": "Na wagę",
+ "ctgew2ff": "Krok dziesiętny (stoisko z wędlinami, tkanina na metry) zachowuje swoje miejsca dziesiętne: 0.1 + 0.2 to tutaj 0.3.",
+ "0rcjbx2h": "Wymagany. Ilość (v-model)",
+ "zt7loedw": "Najmniejsza ilość",
+ "oeu4mvcv": "Największa (stan magazynowy)",
+ "j2jptm19": "Ile dodaje jeden krok; wpisana liczba jest do niego zaokrąglana",
+ "e2asj4db": "Przy minimum − staje się przyciskiem usuwania, który emituje remove",
+ "neph3fha": "Pigułka: secondary container, obramowanie lub primary",
+ "6v7he91c": "Wysokość 32 lub 40px",
+ "fj8jmqwm": "Czego ilość oznacza liczba, dla technologii wspomagających (nazwa produktu)",
+ "zlu4tsr8": "Nowa ilość, ograniczona do min…max i zaokrąglona do step",
+ "wj7mrhmp": "Naciśnięto przycisk usuwania przy minimum (removable)"
+}

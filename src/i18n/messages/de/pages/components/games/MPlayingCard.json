@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "Ein Button (auch wenn er einen click-Listener hat)",
+ "yiu4sp8n": "Abgedunkelt und nicht anklickbar",
+ "7hqmw42z": "Eine Spielkarte mit französischem Blatt: Eckindizes, Farbzeichen angeordnet wie in einem echten Deck, ein großes Farbzeichen auf dem Ass, ein gerahmter Buchstabe auf den Bildkarten und ein Joker. <0>faceDown</0> dreht sie mit einem 3D-Flip um, die Rückseite ist ein Muster in einer Rollenfarbe oder über <1>#back</1> etwas Beliebiges, und <2>selected</2> hebt sie an, um Karten aus einer Hand zu wählen. Screenreader hören „Queen of hearts“ („Reina de corazones“, „Herz-Dame“…).",
+ "s27gbai8": "Die ganze Farbe",
+ "wbyqo1fv": "Anordnung der Farbzeichen für 2–10, das Ass, die Bildkarten und der Joker.",
+ "0oa0sadi": "Eine Hand",
+ "epik9oyt": "Verdeckt ausgeteilt, eine nach der anderen aufgedeckt; tippe auf die Karten, die du behalten willst.",
+ "x6rm5d89": "Rückseiten",
+ "mfwl2vy3": "Tippe zum Umdrehen. Eine Rollenfarbe oder dein eigenes Design über #back.",
+ "hlbn3aow": "<0>click</0>: eine anklickbare Karte wurde gedrückt",
+ "xoywoxv8": "<0>#back</0>: die Rückseite der Karte",
+ "t6n3dnin": "<0>#face</0>: ersetzt die ganze Vorderseite (<1>{ rank, suit }</1>), für eigene Decks",
+ "obi57w41": "Der Kartenwert",
+ "9r7j6pd7": "Beim Joker ignoriert",
+ "gecru0ks": "Zeigt die Rückseite; eine Änderung dreht die Karte in 3D um",
+ "05tcmcb4": "Breite in px; die Höhe folgt dem Pokerformat 2,5 × 3,5",
+ "we1xb7m0": "Farbe der Rückseite: eine M3-Rolle oder eine beliebige CSS-Farbe",
+ "2qyrc074": "Angehoben, mit einer Kontur in primary",
+ "35yjro1y": "Herz und Karo",
+ "11fwzonz": "Pik und Kreuz"
+}

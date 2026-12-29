@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "Ein Quellenmarker im Text einer KI-Antwort: eine kleine nummerierte Pille (oder ein Chip mit dem Namen der Website), die bei Hover, Tastaturfokus oder Tippen eine Vorschau der Quelle öffnet, mit Website, Titel, einem Auszug und der Adresse. <0>MCitedText</0> macht aus den <1>[1]</1>-Markern einer Antwort solche Pillen, und <2>MSourceList</2> listet die Quellen darunter auf. Keine M3-Komponente; die Karte ist ein <3>MTooltip</3> in der Rich-Variante.",
+ "u29gaizf": "In einer Antwort des Assistenten",
+ "hl7c2h5n": "MCitedText im Slot #content von MAiMessage, die Quellen in deren #footer. Fahr über eine Nummer (oder tippe sie auf dem Smartphone an): Die passende Quelle leuchtet in der Liste auf.",
+ "km8rsr2e": "Für sich allein",
+ "wyoufhdm": "Setze Marker in beliebigen Text. variant=\"chip\" nennt die Website, wie es Antwortmaschinen tun.",
+ "qgpak6ti": "Die Quelle (siehe den Typ unten)",
+ "uzk53b6w": "Ihre Nummer, ab 1",
+ "mguq6nm7": "Eine Pille mit Nummer oder ein Chip mit Icon und Name der Website",
+ "75azf13v": "Verzögerung bei Hover, bis sich die Karte öffnet, in ms",
+ "tdngur9o": "Dem Link der Karte wurde gefolgt",
+ "tk89yl9a": "Ersetzt den Inhalt der Vorschaukarte",
+ "zr7tlezz": "Der Titel der Seite",
+ "l736bq9r": "Ihre Adresse",
+ "xlk2zrgy": "Ein Auszug daraus",
+ "0vz9w2ne": "Der Name der Website (Standard: der Host der URL)",
+ "dt7shd6t": "Die URL des Website-Icons (sonst ihr Anfangsbuchstabe)",
+ "pw4c6uuq": "Wann sie veröffentlicht wurde, bereits formatiert"
+}

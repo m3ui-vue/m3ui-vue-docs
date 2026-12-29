@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Sin props",
+ "qv19tje1": "Separa los elementos hermanos de un flex: renderiza un simple div con <0>flex: 1</0>. Úsalo dentro de MFlex/MStack (o de cualquier contenedor flex) para empujar un grupo de elementos hasta el otro extremo.",
+ "2sltqh9d": "Espaciador",
+ "z6kugha0": "Separa los elementos en un contenedor flex (flex: 1).",
+ "5y5bdznj": "MSpacer renderiza un simple div flex-1, sin props configurables."
+}

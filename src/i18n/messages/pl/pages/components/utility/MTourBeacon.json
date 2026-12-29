@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "Dyskretny sposób na ogłoszenie nowości: pulsująca kropka na elemencie. Nic się nie otwiera, dopóki ktoś jej nie kliknie, a po przeczytaniu znika na dobre.",
+ "apay524d": "Co nowego",
+ "26zsh8mr": "Kliknij kropkę. Jest zapamiętywana według id, razem z przewodnikami z useTour().",
+ "botz7oz1": "Pod jaką nazwą jest zapamiętywana po przeczytaniu",
+ "68bcbsq4": "Tytuł karty i nazwa dostępnościowa kropki",
+ "qnb11xvx": "Tekst karty",
+ "pu8atcdw": "Obraz nad tekstem",
+ "5jjx2qan": "Uruchamia ten przewodnik (id z defineTour()) zamiast otwierać kartę",
+ "vr7lg043": "Zmiana tej wartości ponownie pokazuje kropkę tym, którzy już ją przeczytali",
+ "vwg8vfbl": "Strona elementu, po której jest karta",
+ "ee7zswav": "Róg, na którym leży kropka",
+ "8srqj6hy": "Rola koloru kropki",
+ "jcs2v47u": "Kliknięto kropkę",
+ "ydhk8m5j": "Zamknięto kartę lub uruchomiono przewodnik: kropka znika",
+ "dbaq6opc": "To, czego dotyczy; kropka leży na jego rogu",
+ "k5s2p7me": "Zastępuje tytuł i tekst karty"
+}

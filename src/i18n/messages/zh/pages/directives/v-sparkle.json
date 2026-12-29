@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "在元素上闪烁的小星星，用来引导视线到新的或特别的内容：新功能、高级套餐、奖励。它们绘制在元素上方的一层中，不响应点击，也会被屏幕阅读器忽略；元素离开屏幕时暂停，系统要求减弱动效时不会出现。",
+ "msz2mwbr": "把 v-sparkle 加到任意元素上。",
+ "py7d4m5c": "悬停时",
+ "488em5u4": "'hover' 仅在指针位于元素上方，或键盘焦点在其内部时闪烁。",
+ "rmkjqdrv": "颜色、形状与频率",
+ "nb1pecaq": "使用自己的颜色，用 MShape 的形状代替星星，数量更多或尺寸更大。",
+ "l6030m6f": "开启与关闭",
+ "a1vzlm0a": "绑定 false（或 { disabled }）即可停止；已经出现的闪光会播放完。",
+ "3xyj8gj0": "v-sparkle 接受的值",
+ "96w586li": "持续闪烁，使用主题的主色和第三色",
+ "txjy81f9": "不闪烁（等同于 { disabled: true }）",
+ "abtdg7wz": "仅在指针位于元素上方或焦点在其内部时（等同于 { trigger }）",
+ "m2yfgrdc": "使用该 CSS 颜色（等同于 { color }）",
+ "f53ngcpd": "为 true 时不闪烁",
+ "arubvhbx": "'always'（默认），或仅在悬停或聚焦时",
+ "d8gxlvi0": "任意 CSS 颜色或 token，每个闪光选取一种。默认为 var(--color-primary) 和 var(--color-tertiary)，因此外层的 MScheme 会改变它们的颜色",
+ "t6knk7u1": "闪光大小（px），每个略大或略小（14）",
+ "0e2077x2": "每秒闪光数量（3）",
+ "gmha1i9d": "用 MShape 的形状代替四角星（Heart、Sunny、Flower…）"
+}

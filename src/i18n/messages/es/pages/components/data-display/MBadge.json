@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "Un pequeño indicador numérico, de texto o de punto superpuesto a otro elemento, como un botón de icono o un avatar.",
+ "x1z7ty1e": "Insignia",
+ "ryyjbm7k": "Insignias numéricas, indicadores de punto y variantes de color.",
+ "4fr7rsak": "Texto y contenido propio",
+ "orrhxhjb": "Como Badge(content) de Compose, una insignia grande puede llevar cualquier contenido corto: texto, o un icono en el slot #content.",
+ "w9jlixlo": "Posición",
+ "2vwktb4n": "Ubica la insignia en cualquier esquina con la prop position.",
+ "ximz7f67": "Superposición",
+ "ina0jw4e": "Controla cuánto se superpone la insignia al contenido: outside, edge o inside.",
+ "gl0rnipv": "Valor numérico de la insignia",
+ "nqim3w56": "Texto corto para una insignia grande, como \"Nuevo\" o \"!\" (Badge(content) de Compose); ocupa el lugar de count",
+ "mpe7uapl": "Muestra un punto pequeño en lugar de un número",
+ "tjrsfha7": "Color de la insignia",
+ "3a190nh7": "Valor máximo antes de mostrar \"N+\". Se puede definir para toda la app con createM3UI({ defaults: { MBadge: { max } } }) (Configuración › Valores por defecto globales), que también siguen las insignias de las pestañas",
+ "0q4pvhaf": "Esquina donde va la insignia. start/end siguen la dirección de lectura (top-end es arriba a la derecha, o arriba a la izquierda si se lee de derecha a izquierda); left/right son siempre esa esquina",
+ "e8d90ygv": "Cuánto se superpone la insignia al contenido",
+ "t1wdckmx": "El elemento sobre el que va la insignia",
+ "nl4ljuxg": "Contenido corto propio para una insignia grande (un icono, texto con estilo), como Badge(content) de Compose; hace que la insignia se muestre por sí solo, en lugar de text/count"
+}

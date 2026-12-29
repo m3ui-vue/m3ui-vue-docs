@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "任务列表：每个任务有自己的目标（复选框，或像 4 / 6 这样带进度条的计数器）、总进度（只计必需目标，计数器按完成比例计算）、奖励 chip，以及可将其折叠的头部（MCollapse）。最后一个必需目标完成时，任务会庆祝一次：徽章以 Expressive 弹簧变形为太阳并迸发，卡片变为成功色，触发 <0>complete</0> 并播报，设置 <1>celebrate</1> 时还会撒彩纸。设置 <2>editable</2> 后，可以勾选目标和计数。不属于 M3 规范的组件。",
+ "izw8qxvb": "任务日志",
+ "7sebr7kc": "目标可编辑（v-model:quests），展开的任务用 v-model:expanded，完成时撒彩纸。完成采药任务（再采三份根、一份苔藓）看看效果。",
+ "usdvofcv": "新手引导清单",
+ "4cxqo200": "同样的组件用于产品新手引导，全部完成后通过 actions slot 显示领取按钮。",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] }（配合 editable 使用 v-model:quests）",
+ "gtn0wp45": "展开的任务的 id（v-model:expanded）。不设置时全部展开，由内部管理",
+ "6y4nsd2b": "复选框目标可切换，计数器带有 − / + 按钮",
+ "r3jqezhr": "任务完成时从该任务撒出彩纸（useConfetti）",
+ "pmgowg3x": "未单独设置颜色的任务所用的强调色：M3 角色或任意 CSS 颜色",
+ "s8ls1f4n": "无障碍名称（默认为 locale 中的“任务”）",
+ "wb0xal4b": "目标发生变化（editable）",
+ "oznwd4ji": "任务展开或收起",
+ "z3lmdh54": "任务的所有必需目标都已完成（每次完成触发一次）",
+ "fruzq2dx": "目标行的内容，代替标签",
+ "3n3jjiyp": "位于展开任务的末尾：追踪、放弃或领取按钮"
+}

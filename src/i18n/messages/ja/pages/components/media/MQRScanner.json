@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "プレビューの縦横比",
+ "2nvvvi7k": "カメラでエラーが発生したときに発行。コンポーネント自体もその旨を表示する",
+ "ijmpp3fr": "カメラで QR コードとバーコードを読み取ります。M3 のファインダーが、読み取るたびに光ります。ブラウザーの BarcodeDetector（Android とデスクトップの Chrome と Edge）を使用します。対応していないブラウザー（Firefox、デスクトップの Safari）では、jsQR などの独自の検出器を渡してください。渡さない場合は、ブラウザーが対応していないことを表示します。https（または localhost）が必要です。スマートフォンで適当な QR コードを読み取って試してみてください。",
+ "mn3hv31i": "スキャンして結果を一覧表示",
+ "ajkg8kok": "カメラをオンにして QR コードに向けてください。読み取るたびに一覧に追加されます（リンクは開けます）。同じコードは 2 秒間、重複して読み取りません。",
+ "lhmqg5pd": "最後に読み取ったコード（v-model）",
+ "fa916iak": "BarcodeDetector が探す形式: 'qr_code'、'ean_13'、'code_128'、'data_matrix'…",
+ "4ztwr1nh": "BarcodeDetector のないブラウザー（Firefox、デスクトップの Safari）向けの独自の読み取り関数: (frame: ImageData) => { rawValue, format } | null。例: jsQR(frame.data, frame.width, frame.height)",
+ "wlg9ydle": "最初のコードを読み取ったらカメラを停止する",
+ "ceyu6l67": "コードを探す間隔（ms）",
+ "txz3gwa0": "使用するカメラ",
+ "s86w3gzt": "ボタンを押したときではなく、マウント時に起動する",
+ "8m55jw4w": "{ rawValue, format }: コードを読み取ったときに発行（同じコードは 2 秒間、重複して発行しない）",
+ "8t3iwo15": "コードを読み取ったときに発行（そのテキスト）"
+}

@@ -12,6 +12,8 @@ import { useRoute } from 'vue-router'
 import { useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
 import TopAppBar from './TopAppBar.vue'
 import SideNav from './SideNav.vue'
+import TranslationNote from './TranslationNote.vue'
+import { lang } from '@/i18n'
 
 const PANEL_KEY = 'm3ui-docs-panel'
 
@@ -63,6 +65,7 @@ watch(() => route.path, () => mainEl.value?.scrollTo(0, 0))
       <main ref="mainEl" class="min-h-0 flex-1 overflow-y-auto">
         <div class="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6 lg:px-10">
           <slot />
+          <TranslationNote v-if="lang !== 'en'" />
         </div>
       </main>
     </div>

@@ -1,0 +1,20 @@
+{
+ "w1e79qth": "Uma área de rolagem limitada: vertical, horizontal ou nas duas direções. Ela pode trocar a barra de rolagem do navegador por uma das do Material 3: o indicador de rolagem fino, que só mostra onde você está, ou a barra de rolagem interativa, que você pode arrastar. Ambos aparecem enquanto você rola e se esmaecem logo depois.",
+ "lr5bhy04": "Direções de rolagem",
+ "xkxmpipw": "Áreas de rolagem limitadas na vertical, na horizontal ou nas duas direções.",
+ "c1stjy4a": "Indicador de rolagem",
+ "0rnfmjpk": "scrollbar=\"indicator\" desenha o indicador de rolagem de 4px do Material 3 em vez da barra de rolagem do navegador. Role para vê-lo; ele se esmaece 400ms depois que você para. O segundo fica visível.",
+ "i5carebg": "Barra de rolagem interativa",
+ "e3ytw6st": "scrollbar=\"interactive\" desenha a barra de rolagem interativa de 8px do Material 3. Arraste a alça, ou pressione o trilho para saltar até ali e continuar arrastando. Passar o cursor sobre ela a mantém visível e escurece a alça.",
+ "aa9iv5bf": "Cores da barra de rolagem e estado da alça",
+ "4m8mr8dt": "scrollbar-colors recebe uma cor (com as opacidades do Material 3 por cima) ou as cores por estado do Compose, cada uma usada como está. v-model:thumb-state e o evento thumbInteraction informam quando a alça recebe o cursor, é pressionada ou arrastada, como o thumbInteractionSource do Compose. Passe o cursor, pressione e arraste a alça.",
+ "3gx1tser": "Direção da rolagem",
+ "q1c25vhr": "Altura fixa (valor CSS)",
+ "861g1nx6": "Altura máxima (valor CSS)",
+ "3v24c1ny": "A barra de rolagem do navegador, o indicador fino e só visual do Material 3, a barra de rolagem interativa do Material 3 (arraste a alça, pressione o trilho para saltar) ou nenhuma",
+ "uzrjr0o7": "Com o indicador ou a barra de rolagem interativa: mostra-os só durante a rolagem (false os mantém visíveis). Passar o cursor sobre a interativa também a mantém visível",
+ "g0vmi4pb": "Cores da barra de rolagem. Uma cor CSS é o atalho: a alça nessa cor com os 70% do Material 3 (80% com o cursor em cima, 95% ao pressionar ou arrastar). Um objeto é o InteractiveScrollbarColors do Compose, com cada cor usada como está: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }; as que faltarem mantêm seu padrão (outline com essas opacidades, um trilho transparente). O indicador usa thumbColor e trackColor",
+ "znuy8m7e": "O estado da alça interativa por eixo, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, o thumbInteractionSource elevado do Compose). Quando vinculado, também controla o visual da alça, então um estado definido de fora serve de prévia (só o visual: desative scrollbarFade para vê-lo)",
+ "rlev32q8": "Cada interação com a alça da barra de rolagem interativa, como o Compose as emite no thumbInteractionSource: { axis, type, state }, com type sendo um de hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. Pressionar o trilho não conta (vira um arraste quando a alça chega sob o ponteiro e ele se move)",
+ "nsnyddnt": "Os estados das alças depois de cada interação (v-model:thumb-state)"
+}

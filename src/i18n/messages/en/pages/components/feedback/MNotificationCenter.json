@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "An inbox: notifications grouped by day with relative times, unread ones marked, an All / Unread filter, Mark all as read, and a swipe (or a button, or Delete) to dismiss. The list is the v-model. It sits wherever you put it: a menu under a bell, a side sheet, a page. For passing toasts there's <0>useNotification()</0>.",
+ "hf43281k": "Under a bell",
+ "b30w9ngk": "The bell shows how many are unread. Open one, swipe one sideways (or hover for its buttons), filter to unread, or simulate a new one arriving.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model): reading and dismissing change it.",
+ "yal6zf75": "The header's title; the locale's \"Notifications\" by default, empty hides the header.",
+ "6voo1uxl": "The All / Unread filter.",
+ "2wxy99nn": "Swipe sideways, the dismiss button or Delete removes one.",
+ "twdn156v": "Limit the list's height, scrolling inside (the day headers stick).",
+ "diwzdpge": "Clicked (or Enter): it's marked read too.",
+ "25v4trrv": "Dismissed.",
+ "fhyo93c5": "The list changed.",
+ "goj6wztj": "One notification's content.",
+ "maf2npgg": "What shows with nothing to list."
+}

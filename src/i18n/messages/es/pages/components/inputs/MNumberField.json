@@ -1,0 +1,21 @@
+{
+ "n02jg0k9": "Marca el campo como obligatorio — agrega un asterisco rojo después de la etiqueta.",
+ "zn7iimdn": "Texto de ayuda",
+ "dwpewhpj": "Icono de Material Symbols (o cualquier contenido en el slot #leading)",
+ "cbjjxjjv": "Espera (ms) antes de emitir el evento @debounced",
+ "0hc49tjm": "Un campo de texto numérico con botones +/-, límites min/max y soporte para las flechas del teclado.",
+ "x2c8wdm4": "Campo numérico",
+ "v1yt902k": "Campo numérico con botones +/-, límites min/max y flechas del teclado.",
+ "b71ty3iz": "Sin botones +/-",
+ "qj861kjr": "Desactiva los botones +/- para tener un campo numérico simple.",
+ "3pa9bejv": "Emite @debounced cuando el usuario deja de escribir. Los botones +/- emiten al instante.",
+ "s471gspm": "Valor numérico enlazado (v-model)",
+ "uakhs07t": "Valor mínimo permitido",
+ "zhsgpvc4": "Valor máximo permitido",
+ "lyjigtou": "Paso de incremento/decremento",
+ "osyoxdrn": "name nativo; también es la clave de este campo en su MForm",
+ "08chtrad": "Muestra los botones +/-",
+ "m0wqbw4a": "Muestra y recibe el número con el separador decimal del idioma de la app (6,4 en español, como formatea los números el resto de la librería), en lugar del campo numérico del navegador, que sigue el idioma de este. Al escribir se aceptan tanto , como .; los teléfonos muestran el teclado decimal. Se puede definir para toda la app (Configuración › Valores por defecto globales)",
+ "5p224pax": "Se emite en cada cambio — al escribir, con los botones o con las flechas — y hace funcionar v-model",
+ "vlto3ahv": "Se emite debounce ms después de que el usuario deja de escribir (solo si debounce > 0). Los botones y las flechas siguen emitiendo al instante"
+}

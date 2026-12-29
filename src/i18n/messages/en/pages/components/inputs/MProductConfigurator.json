@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "ISO 4217 code to format prices",
+ "qa4jv2b2": "Disables everything",
+ "uw1cbyv4": "The selection changed",
+ "ayhq71du": "Picks the variant and extras of a product with the price updating live: the doneness, side and extras of a dish, the size and color of a shirt, the drinks of a combo. A group is single choice, multiple choice with a min/max, or a count per option, drawn as a list, chips or color swatches. <0>isAvailable</0> crosses out combinations that don't exist, and the add button stays disabled until every group's rule is met.",
+ "o7ats6o6": "Restaurant dish",
+ "vtyxj6u5": "Required single choices, a side as chips with a surcharge, up to 3 extras (one sold out), and up to 3 dips counted per option.",
+ "w23qwlh9": "Store variants with stock",
+ "zc4a2q5l": "Swatches for color and chips for size. isAvailable checks a stock table: picking Forest leaves only M and L, and picking XS crosses out the colors without it.",
+ "0fuk962n": "Required. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "Selection by group key: a string (single), string[] (multiple) or { option: count } (quantity)",
+ "ixrybrbc": "Price before options",
+ "3gh9bpa1": "Units (v-model:quantity); null hides the stepper",
+ "nxaa9fst": "Most units",
+ "fijkargv": "Label of the add button, which shows the total; without it there is no button",
+ "jd16aw96": "Crosses out options that don't exist with the rest of the selection",
+ "n8jxsjqb": "Above the groups: the product's photo, name, description",
+ "jrq09yvx": "Replaces an option's label in list display",
+ "r2bkwrot": "Replaces the add button",
+ "8l6uc2bf": "Units changed",
+ "eri3jyrs": "The add button was pressed with a valid selection"
+}

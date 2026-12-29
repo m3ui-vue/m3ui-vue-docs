@@ -1,0 +1,22 @@
+{
+ "i4adg3sl": "Histórico",
+ "n96t0rq2": "O estado e os controles do MFlow que envolve o componente, a partir de qualquer componente renderizado dentro dele: um painel no slot padrão, um nó seu em um slot <0>#node-<type></0>. Fora da tela, a ref de template do MFlow expõe o mesmo, com uma diferença que vem do Vue: por uma ref de template, as refs chegam desembrulhadas (<1>flow.value.viewport.zoom</1>, <2>flow.value.canUndo</2>), enquanto <3>useFlow()</3> as retorna como refs (<4>flow.viewport.value.zoom</4>). <5>useFlowNode()</5> dá ao componente de um nó seus próprios <6>node</6>, <7>selected</7> e <8>dragging</8>. Vem de <9>/flow</9>.",
+ "60aotie3": "Sua própria barra de status",
+ "d1uujo95": "Um componente no slot padrão do MFlow lê o zoom e a seleção, e seleciona, centraliza e exclui com useFlow.",
+ "yannapor": "O estado atual",
+ "vf8veboa": "A visualização ({ x, y, zoom }) e o tamanho da tela em px",
+ "dapnfjuz": "Gravável: o bloqueio",
+ "r5zd52ig": "Um nó, seu tamanho medido, seu canto em coordenadas do fluxo (com os pais somados)",
+ "33vop632": "Nós que se sobrepõem a um nó ou a um retângulo do fluxo (para soltar um nó sobre outro)",
+ "poml7otc": "O caminho SVG (d, em coordenadas do fluxo) em que uma conexão está desenhada agora, incluindo a rota própria e o edgeSpacing: para desenhá-la em outro lugar, p. ex., em uma imagem exportada",
+ "ofqal2jm": "A conexão que passa perto de um ponto do fluxo (raio padrão: 8): { edge, position, direction, routes? }, em que ponto dela ele cai (na grade ao longo dela, com snapToGrid), a direção em que ela segue ali e, se a conexão tem rota própria, as rotas que mantêm a forma de cada metade se for dividida ali. Para soltar algo sobre uma conexão, p. ex., uma junção",
+ "dgmfhlp5": "Entre coordenadas da página e do fluxo (p. ex., para soltar um item arrastado de uma paleta)",
+ "vr7cct57": "Move a visualização, com animação por padrão",
+ "8mopinir": "Ajuste à tela (padding, nodes, maxZoom…) e zoom",
+ "g3la6gdh": "Edição, em etapas que podem ser desfeitas",
+ "n4rtunzw": "Várias edições em uma só etapa de desfazer: cada lista informada substitui a atual (adicionar um nó e sua conexão juntos, girar peças e limpar as rotas de suas conexões…)",
+ "qahq33do": "Organiza o layout agora, com animação e podendo desfazer",
+ "r0ycv2x7": "A área de transferência (compartilhada por todos os MFlow da página). Com snapToGrid, colar em um ponto mantém as cópias na grade",
+ "jdc8ya7k": "Cópias da seleção (com as conexões entre os nós) um pouco deslocadas e selecionadas; a área de transferência fica como estava. Ctrl+D",
+ "gazeraam": "Arrasta um nó com um ponteiro que já está pressionado: adicione um nó a partir de uma paleta fora da tela, passe o evento, e ele segue o ponteiro (com guias e inserção em uma conexão) até ser solto"
+}

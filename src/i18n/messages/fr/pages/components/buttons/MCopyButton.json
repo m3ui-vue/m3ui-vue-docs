@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Enveloppe MIconButton et devient une coche pendant resetDelay ms après une copie réussie.",
+ "e1gx1ajq": "Copier dans le presse-papiers",
+ "qwe55v0x": "Émet copied avec la valeur copiée, ou error si le navigateur refuse l’écriture dans le presse-papiers.",
+ "s96vpr65": "Texte copié dans le presse-papiers au clic",
+ "c81w98in": "Icône affichée au repos",
+ "hobj6cyf": "Icône affichée juste après une copie réussie",
+ "fxoj2vze": "aria-label au repos ; par défaut, le texte copy de la locale",
+ "xgegcd5d": "aria-label juste après une copie réussie ; par défaut, le texte copied de la locale",
+ "gf24m2a7": "Style visuel (le même que MIconButton)",
+ "9tcguvng": "Forme du bouton",
+ "5r1a4puo": "Désactive le bouton",
+ "1dsoa535": "Millisecondes avant que l’icône ne revienne au repos après la copie",
+ "3rcf5peq": "Émis avec la valeur copiée après une écriture réussie dans le presse-papiers",
+ "lwm693lv": "Émis si le navigateur refuse l’écriture dans le presse-papiers"
+}

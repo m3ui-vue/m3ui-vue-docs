@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "数値、金額、パーセント、サイズ、単位、日付、相対時間、所要時間、リスト、複数形を、アプリの言語の書き方で表示します。コンポーネントごとに <0>Intl</0> のフォーマッターを用意する代わりに、1 か所にまとまります。各フォーマッターは一度だけ作られて再利用され、金額はライブラリの価格コンポーネントと同じ規則に従います（ただの $ ではなく AR$、MX$、US$）。言語が変わると、テンプレートも自動で追従します。<1>createFormatter(lang)</1> は、Vue の外で同じことを行います。",
+ "4pobm3lr": "すべてのフォーマッターを、どの言語でも",
+ "igsi1ku8": "言語を選んでスライダーを動かしてみてください。1 つの値がすべてのフォーマッターを通ります。",
+ "bb21oxad": "コンポーネントの中で",
+ "l9i5hal8": "アプリの言語（useFormat、createM3UI({ locale }) から）または指定した言語（createFormatter、Vue は不要）のフォーマッター。Intl を土台とし、各フォーマッターはキャッシュされる。Intl が知らない言語では英語になる",
+ "ch0kaw2z": "書式に使う言語",
+ "b8mja5z5": "数値。Intl.NumberFormat のオプションをそのまま渡せる",
+ "h9mys1bp": "金額。ドル記号を使う通貨は、display を設定しない限り国を示す（AR$、MX$、US$）。narrowSymbol ではただの $。通貨がなければ小数点以下 2 桁。trimZeros は端数のない金額の小数部を省く。MPrice と同じ規則",
+ "wciurheb": "0.2 → 20 %。小数点以下は digits 桁（0）",
+ "cwpfozce": "1.3M。display が long なら 1.3 million",
+ "po08wf3d": "値が 1 以上になる最大の単位で表示: 5.3 MB",
+ "6zbuyrat": "単位ヘルパーの単位（km、°C、m²…）または Intl の単位名（kilometer-per-hour、liter）。display は short、long、narrow のいずれか",
+ "pb02w22l": "Date、エポックミリ秒、ISO 文字列のいずれかを、プリセット（short、medium（デフォルト）、long、full、time、datetime）または Intl.DateTimeFormat のオプションで表示する。無効な日付は空文字列になる",
+ "oowpu824": "人が自然に使う単位で表示: 3 minutes ago、tomorrow、in 2 weeks。numeric が always なら in 1 day",
+ "j4f270zc": "short（デフォルト）、long、narrow、digital（1:30:00）のいずれか。0 の部分は省かれる",
+ "w0dz1g7e": "a, b and c。type が or なら a, b or c、type が unit なら a, b, c",
+ "1yvsnd0r": "言語の複数形の規則に従い、数に合う形を選ぶ（{ one, few, many, other… }）。# はその言語の書き方で表した数。zero を指定すると、ちょうど 0 のときに使われる"
+}

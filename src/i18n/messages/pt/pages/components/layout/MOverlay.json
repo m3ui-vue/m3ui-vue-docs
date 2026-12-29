@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Sobreposição em tela cheia com scrim e teleport para o body.",
+ "l21xk63w": "Sobreposição em tela cheia com scrim e teleport para o body. Uma peça genérica de baixo nível: o conteúdo fica totalmente por sua conta no slot padrão.",
+ "m1nsfpvx": "Sobreposição",
+ "egb9mhd6": "Visualizador em tela cheia",
+ "9qftcsv7": "Sem scrim, suas classes pintam e organizam a camada de conteúdo (elas são aplicadas nela, sobre o scrim, não no wrapper do teleport), então ela vira um visualizador de fotos ou stories. closeOnEscape e lockScroll fazem o que um modal precisa; o Escape vai para o que abriu por último, então, com a caixa de diálogo aberta, ele a fecha primeiro. transition reproduz sua própria entrada e saída.",
+ "o2l8xeuu": "Controla a visibilidade (v-model)",
+ "zavupfqi": "Exibe o fundo escuro",
+ "8bcpibyb": "Fecha com o Escape. Compartilha a pilha de Escape da biblioteca com MDialog e as páginas inferiores e laterais, então uma caixa de diálogo ou um menu aberto sobre ela recebe o Escape primeiro",
+ "1zx4wowi": "Bloqueia a rolagem da página enquanto está aberta (compartilhado com as outras superfícies modais da biblioteca, então dá para empilhá-las com segurança)",
+ "rpznxlao": "Nome de uma <Transition> (suas classes CSS) para reproduzir em vez do fade padrão. A sobreposição usa teleport, então defina-as globalmente (um <style> sem scoped, ou :global() em um com scoped)",
+ "s4jzyyfg": "Emitido com false quando se clica no scrim (ou se pressiona o Escape com closeOnEscape), para dar suporte a v-model"
+}

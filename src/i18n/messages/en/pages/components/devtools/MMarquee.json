@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "An endless ticker for logo walls, stock prices, status headlines or review cards. The content is repeated just enough to fill the box and the strip moves by exactly one copy per loop, so there's no seam and no jump. It plays as a Web Animation that the compositor runs (no JavaScript per frame), pauses while hovered or focused, fades at the edges, and stops entirely, turning into a plain scrollable strip, when the user asks for reduced motion. Not an M3 spec component.",
+ "r38e33mz": "Logo wall",
+ "vc1x4p5a": "Hover to pause. The speed slider retargets the loop without a jump.",
+ "263e5vuo": "Stock ticker",
+ "v090bab7": "A dense strip running toward the end edge, with a pause button for anyone who wants it still.",
+ "m9bfg0zd": "Review cards, two rows",
+ "qmo5jla0": "Cards with real content; the second row runs the other way, slower. Tab into it: focus pauses the row.",
+ "fh4h1f8u": "Vertical status feed",
+ "bruoelr3": "direction=\"up\" in a box with a height: a status board that keeps rolling.",
+ "wcw87m3d": "Where the content moves: toward the reading direction's start (left in LTR, right in RTL), its end, up or down. Vertical needs a height on the marquee",
+ "kcxzxcjc": "Speed in px per second",
+ "q3hqghlb": "Space between items, and between one copy and the next (px)",
+ "orz9x1j7": "Stop while the mouse is over it",
+ "lhbq9v0r": "Stop while something inside has keyboard focus",
+ "unjgfu1z": "Stopped (v-model:paused, also toggled by the pause button)",
+ "99y96ota": "Fade the content out toward both edges; a CSS length sets how far in (default 48px)",
+ "mrqylfki": "Show a small pause / play button at the end, so anyone can stop the motion (WCAG 2.2.2)",
+ "1ibvvxvp": "Accessible name of the region",
+ "hpzbrb8b": "The items, repeated end to end. Every copy after the first is hidden from assistive tech and inert, so links and buttons are reachable once",
+ "a6mbk3d8": "The pause button was pressed (or pause() / play() called)"
+}

@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "Un maniquí de equipo: ranuras alrededor de una figura. Arrastra los objetos equipados entre las ranuras que los aceptan (sobre uno ya equipado, para intercambiarlos). Dale el mismo <0>dragGroup</0> que a un MInventoryGrid y los objetos viajarán en ambos sentidos: de la bolsa a una ranura para equiparlos (lo que había vuelve al lugar de donde salió el nuevo), y de una ranura a la bolsa para quitarlos. Mientras se lleva algo, las ranuras que lo aceptan brillan y la que está debajo indica si encaja. Usa el patrón de arrastre de la librería (una pulsación larga en pantallas táctiles, así la página sigue desplazándose); Delete o Backspace quita un objeto con el teclado. No es un componente de la especificación de M3.",
+ "xigqei6m": "Equiparse",
+ "n8phz4sw": "La bolsa y el maniquí comparten dragGroup=\"hero\". Equipa la Moonblade sobre la Shortsword y la espada irá a la casilla donde estaba la hoja; los atributos siguen al equipo.",
+ "6019kxe7": "Piezas de un auto",
+ "y4yeusrq": "Sirve cualquier figura: un auto dibujado en el slot silhouette, ranuras sin reglas accept y una rareza dada como color CSS. Pon el foco en una ranura y presiona Delete para quitar una pieza.",
+ "b1qnmz8m": "{ id, label, icon? (de relleno), accept? (tipos de objeto o una función), side?: start | end | bottom }",
+ "xfgaanfy": "Objetos equipados por id de ranura (v-model); son objetos de inventario, y su tipo decide dónde van",
+ "o8eibwfd": "Intercambia objetos con un MInventoryGrid (u otro panel) del mismo dragGroup",
+ "2px2x5nm": "Tamaño de las ranuras en px",
+ "xvmqt5vh": "Sin cambios",
+ "6haeekg4": "Nombre accesible (por defecto, el del locale: \"Equipo\")",
+ "uxxjz97l": "El equipo después de un cambio",
+ "ohxxe28d": "Un objeto llegó a una ranura (previous: lo que había)",
+ "otn60zpk": "Un objeto salió del panel (al inventario, o con Delete / Backspace)",
+ "jd36jwrb": "Se soltó sobre una ranura que no lo acepta",
+ "hi8rk7dm": "Clic en un objeto equipado",
+ "an8gbxsb": "La figura del centro",
+ "3kg1zlop": "Contenido de un objeto equipado",
+ "43q3h2n5": "Tooltip enriquecido de un objeto equipado"
+}

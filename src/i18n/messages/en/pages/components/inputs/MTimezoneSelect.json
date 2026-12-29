@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "A dropdown, or a dialog with search (phones).",
+ "v9ivt27w": "As on MAutocomplete.",
+ "13gda9jb": "Validation, as on MTextField (see MForm).",
+ "px59q9hy": "A time zone picker: every IANA zone the browser knows, labelled with its UTC offset and city (\"UTC−03:00 · Buenos Aires\"), sorted by offset and searchable by city, region or offset (type −03 or Tokyo). The v-model is the IANA name, ready for Intl or your server. Offsets are today's, so they move with daylight saving. Built on <0>MAutocomplete</0>.",
+ "nr391gx4": "Your zone, and what time it is there",
+ "x37t7oep": "detect starts the first one on this browser's zone; the line below formats now in whichever zone is picked. The second is a plain one, with a hint.",
+ "nal3rf92": "The IANA time zone name (v-model): 'America/Argentina/Buenos_Aires'.",
+ "bxfauyku": "Start on the user's own zone when the v-model is empty.",
+ "seiz0r8u": "Only these zones, instead of every one the browser knows.",
+ "yyfrmjkh": "The locale's \"Time zone\" by default.",
+ "jvuhc3p8": "A zone was picked (its IANA name), or cleared."
+}

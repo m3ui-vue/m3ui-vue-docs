@@ -1,0 +1,16 @@
+{
+ "89ogzfuw": "Votre propre contrôle dans un coin d’un <0>MMap</0>, empilé avec ceux de MapLibre. En groupe de contrôles (par défaut), les boutons icônes prennent l’apparence M3 des boutons de zoom ; sans cela, tout est permis. Donnez-lui un #panel et un bouton à l’intérieur déploie le contrôle sur place pour montrer votre propre contenu, sa taille s’ouvrant et se refermant avec un ressort.",
+ "7708875v": "Un groupe de contrôles",
+ "ya8fc1ps": "Des boutons icônes avec chacun son gestionnaire de clic, dans l’apparence des boutons de zoom : aria-pressed marque celui qui est actif, et un title devient l’infobulle de la bibliothèque. Ici, une inclinaison 3D et un retour au nord, avec les v-model de vue de MMap.",
+ "50dpxiqc": "Se déployer en panneau",
+ "by6lapx5": "Un bouton qui se déploie, dans son coin, en un panneau de votre cru : ici, un sélecteur de style de carte. Sa taille s’ouvre et se ferme avec un ressort, et le bouton en dessous suit le mouvement. Il se ferme avec son ✕, avec Échap ou par un appui en dehors ; v-model:expanded le suit.",
+ "7j0yjs1y": "N’importe quoi dans un coin",
+ "66cxnwp8": "Avec :group=\"false\", le contrôle est nu : ici, une carte M3 avec des curseurs pour la rotation et l’inclinaison de la carte, faite de composants de la bibliothèque et reliée avec useMap(). Elle suit la carte dans les deux sens : tournez-la ou inclinez-la avec le bouton droit de la souris, Ctrl + glissement ou deux doigts, et les curseurs bougent aussi.",
+ "c1qby15y": "Le coin, empilé avec les contrôles de MapLibre.",
+ "a11rvld4": "Un groupe de contrôles comme les boutons de zoom : les boutons à l’intérieur prennent la même apparence M3 (aria-pressed pour celui qui est actif, title pour l’infobulle). false pour tout le reste, sans habillage : une carte, une barre de recherche, une légende, un MFab…",
+ "l7yo40sx": "Déployé pour montrer son #panel (v-model:expanded).",
+ "gogj427j": "Anime sa taille avec un ressort quand celle de son contenu change (au déploiement ou pour toute autre raison), pour que les contrôles en dessous suivent le mouvement.",
+ "s9fntj9q": "Le panneau s’est ouvert ou fermé (son toggle, close, Échap ou un appui en dehors) : alimente v-model:expanded.",
+ "4fb0psuh": "Le contenu du contrôle. Avec un #panel, son scope contient expanded et toggle : appelez toggle depuis votre bouton.",
+ "oprnyjuh": "Ce que le contrôle montre en se déployant, sur place, sur sa propre surface (vos boutons à l’intérieur gardent leur apparence). Scope : close."
+}

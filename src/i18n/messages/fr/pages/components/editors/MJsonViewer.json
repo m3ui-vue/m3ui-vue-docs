@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Libellés personnalisés",
+ "0h6um51t": "Tous les champs sont facultatifs — à défaut, ceux de la locale active",
+ "tm9hmpu7": "Une vue arborescente en lecture seule, dépliable à tous les niveaux, pour inspecter des données compatibles JSON.",
+ "md1l5b1w": "Visionneuse JSON",
+ "w1ky9iw4": "Vue arborescente en lecture seule pour inspecter des données JSON, avec développement et réduction.",
+ "shjvonat": "Remplacez le texte d’unité des nœuds réduits avec la prop labels, indépendamment de la locale de l’application.",
+ "vxqwuqst": "variant=\"expressive\" : des boutons en pilule dont le chevron tourne avec un ressort, des pilules de décompte sur les nœuds réduits, des booléens et des null tonals. Ouvrez et fermez quelques nœuds. Cette apparence ne vient pas de la spécification M3 (M3 n’a pas de composant éditeur) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut.",
+ "yl06zpxp": "Données à afficher (toute valeur compatible JSON)",
+ "k5jh2r9g": "Nom du nœud racine",
+ "b3dnbxnp": "Niveaux à développer par défaut",
+ "o8bmppih": "Remplace le texte de résumé des nœuds réduits (voir le type ci-dessous) — les valeurs par défaut viennent de useLocale()",
+ "3psk78wn": "L’apparence : 'standard' est le cadre avec contour ; 'expressive', une tuile tonale avec des boutons en pilule dont le chevron tourne avec un ressort, des pilules de décompte sur les nœuds réduits, des booléens et des null tonals ; 'expressive-contained' place l’arborescence dans une tuile surface à l’intérieur d’un cadre tonal. Elle ne vient pas de la spécification M3 (M3 n’a pas de composant éditeur) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut.",
+ "253g0sov": "Taille d’un nœud tableau réduit : un modèle avec {count} (blocs de pluriel autorisés, voir formatMessage), ou un simple mot affiché après le nombre",
+ "ok8fh5tv": "Taille d’un nœud objet réduit, même format que elements"
+}

@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "Gap between items",
+ "cmqcm4x1": "Default column count",
+ "a6g7r7kb": "Pinterest-style column layout that fills the shortest column first. Re-lays out on container resize via <0>ResizeObserver</0> and when the slotted content changes.",
+ "padl1uoo": "Masonry Layout",
+ "nlux81yd": "Pinterest-style layout that fills columns by shortest-first.",
+ "1h4qfb26": "Responsive Columns",
+ "c6429nqz": "Different column counts per breakpoint.",
+ "z4c1akf8": "Columns at sm breakpoint (640px)",
+ "qepxb8j1": "Columns at md breakpoint (768px)",
+ "lkl62js3": "Columns at lg breakpoint (1024px)"
+}

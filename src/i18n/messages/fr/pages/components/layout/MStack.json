@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Pile flex avec espacement, alignement et séparateurs facultatifs entre les éléments.",
+ "o4c7ww6q": "Autorise les éléments à passer à la ligne",
+ "o5lt030l": "Pile horizontale",
+ "ejznnhy3": "Disposition en ligne, avec réglage de l’espacement et de l’alignement.",
+ "tj02ss6f": "Pile verticale",
+ "thslt528": "Disposition en colonne qui empile les éléments verticalement.",
+ "8tw3919q": "Avec séparateurs",
+ "cnhw72xn": "Des séparateurs automatiques entre les éléments de la pile — la prop gap est ignorée au profit de l’espacement propre au séparateur.",
+ "xhrr227u": "Direction de la pile",
+ "1kbhozvz": "Espacement entre les éléments (ignoré quand divider vaut true)",
+ "uh6y8yg3": "Alignement sur l’axe secondaire",
+ "ficwob8u": "Alignement sur l’axe principal",
+ "qcadmc61": "Affiche des séparateurs entre les éléments au lieu d’un espacement",
+ "51jnnn66": "Utilise inline-flex"
+}

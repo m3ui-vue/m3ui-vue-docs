@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "Un écran de réglage des raccourcis clavier, comme celui d’un éditeur de code : chaque commande avec son raccourci en chips de touches (⌘ ⇧ ⌥ sur un Mac, Ctrl / Shift / Alt ailleurs), le tout groupé et avec recherche. Cliquez sur un raccourci, ou donnez-lui le focus et appuyez sur Entrée, puis tapez la nouvelle combinaison ; Échap annule. Deux commandes sur les mêmes touches sont signalées, et un point marque celles qui diffèrent de leur valeur par défaut, avec un bouton de réinitialisation. Les raccourcis utilisent la syntaxe de MHotkeys : le v-model peut donc les enregistrer directement. Ce n’est pas un composant de la spécification M3.",
+ "f2dk5pgz": "Raccourcis d’un éditeur",
+ "0c4lfvj0": "Cliquez sur un raccourci et tapez de nouvelles touches. Donnez à Replace les touches de Find pour voir un conflit, recherchez « shift », ou enregistrez une séquence comme g puis x (les séquences sont activées).",
+ "fh9ahjy9": "Relié à MHotkeys",
+ "c5i43k1y": "Changez une touche et elle fonctionne aussitôt : le même v-model alimente MHotkeys. Avec conflict=\"replace\", prendre une touche déjà attribuée retire le raccourci de l’autre commande.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? } : les commandes listées. defaultKeys utilise la syntaxe de MHotkeys (mod+k, shift+/, g i) et c’est la valeur que rétablit la réinitialisation",
+ "y03be1hm": "Raccourcis par identifiant de commande (v-model) ; un identifiant absent utilise ses defaultKeys. Émis en entier : les touches de chaque commande, '' sans raccourci",
+ "y8k7s1wi": "Affiche le champ de recherche (trouve les noms, les groupes et les touches : \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Enregistre ⌘ sur Apple / Ctrl ailleurs sous la forme mod, pour qu’un raccourci ait le même sens sur toutes les plateformes",
+ "eydakb52": "Une deuxième combinaison dans la seconde qui suit forme une séquence (g i)",
+ "fq7ihr1q": "À l’enregistrement de touches déjà attribuées à une autre commande : signaler les deux lignes, ou retirer les touches à l’autre commande",
+ "923d6lb9": "Écrit les touches comme sur les plateformes Apple (⌘ ⇧ ⌥) ou comme ailleurs (Ctrl Shift Alt)",
+ "uq37wx48": "Affiche les en-têtes de groupe",
+ "0loh2fo8": "La zone du nom d’une commande",
+ "zo15fjqf": "Le raccourci de chaque commande après une modification",
+ "j4d4stoy": "Un raccourci a changé (enregistré, supprimé ou réinitialisé)",
+ "q5hq6gmt": "Un raccourci enregistré est déjà utilisé par d’autres commandes"
+}

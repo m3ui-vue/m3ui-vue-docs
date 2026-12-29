@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Liczby, kwoty, procenty, rozmiary, jednostki, daty, czas względny, czas trwania, listy i formy liczby mnogiej, zapisane tak, jak robi to język aplikacji. Jedno miejsce zamiast osobnego formatera <0>Intl</0> w każdym komponencie: każdy powstaje raz i jest używany ponownie, kwoty podlegają tej samej zasadzie co komponenty cen w bibliotece (AR$, MX$, US$ zamiast samego $), a szablony same reagują na zmianę języka. <1>createFormatter(lang)</1> robi to samo poza Vue.",
+ "4pobm3lr": "Wszystkie formatery, w dowolnym języku",
+ "igsi1ku8": "Wybierz język i przesuń suwak: jedna wartość przechodzi przez wszystkie formatery.",
+ "bb21oxad": "W komponencie",
+ "l9i5hal8": "Formatery w języku aplikacji (useFormat, z createM3UI({ locale })) albo w języku, który wskażesz (createFormatter, bez Vue). Oparte na Intl, z pamięcią podręczną formaterów; dla języka, którego Intl nie zna, używany jest angielski",
+ "ch0kaw2z": "Język, w którym zapisuje wartości",
+ "b8mja5z5": "Liczba; opcje Intl.NumberFormat są przekazywane dalej",
+ "h9mys1bp": "Kwota: waluty ze znakiem dolara wskazują swój kraj (AR$, MX$, US$), chyba że ustawiono display (narrowSymbol: samo $); bez waluty dwa miejsca po przecinku. trimZeros pomija miejsca po przecinku w pełnych kwotach. Ta sama zasada co w MPrice",
+ "wciurheb": "0.2 → 20 %, z liczbą miejsc po przecinku podaną w digits (0)",
+ "cwpfozce": "1.3M; z display long: 1.3 million",
+ "po08wf3d": "W największej jednostce, przy której wartość jest ≥ 1: 5.3 MB",
+ "6zbuyrat": "Jednostka z funkcji pomocniczych units (km, °C, m²…) albo nazwa jednostki Intl (kilometer-per-hour, liter); display: short, long lub narrow",
+ "pb02w22l": "Date, epoch w ms lub tekst ISO, według presetu (short, medium (domyślnie), long, full, time, datetime) albo opcji Intl.DateTimeFormat. Nieprawidłowa data daje pusty tekst",
+ "oowpu824": "W jednostce, której użyłby człowiek: 3 minutes ago, tomorrow, in 2 weeks. Z numeric always: in 1 day",
+ "j4f270zc": "short (domyślnie), long, narrow lub digital (1:30:00); części równe zeru są pomijane",
+ "w0dz1g7e": "a, b and c; z type or: a, b or c; z type unit: a, b, c",
+ "1yvsnd0r": "Forma dla danej liczby według zasad liczby mnogiej w języku ({ one, few, many, other… }); # to liczba zapisana tak, jak robi to język; zero, jeśli je podano, jest używane dla dokładnie 0"
+}

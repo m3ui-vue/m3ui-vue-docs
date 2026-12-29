@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "Kleine Sterne, die über einem Element funkeln und den Blick auf etwas Neues oder Besonderes lenken: eine neue Funktion, einen Premium-Tarif, eine Belohnung. Sie werden in einer Ebene über dem Element gezeichnet, die Klicks und Screenreader ignorieren, pausieren, solange es nicht zu sehen ist, und erscheinen nicht, wenn das System reduzierte Bewegung verlangt.",
+ "msz2mwbr": "Setze v-sparkle auf ein beliebiges Element.",
+ "py7d4m5c": "Bei Hover",
+ "488em5u4": "'hover' funkelt nur, solange der Zeiger darüber ist oder der Tastaturfokus darin liegt.",
+ "rmkjqdrv": "Farben, Formen und Häufigkeit",
+ "nb1pecaq": "Deine eigenen Farben, Formen aus MShape statt Sternen, mehr davon oder größere.",
+ "l6030m6f": "An und aus",
+ "a1vzlm0a": "Binde false (oder { disabled }), um es zu stoppen; Funken, die schon da sind, laufen zu Ende.",
+ "3xyj8gj0": "Was v-sparkle annimmt",
+ "96w586li": "Funkelt ständig, in primary und tertiary des Themes",
+ "txjy81f9": "Kein Funkeln (dasselbe wie { disabled: true })",
+ "abtdg7wz": "Nur solange der Zeiger darüber ist oder der Fokus darin liegt (dasselbe wie { trigger })",
+ "m2yfgrdc": "In dieser CSS-Farbe (dasselbe wie { color })",
+ "f53ngcpd": "Kein Funkeln, solange true",
+ "arubvhbx": "'always' (Standard) oder nur bei Hover oder Fokus",
+ "d8gxlvi0": "Beliebige CSS-Farben oder Tokens, pro Funke wird eine gewählt. Standard: var(--color-primary) und var(--color-tertiary), ein MScheme drumherum färbt sie also um",
+ "t6knk7u1": "Größe der Funken in px, jeder etwas größer oder kleiner (14)",
+ "0e2077x2": "Funken pro Sekunde (3)",
+ "gmha1i9d": "Formen aus MShape statt des vierzackigen Sterns (Heart, Sunny, Flower…)"
+}

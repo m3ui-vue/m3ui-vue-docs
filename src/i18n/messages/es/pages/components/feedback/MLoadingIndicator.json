@@ -1,0 +1,16 @@
+{
+ "285w5id2": "El indicador de carga de M3 Expressive: se transforma continuamente entre formas redondeadas (destello suave, galleta, pentágono, píldora, sol, óvalo) con un resorte subamortiguado mientras gira despacio. Viene en una variante simple y otra contenida (con un círculo detrás). Las formas son los polígonos reales de MaterialShapes, tal como los dibuja Compose.",
+ "aaja9z38": "Indicadores de carga",
+ "w0upuqqb": "Una forma simple, por color, y la variante contenida (con un círculo detrás).",
+ "bzc4rf14": "La prop size controla el tamaño total (si está contenida, la forma activa se reduce en proporción dentro del contenedor).",
+ "vx0jsrjm": "Con progress (de 0 a 1) el indicador muestra cuánto avanzó una tarea, como el LoadingIndicator determinado de Compose: un círculo que crece hasta volverse el destello suave mientras da media vuelta en sentido antihorario. Simple o contenido.",
+ "q1e8wl1l": "Formas propias",
+ "m9rd7cy3": "shapes acepta cualquier secuencia de nombres de MaterialShapes, como LoadingIndicator(polygons) de Compose: el indeterminado las recorre en bucle (la última se transforma en la primera), el determinado va de la primera a la última a medida que crece progress.",
+ "cnspph1a": "Tamaño total en px. La forma activa va adentro con un margen (proporción 38/48), salvo si está contenida, donde se escala al 55% de size.",
+ "h5eu88tt": "Envuelve la forma en un contenedor circular relleno y le da el color del rol OnXContainer en lugar del rol X",
+ "y2txxgjj": "Color de la forma activa (y del contenedor, si está contenida)",
+ "8dyw1rks": "aria-label del rol status del indicador; si se omite, usa el texto del locale ('Cargando')",
+ "heykyy33": "Lo hace determinado (LoadingIndicator(progress) de Compose): de 0 a 1, limitado a ese rango. Un círculo se transforma en el destello suave y gira en sentido antihorario hasta 180° a medida que crece; los cambios se suavizan con ProgressIndicatorDefaults.ProgressAnimationSpec. Para la tecnología de asistencia es un progressbar. Omítela para el bucle indeterminado",
+ "gmz6j7o4": "Si un cambio de progreso se suaviza o se dibuja al instante (para un valor que ya sigue algo en vivo, como un dedo)",
+ "k8udyvzz": "Tu propia secuencia de formas de M3 (los nombres de MaterialShapes que acepta MShape, al menos dos) en lugar de las siete predeterminadas, como LoadingIndicator(polygons) de Compose: en bucle o, con progress, de la primera a la última a lo largo del rango. Igual que las predeterminadas, se dibujan a partir de los polígonos reales"
+}

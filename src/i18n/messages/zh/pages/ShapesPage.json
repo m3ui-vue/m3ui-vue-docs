@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "高度",
+ "4ridqera": "Material 3 的圆角半径阶梯，以 Tailwind 工具类和 CSS 变量的形式提供。组件自身的圆角就使用它；在你的标记中使用相同的级别，自定义表面就能与组件保持一致。",
+ "dimv5agl": "圆角阶梯",
+ "3x2pq07u": "十个级别，从直角到圆形",
+ "u3ow7787": "每个级别都是一个 <0>rounded-*</0> 类（还有 <1>rounded-t-*</1>、<2>rounded-s-*</2> 以及其他边和角）。标有 <3>Expressive</3> 的三个来自 Material 3 Expressive，它的容器圆角更大。最大的是 <4>xxl</4>，不是 <5>2xl</5>：<6>rounded-2xl</6> 和 <7>rounded-3xl</7> 仍是 Tailwind 自己的 16px 和 24px。",
+ "fsri9reg": "定义在库的 <0>theme.css</0> 中。在你自己的 <1>@theme</1> 块里（放在导入之后）覆盖其中任意一个，所有使用它的组件和工具类都会随之改变。",
+ "2hjvp356": "给悬浮元素的阴影",
+ "mcr7qnrb": "M3 主要用颜色来表达高度：更高的表面使用更高的 <0>surface-container</0> 色调，而不是更大的阴影。阴影留给悬浮在其他内容之上的元素（FAB、菜单、被拖动的项目）。五个级别对应 <1>shadow-elevation-1</1> 到 <2>shadow-elevation-5</2> 这些类，以及 <3>--shadow-elevation-*</3> 变量，浅色和深色下相同。",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "富有表现力的形状",
+ "5oxynh67": "35 种 MaterialShapes",
+ "m3dsry52": "M3 Expressive 的其他形状（饼干、四叶草、花朵、太阳等）以及它们之间的变形，参见 <0>MShape</0>。在下方选一个，看展示区用 MShape 的弹簧变成它的样子。",
+ "sdvwbw9s": "平面：大多数表面、填充卡片",
+ "a6tj714y": "凸起卡片和按钮、动作条",
+ "ofl3wayp": "菜单、滚动后的应用栏",
+ "z0ifb9vr": "FAB、对话框、搜索",
+ "izr7gc9h": "悬停的 FAB、被提起拖动的项目",
+ "pd1cheom": "最高级别：很少需要"
+}

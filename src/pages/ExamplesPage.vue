@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 // Examples: a poster hero (the h1 + intro <p> pair stays first and plain: scripts/routes.mjs reads it for the meta
 // description) with a fan of three app previews, the numbers strip, one featured app, then the whole gallery as a
 // bento filtered by kind. Same rhythm and pieces as the home (HomeSectionHead, useInView, 32-48px tone blocks).
@@ -170,7 +171,7 @@ const kindShape: Record<Kind, ShapeName> = { everyday: 'Cookie9Sided', work: 'Cl
             {{ kindFor(featured).label }}
           </span>
           <h3 class="text-display-small font-medium tracking-[-0.03em] [overflow-wrap:anywhere]">{{ featured.title }}</h3>
-          <p class="text-body-large text-on-tertiary-container/85">{{ featured.description }}</p>
+          <p class="text-body-large text-on-tertiary-container/85">{{ tr(featured.description) }}</p>
           <div class="flex flex-wrap gap-1.5">
             <MChip v-for="u in featured.uses" :key="u">{{ u }}</MChip>
           </div>
@@ -223,7 +224,7 @@ const kindShape: Record<Kind, ShapeName> = { everyday: 'Cookie9Sided', work: 'Cl
                   <span class="truncate">{{ kindFor(e).label }}</span>
                 </span>
                 <h3 class="font-medium tracking-[-0.02em] text-on-surface [overflow-wrap:anywhere]" :class="wide[i] ? 'text-headline-large' : 'text-headline-small'">{{ e.title }}</h3>
-                <p class="text-body-medium text-on-surface-variant" :class="wide[i] && '@xl:text-body-large'">{{ e.description }}</p>
+                <p class="text-body-medium text-on-surface-variant" :class="wide[i] && '@xl:text-body-large'">{{ tr(e.description) }}</p>
                 <div class="flex flex-wrap gap-1.5">
                   <MChip v-for="u in usesOf(e, wide[i]!)" :key="u">{{ u }}</MChip>
                   <MChip

@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "Bar height in px",
+ "fvwhcgob": "Bar color",
+ "4jtzx3mh": "A thin bar pinned to the top or bottom edge of the viewport, for page/route-level loading state — auto-wired to vue-router by default, or driven entirely by hand via usePageProgress().",
+ "ga8vz55q": "Auto-wired to this site's router",
+ "w537ab99": "Mounted once in App.vue with the default auto prop. Navigate anywhere in these docs — including with the button below — and the bar animates on its own via vue-router's beforeEach/afterEach hooks. No wiring needed beyond dropping the component in your root layout. Toggle position below to move the real bar between the top and bottom edges of the page.",
+ "46jtmtk0": "Manual control via usePageProgress()",
+ "aii7nkgt": "Same shared state MPageProgress reads internally — call start() when work begins, done() when it finishes, or set(pct) if you know real progress (e.g. an upload). Useful without vue-router, or alongside it for non-navigation loading (a fetch, a background job).",
+ "1i77jddu": "Which edge of the viewport the bar is pinned to",
+ "kd4k9g95": "Auto-wire to vue-router's beforeEach/afterEach/onError when a router is detected on the app instance. Set to false to drive it entirely through usePageProgress().",
+ "swyqzop1": "Returned object — module-level shared state, so MPageProgress and every call site stay in sync",
+ "812wwl3n": "Current percentage (0–100), read-only in practice",
+ "rh3ltlur": "Whether the bar is currently visible/animating",
+ "3fwz7nzg": "Starts (or restarts) the bar at 5% and trickles it toward 90% while real work finishes",
+ "us7ni2ix": "Sets an explicit percentage, for callers that know real progress (e.g. an upload)",
+ "drugs9qj": "Completes the bar to 100% and fades it out"
+}

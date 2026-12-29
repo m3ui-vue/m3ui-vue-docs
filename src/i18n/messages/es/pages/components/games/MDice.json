@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Dados de seis caras en 3D que se lanzan, rebotan dos veces y se asientan sobre sus caras, con las caras opuestas sumando 7 como en los de verdad. <0>roll([3, 5])</0> los hace caer en esos valores; <1>roll()</1> los sortea con <2>crypto.getRandomValues</2>. Las caras son un <3>v-model</3>, y los lectores de pantalla anuncian los valores y su total.",
+ "m1fcfpu4": "Un par",
+ "jnkqxsi6": "Toca los dados.",
+ "wbjwk18s": "Cinco dados, un color de rol, lanzados desde el código",
+ "r55r0cy2": "roll() sin valores, o roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0>: lanza y se resuelve con los valores; si hay un lanzamiento en curso, devuelve ese",
+ "abkgzuzy": "Las caras que se ven (v-model); su longitud es la cantidad de dados",
+ "b1filkpp": "Cuántos dados hay si no se usa v-model",
+ "y8p2o0e2": "Lado de un dado en px",
+ "hel84v8e": "Color del cuerpo: un rol de M3 o cualquier color CSS (marfil por defecto, con el punto del uno en rojo como en los dados de verdad)",
+ "z1zkxhpv": "Color de los puntos; sin definir, el color on- del cuerpo",
+ "rec0rxp0": "Milisegundos que dura un lanzamiento",
+ "umq3whyu": "Tocar los dados los lanza (en ese caso son un botón)",
+ "xaj4q8o5": "No se pueden lanzar",
+ "yfgjcy0w": "Los dados cayeron",
+ "ewua59ez": "Empieza un lanzamiento, con los valores en que van a caer",
+ "ajy4rj4z": "Cayeron todos los dados"
+}

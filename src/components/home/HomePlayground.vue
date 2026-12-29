@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 // The home's 2.0 playground: an asymmetric bento of live M3 Expressive pieces, each tile linking to its docs page.
 // Every demo is the real component with its real props; nothing here animates on its own except MLoadingIndicator,
 // which only runs while its tile is on screen.
@@ -53,11 +54,11 @@ watch([playing, liked, saved, following], (now, before) => {
 watch(wifi, (on) => emitDemo(on ? 'switch-on' : 'switch-off'))
 
 // ── Split button ──
-const lastAction = ref('Nothing saved yet')
+const lastAction = ref(tr('Nothing saved yet'))
 const shareOpen = ref(false)
 const splitItems: SplitButtonItem[] = [
-  { label: 'Save as draft', icon: 'draft', onClick: () => runAction('Saved as a draft') },
-  { label: 'Save a copy', icon: 'file_copy', onClick: () => runAction('Saved a copy') },
+  { label: 'Save as draft', icon: 'draft', onClick: () => runAction(tr('Saved as a draft')) },
+  { label: 'Save a copy', icon: 'file_copy', onClick: () => runAction(tr('Saved a copy')) },
   { label: 'Share…', icon: 'share', onClick: () => { shareOpen.value = true; emitDemo('dialog-open', 'share') } },
 ]
 function runAction(text: string) {
@@ -137,6 +138,9 @@ const railLabel = computed(() => railItems.find((i) => i.value === railValue.val
 
 // ── Expressive menu ──
 const sort = ref('date')
+// The menu's options in the page's language, lowercase as they read mid-sentence
+const optionLabels: Record<string, string> = { date: tr('Date'), name: tr('Name'), size: tr('Size'), photos: tr('Photos'), videos: tr('Videos'), screenshots: tr('Screenshots') }
+const optionLabel = (v: string) => (optionLabels[v] ?? v).toLowerCase()
 const show = ref<string[]>(['photos', 'videos'])
 watch([sort, show], ([s, sh]) => emitDemo('menu-select', { sort: s, show: sh }), { deep: true })
 
@@ -210,7 +214,7 @@ const compactWindow = computed(() => widthClass.value === 'compact')
     <!-- Split button -->
     <HomeTile v-reveal name="MSplitButton" :to="`${base}/buttons/msplitbutton`" title="One action, more behind it." tone="surface" class="@3xl:col-span-2">
       <div class="flex flex-col items-start gap-4">
-        <MSplitButton label="Save" icon="save" variant="filled" size="md" :items="splitItems" @click="runAction('Saved')" />
+        <MSplitButton label="Save" icon="save" variant="filled" size="md" :items="splitItems" @click="runAction(tr('Saved'))" />
         <p class="flex items-center gap-2 text-body-medium text-on-surface-variant" aria-live="polite">
           <MIcon name="history" :size="18" /> {{ lastAction }}
         </p>
@@ -315,8 +319,8 @@ const compactWindow = computed(() => widthClass.value === 'compact')
         </div>
         <MDivider />
         <p class="text-body-medium text-on-surface-variant">
-          Sorted by <strong class="text-on-surface">{{ sort }}</strong>, showing
-          <strong class="text-on-surface">{{ show.length ? show.join(', ') : 'nothing' }}</strong>.
+          Sorted by <strong class="text-on-surface">{{ optionLabel(sort) }}</strong>, showing
+          <strong class="text-on-surface">{{ show.length ? show.map(optionLabel).join(', ') : tr('nothing') }}</strong>.
         </p>
       </div>
     </HomeTile>

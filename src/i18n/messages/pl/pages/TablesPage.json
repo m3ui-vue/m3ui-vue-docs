@@ -1,0 +1,9 @@
+{
+ "g19ld7tw": "Komponenty do wyświetlania danych tabelarycznych, z sortowaniem, wyszukiwaniem i stronicowaniem.",
+ "wtlqfd5f": "Prosta tabela – sortowane kolumny, wyszukiwanie, stronicowanie, opcjonalne zaznaczanie.",
+ "wqlq6x2n": "Rozbudowana tabela: zmiana szerokości, przypinanie i ukrywanie kolumn, grupowanie, gęstość, rozwijane wiersze, eksport do CSV.",
+ "1mvovfag": "Tabela hierarchiczna z rozwijanymi wierszami dla danych zagnieżdżonych, takich jak systemy plików.",
+ "liougnld": "Zwirtualizowane renderowanie do płynnego przewijania tysięcy wierszy.",
+ "7whzl2de": "Edytowalne komórki jak w małym Excelu: formuły, uchwyt wypełniania, kopiowanie i wklejanie do i z Excela, zablokowane wiersze.",
+ "lqwf7577": "Wizualne filtry (pole · operator · wartość, wszystkie / dowolny, grupy) oraz filterRows(), które stosuje je do dowolnej tabeli."
+}

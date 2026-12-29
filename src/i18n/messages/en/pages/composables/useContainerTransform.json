@@ -1,0 +1,15 @@
+{
+ "s0ldq41z": "The controller behind MContainerTransform, for when the elements that open the expanded view live apart from it: a grid or list of cards in one component, a single detail view in another. Each element opens it with its own click and item; the expanded view grows from that element and shrinks back into it.",
+ "efgbmgs1": "Many Elements, One Detail",
+ "xepdnddg": "open($event, item) grows the clicked element; the controller can live in a store or be passed down.",
+ "6n6209hv": "Contacts to a Card",
+ "mkqf5ff1": "A round avatar grows into a centered contact card (mode=\"dialog\"): the corners go from a circle to the panel's, and the page stays around it.",
+ "nhiq1zmk": "A Month of Plans",
+ "lpkqoc5l": "Every day of a calendar opens the same agenda panel with its own plans: the tiny cell grows into the day.",
+ "1zq5jnqw": "A controller for MContainerTransform, for elements that live apart from the expanded view. Pass it as :controller",
+ "7wujtnqo": "Opens from origin: a click (its element), an element or a component, which grows into the expanded view; item is handed to the expanded slot",
+ "6dkgfmz1": "Shrinks the expanded view back into the element it opened from",
+ "a45xnm56": "Whether the expanded view is open (or opening)",
+ "f94a17ws": "What open() was given",
+ "2tgrbt69": "The element it grows from and shrinks back into"
+}

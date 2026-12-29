@@ -1,0 +1,8 @@
+{
+ "95dindg8": "Player für Video und Audio, portiert aus der Material-3-Oberfläche von Media3 für Compose, mit den Mediensteuerungen des Sperrbildschirms und useMediaPlayer für einen eigenen Player. Alles aus dem Einstiegspunkt /media, ohne Abhängigkeiten (hls.js nur, wenn du HLS streamst, wo der Browser es nicht kann).",
+ "2gb0zfd5": "Der Material-3-Videoplayer von Media3: Untertitel, Kapitel, Gesten, Tasten, Vollbild, Bild im Bild und HLS.",
+ "b39kvjzn": "Ein Audioplayer: der Mini-Controller von Media3 oder eine volle Leiste mit Zufallswiedergabe, Wiederholen, Tempo und Lautstärke.",
+ "3je9ehxb": "Nimmt Sprachnotizen mit Live-Wellenform auf; Ausgabe als Blob mit Dauer und Pegelspitzen.",
+ "f2a6ljxc": "Macht ein Foto mit der Kamera des Geräts: Vorschau, Auslöser, vorne / hinten, neu aufnehmen; Ausgabe als Blob.",
+ "4wj3i3v0": "Liest QR-Codes und Barcodes mit der Kamera durch einen M3-Sucher (BarcodeDetector oder dein eigener Leser)."
+}

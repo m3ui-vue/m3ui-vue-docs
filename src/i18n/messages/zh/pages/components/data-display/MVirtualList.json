@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "距末尾还有多少行时触发 end-reached",
+ "aupimdof": "最后几行进入可视区域时触发（items 的每个长度只触发一次）：可在此加载更多",
+ "nmuyraci": "只渲染屏幕上各行的 <0>MList</0>，一万项滚动起来和十项一样流畅。各行高度可以不同（渲染后各测量一次），支持 MList 的选中状态和选择模式，<1>end-reached</1> 会告诉你何时加载更多。请设置高度：它会自行滚动。",
+ "pk5rstxz": "10,000 行",
+ "cfgxs7v3": "每五行就有一行显示三行文字。长按一行开始选择（multi-select），并可用 scrollToIndex 跳转。",
+ "5kzggbda": "无限信息流",
+ "5ikezu7o": "end-reached 每次再加载 30 项（最多 300 项），加载指示器放在 #footer 中。",
+ "opfa8n0i": "全部项；只渲染屏幕上的项（外加 overscan）",
+ "95jy6tye": "每一项的键",
+ "qxyktkv7": "行测量之前的预估高度（各行可以不同：渲染后各测量一次）",
+ "xmqzyzxf": "与 MList 相同",
+ "snevjwcc": "与 MList 相同（v-model:selected）",
+ "6hjezk53": "与 MList 相同（v-model:checked、v-model:selection-mode）",
+ "z7gcszrc": "一行：一个 MListItem（单个元素）",
+ "oae2g6gr": "位于各行之后，例如加载指示器",
+ "0m5ecd8e": "将某一行滚动到可视区域"
+}

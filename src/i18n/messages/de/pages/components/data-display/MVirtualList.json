@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "Wie viele Zeilen vor dem Ende end-reached ausgelöst wird",
+ "aupimdof": "Die letzten Zeilen kamen in Sicht (einmal pro Länge von items): Lade weitere",
+ "nmuyraci": "Eine <0>MList</0>, die nur die sichtbaren Zeilen rendert, sodass zehntausend Einträge scrollen wie zehn. Zeilen können verschieden hoch sein (jede wird gemessen, sobald sie gerendert ist), sie übernimmt Auswahl und Auswahlmodus von MList, und <1>end-reached</1> sagt dir, wann du nachladen solltest. Gib ihr eine Höhe: Sie scrollt selbst.",
+ "pk5rstxz": "10.000 Zeilen",
+ "cfgxs7v3": "Jeder fünfte Eintrag ist dreizeilig. Drücke lange auf einen Eintrag, um die Auswahl zu starten (Mehrfachauswahl), und spring mit scrollToIndex.",
+ "5kzggbda": "Endloser Feed",
+ "5ikezu7o": "end-reached lädt jedes Mal 30 weitere (bis 300), mit einem Ladeindikator in #footer.",
+ "opfa8n0i": "Alle Einträge; gerendert werden nur die sichtbaren (plus overscan)",
+ "95jy6tye": "Der Schlüssel jedes Eintrags",
+ "qxyktkv7": "Geschätzte Zeilenhöhe, bevor eine Zeile gemessen ist (Zeilen dürfen abweichen: Jede wird gemessen, sobald sie gerendert ist)",
+ "xmqzyzxf": "Wie bei MList",
+ "snevjwcc": "Wie bei MList (v-model:selected)",
+ "6hjezk53": "Wie bei MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "Eine Zeile: ein MListItem (ein einzelnes Element)",
+ "oae2g6gr": "Nach den Zeilen, z. B. ein Ladeindikator",
+ "0m5ecd8e": "Scrollt eine Zeile in Sicht"
+}

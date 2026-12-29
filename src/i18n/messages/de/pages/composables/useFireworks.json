@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Raketen, die vom unteren Bildschirmrand aufsteigen und zerplatzen: ganz klassisch mit Funken, die von der Mitte in alle Richtungen fliegen, Schweife ziehen und beim Verglühen fallen, oder angeordnet entlang der expressiven Formen von Material 3: Ringe, Herzen, Blumen, Sterne. In den Farben deines Themes, für die großen Momente: ein Meilenstein, ein Launch, ein neues Jahr. Es teilt sich mit useConfetti den Canvas über der Seite, den Klicks und Screenreader ignorieren und der verschwindet, wenn der letzte Funke verglüht ist. Verlangt das System reduzierte Bewegung, tut es nichts.",
+ "tfegieqv": "Eine Handvoll Raketen, eine nach der anderen gestartet: meist klassische Explosionen, ab und zu eine Form.",
+ "ix2k70qy": "Wie viele",
+ "t74exyrg": "count legt fest, wie viele Raketen aufsteigen, eine nach der anderen.",
+ "emqmq2sy": "Formen und Farben",
+ "caegfzkn": "Wähle, wie die Explosionen aussehen, klassisch oder als Form, und ihre Farben.",
+ "3wceu2f6": "Eine Show, die andauert",
+ "fy27dyy9": "Mit duration werden so lange weiter Raketen gestartet; count sind dann Raketen pro Sekunde. Infinity läuft, bis du die Funktion aufrufst, die launch() zurückgibt.",
+ "44pfty7j": "Am besten wirken sie vor einer dunklen Oberfläche: Im Hellmodus gehen die blassen Farben der Container in der Seite unter. Übergib eigene Farben (oder verwende sie im Dunkelmodus), wenn die Show kräftiger sein soll.",
+ "5fmoetcn": "Gibt launch() zurück. launchFireworks(options?) ist dasselbe als einfache Funktion, außerhalb von Komponenten",
+ "9k9r9bkx": "Startet Raketen vom unteren Bildschirmrand, die weit oben zerplatzen. Gibt eine Funktion zurück, die eine Show mit duration vorzeitig beendet; was schon in der Luft ist, läuft zu Ende",
+ "2dhqkn8v": "Anzahl der Raketen (6, über etwa anderthalb Sekunden gestartet); mit duration Raketen pro Sekunde",
+ "f6kyr3zm": "Aussehen der Explosionen, pro Explosion wird eines gewählt: 'classic' (Funken, die von der Mitte wegfliegen, Schweife ziehen und beim Verglühen fallen) oder eine Form aus MShape, entlang der die Funken angeordnet sind: Circle (ein Ring mit einem kleineren darin), Heart, Flower, Sunny, Clover4Leaf… Standard: meist klassisch, ab und zu eine Form",
+ "l5iaaqt4": "Beliebige CSS-Farben, eine pro Explosion (manchmal zwei). Standard: primary, secondary, tertiary und ihre Container",
+ "mb6diur6": "Radius der Explosion in px. Standard: ein Sechstel der kürzeren Bildschirmseite, zwischen 70 und 180",
+ "w8jwts7z": "So lange weiter Raketen starten, in ms; count sind dann Raketen pro Sekunde. Infinity läuft, bis das zurückgegebene stop() aufgerufen wird"
+}

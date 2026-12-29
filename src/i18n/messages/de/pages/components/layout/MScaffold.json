@@ -1,0 +1,20 @@
+{
+ "112t01fp": "Eine Snackbar wurde geschlossen, und wie",
+ "mutgpug4": "Ein Text-Button; ein Druck darauf liefert 'action' zurück",
+ "fnn8maxa": "Ein Schließen-Button (✕)",
+ "y5nzuw6g": "4s, 10s, bis zum Schließen oder ms. Standardmäßig short, mit einer Aktion indefinite (wie in Compose). Die Zeit läuft nicht, solange der Zeiger über der Snackbar oder der Fokus darin ist",
+ "pbjblq6a": "Das App-Gerüst von Material 3, eine Portierung von <0>Scaffold</0> aus Compose: eine obere App-Leiste, der Inhalt, der zwischen den Leisten scrollt, eine untere Leiste, ein Floating Action Button 16dp darüber und ein Snackbar-Host, der Snackbars nacheinander über dem FAB zeigt, so wie Compose sie platziert (oder mit <1>snackbar-placement=\"above-bar\"</1> direkt über der unteren Leiste, wobei der FAB nach oben ausweicht, wie in Gmail), und dir sagt, ob ihre Aktion gedrückt wurde. Ohne untere Leiste halten FAB und Snackbar Abstand zur Gestenleiste des Smartphones. Das scrollende Element geht an den Slot der oberen Leiste, sodass eine <2>MTopAppBar</2> sich beim Scrollen ausblenden oder die Farbe wechseln kann. Eine eigene Größe hat die Komponente nicht: Gib ihr eine (<3>h-dvh</3> für eine ganze App). <4>MAppLayout</4> ist das andere App-Gerüst, mit einem Navigation Drawer; dieses hier folgt der Platzierung und den Snackbars von Compose.",
+ "o9fckmoz": "Scroll die Liste: Die obere Leiste verschwindet und kommt zurück (enter-always). Drück den Archivieren-Button einer Zeile: Die Snackbar erscheint über dem FAB, der an seinem Platz bleibt (Above bar: direkt über der unteren Leiste, und der FAB weicht nach oben aus); Undo holt die Zeile zurück. Probier die Positionen des FAB aus.",
+ "v37iv49r": "Wo der FAB sitzt: am Anfang, in der Mitte oder am Ende, 16dp über der unteren Leiste, oder mit end-overlay über ihr liegend (16dp vom unteren Rand)",
+ "yjnts3lh": "Wo Snackbars erscheinen. above-fab (Scaffold in Compose): über dem FAB, oder ohne FAB über der unteren Leiste, ohne die Leiste je zu verdecken; der FAB bleibt an seinem Platz. above-bar (Gmail): direkt über der unteren Leiste, und der FAB weicht nach oben aus",
+ "sgw2cn47": "Hält Inhalt, FAB und Snackbar von den Safe Areas des Geräts fern (Notch, Gestenleiste, abgerundete Ecken), wie contentWindowInsets in Compose: Der Inhalt bekommt an beiden Seiten Innenabstand, oben / unten nur dort, wo keine obere / untere Leiste den Abstand selbst übernimmt",
+ "jf1o7feg": "Eine Snackbar-Warteschlange aus useSnackbarHost() (Scaffold(snackbarHost = { SnackbarHost(hostState) }) in Compose): Jeder Code kann ihr showSnackbar() aufrufen, und das Scaffold zeigt die Snackbars an ihrem Platz. Ohne sie hat das Scaffold eine eigene Warteschlange, erreichbar über showSnackbar() an einer Template-Ref. Für Snackbars ohne Scaffold siehe MSnackbarHost",
+ "3n3w4uar": "Die obere App-Leiste. Übergib scrollTarget an scroll-target von MTopAppBar, damit ihr scroll-behavior dem Inhalt folgt",
+ "jow0xjuq": "Der Inhalt. Er scrollt eigenständig zwischen den Leisten",
+ "54kl4lbe": "Eine Navigationsleiste, untere App-Leiste oder Toolbar",
+ "wnh0ytg3": "Der Floating Action Button",
+ "qjyz1e7u": "Zeichnet die Snackbar selbst (SnackbarHost(snackbar = ...) in Compose). data ist { message, actionLabel, withDismissAction, duration, actionOnNewLine } der angezeigten Snackbar; ruf performAction() oder dismiss() auf, um sie zu schließen. Weiterhin erscheint immer nur eine, animiert und an derselben Stelle",
+ "3i07s11u": "Zeigt eine Snackbar (nach allen bereits sichtbaren) über dem FAB, oder mit snackbar-placement=\"above-bar\" über der unteren Leiste, und liefert zurück, wie sie geschlossen wurde",
+ "cevj76jx": "Schließt die Snackbar auf dem Bildschirm",
+ "4ve5qn1n": "Setzt die Aktion (und den Schließen-Button) in eine eigene Zeile unter der Nachricht, für eine lange Nachricht oder Aktionsbeschriftung"
+}

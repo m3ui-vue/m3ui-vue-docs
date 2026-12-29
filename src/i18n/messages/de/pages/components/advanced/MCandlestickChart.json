@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "Ein Kerzendiagramm (OHLC) für Aktien, Krypto, Rohstoffe oder einen Wechselkurs, in reinem SVG ohne Diagrammbibliothek: Kerzen, Volumen, gleitende Durchschnitte, der letzte Kurs und ein Fadenkreuz mit den Werten der Kerze. Zieh oder wisch, um in der Zeit zurückzugehen, zoome mit Strg + Mausrad oder zwei Fingern; ist das Diagramm fokussiert, bewegen die Pfeiltasten das Fadenkreuz, und <0>+</0>/<1>-</1> zoomen. Es gehört nicht zum Einstiegspunkt <2>/chart</2>, braucht also kein chart.js.",
+ "kar4johs": "Tägliche Aktienkurse",
+ "p0v5zyiu": "Ein Jahr Tageskerzen mit gleitenden Durchschnitten über 20 und 50 Tage. reset() bringt die Ansicht zurück zu den neuesten Kerzen.",
+ "kuqbbzrc": "Live-Feed",
+ "y7wlr1pg": "Minutenkerzen, zweimal pro Sekunde aktualisiert: Das Ersetzen der letzten Kerze bewegt sie, das Anhängen einer neuen beginnt die nächste Minute. Solange die neueste im Bild ist, bleibt die Ansicht an ihr haften.",
+ "tqknll1e": "Erforderlich. { time, open, high, low, close, volume? }, die älteste zuerst",
+ "q95mf4ts": "Höhe in px (die Breite folgt dem Container)",
+ "zwx0tbfs": "Volumenbalken unter den Kerzen, wenn die Daten ein Volumen haben",
+ "n4p9kwao": "Zeiträume der einfachen gleitenden Durchschnitte, z. B. [20, 50]",
+ "tqy8ntzt": "Anfangs sichtbare Kerzen (die neuesten)",
+ "cd6kergd": "Farbe steigender Kerzen",
+ "8lu5oyiz": "Farbe fallender Kerzen",
+ "jxalj6du": "Nachkommastellen der Kurse",
+ "jsqri187": "ISO-4217-Code, um Kurse als Geldbeträge zu formatieren",
+ "ooonv92n": "Gestrichelte Linie und Beschriftung beim letzten Schlusskurs",
+ "x5zfr4ew": "Ersetzt die O/H/L/C-Legende",
+ "dcjvlax8": "Die Kerze unter dem Fadenkreuz"
+}

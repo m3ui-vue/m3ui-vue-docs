@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "Un compte à rebours jusqu’à une date, pour des lancements, des promotions, des réservations et des événements : jours, heures, minutes et secondes dont les chiffres défilent, dans des boîtes ou en une ligne de texte. Les noms des unités viennent d’<0>Intl</0> dans la langue de votre application : il n’y a donc rien à traduire. Il avance au changement de seconde avec un seul minuteur, émet <1>finished</1> une fois arrivé à zéro, et les lecteurs d’écran reçoivent tout le temps restant dans un libellé <2>role=\"timer\"</2>.",
+ "3s320pv6": "Lancement",
+ "kx8k80o9": "Par défaut : une boîte par unité, avec son nom en dessous.",
+ "he6ckzzn": "En ligne",
+ "p2630em9": "Une ligne de texte qui s’insère dans une phrase ou une bannière, à toute taille.",
+ "3tgbmf3e": "Unités",
+ "188brcm9": "Une réservation retenue, en heures et minutes seulement : les jours passent dans les heures, et les secondes sont arrondies à la minute supérieure.",
+ "e8a6bv47": "Fin et slots personnalisés",
+ "dq0j448o": "#finished le remplace une fois arrivé à zéro, et l’événement finished est émis une fois. Le slot par défaut dessine le vôtre : il reçoit days, hours, minutes, seconds, total et finished.",
+ "nsmsfhyb": "<0>finished</0> : une fois arrivé à zéro (pas au montage si <1>to</1> est déjà passé)",
+ "0cdgfvax": "<0>tick</0> : chaque seconde, avec les parties",
+ "gdy1qqah": "<0>#default</0> : remplace le rendu ; reçoit <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0> : affiché à la place du compte à rebours une fois arrivé à zéro",
+ "zuzoampz": "Le moment visé par le compte à rebours : une Date, un timestamp en ms ou une chaîne de date",
+ "6w2389wf": "Unités affichées. Une unité omise passe dans l’unité supérieure affichée (sans jours → 52 heures), et la plus petite affichée est arrondie au-dessus (30s restantes donnent 1 min sans les secondes)",
+ "86mtybml": "boxes : chaque unité dans son conteneur, avec son nom en dessous ; inline : une ligne de texte (3d 7h 42m 10s)",
+ "gvxaao4b": "Taille des chiffres : title-large, display-small ou display-medium",
+ "1tum2i3c": "Noms des unités, issus d’Intl dans la langue de l’application et accordés au pluriel (1 día, 3 días). En ligne sans libellés, séparées par des deux-points",
+ "osyn2bfp": "Masque les premières unités tant qu’elles sont à zéro (pas de « 0 jour » quelques heures avant) ; la plus petite reste toujours",
+ "mxwln13s": "Fait défiler les chiffres (MAnimatedNumber) ; avec false, ou les animations réduites du système, ils changent d’un coup",
+ "ofjh3e6f": "Langue BCP-47 des noms d’unités ; par défaut, celle de la locale de l’application (lang)"
+}

@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "Przełącznik warstw bazowych stylu (tych, które jego konwencje oznaczają jako mapy bazowe, każda z miniaturą), po jednej naraz lub bez żadnej, na podstawie adaptera <0>MMap</0>: <1>genericAdapter</1> z <2>metadata: { base: true, image }</2> w dowolnym stylu, <3>orvianAdapter()</3> z <4>isbaselayer</4> albo twój własny. Skąd wziąć mapy bazowe: <5>Mapy bazowe</5>. Stan dzieli z <6>MMapLayers</6> i <7>useMapLayers()</7>.",
+ "lcwlh26s": "Mapy bazowe w rogu",
+ "1h8mm3ix": "Mapy bazowe przykładowego stylu jako miniatury w karcie, w MMapControl bez ramki: wybierz jedną albo żadną.",
+ "cukgdbac": "Dowolny styl, z genericAdapter",
+ "fdean7ga": "Zwykły styl z trzema rastrowymi mapami bazowymi (OpenStreetMap, OpenTopoMap i zdjęcia satelitarne Esri): metadata każdej warstwy zawiera base: true oraz tytuł i miniaturę. Warstwy bazowe nie pojawiają się na liście MMapLayers; children (lista id warstw) zbiera wiele warstw wektorowej mapy bazowej w jedną pozycję.",
+ "291y4vlj": "Prefiks ścieżek miniatur (np. /images/); pełne adresy URL pozostają bez zmian.",
+ "k5mvf04e": "Dodaje opcję „Bez warstwy bazowej”.",
+ "vdsbyixi": "Układa je w kolumnie.",
+ "ad6x7d9p": "Mapa, gdy przełącznik jest poza nią (panel boczny): ref szablonu komponentu MMap. Zbędne wewnątrz MMap."
+}

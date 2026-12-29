@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "The enclosing MDrawCanvas' state and actions, from a component in its default slot: the toolbar and the layers panel are built on it, and so can your own. Outside it, the canvas' template ref exposes the actions. From <0>/draw</0>.",
+ "7vhmk742": "A Side Rail of Your Own",
+ "0zzhz6k1": "A vertical rail with a few tools, a size slider and a page counter, instead of MDrawToolbar.",
+ "8suj6h32": "Writable: the canvas follows (and its v-models update)",
+ "81r0hnkm": "The drawing, and the selected ids",
+ "xdcesnv9": "Layers, bottom first, and the one new items go on",
+ "v5vono2e": "Pages mode",
+ "8a86bqos": "Editing",
+ "dfmwt6k6": "The drawing or a page as SVG text or a PNG blob"
+}

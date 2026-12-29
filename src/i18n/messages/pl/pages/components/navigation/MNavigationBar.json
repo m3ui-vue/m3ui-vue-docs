@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "Klasyczny dolny pasek nawigacji M3 o wysokości 80dp: od 3 do 5 miejsc docelowych, każde z ikoną we wskaźniku w kształcie pigułki nad etykietą, z plakietkami, linkami i wyłączonymi elementami. Wskaźnik wybranego elementu rośnie i pojawia się na sprężynie.",
+ "hrs3m976": "Dolna nawigacja",
+ "ktwekk8y": "Mobilny dolny pasek nawigacji ze wskaźnikiem w kształcie pigułki i plakietkami. selectedIcon podmienia ikonę, gdy element jest wybrany (Alerts).",
+ "voynri1l": "Wypełniona po wybraniu",
+ "yssh1sg9": "fill-selected rysuje własną ikonę wybranego elementu jako wypełnioną, za pomocą osi FILL w Material Symbols, więc nie trzeba podawać drugiej ikony w selectedIcon; wypełnienie pojawia się płynnie, gdy zmienia się wybór. Element może z tego zrezygnować przez własne fillSelected: false (Settings). To dodatek, którego nie ma w Compose.",
+ "87r0buaa": "Etykieta tylko przy wybranym",
+ "w0tgvejl": ":always-show-label=\"false\" pokazuje tylko etykietę wybranego elementu: ikony są wyśrodkowane i przesuwają się w górę, gdy pojawia się ich etykieta. disabled przygasza element do 38% i nie pozwala go wybrać (Wallet).",
+ "uvrqghsn": "Wartość aktywnego elementu, v-model",
+ "ijt4wlb8": "Tablica elementów paska nawigacji (zobacz typ poniżej)",
+ "uelfoydf": "Pokazuje etykiety wszystkich elementów. Przy false etykietę ma tylko wybrany element, a jego ikona przesuwa się w górę, aby zrobić jej miejsce (alwaysShowLabel z Compose); niewybrane elementy pozostają opisane dla technologii wspomagających",
+ "k8nnd925": "Dodaje odstępy na dolny i boczne bezpieczne obszary (pasek gestów, wycięcie), gdy strona rysuje się pod nimi. Wyłącz to, jeśli pasek nie znajduje się na dole ekranu",
+ "2yvyee6l": "Rysuje ikonę wybranego elementu jako wypełnioną (oś FILL w Material Symbols, płynnie w ciągu 200ms), więc nie trzeba podawać drugiej ikony w selectedIcon. To dodatek, którego nie ma w Compose. selectedIcon elementu ma pierwszeństwo; własne fillSelected elementu nadpisuje to ustawienie",
+ "u42gupoc": "Kolor kontenera, jak containerColor z Compose: rola M3 ('surface-container-high') lub dowolny kolor CSS ('transparent' – brak)",
+ "m33psn3l": "Kolor treści (contentColor z Compose): kolor tekstu i --m3-content-color. Domyślnie rola przeznaczona na containerColor (contentColorFor); elementy zachowują własne kolory",
+ "drrczgx7": "Emitowane po kliknięciu elementu – obsługuje v-model",
+ "g65yh8lf": "Ikona wyświetlana, gdy element jest wybrany (Compose podmienia ją na wypełnioną); domyślnie icon",
+ "4lxlz74d": "Nadpisuje fillSelected paska dla tego elementu (dodatek, którego nie ma w Compose)",
+ "yy79yhj0": "Liczba w plakietce na ikonie",
+ "tbs1xuql": "Pokazuje plakietkę w postaci małej kropki zamiast liczby",
+ "rq8wxap4": "Nie można go wybrać: ikona i etykieta przygaszone do 38%, bez reakcji na najechanie"
+}

@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "스타일의 기본 레이어(스타일의 규약이 기본 지도로 표시한 레이어, 각각 썸네일 포함)를 한 번에 하나만 켜거나 모두 끄는 전환기입니다. 레이어는 <0>MMap</0>의 어댑터에서 가져옵니다. 어떤 스타일에서든 <2>metadata: { base: true, image }</2>를 쓰는 <1>genericAdapter</1>, <4>isbaselayer</4>를 쓰는 <3>orvianAdapter()</3>, 또는 직접 만든 어댑터입니다. 기본 지도를 구할 수 있는 곳: <5>기본 지도</5>. 상태는 <6>MMapLayers</6> 및 <7>useMapLayers()</7>와 공유합니다.",
+ "lcwlh26s": "구석에 놓인 기본 지도",
+ "1h8mm3ix": "틀 없는 MMapControl 안의 카드에 샘플 스타일의 기본 지도를 썸네일로 표시했습니다. 하나를 고르거나 모두 끌 수 있습니다.",
+ "cukgdbac": "genericAdapter로 어떤 스타일이든",
+ "fdean7ga": "래스터 기본 지도 세 개(OpenStreetMap, OpenTopoMap, Esri의 위성 이미지)가 있는 일반 스타일입니다. 각 레이어의 metadata에 base: true와 함께 제목과 썸네일 이미지를 적었습니다. 기본 레이어는 MMapLayers의 목록에 나오지 않습니다. children(레이어 id 목록)을 쓰면 벡터 기본 지도의 여러 레이어를 항목 하나로 묶을 수 있습니다.",
+ "291y4vlj": "썸네일 경로 앞에 붙는 접두사(예: /images/). 전체 URL은 그대로 유지.",
+ "k5mvf04e": "\"기본 레이어 없음\" 제공.",
+ "vdsbyixi": "한 열로 배치.",
+ "ad6x7d9p": "전환기가 지도 밖(측면 패널)에 있을 때의 지도: MMap의 템플릿 ref. MMap 안에서는 필요 없음."
+}

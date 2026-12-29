@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "Material 3's spacing scale, as Tailwind utilities and CSS variables. It's measured on an 8dp scale, where <0>space-100</0> is 8px, with a few nested steps (2, 4, 6, 10…) that layouts and components use. Apply it to the padding, gaps and margins of your own surfaces so they line up with the components.",
+ "da3oal7c": "Spacing scale",
+ "c8yop4vk": "18 steps on an 8dp grid",
+ "kmyfjif4": "Each step works with every spacing utility: <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> and the rest. Tailwind's own numeric scale (<9>p-4</9>, <10>gap-2</10>) stays as it is.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Padding, gaps and margins",
+ "0hv7vi0x": "Inside, between, outside",
+ "anim6yt1": "<0>Padding</0> is the space inside an element, <1>gaps</1> the space between elements in a container, and <2>margins</2> the space outside an element. M3 prefers padding and gaps on the parent over margins on each child: they space everything inside uniformly and need fewer tokens. Leading and trailing edges swap sides right to left, so use the logical utilities (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Search",
+ "ty3k44nk": "Go",
+ "urs0msgk": "At first <0>px-space-200 py-space-100 gap-space-100</0> on the container; no margins on the children. The sliders try other steps: the stripes are the padding, the dashed outlines the children.",
+ "4dqc5a2q": "Padding inline · {0}",
+ "tnn1fmxi": "Padding block · {0}",
+ "yfu8bvt4": "Gap · {0}",
+ "awhsdh6i": "Defined in the library's <0>theme.css</0>. Override any of them in your own <1>@theme</1> block, after the imports, to change every utility that uses it.",
+ "n7qrzoc0": "Adapting to the breakpoint",
+ "uro1iag3": "Phone to desktop",
+ "v0axhemn": "Spacing should adapt to the context, like a phone versus a desktop. Combine the tokens with breakpoint variants, or with <0>useWindowSizeClass</0> to follow an element's own width."
+}

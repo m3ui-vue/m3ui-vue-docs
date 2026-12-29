@@ -1,0 +1,15 @@
+{
+ "3uojpehq": "Robi zdjęcie aparatem urządzenia: podgląd na żywo, spust migawki, przełączanie między przednim a tylnym aparatem, a potem „Zrób ponownie” lub „Użyj zdjęcia”. Wynikiem jest Blob do przesłania i data URL do wyświetlenia. Aparat włącza się dopiero po naciśnięciu (lub z autostart), wyłącza się po użyciu zdjęcia i po usunięciu komponentu, a odmowa dostępu jest wyraźnie komunikowana. Wymaga https (lub localhost). Wypróbuj go na telefonie.",
+ "y3zvbq3w": "Zdjęcie profilowe",
+ "m5m0gtft": "Włącz aparat, zrób zdjęcie, a potem użyj go lub zrób je ponownie. Na telefonie włącza się tylny aparat i pojawia się przycisk przełączania.",
+ "iw7qxo8h": "Ref szablonu udostępnia <0>start()</0>, <1>stop()</1> i <2>capture()</2>.",
+ "92qk2p56": "Użyte zdjęcie (v-model) jako data URL.",
+ "od2p25vg": "Który aparat włączyć najpierw: tylny czy przedni (do selfie; podgląd jest odbity lustrzanie, a zapis nie).",
+ "z4gph9og": "Proporcje podglądu.",
+ "cmvhlc8f": "Format i jakość zdjęcia.",
+ "sd46t0gq": "Żądana rozdzielczość (dłuższy bok, wartość ideal).",
+ "2rd7e7mr": "Włącza aparat przy montowaniu zamiast po naciśnięciu przycisku (przeglądarka i tak pyta o zgodę).",
+ "pcjbweco": "Użyte zdjęcie albo null po naciśnięciu „Zrób ponownie”.",
+ "32kn1gzy": "{ blob, dataUrl, width, height }: prześlij blob na serwer.",
+ "2nvvvi7k": "Błąd aparatu; komponent sam już o nim informuje."
+}

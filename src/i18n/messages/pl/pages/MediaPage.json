@@ -1,0 +1,8 @@
+{
+ "95dindg8": "Odtwarzacze wideo i audio, przeniesione z interfejsu Material 3 biblioteki Media3 dla Compose, ze sterowaniem na ekranie blokady, oraz useMediaPlayer do zbudowania własnego odtwarzacza. Wszystko z punktu wejścia /media, bez zależności (hls.js tylko wtedy, gdy strumieniujesz HLS tam, gdzie przeglądarka tego nie potrafi).",
+ "2gb0zfd5": "Odtwarzacz wideo Material 3 z Media3: napisy, rozdziały, gesty, klawisze, pełny ekran, obraz w obrazie i HLS.",
+ "b39kvjzn": "Odtwarzacz audio: minikontroler z Media3 lub pełny pasek z odtwarzaniem losowym, powtarzaniem, prędkością i głośnością.",
+ "3je9ehxb": "Nagrywa notatki głosowe z falą dźwiękową na żywo; wynik to Blob z czasem trwania i szczytami.",
+ "f2a6ljxc": "Robi zdjęcie aparatem urządzenia: podgląd, migawka, przód / tył, ponowienie; wynik to Blob.",
+ "4wj3i3v0": "Odczytuje kody QR i kreskowe aparatem przez wizjer M3 (BarcodeDetector lub twój własny czytnik)."
+}

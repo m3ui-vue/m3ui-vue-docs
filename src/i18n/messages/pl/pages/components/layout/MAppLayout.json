@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "Pełny szkielet aplikacji – sloty na panel nawigacji, nagłówek, treść, stopkę i FAB.",
+ "xvq98qiq": "Szkielet aplikacji",
+ "6g0j122h": "Pełny układ aplikacji ze slotami na panel nawigacji, nagłówek, treść, stopkę i FAB. Użyj propa height, aby osadzić go w kontenerze, zamiast wypełniać okno przeglądarki.",
+ "5kvm6yen": "Panel nawigacji po prawej",
+ "3zmrx6nf": "Użyj drawerRight, aby umieścić panel nawigacji po prawej stronie. Połącz to z MNavigationDrawer side=\"right\", aby obramowanie było po właściwej stronie.",
+ "flge978l": "Wysokość kontenera (wartość CSS). Użyj \"100%\", aby dopasować go do elementu nadrzędnego zamiast do okna przeglądarki.",
+ "n13qj8dv": "Umieszcza slot drawer po prawej stronie układu",
+ "nswuemzp": "Nawigacja boczna (np. MNavigationDrawer). Prop drawerRight umieszcza ją po prawej.",
+ "xylsem3q": "Górny pasek (np. MTopAppBar)",
+ "2cvd44gy": "Główna przewijana treść",
+ "o7vig4up": "Dolny pasek lub obszar stanu",
+ "wgp0oy5h": "Elementy pływające (np. MFab) renderowane poza obszarem przewijania"
+}

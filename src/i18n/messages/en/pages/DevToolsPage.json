@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Components for developer tools, IDEs and admin consoles: a commit graph, a hex editor, a file explorer, a dockable workspace and editor tabs, an API client, a network panel, a test explorer, a CI pipeline, keybindings settings and more, built from Material 3 parts (none of them is an M3 spec component). They show and edit data you give them and emit events; nothing here makes requests or runs tests by itself. All in the main entry, with no dependencies: the commit graph's lanes, the dock tree and the byte inspector are small engines of the library's own, exported as plain functions too.",
+ "hinibtkr": "A commit history with its graph: lanes, branch and merge curves in accent colors, refs as chips, dates by Intl. Virtualized.",
+ "xj070qu4": "Binary data in hex and ASCII side by side: nibble editing, go to offset, byte groups and a data inspector, little or big endian.",
+ "3xlxbke8": "A file manager view: folder tree, list or grid, breadcrumbs, file-type icons, multi-select, rename in place and drag to move.",
+ "yzvsykaf": "An IDE workspace of dockable tabbed panels: drag a tab to split or join groups, maximize, and save the layout as JSON.",
+ "oe1h2ng2": "Editor tabs: dirty dot that turns into close, pinned tabs, drag to reorder, middle-click close, overflow and context menus.",
+ "rvv5a0jx": "A Postman-style request builder: method, URL synced with its params, auth, headers and body, then Send.",
+ "ij0q1qgr": "The response: status by class, time and size, the body pretty, raw or previewed, headers and cookies.",
+ "crcxz69h": "A DevTools network log with a waterfall of DNS, connect, TLS, waiting and download, virtualized.",
+ "xju9nlix": "A test explorer: suites and tests with status and durations, filters, and failures with a diff.",
+ "904b07yo": "A CI pipeline as stages of jobs with connectors, live durations, retry and manual runs.",
+ "24oxzf2a": "Keybindings settings: record a shortcut by pressing it, with conflicts, search and reset.",
+ "87djguk4": "An endless ticker of logos, headlines or cards, paused on hover, faded at the edges."
+}

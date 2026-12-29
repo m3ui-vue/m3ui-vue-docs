@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Undo and redo for your app's actions, with Material's \"Undo\" snackbar after each one, the way Gmail says \"Conversation archived · Undo\". <0>run()</0> does an action and remembers how to revert it; <1>undo()</1> and <2>redo()</2> walk the history, also with Ctrl/Cmd+Z. An action with <3>commit</3> becomes final only once Undo isn't offered any more, so a delete can wait before telling your server.",
+ "3d7laqpa": "Tasks",
+ "8nw7umle": "Delete a task: it goes away at once, and the request below is only sent when the snackbar closes (or when you delete another). Undo from the snackbar, the buttons or Ctrl+Z; checking a task is undoable too, without a snackbar.",
+ "fkh1gk57": "Returns the functions below. Call it in a component's setup",
+ "tft9odyv": "Does the action and remembers it. With a label, shows a snackbar with Undo",
+ "4bglbe9g": "Reverts the last action",
+ "azqsuwfh": "Does the last undone action again",
+ "l8ih6aqr": "Forgets the history, committing whatever is waiting",
+ "4ar77n3k": "For enabling Undo and Redo buttons",
+ "3vnntt6p": "Does it (again on redo)",
+ "bf62is95": "Reverts it",
+ "d8575qtt": "What happened (\"Message archived\"), shown in a snackbar with Undo. Without it, no snackbar",
+ "d83qpz9h": "Makes it final once Undo isn't offered any more (the snackbar closed, or the next action came): the request to your server while do only hid the item. Never called if it was undone",
+ "h9sczdr0": "Most actions kept (50)",
+ "o78znm6k": "Ctrl/Cmd+Z undoes, Ctrl/Cmd+Shift+Z or Ctrl+Y redo, except in text fields. true (default) listens on the window, an element only inside it, false not at all",
+ "z3lfoiw8": "How long the snackbar stays, in ms (6000)",
+ "pbvag28e": "Shows the snackbar yourself, e.g. with MScaffold's showSnackbar(); resolve true if Undo was pressed. Defaults to useToast()"
+}

@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "Um odontograma. Cada dente tem suas cinco faces (mesial em direção à linha média, vestibular em direção aos lábios) e condições do dente inteiro: ausente, extração indicada, coroa, canal, implante. Escolha uma condição e toque em uma face ou no número de um dente; tocar de novo a remove. Com o teclado, cada dente é uma parada: as setas movem, M / D / B / L / O marcam uma face, Enter uma condição do dente, Delete limpa.",
+ "1a7jigr4": "Odontograma de adulto",
+ "3tpxxc2x": "Um paciente com o odontograma preenchido. Mude para a numeração Universal para ver o mesmo odontograma com chaves de 1 a 32 (o valor usa como chave a numeração ativa).",
+ "nlmdc4db": "Dentes de leite",
+ "p3tbtodh": "dentition=\"primary\" mostra os 20 dentes de leite, aqui com as letras A–T do sistema Universal.",
+ "hmrytdja": "Número do dente → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "Condição escolhida, ou \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) ou Universal (1–32, A–T)",
+ "5lwgz5bk": "32 dentes permanentes ou 20 dentes de leite",
+ "rvnw5osl": "Esconde o seletor de condições",
+ "zkejsd82": "Mostra o odontograma sem permitir mudá-lo",
+ "1kz92kbe": "Substitui o seletor de condições",
+ "v8cxshlq": "O odontograma mudou",
+ "5qv4sed9": "Uma condição foi escolhida",
+ "3nn58380": "Um dente mudou (condition null = limpo)"
+}

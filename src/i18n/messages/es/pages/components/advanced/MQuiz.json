@@ -1,0 +1,18 @@
+{
+ "d77iy455": "Un cuestionario para un curso, una inducción o una capacitación, una pregunta a la vez: opción única y múltiple, verdadero/falso, ordenar elementos y respuestas escritas que ignoran mayúsculas, tildes y espacios de más. Las preguntas pueden valer más puntos y llevar una explicación. Los resultados muestran el puntaje, si aprobó o no y un repaso de cada respuesta.",
+ "qwp0rekl": "Cuestionario de un curso con corrección inmediata",
+ "ji13gevz": "Todos los tipos de pregunta, una de 2 puntos y 70% para aprobar.",
+ "q3zur2oj": "Examen con tiempo, respuestas al final",
+ "b18jbd5a": "feedback=\"end\" avanza sin revelar nada; un límite de 60 segundos termina el cuestionario solo. El tiempo empieza a correr al montar el cuestionario, así que móntalo cuando comience el examen.",
+ "g3uq4mgx": "Obligatorio. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Corrige cada respuesta en el momento, o revela todo en los resultados",
+ "7fikb6m1": "Mezcla las preguntas en cada intento",
+ "07rpxp8g": "Mezcla las opciones de las preguntas de elección",
+ "net9mu99": "Porcentaje necesario para aprobar; sin él no hay aprobado ni reprobado",
+ "k3nzypsm": "Segundos para todo el cuestionario; termina cuando se agotan",
+ "d0d3zn5c": "Lista en los resultados cada pregunta con la respuesta dada y la correcta",
+ "1zjimkce": "Ofrece volver a intentarlo",
+ "i07z8lz7": "Reemplaza la pantalla de resultados",
+ "yloy4nxb": "Se respondió una pregunta",
+ "k0naqd0b": "{ score, total, percent, passed, answers } al terminar el cuestionario"
+}

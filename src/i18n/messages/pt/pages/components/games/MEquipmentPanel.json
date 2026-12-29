@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "Uma silhueta de personagem com espaços de equipamento ao redor. Arraste itens equipados entre os espaços que os aceitam (sobre um já ocupado, para trocar). Dê a ele o mesmo <0>dragGroup</0> de um MInventoryGrid e os itens vão nos dois sentidos: da mochila para um espaço, para equipar (o que estava ali volta para o lugar de onde veio o novo), e de um espaço para a mochila, para desequipar. Enquanto algo está sendo carregado, os espaços que o aceitam brilham, e o que está embaixo mostra se ele serve. Usa o padrão de arrastar da biblioteca (um toque longo em telas de toque, para que a página continue rolando); Delete ou Backspace desequipa pelo teclado. Não é um componente da especificação do M3.",
+ "xigqei6m": "Equipe-se",
+ "n8phz4sw": "A mochila e a silhueta compartilham dragGroup=\"hero\". Equipe a Moonblade sobre a Shortsword e a espada vai para a célula que era da lâmina; os atributos acompanham o equipamento.",
+ "6019kxe7": "Peças de um carro",
+ "y4yeusrq": "Qualquer figura serve: um carro desenhado no slot silhouette, espaços sem regras accept, uma raridade dada como cor CSS. Foque um espaço e pressione Delete para remover uma peça.",
+ "b1qnmz8m": "{ id, label, icon? (de placeholder), accept? (tipos de item ou uma função de teste), side?: start | end | bottom }",
+ "xfgaanfy": "Itens equipados por id do espaço (v-model); são itens de inventário, e o type decide aonde vão",
+ "o8eibwfd": "Troca itens com um MInventoryGrid (ou outro painel) do mesmo dragGroup",
+ "2px2x5nm": "Tamanho dos espaços em px",
+ "xvmqt5vh": "Sem alterações",
+ "6haeekg4": "Nome acessível (padrão: “Equipamento”, do locale)",
+ "uxxjz97l": "O equipamento depois de uma mudança",
+ "ohxxe28d": "Um item foi colocado em um espaço (previous: o que estava ali)",
+ "otn60zpk": "Um item saiu do painel (para o inventário, ou com Delete / Backspace)",
+ "jd36jwrb": "Solto em um espaço que não o aceita",
+ "hi8rk7dm": "Um item equipado foi clicado",
+ "an8gbxsb": "A figura do meio",
+ "3kg1zlop": "O conteúdo de um item equipado",
+ "43q3h2n5": "Tooltip rico de um item equipado"
+}

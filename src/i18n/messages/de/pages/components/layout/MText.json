@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "Schriftskala",
+ "bkaj81pk": "Betont",
+ "20xtc8dz": "Textfarbe",
+ "e8eqdl11": "Textausrichtung",
+ "rjdhqidj": "Kürzt überlaufenden Text mit Auslassungspunkten",
+ "q1awq1m6": "Rendert jede der 15 Typografie-Varianten von Material 3 mit automatisch gewähltem semantischem HTML-Tag.",
+ "aiha4eoc": "Alle 15 Typografie-Varianten von Material 3.",
+ "7gpeimhn": "M3 Expressive stellt jedem Stil einen betonten Zwilling zur Seite: gleiche Größe, Zeilenhöhe und Laufweite, aber kräftigere Schrift. Häng -emphasized an eine beliebige Variante an, z. B. für das ausgewählte Element, eine wichtige Zahl oder eine große Überschrift.",
+ "8ed49ks2": "Farben und Schriftstärke",
+ "xo11xe4o": "Verschiedene Kombinationen aus Farbe und Schriftstärke.",
+ "6p7tukad": "Kürzung",
+ "xrbhylpw": "Kürzung auf eine Zeile oder auf eine feste Zeilenzahl.",
+ "7dic27c6": "Typografie-Variante aus der Schriftskala von Material 3; mit angehängtem -emphasized (headline-large-emphasized…) der kräftigere Zwilling aus M3 Expressive",
+ "073pkw0n": "Zu renderndes HTML-Tag (automatisch je nach Variante – h1/h2/h3 für display/headline, p für title/body, span für label)",
+ "27wal95f": "Begrenzt den Text auf eine bestimmte Zeilenzahl",
+ "gd4lui7c": "Überschreibt die Schriftstärke"
+}

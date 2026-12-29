@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Miejsca po przecinku w cenach",
+ "3cmlge65": "Arkusz zleceń na żywo dla giełdy lub ekranu transakcyjnego: oferty sprzedaży i kupna z ich wielkością, sumami narastającymi i paskami głębokości, a między nimi ostatnia cena i spread. Poziomy, których wielkość się zmienia, migają, <0>step</0> grupuje poziomy w większe przedziały, a kliknięcie poziomu go emituje, np. aby wypełnić cenę w formularzu zlecenia.",
+ "jzv3chxn": "Arkusz na żywo z grupowaniem",
+ "qlo9mf93": "Symulowane dane aktualizowane co sekundę. Zmień grupowanie; kliknij poziom, aby użyć jego ceny w formularzu zlecenia.",
+ "ivs4qi01": "Układ dzielony",
+ "d4pxhjha": "layout=\"split\" umieszcza oferty kupna i sprzedaży obok siebie, z paskami głębokości rosnącymi od środka. Mniej poziomów w kompaktowym widżecie.",
+ "jvihgffr": "Wymagane. Zlecenia kupna jako [cena, wielkość], w dowolnej kolejności",
+ "esqkjqe8": "Wymagane. Zlecenia sprzedaży jako [cena, wielkość], w dowolnej kolejności",
+ "7u3jpkp6": "Liczba poziomów pokazanych po każdej stronie",
+ "60zlweoz": "Grupuje ceny w przedziały tej wielkości (kupno zaokrągla w dół, sprzedaż w górę)",
+ "jih5c1o7": "Miejsca po przecinku w wielkościach",
+ "6uxe2a4j": "Cena ostatniej transakcji na środku; jej strzałka wynika z poprzedniej wartości",
+ "cttjyegs": "Oferty sprzedaży nad ofertami kupna albo obok siebie",
+ "ggcrahun": "Miga poziomami, których wielkość się zmieniła",
+ "3hmoihsl": "Kolor ofert kupna",
+ "yicficpc": "Kolor ofert sprzedaży",
+ "wdcvmoir": "Zastępuje wiersz z ostatnią ceną i spreadem",
+ "rmbkhnua": "Kliknięto poziom"
+}

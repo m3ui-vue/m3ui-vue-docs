@@ -1,0 +1,16 @@
+{
+ "285w5id2": "O indicador de carregamento do M3 Expressive: passa continuamente de uma forma arredondada a outra (soft burst, cookie, pentagon, pill, sunny, oval) com uma mola subamortecida enquanto gira devagar. Tem uma variante simples e uma contida (com um círculo ao fundo). As formas são os polígonos reais do MaterialShapes, como o Compose os desenha.",
+ "aaja9z38": "Indicadores de carregamento",
+ "w0upuqqb": "A forma simples, em cada cor, e a variante contida (com um círculo ao fundo).",
+ "bzc4rf14": "A prop size controla o tamanho total (na variante contida, a forma ativa diminui proporcionalmente dentro do contêiner).",
+ "vx0jsrjm": "Com progress (de 0 a 1), o indicador mostra quanto da tarefa já foi feito, como o LoadingIndicator determinado do Compose: um círculo que cresce até virar o soft burst enquanto dá meia-volta no sentido anti-horário. Simples ou contido.",
+ "q1e8wl1l": "Formas personalizadas",
+ "m9rd7cy3": "shapes recebe qualquer sequência de nomes do MaterialShapes, como o LoadingIndicator(polygons) do Compose: o indeterminado as percorre em ciclo (a última volta a se transformar na primeira), o determinado vai da primeira à última conforme progress cresce.",
+ "cnspph1a": "Tamanho total em px. A forma ativa fica recuada dentro dele (proporção 38/48), exceto com contained, em que ocupa 55% do tamanho.",
+ "h5eu88tt": "Coloca a forma dentro de um círculo preenchido e a recolore com o papel OnXContainer em vez do papel X puro",
+ "y2txxgjj": "Cor da forma ativa (e do contêiner, com contained)",
+ "8dyw1rks": "Aria label do papel status do indicador; quando omitida, usa o texto do locale ('Loading')",
+ "heykyy33": "Torna o indicador determinado (o LoadingIndicator(progress) do Compose): de 0 a 1, limitado a esse intervalo. Um círculo se transforma no soft burst e gira até 180° no sentido anti-horário conforme cresce; as mudanças são suavizadas com ProgressIndicatorDefaults.ProgressAnimationSpec. Um progressbar para as tecnologias assistivas. Omita para o ciclo indeterminado",
+ "gmz6j7o4": "Se uma mudança de progress é suavizada ou desenhada na hora (para um valor que já acompanha algo ao vivo, como um dedo)",
+ "k8udyvzz": "Sua própria sequência de formas do M3 (os nomes do MaterialShapes que o MShape aceita, pelo menos dois) em vez das sete padrão, como o LoadingIndicator(polygons) do Compose: em ciclo ou, com progress, da primeira à última ao longo do intervalo. Como as padrão, são desenhadas a partir dos polígonos reais"
+}

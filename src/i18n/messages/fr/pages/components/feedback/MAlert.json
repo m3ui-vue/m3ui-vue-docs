@@ -1,0 +1,15 @@
+{
+ "hnf44lty": "Une bannière intégrée pour les messages d’état contextuels — information, succès, avertissement ou erreur.",
+ "h0pp6899": "Quatre variantes d’alerte pour différents contextes.",
+ "snocfb9x": "Refermable",
+ "djtyyoqw": "Des alertes avec un bouton de fermeture. Utilisez v-if pour gérer la visibilité et @close pour réagir à la fermeture.",
+ "7mm43sx9": "Avec des actions",
+ "wmskyjrd": "Utilisez le slot #actions pour ajouter des boutons sous le corps de l’alerte.",
+ "0neswjvi": "Variante et couleur de l’alerte",
+ "hum5rwk7": "Texte du titre en gras",
+ "lre0jee5": "Affiche le bouton de fermeture",
+ "ccq14dwl": "Libellé aria du bouton de fermeture (à défaut, le texte de la locale)",
+ "xexwgt3w": "Émis au clic sur le bouton de fermeture. La visibilité appartient au parent — associez-le à v-if/v-else pour masquer réellement l’alerte.",
+ "rjryvc6z": "Contenu du corps de l’alerte",
+ "qv227kwf": "Rangée facultative de boutons d’action, affichée sous le corps"
+}

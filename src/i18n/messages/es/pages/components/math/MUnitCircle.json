@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "Mientras se arrastra y con cada pulsación de tecla",
+ "fpintf54": "Cuando termina un arrastre o una pulsación de tecla",
+ "1yipkon0": "La circunferencia unitaria para clases de trigonometría: arrastra el punto para fijar un ángulo y mira su seno, su coseno y su tangente como segmentos, con los ángulos notables marcados y sus valores exactos en la lectura. El punto es un control deslizante para el teclado: las flechas avanzan un grado (Shift, 15°), Page Up/Page Down saltan entre los ángulos notables y Home vuelve a 0. Se importa de <0>/math</0>, sin dependencias.",
+ "lsms7qvc": "Seno, coseno y tangente",
+ "0kbe4yy9": "Arrastra en cualquier parte de la figura: cerca de un ángulo notable cae en él, y la lectura muestra los valores exactos.",
+ "tnxmtkez": "En radianes",
+ "r3hxhzx1": "unit rad pasa el modelo y la lectura a radianes; labels rad escribe los ángulos notables como múltiplos de π.",
+ "viyizg0w": "Tu propia lectura",
+ "qi8nz6tq": "El slot readout recibe los valores; aquí, una sola línea debajo de una circunferencia más pequeña y sin etiquetas.",
+ "h2n63w4s": "El ángulo (v-model), en unit",
+ "uormensg": "Grados o radianes, para el modelo y la lectura",
+ "wxqoq0p0": "Qué segmentos dibujar: el coseno en el eje x, el seno hasta el punto, la tangente en la recta x = 1",
+ "tvy5ktno": "Marca los múltiplos de 30° y 45°",
+ "w954vied": "Cómo se etiquetan los ángulos notables (en radianes, como múltiplos de π)",
+ "mcbmjue4": "Grados por cada flecha del teclado, y a cuánto redondea un arrastre (0 para no redondear)",
+ "ogc1qir3": "Un arrastre a esta cantidad de grados o menos de un ángulo notable cae en él (0 para desactivarlo)",
+ "1yu9olsg": "El ángulo y su sin, cos y tan debajo de la figura, exactos en los ángulos notables (√3/2)",
+ "foejxc30": "Ancho máximo en px; se achica con su contenedor",
+ "n2i0a7yr": "Sin arrastre ni teclas",
+ "3d1x3u5z": "Reemplaza los valores debajo de la figura (tan es null en 90° y 270°)"
+}

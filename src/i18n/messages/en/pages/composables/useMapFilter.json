@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "Outside an MMap (a side panel), pass it the map: its template ref, or a getter for it (() => props.map). Inside one, call it with nothing",
+ "ytad84vz": "The MMap (its template ref) or its context; until it mounts the result is empty and onReady waits",
+ "m90terlz": "Filters for an MMap's layers that keep the filters their style already has: a layer that only draws parks keeps doing so, whatever you filter on top. MMapFilter (chips for a property's values) is built on it; use it for any other filter: a range, a date, a search, several properties at once. Available from the <0>/map</0> entry point.",
+ "nnig459a": "A range filter of your own",
+ "62b23asr": "An MSlider in range mode over the sample districts' population: only those within it stay on the map (hover them for their numbers).",
+ "s3g0zboy": "Inside an <MMap>. MMapFilter is built on it",
+ "vsmz3v8e": "Filters a layer with a MapLibre filter expression, on top of the filter its style already has (both apply); null brings the style's back",
+ "9xt2zcb1": "The distinct values of a property among the layer's features loaded in the map (for vector tiles, the ones in view), sorted"
+}

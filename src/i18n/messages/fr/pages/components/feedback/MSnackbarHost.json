@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "Les snackbars M3 sans <0>MScaffold</0> (<1>SnackbarHost</1> et <2>SnackbarHostState</2> de Compose). <3>useSnackbarHost()</3> crée une file d’attente sur laquelle n’importe quel code peut appeler <4>showSnackbar()</4> ; l’appel attend la snackbar précédente et se résout avec la façon dont la sienne s’est fermée. <5>MSnackbarHost</5> les affiche une par une, avec un fondu et un changement d’échelle à l’entrée et à la sortie, et ferme chacune après sa durée. Comme celui de Compose, l’hôte ne positionne rien : placez-le là où doivent apparaître les snackbars, p. ex. <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. Créée au niveau du module, une seule file sert toute l’application ; créée dans un composant, ce qu’il en reste est écarté au démontage. <7>MScaffold</7> utilise ce même hôte et accepte aussi une file (<8>snackbar-host-state</8>). Pour les toasts colorés (succès, avertissement, erreur), voir <9>useToast()</9>.",
+ "j9ewyirn": "N’importe où",
+ "29e8q5y3": "Appuyez sur les boutons : chaque snackbar attend la précédente. Undo résout la promesse avec 'action'.",
+ "f6za6ghw": "La file à afficher (hostState de Compose), issue de useSnackbarHost(). Sans elle, l’hôte crée la sienne, accessible par showSnackbar() sur une ref de template",
+ "112t01fp": "Une snackbar s’est fermée, et de quelle façon",
+ "da3vdnwm": "Dessine vous-même la snackbar (SnackbarHost(snackbar = ...) de Compose). data contient { message, actionLabel, withDismissAction, duration, actionOnNewLine } de celle affichée. Elles s’affichent toujours une par une, animées, au même endroit",
+ "orvf5kvn": "Affiche une snackbar après celles déjà affichées ou en attente, et se résout avec la façon dont elle s’est fermée : appui sur l’action, ou rejet (délai écoulé, bouton de fermeture, dismiss())",
+ "pslc1jxd": "La snackbar à l’écran (currentSnackbarData de Compose), réactive",
+ "bzq1a8l0": "Ferme celle à l’écran comme si l’on avait appuyé sur son action ('action')",
+ "z8j4u9du": "Ferme celle à l’écran ('dismissed') ; la suivante de la file prend sa place",
+ "5u5py2lg": "Ferme celle à l’écran et abandonne celles en attente",
+ "mutgpug4": "Un bouton de texte ; appuyer dessus résout avec 'action'",
+ "fnn8maxa": "Un bouton de fermeture (✕)",
+ "y5nzuw6g": "4s, 10s, jusqu’à la fermeture, ou des ms. short par défaut, ou indefinite avec une action (comme dans Compose). Le temps ne s’écoule pas tant que le pointeur est sur la snackbar ou que le focus s’y trouve",
+ "23q65q7o": "Place l’action (et le bouton de fermeture) sur leur propre ligne, pour un message ou un libellé long"
+}

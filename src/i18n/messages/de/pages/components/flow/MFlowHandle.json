@@ -1,0 +1,9 @@
+{
+ "l9xihqs5": "Ein Verbindungspunkt für eigene Knoten (in einem Slot <0>#node-<type></0>): Zieh von ihm zum Anschluss eines anderen Knotens, um beide zu verbinden. Er sitzt mittig an der Seite seines Knotens; mit eigenen Klassen oder style verschiebst du ihn beliebig, denn gemessen wird, wo er am Ende landet. Gib jedem eine <1>id</1>, wenn ein Knoten mehrere hat. Während eine Verbindung gezogen wird, färbt sich der Anschluss, an dem sie einrasten würde, in primary, oder in error, wenn <2>isValidConnection</2> sie ablehnt. Aus <3>/flow</3>.",
+ "qspu3x9q": "Typisierte Ports",
+ "ugmmwbyt": "Knoten mit einem Port pro Signal, per Klassen an den Seiten gestapelt. isValidConnection lässt nur Video zu Video und Audio zu Audio: Versuch einmal, das Audio der Kamera mit dem Videoeingang des Mixers zu verbinden.",
+ "xkeau2th": "Source: Verbindungen gehen von ihm aus. Target: Verbindungen kommen an",
+ "vc8ux5qi": "Die Seite, an der er mittig sitzt, und die Richtung, in die Verbindungen ihn verlassen; Standard aus der direction von MFlow. 'auto' sitzt in der Mitte des Knotens (oder wo du ihn platzierst), und jede Verbindung geht an der Seite ab oder kommt dort an, die ihrem anderen Ende zugewandt ist: ein Verzweigungspunkt, ein Hub",
+ "j0850rhm": "Nötig, wenn ein Knoten mehrere eines Typs hat; Verbindungen nennen ihn in sourceHandle / targetHandle",
+ "janhgfu0": "Ausgeschaltet verankert er nur Verbindungen (und wird unsichtbar gezeichnet), und Ziehen darauf bewegt seinen Knoten: Schalte ihn aus, solange ein vom Anschluss verdeckter Knoten (ein Verzweigungspunkt) ausgewählt ist, damit er sich bewegen lässt. Tippen auf einen verbindbaren Anschluss wählt seinen Knoten aus, Ziehen von ihm verbindet"
+}

@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "Ein PDF-Viewer mit Suche, Vorschaubildern, Gliederung und Anmerkungen, dazu usePdf für einen eigenen Viewer. Aus dem Einstiegspunkt /pdf, mit pdfjs-dist als optionaler Peer-Dependency.",
+ "r7tech2m": "Ein PDF-Viewer auf Basis von pdf.js: fortlaufende Seiten, Zoom auch mit zwei Fingern, Suche, Vorschaubilder, Gliederung und Anmerkungen als JSON.",
+ "e0rggzta": "Ein PDF unterschreiben und ausfüllen: Felder für Unterschrift, Initialen, Datum und Text, mehrere Unterzeichnende und die unterschriebene Datei."
+}

@@ -1,0 +1,19 @@
+{
+ "q1ists29": "들어가지 않는 작업을 ⋮ 더보기 메뉴로 접는 앱 바 작업 줄입니다(M3 Expressive의 <0>AppBarRow</0>). <1>MTopAppBar</1>, <2>MBottomAppBar</2>, <3>MToolbar</3>의 작업 영역에 넣으세요. 공간이 있는 동안에는 항목이 순서대로 툴팁이 있는 아이콘 버튼으로 표시되고, 나머지는 메뉴에 레이블로 표시됩니다. 세로 툴바에는 <4>MAppBarColumn</4>을 사용하세요.",
+ "m7aqcw7q": "적응형 작업 버튼",
+ "qpe1ljnh": "프레임의 모서리를 드래그해 보세요. 들어가지 않는 작업이 ⋮ 메뉴로 옮겨집니다. 토글은 양쪽 모두에서 상태를 유지합니다.",
+ "bew4c5pq": "최대 항목 수",
+ "vfwbfz5o": "maxItemCount는 공간과 관계없이 바에 표시할 작업 수를 제한합니다. 3이면 두 개가 표시되고 세 번째 자리는 ⋮ 버튼이 차지합니다.",
+ "zk7g2she": "플로팅 툴바 안에서",
+ "poz3qgo2": "플로팅 툴바는 콘텐츠에 맞춰 크기가 정해지므로 줄에 max-width를 지정하세요. 들어가지 않는 항목은 접힙니다.",
+ "krtdrpir": "커스텀 항목",
+ "4wuqxt6l": "custom: true인 항목은 바에서는 #item slot이, 메뉴에서는 #menu-item이 그립니다(Compose의 customItem).",
+ "8j8ceerb": "작업 목록, 중요한 것부터. 각 항목: `label`(툴팁, 접근성 이름, 메뉴 텍스트), `icon`, `onClick`, 토글용 `checked` + `onCheckedChange`, `disabled`, `key`, `custom`(slot으로 그림)",
+ "4a21ecbl": "나머지를 메뉴로 옮기기 전까지 바에 표시할 최대 항목 수. 항목이 이보다 많으면 최대 maxItemCount − 1개가 표시되고 마지막 자리는 ⋮ 버튼이 차지",
+ "d31aatom": "위에서 아래로 쌓고 높이에 맞춤(MAppBarColumn의 동작)",
+ "0j65f09k": "⋮ 버튼의 접근성 이름과 툴팁",
+ "d7n0z0h4": "바에서 `custom` 항목을 그림. Props: `{ item }`",
+ "8fmcx4wx": "더보기 메뉴에서 `custom` 항목을 그림. Props: `{ item, close }`",
+ "2wsyks79": "바 또는 메뉴에서 항목을 클릭함(항목 자체의 onClick 이후)",
+ "ucs45qf9": "토글 항목이 전환됨(항목 자체의 onCheckedChange 이후)"
+}

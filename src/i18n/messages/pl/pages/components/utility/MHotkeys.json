@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Rejestruje globalne skróty klawiszowe, dopóki jest zamontowany, z opcjonalną nakładką, która pokazuje je na ekranie w grupach według kategorii.",
+ "6cwzlzxk": "Niektóre skróty należą do przeglądarki",
+ "ubtzaitf": "Kilka kombinacji przeglądarka obsługuje sama i nigdy nie przekazuje ich stronie, więc powiązanie z nimi nie zadziała. Ctrl/Cmd+N, T, W, Q i Tab oraz Ctrl+Shift+N i Ctrl+Shift+P (nowe okno prywatne w Firefoksie) w ogóle nie dają się przejąć. Inne w co najmniej jednej przeglądarce najpierw otwierają jej narzędzia: Ctrl+Shift+A, C, I, J, K, O, D, Del. Wybieraj kombinacje, których przeglądarka nie używa, np. Ctrl/Cmd+K, Ctrl/Cmd+/, Shift+litera lub pojedyncze klawisze, i sprawdzaj je w Firefoksie i Chrome.",
+ "eaamvzil": "Skróty klawiszowe",
+ "9absz9uz": "Zarejestruj globalne skróty klawiszowe z nakładką, która grupuje je według pola group. Wypróbuj Ctrl/Cmd+S, Ctrl/Cmd+/ lub Ctrl/Cmd+K w dowolnym miejscu tej strony.",
+ "cs14a4a1": "Sekwencje",
+ "ict4nfa3": "Oddziel kroki spacjami, aby uzyskać skróty w stylu Gmaila: 'g i' działa, gdy w ciągu sekundy po g naciśniesz i. Klawisz, który kontynuuje sekwencję, należy do niej, więc zwykłe powiązanie n poniżej nie reaguje na n z sekwencji. Tak jak pojedyncze klawisze, sekwencje bez modyfikatora są ignorowane podczas pisania w polu.",
+ "0y8bk02b": "Wyłączone powiązanie",
+ "0zpc8lm5": "Powiązanie z disabled pozostaje na liście w nakładce (przygaszone), ale już nie działa – przydatne do warunkowego włączania skrótów bez przebudowywania tablicy.",
+ "r6wdl8mu": "Tablica kombinacji klawiszy rejestrowanych globalnie – zobacz typ poniżej",
+ "keemxqfl": "Renderuje widoczną listę zarejestrowanych skrótów (w przeciwnym razie komponent jest niewidoczny i tylko nasłuchuje)",
+ "p35k8er1": "Kombinacja klawiszy, np. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' to Cmd na Macu, a Ctrl gdzie indziej), lub ich sekwencja oddzielona spacjami: 'g i' to g, a potem i w ciągu sekundy",
+ "xkzoght1": "Nazwa wyświetlana w nakładce",
+ "7b3774b6": "Callback wywoływany po naciśnięciu kombinacji",
+ "d3kgj4ww": "Grupuje powiązane skróty w nakładce",
+ "e4bsjvbe": "Tymczasowo wyłącza to powiązanie bez usuwania go z tablicy"
+}

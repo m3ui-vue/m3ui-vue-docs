@@ -1,0 +1,22 @@
+{
+ "i4adg3sl": "Historia",
+ "n96t0rq2": "Stan i kontrolki nadrzędnego komponentu MFlow, dostępne z dowolnego komponentu renderowanego w jego wnętrzu: panelu w slocie domyślnym, twojego węzła w slocie <0>#node-<type></0>. Poza płótnem to samo udostępnia ref szablonu MFlow, z jedną różnicą wynikającą z Vue: przez ref szablonu refy są już rozpakowane (<1>flow.value.viewport.zoom</1>, <2>flow.value.canUndo</2>), a <3>useFlow()</3> zwraca je jako refy (<4>flow.viewport.value.zoom</4>). <5>useFlowNode()</5> daje komponentowi węzła jego <6>node</6>, <7>selected</7> i <8>dragging</8>. Z punktu wejścia <9>/flow</9>.",
+ "60aotie3": "Własny pasek stanu",
+ "d1uujo95": "Komponent w slocie domyślnym MFlow odczytuje powiększenie i zaznaczenie, a przez useFlow zaznacza, wyśrodkowuje i usuwa.",
+ "yannapor": "Bieżący stan",
+ "vf8veboa": "Widok ({ x, y, zoom }) i rozmiar płótna w px",
+ "dapnfjuz": "Do zapisu: blokada",
+ "r5zd52ig": "Węzeł, jego zmierzony rozmiar, jego róg we współrzędnych diagramu (z uwzględnieniem elementów nadrzędnych)",
+ "33vop632": "Węzły nachodzące na dany węzeł lub prostokąt diagramu (aby upuścić jeden węzeł na drugi)",
+ "poml7otc": "Ścieżka SVG (d, współrzędne diagramu), wzdłuż której rysowane jest teraz połączenie, z uwzględnieniem jego własnej trasy i edgeSpacing: aby narysować je gdzie indziej, np. w eksportowanym obrazie",
+ "ofqal2jm": "Połączenie przebiegające blisko punktu diagramu (domyślny radius to 8): { edge, position, direction, routes? }, czyli miejsce na połączeniu, w które trafia punkt (przy snapToGrid: na siatce wzdłuż niego), jego kierunek w tym miejscu oraz, dla połączenia z własną trasą, trasy zachowujące kształt obu połówek po podziale. Do upuszczania czegoś na połączenie, np. węzła łączącego",
+ "dgmfhlp5": "Między współrzędnymi strony a współrzędnymi diagramu (np. aby upuścić element przeciągnięty z palety)",
+ "vr7cct57": "Przesuwają widok, domyślnie z animacją",
+ "8mopinir": "Dopasowanie (padding, nodes, maxZoom…) i powiększenie",
+ "g3la6gdh": "Edycja w krokach, które można cofnąć",
+ "n4rtunzw": "Kilka zmian jako jeden krok cofania: każda podana lista zastępuje bieżącą (np. dodanie węzła razem z jego połączeniem, obrócenie elementów i wyczyszczenie tras ich połączeń…)",
+ "qahq33do": "Rozmieszcza węzły od razu, z animacją i możliwością cofnięcia",
+ "r0ycv2x7": "Schowek (wspólny dla wszystkich MFlow na stronie). Przy snapToGrid wklejanie w punkcie utrzymuje kopie na siatce",
+ "jdc8ya7k": "Kopie zaznaczenia (razem z połączeniami wewnątrz niego), przesunięte o krok i zaznaczone; schowek pozostaje bez zmian. Ctrl+D",
+ "gazeraam": "Przeciąga węzeł wskaźnikiem, który jest już wciśnięty: dodaj węzeł z palety poza płótnem i przekaż zdarzenie, a węzeł podąży za wskaźnikiem (linie pomocnicze, wpinanie w połączenie), aż go puścisz"
+}

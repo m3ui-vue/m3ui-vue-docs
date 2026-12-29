@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "Uma tela de abertura sobre o app inteiro enquanto ele inicia: o logo (uma imagem ou um Material Symbol) centralizado sobre a cor de superfície, o nome do app, um indicador de carregamento se demorar e uma saída em que o logo cresce um pouco enquanto tudo se esmaece. O M3 deixa a tela de abertura para a plataforma, então este não é um componente da especificação; é a peça que dá continuidade ao splash próprio de um app nativo (Android, iOS) enquanto o seu carrega os dados.",
+ "xx3vs8su": "Ao iniciar",
+ "gtxvszmk": "Comece com ele visível e desligue-o quando o app estiver pronto. Passado o loadingDelay, aparece um indicador de carregamento.",
+ "g2s1kxd9": "Em um app nativo",
+ "1hjlfnnx": "O sistema mostra seu próprio splash enquanto a WebView inicia. Mantenha-o até que o MSplash esteja na tela e então oculte-o em <0>@shown</0> (que espera a imagem do logo e as fontes, para que nada pisque no meio):",
+ "ees7iwfh": "Dê ao splash nativo o mesmo fundo e o mesmo logo do MSplash: no Android, o Capacitor mostra sua própria imagem de splash (<0>res/drawable/splash</0>) entre o ícone do sistema e a sua página. Veja <1>Capacitor</1>.",
+ "6q0rug2r": "Enquanto está na tela (até sua saída terminar), <0><html></0> recebe <1>data-m3-splash</1>, para as partes da janela que nenhum elemento da página consegue cobrir: no Electron com controles nativos, o MTitleBar pinta os botões do sistema com a cor do splash, para que se misturem a ele.",
+ "z8h0rvtz": "Visível enquanto for true (comece com true); false executa a saída, depois de minDuration",
+ "wwbjkpm5": "URL da imagem do logo",
+ "o9yjgjbf": "Um Material Symbol em vez de uma imagem",
+ "c2qiv5pj": "O tamanho do logo em px",
+ "jd4bq3d0": "O nome do app, abaixo do logo (também seu nome acessível)",
+ "51m5mh2b": "Mostra um indicador de carregamento se ele ainda estiver visível depois de loadingDelay",
+ "9swdx4ed": "ms até o indicador de carregamento aparecer",
+ "qgtaf8r1": "Fica visível pelo menos este tempo (ms), para que uma inicialização rápida não o faça piscar",
+ "q695e3b7": "Substitui o logo",
+ "9ajezef3": "Abaixo de tudo, na parte inferior, respeitando a área segura (uma linha da marca, uma versão)",
+ "jsarp43c": "Na tela com o logo carregado (imagem decodificada, fontes prontas): o momento de ocultar um splash nativo que esteja por baixo",
+ "wxwy8quj": "A saída terminou e ele não está mais na tela"
+}

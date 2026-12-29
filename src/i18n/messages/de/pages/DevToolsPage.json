@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Komponenten für Entwicklerwerkzeuge, IDEs und Admin-Konsolen: ein Commit-Graph, ein Hex-Editor, ein Dateiexplorer, ein andockbarer Arbeitsbereich mit Editor-Tabs, ein API-Client, ein Netzwerk-Panel, ein Test-Explorer, eine CI-Pipeline, Einstellungen für Tastenkürzel und mehr, aus Teilen von Material 3 gebaut (keine davon ist eine Komponente der M3-Spezifikation). Sie zeigen und bearbeiten Daten, die du ihnen gibst, und lösen Events aus; nichts hier sendet von sich aus Anfragen oder führt Tests aus. Alles im Haupteinstiegspunkt, ohne Abhängigkeiten: Die Spuren des Commit-Graphen, der Dock-Baum und der Byte-Inspektor sind kleine eigene Engines der Bibliothek, die auch als einfache Funktionen exportiert werden.",
+ "hinibtkr": "Ein Commit-Verlauf mit seinem Graphen: Spuren, Kurven für Branches und Merges in Akzentfarben, Refs als Chips, Datumsangaben per Intl. Virtualisiert.",
+ "xj070qu4": "Binärdaten in Hex und ASCII nebeneinander: Bearbeitung pro Nibble, Sprung zum Offset, Byte-Gruppen und ein Dateninspektor, Little oder Big Endian.",
+ "3xlxbke8": "Eine Dateimanager-Ansicht: Ordnerbaum, Liste oder Raster, Breadcrumbs, Icons nach Dateityp, Mehrfachauswahl, Umbenennen an Ort und Stelle und Verschieben per Ziehen.",
+ "yzvsykaf": "Ein IDE-Arbeitsbereich aus andockbaren Panels mit Tabs: Ziehe einen Tab, um Gruppen zu teilen oder zu verbinden, maximiere sie und speichere das Layout als JSON.",
+ "oe1h2ng2": "Editor-Tabs: ein Punkt für ungespeicherte Änderungen, der zum Schließen-Symbol wird, angeheftete Tabs, Umordnen per Ziehen, Schließen per Mittelklick, Überlauf- und Kontextmenüs.",
+ "rvv5a0jx": "Ein Request-Builder im Stil von Postman: Methode, URL im Gleichlauf mit ihren Parametern, Authentifizierung, Header und Body, dann Senden.",
+ "ij0q1qgr": "Die Antwort: Status nach Klasse, Zeit und Größe, der Body formatiert, roh oder als Vorschau, Header und Cookies.",
+ "crcxz69h": "Ein Netzwerkprotokoll wie in den DevTools mit einem Wasserfall aus DNS, Verbindung, TLS, Warten und Download, virtualisiert.",
+ "xju9nlix": "Ein Test-Explorer: Suites und Tests mit Status und Dauer, Filter und Fehlschläge mit Diff.",
+ "904b07yo": "Eine CI-Pipeline aus Stufen von Jobs mit Verbindungslinien, laufender Dauer, Wiederholung und manuellen Läufen.",
+ "24oxzf2a": "Einstellungen für Tastenkürzel: Nimm ein Kürzel auf, indem du es drückst, mit Konflikten, Suche und Zurücksetzen.",
+ "87djguk4": "Ein endloses Laufband aus Logos, Schlagzeilen oder Karten, das bei Hover anhält und an den Rändern ausläuft."
+}

@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Wraps a scrollable list and emits load when an IntersectionObserver sentinel at the bottom becomes visible — hand it your own fetch-more logic.",
+ "ghykmk2j": "Infinite Scroll",
+ "mdjidluu": "Automatically loads more content when scrolling near the bottom (scroll the box below).",
+ "qr63wvom": "With disabled, no observer is attached and load never fires — useful for a list that's already complete without showing the 'ended' messaging.",
+ "9ppwpjll": "Currently loading more items — shows the loading slot",
+ "1i5aye72": "Disable the load trigger entirely (no observer attached)",
+ "84o9wf7x": "Distance in px from the sentinel before it triggers load",
+ "rvuiu07r": "Text shown while loading (defaults to the locale string, 'Loading...')",
+ "0pw1u9m9": "Text shown when ended (defaults to the locale string, 'No more items')",
+ "bv8lorbd": "No more items to load — shows the end slot and stops observing",
+ "3pesndmi": "Emitted when the sentinel scrolls into view and more items should be fetched",
+ "jaiz97in": "The content list itself",
+ "wjctwyvk": "Custom loading indicator, shown when loading is true",
+ "0hgiedd9": "Custom end-of-list content, shown when ended is true",
+ "5f5v67i9": "Content shown when neither loading nor ended (empty by default)"
+}

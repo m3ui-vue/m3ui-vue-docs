@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "날짜 선택기",
+ "0bpxe19f": "선택 가능한 날짜",
+ "g4e7wru1": "페이지에 바로 배치하는 날짜 선택기로, Compose의 <0>DatePicker</0>에 해당합니다. 제목, 헤드라인으로 표시되는 선택한 날짜, 직접 입력으로 바꾸는 토글이 있는 헤더가 월 그리드 위에 놓입니다. 확인 버튼 없이 값이 바로 바뀝니다. 선택기를 여는 필드가 필요하면 MDatePicker를, 취소 / 확인이 있는 대화상자가 필요하면 MDatePicker mode=\"modal\"을 사용하세요(내부 구성은 같습니다).",
+ "frzvyush": "날짜를 고르면 바로 값이 됩니다. 월 제목은 연도 그리드를 열고, 연필 아이콘은 날짜 직접 입력으로 전환합니다.",
+ "3uncps05": "날짜 입력",
+ "81f0v677": "display-mode=\"input\"은 Compose의 DateInput으로 시작합니다. 숫자만 받고 입력하는 대로 locale의 구분 기호를 그려 주며, 존재하지 않거나 yearRange를 벗어나거나 허용되지 않는 날짜이면 필드 아래에 오류를 표시합니다.",
+ "82h1hfeh": "Compose의 SelectableDates 샘플입니다. selectableDates는 토요일과 일요일을 막고, selectableYears는 2023년부터 허용합니다(그 이전 연도는 연도 그리드에서 비활성화됩니다).",
+ "6isjp7uc": "헤더 없이",
+ "m1m1zio1": "title false, show-headline false, show-mode-toggle false를 지정하면 달력만 남습니다. Compose에서 title = null, headline = null, showModeToggle = false로 지정한 것과 같습니다.",
+ "n43ydts2": "YYYY-MM-DD 형식의 선택한 날짜(v-model). 날짜를 고르거나 유효한 날짜를 끝까지 입력하는 즉시 변경. 입력 중인 날짜가 미완성이거나 허용되지 않으면 null",
+ "yvjf6up8": "월 그리드, 또는 locale 순서에 따른 날짜 직접 입력(Compose의 DisplayMode). v-model:display-mode로 토글의 선택 유지",
+ "okp1kj9q": "헤드라인 위의 제목. false이면 숨김(Compose의 title = null). 기본값: locale의 \"날짜 선택\"",
+ "hplmifkv": "선택한 날짜가 있는 헤드라인 표시(날짜가 없으면 \"선택한 날짜\" / \"입력한 날짜\")",
+ "3emxhsa4": "min/max에 더해 고를 수 있는 날짜(Compose의 SelectableDates.isSelectableDate). 각 날짜를 YYYY-MM-DD로 받아 호출되며, false이면 비활성화된 상태로 표시하고 직접 입력해도 거부",
+ "z3ewe4vl": "연도 그리드에 나오고 직접 입력한 날짜가 속할 수 있는 첫 연도와 마지막 연도",
+ "i5et8s96": "월 제목을 월 버튼(한 번의 탭으로 이동하는 열두 달 그리드)과 연도 버튼(연도 그리드)으로 분리. 선택기가 연도로만 이동하는 M3에는 없음. createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })로 앱 전체에 설정 가능",
+ "kj7uytim": "월/요일 이름과 직접 입력하는 날짜의 순서에 쓰는 locale. 기본값은 앱에 설정된 locale(createM3UI({ locale }))",
+ "ax5u4eiz": "선택한 날짜. v-model에 사용",
+ "qub1y2aa": "헤드라인 위의 제목",
+ "6rsu1m3g": "헤드라인. 기본은 선택한 날짜"
+}

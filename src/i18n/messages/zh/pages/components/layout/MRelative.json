@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "为容器设置 <0>position: relative</0> 的包装组件。用作 MAbsolute 子组件的定位父元素。",
+ "btpqbdpn": "没有 prop",
+ "kncmvuii": "MRelative 没有 prop，它渲染 <0><div class=\"relative\"><slot /></div></0>，只是创建一个相对定位的上下文。两者结合使用的完整示例，请看 MAbsolute 页面。"
+}

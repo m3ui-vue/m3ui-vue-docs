@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "完整的应用外壳：drawer、header、content、footer 和 fab 这几个 slot。",
+ "xvq98qiq": "应用外壳",
+ "6g0j122h": "完整的应用 layout，带 drawer、header、content、footer 和 fab 这几个 slot。使用 height prop 可将它嵌入容器，而不是填满视口。",
+ "5kvm6yen": "抽屉在右侧",
+ "3zmrx6nf": "使用 drawerRight 将抽屉放在右侧。搭配 MNavigationDrawer side=\"right\"，边框才会出现在正确的一侧。",
+ "flge978l": "容器高度（CSS 值）。设为 \"100%\" 可适应父元素，而不是视口",
+ "n13qj8dv": "将 drawer slot 放在 layout 的右侧",
+ "nswuemzp": "侧边导航（例如 MNavigationDrawer）。使用 drawerRight prop 可将其放在右侧",
+ "xylsem3q": "顶部栏（例如 MTopAppBar）",
+ "2cvd44gy": "可滚动的主要内容",
+ "o7vig4up": "底部栏或状态区域",
+ "wgp0oy5h": "渲染在滚动区域之外的悬浮元素（例如 MFab）"
+}

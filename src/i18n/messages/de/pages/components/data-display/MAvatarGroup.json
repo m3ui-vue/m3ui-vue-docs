@@ -1,0 +1,18 @@
+{
+ "34gmp8dx": "Ein Stapel überlappender Avatare für die Beteiligten an etwas: wer ein Dokument bearbeitet, wer im Chat ist, wer gerade da ist. Jeder kann einen Anwesenheitspunkt tragen, der Rest wird zu „+N“ zusammengefasst, und beim Darüberfahren oder Hineintabben fächert sich der Stapel auf; jeder Avatar nennt seine Person in einem Tooltip.",
+ "vl0gw4ps": "Größen und Überlauf",
+ "zlb69yfa": "Fahre über einen Stapel, um ihn aufzufächern. Drücke +N, um zu sehen, für wen es steht.",
+ "gkluylal": "Auf einer farbigen Oberfläche",
+ "a0ir9cdo": "Setz ring-color auf die Oberfläche hinter dem Stapel, damit die Ringe sauber freistellen.",
+ "aa5vewys": "Die Personen, die vorderste zuerst",
+ "wqauj0dr": "Höchstzahl angezeigter Avatare; sind es mehr, wird der letzte Platz zu „+N“",
+ "69kz9n5z": "Durchmesser der Avatare in px",
+ "63z56xae": "Fächert den Stapel bei Hover und Tastaturfokus auf",
+ "d94mglny": "Der Ring zwischen überlappenden Avataren: die Farbe dessen, worauf sie liegen",
+ "t19z5ccf": "„+N“ wurde gedrückt, mit den Personen, für die es steht",
+ "tk9lg1rq": "Zeichnet einen einzelnen Avatar anstelle von Foto oder Initialen",
+ "ue98fy3x": "Tooltip, Initialen und Alternativtext",
+ "w4sdirqg": "Foto-URL",
+ "fwsr1hgl": "Anwesenheitspunkt",
+ "vdlwinc4": "Containerfarbe der Initialen (standardmäßig aus dem Namen abgeleitet)"
+}

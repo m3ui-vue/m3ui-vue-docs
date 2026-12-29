@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "Eine Zeile unter dem Titel",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "Statt einer langen Tour, die niemand zu Ende macht: was sich zu lernen lohnt, wie viel davon erledigt ist und für jeden Punkt eine kurze Tour oder ein Tutorial, in beliebiger Reihenfolge und jederzeit.",
+ "81ispafk": "Klicke auf einen Eintrag, um seine Tour zu starten. Wer sie abschließt, hakt ihn ab, und das wird gespeichert.",
+ "awijqkdi": "Was es zu tun gibt – siehe den Typ unten",
+ "6ldzxrn5": "Standard: der Text der Locale, „Erste Schritte“",
+ "2k90x5as": "Nur Header und Fortschritt (v-model:collapsed); ohne Angabe verwaltet die Checkliste den Zustand selbst",
+ "uts0nlkz": "Ein X, um sie endgültig auszublenden (das Event dismiss)",
+ "3xg94ns6": "Ein Eintrag wurde angeklickt. Seine Tour startet ebenfalls, falls eine registriert ist",
+ "jd9krfjz": "Der letzte Eintrag wurde gerade erledigt",
+ "xm6vomdc": "Das X wurde angeklickt: Blende die Checkliste aus",
+ "smk4ww64": "Eingeklappt oder ausgeklappt (v-model:collapsed)",
+ "12hta71m": "Ersetzt den Text eines Eintrags",
+ "1ojslhuu": "Erscheint unter dem Header, sobald alles erledigt ist",
+ "su41s7s3": "Sein Schlüssel und standardmäßig auch die Tour, die er startet",
+ "hs151wy4": "Was zu tun ist",
+ "m0n3rfl2": "Sichtbar, bis der Eintrag erledigt ist",
+ "hntlxv1d": "Die Tour, die er startet, wenn sie nicht id entspricht",
+ "innucwc6": "Wenn die App es besser weiß als die Tour (die Bestellung existiert schon). Standard: Die Tour wurde abgeschlossen"
+}

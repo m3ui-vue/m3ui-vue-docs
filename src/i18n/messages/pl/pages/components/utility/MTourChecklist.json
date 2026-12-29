@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "Wiersz pod tytułem",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "Zamiast jednego długiego przewodnika, którego nikt nie kończy: lista rzeczy wartych poznania, liczba ukończonych i krótki przewodnik lub samouczek do każdej z nich, w dowolnej kolejności i w dowolnym momencie.",
+ "81ispafk": "Kliknij element, aby uruchomić jego przewodnik. Ukończenie go odhacza element, a stan jest zapamiętywany.",
+ "awijqkdi": "Co jest do zrobienia – zobacz typ poniżej",
+ "6ldzxrn5": "Domyślnie tekst z locale: 'Pierwsze kroki'",
+ "2k90x5as": "Tylko nagłówek i postęp (v-model:collapsed); bez tego propa lista sama zarządza swoim stanem",
+ "uts0nlkz": "Przycisk X, który zamyka listę na dobre (zdarzenie dismiss)",
+ "3xg94ns6": "Kliknięto element. Uruchamia się też jego przewodnik, jeśli jest zarejestrowany",
+ "jd9krfjz": "Właśnie ukończono ostatni element",
+ "xm6vomdc": "Kliknięto X: ukryj listę",
+ "smk4ww64": "Zwinięta lub rozwinięta (v-model:collapsed)",
+ "12hta71m": "Zastępuje tekst elementu",
+ "1ojslhuu": "Wyświetlany pod nagłówkiem, gdy wszystko jest ukończone",
+ "su41s7s3": "Klucz elementu, a domyślnie także przewodnik, który uruchamia",
+ "hs151wy4": "Co zrobić",
+ "m0n3rfl2": "Widoczny do czasu ukończenia",
+ "hntlxv1d": "Przewodnik, który uruchamia, jeśli jest inny niż id",
+ "innucwc6": "Gdy aplikacja wie lepiej niż przewodnik (zamówienie już istnieje). Domyślnie: przewodnik został ukończony"
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 /**
  * The Colors page's map of the scheme: the accent roles as columns (fill over container), the status extensions,
  * the surfaces as a staircase from dim to bright and lowest to highest, then inverse, outline and fixed. Every block
@@ -43,9 +44,9 @@ const pairName = computed(() => {
   const n = selected.value
   const p = current.value
   const other = (p.bg.includes(`--color-${n})`) ? p.fg : p.bg).match(/--color-([\w-]+)/)?.[1]
-  if (n === 'outline' || n === 'outline-variant') return 'a border on surface'
+  if (n === 'outline' || n === 'outline-variant') return tr('a border on surface')
   if (n === 'scrim' || n === 'shadow') return ''
-  return other ? (p.bg.includes(`--color-${n})`) ? `text on it: ${other}` : `sits on ${other}`) : ''
+  return other ? (p.bg.includes(`--color-${n})`) ? tr('text on it: {role}', { role: other }) : tr('sits on {role}', { role: other })) : ''
 })
 
 function pick(name: string) {

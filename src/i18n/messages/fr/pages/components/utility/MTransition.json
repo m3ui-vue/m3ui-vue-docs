@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Anime aussi la première vue",
+ "is7w3boe": "Les transitions de Material 3 entre les vues. L’axe partagé fait entrer la nouvelle vue par le côté pendant que l’ancienne sort, toutes deux en fondu, pour avancer et revenir en arrière (passez reverse au retour). Le fondu enchaîné efface l’ancienne vue et fait apparaître la nouvelle avec un léger zoom, pour des destinations sans lien entre elles, comme les onglets d’une barre de navigation. Entourez la vue et changez sa key ; cela fonctionne aussi autour du composant d’un RouterView.",
+ "0tf1ohjm": "Axe partagé",
+ "68ucqzyf": "Descendez d’un niveau et revenez : en avançant, la vue entre par la fin ; au retour, par le début.",
+ "a7h4biff": "Fondu enchaîné",
+ "4dlw41ix": "Changez d’onglet : l’ancien contenu disparaît en fondu, le nouveau apparaît en fondu avec un zoom.",
+ "bamillvb": "shared-axis fait glisser entre des vues liées par une relation avant/arrière ; fade-through passe en fondu entre des destinations sans lien",
+ "m6rovobl": "Axe partagé : joue la version de retour (la nouvelle vue vient du côté début, sous l’ancienne)",
+ "3u30rynk": "La vue actuelle. Donnez-lui une clé qui change avec elle (ou utilisez v-if / v-else) ; les deux vues se superposent pendant l’animation"
+}

@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "Eine Liste von Quests, jede mit ihren Zielen (Kontrollkästchen oder Zähler wie 4 / 6 mit eigenem Balken), ihrem Gesamtfortschritt (nur erforderliche Ziele, Zähler anteilig), Belohnungs-Chips und einem Header, der sie einklappt (MCollapse). Ist das letzte erforderliche Ziel erledigt, feiert die Quest einmal: Ihr Badge morpht zur Sonne und schnellt mit der Expressive-Feder hoch, die Karte wechselt zur Erfolgsfarbe, <0>complete</0> wird ausgelöst und angesagt, mit <1>celebrate</1> samt Konfetti. Mit <2>editable</2> lassen sich die Ziele abhaken und zählen. Keine Komponente der M3-Spezifikation.",
+ "izw8qxvb": "Questlog",
+ "7sebr7kc": "Bearbeitbare Ziele mit v-model:quests, offene Quests mit v-model:expanded und Konfetti beim Abschluss. Schließe die Kräuter ab (noch drei Wurzeln, ein Moos), um es zu sehen.",
+ "usdvofcv": "Onboarding-Checkliste",
+ "4cxqo200": "Dieselben Teile fürs Onboarding in einem Produkt, mit einem Button zum Einlösen aus dem Slot actions, sobald alles erledigt ist.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests mit editable)",
+ "gtn0wp45": "IDs der offenen Quests (v-model:expanded). Ohne Angabe: alle offen, intern verwaltet",
+ "6y4nsd2b": "Ziele mit Kontrollkästchen lassen sich umschalten, Zähler bekommen Buttons für − / +",
+ "r3jqezhr": "Konfetti aus einer Quest, wenn sie abgeschlossen wird (useConfetti)",
+ "pmgowg3x": "Akzentfarbe für Quests ohne eigene: eine M3-Rolle oder eine beliebige CSS-Farbe",
+ "s8ls1f4n": "Barrierefreier Name (Standard: „Quests“ aus der Locale)",
+ "wb0xal4b": "Ein Ziel hat sich geändert (editable)",
+ "oznwd4ji": "Eine Quest wurde geöffnet oder geschlossen",
+ "z3lmdh54": "Alle erforderlichen Ziele der Quest sind erledigt (einmal pro Abschluss)",
+ "fruzq2dx": "Inhalt der Zeile eines Ziels anstelle seiner Beschriftung",
+ "3n3jjiyp": "Am Ende einer offenen Quest: ein Button zum Verfolgen, Abbrechen oder Einlösen"
+}

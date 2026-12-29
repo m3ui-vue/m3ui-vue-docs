@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Navegação entre páginas: anterior/próxima com um rótulo de intervalo calculado automaticamente, ou os próprios números das páginas (variant=\"pages\"). Os textos (“1–10 de 25”, “Página 1 de 3” e os rótulos dos botões) vêm do locale do app.",
+ "b8o7pr7t": "Paginação",
+ "jxhirajg": "Navegação entre páginas com cálculo automático do intervalo.",
+ "j61plxem": "Números das páginas",
+ "pwv3vlyw": "variant=\"pages\" exibe a primeira e a última página, a atual com siblings de cada lado e reticências (…) só onde elas ocultam duas ou mais páginas, para que a barra mantenha a largura enquanto você muda de página. showFirstLast adiciona botões para ir às pontas (nas duas variantes); showRange adiciona o rótulo de intervalo.",
+ "a42orl9h": "Total pequeno",
+ "3k6amkr8": "Com um total menor que perPage, há uma só página e os dois botões ficam desativados.",
+ "zktx2lhe": "Página atual (a partir de 1)",
+ "riyf444f": "Itens por página",
+ "sxw8nbfc": "Número total de itens",
+ "p94hobmr": "simple: rótulo de intervalo + anterior/próxima. pages: os números das páginas entre anterior e próxima",
+ "0k20je2y": "Com pages: quantas páginas aparecem de cada lado da atual antes das reticências (…)",
+ "dcpzqdib": "Adiciona botões de primeira e última página nas pontas",
+ "gd4pmw54": "Com pages: exibe também o rótulo de intervalo (“1–10 de 25”)",
+ "68u1k6za": "Para lugares estreitos (um celular): 'simple' deixa de exibir o texto “Página 1 de 3” (o intervalo já diz onde você está), 'pages' não exibe páginas vizinhas da atual nem o rótulo de intervalo. O MTable e o MDataTable a ativam quando ficam mais estreitos que seu mobileBreakpoint",
+ "awayqm3b": "Emitido quando um botão de página é clicado; atualize page com ele para ter um vínculo bidirecional no estilo v-model"
+}

@@ -1,0 +1,17 @@
+{
+ "kuqbbzrc": "Live feed",
+ "slftyvsz": "Renders a timestamp as human-readable relative text (\"5 minutes ago\", \"in 2 hours\") that keeps itself up to date, formatted with the native Intl.RelativeTimeFormat. It renders a semantic <0><time></0> element, and hovering it shows the full absolute date.",
+ "nhx69mej": "Auto-updating relative time",
+ "hshuhku4": "Formatting comes from the native Intl.RelativeTimeFormat, so every language works with no locale files. It re-renders at a pace that matches how recent the value is: every second near 'now', backing off to hourly once it's days old.",
+ "y6k9iigx": "Post a few messages and leave them there: each timestamp starts at 'now' and keeps counting up by itself, with no timer in your code. Hover a time to see the exact date.",
+ "qwywnl1q": "Countdown across now",
+ "i9ml1bey": "A future value counts down second by second ('in 15 seconds'), passes 'now', and then keeps going as a past value ('5 seconds ago'), all on its own.",
+ "nnjcnhvf": "Every unit",
+ "zl69g5en": "The unit is picked from the distance to now, from seconds up to years. Close values use natural words where the language has them: 'yesterday', 'tomorrow', 'last week', 'next month'.",
+ "18uq1pej": "Any language",
+ "3jto9kv0": "Pass locale per instance, or let it follow the app's locale from createM3UI. Right-to-left languages like Arabic work too.",
+ "75ip05gk": "Input formats",
+ "8gu5bbkc": "value accepts an ISO string straight from an API, epoch milliseconds, or a Date.",
+ "5d7xei43": "Required. The timestamp to format: an ISO string, epoch milliseconds, or a Date",
+ "l9jbwx1b": "BCP-47 locale tag (e.g. 'es-ES'). Defaults to the app's locale (from createM3UI/useLocale), then the browser's locale"
+}

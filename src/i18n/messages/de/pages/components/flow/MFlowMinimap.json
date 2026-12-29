@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Wo sie über dem Canvas sitzt",
+ "wte4q2vt": "Eine kleine Übersicht über ein MFlow: jeder Knoten als Block, der sichtbare Teil umrandet. Klicke oder zieh darin, um die Ansicht dorthin zu bewegen; das Mausrad darüber zoomt. Setz sie in den Standard-Slot von MFlow. Aus <0>/flow</0>.",
+ "5e5y0q1c": "Nach Status gefärbt",
+ "2ttgbada": "Eine Pipeline, die länger ist als der Canvas: Die Minimap färbt jede Stufe mit nodeColor nach ihrem Status (fertig, läuft, wartet).",
+ "9anurzbh": "Ihre Größe in px",
+ "jsg93pee": "Die Füllung eines Knotens, eine beliebige CSS-Farbe; Standard outline-variant, primary bei Auswahl",
+ "pjbqn001": "Klicken oder Ziehen darin bewegt die Ansicht",
+ "79glc2yr": "Das Mausrad darüber zoomt"
+}

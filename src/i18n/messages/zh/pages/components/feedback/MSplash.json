@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "应用启动期间覆盖整个应用的启动画面：logo（图片或 Material Symbol）居中显示在表面颜色上，还有应用名称，耗时较长时显示加载指示器，退出时 logo 略微放大，同时一切淡出。M3 把启动画面交给平台处理，因此它不是规范中的组件；它的作用是在你的应用加载数据时，衔接原生应用自己的启动画面（Android、iOS）。",
+ "xx3vs8su": "启动时",
+ "gtxvszmk": "一开始就显示它，应用就绪后再关闭。超过 loadingDelay 后会出现加载指示器。",
+ "g2s1kxd9": "在原生应用中",
+ "1hjlfnnx": "WebView 启动期间，系统会显示自己的启动画面。让它保持显示，直到 MSplash 出现在屏幕上，再在 <0>@shown</0> 时隐藏它（该事件会等待 logo 的图片和字体，因此中间不会闪烁）：",
+ "ees7iwfh": "让原生启动画面使用与 MSplash 相同的背景和 logo：在 Android 上，Capacitor 会在系统图标和你的页面之间显示它自己的启动图片（<0>res/drawable/splash</0>）。参见 <1>Capacitor</1>。",
+ "6q0rug2r": "它在屏幕上期间（直到退出动画结束），<0><html></0> 带有 <1>data-m3-splash</1>，用于处理页面元素无法覆盖的窗口外框：在使用原生控件的 Electron 中，MTitleBar 会用启动画面的颜色绘制系统按钮，让它们融为一体。",
+ "z8h0rvtz": "为 true 时显示（初始值应设为 true）；false 会在 minDuration 之后播放退出动画",
+ "wwbjkpm5": "logo 的图片 URL",
+ "o9yjgjbf": "用 Material Symbol 代替图片",
+ "c2qiv5pj": "logo 的尺寸，单位 px",
+ "jd4bq3d0": "应用名称，位于 logo 下方（也是它的无障碍名称）",
+ "51m5mh2b": "超过 loadingDelay 后仍在显示时，显示加载指示器",
+ "9swdx4ed": "加载指示器出现前等待的 ms 数",
+ "qgtaf8r1": "显示后至少停留这么久（ms），避免启动很快时一闪而过",
+ "q695e3b7": "替换 logo",
+ "9ajezef3": "位于所有内容下方的底部，避开安全区域（品牌标语、版本号）",
+ "jsarp43c": "已显示在屏幕上，且 logo 已加载（图片已解码、字体已就绪）：此时可以隐藏下面的原生启动画面",
+ "wxwy8quj": "退出动画已结束，启动画面已消失"
+}

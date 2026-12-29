@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Error color on the confirm button, for destructive actions",
+ "61ww7sx0": "“Are you sure?” as one line of code: <0>await confirm({ … })</0> opens an MConfirmDialog and resolves <1>true</1> or <2>false</2>. Nothing to place in your template and no v-model to wire: like <3>useToast</3>, the dialog mounts itself the first time it's needed, with your app's locale.",
+ "spq0a6iq": "Confirm a destructive action",
+ "8ylgvkpa": "danger paints the confirm button in the error color.",
+ "tq1too0m": "Doing the work in the dialog",
+ "s2y070o9": "With onConfirm the dialog stays open while the work runs, its button spinning; if it throws, the dialog stays for another try. Try Publish above: the first attempt fails on purpose.",
+ "xpxxh4fy": "Callable anywhere in the browser, including outside components (a store, a router guard)",
+ "h9im8chp": "Opens the dialog; true when confirmed, false when cancelled (Cancel, Escape, the close button or the scrim). A call while one is open waits its turn. On the server it resolves false at once",
+ "94wli8q7": "The question, or what will happen",
+ "y8bq3of2": "Confirm button label; the locale's confirm when omitted",
+ "03yw24wj": "Cancel button label; the locale's cancel when omitted",
+ "ebrta6lg": "Work to do with the dialog still open: the button spins until it settles, then the promise resolves true. If it throws, the dialog stays open to retry or cancel (report the error yourself, e.g. with a toast)"
+}

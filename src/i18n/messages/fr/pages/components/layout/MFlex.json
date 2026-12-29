@@ -1,0 +1,13 @@
+{
+ "jjjsomhq": "Utilise inline-flex au lieu de flex",
+ "16eh34jx": "Un léger wrapper autour de flexbox, piloté par des props — direction, alignement, justification, espacement et retour à la ligne.",
+ "7sehp5mj": "Disposition en ligne",
+ "srwzpoq2": "Flex horizontal avec espacement et centrage.",
+ "ouzm8ewv": "Justification du contenu",
+ "tki9hstd": "Répartissez les éléments le long de l’axe principal.",
+ "us615olb": "Direction du flex",
+ "xsrzlkel": "Alignement sur l’axe secondaire (align-items)",
+ "gk24jwf4": "Alignement sur l’axe principal (justify-content)",
+ "0tw6dugm": "Espacement entre les éléments",
+ "o4c7ww6q": "Autorise les éléments à passer à la ligne"
+}

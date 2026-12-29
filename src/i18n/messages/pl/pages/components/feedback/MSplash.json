@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "Ekran startowy na całą aplikację, widoczny podczas jej uruchamiania: logo (obraz lub ikona Material Symbols) wyśrodkowane na kolorze powierzchni, nazwa aplikacji, wskaźnik ładowania, jeśli trwa to dłużej, oraz wyjście, w którym logo lekko rośnie, gdy wszystko zanika. M3 pozostawia ekran startowy platformie, więc to nie jest komponent ze specyfikacji; to element, który przejmuje pałeczkę po natywnym ekranie startowym aplikacji (Android, iOS), gdy twoja wczytuje dane.",
+ "xx3vs8su": "Przy uruchamianiu",
+ "gtxvszmk": "Zacznij z widocznym ekranem i wyłącz go, gdy aplikacja będzie gotowa. Po upływie loadingDelay pojawia się wskaźnik ładowania.",
+ "g2s1kxd9": "W aplikacji natywnej",
+ "1hjlfnnx": "System pokazuje własny ekran startowy, gdy uruchamia się WebView. Utrzymaj go, dopóki MSplash nie znajdzie się na ekranie, a potem ukryj przy <0>@shown</0> (zdarzenie czeka na obraz logo i czcionki, więc po drodze nic nie mignie):",
+ "ees7iwfh": "Nadaj natywnemu ekranowi startowemu to samo tło i logo co MSplash: na Androidzie Capacitor pokazuje własny obraz startowy (<0>res/drawable/splash</0>) między ikoną systemu a twoją stroną. Zobacz <1>Capacitor</1>.",
+ "6q0rug2r": "Dopóki jest na ekranie (aż do końca animacji wyjścia), <0><html></0> ma atrybut <1>data-m3-splash</1>, z myślą o elementach okna, których nie zasłoni żaden element strony: w Electron z natywnymi kontrolkami MTitleBar maluje przyciski systemowe na kolor ekranu startowego, więc wtapiają się w tło.",
+ "z8h0rvtz": "Widoczny, gdy ma wartość true (zacznij od true); false odtwarza wyjście, po upływie minDuration",
+ "wwbjkpm5": "URL obrazu logo",
+ "o9yjgjbf": "Ikona Material Symbols zamiast obrazu",
+ "c2qiv5pj": "Rozmiar logo w px",
+ "jd4bq3d0": "Nazwa aplikacji pod logo (także nazwa dostępnościowa)",
+ "51m5mh2b": "Pokazuje wskaźnik ładowania, jeśli ekran jest nadal widoczny po upływie loadingDelay",
+ "9swdx4ed": "Liczba ms, po której pojawia się wskaźnik ładowania",
+ "qgtaf8r1": "Po pokazaniu pozostaje widoczny co najmniej tyle (ms), aby przy szybkim starcie tylko nie mignął",
+ "q695e3b7": "Zastępuje logo",
+ "9ajezef3": "Pod wszystkim, na dole, poza obszarem bezpiecznym (hasło marki, wersja)",
+ "jsarp43c": "Ekran jest widoczny z wczytanym logo (obraz zdekodowany, czcionki gotowe): to moment, aby ukryć pod nim natywny ekran startowy",
+ "wxwy8quj": "Animacja wyjścia dobiegła końca i ekran zniknął"
+}

@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "需要对等依赖",
+ "ol0qt5yi": "要编码的数据。必填，没有默认值。",
+ "zitrki2m": "svg 的 aria-label。默认为 value",
+ "yy1hx8fq": "以内联 SVG 渲染二维码：任何尺寸都清晰，不需要 canvas 或图片资源。来自 <0>/qrcode</0> 入口，因此不会增加主 bundle 的体积。",
+ "h4mjzunu": "MQRCode 需要 qrcode-generator 作为对等依赖。安装命令：<0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "二维码生成器",
+ "1zqdm1eg": "基本用法：指定 value 和 size，并提供无障碍标签；不提供时，用 value 本身作为 aria-label。",
+ "jdwi6cef": "码点样式",
+ "j4ei8j1k": "moduleStyle 控制码点本身，与 rounded 无关（后者只影响容器）。'square'（默认）是经典的可扫描网格；'dots' 会让每个码点变圆：只有不与相邻码点接触的角才会变圆，因此定位图案方块等相连的区域保持实心。两者的扫描效果完全相同。",
+ "qet4hn6h": "size 设置以像素为单位的宽高。二维码会重新绘制（而不是缩放），因此两种码点样式在任何尺寸下都保持清晰。",
+ "f40270ky": "颜色、边距与圆角",
+ "56o49ekb": "color/background 更改码点和背景的颜色，margin 控制静区（以码点为单位），rounded 切换容器自身的圆角。",
+ "19hlv7ty": "宽高，单位像素（正方形）",
+ "t7vwqmkg": "二维码四周的静区，以码点为单位",
+ "0m6xqo86": "级别越高，越能容忍损坏或遮挡，但码点也越密",
+ "szfpw8z0": "深色码点的颜色",
+ "6ygzxlc1": "浅色码点 / 背景的颜色",
+ "ag4c52bh": "让容器外侧的角变圆",
+ "yqyuidya": "经典的可扫描像素网格，或圆形（\"dots\"）码点，外观更柔和，同样可以正常扫描",
+ "u8855o73": "value 过长，无法以指定的 errorCorrectionLevel 编码时，代替 SVG 显示的内容"
+}

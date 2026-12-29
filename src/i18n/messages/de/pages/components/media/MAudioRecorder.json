@@ -1,0 +1,14 @@
+{
+ "x2pcbcq9": "Nimmt eine Sprachnotiz auf: während der Aufnahme eine Live-Wellenform und ein Timer (pausieren, fortsetzen, stoppen, verwerfen), danach die Aufnahme zum Anhören über ihrer eigenen Wellenform und zum Senden oder Verwerfen. Heraus kommt ein Blob mit seiner Dauer und den Pegelspitzen der Wellenform. Das Mikrofon ist nur während der Aufnahme an. Braucht https (oder localhost): Probier es auch auf einem Smartphone aus.",
+ "8e7vk4li": "Sprachnotizen, wie in einem Chat",
+ "3m3imfsl": "Aufnehmen, über der Wellenform anhören, dann senden: Gesendete Notizen stehen oben in der Liste und werden über ihre Blob-URL abgespielt. Auf eine Minute begrenzt.",
+ "q3s9qwv3": "Eine Template-Ref stellt <0>start()</0>, <1>pause()</1>, <2>resume()</2>, <3>stop()</3> und <4>discard()</4> bereit.",
+ "cummc4ja": "Die verwendete Aufnahme (v-model): { blob, url, duration, mimeType, peaks }. Im Ruhezustand mit Wiedergabe-Button und Wellenform zu sehen.",
+ "skmoez6c": "Stoppt nach so vielen Sekunden von selbst (0: kein Limit).",
+ "rjnnecwv": "Wie viele Balken die Wellenform hat (zugleich die Länge von peaks).",
+ "h3so17c3": "Überspringt das Anhören: Eine gestoppte Aufnahme wird sofort verwendet (wie das Senden beim Loslassen in einem Chat).",
+ "wtnwbpb0": "Das gewünschte Format, sofern der Browser es aufnehmen kann; standardmäßig WebM/Opus, sonst MP4 (Safari).",
+ "3mt0po2u": "Die verwendete Aufnahme: Lade den Blob hoch.",
+ "8n82tqdp": "Die verwendete Aufnahme oder null nach dem Verwerfen.",
+ "zh0pruii": "Das Mikrofon ist ausgefallen; die Komponente sagt das bereits selbst."
+}

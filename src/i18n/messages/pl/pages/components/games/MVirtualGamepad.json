@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "Ekranowy gamepad dotykowy do gier webowych na telefonach i tabletach: joystick analogowy z martwą strefą (lub D-pad), przyciski ABXY (lub A / B), przyciski boczne, select / start i opcjonalna prawa gałka. Stworzony do obsługi kilkoma palcami naraz: każda grupa śledzi własny wskaźnik, palec może przesuwać się po przyciskach ABXY lub D-padzie (na ukos naciska dwa kierunki), a puszczona gałka wraca na sprężynie. Odczytuj go przez zdarzenia (<0>stick</0>, <1>press</1>, <2>release</2>) albo odpytuj <3>state()</3> w pętli gry. Naciśnięciom towarzyszy reakcja haptyczna. Każda kontrolka jest też prawdziwym przyciskiem dla klawiatury i czytników ekranu (Spacja / Enter ją przytrzymuje, a strzałki wychylają gałkę z fokusem). Na stronach RTL pozostaje w układzie od lewej do prawej. Nie jest to komponent ze specyfikacji M3. Najlepiej wypróbować go na ekranie dotykowym.",
+ "6cclaziy": "Pilotuj statek",
+ "gnq3zzt0": "Strona odpytuje state() w każdej klatce: gałka steruje, przytrzymane B przyspiesza, A strzela. Odczyt pokazuje wartości analogowe po uwzględnieniu martwej strefy.",
+ "l6zml2m6": "D-pad w stylu retro",
+ "0jafvget": "left=\"dpad\" i right=\"ab\", odczytywane przez zdarzenia press: każde naciśnięcie przesuwa bohatera o jedno pole (przesuwaj kciukiem po padzie).",
+ "cacp35js": "Dwie gałki",
+ "o75f3c1j": "Obie gałki, przyciski boczne i przyciski menu, odczytywane przez zdarzenia (spróbuj dwoma kciukami naraz).",
+ "dpnpe6wm": "Przez ref szablonu: <0>state()</0> zwraca <1>{ left, right, buttons }</1> (gałki i Set przytrzymanych przycisków) do pętli gry, a także <2>isPressed(button)</2>.",
+ "6mlrhic2": "Lewa grupa",
+ "kku5bihb": "Przyciski ABXY",
+ "pc09zvpg": "Druga gałka analogowa obok przycisków ABXY",
+ "1rh5ocib": "Przyciski boczne L i R",
+ "ndc4ejq0": "Select i start na środku",
+ "xvyqcw9e": "Ułamek promienia gałki odczytywany jako 0 (wartości poza nim są przeskalowane do 0…1)",
+ "6lmf4e5e": "Rozmiar kontrolek",
+ "vfat955v": "Krótka reakcja haptyczna przy każdym naciśnięciu (haptic() z biblioteki, które może zastąpić natywna powłoka)",
+ "xkremrbb": "Nazwa dostępnościowa (domyślnie „Kontroler” z locale)",
+ "iya5nmao": "Gałka się poruszyła: x w prawo / y w dół w zakresie -1…1 (jak w Gamepad API), kąt w stopniach",
+ "34e26n2x": "Naciśnięto przycisk: 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "Puszczono przycisk",
+ "b7yp75sj": "Treść przycisku ABXY zamiast jego litery"
+}

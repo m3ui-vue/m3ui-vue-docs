@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "Una cubierta para raspar sobre cualquier contenido. Raspa con el dedo o el mouse; pasado <0>threshold</0>, el resto se desvanece y se emite <1>revealed</1>. Dale tamaño con una clase. Quienes usan teclado o lector de pantalla tienen un botón Descubrir (se llega con Tab), y hasta entonces el contenido permanece oculto para ellos.",
+ "2ubj0psg": "Cupón",
+ "xe1al079": "Raspa la tarjeta; hay confeti cuando se descubre.",
+ "mbhsrclm": "<0>#default</0>: lo que hay bajo la cubierta",
+ "vo6xyvo1": "<0>#cover</0>: contenido adicional sobre la cubierta, que desaparece con la primera raspada",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (ref de template)",
+ "qph0qpm8": "Color de la cubierta: un rol de M3 ('secondary') o cualquier color CSS",
+ "dj267mr1": "Una imagen pintada sobre la cubierta (del mismo origen o con CORS habilitado)",
+ "q6zcer7b": "Texto sobre la cubierta (por defecto, el del locale: “Rasca aquí”); vacío para no mostrar ninguno",
+ "itzsq52t": "Ancho de la raspada en px",
+ "41qdqzp4": "Proporción raspada a partir de la cual el resto se despeja solo",
+ "z7rd3duy": "No se puede raspar",
+ "jx8zyhqp": "Cuánto se ha raspado, de 0 a 1",
+ "uf10kajh": "Una vez, cuando desaparece la cubierta"
+}

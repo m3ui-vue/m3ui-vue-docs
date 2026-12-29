@@ -1,0 +1,7 @@
+{
+ "fzeqqubl": "Salones con mesas para restaurantes, bares y eventos: organízalos con una barra de herramientas y un inspector, dibuja paredes y zonas, coloca decoración (los tipos incluidos o los tuyos) y luego gestiona el servicio con cada mesa coloreada según un estado tuyo, mesas unidas y cualquier otra cosa que pongas encima. Deshacer y rehacer incluidos. Desde el punto de entrada principal, sin dependencias; useFloorPlan() sirve para crear tus propios controles.",
+ "z6ed7or8": "Mesas (con sillas, estados, insignias y uniones), zonas, paredes y decoración, a escala de su ancho; organízalo o gestiona el servicio en él.",
+ "dyfbxt9i": "Mover, dibujar paredes y zonas, agregar mesas y decoración, alinear y distribuir, duplicar, eliminar, deshacer y rehacer.",
+ "qvij6v2w": "Edita lo que está seleccionado, con un slot por tipo para tus propios campos.",
+ "6qd65k7v": "Los estados con sus colores y cantidades, y los asientos ocupados; elige uno para resaltar sus mesas."
+}

@@ -1,0 +1,16 @@
+{
+ "7mm43sx9": "With Actions",
+ "44elz2q9": "A titled content section with optional subtitle, header actions, and divider.",
+ "67g61fiu": "Basic Section",
+ "lfjioudi": "Section with title, subtitle, and content.",
+ "f27ijlv2": "Section with action buttons in the header.",
+ "vdjj7hsv": "Section title text",
+ "eoju989w": "Section subtitle text",
+ "bmgdmoxe": "Show divider below header",
+ "mg2xiu6q": "Gap between header and content",
+ "omfa8zfq": "Typography variant for the title",
+ "jgba3m15": "Custom title content (overrides title prop)",
+ "yuev17bo": "Custom subtitle content (overrides subtitle prop)",
+ "v2n51gld": "Action buttons displayed in the header row",
+ "1tyh7yld": "Main section content"
+}

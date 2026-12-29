@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import PropsTable from '@/components/PropsTable.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -94,12 +95,12 @@ const pieces = [
 ]
 
 const support: PropDef[] = [
-  { name: 'Native buttons recolored', type: 'Windows, Linux', description: "macOS's traffic lights have fixed colors (they're positioned in the bar's middle instead)" },
-  { name: 'Native theme', type: 'all', description: 'Dialogs, context menus, scrollbars; on macOS the frame too' },
-  { name: 'Accent color', type: 'Windows, macOS', description: 'null on Linux (no API for it). Changes are live on Windows' },
-  { name: 'Taskbar progress', type: 'Windows, macOS, Linux (Unity launchers)', description: "'indeterminate' animates on Windows; elsewhere it shows as a full bar" },
-  { name: 'Badge', type: 'macOS, Linux (Unity launchers)', description: 'On Windows use an overlay icon of your own (win.setOverlayIcon in main)' },
-  { name: 'Attention', type: 'all', description: 'Flashes the taskbar button until focused (Windows, Linux); bounces the dock once (macOS). Does nothing if the window has focus' },
+  { name: tr('Native buttons recolored'), type: 'Windows, Linux', description: "macOS's traffic lights have fixed colors (they're positioned in the bar's middle instead)" },
+  { name: tr('Native theme'), type: 'all', description: 'Dialogs, context menus, scrollbars; on macOS the frame too' },
+  { name: tr('Accent color'), type: 'Windows, macOS', description: 'null on Linux (no API for it). Changes are live on Windows' },
+  { name: tr('Taskbar progress'), type: 'Windows, macOS, Linux (Unity launchers)', description: "'indeterminate' animates on Windows; elsewhere it shows as a full bar" },
+  { name: tr('Badge'), type: 'macOS, Linux (Unity launchers)', description: 'On Windows use an overlay icon of your own (win.setOverlayIcon in main)' },
+  { name: tr('Attention'), type: 'all', description: 'Flashes the taskbar button until focused (Windows, Linux); bounces the dock once (macOS). Does nothing if the window has focus' },
 ]
 </script>
 

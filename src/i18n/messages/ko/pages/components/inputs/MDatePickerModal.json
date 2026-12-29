@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "연도 선택",
+ "huss0rt8": "날짜 직접 입력",
+ "0bpxe19f": "선택 가능한 날짜",
+ "3emxhsa4": "min/max에 더해 고를 수 있는 날짜(Compose의 SelectableDates.isSelectableDate). 각 날짜를 YYYY-MM-DD로 받아 호출되며, false이면 비활성화된 상태로 표시하고 직접 입력해도 거부",
+ "s9umuugt": "MDatePickerModal은 계속 작동하지만 이후 메이저 버전에서 제거될 예정입니다. 대신 <1>mode=\"modal\"</1>을 지정한 <0>MDatePicker</0>(같은 대화상자를 여는 필드)를 사용하거나, <3>MDialog</3> 안에 <2>MDatePickerInline</2>을 넣어 사용하세요.",
+ "615cs1n6": "가운데에 열리는 모달 날짜 선택기로, Compose의 DatePickerDialog가 DatePicker를 감싼 형태입니다. 월 그리드 또는 헤더의 토글로 전환하는 locale 순서의 날짜 직접 입력이 있고, 그 아래에 취소 / 확인이 있습니다. 내부 구성은 MDatePickerInline(페이지에 바로 배치하는 선택기)과 MDatePicker의 mode=\"modal\"과 같습니다.",
+ "neqdldoz": "모달 날짜 선택기",
+ "dsshfq4u": "달력과 키보드 입력 모드가 있는 모달 날짜 선택기입니다. 편집 아이콘으로 달력 보기와 텍스트 입력을 전환하세요. 월 제목을 탭하면 다른 연도로 이동합니다.",
+ "0zr9fjut": "월 제목(▾ 표시)을 누르면 M3처럼 연도 그리드가 열립니다. 연도를 고르면 월은 그대로 두고 그 해로 이동하며, 이어서 날짜를 고르면 됩니다. 화살표 키로 그리드 안을 이동합니다. 여기서는 생년월일을 고릅니다. yearRange는 1920년부터 2100년까지 나열하고, max(오늘)는 Compose의 선택 가능한 날짜처럼 올해 이후의 연도를 비활성화합니다.",
+ "0cgq6chl": "display-mode=\"input\"은 Compose의 DateInput으로 엽니다. 숫자만 받고 locale의 구분 기호를 그려 주는 윤곽선 필드입니다(스페인은 DD/MM/YYYY, 미국은 MM/DD/YYYY). 날짜가 아니거나 yearRange를 벗어나거나 허용되지 않는 날짜이면 Compose의 오류를 표시하고 확인 버튼을 비활성화된 상태로 둡니다. 헤더의 달력 아이콘을 누르면 그리드로 돌아갑니다.",
+ "mwti69si": "selectableDates는 min/max에 더해 고를 수 있는 날짜를 하루 단위로 결정합니다(Compose의 SelectableDates). 여기서는 평일만 고를 수 있습니다. 주말을 직접 입력하면 \"허용되지 않는 날짜\"라고 표시하며 거부합니다. selectableYears는 연도 전체에 같은 역할을 합니다.",
+ "smqpgey4": "YYYY-MM-DD 형식의 선택한 날짜(v-model)",
+ "5vboexvk": "연도 그리드(월 제목으로 열림)에 나오고 직접 입력한 날짜가 속할 수 있는 첫 연도와 마지막 연도. min/max 안에 드는 날짜가 없는 연도는 비활성화",
+ "jahi5svu": "월 제목을 월 버튼(한 번의 탭으로 이동하는 열두 달 그리드)과 연도 버튼(연도 그리드)으로 분리. 선택기가 연도로만 이동하는 M3에는 없음. createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })로 앱 전체에 설정 가능",
+ "tbyr53t8": "처음 열리는 모드: 월 그리드, 또는 locale 순서에 따른 날짜 직접 입력(Compose의 initialDisplayMode = DisplayMode.Input). v-model:display-mode로 토글의 선택을 다음번까지 유지",
+ "mm2wv1or": "날짜를 확인하면 발생. v-model에 사용"
+}

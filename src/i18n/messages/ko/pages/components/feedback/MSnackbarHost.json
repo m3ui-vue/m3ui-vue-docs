@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "<0>MScaffold</0> 없이 쓰는 M3 snackbar입니다(Compose의 <1>SnackbarHost</1>와 <2>SnackbarHostState</2>). <3>useSnackbarHost()</3>는 어떤 코드에서든 <4>showSnackbar()</4>를 호출할 수 있는 대기열을 만듭니다. 이 호출은 앞의 snackbar를 기다렸다가, 자신의 snackbar가 어떻게 닫혔는지로 이행됩니다. <5>MSnackbarHost</5>는 snackbar를 한 번에 하나씩 페이드와 크기 변화로 나타내고 사라지게 하며, 지속 시간이 지나면 닫습니다. Compose와 마찬가지로 host는 위치를 정하지 않으므로 snackbar가 나올 자리에 두세요. 예: <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. 모듈 수준에서 만들면 대기열 하나를 앱 전체에서 쓰고, 컴포넌트 안에서 만들면 마운트 해제될 때 남은 snackbar가 닫힙니다. <7>MScaffold</7>도 같은 host를 사용하며 대기열을 받을 수도 있습니다(<8>snackbar-host-state</8>). 색이 있는 toast(성공, 경고, 오류)는 <9>useToast()</9>를 참조하세요.",
+ "j9ewyirn": "어디서나",
+ "29e8q5y3": "버튼을 눌러 보세요. 각 snackbar는 앞의 것이 끝나기를 기다립니다. Undo를 누르면 promise가 'action'으로 이행됩니다.",
+ "f6za6ghw": "표시할 대기열(Compose의 hostState). useSnackbarHost()로 생성. 없으면 host가 자체 대기열을 만들며, 템플릿 ref의 showSnackbar()로 접근",
+ "112t01fp": "snackbar가 닫힘, 그리고 닫힌 방식",
+ "da3vdnwm": "snackbar를 직접 그리기(Compose의 SnackbarHost(snackbar = ...)). data는 표시 중인 snackbar의 { message, actionLabel, withDismissAction, duration, actionOnNewLine }. 여전히 한 번에 하나씩, 같은 자리에 애니메이션과 함께 표시",
+ "orvf5kvn": "이미 표시 중이거나 대기 중인 것 다음에 snackbar를 표시하고, 닫힌 방식으로 이행: 작업 버튼을 누름, 또는 닫힘(시간 초과, 닫기 버튼, dismiss())",
+ "pslc1jxd": "화면에 있는 snackbar(Compose의 currentSnackbarData), 반응형",
+ "bzq1a8l0": "화면에 있는 snackbar를 작업 버튼을 누른 것처럼 닫기('action')",
+ "z8j4u9du": "화면에 있는 snackbar 닫기('dismissed'). 다음 순서가 이어서 표시됨",
+ "5u5py2lg": "화면에 있는 snackbar를 닫고 대기 중인 것은 버림",
+ "mutgpug4": "텍스트 버튼. 누르면 'action'으로 이행",
+ "fnn8maxa": "닫기(✕) 버튼",
+ "y5nzuw6g": "4s, 10s, 닫을 때까지, 또는 ms. 기본값은 short, 작업 버튼이 있으면 indefinite(Compose와 동일). 포인터가 snackbar 위에 있거나 포커스가 안에 있는 동안에는 시간이 흐르지 않음",
+ "23q65q7o": "메시지나 레이블이 길 때 작업 버튼(과 닫기 버튼)을 별도의 줄에 배치"
+}

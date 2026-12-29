@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "弹出一个 emoji 或图标，摇摆着向上飘走，就像直播或视频通话中升起的回应。连续轻触就会形成一串。每一个都由浏览器的合成器播放动画，位于页面上方的一层中，不响应点击，也会被屏幕阅读器忽略；减弱动效时，它们只在原地淡入淡出。",
+ "i2r4d5x1": "表情回应",
+ "8pszj1gm": "传入点击事件，它就会从指针处向上飘。",
+ "57xzav3l": "点赞按钮",
+ "a8bebxpl": "每次轻触，都有一个图标从按钮中心飘起，填充样式，颜色与按钮一致。",
+ "npt7ubin": "多一些，大一些",
+ "5jdpn39m": "count 一次发出多个，彼此稍有间隔；size、distance、duration 和 sway 决定飘动的方式。图标采用起始位置所在配色方案的主色。",
+ "7pepm5uf": "返回 react()。fireReaction(origin, content, options?) 是功能相同的普通函数，供组件之外使用",
+ "s97e2qte": "让内容从点击的指针处（键盘触发的点击则从元素处）、元素中心或以视口像素表示的某个点向上飘；传入 undefined 时，从屏幕中下部开始",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "任意文本：emoji、'+1'、一个简短的词",
+ "262w842b": "Material Symbol 图标，除非 filled: false，否则为填充样式；颜色取 color，未设置则取起始位置的主题主色（在 MScheme 内则取该方案的主色）",
+ "2def9vob": "一起飘起的数量，彼此稍有间隔（1）",
+ "mx2g88px": "大小（px）（32）",
+ "xjntpjel": "上升距离（px）（260）",
+ "je3k4hdl": "飘动时长（ms）（2200）",
+ "xy18wc3e": "向两侧摇摆的幅度（px）（20）"
+}

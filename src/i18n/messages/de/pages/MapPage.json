@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "Eine MapLibre-Karte und die Komponenten, die in sie hineinkommen: Marker, Popups, GeoJSON, Bedienelemente, Ebenenlisten nach den Konventionen des Stils, Abfragen per Klick, Hover, Messen, Filter und Suche. Alles aus dem Einstiegspunkt /map, mit maplibre-gl als optionaler Peer-Dependency.",
+ "ort5bt19": "Eine MapLibre-Karte für jeden Stil, die Ansicht als v-model, mit M3-Bedienelementen, die dem Theme folgen.",
+ "3whvx19n": "Eine Nadel in der Farbe des Themes oder dein eigener Inhalt an einem Punkt, ziehbar, mit Popup.",
+ "v1xkdxh9": "Ein Popup mit deinem eigenen Inhalt an einem Punkt der Karte.",
+ "3rrc28g5": "GeoJSON, in den Farben des Themes oder mit deinen eigenen Ebenen gezeichnet, anklickbar.",
+ "ketp00zs": "Viele Punkte, zu Blasen mit Anzahl gruppiert, die sich beim Hineinzoomen aufteilen.",
+ "318vvg6s": "Eine Liefer- oder Reiseroute: der zurückgelegte und der restliche Weg, Stopps und ein Fahrzeug, das die Straße entlangfährt.",
+ "juk4vsby": "Dein eigenes Bedienelement in einer Ecke: Icon-Buttons, etwas anderes oder ein Button, der sich zu einem Panel öffnet.",
+ "ru0m2iz2": "Eine Ebenenliste nach den Konventionen des Stils: Gruppen, Sichtbarkeit, Deckkraft und Legenden.",
+ "hnilfweh": "Ein Umschalter mit Vorschaubildern für die Grundkarten des Stils.",
+ "qtumtykk": "Ein Klick auf ein Objekt zeigt seine formatierten Daten, in einem Popup oder deinem eigenen Panel.",
+ "1ohpu281": "Abfrageergebnisse als Karten, an beliebiger Stelle.",
+ "vkzhv3qt": "Eine Zusammenfassung der Objekte unter dem Zeiger, mit eigenem Umschalter.",
+ "dbyh7tpf": "Miss Entfernungen und Flächen, bearbeitbar, mit M3-Beschriftungen.",
+ "fu38wa2v": "Zeichne und bearbeite Punkte, Linien und Polygone, als GeoJSON in einem v-model.",
+ "ztseod2b": "Filtert eine Ebene nach den Werten einer Eigenschaft, als Chips.",
+ "fzd6iu46": "Eine Karte zur Ortssuche, mit Nominatim oder deinem eigenen Geocoder.",
+ "6iywed4n": "Ein Adressfeld mit Ortssuche für jedes Formular; der ausgewählte Ort samt Koordinaten ist das v-model."
+}

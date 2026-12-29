@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "供 MFloorPlan 的 <0>#overlay</0> slot 中的组件使用，提供所在平面图的状态和操作。在平面图之外，它的模板引用通过 <1>plan.context</1> 提供同样的内容（MFloorPlanToolbar 和 MFloorPlanInspector 正是因此可以放在任何位置）。通过它所做的每次更改，都是平面图撤销历史中的一步。",
+ "iu5zo8i7": "如果控件可能在平面图内，也可能在别处，可以用 <0>useFloorPlanContext(plan?)</0>：它接受平面图的模板引用（或其 context、getter，也可以不传），返回一个计算属性形式的 context：优先取传入的平面图，其次取所在的平面图，都没有则为 <1>null</1>。MFloorPlanToolbar、MFloorPlanInspector 和 MFloorPlanLegend 的 <2>plan</2> prop 就是用它实现的。",
+ "5kdzvc49": "自制信息条",
+ "fp6su6iz": "统计桌数和座位数，并通过平面图添加一张两人桌（之后可以撤销）。",
+ "rabnqdgg": "平面图的各个 v-model（直接写入不算撤销步骤，请使用 update）",
+ "wvjasy62": "选中的餐桌，选取的区域/墙/装饰，以及编辑工具",
+ "pghocs4x": "是否处于编辑状态、装饰种类（内置的 + 你的）、各种状态，以及以平面图单位表示的尺寸",
+ "tq2rt0j0": "添加一个（未指定位置时放在平面图中央），并将其选中",
+ "lrzgtqpk": "修改餐桌、区域、墙或装饰：算作一个撤销步骤（对同一对象的连续快速修改合并为一步）",
+ "mjxrubu6": "删除和 Ctrl+D",
+ "qztbi9qj": "合并餐桌（canMerge 可以拒绝）和拆分餐桌",
+ "i4adg3sl": "历史记录",
+ "qr5zuwg9": "对齐餐桌，以及让三张或更多餐桌等距分布",
+ "6d4ckq36": "缩放级别（1：整个平面图），以及缩放按钮当前可执行的操作",
+ "vmlgb3z5": "缩放按钮所做的操作，带弹簧效果：用于自制缩放控件"
+}

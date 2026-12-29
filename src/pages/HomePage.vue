@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { defineAsyncComponent, ref, watch } from 'vue'
 import { MAlert, MAnimatedNumber, MButton, MCopyButton, MIcon, MShape, vReveal } from '@m3ui-vue/m3ui-vue'
 import { sections } from '@/nav/sections'
@@ -18,7 +19,7 @@ const editorsEl = ref<HTMLElement | null>(null)
 const editorsNear = useInView(editorsEl, { rootMargin: '600px', once: true })
 
 // Built from the drawer's Components section so the counts can't drift from the actual pages.
-const categoryLabels: Record<string, string> = { Buttons: 'Buttons & Actions', Inputs: 'Inputs & Forms' }
+const categoryLabels: Record<string, string> = { Buttons: tr('Buttons & Actions'), Inputs: tr('Inputs & Forms') }
 const componentItems = sections.find((s) => s.title === 'Components')!.items
 const categories = componentItems.map((item) => ({
   label: categoryLabels[item.label] ?? item.label,
@@ -32,7 +33,7 @@ const componentCount = categories.reduce((n, c) => n + c.count, 0)
 const statsEl = ref<HTMLElement | null>(null)
 const statsSeen = useInView(statsEl, { once: true })
 const stats = [
-  { value: componentCount, label: 'components', to: '/components/buttons', cls: 'bg-tertiary-container text-on-tertiary-container rounded-[48px]' },
+  { value: componentCount, label: tr('components'), to: '/components/buttons', cls: 'bg-tertiary-container text-on-tertiary-container rounded-[48px]' },
   { value: 40, label: 'color palettes', to: '/styles/palettes', cls: 'bg-surface-container-high text-on-surface rounded-[16px]' },
   { value: 35, label: 'morphing shapes', to: '/styles/shapes', cls: 'bg-secondary-container text-on-secondary-container rounded-[48px]' },
   { value: examples.length, label: 'example apps', to: '/examples', cls: 'bg-primary text-on-primary rounded-[16px]' },
@@ -44,7 +45,7 @@ watch(statsSeen, (seen) => { if (seen) shown.value = stats.map((s) => s.value) }
 const faq = [
   {
     q: 'Is there a Material UI (MUI) for Vue?',
-    a: 'MUI itself is React only. M3UI Vue fills that role for Vue 3: a complete Material Design 3 component library (buttons, fields, pickers, dialogs, navigation, tables and 170+ more) styled with Tailwind CSS v4.',
+    a: 'MUI itself is React only. M3UI Vue fills that role for Vue 3: a complete Material Design 3 component library (buttons, fields, pickers, dialogs, navigation, tables and 300+ more) styled with Tailwind CSS v4.',
   },
   {
     q: 'How is M3UI Vue different from Vuetify?',

@@ -1,0 +1,6 @@
+{
+ "xq4xbfvo": "Wybierz kolory źródłowe, zobacz podgląd każdego wygenerowanego tokenu i zastosuj paletę na tej stronie w czasie rzeczywistym. Schemat pochodzi z algorytmu koloru dynamicznego Google, tego samego, którego biblioteka używa w <0>opcji seed</0>, albo z klasycznego algorytmu kreatora, który bardzo nasycone kolory zachowuje bliżej tych wybranych przez ciebie. Gdy efekt ci się spodoba, skopiuj CSS i wklej go do projektu albo najpierw popraw ręcznie dowolny token.",
+ "q0a5fdvi": "Podgląd komponentów",
+ "m42wdrd3": "Każdy komponent w twojej palecie.",
+ "svqxp4in": "Wszystkie poniższe komponenty reagują na aktywną paletę w czasie rzeczywistym – także na własny podgląd z kreatora powyżej (Podgląd na stronie)."
+}

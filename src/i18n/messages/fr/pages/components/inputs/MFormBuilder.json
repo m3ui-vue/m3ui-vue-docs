@@ -1,0 +1,8 @@
+{
+ "bpc8gngq": "Concevez un formulaire sans code : ajoutez des champs depuis la palette, faites-les glisser pour les ordonner, définissez le libellé, le nom, les règles, la largeur et les choix de chacun ainsi que ses conditions d’affichage, puis essayez-le dans l’aperçu. Le résultat est un schéma JSON que <0>MFormRenderer</0> affiche n’importe où : enquêtes, formulaires d’inscription et de commande que vos utilisateurs créent eux-mêmes. Ce n’est pas un composant de la spécification M3.",
+ "3g7vbm3p": "Créer un formulaire",
+ "yrmafjz9": "Choisissez un champ pour le modifier à droite ; faites glisser les cartes pour les réordonner. Preview essaie le formulaire ; JSON est ce que contient v-model.",
+ "0ho2bvee": "Le formulaire en cours de création (v-model) : du JSON simple, ce qu’affiche MFormRenderer",
+ "grskedxz": "Les types de champs de la palette, dans l’ordre. Tous par défaut",
+ "83oz57bj": "Le schéma a changé"
+}

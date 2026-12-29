@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "Uma cobertura de raspar sobre qualquer conteúdo. Raspe com o dedo ou o mouse; passado <0>threshold</0>, o resto se esmaece e <1>revealed</1> é emitido. Defina o tamanho com uma classe. Quem usa teclado ou leitor de tela recebe um botão Revelar (acessível com Tab), e até lá o conteúdo fica oculto para essas pessoas.",
+ "2ubj0psg": "Cupom",
+ "xe1al079": "Raspe o cartão; há confete quando ele é revelado.",
+ "mbhsrclm": "<0>#default</0>: o que está sob a cobertura",
+ "vo6xyvo1": "<0>#cover</0>: conteúdo extra sobre a cobertura, que some na primeira raspada",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (ref de template)",
+ "qph0qpm8": "Cor da cobertura: um papel do M3 ('secondary') ou qualquer cor CSS",
+ "dj267mr1": "Uma imagem pintada na cobertura (da mesma origem ou com CORS habilitado)",
+ "q6zcer7b": "Texto na cobertura (padrão: o “Raspe aqui” do locale); vazio para nenhum",
+ "itzsq52t": "Largura da raspada em px",
+ "41qdqzp4": "Fração raspada a partir da qual o resto some sozinho",
+ "z7rd3duy": "Sem raspar",
+ "jx8zyhqp": "Quanto já foi raspado, de 0 a 1",
+ "uf10kajh": "Uma vez, quando a cobertura some"
+}

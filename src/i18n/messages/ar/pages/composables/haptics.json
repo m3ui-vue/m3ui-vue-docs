@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "الاستجابة اللمسية التي تطلبها المكوّنات: ضغط مطوّل يلتقط شيئًا (v-long-press وMGantt وMResourceTimeline وMFlow وMFloorPlan)، أو ضغطة مفتاح (MPosKeypad)، أو إفلات مرفوض. افتراضيًا هي نبضة قصيرة من <0>navigator.vibrate</0>، وهي غير متاحة في iOS وتتجاهلها بعض نسخ Android WebView؛ وفي تطبيق أصلي (native) اربط استجابته اللمسية مرة واحدة بـ <1>setHapticHandler</1> فتستخدمها كل المكوّنات.",
+ "1tp7uiau": "كل نوع",
+ "hhzpug4h": "على هاتف Android يهتز الجهاز مع كل زر. سجّل الاستدعاءات لترى ما يتلقاه الـ handler.",
+ "xie5kyrp": "الاستجابة اللمسية الأصلية (Capacitor)",
+ "nwhgt4hn": "handler لـ <0>@capacitor/haptics</0>، يُعيَّن مرة واحدة عند بدء التشغيل:",
+ "oz2fnafk": "مُصدَّرة أيضًا من <0>/kit</0>، للإضافات التي ينبغي أن تعطي مكوّناتها الإحساس نفسه",
+ "2dl97owf": "الـ handler عام (واحد لكل صفحة)، لا لكل مكوّن",
+ "hm5z2suk": "لا تطلبها المكوّنات إلا حيث كانت تطلبها من قبل: لا يزال الخيار <0>haptic</0> في v-long-press والـ prop المسماة <1>haptics</1> في MPosKeypad يوقفانها",
+ "boyafpo2": "تشغّل الاستجابة اللمسية الخاصة بـ type عبر الـ handler الحالي. ولا ترمي خطأ أبدًا",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff' (أسماء HapticFeedbackType في Compose)",
+ "9vq1a40c": "تستبدل طريقة تشغيل الاستجابة اللمسية لكل مكوّنات التطبيق",
+ "suc510xx": "الـ handler الخاص بك؛ وnull تعيد استخدام navigator.vibrate"
+}

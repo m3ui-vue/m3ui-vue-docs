@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "Warstwa do zdrapania na dowolnej treści. Zdrapuj palcem lub myszą; po przekroczeniu <0>threshold</0> reszta zanika i emitowane jest <1>revealed</1>. Rozmiar nadaj klasą. Użytkownicy klawiatury i czytników ekranu otrzymują zamiast tego przycisk „Odkryj” (dostępny klawiszem Tab), a do tego czasu treść pozostaje przed nimi ukryta.",
+ "2ubj0psg": "Kupon",
+ "xe1al079": "Zdrap kartę; po odkryciu sypie się konfetti.",
+ "mbhsrclm": "<0>#default</0>: to, co jest pod warstwą",
+ "vo6xyvo1": "<0>#cover</0>: dodatkowa treść na warstwie, znika przy pierwszym zdrapaniu",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (ref szablonu)",
+ "qph0qpm8": "Kolor warstwy: rola M3 ('secondary') lub dowolny kolor CSS",
+ "dj267mr1": "Obraz namalowany na warstwie (z tego samego źródła lub z włączonym CORS)",
+ "q6zcer7b": "Tekst na warstwie (domyślnie „Zdrapuj tutaj” z locale); pusty, aby go nie było",
+ "itzsq52t": "Szerokość zdrapywanego śladu w px",
+ "41qdqzp4": "Zdrapana część, przy której reszta znika sama",
+ "z7rd3duy": "Bez zdrapywania",
+ "jx8zyhqp": "Ile zdrapano, od 0 do 1",
+ "uf10kajh": "Raz, gdy warstwa zniknie"
+}

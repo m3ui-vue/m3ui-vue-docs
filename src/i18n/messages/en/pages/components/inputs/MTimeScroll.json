@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "Minute step",
+ "mdwegmtt": "Material 3 Expressive's scrolling time picker: an hour wheel and a minute wheel side by side, plus an AM/PM toggle in 12-hour mode. Drag, flick, use the mouse wheel or the arrow keys. It updates as the wheels turn, so put it in a dialog or a form for the confirm step. For a ready-made dialog with OK/Cancel and keyboard input, use <0>MTimePicker</0> with <1>mode=\"modal\" picker=\"scroll\"</1>.",
+ "wxne7j0o": "The value is always 24-hour HH:MM, whatever the wheels show. AM and PM come in the app's language.",
+ "k1l06dau": "use24h shows 00–23 and drops the AM/PM toggle.",
+ "6kb2gyko": "minuteStep keeps the minute wheel to multiples of it, e.g. quarter hours for a booking.",
+ "mzqlfuff": "Uncontained, with a toggle",
+ "3apl64hz": "Filling the toggle slot gives Compose's uncontained TimeScroll: taller wheels and a side column with the AM/PM pills and the slot's control under them. MTimePickerInline with mode=\"scroll\" and toggle wires it to the keyboard input.",
+ "qm7fxf5j": "vibrant uses the M3 Expressive shapes: a narrower separator and a taller AM/PM stack as tall as the wheels.",
+ "fdjdeam2": "Selected time in HH:MM, 24-hour (v-model); null shows 12:00 AM (00:00 in 24-hour mode)",
+ "m7l5q3fb": "24-hour wheel (00–23) instead of 1–12 with AM/PM",
+ "fsoxup61": "Minute increment; the minute wheel shows only multiples of it",
+ "s3j5f628": "Disables the wheels and the AM/PM toggle",
+ "lzan685t": "M3 Expressive's vibrant shapes (Compose's TimeScroll(shapes = …)): a 16dp separator and a 56 × 120dp AM/PM stack 8dp away (standard: 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "Compose's uncontained TimeScroll(toggle = …): a control under AM/PM in a side column beside taller wheels (136dp, items 60dp apart), e.g. an icon button switching to keyboard input. MTimePickerInline's toggle prop uses it",
+ "y6hy3okt": "The time as HH:MM (24-hour), whenever a wheel or AM/PM changes"
+}

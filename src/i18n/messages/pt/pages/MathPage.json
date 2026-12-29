@@ -1,0 +1,23 @@
+{
+ "25wtnbf6": "Fórmulas, gráficos, matrizes e estatística descritiva para apps de ensino, calculadoras, cadernos e relatórios. As expressões são lidas por um analisador da própria biblioteca (<0>2x^2 - sin(x)/3</0>, <1>√(1-x²)</1>, <2>|x| + 3!</2>): sem <3>eval</3> nem dependências; o mesmo analisador avalia, plota, deriva e escreve TeX (<4>useMathExpr</4>).",
+ "s0m5q7t0": "E mais: <0>useUnits</0> converte e formata unidades, e o <1>MMarkdown</1> compõe <2>$…$</2> e <3>$$…$$</3> com a prop <4>math</4>.",
+ "g8eggbjg": "Curvas y = f(x), paramétricas e polares em uma grade com deslocamento e pinça: rastreamento, raízes e extremos, áreas com sua integral, tangentes, pontos arrastáveis.",
+ "fzgdtps1": "Uma superfície 3D z = f(x, y) ou paramétrica, sombreada com uma escala de cores M3 em uma caixa com números: órbita, pinça, teclas, rastreamento. Sem WebGL.",
+ "efe5uabr": "F(x, y) como setas coloridas pela intensidade, linhas de fluxo por sementes arrastáveis e partículas que fluem pelo campo.",
+ "4pdw14tc": "Números complexos como vetores arrastáveis, somas e produtos desenhados com sua construção, e coloração de domínio de f(z).",
+ "fw6nsc4z": "Uma lousa no estilo do GeoGebra: pontos, retas, círculos, polígonos, interseções, perpendiculares que continuam válidas enquanto você arrasta. v-model em JSON.",
+ "is4c4fdu": "Vértices e arestas da teoria dos grafos, direcionados e ponderados, com layouts de força, circular, em camadas e em árvore, e caminhos mínimos destacados.",
+ "7dc0ri06": "Um editor de matrizes entre colchetes com determinante, inversa, posto e forma escalonada, com cada operação de linha listada em frações exatas.",
+ "c6mkuc54": "Uma reta numérica com marcas rotuladas no seu idioma, intervalos abertos e fechados, semirretas e pontos que você arrasta e que se encaixam.",
+ "94bl8yqs": "Arraste um ângulo pelo círculo unitário e veja seno, cosseno e tangente como segmentos, com valores exatos nos ângulos notáveis.",
+ "az7sgyq1": "Frações como barras ou pizzas que você toca para sombrear, para comparar e encontrar frações equivalentes, inteiros incluídos.",
+ "ioiwq5cz": "Uma calculadora científica com prévia ao vivo, graus ou radianos, memória, Ans, entrada pelo teclado e histórico, em botões expressivos.",
+ "q3f5vf31": "Tabelas-verdade a partir de uma expressão booleana em palavras, símbolos ou código, com colunas por etapa, destaques e exercícios.",
+ "u30syn1o": "Autômatos finitos (DFA e NFA) como diagramas de estados que você edita e executa passo a passo sobre uma entrada, com determinização e minimização.",
+ "ap8wvcgm": "Uma amostra em um relance: contagem, média, mediana, moda, desvio padrão, quartis, mínimo e máximo, formatados no idioma do app.",
+ "59pcr16y": "Como uma amostra se distribui: classes por regra, quantidade ou limites, contagens / porcentagens / densidade, uma curva normal, linhas de média e mediana, tooltips.",
+ "usbv7kil": "Diagramas de caixa para comparar grupos: quartis, hastes de Tukey, valores atípicos e a média, na vertical ou na horizontal.",
+ "qos92beo": "Uma resolução ou demonstração passo a passo: expressões com sua justificativa, subetapas recolhíveis, reveladas uma etapa de cada vez.",
+ "3kcsli5y": "Uma fórmula composta com KaTeX, na linha ou em bloco, a partir de TeX ou de uma expressão simples. E também a diretiva v-math.",
+ "suvelv4d": "Um campo para digitar uma fórmula, com sua prévia composta, um teclado de símbolos e o erro de análise no lugar onde ele está."
+}

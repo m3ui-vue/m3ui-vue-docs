@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "Ein Composable, das reaktiv verfolgt, ob der Viewport Smartphone-Größe hat. Dahinter steht ein einziger gemeinsamer resize-Listener am Fenster, egal wie viele Komponenten es aufrufen. Beim Server-Rendering geht es von dem Viewport aus, den <0>createM3UI({ initialState: { viewport } })</0> bekommen hat (das Nuxt-Modul merkt ihn sich in einem Cookie). So erhält ein Smartphone sein mobiles Markup schon vom Server, statt erst nach dem Laden umzuschalten.",
+ "yryfrgiz": "Mobilgeräte erkennen",
+ "0ol7ba2p": "Reaktives Composable, das verfolgt, ob der Viewport Smartphone-Größe hat (< 768px).",
+ "q60061u7": "Der Breakpoint liegt fest bei <0>768px</0> und ist derzeit nicht konfigurierbar",
+ "h7nwp8cs": "Der resize-Listener wird geteilt – an <0>window</0> hängt immer nur einer, egal wie viele Komponenten <1>useDevice()</1> aufrufen; intern werden die Referenzen gezählt",
+ "uy43nq7d": "Der Listener wird automatisch entfernt, sobald die letzte nutzende Komponente verschwindet, und wieder angehängt (mit frisch gelesenem Wert), wenn danach eine neue dazukommt",
+ "206vkcer": "Das von useDevice() zurückgegebene Objekt.",
+ "pl6u9ipt": "true, wenn window.innerWidth unter dem Breakpoint von 768px liegt. Im Browser vom ersten Rendern an richtig; beim Server-Rendering der Viewport, den createM3UI bekommen hat (das Viewport-Cookie des Nuxt-Moduls), sonst false"
+}

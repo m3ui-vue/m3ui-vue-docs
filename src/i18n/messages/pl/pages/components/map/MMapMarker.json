@@ -1,0 +1,15 @@
+{
+ "9htk00ac": "Punkt na <0>MMap</0>: pinezka w głównym kolorze motywu albo twoja własna treść, z możliwością przeciągania i pozycją jako v-model oraz z twoim popupem, który otwiera się po kliknięciu.",
+ "sxbk3slw": "Znaczniki i pinezki",
+ "vnfxnvdg": "Znaczniki z własną treścią i popupem oraz pinezki dodawane kliknięciem mapy (możesz je przeciągać: ich pozycja to v-model).",
+ "842b06br": "Pozycja (v-model przy draggable). Wymagana.",
+ "svhcp6jd": "Kolor pinezki, zwykła wartość koloru (MapLibre zapisuje ją jako atrybut SVG, w którym var() nie działa). Domyślnie główny kolor motywu; ignorowany przy własnej treści.",
+ "3tozuw2k": "Pozwala użytkownikowi go przeciągać.",
+ "jc2k9pdk": "Która część leży na lngLat. Domyślnie czubek pinezki (tak umieszcza ją MapLibre), a przy własnej treści jej środek.",
+ "xa6jhavw": "Przesunięcie w pikselach. Domyślne dla pinezki [0, -14] z MapLibre to właśnie to, co ustawia jej czubek na lngLat.",
+ "mpnf2dmv": "Obrót w stopniach.",
+ "lx1fapvb": "Przeciągnięto w nowe miejsce (draggable): obsługuje v-model:lng-lat.",
+ "03kj664q": "Kliknięto znacznik.",
+ "7su8amqf": "Sam znacznik zamiast pinezki (dowolny element, zakotwiczony według anchor).",
+ "ahoebsqj": "Treść popupu, który otwiera się po kliknięciu znacznika."
+}

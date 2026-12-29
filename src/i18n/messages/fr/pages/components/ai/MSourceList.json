@@ -1,0 +1,15 @@
+{
+ "z8o1vsg0": "Les sources utilisées par une réponse d’IA, numérotées comme ses marqueurs <0>MSourceCitation</0> : des lignes empilées avec le site, le titre et un extrait, ou une rangée horizontale de petites cartes. Chacune ouvre sa page dans un nouvel onglet. Ce n’est pas un composant M3 ; il est fait de pièces M3.",
+ "41c9jzq6": "Liste",
+ "vcm6tmj0": "Des lignes avec le site, le titre et l’extrait ; la troisième source est mise en évidence, comme au survol de son marqueur.",
+ "il0o3zkk": "Cartes",
+ "lctjfudk": "Une rangée de cartes qui défile horizontalement, à placer au-dessus ou en dessous d’une réponse.",
+ "prl43xdm": "Les sources, dans l’ordre des citations (le type se trouve sur la page de MSourceCitation)",
+ "yhjswrbg": "Des lignes empilées, ou une rangée de petites cartes qui défile horizontalement",
+ "8z80jhdw": "Texte de l’en-tête",
+ "bqnddq9f": "Affiche les extraits (list)",
+ "b2kjjued": "Le numéro de la source à mettre en évidence (par exemple celle du marqueur survolé)",
+ "g59ohjge": "Une source a été suivie (elle s’ouvre dans un nouvel onglet)",
+ "qdoql4zo": "Remplace le texte de l’en-tête",
+ "d75yfjse": "Remplace le contenu d’une source"
+}

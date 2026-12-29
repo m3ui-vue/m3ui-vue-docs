@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Como usar",
+ "sizczg36": "Preenche a área visível inteira (ou o pai com <0>fixed=false</0>). Útil para telas de carregamento, páginas de splash ou fundos de modais.",
+ "2aocax6y": "Não aparece ao vivo nesta página: um elemento realmente fixo que preenche a área visível cobriria o resto da documentação.",
+ "bp1j0o69": "Usa position: fixed para preencher a área visível em vez do elemento pai"
+}

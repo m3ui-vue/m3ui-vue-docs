@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Coloca a página em tela cheia e percebe quando o usuário sai dela. A página inteira vai para a tela cheia, não um elemento, então a parte do layout que deve crescer faz isso com CSS, enquanto os menus, caixas de diálogo e tooltips em volta continuam funcionando. Sem a API Fullscreen (iPhone), <0>isFullscreen</0> ainda alterna e o Escape o desliga, então um layout que cresce por CSS também funciona ali; o mesmo vale quando o navegador recusa (um iframe sem allowfullscreen). Um Escape que primeiro fecha uma caixa de diálogo ou um menu não sai da tela cheia.",
+ "7qn06ua8": "Um painel que toma a tela",
+ "wz62epdg": "O painel cobre a tela enquanto isFullscreen está ligado. Abra o menu em tela cheia: ele aparece acima do painel.",
+ "1egu035k": "Os navegadores só permitem a tela cheia a partir de um gesto do usuário: chame <0>enter</0> ou <1>toggle</1> em um clique ou uma tecla. Se houver recusa, só o estado muda, como sem a API",
+ "mjijm2i3": "Com seu próprio elemento como <0>target</0>, os menus, tooltips, caixas de diálogo e efeitos da biblioteca passam para dentro dele enquanto está em tela cheia (só ele é desenhado nesse momento)",
+ "wwnf5nfd": "Sair do componente que o chamou também sai da tela cheia",
+ "sxvakkrl": "Tela cheia para a página ou um elemento dela, percebendo quando o usuário sai (Esc, o gesto de voltar)",
+ "dpl5os6o": "O que vai para a tela cheia. Padrão: a página inteira (<html>): seu layout decide o que cresce, e as caixas de diálogo e os menus teleportados para <body> continuam aparecendo",
+ "xwdtjfki": "Ligado durante a tela cheia. Gravável: mudar o valor entra ou sai, então o v-model:fullscreen do MFloorPlan pode recebê-lo como está. Ou use-o para fazer seu layout crescer",
+ "sekei9xs": "Se o navegador tem a API Fullscreen (false no Safari do iPhone)",
+ "6xq7whlb": "Pede ao navegador (a partir de um clique ou uma tecla: senão, os navegadores recusam), com a interface de navegação dele oculta no celular"
+}

@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "Bon kuchenny na ekran w kuchni lub do kolejki zamówień: numer zamówienia, dokąd ma trafić, jak długo czeka (nagłówek z czasem robi się bursztynowy, a potem czerwony) oraz pozycje z ilościami, modyfikatorami i notatkami. Dotknięcie pozycji ją skreśla; gdy wszystkie są gotowe, emitowane jest <0>complete</0>. Wszystkie bony na stronie korzystają z jednego zegara, więc nawet pełny ekran bonów kosztuje jeden timer.",
+ "17kudo9q": "Ekran kuchenny",
+ "7osq4jse": "Trzy zamówienia w różnym wieku: 2, 12 i 23 minuty. Dotykaj pozycji, aby je skreślać; Bump włącza się, gdy wszystkie pozycje bonu są gotowe.",
+ "j0zgiycd": "Treść nagłówka i zatrzymany timer",
+ "kiv3uza2": "Slot header dodaje chipy pod tytułem. finishedAt zatrzymuje zegar (ikona zmienia się w znacznik wyboru), na przykład dla bonu w kolumnie „wydane”; readonly nie pozwala odhaczać pozycji.",
+ "wdp9fx1g": "Wymagany. Numer zamówienia, duży w nagłówku",
+ "3bsi60yz": "Dokąd trafia, np. „Stolik 7” albo „Na wynos · Ana”",
+ "fnpfjfw6": "Material Symbol przed tytułem",
+ "cgkjaal9": "Wymagany. Kiedy wpłynęło zamówienie; steruje timerem",
+ "r8gv0tsa": "Kiedy je ukończono: zatrzymuje timer",
+ "8zfd3twx": "Wymagany. { id, name, quantity?, modifiers?, note? }; modyfikator to ciąg znaków lub { label, kind: add | remove | info }",
+ "vuxobr22": "Identyfikatory gotowych pozycji (v-model:done)",
+ "me3g5kg9": "Notatka do całego zamówienia",
+ "pui4j7fp": "Po ilu minutach nagłówek przyjmuje kolor ostrzeżenia",
+ "55hlr6lr": "Po ilu minutach nagłówek przyjmuje kolor błędu",
+ "qj5c6a0g": "Pozycji nie można odhaczać",
+ "2txhye5w": "Dodatkowa treść pod tytułem (chipy z kelnerem, kanałem sprzedaży…)",
+ "5dfnxesh": "Zastępuje treść pozycji (wiersz nadal reaguje na dotknięcie)",
+ "etrtp4k7": "Treść na dole, np. przycisk zamykający bon",
+ "sca3ubis": "Identyfikatory pozycji oznaczonych jako gotowe",
+ "656nuc1f": "Ostatnia pozycja została oznaczona jako gotowa"
+}

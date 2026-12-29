@@ -15,7 +15,7 @@ const bottomSheetProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Open/closed state (v-model)' },
   { name: 'title', type: 'string', description: 'Sheet header title' },
   { name: 'maxHeight', type: 'string', default: 'the screen below its top safe area', description: "Tallest the sheet gets, as a CSS length ('480px', '70dvh'); past it the content scrolls. By default it can reach the top of the screen (of the parent, inline), as Compose's, which has no cap; before 2.0.0 it was 60vh" },
-  { name: 'partial', type: 'boolean | number', default: 'true', description: "A partially expanded state (true = half, or a ratio like 0.4): the sheet opens there and dragging the handle or the content up expands it fully. Where it rests is set by partialAnchor. On by default, as Compose's ModalBottomSheet and BottomSheet with their default SheetState (rememberBottomSheetState). false = no partial state (skipPartiallyExpanded); :partial=&quot;false&quot; max-height=&quot;60vh&quot; is the sheet before 2.0.0" },
+  { name: 'partial', type: 'boolean | number', default: 'true', description: "A partially expanded state (true = half, or a ratio like 0.4): the sheet opens there and dragging the handle or the content up expands it fully. Where it rests is set by partialAnchor. On by default, as Compose's ModalBottomSheet and BottomSheet with their default SheetState (rememberBottomSheetState). false = no partial state (skipPartiallyExpanded); :partial='false' max-height='60vh' is the sheet before 2.0.0" },
   { name: 'partialAnchor', type: "'screen' | 'sheet'", default: "'sheet'", description: "How partial places the partially expanded state. 'screen': it shows that share of the screen, and exists only for a sheet taller than that (Compose's legacy rule, rememberModalBottomSheetState). 'sheet': it shows that share of the sheet, at most that share of the screen, and always exists (Compose's current rule, rememberBottomSheetState)" },
   { name: 'expanded', type: 'boolean', default: 'false', description: 'Fully (true) or partially (false) expanded, with partial (v-model:expanded)' },
   { name: 'squareCornersWhenFull', type: 'boolean', default: 'false', description: "Squares the top corners while the expanded sheet fills the screen, as Android's views sheet does" },
@@ -104,7 +104,7 @@ const open = ref(false)`"
 
     <ComponentDemo
       title="Fixed Max Height"
-      description="maxHeight caps the sheet at any CSS length; past it the content scrolls inside. Without it the cap is 60vh."
+      description="maxHeight caps the sheet at any CSS length; past it the content scrolls inside. Without it the sheet can reach the top of the screen, below the safe area."
       :code="`<MButton variant=&quot;tonal&quot; @click=&quot;open = true&quot;>Open 420px Sheet</MButton>
 <MBottomSheet v-model=&quot;open&quot; title=&quot;Fixed Height&quot; max-height=&quot;420px&quot;>
   <div class=&quot;space-y-4 text-body-medium text-on-surface-variant&quot;>

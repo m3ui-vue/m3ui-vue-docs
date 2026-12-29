@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "Un botón con un solo emoji que va cambiando al azar al pasar el puntero (al estilo de Discord) y emite el emoji que se vea en el momento del clic.",
+ "41eav78w": "Cambio al pasar el puntero, al estilo de Discord",
+ "uk2x746g": "Pasa el puntero sobre el botón para ver emojis al azar. Haz clic para activarlo.",
+ "yda7pwyt": "Emoji predeterminado/actual que se muestra antes de pasar el puntero o hacer clic",
+ "z7vcpje5": "Tamaño de fuente del emoji en píxeles (el botón mide size + 12px)",
+ "aaldgxzq": "Etiqueta accesible — por defecto, 'Emoji {emoji}'",
+ "gbqvetfx": "Cambia a un emoji al azar al pasar el puntero (al estilo de Discord)",
+ "lq17q20y": "Limita los emojis al azar al id de una categoría (p. ej. 'smileys', 'animals') cuando randomOnHover está activado",
+ "2xcey7wi": "Se emite al hacer clic con el emoji que se ve en ese momento (el último al que se cambió al pasar el puntero)"
+}

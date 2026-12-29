@@ -1,0 +1,23 @@
+{
+ "bnpd7b2t": "Its name",
+ "imbqazrl": "A line under the title",
+ "wbetgmrn": "An order's progress for deliveries, rides and shipments: the stage and the arrival time on top, a bar of stage icons whose current leg fills as it goes, delayed and canceled states, and the stages with their times below. Not an M3 spec component: built from <0>MTimeline</0>, MCollapse and M3's color roles.",
+ "p27xylye": "A parcel",
+ "0mybo26p": "Move the stage and the current leg; open the details for the times.",
+ "eosgrgtn": "With a map",
+ "3ip2u17e": "MMapRoute's progress drives the current leg; the courier goes in #extra.",
+ "ajrii5au": "The stages, in order",
+ "3q70mu78": "The stage it is at (0-based); earlier ones are done. steps.length − 1 at the last one means delivered",
+ "5ipm7ltw": "How far along the current stage's leg it is, 0–1 (e.g. MMapRoute's progress)",
+ "0ff1nprw": "The expected arrival: the minutes left and the time, updated by itself",
+ "gzjuv5ps": "On time, running late (tertiary, a chip) or called off (error; nothing moves)",
+ "uf3j5pdq": "The title, instead of the current stage's name",
+ "w9otria8": "Offer the stages with their times in a list that opens below",
+ "klv0lvx7": "Whether the details are open (v-model:expanded)",
+ "gid3qdt1": "The details opened or closed",
+ "qcigt8a8": "Replaces the title. Scope: { step, index }",
+ "7higazf3": "Content between the bar and the details: the courier, a call button, a map",
+ "irg3b80z": "A line under it in the details",
+ "r0escfgq": "A Material Symbol for its dot",
+ "c91h9o6y": "When it happened (or is expected), shown in the details"
+}

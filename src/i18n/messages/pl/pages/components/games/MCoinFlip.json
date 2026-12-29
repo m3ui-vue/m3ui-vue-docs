@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Średnica w px",
+ "ecg30q7v": "Moneta rzucana w 3D: wznosi się po paraboli, wiruje, rośnie, gdy zbliża się do oka, i ląduje. <0>flip('tails')</0> kończy się na tej stronie; <1>flip()</1> losuje stronę za pomocą <2>crypto.getRandomValues</2>. Słowa są w języku aplikacji (Cara/Cruz, Pile/Face, Kopf/Zahl…), a <3>#heads</3>/<4>#tails</4> przyjmują dowolny wygląd stron.",
+ "9i5pe845": "Orzeł czy reszka",
+ "rmyn0f5q": "Dotknij monety; licznik zlicza wyniki.",
+ "ffsix2qg": "Własne strony monety",
+ "fgxt7wl5": "Rzut przed rozpoczęciem meczu, ze slotami dla obu stron, w kolorze primary.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1>: obie strony monety",
+ "3ncdtrxs": "<0>flip(side?)</0>: rzuca monetą i zwraca stronę, na której wylądowała",
+ "jo1u9m1u": "Widoczna strona (v-model)",
+ "tz3uuc05": "Kolor monety: rola M3 lub dowolny kolor CSS (domyślnie złoty)",
+ "edha6o6l": "Ikona na orle",
+ "i41w0wjh": "Ikona na reszce",
+ "kns4gu4x": "Czas lotu w milisekundach",
+ "uyj87zy6": "Dotknięcie monety nią rzuca (moneta jest wtedy przyciskiem)",
+ "i1aellhp": "Bez rzucania",
+ "4mdu22un": "Moneta wylądowała",
+ "jm7vqmbb": "Zaczyna się rzut, wraz ze stroną, na której się zakończy"
+}

@@ -1,0 +1,18 @@
+{
+ "d77iy455": "A quiz for a course, an onboarding or a training, one question at a time: single and multiple choice, true/false, putting items in order, and typed answers that ignore case, accents and extra spaces. Questions can weigh more points and carry an explanation. The results show the score, pass / fail and a review of every answer.",
+ "qwp0rekl": "Course quiz with instant feedback",
+ "ji13gevz": "Every question type, a 2-point question and a 70% pass mark.",
+ "q3zur2oj": "Timed exam, answers at the end",
+ "b18jbd5a": "feedback=\"end\" moves on without revealing anything; a 60-second limit ends the quiz on its own. The timer starts when the quiz mounts, so mount it when the exam begins.",
+ "g3uq4mgx": "Required. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Check each answer on the spot, or reveal everything in the results",
+ "7fikb6m1": "Shuffles the questions on every attempt",
+ "07rpxp8g": "Shuffles the options of choice questions",
+ "net9mu99": "Percent needed to pass; without it there is no pass / fail",
+ "k3nzypsm": "Seconds for the whole quiz; it ends when they run out",
+ "d0d3zn5c": "Lists each question with the given and the right answer in the results",
+ "1zjimkce": "Offers to try again",
+ "i07z8lz7": "Replaces the results screen",
+ "yloy4nxb": "A question was answered",
+ "k0naqd0b": "{ score, total, percent, passed, answers } when the quiz ends"
+}

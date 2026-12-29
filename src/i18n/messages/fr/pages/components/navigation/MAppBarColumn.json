@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "<0>MAppBarRow</0> empilé de haut en bas (le <1>AppBarColumn</1> de M3 Expressive), pour une barre d’outils verticale : ce qui ne tient pas en hauteur passe dans un menu ⋯. Mêmes éléments, slots et événements que MAppBarRow.",
+ "qz96uqdh": "Barre d’outils flottante verticale",
+ "8qvq6w95": "Une barre d’outils flottante verticale s’adapte à son contenu ; donnez donc un max-height à la colonne : réduisez-le et les derniers outils passent dans le menu ⋯.",
+ "rf8eegqv": "Les actions, de la plus importante à la moins importante (mêmes éléments que MAppBarRow)",
+ "ccu1ttm0": "Nombre maximal d’éléments affichés avant que les autres passent dans le menu (maxItemCount − 1 au plus s’il y en a davantage)",
+ "4dfa9er8": "Nom accessible et infobulle du bouton ⋯"
+}

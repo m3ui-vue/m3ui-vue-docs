@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "项之间的间距",
+ "cmqcm4x1": "默认列数",
+ "a6g7r7kb": "Pinterest 风格的分列 layout，优先填充最短的列。容器大小变化时（通过 <0>ResizeObserver</0>）以及 slot 内容变化时会重新排布。",
+ "padl1uoo": "瀑布流 layout",
+ "nlux81yd": "Pinterest 风格的 layout，优先填充最短的列。",
+ "1h4qfb26": "响应式列数",
+ "c6429nqz": "不同断点使用不同的列数。",
+ "z4c1akf8": "sm 断点（640px）的列数",
+ "qepxb8j1": "md 断点（768px）的列数",
+ "lkl62js3": "lg 断点（1024px）的列数"
+}

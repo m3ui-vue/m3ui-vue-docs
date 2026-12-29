@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "Background color",
+ "158xqzwv": "A simple, generic slot-based app bar with leading, default, and trailing areas — a lighter-weight alternative to MTopAppBar for when you don't need its variant/title-row layouts. For Material 3's bottom app bar, use <0>MBottomAppBar</0>.",
+ "okuiwvb7": "App Bar",
+ "d3fuos6p": "Simple slot-based app bar with leading, default, and trailing areas.",
+ "3r5lrdol": "Bordered",
+ "w8kdyfk6": "Use the bordered prop to add a bottom border instead of elevation.",
+ "9qi678to": "Add shadow elevation",
+ "thybmyl8": "Compact height (48px vs 64px)",
+ "tj0u2el6": "Add a bottom border (border-outline-variant)",
+ "8tzyowc1": "Leading area (e.g. back button, menu icon)",
+ "czbyu8o7": "Main content (title text)",
+ "4lypi1fb": "Trailing action buttons"
+}

@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Affiche un skeleton à la place de la valeur",
+ "wdurpenx": "Une carte d’indicateur compacte : titre, valeur, icône facultative et indicateur de tendance, avec un skeleton de chargement intégré.",
+ "ogjp346d": "Cartes de statistiques",
+ "kf25uzyb": "Affichez vos indicateurs clés avec des tendances et des icônes.",
+ "6mxjqq7e": "État de chargement",
+ "uzskcl67": "Carte de statistique avec un skeleton pendant le chargement des données.",
+ "o7afpol4": "Slot footer",
+ "rdkmq916": "Utilisez le slot #footer pour ajouter du contenu à côté de la ligne de tendance : un lien, un indicateur secondaire, ce que vous voulez.",
+ "35do9mlr": "Valeur animée",
+ "3k36q75g": "Avec animated, une valeur numérique défile depuis 0 à l’apparition de la carte (un tableau de bord affiché une fois ses données déjà là), puis vers chaque nouvelle valeur ; format et locale la mettent en forme comme dans MAnimatedNumber.",
+ "stij0shz": "Libellé de la statistique (obligatoire)",
+ "lym823kl": "Valeur principale de la statistique (obligatoire)",
+ "ta31czii": "Icône Material Symbols affichée à droite dans un conteneur coloré",
+ "3k79kfw2": "Variation en pourcentage : positive en vert et en hausse, négative en rouge et en baisse, zéro neutre et stable",
+ "197rgnav": "Texte à côté de l’indicateur de tendance (par exemple « par rapport au mois dernier ») ; affiché seulement avec une tendance",
+ "icmnl83x": "Couleur du conteneur de l’icône",
+ "iirtaaer": "Une valeur numérique défile depuis 0 à l’apparition de la carte, puis vers chaque nouvelle valeur (dessinée par MAnimatedNumber, avec format et locale). Avec les animations réduites, elle s’affiche d’un coup",
+ "w5d5641j": "Options d’Intl.NumberFormat pour une valeur numérique (devise, pourcentage, notation compacte…), animée ou non",
+ "oxtsetue": "Langue BCP-47 pour format ; par défaut, celle de l’application",
+ "2e6u95y3": "La valeur, dessinée à votre façon (remplace le texte, ou le chiffre qui défile avec animated)",
+ "9s66xzlc": "Contenu supplémentaire ajouté après la ligne de l’indicateur de tendance et de son libellé (rendu seulement si trend ou ce slot est présent)"
+}

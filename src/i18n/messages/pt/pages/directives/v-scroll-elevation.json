@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Seu próprio cabeçalho ou barra de ferramentas reage ao conteúdo que rola por baixo, como a barra de apps superior do M3: quando o conteúdo sai do topo, assume a cor de contêiner de rolagem (surface-container) e volta à anterior quando o conteúdo retorna. Também recebe um atributo <0>data-scrolled</0> para qualquer outra coisa que você queira mudar. Para uma barra de apps completa, o <1>scrollBehavior</1> do MTopAppBar já faz isso.",
+ "lzin2crb": "Cabeçalho sobre uma lista",
+ "40eritzh": "Role a lista: o cabeçalho assume a cor de rolagem, aos poucos graças a transition-colors.",
+ "xzfl3tvp": "Seu próprio visual ao rolar",
+ "fc5y4826": "Com color: false, só define data-scrolled, então a variante data-scrolled: do Tailwind cuida do estilo: aqui, uma sombra e um divisor, depois de 40px.",
+ "bp90gyyl": "A cor é aplicada inline enquanto há rolagem, então tem prioridade sobre a classe <0>bg-*</0> do próprio elemento, que volta a valer no topo",
+ "unpxcz39": "O M3 só muda a cor ao rolar (sem sombra); adicione uma com <0>data-scrolled:</0> se o seu design pedir",
+ "t4rd8wtl": "Uma ref de template ou um seletor que ainda não existe quando o elemento é montado é encontrado na renderização seguinte",
+ "bra5uxxh": "O que v-scroll-elevation aceita",
+ "6lrzwf34": "Segue a janela",
+ "gaz8vj88": "Desligado (igual a { disabled: true })",
+ "q6rpa7fh": "Segue o elemento que esse seletor encontra (igual a { target })",
+ "hzg625g1": "O que rola: um elemento (uma ref de template serve), um seletor CSS ou a janela (padrão)",
+ "mh9zlk5i": "Quanto (px) é preciso rolar para que o elemento conte como rolado (padrão: 0, qualquer rolagem)",
+ "7yjjs7cu": "O fundo enquanto há rolagem (padrão: var(--color-surface-container), a cor da barra de apps do M3 ao rolar); false não muda nenhuma cor, e o estilo de [data-scrolled] fica por sua conta",
+ "hehokssz": "Chamado quando o estado de rolagem muda",
+ "s78ldnyr": "Para de seguir a rolagem enquanto for true"
+}

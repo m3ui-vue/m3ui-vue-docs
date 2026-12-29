@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "An IDE-style workspace: the area splits side by side or one above the other, to any depth (each divider is an MSplitter), and each part is a group of tabbed panels (MEditorTabs). Drag a tab out of its row to dock it: on another group's left, right, top or bottom half to split it, on its middle to join its tabs, or along an edge of the whole layout, with a preview that springs to where it will land. The layout is a plain JSON tree in <0>v-model</0>, so a workspace can be saved and restored, and the exported <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> and friends change it from code. Not an M3 component.",
+ "nlgxkrh2": "A workspace",
+ "i7299x43": "Drag a tab (Terminal, say) out of its row onto the editors' right half, or onto the very edge of the workspace. Drag the dividers. Double-click an empty part of a tab row, or use its ⤢ button, to maximize a group (Escape restores). Right-click a tab for Split right / Split down without dragging. The Layout JSON panel shows the v-model as it changes; Save layout and Restore keep it in localStorage. Escape cancels a drag.",
+ "v1haiqlv": "Narrow: one tab row",
+ "pgycgv53": "Below compactWidth (600px by default) the splits give way to a single row with every panel, so the workspace still works on a phone. The layout itself is kept for when there's room again.",
+ "4ziepudy": "Layout functions",
+ "o9ptofm4": "Pure functions on the tree, each returning a new one: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, plus <6>dockGroups()</6>, <7>dockPanelIds()</7> and <8>dockFindPanel()</8> to read it. Panels moved to another group are mounted again there; switching tabs within a group keeps their state.",
+ "vw90jc7m": "The layout: a tree of splits { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } and groups { type: group, id, panels: string[], active? }. Plain JSON: save it, give it back to restore",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: what each panel's tab shows",
+ "9uam8kcw": "Tabs reorder within a row and dock elsewhere when dragged out",
+ "disdpboc": "Return false to keep a panel open (ask to save first)",
+ "9xoc21zi": "The maximized group's id",
+ "5s13ia1q": "Narrower than this (px), every panel goes into one tab row",
+ "6tq2vj9g": "Smallest share of a split, in percent",
+ "5ribmqej": "A panel's content, by its id",
+ "cfbdipz1": "Any panel without a slot of its own",
+ "t242tvya": "Shown when no panel is open",
+ "5kkrcyxp": "The layout changed: a drop, a divider, a tab reordered, opened or closed",
+ "4cgo0h3a": "A group was maximized or restored",
+ "kcule8h1": "A panel was closed (after beforeClose agreed)",
+ "38fqyayx": "A panel was docked by dragging or a menu (target null: the layout's edge)"
+}

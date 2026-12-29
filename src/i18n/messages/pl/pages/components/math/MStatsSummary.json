@@ -1,0 +1,16 @@
+{
+ "jr4irlks": "Język BCP-47 dla liczb; domyślnie locale aplikacji",
+ "c8i0n0ar": "Próba; wartości nieskończone i nieliczbowe są ignorowane",
+ "bfds4c0k": "Statystyki opisowe próby na pierwszy rzut oka: liczebność, średnia, mediana, dominanta, odchylenie standardowe, kwartyle, minimum i maksimum, sformatowane przez <0>Intl.NumberFormat</0> w języku aplikacji. Kwartyle są liczone tak jak w arkuszach kalkulacyjnych (<1>QUARTILE.INC</1>), a odchylenie standardowe to odchylenie z próby (n − 1). Z <2>/math</2>; eksportowany jest też silnik (<3>statsSummary</3>, <4>quantile</4>, <5>median</5>, <6>mode</6>…).",
+ "amsqx12z": "Kafelki z podsumowaniem",
+ "ftbe5ap6": "Ile minut stolik czekał na zamówienie. Kafelki wypełniają szerokość; próba bez powtarzających się wartości informuje, że nie ma dominanty.",
+ "hnvf1rjz": "Waluta, jako lista",
+ "p08khk3b": "format dotyczy każdej wartości oprócz liczebności; stats wybiera, które pokazać i w jakiej kolejności.",
+ "etjq9ssx": "Własne etykiety i slot",
+ "zacfjb9o": "labels zmienia nazwy statystyk; #stat rysuje wartość po twojemu.",
+ "0wspmmzt": "Które statystyki pokazać, w kolejności. Także sum, variance, range i iqr",
+ "qyeyq7o0": "Kafelki w siatce dopasowanej do szerokości albo wiersze etykieta–wartość",
+ "jk5ur7va": "Opcje Intl.NumberFormat dla wartości (liczebność jest zawsze liczbą całkowitą)",
+ "690f8ta0": "Twoje własne etykiety wybranych statystyk ({ sd: 'σ' })",
+ "0msdps9t": "Jedna statystyka, narysowana po twojemu: stat to jej klucz (mean, sd…), value to liczba (lub tablica dominant), text to jej sformatowana postać"
+}

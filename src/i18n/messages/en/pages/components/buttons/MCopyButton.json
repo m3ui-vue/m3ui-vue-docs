@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Wraps MIconButton and swaps to a checkmark for resetDelay ms after a successful copy.",
+ "e1gx1ajq": "Copy to clipboard",
+ "qwe55v0x": "Emits copied with the copied value, or error if the browser refuses the clipboard write.",
+ "s96vpr65": "Text copied to the clipboard on click",
+ "c81w98in": "Icon shown in the idle state",
+ "hobj6cyf": "Icon shown right after a successful copy",
+ "fxoj2vze": "aria-label in the idle state; defaults to the locale's copy string",
+ "xgegcd5d": "aria-label right after a successful copy; defaults to the locale's copied string",
+ "gf24m2a7": "Visual style (same as MIconButton)",
+ "9tcguvng": "Button shape",
+ "5r1a4puo": "Disables the button",
+ "1dsoa535": "Milliseconds before the icon reverts to idle after copying",
+ "3rcf5peq": "Emitted with the copied value after a successful clipboard write",
+ "lwm693lv": "Emitted if the browser refuses the clipboard write"
+}

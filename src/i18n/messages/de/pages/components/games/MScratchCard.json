@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "Eine Rubbelschicht über beliebigem Inhalt. Rubble mit dem Finger oder der Maus; jenseits von <0>threshold</0> blendet der Rest aus, und <1>revealed</1> wird ausgelöst. Bestimme die Größe mit einer Klasse. Mit Tastatur oder Screenreader gibt es stattdessen einen Button „Aufdecken“ (per Tab erreichbar), und der Inhalt bleibt dort bis dahin verborgen.",
+ "2ubj0psg": "Gutschein",
+ "xe1al079": "Rubble die Karte frei; beim Aufdecken gibt es Konfetti.",
+ "mbhsrclm": "<0>#default</0>: was unter der Schicht liegt",
+ "vo6xyvo1": "<0>#cover</0>: zusätzlicher Inhalt über der Schicht, verschwindet beim ersten Rubbeln",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (Template-Ref)",
+ "qph0qpm8": "Farbe der Schicht: eine M3-Rolle ('secondary') oder eine beliebige CSS-Farbe",
+ "dj267mr1": "Ein auf die Schicht gemaltes Bild (gleicher Ursprung oder mit CORS)",
+ "q6zcer7b": "Text auf der Schicht (standardmäßig „Hier rubbeln“ aus der Locale); leer für keinen",
+ "itzsq52t": "Breite der Rubbelspur in px",
+ "41qdqzp4": "Freigerubbelter Anteil, ab dem der Rest von selbst verschwindet",
+ "z7rd3duy": "Kein Rubbeln",
+ "jx8zyhqp": "Wie viel freigerubbelt ist, 0 bis 1",
+ "uf10kajh": "Einmal, wenn die Schicht weg ist"
+}

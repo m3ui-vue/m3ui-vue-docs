@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Mostrar mais",
+ "h3uzm37f": "Exibe e oculta seu conteúdo com uma animação de altura até o tamanho exato dele, sem precisar medir nada. Enquanto está fechado, o conteúdo fica inerte: a tecla Tab não para dentro dele, e os leitores de tela não o veem. É com ele que o <0>MExpansionPanel</0> abre; use-o em qualquer “mostrar mais” seu.",
+ "zocol0k4": "Um botão seu o abre e fecha; o log mostra after-open e after-close quando cada animação termina.",
+ "w53oia9f": "Exibido ou não. Obrigatório.",
+ "yzsa0ou3": "Desmonta o conteúdo depois de fechar (e o monta de novo ao abrir); por padrão ele permanece e mantém o estado.",
+ "j5sez800": "A duração da animação em ms (curva enfatizada do M3). Com movimento reduzido, a mudança é imediata.",
+ "hj18xqa5": "A animação de abertura terminou.",
+ "c3szf1qn": "A animação de fechamento terminou (depois dela, o conteúdo é desmontado com unmountOnClose)."
+}

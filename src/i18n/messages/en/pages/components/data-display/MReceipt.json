@@ -1,0 +1,19 @@
+{
+ "431f48tl": "A sales receipt in the look of a thermal printer ticket, 58 or 80 mm wide: lines with quantities, subtotal, discounts and taxes, total, payments and change. All the math runs in cents, so <0>3 × 0.10</0> is <1>0.30</1>, not <2>0.30000000000000004</2>. The exposed <3>print()</3> prints only the receipt, sized to the paper, and <4>totals</4> gives the computed amounts.",
+ "q89fbukk": "Café receipt",
+ "82msa1m2": "A percent discount, a tip, VAT already included in the prices, and cash with change. Print opens the browser's print dialog with just the ticket.",
+ "gl1qurp6": "58 mm, straight edges, card payment",
+ "quqv9ana": "paper=\"58mm\" is the narrow roll of small card terminals. A payment equal to the total shows no change.",
+ "1is2cea0": "Required. { name, price, quantity?, note? }; price is per unit",
+ "izq3w7dr": "{ label, amount? | percent?, included? } after the subtotal, in order: negative for discounts; a percent applies to the running total; included marks a tax already in the prices (shows the tax part, adds nothing)",
+ "8savfhy5": "{ method, amount }; paying more than the total shows the change",
+ "qw360jd5": "ISO 4217 code; without one, plain numbers with 2 decimals",
+ "g962y8c9": "Receipt number under the header",
+ "w4mhbuy2": "Date of the sale",
+ "1euuyipx": "Paper width, also used by print()",
+ "5rnx07cd": "Torn edges at the top and bottom",
+ "a0wpv4og": "Text at the bottom when the footer slot is not used",
+ "fk3jplh3": "The store's logo, name, address, tax id",
+ "qnso7tto": "A thank-you line, a QR, the return policy",
+ "ejvl4uut": "Replaces a line"
+}

@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Transforme l’élément réel en son propre indicateur de chargement : il garde sa taille et ses coins, masque son contenu et prend la teinte et l’animation de MSkeleton, si bien que la mise en page ne saute pas à l’arrivée des données. Pas de balisage skeleton distinct à garder synchronisé avec le vrai.",
+ "dl8dm1p8": "Carte de profil",
+ "uoy3qou7": "Chaque partie de la carte est son propre skeleton ; la carte qui les entoure reste.",
+ "oznkciay": "Un texte provisoire pendant le chargement des données",
+ "c0lsway3": "Avant l’arrivée des données, affichez les lignes avec un texte de remplacement : il donne sa taille à chaque skeleton, et la liste garde donc la hauteur qu’elle aura.",
+ "l7951vle": "Le contenu reste dans le layout, simplement invisible : c’est lui qui donne sa taille au skeleton. Un élément vide n’en a pas : donnez-lui un texte de remplacement ou une taille",
+ "gq1lxi92": "Pendant le chargement, le fond, la couleur du texte, la bordure et l’ombre de l’élément cèdent la place au skeleton, l’élément ignore le pointeur et il est <0>aria-busy</0>",
+ "qds4cjty": "Les coins viennent de l’élément : <0>rounded-full</0> sur une ligne de texte donne la forme de pilule de la variante text de MSkeleton. Un texte qui ne doit pas être plus large que lui-même a besoin d’un parent inline ou <1>items-start</1>",
+ "8fp10qqp": "Avec les animations réduites, il n’est pas animé. Pour des espaces réservés sans élément réel derrière eux, utilisez <0>MSkeleton</0>",
+ "wjpnrkad": "Ce qu’accepte v-skeleton",
+ "rcfgsceg": "Affiche le skeleton tant que la valeur est true (animation pulse)",
+ "rrv1c3g9": "Le chargement et l’animation",
+ "knz09sp6": "Affiche le skeleton tant que la valeur est true",
+ "8dy148wg": "Les animations de MSkeleton ('pulse' par défaut)"
+}

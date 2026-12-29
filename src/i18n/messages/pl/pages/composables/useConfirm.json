@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Kolor błędu na przycisku potwierdzenia, dla działań destrukcyjnych",
+ "61ww7sx0": "„Czy na pewno?” w jednym wierszu kodu: <0>await confirm({ … })</0> otwiera MConfirmDialog i zwraca <1>true</1> lub <2>false</2>. Niczego nie umieszczasz w szablonie i nie podłączasz v-model: tak jak w <3>useToast</3>, okno dialogowe montuje się samo, gdy jest potrzebne po raz pierwszy, z locale twojej aplikacji.",
+ "spq0a6iq": "Potwierdzanie destrukcyjnego działania",
+ "8ylgvkpa": "danger nadaje przyciskowi potwierdzenia kolor błędu.",
+ "tq1too0m": "Wykonywanie pracy w oknie dialogowym",
+ "s2y070o9": "Z onConfirm okno pozostaje otwarte w trakcie pracy, a na jego przycisku kręci się spinner; jeśli funkcja rzuci błąd, okno zostaje, aby można było spróbować ponownie. Wypróbuj powyżej Publish: pierwsza próba celowo się nie udaje.",
+ "xpxxh4fy": "Można wywołać w dowolnym miejscu w przeglądarce, także poza komponentami (store, strażnik routera)",
+ "h9im8chp": "Otwiera okno dialogowe; true po potwierdzeniu, false po anulowaniu (przycisk anulowania, Escape, przycisk zamykania lub scrim). Wywołanie, gdy inne okno jest otwarte, czeka na swoją kolej. Na serwerze od razu zwraca false",
+ "94wli8q7": "Pytanie lub informacja, co się stanie",
+ "y8bq3of2": "Etykieta przycisku potwierdzenia; w razie braku używany jest tekst confirm z locale",
+ "03yw24wj": "Etykieta przycisku anulowania; w razie braku używany jest tekst cancel z locale",
+ "ebrta6lg": "Praca do wykonania przy otwartym oknie: na przycisku kręci się spinner do jej zakończenia, a potem promise zwraca true. Jeśli funkcja rzuci błąd, okno pozostaje otwarte, aby ponowić próbę lub anulować (błąd zgłoś samodzielnie, np. toastem)"
+}

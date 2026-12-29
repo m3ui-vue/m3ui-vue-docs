@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Zoom, ajuste, bloqueio, opcionalmente desfazer e refazer, e um botão de excluir enquanto algo está selecionado, em uma barra de ferramentas flutuante do M3 sobre um MFlow. Coloque-o no slot padrão do MFlow. Adicione botões próprios no slot dele; <0>useFlow()</0> (ou a ref de template do MFlow) dá a eles os mesmos controles. Vem de <1>/flow</1>.",
+ "8zrmjkhj": "Horizontal, com histórico e um botão próprio",
+ "sfodw7qo": "O bloqueio desliga mover, conectar e excluir; a visualização continua aceitando deslocamento e zoom.",
+ "2ddgciub": "Onde fica sobre a tela",
+ "dvk6n5r5": "Direção dos botões",
+ "pn8jqnzw": "Botões de aproximar e afastar",
+ "srqeu70j": "Botão de ajustar a visualização",
+ "qb6jusq0": "Botão de bloqueio (o v-model:locked do MFlow)",
+ "m2vypo4c": "Botões de desfazer e refazer",
+ "wph339z7": "Um botão de excluir que surge crescendo enquanto algo que pode ser excluído está selecionado (telas de toque não têm a tecla Delete); respeita deletable e beforeDelete",
+ "ahihihik": "Mais botões no final"
+}

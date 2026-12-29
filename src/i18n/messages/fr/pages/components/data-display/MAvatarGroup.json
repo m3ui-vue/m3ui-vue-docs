@@ -1,0 +1,18 @@
+{
+ "34gmp8dx": "Une pile d’avatars superposés pour les personnes liées à quelque chose : les éditeurs d’un document, les membres d’un chat, qui est là en ce moment. Chacun peut porter un point de présence, les autres se replient dans « +N », et survoler la pile ou y entrer avec Tab l’étale ; chaque avatar nomme sa personne dans une infobulle.",
+ "vl0gw4ps": "Tailles et débordement",
+ "zlb69yfa": "Survolez une pile pour l’étaler. Appuyez sur +N pour voir qui s’y cache.",
+ "gkluylal": "Sur une surface colorée",
+ "a0ir9cdo": "Donnez à ring-color la surface derrière la pile pour que les anneaux se découpent nettement.",
+ "aa5vewys": "Les personnes, celle de devant en premier",
+ "wqauj0dr": "Nombre maximal d’avatars affichés ; s’il y en a plus, la dernière place devient « +N »",
+ "69kz9n5z": "Diamètre des avatars en px",
+ "63z56xae": "Étale la pile au survol et au focus clavier",
+ "d94mglny": "L’anneau entre les avatars superposés : la couleur de ce sur quoi ils reposent",
+ "t19z5ccf": "Appui sur le « +N », avec les personnes qu’il représente",
+ "tk9lg1rq": "Dessine un avatar à la place de la photo ou des initiales",
+ "ue98fy3x": "Infobulle, initiales et texte alternatif",
+ "w4sdirqg": "URL de la photo",
+ "fwsr1hgl": "Point de présence",
+ "vdlwinc4": "Couleur de conteneur des initiales (choisie d’après le nom par défaut)"
+}

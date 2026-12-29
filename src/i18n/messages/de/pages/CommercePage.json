@@ -1,0 +1,8 @@
+{
+ "okquhfmn": "Die Bausteine eines Shops: Preise, Produktkarten, ein Warenkorb und seine Summen, passend zu MProductConfigurator (den Optionen eines Produkts), MCreditCardInput, MTrackingTimeline und MReceipt. Jeder Preis wird von MPrice dargestellt, daher legt ein einziger app-weiter Standardwert, <0>createM3UI({ defaults: { MPrice: { currency: 'EUR' } } })</0>, die Währung des ganzen Shops fest. Aus dem Haupteinstiegspunkt, ohne Abhängigkeiten; der Zustand des Warenkorbs bleibt bei dir.",
+ "ix7rfzvc": "Ein Preis in Sprache und Währung der App, mit durchgestrichenem vorherigem Preis, Rabatt, Einheit, hochgestellten Cents, „Kostenlos“ und einer rollenden Summe.",
+ "xc2gbq1b": "Eine kompakte Pille − 2 +, in die du auch tippen kannst und deren − am Minimum zum Löschen wird.",
+ "olt6f1iq": "Ein Produkt mit Bildern, Badges, Bewertung und Preis, einem Favoriten-Umschalter und einem Hinzufügen-Button, der zum Stepper wird.",
+ "b7u5s4ws": "Eine Warenkorbzeile: Vorschaubild, Optionen, Stepper und eine rollende Summe; schreibgeschützt für eine Bestellübersicht.",
+ "a7leeosy": "Zwischensumme, Rabatt, Versand, Steuern und Gesamtsumme, ein Gutscheinfeld und der Button zur Kasse."
+}

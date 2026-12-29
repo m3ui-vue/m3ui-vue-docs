@@ -53,7 +53,7 @@ const SECTIONS = {
 }
 
 const DEFAULT_DESCRIPTION =
-  'Material UI for Vue, built on Material Design 3 (Material You) and Tailwind CSS v4: 170+ tree-shakeable Vue 3 components, 40 color palettes, dark mode and i18n. A modern alternative to Vuetify and Vue Material.'
+  'Material UI for Vue, built on Material Design 3 (Material You) and Tailwind CSS v4: 350+ tree-shakeable Vue 3 components, 40 color palettes, dark mode and i18n. A modern alternative to Vuetify and Vue Material.'
 
 /** 'MDatePicker' -> 'Date Picker', 'MQRCode' -> 'QR Code'. Same function in src/router.ts. */
 export function componentLabel(name) {
@@ -98,7 +98,7 @@ const STATIC = [
   {
     path: '/integrations/electron/bootsplash',
     title: `Bootsplash · Electron launch window — ${SITE_NAME}`,
-    description: 'A Material 3 launch window for Electron apps: logo, wavy or flat loading bar and status in four presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
+    description: 'A Material 3 launch window for Electron apps: logo, wavy or flat loading bar and status in eight presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
   },
   {
     path: '/integrations/tauri',
@@ -118,7 +118,7 @@ const STATIC = [
   {
     path: '/integrations/tauri/bootsplash',
     title: `Bootsplash · Tauri launch window — ${SITE_NAME}`,
-    description: 'A Material 3 launch window for Tauri apps, opened from Rust: logo, wavy or flat loading bar and status in four presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
+    description: 'A Material 3 launch window for Tauri apps, opened from Rust: logo, wavy or flat loading bar and status in eight presets, painted in your user\'s theme, handing over to the app when it is ready or after a set time.',
   },
   {
     path: '/getting-started/i18n',
@@ -170,10 +170,24 @@ const STATIC = [
   { path: '/about', title: `About — ${SITE_NAME}`, description: pageIntro('AboutPage.vue').description },
 ]
 
+/** The page file behind each STATIC route, as router.ts has it */
+const STATIC_PAGES = Object.fromEntries(
+  [...read('router.ts').matchAll(/path: '([^']+)',\s*component: page\('([^']+)'\)/g)].map((m) => [m[1], `pages/${m[2]}`]),
+)
+function staticRoutes() {
+  return STATIC.map((r) => {
+    const [, integration, name] = r.path.match(/^\/integrations\/(\w+)\/(\w+)$/) ?? []
+    const file = name && readdirSync(src(`pages/integrations/${integration}`)).find((f) => f.toLowerCase() === `${name}.vue`)
+    const page = file ? `pages/integrations/${integration}/${file.slice(0, -4)}` : STATIC_PAGES[r.path]
+    if (!page) throw new Error(`No page file found for ${r.path} in router.ts`)
+    return { ...r, page }
+  })
+}
+
 function sectionRoutes() {
   return Object.entries(SECTIONS).flatMap(([section, file]) => {
     const { heading, description } = pageIntro(file)
-    const overview = { path: `/components/${section}`, title: `${heading} · Material 3 Vue components — ${SITE_NAME}`, description }
+    const overview = { page: `pages/${file.slice(0, -4)}`, path: `/components/${section}`, title: `${heading} · Material 3 Vue components — ${SITE_NAME}`, description }
 
     // { name: 'MButton', description: '...' } cards on the section overview page
     const cards = new Map()
@@ -187,7 +201,7 @@ function sectionRoutes() {
         const name = f.replace(/\.vue$/, '')
         const card = cards.get(name)
         if (!card) throw new Error(`No description card for ${name} in ${file}`)
-        return { path: `/components/${section}/${name.toLowerCase()}`, title: `${componentTitle(name)} — ${SITE_NAME}`, description: card }
+        return { page: `pages/components/${section}/${name}`, path: `/components/${section}/${name.toLowerCase()}`, title: `${componentTitle(name)} — ${SITE_NAME}`, description: card }
       })
       .sort((a, b) => a.path.localeCompare(b.path))
 
@@ -205,7 +219,7 @@ const GROUPS = {
 function groupRoutes() {
   return Object.entries(GROUPS).flatMap(([group, file]) => {
     const { heading, description } = pageIntro(file)
-    const overview = { path: `/${group}`, title: `${heading} — ${SITE_NAME}`, description }
+    const overview = { page: `pages/${file.slice(0, -4)}`, path: `/${group}`, title: `${heading} — ${SITE_NAME}`, description }
     const cards = new Map()
     for (const m of read(`pages/${file}`).matchAll(/\{\s*name:\s*'([^']+)',\s*description:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)) {
       cards.set(m[1], unquote(m[2]))
@@ -216,14 +230,14 @@ function groupRoutes() {
         const name = f.replace(/\.vue$/, '')
         const card = cards.get(name)
         if (!card) throw new Error(`No description card for ${name} in ${file}`)
-        return { path: `/${group}/${name.toLowerCase()}`, title: `${name} — ${SITE_NAME}`, description: card }
+        return { page: `pages/${group}/${name}`, path: `/${group}/${name.toLowerCase()}`, title: `${name} — ${SITE_NAME}`, description: card }
       })
       .sort((a, b) => a.path.localeCompare(b.path))
     return [overview, ...pages]
   })
 }
 
-function exampleRoutes() {
+export function exampleRoutes() {
   const re = /id:\s*'([^']+)',\s*title:\s*'([^']+)',\s*description:\s*('(?:[^'\\]|\\.)*')/g
   const found = [...read('examples/registry.ts').matchAll(re)]
   if (!found.length) throw new Error('No examples found in src/examples/registry.ts')
@@ -234,6 +248,24 @@ function exampleRoutes() {
   }))
 }
 
-export function getRoutes() {
-  return [...STATIC, ...sectionRoutes(), ...groupRoutes(), ...exampleRoutes()]
+/** 'Date Picker · Material 3 Vue component (MDatePicker) — M3UI Vue': only the readable parts are translated */
+function translateTitle(title, t) {
+  const m = title.match(/^(.+?) · Material 3 Vue component \((\w+)\) — /)
+  if (m) return `${m[1]} · ${t('Material 3 Vue component')} (${m[2]}) — ${SITE_NAME}`
+  const s = title.match(/^(.+?) · Material 3 Vue components — /)
+  if (s) return `${t(s[1])} · ${t('Material 3 Vue components')} — ${SITE_NAME}`
+  if (title.startsWith(`${SITE_NAME} — `)) return t(title)
+  const end = ` — ${SITE_NAME}`
+  const head = title.slice(0, -end.length)
+  // Bare names (useTheme, v-ripple) and products stay as they are
+  return /^(use[A-Z]|v-)\S*$|^(Electron|Tauri|Capacitor|haptics)$/.test(head) || head.endsWith(' example') ? title : `${t(head)}${end}`
+}
+
+/** Every page. `t` translates its title and description (scripts/i18n.mjs passes one that collects them). */
+export function getRoutes(t = (s) => s) {
+  return [...staticRoutes(), ...sectionRoutes(), ...groupRoutes(), ...exampleRoutes()].map((r) => ({
+    ...r,
+    title: translateTitle(r.title, t),
+    description: t(r.description),
+  }))
 }

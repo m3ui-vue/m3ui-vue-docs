@@ -1,0 +1,15 @@
+{
+ "s0ldq41z": "Kontroler, na którym opiera się MContainerTransform, do sytuacji, gdy elementy otwierające widok rozwinięty znajdują się poza nim: siatka lub lista kart w jednym komponencie, a wspólny widok szczegółów w innym. Każdy element otwiera go własnym kliknięciem i przekazuje własne dane; widok rozwinięty wyrasta z tego elementu i z powrotem się w nim chowa.",
+ "efgbmgs1": "Wiele elementów, jeden widok szczegółów",
+ "xepdnddg": "open($event, item) powiększa kliknięty element; kontroler może być w storze albo zostać przekazany w dół.",
+ "6n6209hv": "Od kontaktu do karty",
+ "mkqf5ff1": "Okrągły awatar rozrasta się w wyśrodkowaną kartę kontaktu (mode=\"dialog\"): narożniki przechodzą od koła do kształtu panelu, a strona pozostaje widoczna wokół.",
+ "nhiq1zmk": "Miesiąc planów",
+ "lpkqoc5l": "Każdy dzień kalendarza otwiera ten sam panel agendy z własnymi planami: mała komórka rozrasta się w cały dzień.",
+ "1zq5jnqw": "Kontroler dla MContainerTransform, gdy elementy znajdują się poza widokiem rozwiniętym. Przekaż go jako :controller",
+ "7wujtnqo": "Otwiera z origin: kliknięcia (jego elementu), elementu lub komponentu, który rozrasta się w widok rozwinięty; item trafia do slotu expanded",
+ "6dkgfmz1": "Zwija widok rozwinięty z powrotem do elementu, z którego został otwarty",
+ "a45xnm56": "Czy widok rozwinięty jest otwarty (lub właśnie się otwiera)",
+ "f94a17ws": "To, co przekazano do open()",
+ "2tgrbt69": "Element, z którego wyrasta widok i w którym się chowa"
+}

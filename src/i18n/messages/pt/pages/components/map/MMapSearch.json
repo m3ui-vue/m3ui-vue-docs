@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "Um card de pesquisa de lugares em um canto de um <0>MMap</0>, por meio de um provider: o Nominatim por padrão (pesquisa com Enter, como exige a política de uso do Nominatim) ou qualquer função sua. Escolher um lugar voa até lá, ou ajusta o mapa à sua extensão, e o marca.",
+ "hqdf0ye1": "Pesquisar lugares",
+ "am4p8lbj": "Pesquise um lugar na Argentina e pressione Enter; escolha um resultado para voar até lá.",
+ "sk17hhnu": "Onde pesquisar: uma função (query, signal) que retorna lugares ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) ou a sua (seu servidor, os serviços de pesquisa do estilo).",
+ "2gnpb34d": "O canto.",
+ "wrt2qb7d": "O placeholder do campo (“Pesquisar lugares” por padrão).",
+ "frxm67tf": "O zoom para um resultado sem extensão.",
+ "icbclxmg": "Marca o lugar escolhido.",
+ "7ho8ho8q": "Pesquisa enquanto se digita (com debounce), para providers que o permitem.",
+ "4neamjxj": "Um resultado foi escolhido (o mapa já voou até lá)."
+}

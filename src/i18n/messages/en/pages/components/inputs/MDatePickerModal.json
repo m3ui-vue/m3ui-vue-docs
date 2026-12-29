@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "Year Selection",
+ "huss0rt8": "Typing the date",
+ "0bpxe19f": "Selectable dates",
+ "3emxhsa4": "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed",
+ "s9umuugt": "MDatePickerModal keeps working but will be removed in a later major. Use <0>MDatePicker</0> with <1>mode=\"modal\"</1> (a field that opens this same dialog), or <2>MDatePickerInline</2> inside an <3>MDialog</3> instead.",
+ "615cs1n6": "A modal, centered date picker, Compose's DatePickerDialog around a DatePicker: the month grid or, with the header's toggle, the date typed in the locale's order, then Cancel / OK. Its insides are the same as MDatePickerInline's (the picker laid out in the page) and MDatePicker's mode=\"modal\".",
+ "neqdldoz": "Date Picker Modal",
+ "dsshfq4u": "Modal date picker with calendar and keyboard input modes. Toggle between calendar view and text input with the edit icon. Tap the month title to jump to another year.",
+ "0zr9fjut": "The month title (with ▾) opens a grid of years, as in M3: pick one to jump there keeping the month, then choose the day. Arrow keys move through the grid. Here, a birth date: yearRange lists 1920 to 2100 and max (today) disables the years after this one, as Compose does with its selectable dates.",
+ "0cgq6chl": "display-mode=\"input\" opens it on Compose's DateInput: an outlined field that takes digits only and draws the locale's delimiters (DD/MM/YYYY in Spain, MM/DD/YYYY in the US). A date that isn't one, falls outside yearRange or isn't allowed shows Compose's error and leaves OK disabled. The header's calendar icon goes back to the grid.",
+ "mwti69si": "selectableDates decides day by day which ones can be picked, on top of min/max (Compose's SelectableDates): here weekdays only. Typed weekends are refused with \"Date not allowed\". selectableYears does the same for whole years.",
+ "smqpgey4": "Selected date in YYYY-MM-DD format (v-model)",
+ "5vboexvk": "First and last year the year grid (opened from the month title) offers and a typed date may fall in; years with no day inside min/max are disabled",
+ "jahi5svu": "Split the month title into a month button (a grid of the twelve months, to jump to one in one tap) and a year button (the year grid). Not in M3, whose pickers only jump by year; settable app-wide with createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })",
+ "tbyr53t8": "The mode it opens in: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time",
+ "mm2wv1or": "Emitted when a date is confirmed — powers v-model"
+}

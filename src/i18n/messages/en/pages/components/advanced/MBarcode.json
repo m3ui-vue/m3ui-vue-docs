@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "Renders a barcode as inline SVG. Available from the <0>/barcode</0> entry point.",
+ "q9vlhdre": "Peer dependency required",
+ "ey8pkbpb": "MBarcode requires jsbarcode as a peer dependency. Install it with: <0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "Barcode generator",
+ "fmpbow4h": "Renders as inline SVG via jsbarcode (optional peer dependency), available from the /barcode entry point. Supports CODE128, EAN13, EAN8, UPC, CODE39, ITF14, MSI, pharmacode, codabar and more.",
+ "390urs5z": "Display Options",
+ "cce2kqog": "displayValue shows or hides the human-readable text; margin controls the quiet zone in px, and fontSize scales the displayed text when it is shown.",
+ "ol0qt5yi": "Data to encode. Required — there is no default.",
+ "fgrl25rz": "Symbology: 'CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF14', 'MSI', 'pharmacode', 'codabar', and others supported by jsbarcode",
+ "x5vt50hb": "Width of the narrowest bar, in px",
+ "ifvdob97": "Bar height in px",
+ "7mx3xtcm": "Show the encoded text below the bars",
+ "fvwhcgob": "Bar color",
+ "9m8zki7f": "Background color",
+ "axzhy9aw": "Quiet zone around the barcode, in px",
+ "n59d4dxy": "Font size for the displayed value",
+ "zitrki2m": "aria-label for the svg. Defaults to value",
+ "ulgy97hq": "Shown instead of the SVG when value is invalid for the given format (e.g. a non-numeric EAN13)"
+}

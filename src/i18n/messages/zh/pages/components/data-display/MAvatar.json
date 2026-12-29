@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "圆形头像：照片、图标或姓名首字母。照片加载失败时回退到图标或首字母。",
+ "ug5ifs3x": "头像",
+ "yjvxw0k9": "首字母取自 name prop。支持不同尺寸。",
+ "glvs8s0u": "照片与图标",
+ "a3rmjaow": "src 显示照片（alt 默认为 name）。如果 URL 失效，头像会回退到图标或首字母，而不是显示破损的图片。icon 显示 Material Symbol；默认 slot 可放其他任何内容，并裁剪为圆形。MListItem 和 MChatBubble 接受 avatarSrc。",
+ "59kjf227": "回退",
+ "93pj1irz": "没有姓名时，用 fallback prop 自定义首字母。",
+ "jid2zu1b": "头像堆叠",
+ "7c1iva5v": "用负间距让头像重叠，以展示一组人。",
+ "ee1pz8d5": "全名，自动提取首字母（名 + 姓）。优先于 fallback",
+ "3cbm0nbv": "未提供 name 时显示的自定义文字（例如 'AJ'）。两者都未设置时回退到 '?'",
+ "en5dbwam": "头像尺寸，单位 px，字号也按比例缩放（40%）",
+ "lyxpg3ij": "照片 URL。代替首字母显示；加载失败时改为显示图标或首字母",
+ "fvqlhssl": "照片的替代文字。默认为 name；两者都没有的头像视为装饰",
+ "nymlhqwy": "没有照片时，代替首字母显示的 Material Symbol（person、group…）"
+}

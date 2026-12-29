@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "歯科用のチャートです。どの歯にも 5 つの面（正中側が近心、唇側が頬側）と、歯全体の状態（欠損、抜歯予定、クラウン、根管治療、インプラント）があります。状態を選んでから、面または歯の番号をタップします。もう一度タップすると消えます。キーボードでは各歯が 1 つの移動先になります。矢印キーで移動し、M / D / B / L / O で面に、Enter で歯全体に記録し、Delete で消去します。",
+ "1a7jigr4": "成人のチャート",
+ "3tpxxc2x": "記録済みの患者です。Universal 方式に切り替えると、同じチャートが 1–32 の番号で表示されます（値のキーは使用中の番号方式に従います）。",
+ "nlmdc4db": "乳歯",
+ "p3tbtodh": "dentition=\"primary\" は 20 本の乳歯を表示します。ここでは Universal 方式の文字 A–T を使っています。",
+ "hmrytdja": "歯の番号 → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] }（v-model）",
+ "rc5h8tti": "選択中の状態、または \"eraser\"（v-model:tool）",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI（11–48）または Universal（1–32、A–T）",
+ "5lwgz5bk": "永久歯 32 本または乳歯 20 本",
+ "rvnw5osl": "状態の選択部分を非表示にする",
+ "zkejsd82": "チャートを表示するだけで、変更はできない",
+ "1kz92kbe": "状態の選択部分を置き換える",
+ "v8cxshlq": "チャートが変わったときに発行",
+ "5qv4sed9": "状態が選択されたときに発行",
+ "3nn58380": "1 本の歯が変わったときに発行（condition が null = 消去）"
+}

@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "Ein endloser Ticker für Logowände, Aktienkurse, Statusmeldungen oder Bewertungskarten. Der Inhalt wird gerade so oft wiederholt, dass er die Box füllt, und der Streifen bewegt sich pro Durchlauf um genau eine Kopie, daher gibt es weder Naht noch Sprung. Er läuft als Web Animation im Compositor (kein JavaScript pro Frame), pausiert bei Hover oder Fokus, blendet an den Rändern aus und bleibt ganz stehen, als einfacher scrollbarer Streifen, wenn reduzierte Bewegung gewünscht ist. Keine Komponente der M3-Spezifikation.",
+ "r38e33mz": "Logowand",
+ "vc1x4p5a": "Fahre darüber, um zu pausieren. Der Regler für die Geschwindigkeit passt den Durchlauf ohne Sprung an.",
+ "263e5vuo": "Börsenticker",
+ "v090bab7": "Ein dichter Streifen, der zum Ende hin läuft, mit einem Pause-Button für alle, die es ruhig möchten.",
+ "m9bfg0zd": "Bewertungskarten, zwei Reihen",
+ "qmo5jla0": "Karten mit echtem Inhalt; die zweite Reihe läuft in die andere Richtung, langsamer. Geh mit Tab hinein: Der Fokus pausiert die Reihe.",
+ "fh4h1f8u": "Vertikaler Status-Feed",
+ "bruoelr3": "direction=\"up\" in einer Box mit fester Höhe: eine Statustafel, die immer weiterläuft.",
+ "wcw87m3d": "Wohin sich der Inhalt bewegt: zum Anfang der Leserichtung (links bei LTR, rechts bei RTL), zu ihrem Ende, nach oben oder nach unten. Vertikal braucht der Ticker eine Höhe",
+ "kcxzxcjc": "Geschwindigkeit in px pro Sekunde",
+ "q3hqghlb": "Abstand zwischen Elementen und zwischen einer Kopie und der nächsten (px)",
+ "orz9x1j7": "Hält an, solange die Maus darüber ist",
+ "lhbq9v0r": "Hält an, solange etwas darin den Tastaturfokus hat",
+ "unjgfu1z": "Angehalten (v-model:paused, auch über den Pause-Button umschaltbar)",
+ "99y96ota": "Blendet den Inhalt zu beiden Rändern hin aus; eine CSS-Länge legt fest, wie weit (Standard: 48px)",
+ "mrqylfki": "Zeigt am Ende einen kleinen Pause-/Wiedergabe-Button, damit alle die Bewegung anhalten können (WCAG 2.2.2)",
+ "1ibvvxvp": "Barrierefreier Name der Region",
+ "hpzbrb8b": "Die Elemente, aneinandergereiht wiederholt. Jede Kopie nach der ersten ist vor assistiven Technologien verborgen und inert, Links und Buttons sind also nur einmal erreichbar",
+ "a6mbk3d8": "Der Pause-Button wurde gedrückt (oder pause() / play() aufgerufen)"
+}

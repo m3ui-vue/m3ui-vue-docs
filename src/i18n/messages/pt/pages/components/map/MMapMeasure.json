@@ -1,0 +1,10 @@
+{
+ "dlv3iljl": "Medição de distâncias e áreas em um <0>MMap</0>, com seu próprio controle (distância, área, limpar). Clique para adicionar pontos; clique duplo, Enter, o primeiro ponto ou o botão ativo de novo terminam. As medições terminadas continuam editáveis (arraste um vértice, ou um ponto médio para adicionar um), e cada rótulo de total ou de área, um chip M3, tem um ✕ que a exclui. Números geodésicos, no idioma da página. Enquanto mede, é dono dos cliques do mapa: o <1>MMapIdentify</1> espera.",
+ "7u5hdevx": "Distâncias e áreas",
+ "jbqlas8b": "Escolha distância ou área no controle (no canto superior direito) e clique no mapa para adicionar pontos. Cada mudança sai pelo evento change, listada abaixo.",
+ "4zcbh9vp": "Expõe start(mode), finish(), clear() e remove(index). Em tela cheia, Escape termina uma medição onde o navegador permite (Chromium; manter Escape pressionado sai da tela cheia).",
+ "qgt1f38r": "O modo de medição (v-model): defina-o para começar a medir a partir da sua própria interface.",
+ "lmsowhfr": "Seus botões (distância, área, limpar), ou false.",
+ "gb6ucbla": "O modo mudou (pelos botões, ou porque uma medição terminou).",
+ "hk48vl8p": "Todas as medições, depois de cada mudança: comprimento em metros, área em m²."
+}

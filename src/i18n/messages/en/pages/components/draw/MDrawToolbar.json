@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Undo and redo",
+ "vj2vkeui": "A floating toolbar for an MDrawCanvas: select and pan, pens, erasers, shapes (with a fill toggle), text, colors (swatches and a color picker for any other), sizes, undo and redo, and delete while something is selected. Put it in the canvas' default slot; it sits at the bottom center (style its root to move it). From <0>/draw</0>.",
+ "b4ehesuj": "Your Own Tools and Colors",
+ "4ktzdd2c": "Fewer tools, a palette of your own, and a Fit button in the end slot calling the canvas' fitView().",
+ "u17r9pe6": "The tools offered. Pens, erasers and shapes each share one button (it remembers the last one picked) with a menu for the rest",
+ "9ignod4b": "Color swatches",
+ "gr3n9n7s": "Sizes offered",
+ "pth43lw3": "A button that opens MColorPickerModal for any color; it shows the color while it is not one of the swatches",
+ "k8orawlp": "Controls of yours at the start",
+ "k6x7bjv9": "Controls of yours at the end"
+}

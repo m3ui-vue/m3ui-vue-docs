@@ -1,0 +1,14 @@
+{
+ "6f140in8": "GeoJSON on an <0>MMap</0>, from an object or a URL. Without layers of your own it's drawn in the theme's primary (fills, outlines, lines and points), redrawn when the palette or dark mode changes; it's re-added after a style change, and its features can be clicked.",
+ "wd2l4r81": "Points in the theme",
+ "59i0vlkn": "A FeatureCollection of points, with nothing else: the default layers draw it in the theme's primary. Switch the palette or dark mode to see it follow.",
+ "2vt1av7u": "Delivery zones, in the theme",
+ "xtbempg4": "Three delivery rings with layers of your own in the theme's primary, secondary and tertiary, over a basemap that follows light and dark mode. Click a zone for its fee. The buttons on the left are an MMapControl, and the view is remembered between visits with persist.",
+ "9cwvjl01": "A GeoJSON object or URL. Replace the object to update it. Required.",
+ "n2lavm2f": "The source id (and its layers' prefix: id-fill, id-line, id-circle…). Generated when left out.",
+ "i27lqvee": "MapLibre layers without source. By default: fill, outline, line and circle layers in the theme's primary, following palette and dark mode.",
+ "kjs5bxkv": "Insert its layers below this layer of the style (e.g. its labels).",
+ "afrusrlp": "Show a pointer over its features.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "A click on one of its features: e.features holds them, e.lngLat where."
+}

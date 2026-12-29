@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "Con descripción",
+ "yqn07u3f": "Texto de apoyo bajo la etiqueta; los lectores de pantalla lo leen como la descripción",
+ "xki7p51u": "Un interruptor con etiqueta opcional, 4 colores semánticos y las dos variantes de icono de M3. Haz clic en él o arrastra el círculo: al soltarlo se queda en el lado más cercano, o en el lado hacia el que lo lanzaste. Con el teclado, Space o Enter lo alternan.",
+ "2gya75pj": "Interruptores con etiqueta.",
+ "4d6js38a": "Colores del interruptor",
+ "zn4ti6ac": "Los mismos 4 colores con nombre que MCheckbox/MRadio, aplicados a la pista, el círculo y el icono de activado.",
+ "78kpukzd": "Sin icono",
+ "wc602rsj": "M3 tiene oficialmente dos variantes de Switch: con un icono de verificación dentro del círculo (lo predeterminado aquí, por compatibilidad con versiones anteriores) y sin él (en realidad, lo predeterminado en Compose: pasa icon=false para igualarlo).",
+ "khkmu5yd": "Iconos en el círculo",
+ "o0is3q4m": "thumbContent de Compose: checkedIcon y uncheckedIcon ponen cualquier Material Symbol en el círculo (16dp, SwitchDefaults.IconSize). Con un icono de desactivado, el círculo sigue midiendo 24dp al apagarse. Para cualquier otra cosa, el slot #thumb recibe { checked } y conserva los colores del icono (on-primary-container activado, surface-container-highest desactivado).",
+ "8x9phnuh": "description agrega un texto de apoyo bajo la etiqueta, que los lectores de pantalla leen como la descripción del interruptor.",
+ "vaff30w4": "Estado del interruptor (v-model)",
+ "y5bru1xx": "Deshabilita el interruptor",
+ "0rg51ecq": "Texto de la etiqueta",
+ "vnsuq69p": "Color de la pista y el círculo cuando está activado",
+ "mp3otnt9": "M3 tiene oficialmente dos variantes de Switch: con un icono de verificación dentro del círculo y sin él (lo predeterminado en Compose). Ponla en false para la variante simple, sin icono.",
+ "cvkd0c3l": "Material Symbol en el círculo cuando está activado (thumbContent de Compose), en lugar de la marca de verificación. Se muestra incluso con icon en false",
+ "b09inp0p": "Material Symbol en el círculo cuando está desactivado (p. ej. close). El círculo sigue midiendo 24dp al apagarse en lugar de reducirse a 16dp, como en Compose con contenido en el círculo",
+ "yhfmidw6": "Dentro de un MForm o con rules, debe estar activado",
+ "pc62vc9f": "Contenido dibujado dentro del círculo, en lugar de los iconos (thumbContent de Compose; scope { checked }). Pensado para un icono de 16px (SwitchDefaults.IconSize); con él, el círculo mide 24dp en ambos estados"
+}

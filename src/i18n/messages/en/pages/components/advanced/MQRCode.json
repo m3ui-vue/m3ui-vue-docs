@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Peer dependency required",
+ "ol0qt5yi": "Data to encode. Required — there is no default.",
+ "zitrki2m": "aria-label for the svg. Defaults to value",
+ "yy1hx8fq": "Renders a QR code as inline SVG — crisp at any size, no canvas or image assets. Available from the <0>/qrcode</0> entry point, so it never adds weight to the main bundle.",
+ "h4mjzunu": "MQRCode requires qrcode-generator as a peer dependency. Install it with: <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "QR code generator",
+ "1zqdm1eg": "Basic usage: a value, a size, and either an accessible label or the value itself is used as the fallback aria-label.",
+ "jdwi6cef": "Module style",
+ "j4ei8j1k": "moduleStyle controls the modules themselves, independently of rounded (which only affects the container). 'square' (default) is the classic scannable grid; 'dots' rounds each module — corners only round where a module isn't touching a neighbor, so connected blocks like the finder-pattern squares stay solid. Both scan identically.",
+ "qet4hn6h": "size sets the width/height in pixels — the code is redrawn from scratch (not scaled), so modules stay crisp at any size, in both module styles.",
+ "f40270ky": "Colors, margin & rounding",
+ "56o49ekb": "color/background recolor the modules and backdrop, margin controls the quiet zone (in modules), and rounded toggles the container's own corner radius.",
+ "19hlv7ty": "Width/height in pixels (square)",
+ "t7vwqmkg": "Quiet zone around the code, in modules",
+ "0m6xqo86": "Higher levels tolerate more damage/obstruction at the cost of a denser code",
+ "szfpw8z0": "Dark module color",
+ "6ygzxlc1": "Light module / background color",
+ "ag4c52bh": "Rounds the outer container corners",
+ "yqyuidya": "Classic scannable pixel grid, or rounded (\"dots\") modules for a softer look — still fully scannable",
+ "u8855o73": "Shown instead of the SVG when value is too large to encode at the given errorCorrectionLevel"
+}

@@ -172,7 +172,7 @@ function scriptCode(script, name) {
 /** An array of plain object literals the page's script defines (`const options: PropDef[] = [...]`). */
 function scriptArray(script, name) {
   const m = name && script.match(new RegExp(`const ${name}(?::[^=]+)?\\s*=\\s*(\\[[\\s\\S]*?\\n\\])`))
-  return m ? new Function(`return ${m[1]}`)() : null
+  return m ? new Function('tr', 'msg', `return ${m[1]}`)((s) => s, (s) => s) : null
 }
 
 const TAG_ATTRS = `((?:[^>"']|"[^"]*"|'[^']*')*)`

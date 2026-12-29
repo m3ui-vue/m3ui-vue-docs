@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "Una forma discreta de anunciar algo nuevo: un punto que late encima. No se abre nada hasta que se hace clic en él y, una vez leído, desaparece para siempre.",
+ "apay524d": "Novedades",
+ "26zsh8mr": "Haz clic en un punto. Se recuerda por su id, junto con los recorridos de useTour().",
+ "botz7oz1": "Con qué nombre se recuerda una vez leído",
+ "68bcbsq4": "El título de la tarjeta y el nombre accesible del punto",
+ "qnb11xvx": "El texto de la tarjeta",
+ "pu8atcdw": "Una imagen encima del texto",
+ "5jjx2qan": "Inicia este recorrido (un id de defineTour()) en lugar de abrir la tarjeta",
+ "vr7lg043": "Cámbiala para volver a mostrar el punto a quien ya lo leyó",
+ "vwg8vfbl": "El lado del elemento en que aparece la tarjeta",
+ "ee7zswav": "La esquina donde va el punto",
+ "8srqj6hy": "El rol de color del punto",
+ "jcs2v47u": "Se hizo clic en el punto",
+ "ydhk8m5j": "Se cerró la tarjeta o empezó el recorrido: el punto desaparece",
+ "dbaq6opc": "El elemento del que habla; el punto va en su esquina",
+ "k5s2p7me": "Reemplaza el título y el texto de la tarjeta"
+}

@@ -1,0 +1,14 @@
+{
+ "rhk465a6": "Un popup avec votre propre contenu en un point d’un <0>MMap</0>, sur la surface du thème, ouvert et fermé par un v-model. Le popup d’un marqueur est son slot #popup ; celui-ci sert à tout le reste : un clic sur la carte, un résultat de recherche, une entité.",
+ "jwo1rxuz": "Un popup là où vous cliquez",
+ "b1twj1i2": "Cliquez n’importe où sur la carte : le popup s’y déplace avec les coordonnées du point et un bouton pour les copier. Son bouton de fermeture (ou un autre clic) le ferme.",
+ "nwj3trkr": "Position. Obligatoire.",
+ "5a44kxlg": "Affiché (v-model) : false lorsque l’utilisateur le ferme.",
+ "2fzx2dy0": "Affiche un bouton de fermeture.",
+ "rmh22voy": "Le ferme lors d’un clic sur la carte.",
+ "ikada08c": "Son côté par rapport à lngLat ; par défaut, celui où il y a la place.",
+ "thjcsw2x": "Décalage depuis lngLat : des pixels, [x, y], ou un par côté ({ bottom: [0, -38], … }). Aucun par défaut : sa pointe touche le point.",
+ "5ujziecx": "Largeur maximale.",
+ "tywsxdqk": "Fermé par son bouton de fermeture ou un clic sur la carte (closeOnClick) : alimente v-model:open.",
+ "2fflnz2z": "Le contenu du popup : n’importe quoi, composants de la bibliothèque compris."
+}

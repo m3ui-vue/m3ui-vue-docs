@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Elevación",
+ "4ridqera": "La escala de radios de esquina de Material 3, como utilidades de Tailwind y variables CSS. Los componentes la usan para sus propias esquinas; usa los mismos pasos en tu marcado para que tus superficies combinen con ellos.",
+ "dimv5agl": "Escala de esquinas",
+ "3x2pq07u": "Diez pasos, de cuadrado a redondo",
+ "u3ow7787": "Cada paso es una clase <0>rounded-*</0> (y <1>rounded-t-*</1>, <2>rounded-s-*</2> y los demás lados y esquinas). Los tres marcados como <3>Expresivo</3> vienen de Material 3 Expressive, que redondea más los contenedores. El más grande es <4>xxl</4>, no <5>2xl</5>: <6>rounded-2xl</6> y <7>rounded-3xl</7> siguen siendo los 16px y 24px propios de Tailwind.",
+ "fsri9reg": "Se definen en el <0>theme.css</0> de la librería. Reemplaza cualquiera en tu propio bloque <1>@theme</1>, después de los imports, para cambiar todos los componentes y utilidades que lo usan.",
+ "2hjvp356": "Sombras para lo que flota",
+ "mcr7qnrb": "M3 expresa casi toda la elevación con color: una superficie más alta es un tono <0>surface-container</0> más alto, no una sombra más grande. Las sombras son para lo que flota sobre el resto (FABs, menús, un elemento que se arrastra). Los cinco niveles son las clases <1>shadow-elevation-1</1> a <2>shadow-elevation-5</2> y las variables <3>--shadow-elevation-*</3>, iguales en claro y en oscuro.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Formas expresivas",
+ "5oxynh67": "35 MaterialShapes",
+ "m3dsry52": "Las otras formas de M3 Expressive (galleta, trébol, flor, sol y las demás), con transformación entre ellas, están en <0>MShape</0>. Elige una abajo y mira cómo el escenario se transforma en ella con el resorte de MShape.",
+ "sdvwbw9s": "Plano: la mayoría de las superficies, tarjetas rellenas",
+ "a6tj714y": "Tarjetas y botones elevados, hojas",
+ "ofl3wayp": "Menús, una barra de la app con scroll",
+ "z0ifb9vr": "FABs, diálogos, búsqueda",
+ "izr7gc9h": "FAB con el puntero encima, un elemento levantado al arrastrar",
+ "pd1cheom": "El más alto: rara vez hace falta"
+}

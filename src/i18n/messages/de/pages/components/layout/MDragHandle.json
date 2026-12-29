@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "Der Ziehgriff von Material 3: die kleine Kapsel, an der man zieht, um etwas zu verschieben oder in der Größe zu ändern, meist die Trennlinie zwischen zwei Bereichen. In Ruhe ist er eine dünne Pille in der Farbe outline; gehalten oder gezogen wächst er und wechselt zu on-surface. Er zeichnet nur den Griff: Das Ziehen implementierst du selbst (MSplitter verwendet ihn für seine Trennlinie).",
+ "r0gu5k4j": "Ausrichtungen",
+ "8qycw5mp": "Halte einen Griff gedrückt, um seinen gedrückten Look zu sehen.",
+ "09d1t4ev": "Größe eines Bereichs ändern",
+ "1867l4gy": "Setz den Griff in den 24px breiten Raum zwischen zwei Bereichen und übergib dragging, solange der Zeiger gedrückt ist.",
+ "xdztmrbr": "vertical ist eine hohe Kapsel zum seitlichen Ziehen (zwischen nebeneinanderliegenden Bereichen); horizontal ist eine breite zum Ziehen nach oben und unten",
+ "9ndkx45e": "Zeigt den gezogenen Look, solange das Elternelement zieht"
+}

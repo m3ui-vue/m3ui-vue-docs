@@ -1,0 +1,9 @@
+{
+ "l9xihqs5": "Punkt połączenia do twoich własnych węzłów (wewnątrz slotu <0>#node-<type></0>): przeciągnij od niego do punktu innego węzła, aby je połączyć. Jest wyśrodkowany na swoim boku węzła; możesz go przenieść dowolnie własnymi klasami lub stylem, bo mierzone jest jego ostateczne położenie. Gdy węzeł ma ich kilka, nadaj każdemu <1>id</1>. Podczas przeciągania połączenia punkt, do którego by się przyciągnęło, przybiera kolor primary albo error, gdy <2>isValidConnection</2> je odrzuca. Z <3>/flow</3>.",
+ "qspu3x9q": "Porty z typami",
+ "ugmmwbyt": "Węzły z osobnym portem na każdy sygnał, ułożonymi wzdłuż boków za pomocą klas. isValidConnection pozwala łączyć tylko wideo z wideo i audio z audio: spróbuj połączyć audio kamery z wejściem wideo miksera.",
+ "xkeau2th": "source: stąd wychodzą połączenia. target: tu dochodzą",
+ "vc8ux5qi": "Bok, na którym punkt jest wyśrodkowany, i kierunek, w którym wychodzą z niego połączenia; domyślnie wynika z direction w MFlow. 'auto' umieszcza go w środku węzła (albo tam, gdzie go ustawisz), a każde połączenie wychodzi lub dochodzi od strony swojego drugiego końca: kropka rozgałęzienia, węzeł centralny",
+ "j0850rhm": "Potrzebne, gdy węzeł ma kilka punktów jednego typu; połączenia wskazują je w sourceHandle / targetHandle",
+ "janhgfu0": "Po wyłączeniu tylko zakotwicza połączenia (i jest niewidoczny), a przeciąganie go przesuwa węzeł: wyłącz, gdy zaznaczony jest węzeł w całości przykryty punktem (kropka rozgałęzienia), aby dało się go przesunąć. Dotknięcie aktywnego punktu zaznacza jego węzeł, a przeciągnięcie od niego tworzy połączenie"
+}

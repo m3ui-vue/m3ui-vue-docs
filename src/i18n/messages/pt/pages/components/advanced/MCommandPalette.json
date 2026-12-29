@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "Uma paleta de comandos com pesquisa, operada pelo teclado: comandos agrupados, busca por substring sem correspondência aproximada e um atalho global (Cmd/Ctrl+K por padrão).",
+ "ihayjxcl": "Paleta de comandos",
+ "ckvpsjq6": "Uma paleta de comandos com pesquisa e suporte a atalho de teclado. Pressione Ctrl+K para abrir, ou use o botão abaixo.",
+ "aoi7dk09": "Texto personalizado",
+ "k6f8x4zx": "placeholder, noResultsText e as dicas de navegar/selecionar/fechar do rodapé podem ser substituídos independentemente do locale ativo, útil para textos específicos do app.",
+ "gaiufbf2": "Estado aberto/fechado (v-model). Obrigatório: não há padrão.",
+ "fwua2cfp": "Comandos em que pesquisar (veja o tipo abaixo). Obrigatório: não há padrão.",
+ "t3n681in": "Placeholder do campo de pesquisa; se não for definido, usa o texto do próprio locale",
+ "mszh1a3f": "Texto do estado vazio; se não for definido, usa o texto do próprio locale",
+ "f5jt421y": "Tecla do atalho global, combinada com Cmd/Ctrl, que abre e fecha a paleta",
+ "5c5sxfhw": "Dica do rodapé para as teclas de seta; se não for definida, usa o texto do próprio locale",
+ "b42o2zjs": "Dica do rodapé para Enter; se não for definida, usa o texto do próprio locale",
+ "pvf1slvg": "Dica do rodapé para Escape; se não for definida, usa o texto do próprio locale",
+ "wrhtdwbt": "Emitido ao abrir/fechar; é o que faz v-model funcionar",
+ "maln5sbs": "Emitido quando um item é escolhido (clique ou Enter), antes de o callback onSelect do próprio item ser executado",
+ "z2r081l5": "Texto exibido, que também é comparado com a pesquisa",
+ "p36kub7z": "Rótulo do atalho de teclado exibido à direita (só exibição, não está conectado)",
+ "41fgd7va": "Título do grupo em que o item aparece, que também é comparado com a pesquisa",
+ "w6lg5i8k": "Exclui totalmente o item da lista filtrada/de resultados",
+ "riebkvzt": "Chamado logo depois de o evento select ser emitido e a paleta fechar"
+}

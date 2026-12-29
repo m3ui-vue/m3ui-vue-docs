@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Layoutrichtung",
+ "a5nn1jky": "Ein mehrstufiger Assistent, horizontal oder vertikal, mit Icons, Beschreibungen und den Zuständen optional und Fehler.",
+ "afeykq0r": "Horizontaler Stepper",
+ "rmxckrrp": "Mehrstufiger Assistent mit Icons und Beschreibungen.",
+ "vsu1jcyv": "Fehlerhafte und optionale Schritte",
+ "pcdakbow": "Ein Schritt mit error: true erscheint in der Fehlerfarbe mit einem Warnsymbol; optional: true ergänzt unter der Beschriftung den Hinweis „Optional“.",
+ "e1pavl34": "Vertikaler Stepper",
+ "djfe7bpu": "Vertikales Layout für längere Beschreibungen der Schritte.",
+ "29bcw233": "Vertikal mit Inhalt pro Schritt",
+ "g02r1te2": "Verwende den dynamischen Slot #step-{i}, um bei vertikaler Richtung nur unter dem aktiven Schritt eigenen Inhalt (z. B. ein Formular) zu rendern.",
+ "5fv0tnfc": "Index des aktiven Schritts (ab 0), v-model",
+ "4hdbza27": "Definitionen der Schritte (siehe Typ weiter unten)",
+ "25xa4vqx": "Bei true sind die Schritte nicht klickbar – der aktive Schritt ändert sich nur von außen über v-model. Bei false springt ein Klick auf jeden nicht aktiven Schritt dorthin.",
+ "kslt8fdp": "Nur bei vertikaler Richtung: Inhalt unter Beschriftung/Beschreibung eines Schritts, solange dieser Schritt (Index i) aktiv ist, z. B. #step-0, #step-1.",
+ "cphpjerf": "Titel des Schritts",
+ "rle07z9q": "Sekundärtext unter der Beschriftung",
+ "1wca6i9x": "Material-Symbol-Icon im Kreis (nur in den Zuständen inaktiv/aktiv)",
+ "z5jzvwq5": "Zeigt unter der Beschriftung den Hinweis „Optional“",
+ "3szuprv6": "Rendert Kreis und Beschriftung in der Fehlerfarbe mit einem Warnsymbol"
+}

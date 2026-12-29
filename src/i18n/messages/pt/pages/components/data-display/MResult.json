@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "Uma tela de resultado completa para o fim de um fluxo: sucesso, erros, estados vazios e páginas de erro HTTP. Cada status vem com seu próprio ícone, cores, título e descrição, e você pode substituir qualquer um deles. Os textos padrão vêm do locale ativo (<0>useLocale</0>), então acompanham o idioma passado a <1>createM3UI({ locale })</1>.",
+ "s1mzq42p": "Status",
+ "0rgft3pe": "Os sete status com seus textos padrão.",
+ "g5qx3d5m": "Pedido confirmado",
+ "japm7qz0": "Uma tela de sucesso no fim de uma compra, com título e descrição próprios e duas ações.",
+ "k6jyx76j": "Página não encontrada",
+ "62rcva4q": "Uma rota 404 com os textos padrão e um caminho de volta.",
+ "33ea3jpr": "Acesso negado",
+ "b66rcgbv": "Um 403 para uma página que o usuário conectado não pode abrir, com a opção de solicitar acesso ou trocar de conta.",
+ "ujj03o01": "Erro do servidor",
+ "b0ux30sf": "Um 500 com uma ação para tentar de novo. O slot padrão adiciona um link para a página de status e uma referência do erro para informar ao suporte.",
+ "snddawxg": "Estado vazio",
+ "tndvqhaa": "O status info funciona como estado vazio, com título e descrição próprios e uma chamada para ação.",
+ "7vn5fmio": "Falha no pagamento",
+ "33034t9e": "Uma tela de erro com uma ação para resolver o problema e um link de suporte no slot padrão.",
+ "7mqq8equ": "Obrigatório. Escolhe o ícone, suas cores e o título e a descrição padrão. Os três status HTTP também mostram o código em letras grandes acima do ícone",
+ "vhbbqdwo": "Título próprio, substitui o padrão do status",
+ "wvvsarhg": "Descrição própria, substitui a padrão do status",
+ "n0i2bcua": "Botões de ação, em uma linha centralizada abaixo da descrição",
+ "r007nkoy": "Conteúdo extra abaixo da linha de ações, por exemplo um link secundário ou letras miúdas"
+}

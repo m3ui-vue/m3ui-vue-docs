@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Direction de la disposition",
+ "a5nn1jky": "Un assistant à étapes, horizontal ou vertical, avec icônes, descriptions et états facultatif ou d’erreur.",
+ "afeykq0r": "Assistant horizontal",
+ "rmxckrrp": "Assistant à plusieurs étapes avec icônes et descriptions.",
+ "vsu1jcyv": "Étapes en erreur et facultatives",
+ "pcdakbow": "Une étape avec error: true s’affiche dans la couleur d’erreur, avec une icône d’avertissement ; optional: true ajoute la mention « Optional » sous le libellé.",
+ "e1pavl34": "Assistant vertical",
+ "djfe7bpu": "Disposition verticale pour des descriptions d’étape plus longues.",
+ "29bcw233": "Vertical avec contenu par étape",
+ "g02r1te2": "Utilisez le slot dynamique #step-{i} pour afficher un contenu personnalisé (p. ex. un formulaire) sous l’étape active uniquement, en direction verticale.",
+ "5fv0tnfc": "Index de l’étape active (à partir de 0), v-model",
+ "4hdbza27": "Définition des étapes (voir le type ci-dessous)",
+ "25xa4vqx": "À true, les étapes ne sont pas cliquables — l’étape active ne change que de l’extérieur, via v-model. À false, un clic sur n’importe quelle étape non active permet d’y aller.",
+ "kslt8fdp": "Direction verticale uniquement : contenu affiché sous le libellé et la description d’une étape tant que celle-ci (d’index i) est active, p. ex. #step-0, #step-1.",
+ "cphpjerf": "Titre de l’étape",
+ "rle07z9q": "Texte secondaire sous le libellé",
+ "1wca6i9x": "Icône Material Symbols affichée dans le cercle (états inactif et actif uniquement)",
+ "z5jzvwq5": "Affiche la mention « Optional » sous le libellé",
+ "3szuprv6": "Affiche le cercle et le libellé dans la couleur d’erreur, avec une icône d’avertissement"
+}

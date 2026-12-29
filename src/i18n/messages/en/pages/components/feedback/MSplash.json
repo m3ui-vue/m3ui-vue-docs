@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "A launch screen over the whole app while it starts: the logo (an image or a Material Symbol) centered on the surface color, the app's name, a loading indicator if it takes a while, and an exit where the logo grows a little as everything fades. M3 leaves the launch screen to the platform, so this isn't a spec component; it's the piece that continues a native app's own splash (Android, iOS) while yours loads its data.",
+ "xx3vs8su": "At startup",
+ "gtxvszmk": "Start it shown, and turn it off when the app is ready. Past loadingDelay a loading indicator appears.",
+ "g2s1kxd9": "In a native app",
+ "1hjlfnnx": "The system shows its own splash while the WebView starts. Keep it up until MSplash is on screen, then hide it on <0>@shown</0> (it waits for the logo's image and fonts, so nothing blinks in between):",
+ "ees7iwfh": "Give the native splash the same background and logo as MSplash: on Android, Capacitor shows its own splash image (<0>res/drawable/splash</0>) between the system's icon and your page. See <1>Capacitor</1>.",
+ "6q0rug2r": "While it's on screen (until its exit ends) <0><html></0> carries <1>data-m3-splash</1>, for chrome no page element can cover: in Electron with native controls, MTitleBar paints the system's buttons in the splash's color, so they blend into it.",
+ "z8h0rvtz": "Shown while true (start it as true); false plays the exit, after minDuration",
+ "wwbjkpm5": "Image URL of the logo",
+ "o9yjgjbf": "A Material Symbol instead of an image",
+ "c2qiv5pj": "The logo's size in px",
+ "jd4bq3d0": "The app's name, under the logo (also its accessible name)",
+ "51m5mh2b": "Shows a loading indicator when it is still up after loadingDelay",
+ "9swdx4ed": "ms before the loading indicator appears",
+ "qgtaf8r1": "Stays at least this long (ms) once shown, so a fast start doesn't flash it",
+ "q695e3b7": "Replaces the logo",
+ "9ajezef3": "Under everything, at the bottom, clear of the safe area (a brand line, a version)",
+ "jsarp43c": "On screen with its logo loaded (image decoded, fonts ready): the moment to hide a native splash under it",
+ "wxwy8quj": "Its exit finished and it is gone"
+}

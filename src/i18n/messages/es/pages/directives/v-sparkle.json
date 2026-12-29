@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "Estrellitas que titilan sobre un elemento, para atraer la mirada hacia algo nuevo o especial: una función nueva, un plan premium, una recompensa. Se dibujan en una capa sobre el elemento que ignora los clics y los lectores de pantalla, se pausan cuando está fuera de la pantalla y no aparecen cuando el sistema pide movimiento reducido.",
+ "msz2mwbr": "Agrega v-sparkle a cualquier elemento.",
+ "py7d4m5c": "Al pasar el puntero",
+ "488em5u4": "'hover' solo muestra destellos mientras el puntero está encima o el foco del teclado está dentro.",
+ "rmkjqdrv": "Colores, formas y ritmo",
+ "nb1pecaq": "Tus propios colores, las formas de MShape en lugar de estrellas, más cantidad o más grandes.",
+ "l6030m6f": "Activar y desactivar",
+ "a1vzlm0a": "Enlaza false (o { disabled }) para detenerlo; los destellos que ya salieron terminan.",
+ "3xyj8gj0": "Qué acepta v-sparkle",
+ "96w586li": "Destellos todo el tiempo, en primary y tertiary del tema",
+ "txjy81f9": "Sin destellos (igual que { disabled: true })",
+ "abtdg7wz": "Solo mientras el puntero está encima o el foco está dentro (igual que { trigger })",
+ "m2yfgrdc": "En ese color CSS (igual que { color })",
+ "f53ngcpd": "Sin destellos mientras sea true",
+ "arubvhbx": "'always' (por defecto), o solo con el puntero encima o con foco",
+ "d8gxlvi0": "Cualquier color CSS o token, uno elegido por destello. Por defecto: var(--color-primary) y var(--color-tertiary), así un MScheme que lo rodee los recolorea",
+ "t6knk7u1": "Tamaño de los destellos en px, cada uno un poco más grande o más pequeño (14)",
+ "0e2077x2": "Destellos por segundo (3)",
+ "gmha1i9d": "Las formas de MShape en lugar de la estrella de cuatro puntas (Heart, Sunny, Flower…)"
+}

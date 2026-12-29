@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Des composants pour les outils de développement, les IDE et les consoles d’administration : un graphe de commits, un éditeur hexadécimal, un explorateur de fichiers, un espace de travail ancrable et des onglets d’éditeur, un client d’API, un panneau réseau, un explorateur de tests, un pipeline de CI, des réglages de raccourcis clavier et plus encore, construits à partir d’éléments de Material 3 (aucun n’est un composant de la spécification M3). Ils affichent et modifient les données que vous leur donnez et émettent des événements ; rien ici n’envoie de requêtes ni n’exécute de tests de lui-même. Tous se trouvent dans le point d’entrée principal, sans dépendances : les voies du graphe de commits, l’arbre des panneaux ancrés et l’inspecteur d’octets sont de petits moteurs propres à la bibliothèque, également exportés sous forme de simples fonctions.",
+ "hinibtkr": "Un historique de commits avec son graphe : des voies, des courbes de branche et de fusion en couleurs d’accentuation, les refs en chips, les dates par Intl. Virtualisé.",
+ "xj070qu4": "Des données binaires en hexadécimal et en ASCII côte à côte : édition par quartet, accès à un offset, groupes d’octets et inspecteur de données, en little ou big endian.",
+ "3xlxbke8": "Une vue de gestionnaire de fichiers : arborescence des dossiers, liste ou grille, fil d’Ariane, icônes par type de fichier, sélection multiple, renommage sur place et déplacement par glissement.",
+ "yzvsykaf": "Un espace de travail d’IDE en panneaux à onglets ancrables : faites glisser un onglet pour diviser ou réunir des groupes, agrandissez, et enregistrez la disposition en JSON.",
+ "oe1h2ng2": "Des onglets d’éditeur : un point de modification qui devient une croix, des onglets épinglés, réorganisables par glissement, une fermeture au clic du milieu, des menus à développer et contextuels.",
+ "rvv5a0jx": "Un générateur de requêtes à la Postman : méthode, URL synchronisée avec ses paramètres, authentification, en-têtes et corps, puis Send.",
+ "ij0q1qgr": "La réponse : le statut par classe, le temps et la taille, le corps mis en forme, brut ou en aperçu, les en-têtes et les cookies.",
+ "crcxz69h": "Un journal réseau à la DevTools avec une cascade DNS, connexion, TLS, attente et téléchargement, virtualisé.",
+ "xju9nlix": "Un explorateur de tests : suites et tests avec statut et durées, filtres, et échecs avec un diff.",
+ "904b07yo": "Un pipeline de CI en étapes de jobs avec connecteurs, durées en direct, relances et exécutions manuelles.",
+ "24oxzf2a": "Des réglages de raccourcis clavier : enregistrez un raccourci en appuyant dessus, avec conflits, recherche et réinitialisation.",
+ "87djguk4": "Un défilement sans fin de logos, de titres ou de cartes, en pause au survol, estompé sur les bords."
+}

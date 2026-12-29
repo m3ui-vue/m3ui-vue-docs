@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "Le moteur derrière MScrollSpy, pour votre propre balisage : il indique quelle section d’une page ou d’une zone défilante est en cours de lecture. La section active est la dernière dont le haut a dépassé la ligne de décalage et, tout en bas du défilement, la dernière section l’emporte même si elle est trop courte pour y arriver. Un IntersectionObserver placé sur cette ligne détecte les passages, et un écouteur de défilement passif couvre le reste. Ce n’est pas une API de M3 (un plus).",
+ "4ocoomfd": "Une barre de chapitres",
+ "1kmq4czu": "Une barre fixe dans la zone affiche le chapitre en cours de lecture ; ses boutons y sautent avec scrollTo. Le décalage est la hauteur de la barre.",
+ "elskoshc": "Suit la section en cours de lecture ; s’arrête au démontage du composant. Ne fait rien sur le serveur",
+ "r4ptfsf4": "Un sélecteur CSS (cherché dans root quand c’est un élément), ou un tableau d’éléments et/ou d’ids, dans l’ordre du document",
+ "hf1ber7c": "Le conteneur de défilement (par défaut : l’ancêtre défilant le plus proche de la première section, ou la fenêtre)",
+ "m4atbbqm": "Distance en px entre le haut de la zone de défilement et la ligne qu’une section doit dépasser, p. ex. un en-tête fixe ; scrollTo y arrête aussi les sections (0 par défaut)",
+ "0wbb5664": "Garde le hash de l’URL synchronisé ; 'push' ajoute une entrée d’historique par scrollTo, tandis que le défilement manuel la remplace. Un hash qui désigne une section au démarrage fait défiler jusqu’à elle (false par défaut)",
+ "c358radn": "Id de la section active, null au-dessus de la première",
+ "w4r4bodm": "Son index dans targets, -1 au-dessus de la première",
+ "o5cwvgfj": "Ids des sections trouvées",
+ "itdna7rc": "Fait défiler une section jusqu’à la ligne de décalage (en douceur par défaut, instantanément avec les animations réduites). Elle reste active jusqu’à la fin du défilement ou jusqu’à ce que l’utilisateur fasse défiler, sans clignoter au passage des autres sections",
+ "kqkkp994": "Recherche à nouveau les sections après un changement du contenu"
+}

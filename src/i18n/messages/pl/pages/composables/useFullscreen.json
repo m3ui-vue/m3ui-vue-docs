@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Przełącza stronę w tryb pełnoekranowy i reaguje, gdy użytkownik z niego wychodzi. Na pełny ekran przechodzi cała strona, a nie jeden element, więc część layoutu, która ma się powiększyć, robi to w CSS, a menu, okna dialogowe i dymki wokół niej nadal działają. Bez Fullscreen API (iPhone) <0>isFullscreen</0> i tak zmienia wartość, a Escape ją wyłącza, więc layout powiększany w CSS działa również tam; podobnie jest, gdy przeglądarka odmówi (iframe bez allowfullscreen). Escape, który najpierw zamyka okno dialogowe lub menu, nie wyłącza pełnego ekranu.",
+ "7qn06ua8": "Panel, który zajmuje ekran",
+ "wz62epdg": "Panel zakrywa ekran, gdy isFullscreen jest włączone. Otwórz menu na pełnym ekranie: pojawi się nad panelem.",
+ "1egu035k": "Przeglądarki pozwalają na pełny ekran tylko w reakcji na gest użytkownika: wywołuj <0>enter</0> lub <1>toggle</1> po kliknięciu lub naciśnięciu klawisza. W razie odmowy zmienia się tylko stan, tak jak bez API",
+ "mjijm2i3": "Gdy jako <0>target</0> podasz własny element, menu, dymki, okna dialogowe i efekty biblioteki przenoszą się do niego na czas pełnego ekranu (wyświetlany jest wtedy tylko on)",
+ "wwnf5nfd": "Odmontowanie komponentu, który go wywołał, wyłącza pełny ekran",
+ "sxvakkrl": "Pełny ekran dla strony lub jej elementu, z reakcją na wyjście użytkownika (Esc, gest cofania)",
+ "dpl5os6o": "Co przechodzi na pełny ekran. Domyślnie cała strona (<html>): o tym, co się powiększa, decyduje twój layout, a okna dialogowe i menu teleportowane do <body> są nadal widoczne",
+ "xwdtjfki": "Włączone podczas pełnego ekranu. Do zapisu: zmiana wartości włącza go lub wyłącza, więc v-model:fullscreen w MFloorPlan może przyjąć ją bez zmian. Możesz też powiększać na jej podstawie swój layout",
+ "sekei9xs": "Czy przeglądarka ma Fullscreen API (false w Safari na urządzeniach iPhone)",
+ "6xq7whlb": "Prosi przeglądarkę o pełny ekran (po kliknięciu lub naciśnięciu klawisza, inaczej przeglądarki odmawiają), z ukrytym interfejsem nawigacji na telefonach"
+}

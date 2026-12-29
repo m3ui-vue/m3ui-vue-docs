@@ -1,0 +1,8 @@
+{
+ "xdqnuh9k": "A node editor for workflows, automations, pipelines, org charts and diagrams: nodes you drag on a canvas that pans and zooms, joined by edges you draw between handles. From the /flow entry point, with no dependencies.",
+ "pye5qszv": "A node editor: drag nodes, connect handles, pan and zoom, select, undo, copy and paste, groups and automatic layouts.",
+ "u6bltdgl": "The default node: an M3 card with an icon, a label, a subtitle and its handles.",
+ "2elkwpw8": "A connection point on a node, for nodes of your own.",
+ "okbrm8jf": "Zoom, fit, lock, undo and redo as a floating toolbar over the canvas.",
+ "2azat1ih": "An overview of the whole flow that moves the view when dragged."
+}

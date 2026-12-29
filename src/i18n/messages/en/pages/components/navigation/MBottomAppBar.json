@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Overflow",
+ "09maka7c": "Material 3's bottom app bar: navigation and key actions at the bottom of small screens, with an optional FAB at the end. With <0>flexible</0> it's Material 3 Expressive's flexible bottom app bar, shorter, with the actions spread across it. It can hide while the content scrolls down.",
+ "t3do71sh": "Bottom App Bar with FAB",
+ "n4zgpva7": "80px tall on surface-container, actions at the start and a FAB at the end. The FAB takes the bar's secondary color and lies flat on it.",
+ "ibg065ok": "An MAppBarRow as the bar's content (Compose's BottomAppBarWithOverflow): the actions that don't fit beside the FAB go into a ⋮ menu. Drag the frame's corner.",
+ "t0vqnfsj": "Flexible Bottom App Bar",
+ "5bko7xdu": "M3 Expressive's flexible bar: 64px, with the actions spread across it. Pick how they're spaced; the second bar is a vibrant one on primary-container.",
+ "l4q7qt80": "Hide on Scroll (exit-always)",
+ "ryx4aprv": "Scroll the list: the bar collapses as the content goes down and returns as it comes back up, giving its space to the list. Stop half-way and it snaps to the closer end. Without scroll-target it follows the window.",
+ "tcrvom0g": "M3 Expressive's FlexibleBottomAppBar: 64px instead of 80px, 16px side padding, actions spread across the bar, no FAB slot",
+ "y95ly3dm": "How the actions are spread; fixed centers them 32px between their 48px boxes (40px between icon buttons), Compose's FlexibleFixedHorizontalArrangement",
+ "7nhprogz": "Container color: surface-container, or a color's container for a vibrant bar",
+ "ra5u2y9a": "exit-always collapses the bar while the content scrolls down and brings it back when it scrolls up; left half-way, it snaps to the closer end",
+ "kmj8fgjw": "What exit-always follows: an element or a CSS selector for it",
+ "lzzvbef5": "With exit-always, dragging the bar itself down collapses it and up brings it back, then flings and snaps it as a scroll does (Compose's appBarDragModifier). The bar takes the gesture: a drag that starts on it doesn't scroll the page. false turns it off",
+ "a04jro0i": "The actions, usually MIconButtons",
+ "8dgqyr3q": "A FAB at the end of the standard bar. An MFab here turns secondary and drops its shadow, as M3's bottom app bar FAB"
+}

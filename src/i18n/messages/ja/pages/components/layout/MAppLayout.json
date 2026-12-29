@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "アプリ全体の外枠。drawer、header、content、footer、fab の slot があります。",
+ "xvq98qiq": "アプリの外枠",
+ "6g0j122h": "drawer、header、content、footer、fab の slot を備えたアプリ全体の layout です。ビューポートいっぱいに広げず、コンテナの中に埋め込むには height prop を使います。",
+ "5kvm6yen": "右側のドロワー",
+ "3zmrx6nf": "drawerRight を使うと、ドロワーを右側に配置できます。枠線を正しい側に付けるには、MNavigationDrawer の side=\"right\" と組み合わせます。",
+ "flge978l": "コンテナの高さ（CSS の値）。ビューポートではなく親要素に合わせるには \"100%\" を使う",
+ "n13qj8dv": "drawer slot を layout の右側に配置する",
+ "nswuemzp": "サイドナビゲーション（例: MNavigationDrawer）。右側に配置するには drawerRight prop を使う",
+ "xylsem3q": "トップバー（例: MTopAppBar）",
+ "2cvd44gy": "スクロール可能なメインコンテンツ",
+ "o7vig4up": "ボトムバーまたはステータス領域",
+ "wgp0oy5h": "スクロール領域の外に描画されるフローティング要素（例: MFab）"
+}

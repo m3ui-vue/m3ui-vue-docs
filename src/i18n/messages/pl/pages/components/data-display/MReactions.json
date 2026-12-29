@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "Reakcje emoji pod postem, komentarzem lub wiadomością: chip z licznikiem dla każdego emoji, wypełniony, jeśli jesteś wśród osób, które zareagowały, oraz przycisk z szybkimi reakcjami i pełnym selektorem emoji. Naciśnięcie chipa lub wybranie emoji dodaje albo cofa twoją reakcję. (Reakcje, które unoszą się nad rozmową wideo, znajdziesz w <0>useReactions</0>.)",
+ "yenl5ai9": "Pod postem",
+ "yloiw7ga": "Naciśnij chip, aby dodać lub cofnąć reakcję; przycisk dodawania otwiera selektor.",
+ "jjl45npa": "Na czacie",
+ "9fyxk62l": "size=\"small\" do dymków czatu.",
+ "6hmn0vsy": "Reakcje (v-model). Z v-model liczniki aktualizują się same",
+ "vittldfq": "Przycisk otwierający szybkie reakcje i selektor emoji",
+ "5kqpeh2q": "Reakcje jednym dotknięciem na górze selektora",
+ "uwj3n5fv": "Pokazuje tylko liczniki",
+ "kdr3zphz": "Chipy small (24px) pasują do dymków czatu; medium mają 32px",
+ "lp2gfhao": "Reakcje po przełączeniu jednej z nich",
+ "swg6nj1r": "Przełączono emoji: wyślij je na swój serwer",
+ "lkr9rmxt": "Emoji",
+ "yq97b9ds": "Ile osób tak zareagowało",
+ "ed03c6p3": "Bieżący użytkownik jest wśród nich (chip jest wypełniony)",
+ "j8aji1y5": "Kto zareagował, w dymku chipa"
+}

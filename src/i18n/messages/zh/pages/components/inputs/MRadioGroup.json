@@ -1,0 +1,15 @@
+{
+ "9mo47ycy": "所选值（v-model）",
+ "nrud21wl": "共享单一选择的一组单选按钮，可按列或行排布。",
+ "d61ecgop": "单选按钮组",
+ "cs92kdqu": "纵向或横向排列的一组单选按钮。",
+ "0o7b2n1o": "color 接受 4 种 M3 角色中的任意一种，与 MCheckbox/MSwitch 相同。",
+ "ahbu937w": "带描述的选项",
+ "6n25h41y": "为选项设置 description，在标签下方加以说明。",
+ "fzzd0xv3": "单选选项；description 在选项下方添加辅助文字",
+ "kkh42g6n": "组标签",
+ "bkmvpzvn": "排布方向",
+ "gz4kts1h": "禁用所有单选按钮",
+ "3q16ocap": "单选按钮颜色",
+ "7gof4d9g": "在 MForm 内或设置了 rules 时，必须选择一个选项"
+}

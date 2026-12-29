@@ -1,0 +1,19 @@
+{
+ "q1ists29": "Uma linha de ações da barra de apps que recolhe o que não cabe em um menu de mais opções ⋮ (o <0>AppBarRow</0> do M3 Expressive). Coloque-a nas ações de um <1>MTopAppBar</1>, <2>MBottomAppBar</2> ou <3>MToolbar</3>: os itens continuam como botões de ícone com tooltip enquanto cabem, em ordem, e o resto aparece no menu com seus rótulos. Para uma barra de ferramentas vertical, use o <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Ações adaptáveis",
+ "qpe1ljnh": "Arraste o canto da moldura: as ações que não cabem passam para o menu ⋮. As de alternância mantêm o estado nos dois lugares.",
+ "bew4c5pq": "Máximo de itens",
+ "vfwbfz5o": "maxItemCount limita as ações na barra, seja qual for o espaço: com 3, aparecem duas e o terceiro lugar fica com o botão ⋮.",
+ "zk7g2she": "Em uma barra de ferramentas flutuante",
+ "poz3qgo2": "Uma barra de ferramentas flutuante se ajusta ao seu conteúdo, então dê à linha uma max-width: o que não cabe nela é recolhido.",
+ "krtdrpir": "Itens personalizados",
+ "4wuqxt6l": "Um item com custom: true é desenhado pelo slot #item na barra e por #menu-item no menu (customItem do Compose).",
+ "8j8ceerb": "As ações, da mais importante para a menos importante. Cada uma: `label` (tooltip, nome acessível e texto do menu), `icon`, `onClick`, `checked` + `onCheckedChange` para uma alternância, `disabled`, `key`, `custom` (desenhada pelos slots)",
+ "4a21ecbl": "Máximo de itens na barra antes que o resto vá para o menu. Com mais itens que isso, aparecem no máximo maxItemCount − 1: o último lugar é o botão ⋮",
+ "d31aatom": "Empilha os itens de cima para baixo e se ajusta à altura (o que o MAppBarColumn faz)",
+ "0j65f09k": "Nome acessível e tooltip do botão ⋮",
+ "d7n0z0h4": "Desenha um item `custom` na barra. Props: `{ item }`",
+ "8fmcx4wx": "Desenha um item `custom` no menu de mais opções. Props: `{ item, close }`",
+ "2wsyks79": "Um item foi clicado, na barra ou no menu (depois do próprio onClick)",
+ "ucs45qf9": "Um item de alternância mudou de estado (depois do próprio onCheckedChange)"
+}

@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "封装 MIconButton，复制成功后切换为对勾，持续 resetDelay 毫秒。",
+ "e1gx1ajq": "复制到剪贴板",
+ "qwe55v0x": "复制后触发 copied 并附带所复制的值；浏览器拒绝写入剪贴板时触发 error。",
+ "s96vpr65": "点击时复制到剪贴板的文字",
+ "c81w98in": "空闲状态下显示的图标",
+ "hobj6cyf": "复制成功后立即显示的图标",
+ "fxoj2vze": "空闲状态下的 aria-label；默认为 locale 的 copy 文字",
+ "xgegcd5d": "复制成功后立即使用的 aria-label；默认为 locale 的 copied 文字",
+ "gf24m2a7": "视觉样式（与 MIconButton 相同）",
+ "9tcguvng": "按钮形状",
+ "5r1a4puo": "禁用按钮",
+ "1dsoa535": "复制后图标恢复为空闲状态之前的毫秒数",
+ "3rcf5peq": "成功写入剪贴板后触发，附带所复制的值",
+ "lwm693lv": "浏览器拒绝写入剪贴板时触发"
+}

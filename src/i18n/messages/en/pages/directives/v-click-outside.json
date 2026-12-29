@@ -1,0 +1,17 @@
+{
+ "35kmqjwy": "Run a function when a press lands outside an element: close your own panel, popover or inline editor. The library's menus, selects and dialogs already do this on their own.",
+ "n3hgrrqn": "Closing a panel",
+ "8bshtuwm": "Open the panel and click anywhere else. The toggle button is excluded, so clicking it toggles instead of closing and reopening.",
+ "afn2rvrq": "Inline editing",
+ "e8wdg75d": "Click the title to edit it; clicking anywhere else ends the edit. With event: 'click', selecting text and releasing outside doesn't.",
+ "0s2ltwd5": "It starts listening after the event that mounted the element, so the click that opened a panel doesn't close it right away",
+ "jp2ngwhj": "Only the primary button counts (left click, touch, pen): a right click outside doesn't close anything",
+ "t41ciovd": "Content the element teleports elsewhere (a menu opened inside the panel) isn't inside it in the DOM: add its selector to <0>exclude</0>",
+ "b9shziiq": "What v-click-outside accepts",
+ "41nirvgb": "The handler, with the defaults",
+ "ixokdh3l": "The handler and its settings",
+ "m6cq781e": "Called with the event that landed outside",
+ "ree37ctp": "Elements or CSS selectors that count as inside too: the button that toggles the panel, a popup the panel teleports to <body>",
+ "3nlk4448": "'pointerdown' (default) reacts as the press starts, like menus; 'click' once it ends, so dragging out of a text selection doesn't count",
+ "vt3ywa6p": "Off while true"
+}

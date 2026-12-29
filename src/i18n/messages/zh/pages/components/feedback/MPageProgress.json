@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "条的高度，单位 px",
+ "fvwhcgob": "条的颜色",
+ "4jtzx3mh": "固定在视口顶部或底部边缘的细条，用于页面/路由级的加载状态：默认自动接入 vue-router，也可以完全通过 usePageProgress() 手动控制。",
+ "ga8vz55q": "自动接入本站的路由",
+ "w537ab99": "在 App.vue 中以默认的 auto prop 挂载一次。在本文档中跳转到任何页面（包括使用下面的按钮），进度条都会通过 vue-router 的 beforeEach/afterEach 钩子自动播放动画。只需把组件放进根 layout，无需其他接线。切换下方的 position，可以让真实的进度条在页面顶部和底部之间移动。",
+ "46jtmtk0": "通过 usePageProgress() 手动控制",
+ "aii7nkgt": "与 MPageProgress 内部读取的是同一份共享状态：工作开始时调用 start()，结束时调用 done()；如果知道真实进度（例如上传），则调用 set(pct)。适合不使用 vue-router 的场合，也可以与它搭配，用于与导航无关的加载（请求数据、后台任务）。",
+ "1i77jddu": "进度条固定在视口的哪一边",
+ "kd4k9g95": "在应用实例上检测到路由时，自动接入 vue-router 的 beforeEach/afterEach/onError。设为 false 则完全通过 usePageProgress() 控制。",
+ "swyqzop1": "返回的对象：模块级共享状态，因此 MPageProgress 与所有调用处保持同步",
+ "812wwl3n": "当前百分比（0–100），实际上是只读的",
+ "rh3ltlur": "进度条当前是否可见/正在播放动画",
+ "3fwz7nzg": "从 5% 开始（或重新开始）进度，并在实际工作完成之前缓慢推进到接近 90%",
+ "us7ni2ix": "设置明确的百分比，适合知道真实进度的调用方（例如上传）",
+ "drugs9qj": "把进度条补满到 100% 并淡出"
+}

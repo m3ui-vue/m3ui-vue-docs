@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "The title over the headline",
+ "up6ar2td": "The date range picker laid out in the page, Compose's <0>DateRangePicker</0>: a header with the title, the range as the headline and a toggle to typing both dates, over the months: the weekdays fixed on top and every month of yearRange one under another, scrolling (Compose's VerticalMonthsList; no arrows or year grid). While picking it's 568dp tall (ContainerHeight); give it a height class to change that. A click starts the range, the next one ends it, and an earlier day starts it again. For a field that opens it, use MDateRangePicker; for a dialog, MDateRangePicker with mode=\"modal\" (the same insides).",
+ "brnx8arr": "Date Range Picker",
+ "rubnermc": "Pick a start and an end; the band joins them. Picking again starts a new range.",
+ "ibf39j7b": "Date Range Input",
+ "kdluwpn0": "display-mode=\"input\" starts on Compose's DateRangeInput: start and end fields side by side. An end before the start shows \"Invalid date range input\" and the range isn't changed.",
+ "wsbeb0dk": "Selected range (v-model) — see the DateRange type on the MDateRangePicker page. Changes at each step: end is null while the range is half picked",
+ "56wrz3kt": "The month grid, or the two dates typed in the locale's order (Compose's DisplayMode). v-model:display-mode keeps the toggle's choice",
+ "4egyrffe": "The title over the headline; false hides it. Default: the locale's \"Select range\" (\"Enter dates\" while typing)",
+ "dxhkapx1": "Show the headline with the range (\"Start date - End date\" while there is none)",
+ "0vhxkx9t": "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate); false shows it disabled and refuses it when typed",
+ "htrcejmu": "Which years can be picked (SelectableDates.isSelectableYear): a year left out is disabled with all its days",
+ "iktyyv1h": "The months the list scrolls through (every month of these years) and the years a typed date may fall in",
+ "nwrxqz6t": "Locale for month/day names and the typed dates' order. Falls back to the app's configured locale (createM3UI({ locale }))",
+ "fx3dmx9x": "The range at each step — powers v-model",
+ "s1tolg5f": "The headline: \"start - end\" by default"
+}

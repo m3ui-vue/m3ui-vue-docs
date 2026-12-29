@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "Un tableau de bord que chacun réorganise : faites glisser un widget pour le déplacer (les autres lui font de la place et remontent), faites glisser son coin pour le redimensionner, le tout avec des ressorts. Au doigt, un appui prolongé soulève le widget, si bien que la page défile toujours ; le clavier permet tout aussi (Espace, flèches, Maj et flèches, Échap). La disposition est le v-model, en cellules de grille, prête à être enregistrée ; le contenu est le vôtre. En largeur réduite, tout s’empile sur une colonne. Les fonctions de disposition (moveItem, compactLayout, normalizeLayout) sont aussi exportées.",
+ "fk8irvrh": "Un tableau de bord analytique",
+ "h2whgubb": "Déplacez une carte par sa barre de titre (handle), redimensionnez-la depuis son coin, ou allez jusqu’à elle avec Tab et appuyez sur Espace. L’avis épinglé est static : les autres s’organisent autour. Désactivez l’édition pour verrouiller le tout.",
+ "oysh6zsr": "Votre propre écran d’accueil",
+ "boo8ttw1": "Des widgets de toutes sortes qui s’adaptent à leur taille : élargissez la météo pour ses prévisions, l’horloge pour ses secondes, l’équipe pour les noms (container queries). Les cases à cocher et la note fonctionnent sans déclencher de glissement. Ajoutez des widgets depuis le catalogue, retirez-les avec leur ✕ (data-dashboard-action), et la disposition est enregistrée dans ce navigateur.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } en cellules (v-model) ; vos autres champs sont conservés. Une entrée qui se chevauche ou sort des limites est corrigée.",
+ "71dohmmv": "Colonnes.",
+ "i2nvi53d": "La hauteur d’une ligne et l’espacement entre les cellules, en px.",
+ "uzyj6i94": "Permet de déplacer et de redimensionner les widgets (souris, appui prolongé au doigt, ou clavier).",
+ "neq8mw7g": "Une poignée de redimensionnement au coin de chaque widget.",
+ "0nf3ga7z": "Ne déclenche un glissement que depuis un élément qui correspond à ce sélecteur (une barre de titre), au lieu de n’importe où sur le widget.",
+ "uq6dqo89": "En dessous de cette largeur (celle de la grille elle-même), les widgets s’empilent sur une colonne, dans l’ordre de lecture.",
+ "jxetseu4": "La disposition a changé : enregistrez-la.",
+ "pfgh8ewi": "Le contenu d’un widget. Les contrôles qu’il contient (boutons, liens, champs, [data-dashboard-action]) ne déclenchent pas de glissement."
+}

@@ -1,0 +1,23 @@
+{
+ "ncbkzlty": "手書きのシェーダーのためのキャンバスコンテナです。GLSL のフラグメントシェーダー（Shadertoy 形式。WebGL2 で実行され、どこでも動きます）を渡し、必要なら、ブラウザーが対応している場合に WebGPU で実行する WGSL のフラグメントシェーダーも渡せます。<0>renderer=\"auto\"</0> は、<1>wgsl</1> のソースとブラウザーの対応が揃っていれば WebGPU を選び、そうでなければ WebGL2 を使います。同じコンポーネントが、古いブラウザーでも新しいブラウザーでもそのまま動きます。",
+ "naxmc89m": "基本: 動くプラズマ（GLSL / WebGL2）",
+ "fgwp6d3w": "Shadertoy の定番の入門シェーダーです。MShader に必要なのは iTime、iResolution、mainImage() 関数だけです。",
+ "l7ft59pd": "応用: レイマーチングのシーン、WGSL + WebGL2、カスタム uniform、カメラ操作",
+ "nfkusiq7": "本格的なレイマーチングの 3D シーンです。反射する市松模様の床の上を回る 3 つのメタボール、やわらかい影、鏡面ハイライト、フレネルのリムライトを、GLSL と WGSL で 1 回ずつ書き、2 つのリアクティブなカスタム uniform を共有しています。renderer='auto' は、対応していれば WGSL/WebGPU、そうでなければ GLSL/WebGL2 で実行します。使う側の変更は不要です。",
+ "adz38sy5": "paused prop",
+ "oodzu755": "paused は、描画ループとシェーダーの時計をマウント時から止めます。上で使った公開メソッド pause()/play() に代わる、宣言的な方法です。",
+ "z7hhe35d": "実用例: 動くヒーローの背景",
+ "8qoy6q0g": "実際の layout の中で MShader を使う形です。内容の背後に絶対配置のラッパーを置き（MShader 自体のクラスは上書きしません）、テキストのコントラストのために scrim を重ね、その上に通常の M3 コンポーネントを置きます。シェーダー自身の uniform に直接つないだ操作部品もいくつかあります。",
+ "tg2rqj5s": "<0>公開メソッド（テンプレート参照経由）:</0> 再生を命令的に操作する <1>pause()</1>、<2>play()</2>、<3>restart()</3>。加えて <4>canvas</4> / <5>renderer</5> / <6>status</6> / <7>context()</7>。順に、生の canvas 要素、使用中のバックエンド、現在の状態、高度な用途のための生の <8>WebGL2RenderingContext</8> / <9>GPUDevice</9> です。",
+ "s0c5d755": "GLSL のフラグメントシェーダー（Shadertoy 形式: `mainImage(out vec4 fragColor, in vec2 fragCoord)` を定義する）。いつでも使える基本の WebGL2 で実行される。必須で、デフォルトはない。`#version`、精度、uniform は書かないこと。MShader が `iTime`、`iResolution`、`iMouse`、`iFrame` と、`uniforms` のキーごとの uniform を追加する",
+ "04xuuenh": "任意の WGSL フラグメントシェーダー（`fs_main` を定義する）。WebGPU が利用でき、選択されている場合に実行される",
+ "e6xlwoe3": "'auto' は、`wgsl` が設定され対応していれば WebGPU、そうでなければ WebGL2 を使う",
+ "w4oznvfo": "カスタム uniform。GLSL での宣言は自動で行われる（数値は `float`、配列は `vec2`–`vec4`）。キーはシェーダーのコンパイル時に固定される。値は毎フレーム更新されるので、`iTime` の代わりに独自の時計でシェーダーを動かせる",
+ "ntdhtxl3": "描画ループとシェーダーの時計を止める",
+ "3qawbn1l": "CSS ピクセルあたりの描画するデバイスピクセル数。下げると描画するピクセルが減る（画質の設定）。変更するとすぐに canvas のサイズが変わる",
+ "gdvxwq19": "バックエンドの初期化が終わったときに発行。最終的に canvas を動かすバックエンドを渡す",
+ "paks52v6": "シェーダーのコンパイル / リンクのエラー、または WebGPU の実行時エラーで発行",
+ "a8zbn7tt": "バックエンドの初期化中に表示（デフォルト: MSpinner）",
+ "c5qar1o5": "WebGL2 も WebGPU も利用できないときに表示",
+ "baumnaic": "シェーダーのコンパイル / リンク / 実行時のエラーで、メッセージとともに表示"
+}

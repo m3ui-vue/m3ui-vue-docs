@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "The library's built-in strings in the app's language, the same ones its components show. Use it in your own components so a \"Cancel\" you write matches the one in MConfirmDialog, in every language the app supports.",
+ "au4uy3fx": "In your own component",
+ "e300496k": "Switch the language: the strings come from the locale given to createM3UI(), and change live when it's a ref.",
+ "mvhkv5gh": "Providing the locale",
+ "vgfhad46": "Pass a preset (or your own partial object) to createM3UI. Keys you leave out stay in English.",
+ "flz3wgdr": "Call it inside <0>setup</0>: it reads the locale <1>createM3UI()</1> provides to the app",
+ "iwrbsss2": "Without the plugin, or without a <0>locale</0> option, every string is English",
+ "c95rqa1n": "Some strings have placeholders filled in at the call site, e.g. <0>paginationPage</0> is <1>'Page {page} of {pages}'</1>: use <2>.replace('{page}', …)</2>",
+ "oghv0bai": "Components that render built-in text also take it as a prop; a prop always wins over the locale",
+ "sxqx2r1t": "Returns a reactive M3Locale: the English defaults with the app locale merged over them. It updates when the app locale changes",
+ "zwbrher6": "BCP-47 language tag ('en', 'es', …), for your own Intl formatting",
+ "2qunhnhr": "Every built-in string: cancel, confirm, close, search, noResults, previous, next, today, selectDate, … (the full list is on the i18n page)",
+ "icme8q72": "M3Locale: the English strings, exported for building a locale of your own"
+}

@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0> with its text rendered as markdown by <1>MMarkdown</1>: headings, lists, tables, quotes, links and highlighted code blocks, each with a copy button. It re-renders as every chunk streams in, and the cursor follows the last paragraph. It lives in <2>@m3ui-vue/m3ui-vue/markdown</2> so markdown-it (an optional peer dependency) stays out of the main entry. Raw HTML in the text is never rendered.",
+ "ra6xkjtq": "Streamed markdown",
+ "hy3lv078": "Press the button to stream the reply again: tables, the code block and the quote take shape as the text arrives.",
+ "ncldod4o": "Every MAiMessage prop (role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error), event and slot except #content",
+ "2vrcg0gg": "Convert single newlines to <br>",
+ "ru514pke": "Turn bare URLs into links"
+}

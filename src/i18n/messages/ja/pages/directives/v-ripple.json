@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "Material 3 の押下の ripple です。ライブラリのボタン、chip、カード、リストやメニューの項目、セグメントボタン、選択コントロールが使うものと同じで、タイル、自作のボタン、行など、独自のどの要素にも付けられます。ポインターで押した位置から広がり、色を指定しなければ要素のテキストの色になります。要素内のコントロール（カードの中のボタンなど）を押しても、要素に ripple は出ません。ripple をすべてオフにするには、<1>createM3UI()</1> に <0>ripple: false</0> を渡すか、<3><html></3> に <2>data-m3-ripple=\"off\"</2> を設定します。",
+ "hh9hcrxu": "任意の要素に v-ripple を付けます。overflow-hidden がなくても、要素の丸い角に合わせて切り抜かれます。",
+ "gan0vhzb": "CSS カラーか、パレットとダークモードに追従するテーマの token を渡します。",
+ "h7c3h4vj": "オフにする",
+ "mxc1x5ri": "false または { disabled } を、要素自身の状態にバインドします。",
+ "e31gscb4": "ボタン: rippleColor",
+ "tbtk517d": "ライブラリのボタンも同じ ripple を使い、色は rippleColor prop で受け取ります。",
+ "mawffni6": "それぞれの ripple は要素内の専用のレイヤーに <0>border-radius: inherit</0> で描かれるため、角のアニメーション中でもその形に従います",
+ "xn97z7ua": "<0>position: static</0> の要素は、最初に押されたときに <1>relative</1> になります。absolute、fixed、sticky の要素は元の position のままです",
+ "ur5p0z0u": "ripple を起こすのは主ボタンだけです（左クリック、タッチ、ペン）。右クリックでは起きません",
+ "7iseyv27": "HTML 要素に使ってください。コンポーネントに付けるとルート要素に適用され、ルートが複数あるコンポーネントでは Vue に無視されます",
+ "k5w6t5ov": "ripple の見た目（450ms、不透明度 15%）は、ライブラリのテーマのスタイルシートにある <0>.m3-ripple</0> クラスで決まります",
+ "f0r0brkc": "v-ripple が受け付ける値",
+ "9j398zbh": "要素のテキストの色で ripple を有効にする",
+ "2vqeisqb": "ripple なし（{ disabled: true } と同じ）",
+ "808pki9q": "指定した CSS カラーで ripple を有効にする（{ color } と同じ）",
+ "1lyvyeg0": "両方の設定を同時に指定する",
+ "h2bxtz54": "true のあいだ ripple なし。要素の無効状態にバインドする",
+ "vy02nzs4": "任意の CSS カラーまたは token（var(--color-primary)）。デフォルトは currentColor",
+ "ae70i2sg": "ripple をホストではなくこの要素に描き、その形に切り抜く（チェックボックスを囲む丸いレイヤーなど）。ホストを受け取るため、v-for の項目でそれぞれの一部を指定できる: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "選択コントロールのように、ポインターの位置ではなく中央から広げる"
+}

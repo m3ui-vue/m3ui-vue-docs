@@ -1,0 +1,17 @@
+{
+ "sx6tek55": "Helles, dunkles oder System-Farbschema. Die Wahl wird im localStorage gespeichert und als Klasse <0>dark</0> auf <1><html></1> angewendet, der alle Komponenten und Tokens folgen. Mehrere Apps auf einer Domain unter verschiedenen Pfaden behalten mit <2>createM3UI({ storagePrefix })</2> jeweils ihre eigene (siehe <3>useColorPalette</3>).",
+ "9vfb49nl": "Ein Schema wählen",
+ "0ckjg88j": "theme ist eine Ref: Binde sie an ein Steuerelement oder weise ihr einen Wert zu. 'system' folgt dem Betriebssystem und wird live aktualisiert, wenn es sich ändert.",
+ "2x3xkih2": "Ein einziger Toggle-Button",
+ "yq4fcm9x": "cycle() geht die drei Schemas durch, für einen kompakten Button in der App-Leiste. isDark sagt, welches gerade zu sehen ist, mit aufgelöstem system.",
+ "1l6o5jfk": "Eigenes Markup gestalten",
+ "bj82z2o6": "Die Tokens des Themes schalten von selbst um. Für alles andere hängt die Variante dark: von Tailwind an derselben Klasse.",
+ "j97enzjg": "Das gespeicherte Schema (<0>localStorage['m3-theme']</0>, <1>'system'</1>, wenn keins vorhanden ist) wird angewendet, sobald die Bibliothek lädt, noch bevor eine Komponente gemountet wird. So blitzen beim Neuladen keine falschen Farben auf",
+ "l4nhcg1m": "Beim Umschalten werden die Farben 250ms lang animiert. Chrome und Safari überblenden die Farb-Tokens selbst auf <0><html></0> (nur für den Wechsel mit <1>@property</1> registriert, die eigenen Übergänge der Komponenten pausieren dabei, damit sich alles zusammen bewegt); Firefox und ältere Browser überblenden die Farben jedes Elements über die Klasse <2>theme-transitioning</2>. Bei reduzierter Bewegung und beim ersten Zeichnen wird nichts animiert. Wechsel von Palette und Kontrast werden genauso animiert",
+ "i3t20hmd": "Das Schema des Betriebssystems wird beobachtet, solange mindestens eine gemountete Komponente <0>useTheme()</0> verwendet",
+ "uc2zh0mn": "Paletten sind eine eigene Einstellung, die sich mit dem Schema kombinieren lässt: siehe <0>useColorPalette</0>",
+ "iysd2s8v": "Zurückgegebenes Objekt – Zustand auf Modulebene, sodass sich alle Aufrufstellen dasselbe Theme teilen",
+ "5uhgk0hj": "Das gewählte Schema. Zum Umschalten zuweisen: theme.value = 'dark'",
+ "b25khrb2": "Ob gerade das dunkle Schema zu sehen ist: theme, bei 'system' nach der Geräteeinstellung aufgelöst (ein Diagramm oder ein Kartenstil kann dem folgen). Auf dem Server ist nur ein explizites 'dark' bekannt, 'system' wird dort also hell gerendert",
+ "9wjvdb87": "Geht hell → dunkel → System → hell durch, für einen einzigen Toggle-Button"
+}

@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "从上到下堆叠的 <0>MAppBarRow</0>（M3 Expressive 的 <1>AppBarColumn</1>），用于垂直工具栏：高度放不下的内容会进入 ⋯ 菜单。项、slot 和事件都与 MAppBarRow 相同。",
+ "qz96uqdh": "垂直悬浮工具栏",
+ "8qvq6w95": "垂直悬浮工具栏的大小由内容决定，因此请给这一列设置 max-height：调小它，最后几个工具就会移入 ⋯ 菜单。",
+ "rf8eegqv": "各项操作，最重要的排在最前（项与 MAppBarRow 相同）",
+ "ccu1ttm0": "最多显示多少项，其余的进入菜单（项数超过该值时，最多显示 maxItemCount − 1 项）",
+ "4dfa9er8": "⋯ 按钮的无障碍名称和工具提示"
+}

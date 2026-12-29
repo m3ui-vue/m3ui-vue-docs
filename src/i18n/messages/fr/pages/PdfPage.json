@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "Une visionneuse PDF avec recherche, vignettes, plan du document et annotations, et usePdf pour créer votre propre visionneuse. Depuis le point d’entrée /pdf, avec pdfjs-dist comme peer dependency facultative.",
+ "r7tech2m": "Une visionneuse PDF basée sur pdf.js : pages en continu, zoom et pincement, recherche, vignettes, plan du document et annotations en JSON.",
+ "e0rggzta": "Signez et remplissez un PDF : signature, paraphe, champs de date et de texte, plusieurs signataires, et le fichier signé."
+}

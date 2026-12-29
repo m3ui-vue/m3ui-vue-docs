@@ -1,0 +1,20 @@
+{
+ "27011fp2": "<0>MMap</0> 위의 많은 점을 개수 버블로 묶습니다. 버블은 개수에 따라 커지고 확대하면 나뉘며, 클릭하면(버튼이므로 Enter도 됩니다) 버블이 나뉠 때까지 확대합니다. 버블은 테마의 색상과 타입 스케일을 쓰는 HTML이라 글꼴이 없는 래스터 스타일에서도 작동하고, 혼자 남은 점은 같은 색상의 원으로 표시됩니다. 스타일이 바뀌면 다시 추가됩니다.",
+ "4js6y000": "장소 2,000곳",
+ "u79ouqxi": "코르도바 주변의 가상 카페들입니다. 휠로 확대하거나 버블을 클릭하고, 색상이나 팔레트, 다크 모드를 바꿔 보세요.",
+ "trq8hvip": "직접 만든 버블과 그 안의 내용",
+ "m0tvy7so": "#cluster slot이 각 버블(개수와 확대 아이콘이 있는 알약)을 그리고, zoomOnClick을 끄면 클릭했을 때 leaves()로 얻은 클러스터의 장소 목록이 나옵니다. 알약의 아이콘은 zoomIn()으로 여전히 확대합니다.",
+ "hixy2p10": "점으로 이루어진 FeatureCollection 또는 그 URL. 업데이트하려면 객체를 교체. 필수.",
+ "buxmm31m": "소스 id(레이어의 접두사로도 사용: id-point-0…). 생략하면 자동 생성.",
+ "s93z5oob": "버블과 개별 점의 테마 색상. 팔레트와 다크 모드를 따름.",
+ "cettpq8b": "점을 묶는 거리 기준(픽셀, MapLibre의 clusterRadius).",
+ "5qqgmdyh": "이 확대 수준을 넘으면 묶지 않음(clusterMaxZoom).",
+ "pkjgka1r": "버블을 클릭하면 나뉠 때까지 확대. cluster-click에서 다른 일을 하려면 false로 설정.",
+ "g0e123rq": "개별 점을 그리는 방식: source가 없는 MapLibre 레이어(클러스터는 필터로 제외: ['!', ['has', 'point_count']]). 기본은 color로 채운 원.",
+ "1u1cb25w": "점 레이어를 스타일의 이 레이어 아래에 삽입.",
+ "s6cz9tlm": "개별 점 위에서 포인터 커서 표시.",
+ "sz99ozss": "clusterProperties(클러스터별 합계, 최댓값…), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "개별 점 클릭. e.features에 해당 점이 들어 있음.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: 버블 클릭.",
+ "cuxnfnae": "기본 버튼 대신 표시할 버블의 콘텐츠(label은 축약한 개수: 1.2K). 직접 만든 버튼에서 zoomIn() 호출."
+}

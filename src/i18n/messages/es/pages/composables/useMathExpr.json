@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "Una expresión que alguien escribe, analizada a medida que cambia: su árbol, el error con su posición mientras está incompleta, su TeX, sus variables y funciones para evaluarla, compilarla y derivarla. Nada lanza errores. El mismo parser se exporta como funciones comunes. Desde <0>/math</0>, sin dependencias.",
+ "2zrdi428": "Analizar, evaluar, derivar",
+ "fukqxz6v": "Escribe una expresión de x.",
+ "k6fp77no": "Funciones",
+ "y0w5j0ba": "El árbol (null mientras no se puede analizar) y el MathExprError, con su índice en el texto",
+ "0a35j5pv": "TeX para MMath",
+ "gqxoc7gq": "Los nombres que usa y que no son constantes ni funciones",
+ "kv01468b": "El valor con estas variables; NaN cuando no se puede analizar o falta un nombre",
+ "64yhms7b": "Una función JS común de params (por defecto ['x']), para evaluarla muchas veces",
+ "s0rud36b": "El árbol de la derivada, simplificado (null cuando no existe)",
+ "rwo7av2m": "Analiza o lanza MathExprError (mensaje + índice). Productos implícitos (2x, xy, 2(x+1)), sin x sin paréntesis, sin^2 x, |x|, n!, √, π, superíndices (x²)",
+ "yyk3k9es": "Evalúa; scope aporta variables (números) y tus propias funciones",
+ "yllqfj88": "Una closure rápida, creada sin eval (compatible con CSP)",
+ "rvnlv6r1": "De vuelta a TeX o a texto, solo con los paréntesis necesarios",
+ "kc3lmxm4": "Derivada simbólica; se calculan las constantes y se eliminan los términos triviales",
+ "u59l8sj3": "Helpers numéricos (Simpson adaptativo, bisección, diferencia central)",
+ "lt72orgl": "Lo que conoce toda expresión: sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr…; pi, e, tau, phi, inf"
+}

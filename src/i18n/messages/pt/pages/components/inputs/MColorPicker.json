@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "Um campo com contorno que abre um seletor de cor em um painel suspenso: área de saturação/brilho, controle deslizante de matiz, conta-gotas, campos HEX/RGB/HSL, cores recentes e amostras predefinidas. O valor é atualizado ao vivo durante a escolha; a prévia mostra a cor com que o painel abriu ao lado da nova (clique nela para voltar). As setas movem a área e os controles deslizantes (Shift para passos de 10).",
+ "um1de0gr": "Seletor de cor",
+ "qitye20j": "Arraste a área ou o controle deslizante de matiz, digite um valor em HEX, RGB ou HSL ou escolha uma amostra. As cores escolhidas aparecem em Recentes.",
+ "bv5uleeg": "Predefinições personalizadas",
+ "9g8o9tf8": "Substitua as 21 amostras padrão pela paleta da sua marca.",
+ "ttyn3rdj": "Opacidade",
+ "16xf94db": "alpha adiciona um controle deslizante de opacidade e um campo A; o valor passa a ser #rrggbbaa quando a cor não é totalmente opaca. No painel e na caixa de diálogo de mode=\"modal\".",
+ "k7tubzlf": "Com mode=\"modal\", o campo abre o mesmo seletor em uma caixa de diálogo em vez do painel abaixo dele, com o rótulo (ou dialog-title) como título; a cor só muda ao confirmar, e não ao vivo como no painel. Prático em telas pequenas.",
+ "fjbqzh3j": "Cor selecionada em formato hexadecimal (v-model): #rrggbb, ou #rrggbbaa quando alpha está ativa e a cor não é opaca. Atualizada ao vivo durante a escolha",
+ "pr6k1unk": "Como abre: um painel abaixo do campo ou o mesmo seletor em uma caixa de diálogo (o título é o rótulo; o valor muda ao confirmar); ou auto: a caixa de diálogo em uma janela compacta (menos de 600px de largura, um celular), docked nas demais",
+ "4tbnkkea": "O título da caixa de diálogo (mode=\"modal\"); padrão: o rótulo e, na falta dele, o selectColor do locale",
+ "j7nedrwh": "Amostras de cor predefinidas mostradas no painel",
+ "lkm6qguc": "Adiciona um controle deslizante de opacidade e um canal alfa ao valor",
+ "j4xemh9s": "Lembra as cores escolhidas e as mostra acima das predefinições (localStorage, compartilhado por todos os seletores)",
+ "6wzefr2w": "Quantas cores recentes guardar",
+ "38npodj0": "Mostra um botão para escolher uma cor da tela, onde o navegador oferece suporte (Chrome, Edge)"
+}

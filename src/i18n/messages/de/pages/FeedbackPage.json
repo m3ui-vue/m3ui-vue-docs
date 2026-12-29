@@ -1,0 +1,20 @@
+{
+ "4sf804pr": "Komponenten, die Status, Fortschritt und Bestätigungen vermitteln.",
+ "hnf44lty": "Ein Inline-Banner für Statusmeldungen im Kontext – Info, Erfolg, Warnung oder Fehler.",
+ "vqx593o0": "Die allgemeine modale Hülle von M3 – zentrierte Karte oder Vollbild, Icon-Slot, Trennlinie beim Scrollen.",
+ "epy1uqi5": "Ein fertiger Bestätigungsdialog mit Ladezustand und Modus für riskante Aktionen.",
+ "szoznamt": "Erklärt eine Berechtigung, bevor das System danach fragt; bietet die Einstellungen an, wenn sie endgültig abgelehnt wurde.",
+ "44yg5v1f": "Ein Startbildschirm, während die App startet: Logo, Name, ein verzögerter Ladeindikator und eine Ausblendung.",
+ "1iwrvg3l": "Eine Beschriftung, die bei Hover oder Fokus erscheint – als einfacher Text oder als Rich-Variante mit Aktionen.",
+ "oxgoix2q": "Eine am Inhalt verankerte Beschriftung, sichtbar beim Drücken, Ziehen oder Darüberfahren oder immer.",
+ "8lol0vso": "Ein linearer Fortschrittsindikator – bestimmt, unbestimmt oder wellenförmig.",
+ "qk7fk7nc": "Ein schmaler Ladebalken für Routen und Seiten, automatisch mit vue-router verbunden.",
+ "k2h3un9d": "Ein kreisförmiger Fortschrittsindikator – glatter Bogen oder der wellenförmige Expressive-Ring.",
+ "ij8ow0q0": "Ein kleiner runder Lade-Spinner, normal oder wellenförmig.",
+ "uz3zfxxp": "Der Ladeindikator von M3 Expressive, der von Form zu Form morpht.",
+ "gdyw3f5m": "Umhüllt einen scrollbaren Container und löst beim Herunterziehen ein Aktualisieren-Event aus.",
+ "fqc7n4o2": "Ein aufklappbarer Abschnitt mit sanfter Höhenanimation.",
+ "18oehic2": "Blendet seinen Inhalt mit einer Höhenanimation ein und aus; geschlossen ist er inert.",
+ "50da28fs": "Ein Posteingang: nach Tagen gruppiert, Ungelesenes markiert, Filter, alles als gelesen markieren, zum Verwerfen wischen.",
+ "423ycnk3": "M3-Snackbars überall: eine Warteschlange, die du aus beliebigem Code aufrufst, eine nach der anderen angezeigt."
+}

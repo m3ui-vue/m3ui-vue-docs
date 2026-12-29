@@ -1,0 +1,8 @@
+{
+ "xwp8pvid": "Affiche un seul emoji à une taille fixe en pixels, avec un libellé accessible facultatif.",
+ "3ys1o927": "Affichage d’un emoji",
+ "pz19jkc7": "Affichez un emoji à n’importe quelle taille, avec un libellé accessible.",
+ "fe2z1kj9": "Le caractère emoji à afficher — obligatoire",
+ "ar03qioe": "Taille en pixels (définit font-size, width et height)",
+ "4znsjibe": "Libellé accessible — s’il est défini, ajoute role=\"img\" et aria-label"
+}

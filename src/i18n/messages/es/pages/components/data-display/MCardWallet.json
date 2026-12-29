@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "Una billetera de tarjetas de pago, como Google Wallet o la pantalla de tarjetas de una app bancaria. La tarjeta seleccionada va delante de una pila (o un carrusel); desliza hacia los lados para recorrerlas y se acomodan con un resorte. Cada tarjeta muestra su red, los últimos cuatro dígitos, el titular y el vencimiento sobre un color tonal, con una forma expresiva de M3 que florece cuando la tarjeta pasa al frente. Toca la tarjeta de adelante para voltearla. Las flechas se mueven entre las tarjetas y Enter voltea la que está al frente.",
+ "g3pps629": "Tus tarjetas",
+ "d6ueszgx": "Desliza la pila (o arrástrala con el mouse), toca un punto, o toca la tarjeta de adelante para ver su reverso.",
+ "7t9zvr2m": "Carrusel, colores y formas",
+ "tz6v6y54": "layout=\"carousel\" coloca las tarjetas una al lado de la otra. Cada tarjeta elige su color tonal y su forma expresiva.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Solo se muestran los últimos cuatro dígitos; la red se detecta a partir de number cuando se omite brand. color es un rol clave (dibujado como su contenedor tonal) o cualquier rol o color CSS; shape es una forma expresiva de M3",
+ "6mopys15": "El id de la tarjeta seleccionada (v-model)",
+ "pcygbquj": "La tarjeta de adelante muestra su reverso (v-model:flipped)",
+ "49qnex3p": "Las demás asomadas detrás de la tarjeta de adelante, o una al lado de la otra con las vecinas en los bordes",
+ "cx0nl0fz": "Al tocar la tarjeta de adelante (o con Enter / Space) se voltea",
+ "8g0jjozq": "Puntos debajo de las tarjetas",
+ "cunvckb0": "Nombre accesible del grupo",
+ "6ikesmp8": "La marca de la red de una tarjeta, p. ej. un logo",
+ "3k9vj0uy": "Todo el frente de una tarjeta",
+ "3fxteh1d": "El reverso de una tarjeta",
+ "aa8k1ipf": "El id de la tarjeta seleccionada",
+ "0oy21fwl": "La tarjeta de adelante se volteó, hacia un lado o hacia el otro"
+}

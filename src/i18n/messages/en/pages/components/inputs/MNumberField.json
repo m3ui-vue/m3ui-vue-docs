@@ -1,0 +1,21 @@
+{
+ "n02jg0k9": "Marks the field as required — adds a red asterisk after the label.",
+ "zn7iimdn": "Hint text",
+ "dwpewhpj": "Material Symbol icon (or any content in the #leading slot)",
+ "cbjjxjjv": "Delay (ms) before firing the @debounced event",
+ "0hc49tjm": "A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support.",
+ "x2c8wdm4": "Number Input",
+ "v1yt902k": "Numeric input with +/- stepper buttons, min/max clamping, and keyboard arrows.",
+ "b71ty3iz": "Without Stepper",
+ "qj861kjr": "Disable the +/- buttons for a plain numeric input.",
+ "3pa9bejv": "Fires @debounced after the user stops typing. Stepper buttons emit instantly.",
+ "s471gspm": "Bound numeric value (v-model)",
+ "uakhs07t": "Minimum allowed value",
+ "zhsgpvc4": "Maximum allowed value",
+ "lyjigtou": "Increment/decrement step",
+ "osyoxdrn": "Native name; also the key of this field in its MForm",
+ "08chtrad": "Show +/- buttons",
+ "m0wqbw4a": "Shows and takes the number with the app language's decimal separator (6,4 in Spanish, as the rest of the library formats numbers), instead of the browser's number input, which follows the browser's language. Typing accepts both , and .; phones show the decimal keypad. Can be set for the whole app (Setup › Global defaults)",
+ "5p224pax": "Emitted on every change — typing, stepper clicks, or arrow keys — powers v-model",
+ "vlto3ahv": "Emitted debounce ms after the user stops typing (only when debounce > 0). Stepper clicks/arrow keys still emit instantly"
+}

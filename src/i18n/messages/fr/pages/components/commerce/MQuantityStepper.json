@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "Un sélecteur de quantité compact, « − 2 + » dans une pilule, pour les lignes de panier et les cartes produit. Le nombre peut être saisi : c’est un spinbutton, donc les flèches avancent d’un pas, Page préc. et Page suiv. de dix, et Début et Fin vont aux limites. Avec <0>removable</0>, le − devient un bouton de suppression au minimum. Ce n’est pas un composant de la spécification M3 : des boutons icônes sur une pilule tonale, avec contour ou remplie.",
+ "b9dp50dm": "Variantes et tailles",
+ "2466sl8o": "Tonal (secondary container) par défaut, avec contour pour une ligne plus discrète, rempli pour insister ; 40 ou 32px de haut. max arrête le + au stock.",
+ "0smquks9": "Supprimer au minimum",
+ "ualnhqeh": "removable transforme le − en bouton de suppression au minimum, qui émet remove : la quantité d’une ligne de panier ne tombe jamais à zéro toute seule.",
+ "in8ex2oy": "Au poids",
+ "ctgew2ff": "Un pas décimal (un rayon traiteur, du tissu au mètre) garde ses propres décimales : ici, 0.1 + 0.2 font 0.3.",
+ "0rcjbx2h": "Obligatoire. La quantité (v-model)",
+ "zt7loedw": "La quantité minimale",
+ "oeu4mvcv": "La quantité maximale (le stock)",
+ "j2jptm19": "Ce qu’ajoute un pas ; un nombre saisi y est arrondi",
+ "e2asj4db": "Au minimum, le − devient un bouton de suppression qui émet remove",
+ "neph3fha": "La pilule : secondary container, un contour ou primary",
+ "6v7he91c": "32 ou 40px de haut",
+ "fj8jmqwm": "Ce dont le nombre est la quantité, pour les technologies d’assistance (le nom du produit)",
+ "zlu4tsr8": "La nouvelle quantité, limitée à min…max et arrondie à step",
+ "wj7mrhmp": "Appui sur le bouton de suppression au minimum (removable)"
+}

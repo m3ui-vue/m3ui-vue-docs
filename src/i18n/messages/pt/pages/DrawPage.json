@@ -1,0 +1,6 @@
+{
+ "3je26j6n": "Esboços e escrita à mão: canetas que seguem a pressão de uma caneta stylus (e a ponta de borracha dela), formas, texto, camadas e um laço, em uma tela sem fim ou em páginas. O desenho são dados simples que você guarda com v-model e exporta como SVG ou PNG. Do ponto de entrada /draw, sem dependências.",
+ "n0w7n4n2": "Uma superfície de desenho: canetas com pressão da stylus, uma borracha que corta traços, formas, texto, seleção com laço, camadas, desfazer; infinita ou em páginas.",
+ "3cjsmwxh": "A barra de ferramentas flutuante: ferramentas, cores, tamanhos, desfazer e refazer.",
+ "41p2sz7s": "O painel de camadas: escolher, mostrar, bloquear, renomear, reordenar, adicionar e excluir."
+}

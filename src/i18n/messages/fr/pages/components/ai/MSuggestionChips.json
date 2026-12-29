@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Des suggestions de prompt sous forme de chips de suggestion M3 : une ligne qui défile horizontalement (sous une zone de rédaction) ou autant de lignes que nécessaire (dans un chat vide). En choisir une émet son prompt, qui peut différer du libellé court.",
+ "ua498jin": "En défilement et sur plusieurs lignes",
+ "haf19cvv": "Balayez ou faites défiler la première rangée horizontalement ; la seconde passe à la ligne. Le prompt choisi s’affiche en dessous.",
+ "zmgyg5on": "Des chaînes, ou { label, value?, icon? } où value est le prompt envoyé (par défaut : le libellé)",
+ "ogt5ouu5": "Une ligne qui défile horizontalement, ou plusieurs lignes",
+ "5qpzzexf": "Des chips surélevés au lieu d’avec contour, pour les fonds chargés",
+ "wf5uzzlq": "Désactive tous les chips",
+ "3sb855pb": "Le nom accessible du groupe (par défaut : 'Suggestions' dans la locale)",
+ "206vglhi": "Une suggestion a été choisie",
+ "xuwhmn3g": "Remplace le contenu d’un chip"
+}

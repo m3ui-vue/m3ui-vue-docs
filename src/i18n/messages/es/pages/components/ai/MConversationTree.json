@@ -1,0 +1,23 @@
+{
+ "b7554890": "El mapa de una conversación de IA con ramas. Editar un mensaje o regenerar una respuesta agrega una versión en lugar de reemplazarla; esto dibuja cada mensaje como un punto (los tuyos y los del asistente, cada uno con su color), una fila por turno, con las versiones hacia un lado y la conversación en pantalla en primary. Haz clic en un punto, o recorre el árbol con las flechas y Enter, para saltar a esa rama. <0>MBranchNavigator</0> es el selector “‹ 2/3 ›” bajo cada mensaje, y unas funciones auxiliares puras (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) trabajan con la misma lista plana. No es un componente de M3.",
+ "v0brl0sk": "Ramas de un plan de viaje",
+ "oaqf86dk": "La conversación sigue a la hoja activa. Usa las flechas bajo un mensaje para cambiar de versión, regenera la última respuesta para agregar una o haz clic en un punto del mapa.",
+ "zsqlgp90": "Funciones auxiliares",
+ "pfujojjs": "Funciones puras exportadas desde el punto de entrada principal, sobre la misma lista de <0>ConversationNode</0> (no necesitan Vue).",
+ "ql3plpzu": "Los mensajes: { id, parentId, role?, content? }, una lista plana en la que cada uno apunta al mensaje al que sigue",
+ "963j36ll": "La hoja activa: el final de la conversación en pantalla (por defecto, la hoja más nueva de la primera raíz)",
+ "8v0ao3bs": "Espacio entre columnas, en px",
+ "psfzk90n": "Espacio entre filas, en px",
+ "byelro43": "Diámetro de los puntos, en px",
+ "ky3lsgpj": "Se eligió un punto: la hoja más nueva que cuelga de él (o la del camino actual)",
+ "gkr9pwod": "Se eligió un punto",
+ "e91gurkf": "Reemplaza el contenido de un punto",
+ "lr0o8qoj": "Los mensajes desde la raíz hasta una hoja",
+ "179lh6cd": "Las versiones de un mensaje (con el mismo padre), incluido él mismo",
+ "ro9pdz2f": "Qué versión es un mensaje (desde 1)",
+ "ipdx93jd": "La hoja a la que se llega bajando, por el hijo que esté en el camino de prefer o, si no, por el más nuevo",
+ "n9717bk8": "La nueva hoja activa después de mover un mensaje delta versiones",
+ "b4bjiz8k": "Agrega una versión nueva de un mensaje (una edición, una respuesta regenerada) como su hermana",
+ "x0apz1ch": "Una columna y una fila para cada mensaje, para tu propio dibujo",
+ "wd57bi7q": "Mapas de nodos por id y de hijos por id del padre"
+}

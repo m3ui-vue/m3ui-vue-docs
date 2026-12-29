@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Dein eigener Header oder deine eigene Toolbar reagiert auf den Inhalt, der darunter scrollt, wie die obere App-Leiste von M3: Sobald der Inhalt den oberen Rand verlässt, nimmt sie die Containerfarbe für den gescrollten Zustand an (surface-container) und kehrt zurück, wenn der Inhalt wieder oben ist. Außerdem bekommt sie das Attribut <0>data-scrolled</0> für alles, was du sonst noch ändern willst. Bei einer vollständigen App-Leiste erledigt das bereits <1>scrollBehavior</1> von MTopAppBar.",
+ "lzin2crb": "Header über einer Liste",
+ "40eritzh": "Scrolle die Liste: Der Header nimmt die Scroll-Farbe an und blendet dank transition-colors über.",
+ "xzfl3tvp": "Dein eigenes Aussehen beim Scrollen",
+ "fc5y4826": "Mit color: false setzt sie nur data-scrolled, das Aussehen bestimmt dann die Tailwind-Variante data-scrolled: hier ein Schatten und eine Trennlinie, nach 40px.",
+ "bp90gyyl": "Die Farbe wird im gescrollten Zustand inline gesetzt, hat also Vorrang vor der Klasse <0>bg-*</0> des Elements und gibt sie oben wieder frei",
+ "unpxcz39": "M3 ändert beim Scrollen nur die Farbe (kein Schatten); ergänze einen über <0>data-scrolled:</0>, wenn dein Design ihn braucht",
+ "t4rd8wtl": "Eine Template-Ref oder ein Selektor, der beim Mounten des Elements noch nichts findet, wird beim nächsten Rendern übernommen",
+ "bra5uxxh": "Was v-scroll-elevation annimmt",
+ "6lrzwf34": "Folgt dem Fenster",
+ "gaz8vj88": "Aus (dasselbe wie { disabled: true })",
+ "q6rpa7fh": "Folgt dem Element, das dieser Selektor findet (dasselbe wie { target })",
+ "hzg625g1": "Was scrollt: ein Element (auch eine Template-Ref), ein CSS-Selektor oder das Fenster (Standard)",
+ "mh9zlk5i": "Wie weit (px) gescrollt werden muss, bevor das Element als gescrollt gilt (Standard: 0, also jedes Scrollen)",
+ "7yjjs7cu": "Der Hintergrund im gescrollten Zustand (Standard: var(--color-surface-container), die Farbe der gescrollten App-Leiste in M3); false ändert keine Farbe, du gestaltest [data-scrolled] dann selbst",
+ "hehokssz": "Wird aufgerufen, wenn sich der Scrollzustand ändert",
+ "s78ldnyr": "Folgt dem Scrollen nicht mehr, solange true"
+}

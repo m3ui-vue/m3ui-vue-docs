@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "Une fine ligne de séparation, horizontale ou verticale, avec un libellé centré facultatif.",
+ "001kgyda": "Séparateur",
+ "4kwlgfuw": "Séparateurs horizontaux et verticaux, avec libellés facultatifs.",
+ "g0eh3xed": "Épaisseur et couleur",
+ "dpegbw55": "Les paramètres de HorizontalDivider / VerticalDivider de Compose : thickness en px et tout rôle M3 ou couleur CSS.",
+ "kyp3w4b5": "Ondulée",
+ "ev07dwr6": "Absent de M3 (un plus) : la ligne dessinée comme l’onde des indicateurs de progression ondulés. Fonctionne avec un libellé, à la verticale, et peut se déplacer avec animated.",
+ "53nib79m": "Rend un séparateur vertical (il remplit la hauteur d’un conteneur flex)",
+ "wodf1jjm": "Texte du libellé au milieu du séparateur (horizontal uniquement)",
+ "w294pcmw": "Ajoute une marge à gauche (ml-16) pour l’aligner sur un contenu qui a une icône de début",
+ "6nr16cot": "Épaisseur de la ligne en px (DividerTokens.Thickness de M3 : 1dp)",
+ "al3wameg": "Couleur de la ligne : un rôle M3 (outline-variant, primary, …) ou toute couleur CSS",
+ "c85dtpr0": "Dessine la ligne en onde, celle des indicateurs de progression ondulés (un plus : les séparateurs de M3 sont droits)",
+ "8zpte8yw": "wavy : longueur d’une onde en px",
+ "lwwmyt1l": "wavy : hauteur de l’onde depuis le milieu de la ligne, en px",
+ "8dwv44ml": "wavy : l’onde se déplace vers le début, d’une longueur d’onde par seconde (à l’arrêt avec les animations réduites)"
+}

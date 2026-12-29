@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Edits what's picked on an MFloorPlan: a table (name, seats, shape, size, angle; split its merge), several tables (merge them), a zone (name, color, size), a wall (thickness, a corner to delete) or decor (name, size, angle, a door's side). A header names what's picked and holds its actions as icon buttons: lock (so it stays where it is while the rest is edited), duplicate, delete and close. The angle takes the right angles in one tap and turns 15° from the buttons beside them; sizes are in the plan's <0>measure</0> (meters, cells…). A slot per kind adds fields of your own, with an <1>update</1> that goes into the plan's undo history. Every control takes a 48px touch.",
+ "p4q2e6iu": "A Field of Your Own",
+ "878minah": "Pick a table: the #table slot adds a Wheelchair access switch, kept in table.data. Shift-click two tables to merge them.",
+ "uxdtthz1": "Over the Plan, in Cells",
+ "0faxxbul": "placement overlay: a card over the plan's corner that shows while something is picked, without taking room from the plan. The plan's measure is in cells of 60 units, half a cell a step. On a phone the card goes across the bottom and collapses to its header.",
+ "cgpm90qw": "The plan, when the inspector isn't inside its #overlay slot",
+ "a2h4qiuj": "Colors offered for zones: M3 roles or CSS colors",
+ "uvrlyu6r": "Merge (several tables) and split (a merged table) buttons",
+ "oio1068r": "M3 Expressive's tonal fields",
+ "caaggkvv": "inline: the content alone, in a container of yours. side: a panel that's always there (beside the plan, or below it on a phone), saying what to do while nothing is picked. overlay: a floating card shown only while something is picked, to put over the plan as its sibling (not in its #overlay slot, which moves with the pan); on a phone it's as wide as its container and collapses to its header",
+ "hh3w85ax": "Laid out for a phone: the floating card full width, with collapse in place of close",
+ "je6bfmhx": "Below a table's fields: { table, update } (update(patch) is an undo step)",
+ "7fvsv406": "Below several picked tables: { ids }",
+ "pyt3ddm7": "Below a zone's fields: { area, update }",
+ "v6lajo0f": "Below a wall's fields: { wall, update }",
+ "f24s35up": "Below a decor item's fields: { item, kind, update }",
+ "pbmnt3v0": "When nothing is picked (inline and side)"
+}

@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "Stan i działania nadrzędnego komponentu MFloorPlan, dostępne z komponentu w jego slocie <0>#overlay</0>. Poza planem to samo daje jego ref szablonu jako <1>plan.context</1> (dzięki temu MFloorPlanToolbar i MFloorPlanInspector działają w dowolnym miejscu). Każda zmiana wprowadzona tą drogą jest krokiem w historii cofania planu.",
+ "iu5zo8i7": "Dla kontrolki, która może znajdować się w planie albo gdziekolwiek indziej, <0>useFloorPlanContext(plan?)</0> przyjmuje ref szablonu planu (albo jego kontekst, getter lub nic) i zwraca kontekst jako computed: podanego planu, w razie jego braku – nadrzędnego, a w ostateczności <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector i MFloorPlanLegend używają go do obsługi propa <2>plan</2>.",
+ "5kdzvc49": "Własny pasek",
+ "fp6su6iz": "Liczy stoliki i miejsca oraz dodaje przez plan stolik dwuosobowy (cofnięcie potem go usuwa).",
+ "rabnqdgg": "Wartości v-model planu (zapis do nich nie jest krokiem cofania; użyj update)",
+ "wvjasy62": "Zaznaczone stoliki, wybrana strefa / ściana / dekoracja, narzędzie edycji",
+ "pghocs4x": "Czy trwa edycja, rodzaje dekoracji (wbudowane + twoje), statusy, rozmiar w jednostkach planu",
+ "tq2rt0j0": "Dodają element (na środku planu, jeśli nie podano pozycji), od razu zaznaczony lub wybrany",
+ "lrzgtqpk": "Zmieniają stolik, strefę, ścianę lub dekorację: jeden krok cofania (szybkie kolejne zmiany tej samej rzeczy liczą się jako jeden)",
+ "mjxrubu6": "Delete i Ctrl+D",
+ "qztbi9qj": "Łączą stoliki (canMerge może odmówić) i je rozdzielają",
+ "i4adg3sl": "Historia",
+ "qr5zuwg9": "Wyrównują stoliki, rozmieszczają równomiernie trzy lub więcej",
+ "6d4ckq36": "Poziom powiększenia (1: cały plan) i to, co mogą zrobić przyciski powiększenia",
+ "vmlgb3z5": "To, co robią przyciski powiększenia, na sprężynie: do własnych kontrolek powiększenia"
+}

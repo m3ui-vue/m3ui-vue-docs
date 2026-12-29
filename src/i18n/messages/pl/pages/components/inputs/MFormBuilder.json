@@ -1,0 +1,8 @@
+{
+ "bpc8gngq": "Zaprojektuj formularz bez kodu: dodawaj pola z palety, przeciągaj je w odpowiedniej kolejności, ustaw każdemu etykietę, nazwę, reguły, szerokość, opcje i warunek wyświetlania, a potem wypróbuj całość w podglądzie. Wynikiem jest schemat JSON, który <0>MFormRenderer</0> wyświetli w dowolnym miejscu: ankiety, formularze rejestracji i zamówień, które twoi użytkownicy konfigurują sami. To nie jest komponent ze specyfikacji M3.",
+ "3g7vbm3p": "Zbuduj formularz",
+ "yrmafjz9": "Wybierz pole, aby edytować je po prawej; przeciągaj karty, aby zmienić kolejność. Podgląd pozwala wypróbować formularz; JSON to zawartość v-model.",
+ "0ho2bvee": "Budowany formularz (v-model): zwykły JSON, który wyświetla MFormRenderer",
+ "grskedxz": "Typy pól w palecie, w kolejności. Domyślnie wszystkie",
+ "83oz57bj": "Schemat się zmienił"
+}

@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "在选择器和键盘输入之间切换时触发，用于支持 v-model:display-mode",
+ "l3c7vkge": "直接放在页面中的 M3 时间选择器：Compose 的 <0>TimePicker</0>（时钟表盘）、<1>TimeInput</1>（键入小时和分钟）和 <2>TimeScroll</2>（滚轮），不带对话框、大标题和“确定”/“取消”。值随每次变化更新。需要对话框时使用 <3>MTimePicker mode=\"modal\"</3>；需要带下拉面板的输入框时使用 <4>MTimePicker</4>。",
+ "c4l4eey3": "时钟表盘",
+ "pqkrbgfv": "先选小时，再选分钟；v-model 会随之更新。键盘操作：按 Tab 进入表盘，方向键沿表盘移动，Enter 选定。",
+ "gyvhqxl6": "键盘输入",
+ "eofusd3m": "display-mode=\"input\" 就是 Compose 的 TimeInput：键入小时和分钟，各有标签，一旦有效就立即生效。",
+ "bw0f9opm": "无容器滚轮，带切换按钮",
+ "9bj3h5xi": "Compose 的 UncontainedTimePickerSample：滚轮，侧栏中是 AM/PM 和键盘切换按钮；点击切换按钮可在滚轮和键入框之间来回切换。",
+ "no7eudi2": "鲜艳，横屏",
+ "ju7bla3k": "vibrant 呈现 M3 Expressive 的外观；layout=\"horizontal\" 把表盘放在时间框旁边（Compose 的 TimePickerLayoutType.Horizontal）。",
+ "t4unen2j": "时间（HH:MM，24 小时制；v-model），每次变化时更新。为 null 时显示 12:00",
+ "2odkjlzd": "使用 24 小时制（表盘内圈为 13–23，滚轮为 00–23），而不是 1–12 加 AM/PM",
+ "kb3eghet": "拖动表盘、滚轮以及键入分钟时的分钟步长",
+ "hobgwn8b": "选择器：时钟表盘（Compose 的 TimePicker）或滚轮（TimeScroll）",
+ "d2u5um9k": "显示选择器或键盘输入（Compose 的 TimeInput）；v-model:display-mode",
+ "0fu13uvb": "表盘的 layout（Compose 的 TimePickerLayoutType）：时间框在表盘上方、在表盘旁边，或由视口方向自动决定",
+ "m59ogxip": "M3 Expressive 的鲜艳外观（Compose 的 TimePicker(shapes) / vibrantColors()）",
+ "ydtn0blc": "在选择器和键盘输入之间切换的按钮。mode 为 scroll 时，即 Compose 的无容器形式（更高的滚动选择框，侧栏中是 AM/PM 和切换按钮）；使用表盘时，按钮位于表盘下方",
+ "269btl9s": "每次变化时触发，值为时间（HH:MM，24 小时制），用于支持 v-model"
+}

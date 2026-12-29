@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "Poza MMap (np. w panelu bocznym) przekaż mu mapę: jej ref szablonu albo getter, który go zwraca (() => props.map). Wewnątrz wywołaj go bez argumentów",
+ "ytad84vz": "MMap (jego ref szablonu) lub jego kontekst; do czasu zamontowania wynik jest pusty, a onReady czeka",
+ "kwbgybkb": "Warstwy stylu MMap w postaci opisanej przez jego adapter, z widocznością i kryciem: do własnego panelu warstw lub przełącznika map bazowych. To wspólny stan, z którego korzystają MMapLayers i MMapBaseLayers, więc wszystko pozostaje zsynchronizowane. Dostępny z punktu wejścia <0>/map</0>.",
+ "aou0evxo": "Własny panel warstw",
+ "an3kr90f": "Chipy filtrów dla warstw przykładowego stylu, suwak krycia i mapa bazowa jako przycisk segmentowy, zbudowane z komponentów biblioteki na useMapLayers. Ukrycie Districts ukrywa też ich kontur: warstwy podrzędne podążają za swoją warstwą.",
+ "zwba4kp4": "Identyfikacja z własnym interfejsem",
+ "8km4114g": "identifyFeatures() robi to samo, co MMapIdentify po kliknięciu, i zwraca wyniki: pokaż je, gdzie chcesz (MMapFeatureInfo rysuje je jako karty).",
+ "nq2g8aoc": "Wewnątrz <MMap> z adapterem. Stan jest wspólny: MMapLayers, MMapBaseLayers i twój interfejs pozostają zsynchronizowane",
+ "u7wm55wn": "Model stylu z adaptera: tytuł, grupy, warstwy",
+ "uo6n748n": "Jego warstwy (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "Widoczność warstwy; warstwy podrzędne podążają za nią",
+ "hrvr2b9o": "Krycie warstwy, ustawiane we właściwościach paint jej typu; warstwy podrzędne podążają za nią",
+ "6zauwpp0": "Warstwy grupy widoczne na liście, a przy null te bez grupy",
+ "qlspoil0": "Cała grupa naraz",
+ "yrbg22gj": "Mapy bazowe, ta wyświetlana oraz przełączanie (null: żadna)",
+ "r126yrbi": "To, co MMapIdentify wyświetla po kliknięciu, do własnego interfejsu: obiekty warstw z identify w danym punkcie, od najwyższej",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, z wartościami sformatowanymi według pól warstwy",
+ "97ipguej": "Formatowanie, którego używają komponenty: maska (#,###.00: grupowanie i miejsca po przecinku, w języku z <html lang> strony), a potem prefix i suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

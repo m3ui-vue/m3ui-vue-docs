@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Sugestie promptów jako chipy sugestii M3: jeden wiersz przewijany w bok (pod polem wiadomości) albo zawijane w tylu wierszach, ile potrzeba (w pustym czacie). Wybranie sugestii emituje jej prompt, który może być inny niż krótka etykieta.",
+ "ua498jin": "Przewijane i zawijane",
+ "haf19cvv": "Przesuń palcem lub przewiń pierwszy rząd w bok; drugi się zawija. Wybrany prompt pojawia się poniżej.",
+ "zmgyg5on": "Ciągi lub { label, value?, icon? }, gdzie value to wysyłany prompt (domyślnie: etykieta)",
+ "ogt5ouu5": "Jeden wiersz przewijany w bok albo wiersze zawijane",
+ "5qpzzexf": "Chipy uniesione zamiast obramowanych, na niejednolite tła",
+ "wf5uzzlq": "Wyłącza wszystkie chipy",
+ "3sb855pb": "Nazwa dostępnościowa grupy (domyślnie „Sugestie” z locale)",
+ "206vglhi": "Wybrano sugestię",
+ "xuwhmn3g": "Zastępuje zawartość chipa"
+}

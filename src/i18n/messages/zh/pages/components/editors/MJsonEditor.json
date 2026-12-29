@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "自定义标签",
+ "q24ymaxf": "基于 MCodeEditor 构建、支持 JSON 的编辑器：输入时即时校验，并提供格式化/压缩快捷操作。",
+ "cprci2l0": "MJsonEditor 基于 MCodeEditor 构建，因此需要相同的 CodeMirror 对等依赖。安装命令：<0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "JSON 编辑器",
+ "cpnz3yun": "编辑 JSON 数据，带语法高亮和校验。",
+ "bvdblcwu": "通过 labels prop 覆盖校验徽标和按钮的文字，独立于应用全局的 locale。",
+ "ix0s735s": "variant=\"expressive\"：有效性胶囊、由“格式化”/“压缩”组成的相连按钮组，以及显示在 error-container 卡片中的解析错误。把 JSON 改错就能看到错误状态。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。",
+ "0dapwnh0": "JSON 数据（v-model，任意有效 JSON）",
+ "4etze3gf": "只读模式",
+ "r8l3h8gm": "最小高度",
+ "m8coxq4z": "最大高度",
+ "t8zvgkk8": "覆盖有效/无效徽标以及格式化/压缩按钮的文字（参见下方的类型），默认值来自 useLocale()",
+ "thzaev4y": "在 MForm 内或设置了 rules 时，值不能为 null；无法解析的文字始终校验失败",
+ "5kmlov21": "外观，与 MCodeEditor 相同：'standard'；'expressive'（色调磁贴、有效性胶囊、由“格式化”和“压缩”组成的相连按钮组、显示在 error-container 卡片中的解析错误）；'expressive-contained'（同样的内容放在色调外框内）。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。",
+ "ini61meg": "只要文字是有效的 JSON，就会触发并传出解析后的值，用于支持 v-model",
+ "0h6um51t": "所有字段均为可选，未设置的回退到当前 locale",
+ "sl4i0q43": "JSON 可以解析时校验徽标的文字（“有效”）",
+ "log1xfc8": "JSON 无法解析时校验徽标的文字（“无效”）",
+ "d1oan1tm": "格式化按钮的标签（“格式化”）",
+ "nggjvfh4": "压缩按钮的标签（“压缩”）"
+}

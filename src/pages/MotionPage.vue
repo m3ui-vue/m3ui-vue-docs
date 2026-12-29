@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { computed, ref } from 'vue'
 import { MButton, MCard, MIcon, MSegmentedButton, MSwitch, motionDurations, motionEasings, useReducedMotion } from '@m3ui-vue/m3ui-vue'
 import SpringDragDemo from '@/components/demos/SpringDragDemo.vue'

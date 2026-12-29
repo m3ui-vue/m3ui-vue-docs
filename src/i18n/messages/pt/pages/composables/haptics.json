@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "O feedback tátil que os componentes pedem: um toque longo que pega algo (v-long-press, MGantt, MResourceTimeline, MFlow, MFloorPlan), o toque em uma tecla (MPosKeypad), algo solto onde não é aceito. Por padrão, é um pulso curto de <0>navigator.vibrate</0>, que o iOS não tem e algumas WebViews do Android ignoram; em um app nativo, conecte o feedback tátil dele uma vez com <1>setHapticHandler</1> e todos os componentes o usam.",
+ "1tp7uiau": "Cada tipo",
+ "hhzpug4h": "Em um celular Android, cada botão vibra. Registre as chamadas para ver o que um handler recebe.",
+ "xie5kyrp": "Feedback tátil nativo (Capacitor)",
+ "nwhgt4hn": "Um handler para <0>@capacitor/haptics</0>, definido uma vez na inicialização:",
+ "oz2fnafk": "Também exportado de <0>/kit</0>, para plugins cujos componentes devam dar a mesma sensação",
+ "2dl97owf": "O handler é global (um por página), não por componente",
+ "hm5z2suk": "Os componentes só pedem feedback onde já pediam: a opção <0>haptic</0> de v-long-press e a prop <1>haptics</1> do MPosKeypad ainda o desativam",
+ "boyafpo2": "Reproduz o feedback tátil de type com o handler atual. Nunca lança erros",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff' (os nomes de HapticFeedbackType do Compose)",
+ "9vq1a40c": "Substitui a forma como o feedback tátil é reproduzido, em todos os componentes do app",
+ "suc510xx": "O seu; null volta a navigator.vibrate"
+}

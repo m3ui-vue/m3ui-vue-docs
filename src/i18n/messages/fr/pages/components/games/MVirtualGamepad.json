@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "Une manette tactile à l’écran pour les jeux web sur téléphone et tablette : un joystick analogique avec une zone morte (ou une croix directionnelle), des boutons d’action ABXY (ou A / B), des gâchettes, select / start et un stick droit facultatif. Conçue pour plusieurs doigts à la fois : chaque groupe suit son propre pointeur, un doigt peut glisser sur les boutons d’action ou la croix (les diagonales pressent deux directions), et le stick revient avec un effet de ressort quand on le lâche. Lisez-la par des événements (<0>stick</0>, <1>press</1>, <2>release</2>) ou interrogez <3>state()</3> depuis votre boucle de jeu. Retour haptique à l’appui. Chaque contrôle est aussi un vrai bouton pour le clavier et les lecteurs d’écran (Espace / Entrée le maintient, les flèches poussent un stick qui a le focus). Elle reste de gauche à droite dans les pages RTL. Ce composant ne fait pas partie de la spécification M3. À essayer de préférence sur un écran tactile.",
+ "6cclaziy": "Piloter le vaisseau",
+ "gnq3zzt0": "La page interroge state() à chaque image : le stick dirige, maintenez B pour accélérer, A tire. L’affichage montre les valeurs analogiques après la zone morte.",
+ "l6zml2m6": "Croix directionnelle rétro",
+ "0jafvget": "left=\"dpad\" et right=\"ab\", lus par les événements press : chaque appui avance le héros d’une case (faites glisser le pouce autour de la croix).",
+ "cacp35js": "Double stick",
+ "o75f3c1j": "Les deux sticks, les gâchettes et les boutons de menu, lus par des événements (essayez avec deux pouces à la fois).",
+ "dpnpe6wm": "Par une ref de template : <0>state()</0> renvoie <1>{ left, right, buttons }</1> (les sticks et un Set des boutons maintenus) pour une boucle de jeu, et <2>isPressed(button)</2>.",
+ "6mlrhic2": "Le groupe de gauche",
+ "kku5bihb": "Boutons d’action",
+ "pc09zvpg": "Un second stick analogique à côté des boutons d’action",
+ "1rh5ocib": "Gâchettes L et R",
+ "ndc4ejq0": "Select et start au milieu",
+ "xvyqcw9e": "Fraction du rayon du stick lue comme 0 (les valeurs au-delà sont ramenées à 0…1)",
+ "6lmf4e5e": "Taille des contrôles",
+ "vfat955v": "Un bref retour haptique à chaque appui (le haptic() de la bibliothèque, remplaçable par une enveloppe native)",
+ "xkremrbb": "Nom accessible (par défaut, « Manette », le texte de la locale)",
+ "iya5nmao": "Un stick a bougé : x vers la droite / y vers le bas, entre -1…1 (comme dans la Gamepad API), angle en degrés",
+ "34e26n2x": "Un bouton a été enfoncé : 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "Un bouton a été relâché",
+ "b7yp75sj": "Le contenu d’un bouton d’action à la place de sa lettre"
+}

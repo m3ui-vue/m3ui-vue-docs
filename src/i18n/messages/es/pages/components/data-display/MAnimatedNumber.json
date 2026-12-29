@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "Un número, una hora o una duración cuyos dígitos ruedan hasta su nuevo valor con un resorte, como un odómetro: cada dígito rueda por su cuenta, hacia arriba cuando el valor crece y hacia abajo cuando baja, y los dígitos que aparecen o desaparecen se abren y se cierran. Cualquier formato de <0>Intl</0> en el idioma de tu app: monedas, porcentajes, unidades, números compactos, horas y fechas. Los lectores de pantalla leen el valor, no los dígitos. Dale tamaño y color como a cualquier texto.",
+ "qhfqcr4y": "Contador",
+ "9ggn964h": "Pasa de 99 → 100 para ver cómo se abre un dígito nuevo, y de 100 → 99 para ver cómo se cierra.",
+ "jd58nxrl": "Rodar al montarse",
+ "1vxjmvg6": "Una pantalla que se dibuja cuando sus datos ya llegaron nunca cambia el valor, así que nada rodaría: from le da al número un valor inicial desde el que rodar cuando aparece. Con movimiento reducido, el valor se muestra de inmediato.",
+ "vyt3hane": "Moneda",
+ "jd3h87gc": "El total de un carrito en euros: los separadores y el símbolo siguen el locale.",
+ "xif9fs1k": "Valor en vivo",
+ "yhzzoj8g": "Un precio que se actualiza cada dos segundos: los dígitos que no cambiaron se quedan quietos.",
+ "w2qpvbuc": "Cualquier formato",
+ "1c040ti6": "Elige un formato: monedas con el símbolo y los separadores de cada país, porcentajes, números compactos y unidades. Funciona todo lo que acepta Intl.NumberFormat.",
+ "uxfhnmcx": "Reloj y temporizador",
+ "co33uqnp": "Un Date rueda como una hora (Intl.DateTimeFormat, el reloj de tu locale); type=\"duration\" muestra segundos como m:ss y agrega las horas cuando pasa de una. Las decenas de minutos y de segundos ruedan solo de 0 a 5, así que 59 → 00 es un solo paso.",
+ "639jki20": "El valor: un número, un Date para las horas, o segundos para una duración",
+ "dw0md2q7": "number (Intl.NumberFormat), datetime (Intl.DateTimeFormat; un Date o un timestamp) o duration (segundos como h:mm:ss, con horas solo cuando las hay). Por defecto, datetime para un Date y number en los demás casos",
+ "drc1hb45": "Opciones de Intl según el tipo: { style: 'currency', currency: 'EUR' }, { style: 'percent' }, { style: 'unit', unit: 'celsius' }, { notation: 'compact' } para números; { timeStyle: 'medium' } (la predeterminada), { hour: '2-digit', minute: '2-digit' }, { dateStyle: 'short' } para horas. No se usa en las duraciones. Las monedas que usan el signo $ muestran su país (AR$, MX$, US$) en cualquier idioma; define currencyDisplay para obtener la salida propia de Intl ('symbol' muestra el peso local como un $ simple)",
+ "8thui66j": "Idioma BCP-47 del formato (es-AR para pesos y separadores argentinos); por defecto, el locale de la app (lang)",
+ "e7714gej": "El resorte con el que ruedan; por defecto, SlowSpatial de Standard (llega sin prisa y sin rebote visible). motionSprings tiene los de M3",
+ "2h9hnz4y": "Rueda hasta los nuevos valores; con false (o el movimiento reducido del sistema) salta a ellos",
+ "6gouyyk4": "Rueda desde este valor cuando aparece por primera vez (p. ej. 0), para una pantalla que se dibuja cuando sus datos ya están; sin él, el primer valor se muestra tal cual. Un timestamp para las horas, segundos para las duraciones"
+}

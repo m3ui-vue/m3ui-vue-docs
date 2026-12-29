@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "A escala de espaçamento do Material 3, como utilitários do Tailwind e variáveis CSS. Ela é medida em uma escala de 8dp, em que <0>space-100</0> são 8px, com alguns degraus intermediários (2, 4, 6, 10…) que os layouts e os componentes usam. Aplique-a ao padding, aos espaços e às margens das suas próprias superfícies para que se alinhem com os componentes.",
+ "da3oal7c": "Escala de espaçamento",
+ "c8yop4vk": "18 degraus em uma grade de 8dp",
+ "kmyfjif4": "Cada degrau funciona com todos os utilitários de espaçamento: <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> e os demais. A escala numérica do próprio Tailwind (<9>p-4</9>, <10>gap-2</10>) continua como está.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Padding, espaços e margens",
+ "0hv7vi0x": "Dentro, entre, fora",
+ "anim6yt1": "O <0>padding</0> é o espaço dentro de um elemento; os <1>espaços</1> (gaps), o que há entre os elementos de um contêiner; e as <2>margens</2>, o que fica fora de um elemento. O M3 prefere padding e espaços no pai a margens em cada filho: eles distribuem tudo o que há dentro de maneira uniforme e precisam de menos tokens. As bordas inicial e final trocam de lado da direita para a esquerda, então use os utilitários lógicos (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Pesquisar",
+ "ty3k44nk": "Ir",
+ "urs0msgk": "No início, <0>px-space-200 py-space-100 gap-space-100</0> no contêiner; nenhuma margem nos filhos. Os controles deslizantes testam outros degraus: as listras são o padding; os contornos tracejados, os filhos.",
+ "4dqc5a2q": "Padding inline · {0}",
+ "tnn1fmxi": "Padding block · {0}",
+ "yfu8bvt4": "Espaço · {0}",
+ "awhsdh6i": "Definida no <0>theme.css</0> da biblioteca. Substitua qualquer um dos valores no seu próprio bloco <1>@theme</1>, depois dos imports, para mudar todos os utilitários que o usam.",
+ "n7qrzoc0": "Adaptação ao breakpoint",
+ "uro1iag3": "Do celular ao desktop",
+ "v0axhemn": "O espaçamento deve se adaptar ao contexto, como um celular em comparação com um desktop. Combine os tokens com variantes de breakpoint, ou com <0>useWindowSizeClass</0> para seguir a largura do próprio elemento."
+}

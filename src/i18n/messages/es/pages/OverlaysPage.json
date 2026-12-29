@@ -1,0 +1,9 @@
+{
+ "ik5j288l": "Paneles, hojas y capas que aparecen sobre el contenido principal.",
+ "g1wfljw0": "Una hoja que sube desde abajo y se descarta arrastrándola.",
+ "spapt9iy": "Una hoja inferior estándar que permanece sobre la pantalla, asomada hasta que se arrastra hacia arriba.",
+ "224r0fo4": "Un panel que entra deslizándose desde el borde derecho de la pantalla.",
+ "wg3954ps": "Una capa con spinner sobre el contenido, o que cubre toda la ventana.",
+ "sa42p8vf": "Una ventana flotante, arrastrable y redimensionable para interfaces multiventana de estilo escritorio.",
+ "1dykd4cq": "Una barra de título arrastrable de Electron para ventanas sin marco."
+}

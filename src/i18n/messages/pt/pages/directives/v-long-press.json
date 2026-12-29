@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Modo de seleção",
+ "41nirvgb": "O handler, com os padrões",
+ "ixokdh3l": "O handler e suas configurações",
+ "vt3ywa6p": "Desligado enquanto for true",
+ "dfvscqbn": "Chama uma função quando um elemento é mantido pressionado, com o dedo, a caneta ou o mouse. Um botão com toque longo não dispara também o clique, o menu de toque longo do próprio navegador não abre, e mover o dedo (uma rolagem) cancela tudo.",
+ "l81q0vkf": "Clique no botão e depois mantenha-o pressionado. O atributo data-long-pressing o encolhe enquanto você segura.",
+ "hc4z1xm9": "O padrão comum no celular: segurar uma foto inicia a seleção e, a partir daí, os toques selecionam. Rolar sobre a grade não o aciona.",
+ "gejtqd4l": "Só conta o botão principal (clique esquerdo, toque, caneta). O handler recebe o <0>pointerdown</0> que iniciou o toque, para saber a posição",
+ "qvicp80h": "Depois que ele dispara, o clique que encerra o toque é descartado, assim como o menu de contexto do navegador (e o balão de copiar/compartilhar do iOS)",
+ "uiiou8mg": "No toque, uma rolagem move o dedo além da tolerância, então rolar sobre uma lista de itens com toque longo não os aciona",
+ "mn52cfgl": "O que v-long-press aceita",
+ "uhbkeml4": "Chamado quando o toque já durou o suficiente, com o pointerdown que o iniciou",
+ "mc9wmqqd": "Quanto tempo segurar, em ms (padrão: 500)",
+ "z3tp316c": "Quanto (em px) o ponteiro pode se mover antes de contar como rolagem ou arraste e cancelar (padrão: 10)",
+ "wkvf366w": "Uma vibração curta quando dispara, nos dispositivos compatíveis (padrão: true)",
+ "1294cq9t": "Também com o mouse (padrão: true); false limita a toque e caneta"
+}

@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "Une ligne sous le titre",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "Plutôt qu’une longue visite que personne ne termine : ce qui vaut la peine d’être appris, combien d’éléments sont faits, et pour chacun une courte visite ou un tutoriel, à suivre dans n’importe quel ordre et à tout moment.",
+ "81ispafk": "Cliquez sur un élément pour lancer sa visite. La terminer le coche, et c’est mémorisé.",
+ "awijqkdi": "Ce qu’il y a à faire ; voir le type ci-dessous",
+ "6ldzxrn5": "Par défaut, le texte de la locale, 'Getting started' en anglais",
+ "2k90x5as": "Seulement l’en-tête et la progression (v-model:collapsed) ; sans elle, la liste gère son propre état",
+ "uts0nlkz": "Un X pour la faire disparaître pour de bon (l’événement dismiss)",
+ "3xg94ns6": "Un élément a été cliqué. Sa visite démarre aussi, si elle est enregistrée",
+ "jd9krfjz": "Le dernier élément vient d’être fait",
+ "xm6vomdc": "Le X a été cliqué : masquez la liste",
+ "smk4ww64": "Réduite ou développée (v-model:collapsed)",
+ "12hta71m": "Remplace le texte d’un élément",
+ "1ojslhuu": "Affiché sous l’en-tête une fois que tout est fait",
+ "su41s7s3": "Sa clé et, par défaut, la visite qu’il lance",
+ "hs151wy4": "Ce qu’il faut faire",
+ "m0n3rfl2": "Affiché tant que ce n’est pas fait",
+ "hntlxv1d": "La visite qu’il lance, quand ce n’est pas id",
+ "innucwc6": "Quand l’application en sait plus que la visite (la commande existe déjà). Par défaut : la visite a été terminée"
+}

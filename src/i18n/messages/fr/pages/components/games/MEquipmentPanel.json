@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "Une silhouette d’équipement : des emplacements autour d’un personnage. Faites glisser les objets équipés entre les emplacements qui les acceptent (sur un objet équipé pour les échanger). Donnez-lui le même <0>dragGroup</0> qu’à un MInventoryGrid et les objets circulent dans les deux sens : du sac vers un emplacement pour équiper (ce qui s’y trouvait retourne là d’où vient le nouveau), d’un emplacement vers le sac pour déséquiper. Pendant qu’un objet est porté, les emplacements qui l’acceptent brillent et celui qui est dessous montre s’il convient. Il suit le modèle de glissement de la bibliothèque (un appui prolongé au toucher, pour que la page défile toujours) ; au clavier, Suppr ou Retour arrière déséquipe. Ce composant ne fait pas partie de la spécification M3.",
+ "xigqei6m": "S’équiper",
+ "n8phz4sw": "Le sac et la silhouette partagent dragGroup=\"hero\". Équipez Moonblade à la place de Shortsword, et l’épée atterrit dans l’ancienne case de la lame ; les attributs suivent l’équipement.",
+ "6019kxe7": "Configuration d’une voiture",
+ "y4yeusrq": "N’importe quelle figure convient : une voiture dessinée dans le slot silhouette, des emplacements sans règle accept, une rareté donnée en couleur CSS. Donnez le focus à un emplacement et appuyez sur Suppr pour retirer une pièce.",
+ "b1qnmz8m": "{ id, label, icon? (icône d’emplacement vide), accept? (types d’objets ou un test), side?: start | end | bottom }",
+ "xfgaanfy": "Objets équipés par id d’emplacement (v-model) ; ce sont des objets d’inventaire, dont le type détermine la place",
+ "o8eibwfd": "Échange des objets avec un MInventoryGrid (ou un autre panneau) du même dragGroup",
+ "2px2x5nm": "Taille d’un emplacement en px",
+ "xvmqt5vh": "Aucune modification",
+ "6haeekg4": "Nom accessible (par défaut, « Équipement », le texte de la locale)",
+ "uxxjz97l": "L’équipement après un changement",
+ "ohxxe28d": "Un objet s’est posé sur un emplacement (previous : ce qui s’y trouvait)",
+ "otn60zpk": "Un objet a quitté le panneau (vers l’inventaire, ou par Suppr / Retour arrière)",
+ "jd36jwrb": "Déposé sur un emplacement qui ne l’accepte pas",
+ "hi8rk7dm": "Clic sur un objet équipé",
+ "an8gbxsb": "La figure au milieu",
+ "3kg1zlop": "Le contenu d’un objet équipé",
+ "43q3h2n5": "Infobulle riche d’un objet équipé"
+}

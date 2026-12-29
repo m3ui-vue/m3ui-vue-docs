@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "A vitals flowsheet: one row per vital sign over a shared time axis. Each row has its normal range as a green band, readings outside it in red, and the latest value with a High / Low tag. Blood pressure, or any pair reading, is drawn as a bar from the lower to the upper value with a range per value. Hover (or focus it and use the arrows) to move one crosshair over every row; the values beside them follow it. Plain SVG, no chart library.",
+ "yo7li6ks": "24 hours on the ward",
+ "t5xk2w1l": "A fever in the afternoon pulls heart rate, temperature, blood pressure and breathing out of range and dips the SpO₂.",
+ "s6djsu4v": "Required. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] }; a value pair like [120, 80] is a range reading",
+ "z58jl0vx": "Height of each row's plot, in px",
+ "vo5faq9w": "Start of the time axis (defaults to the first reading)",
+ "5clh0hme": "End of the time axis (defaults to the last reading)",
+ "f24f6fw7": "Replaces a row's label column",
+ "9b622nc6": "Time under the crosshair (epoch ms)"
+}

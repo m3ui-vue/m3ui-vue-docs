@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "Die Überlegungen eines Modells, auf eine Zeile eingeklappt: „Denkt nach…“ mit einem Schimmer, solange es läuft, „Hat 12s nachgedacht“, sobald es fertig ist, und ausgeklappt der Text der Überlegungen. Die Zeit wird gemessen, von dem Moment an, in dem <0>status</0> zu <1>running</1> wird, bis er sich ändert, oder kommt aus <2>duration</2>. Die Beschriftungen stammen aus der Locale. Keine M3-Komponente, sondern aus M3-Teilen gebaut.",
+ "gguq99y7": "Nachdenken, dann fertig",
+ "o6cstxqh": "Starte es und öffne den Header, um zuzusehen, wie die Überlegungen hereinstreamen; am Ende sagt die Beschriftung, wie lange es gedauert hat.",
+ "cith1o12": "Denkt noch nach (die Beschriftung schimmert) oder ist fertig",
+ "61qo33q9": "Der Text der Überlegungen, oder verwende den Standard-Slot. Ohne beides lässt sich der Header nicht öffnen",
+ "t5kcescb": "Wie lange es gedauert hat, in ms. Ohne Angabe: gemessen, solange status auf running steht",
+ "yeh2u7ha": "Ersetzt „Denkt nach…“ / „Hat {duration} nachgedacht“",
+ "c7naq0o8": "Material Symbol vor der Beschriftung; leer für keines",
+ "1lbcl0cv": "Offen oder eingeklappt",
+ "dtkv5kbd": "Geöffnet oder eingeklappt",
+ "dq8lf0yf": "Die Überlegungen, anstelle des Textes aus content",
+ "zbekwvk6": "Ersetzt das vorangestellte Icon"
+}

@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Prompt suggestions as M3 suggestion chips: one line that scrolls sideways (under a composer) or wrapped onto as many lines as needed (on an empty chat). Choosing one emits its prompt, which can differ from the short label.",
+ "ua498jin": "Scrolling and wrapped",
+ "haf19cvv": "Swipe or scroll the first row sideways; the second wraps. The chosen prompt shows below.",
+ "zmgyg5on": "Strings, or { label, value?, icon? } where value is the prompt sent (default: the label)",
+ "ogt5ouu5": "One line that scrolls sideways, or wrapped lines",
+ "5qpzzexf": "Elevated chips instead of outlined, for busy backgrounds",
+ "wf5uzzlq": "Disables every chip",
+ "3sb855pb": "The group's accessible name (default: the locale's 'Suggestions')",
+ "206vglhi": "A suggestion was chosen",
+ "xuwhmn3g": "Replaces a chip's content"
+}

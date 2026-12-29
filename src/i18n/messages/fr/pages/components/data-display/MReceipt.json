@@ -1,0 +1,19 @@
+{
+ "431f48tl": "Un reçu de vente à l’apparence d’un ticket d’imprimante thermique, de 58 ou 80 mm de large : lignes avec quantités, sous-total, remises et taxes, total, paiements et monnaie rendue. Tous les calculs se font en centimes : <0>3 × 0.10</0> donne donc <1>0.30</1>, et non <2>0.30000000000000004</2>. La méthode exposée <3>print()</3> n’imprime que le reçu, à la taille du papier, et <4>totals</4> fournit les montants calculés.",
+ "q89fbukk": "Reçu de café",
+ "82msa1m2": "Une remise en pourcentage, un pourboire, une TVA déjà comprise dans les prix et un paiement en espèces avec monnaie. Print ouvre la boîte de dialogue d’impression du navigateur avec le ticket seul.",
+ "gl1qurp6": "58 mm, bords droits, paiement par carte",
+ "quqv9ana": "paper=\"58mm\" correspond au rouleau étroit des petits terminaux de carte. Un paiement égal au total n’affiche pas de monnaie.",
+ "1is2cea0": "Obligatoire. { name, price, quantity?, note? } ; price est le prix unitaire",
+ "izq3w7dr": "{ label, amount? | percent?, included? } après le sous-total, dans l’ordre : négatif pour les remises ; un pourcentage s’applique au total en cours ; included signale une taxe déjà comprise dans les prix (affiche la part de taxe, n’ajoute rien)",
+ "8savfhy5": "{ method, amount } ; payer plus que le total affiche la monnaie rendue",
+ "qw360jd5": "Code ISO 4217 ; sans lui, de simples nombres à 2 décimales",
+ "g962y8c9": "Numéro de reçu sous l’en-tête",
+ "w4mhbuy2": "Date de la vente",
+ "1euuyipx": "Largeur du papier, aussi utilisée par print()",
+ "5rnx07cd": "Bords déchirés en haut et en bas",
+ "a0wpv4og": "Texte en bas lorsque le slot footer n’est pas utilisé",
+ "fk3jplh3": "Le logo, le nom, l’adresse et le numéro fiscal du magasin",
+ "qnso7tto": "Un mot de remerciement, un QR code, les conditions de retour",
+ "ejvl4uut": "Remplace une ligne"
+}

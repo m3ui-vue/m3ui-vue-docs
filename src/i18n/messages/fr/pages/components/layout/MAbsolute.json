@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Positionnement absolu déclaratif, sans classes Tailwind. Prend en charge les décalages manuels, les raccourcis de placement et le réglage par axe. Associez-le à <0>MRelative</0> comme parent de positionnement.",
+ "57cp7sf0": "Décalages manuels",
+ "bcjg9j4p": "Utilisez les props top, right, bottom et left pour un positionnement précis.",
+ "3hy17z7w": "Superposition avec inset",
+ "5zodrsar": "Utilisez inset pour remplir tout le parent.",
+ "xpmxeqql": "Raccourcis de placement",
+ "asyrfqfg": "Utilisez placement pour positionner dans les coins, sur les bords ou au centre sans décalages manuels.",
+ "ryb9xxcq": "Décalages X / Y séparés",
+ "uzgbo4tm": "Utilisez offsetX et offsetY pour définir une distance différente sur chaque axe. Elles remplacent la prop générale offset.",
+ "bt2xnmw2": "Placement prédéfini dans un coin ou sur un bord",
+ "8mtcymgj": "Distance aux bords avec placement (s’applique aux deux axes)",
+ "0jwi15vk": "Décalage horizontal — remplace offset sur l’axe X",
+ "v8f3u6r4": "Décalage vertical — remplace offset sur l’axe Y",
+ "drr2pv8l": "Décalage en haut (nombre = px). 8px par défaut quand ni placement ni aucun de top/right/bottom/left n’est défini",
+ "mctq5pqu": "Décalage à droite",
+ "xru168f6": "Décalage en bas",
+ "nensv0s6": "Décalage à gauche. 8px par défaut quand ni placement ni aucun de top/right/bottom/left n’est défini",
+ "ydcyhucv": "Met tous les côtés à 0"
+}

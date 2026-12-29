@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "让你自己的页眉或工具栏响应在其下方滚动的内容，与 M3 的顶部应用栏一样：内容离开顶部后，它变为滚动时的容器颜色（surface-container），内容回到顶部时恢复。它还会带上 <0>data-scrolled</0> attribute，方便你更改其他样式。如果需要完整的应用栏，MTopAppBar 的 <1>scrollBehavior</1> 已经具备这一行为。",
+ "lzin2crb": "列表上方的页眉",
+ "40eritzh": "滚动列表：页眉变为滚动时的颜色，并借助 transition-colors 渐变。",
+ "xzfl3tvp": "自定义滚动后的外观",
+ "fc5y4826": "设置 color: false 后，它只添加 data-scrolled，样式由 Tailwind 的 data-scrolled: 变体决定：这里在滚动 40px 后显示阴影和分隔线。",
+ "bp90gyyl": "滚动时颜色以内联方式写入，因此优先于元素自身的 <0>bg-*</0> class，回到顶部时再恢复",
+ "unpxcz39": "M3 在滚动时只改变颜色（没有阴影）；如果你的设计需要阴影，可以通过 <0>data-scrolled:</0> 添加",
+ "t4rd8wtl": "如果模板引用或选择器对应的元素在挂载时尚不存在，会在下一次渲染时获取",
+ "bra5uxxh": "v-scroll-elevation 接受的值",
+ "6lrzwf34": "跟随 window",
+ "gaz8vj88": "关闭（等同于 { disabled: true }）",
+ "q6rpa7fh": "跟随该选择器找到的元素（等同于 { target }）",
+ "hzg625g1": "滚动的对象：元素（可以是模板引用）、CSS 选择器或 window（默认）",
+ "mh9zlk5i": "滚动多远（px）后才视为已滚动（默认为 0：任意滚动）",
+ "7yjjs7cu": "滚动时的背景（默认为 var(--color-surface-container)，即 M3 应用栏滚动后的颜色）；false 不改变颜色，由你自行为 [data-scrolled] 设置样式",
+ "hehokssz": "滚动状态变化时调用",
+ "s78ldnyr": "为 true 时停止跟随滚动"
+}

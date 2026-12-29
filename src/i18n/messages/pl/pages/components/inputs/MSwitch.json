@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "Z opisem",
+ "yqn07u3f": "Tekst pomocniczy pod etykietą; czytniki ekranu odczytują go jako opis",
+ "xki7p51u": "Przełącznik z opcjonalną etykietą, 4 kolorami semantycznymi i oboma wariantami ikon z M3. Kliknij go lub przeciągnij uchwyt: po puszczeniu trafia na bliższą stronę albo na tę, w którą został pchnięty. Na klawiaturze przełącza go Spacja lub Enter.",
+ "2gya75pj": "Przełączniki z etykietami.",
+ "4d6js38a": "Kolory przełącznika",
+ "zn4ti6ac": "Te same 4 nazwane kolory co w MCheckbox/MRadio, zastosowane do ścieżki, uchwytu i ikony stanu włączonego.",
+ "78kpukzd": "Bez ikony",
+ "wc602rsj": "M3 oficjalnie ma dwa warianty przełącznika – z ikoną znacznika wewnątrz uchwytu (tutaj domyślny, dla zgodności wstecznej) i bez niej (faktyczne ustawienie domyślne Compose – przekaż icon=false, aby je odwzorować).",
+ "khkmu5yd": "Ikony uchwytu",
+ "o0is3q4m": "thumbContent z Compose: checkedIcon i uncheckedIcon umieszczają w uchwycie dowolną ikonę Material Symbols (16dp, SwitchDefaults.IconSize). Z ikoną stanu wyłączonego uchwyt zachowuje 24dp także po wyłączeniu. Do wszystkiego innego służy slot #thumb, który otrzymuje { checked } i zachowuje kolory ikon (on-primary-container po włączeniu, surface-container-highest po wyłączeniu).",
+ "8x9phnuh": "description dodaje tekst pomocniczy pod etykietą, odczytywany przez czytniki ekranu jako opis przełącznika.",
+ "vaff30w4": "Stan przełącznika (v-model)",
+ "y5bru1xx": "Wyłącza przełącznik",
+ "0rg51ecq": "Tekst etykiety",
+ "vnsuq69p": "Kolor ścieżki i uchwytu po włączeniu",
+ "mp3otnt9": "M3 oficjalnie ma dwa warianty przełącznika – z ikoną znacznika wewnątrz uchwytu i bez niej (faktyczne ustawienie domyślne Compose). Ustaw false, aby uzyskać zwykły wariant bez ikony.",
+ "cvkd0c3l": "Ikona Material Symbols w uchwycie po włączeniu (thumbContent z Compose), zamiast znacznika. Widoczna nawet wtedy, gdy icon ma wartość false",
+ "b09inp0p": "Ikona Material Symbols w uchwycie po wyłączeniu (np. close). Uchwyt zachowuje wtedy 24dp, zamiast zmniejszać się do 16dp, tak jak w Compose, gdy uchwyt ma treść",
+ "yhfmidw6": "Wewnątrz MForm lub z rules musi być włączony",
+ "pc62vc9f": "Treść rysowana wewnątrz uchwytu, zamiast ikon (thumbContent z Compose; zakres { checked }). Przystosowana do ikony 16px (SwitchDefaults.IconSize); uchwyt ma z nią 24dp w obu stanach"
+}

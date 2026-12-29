@@ -1,0 +1,13 @@
+{
+ "jjjsomhq": "Usa inline-flex em vez de flex",
+ "16eh34jx": "Um wrapper leve do flexbox do CSS, controlado por props: direção, alinhamento, justificação, espaço e quebra.",
+ "7sehp5mj": "Layout em linha",
+ "srwzpoq2": "Flex horizontal com espaço e centralização.",
+ "ouzm8ewv": "Justificar o conteúdo",
+ "tki9hstd": "Distribua os itens ao longo do eixo principal.",
+ "us615olb": "Direção do flex",
+ "xsrzlkel": "Alinhamento no eixo transversal (align-items)",
+ "gk24jwf4": "Alinhamento no eixo principal (justify-content)",
+ "0tw6dugm": "Espaço entre os itens",
+ "o4c7ww6q": "Permite que os itens quebrem de linha"
+}

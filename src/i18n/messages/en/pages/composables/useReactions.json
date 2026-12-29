@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "An emoji or an icon that pops up and floats away swaying, the way reactions rise over a live stream or a video call. Tap again and again for a stream of them. Each one is animated by the browser's compositor, in a layer over the page that ignores clicks and screen readers; with reduced motion they only fade in and out where they start.",
+ "i2r4d5x1": "Emoji Reactions",
+ "8pszj1gm": "Pass the click event and it floats up from the pointer.",
+ "57xzav3l": "A Like Button",
+ "a8bebxpl": "An icon floats from the button's center on every tap, filled and in its color.",
+ "npt7ubin": "A Handful, and Bigger",
+ "5jdpn39m": "count sends several at once, a little apart; size, distance, duration and sway shape how they float. An icon takes the primary color of the scheme it starts in.",
+ "7pepm5uf": "Returns react(). fireReaction(origin, content, options?) is the same as a plain function, outside components",
+ "s97e2qte": "Floats the content up from the pointer of a click (from the element for a keyboard click), from an element's center, or from a point in viewport pixels; undefined starts it at the lower middle of the screen",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "Any text: an emoji, '+1', a short word",
+ "262w842b": "A Material Symbol, filled unless filled: false, in color or the theme's primary where it starts (an MScheme's inside one)",
+ "2def9vob": "How many float up together, a little apart (1)",
+ "mx2g88px": "Size in px (32)",
+ "xjntpjel": "How far it rises, in px (260)",
+ "je3k4hdl": "How long it floats, in ms (2200)",
+ "xy18wc3e": "How far it sways to each side, in px (20)"
+}

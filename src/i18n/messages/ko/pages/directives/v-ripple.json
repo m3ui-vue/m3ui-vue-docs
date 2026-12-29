@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "라이브러리의 버튼, chip, 카드, 목록 및 메뉴 항목, 세그먼트 버튼, 선택 컨트롤이 사용하는 것과 같은 Material 3 누르기 ripple을 타일, 커스텀 버튼, 행 등 직접 만든 모든 요소에 적용합니다. 포인터로 누른 지점에서 퍼지며, 색상을 지정하지 않으면 요소의 텍스트 색상을 사용합니다. 요소 안의 컨트롤(카드 안의 버튼)을 누를 때는 요소에 ripple이 생기지 않습니다. 모든 곳에서 ripple을 끄려면 <1>createM3UI()</1>에 <0>ripple: false</0>를 전달하거나 <3><html></3>에 <2>data-m3-ripple=\"off\"</2>를 설정하세요.",
+ "hh9hcrxu": "아무 요소에나 v-ripple을 추가하세요. 요소의 둥근 모서리에 맞춰 잘리므로 overflow-hidden이 필요 없습니다.",
+ "gan0vhzb": "CSS 색상을 전달하거나, 팔레트와 다크 모드를 따르도록 테마 token을 전달하세요.",
+ "h7c3h4vj": "끄기",
+ "mxc1x5ri": "요소 자체의 상태에 false 또는 { disabled }를 바인딩하세요.",
+ "e31gscb4": "버튼: rippleColor",
+ "tbtk517d": "라이브러리의 버튼은 같은 ripple을 사용하며, rippleColor prop으로 색상을 받습니다.",
+ "mawffni6": "각 ripple은 요소 안의 별도 레이어에 <0>border-radius: inherit</0>으로 그려지므로, 모서리가 애니메이션되는 동안에도 요소의 모서리를 따릅니다",
+ "xn97z7ua": "<0>position: static</0>인 요소는 처음 누를 때 <1>relative</1>로 바뀝니다. absolute, fixed, sticky 요소는 원래 위치 지정을 유지합니다",
+ "ur5p0z0u": "기본 버튼(왼쪽 클릭, 터치, 펜)만 ripple을 시작하며 오른쪽 클릭은 시작하지 않습니다",
+ "7iseyv27": "HTML 요소에 사용하세요. 컴포넌트에 사용하면 컴포넌트의 루트 요소에 적용되며, 루트가 둘 이상인 컴포넌트에서는 Vue가 무시합니다",
+ "k5w6t5ov": "ripple의 모습(450ms, 불투명도 15%)은 라이브러리 테마 스타일시트의 <0>.m3-ripple</0> 클래스에서 정합니다",
+ "f0r0brkc": "v-ripple이 받는 값",
+ "9j398zbh": "ripple 켜짐, 요소의 텍스트 색상",
+ "2vqeisqb": "ripple 없음({ disabled: true }와 같음)",
+ "808pki9q": "ripple 켜짐, 해당 CSS 색상({ color }와 같음)",
+ "1lyvyeg0": "두 설정을 한 번에 지정",
+ "h2bxtz54": "true인 동안 ripple 없음. 요소의 비활성화 상태에 바인딩",
+ "vy02nzs4": "모든 CSS 색상 또는 token(var(--color-primary)). 기본값은 currentColor",
+ "ae70i2sg": "ripple을 호스트 대신 이 요소에 그 모양대로 잘라 그림(예: 체크박스를 둘러싼 둥근 레이어). 호스트를 인수로 받으므로 v-for의 항목마다 그 일부를 가리킬 수 있음: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "선택 컨트롤처럼 포인터가 아닌 가운데에서 퍼짐"
+}

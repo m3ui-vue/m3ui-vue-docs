@@ -37,8 +37,10 @@ import {
   setSiteFont,
   setSiteMonoFont,
 } from '@/composables/useSiteFont'
-import { activeLocaleId, localeOptions, setSiteLocale } from '@/composables/useSiteLocale'
+import { activeLocaleId, localeOptions, setSiteLocale, translatesSite } from '@/composables/useSiteLocale'
 import { siteMotionScheme, setSiteMotionScheme } from '@/composables/useSiteMotion'
+
+import { tr } from '@/i18n'
 
 const props = defineProps<{ layout: 'compact' | 'rail' | 'docked'; panelOpen: boolean }>()
 defineEmits<{ menuClick: [] }>()
@@ -53,7 +55,7 @@ const { theme, cycle } = useTheme()
 const { seed, setSeed, palette, contrast, setContrast } = useColorPalette()
 const contrastModel = computed(() => (contrast.value === 'system' ? 'standard' : contrast.value))
 const themeIcon = computed(() => (theme.value === 'dark' ? 'dark_mode' : theme.value === 'light' ? 'light_mode' : 'brightness_auto'))
-const themeLabel = computed(() => (theme.value === 'dark' ? 'Dark' : theme.value === 'light' ? 'Light' : 'System'))
+const themeLabel = computed(() => (theme.value === 'dark' ? tr('Dark') : theme.value === 'light' ? tr('Light') : tr('System')))
 
 // "Your own color": the whole site's scheme generated from a seed (dynamic color)
 const seedPickerOpen = ref(false)
@@ -130,10 +132,10 @@ const githubPath =
 
     <!-- Settings: a floating toolbar where it fits -->
     <MToolbar v-if="wide" variant="floating" class="shrink-0">
-      <MTooltip :text="`Theme: ${themeLabel}`">
+      <MTooltip :text="tr('Theme: {theme}', { theme: themeLabel })">
         <MIconButton :icon="themeIcon" label="Toggle theme" @click="cycle" />
       </MTooltip>
-      <MTooltip :text="siteDirection === 'rtl' ? 'Direction: right to left' : 'Direction: left to right'">
+      <MTooltip :text="siteDirection === 'rtl' ? tr('Direction: right to left') : tr('Direction: left to right')">
         <MIconButton
           :icon="siteDirection === 'rtl' ? 'format_textdirection_r_to_l' : 'format_textdirection_l_to_r'"
           label="Toggle right-to-left layout"
@@ -156,7 +158,7 @@ const githubPath =
           <MMenuItem
             icon="colorize"
             :selected="palette === 'seed'"
-            :supporting-text="seed ? seed.seed : 'Generate a scheme from any color'"
+            :supporting-text="seed ? seed.seed : tr('Generate a scheme from any color')"
             @click="openSeedPicker"
           >Your own color…</MMenuItem>
         </MMenuGroup>
@@ -203,11 +205,8 @@ const githubPath =
         <template #trigger="{ open }">
           <MIconButton icon="translate" label="Language" morph :class="open && 'bg-on-surface/8'" />
         </template>
-        <MMenuGroup title="Components' language" :model-value="activeLocaleId" @update:model-value="(v: unknown) => setSiteLocale(v as string)">
-          <MMenuItem v-for="l in localeOptions" :key="l.id" :value="l.id">{{ l.label }}</MMenuItem>
-        </MMenuGroup>
-        <MMenuGroup>
-          <p class="max-w-56 px-3 py-2 text-body-small text-on-surface-variant">This site's own text stays in English for now</p>
+        <MMenuGroup title="Language" :model-value="activeLocaleId" @update:model-value="(v: unknown) => setSiteLocale(v as string)">
+          <MMenuItem v-for="l in localeOptions" :key="l.id" :value="l.id" :supporting-text="translatesSite(l.id) ? undefined : tr('Components only')">{{ l.label }}</MMenuItem>
         </MMenuGroup>
       </MMenu>
       <MDivider vertical class="mx-1 h-6 self-center" />

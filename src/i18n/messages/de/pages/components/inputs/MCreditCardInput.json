@@ -1,0 +1,23 @@
+{
+ "7z8mzflr": "Felder für Kartenzahlungen: Nummer, Ablaufdatum, Sicherheitscode und optional der Name auf der Karte, mit einer Live-Vorschau der Karte, die sich umdreht, während der Sicherheitscode eingegeben wird. Die Nummer wird so gruppiert, wie ihr Netzwerk sie druckt (4-6-5 bei American Express), das Netzwerk wird an den ersten Ziffern erkannt, und jedes Feld wird geprüft: Länge, Luhn-Prüfsumme, ein künftiges Ablaufdatum und die Länge des Codes für dieses Netzwerk.",
+ "5bpzfxxg": "Die Komponente erfasst und prüft nur, was eingegeben wird: Sie erzeugt keine Tokens und sendet nichts. Übergib den Wert dem SDK deines Zahlungsanbieters. Die Prüfungen werden auch einzeln exportiert: <0>detectCardBrand</0>, <1>luhnCheck</1>, <2>formatCardNumber</2>, <3>isValidCardNumber</3>, <4>isValidExpiry</4>.",
+ "mevfm4fy": "Karte mit Vorschau",
+ "zoyge7du": "Probier 4242 4242 4242 4242 (Visa), 3782 822463 10005 (American Express, vierstelliger Code) oder 5555 5555 5555 4444 (Mastercard). Der Fokus wandert von selbst weiter; beim Sicherheitscode dreht sich die Karte um.",
+ "df0my1gg": "Bezahlformular",
+ "3gx127kp": "validate() (über eine Template-Ref) zeigt den Fehler jedes Felds und gibt zurück, ob alle gültig sind. errors zeigt Meldungen von deinem Server; eine Nummer, die auf 0002 endet, wird hier „abgelehnt“.",
+ "6xtnk59c": "Dein eigenes Markenzeichen",
+ "5584ejal": "Der Slot brand ersetzt den Namen des Netzwerks in der Vorschau, z. B. durch deine eigenen Logos.",
+ "5cqhj7pe": "Über eine Template-Ref: <0>validate()</0> (zeigt alle Fehler, gibt einen Boolean zurück), <1>valid</1>, <2>brand</2> und <3>focus(field?)</3>.",
+ "d84yzedn": "Wert der Karte (v-model): { number (nur Ziffern), expiry (MM/YY), cvc, name? }",
+ "ffpwu64j": "Zeigt die Kartenvorschau über den Feldern",
+ "cleyei7x": "Ergänzt das Feld „Name auf der Karte“",
+ "1p9wrm9w": "Visueller Stil der Felder",
+ "8p7o4q50": "Setzt den Fokus ins nächste Feld, sobald eines vollständig und gültig ist",
+ "izqjk5ou": "Fehlermeldungen, die unabhängig von den integrierten Prüfungen erscheinen, z. B. eine Ablehnung vom Server",
+ "2ury6bk3": "Deaktiviert alle Felder",
+ "x5gvgdwo": "In einem MForm oder mit rules schlägt eine leere Karte fehl (eine optionale leere Karte ist gültig; eine halb eingegebene nie)",
+ "p5qxtc3w": "Ersetzt den Namen des Netzwerks in der Vorschau (z. B. durch dein eigenes Logo)",
+ "yuguzh39": "Wird bei jeder Änderung ausgelöst",
+ "zs0xrxk4": "Wird ausgelöst, wenn alle Felder gültig werden",
+ "7mxyifhj": "Wird ausgelöst, wenn sich das erkannte Netzwerk ändert"
+}

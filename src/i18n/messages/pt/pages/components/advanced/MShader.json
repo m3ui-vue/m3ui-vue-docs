@@ -1,0 +1,23 @@
+{
+ "ncbkzlty": "Um contêiner de canvas para shaders escritos à mão. Dê a ele um fragment shader GLSL (no estilo do Shadertoy; roda em WebGL2 e funciona em todo lugar) e, opcionalmente, um fragment shader WGSL que roda em WebGPU quando o navegador o suporta. <0>renderer=\"auto\"</0> escolhe WebGPU sempre que há um código <1>wgsl</1> e suporte no navegador; caso contrário, usa WebGL2, então o mesmo componente serve tanto em navegadores antigos quanto em novos.",
+ "naxmc89m": "Básico: plasma animado (GLSL / WebGL2)",
+ "fgwp6d3w": "O clássico shader inicial do Shadertoy: iTime, iResolution e uma função mainImage() são tudo de que o MShader precisa.",
+ "l7ft59pd": "Avançado: cena com raymarching, WGSL + WebGL2, uniforms próprios, controle da câmera",
+ "nfkusiq7": "Uma cena 3D completa com raymarching (três metaballs em órbita sobre um piso quadriculado reflexivo, sombras suaves, brilhos especulares e iluminação de borda fresnel), escrita duas vezes, uma em GLSL e outra em WGSL, compartilhando dois uniforms próprios reativos. renderer='auto' usa o caminho WGSL/WebGPU quando é suportado e, caso contrário, o GLSL/WebGL2, sem que o consumidor precise mudar nada.",
+ "adz38sy5": "Prop paused",
+ "oodzu755": "paused congela o loop de renderização e o relógio do shader desde a montagem, como alternativa declarativa aos métodos expostos pause()/play() usados acima.",
+ "z7hhe35d": "Caso real: fundo animado de um hero",
+ "8qoy6q0g": "O padrão para usar o MShader dentro de um layout de verdade: um wrapper com posição absoluta atrás do conteúdo (não uma classe que substitua as do próprio MShader), um scrim para o contraste do texto e componentes M3 comuns por cima, incluindo alguns controles ligados direto aos uniforms do shader.",
+ "tg2rqj5s": "<0>Exposto (pela ref de template):</0><1>pause()</1>, <2>play()</2>, <3>restart()</3> para o controle imperativo da reprodução, mais <4>canvas</4> / <5>renderer</5> / <6>status</6> / <7>context()</7>: o próprio elemento canvas, o backend ativo, o status atual e o <8>WebGL2RenderingContext</8>/<9>GPUDevice</9> direto, para usos avançados.",
+ "s0c5d755": "Fragment shader GLSL (no estilo do Shadertoy: defina `mainImage(out vec4 fragColor, in vec2 fragCoord)`). Roda em WebGL2, a base sempre disponível. Obrigatório: não há padrão. Não escreva `#version`, a precisão nem os uniforms: o MShader os adiciona, com `iTime`, `iResolution`, `iMouse`, `iFrame` e um para cada chave de `uniforms`.",
+ "04xuuenh": "Fragment shader WGSL opcional (defina `fs_main`). Roda em WebGPU quando está disponível e selecionado.",
+ "e6xlwoe3": "'auto' usa WebGPU quando `wgsl` está definido e é suportado, senão WebGL2",
+ "w4oznvfo": "Uniforms próprios, declarados para você em GLSL (`float` para um número, `vec2`–`vec4` para um array). As chaves ficam fixas quando o shader é compilado; os valores são atualizados a cada quadro, então podem conduzir o shader com seu próprio relógio em vez de `iTime`.",
+ "ntdhtxl3": "Congela o loop de renderização e o relógio do shader",
+ "3qawbn1l": "Pixels do dispositivo por pixel CSS na renderização. Reduza para renderizar menos pixels (um ajuste de qualidade); o canvas muda de tamanho assim que o valor muda.",
+ "gdvxwq19": "Emitido quando o backend termina de inicializar, com o backend que ficou a cargo do canvas",
+ "paks52v6": "Emitido em um erro de compilação/linkagem do shader ou em um erro de WebGPU em tempo de execução",
+ "a8zbn7tt": "Exibido enquanto o backend inicializa (padrão: MSpinner)",
+ "c5qar1o5": "Exibido quando nem WebGL2 nem WebGPU estão disponíveis",
+ "baumnaic": "Exibido em um erro de compilação/linkagem/execução do shader, com a mensagem"
+}

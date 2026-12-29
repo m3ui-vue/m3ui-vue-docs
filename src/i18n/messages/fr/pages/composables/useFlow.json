@@ -1,0 +1,22 @@
+{
+ "i4adg3sl": "Historique",
+ "n96t0rq2": "L’état et les contrôles du MFlow englobant, depuis n’importe quel composant rendu à l’intérieur : un panneau dans son slot par défaut, un de vos nœuds dans un slot <0>#node-<type></0>. En dehors du canvas, la ref de template de MFlow expose la même chose, à une différence près, due à Vue : à travers une ref de template, les refs arrivent déballées (<1>flow.value.viewport.zoom</1>, <2>flow.value.canUndo</2>), alors que <3>useFlow()</3> les renvoie comme refs (<4>flow.viewport.value.zoom</4>). <5>useFlowNode()</5> donne au composant d’un nœud ses propres <6>node</6>, <7>selected</7> et <8>dragging</8>. Depuis <9>/flow</9>.",
+ "60aotie3": "Votre propre barre d’état",
+ "d1uujo95": "Un composant dans le slot par défaut de MFlow lit le zoom et la sélection, puis sélectionne, centre et supprime avec useFlow.",
+ "yannapor": "L’état actuel",
+ "vf8veboa": "La vue ({ x, y, zoom }) et la taille du canvas en px",
+ "dapnfjuz": "Modifiable : le verrouillage",
+ "r5zd52ig": "Un nœud, sa taille mesurée, son coin en coordonnées du flux (parents ajoutés)",
+ "33vop632": "Les nœuds qui chevauchent un nœud ou un rectangle du flux (pour déposer un nœud sur un autre)",
+ "poml7otc": "Le tracé SVG (d, en coordonnées du flux) que suit une arête en ce moment, avec son propre itinéraire et edgeSpacing : pour la dessiner ailleurs, p. ex. dans une image exportée",
+ "ofqal2jm": "L’arête qui passe près d’un point du flux (radius : 8 par défaut) : { edge, position, direction, routes? }, l’endroit de l’arête où tombe le point (sur la grille le long de celle-ci avec snapToGrid), le sens qu’elle y suit et, pour une arête avec son propre itinéraire, les routes qui conservent la forme de chaque moitié si on la coupe à cet endroit. Pour déposer quelque chose sur une arête, p. ex. une jonction",
+ "dgmfhlp5": "Convertit entre coordonnées de la page et coordonnées du flux (p. ex. pour déposer un élément glissé depuis une palette)",
+ "vr7cct57": "Déplace la vue, avec une animation par défaut",
+ "8mopinir": "Ajuste la vue (padding, nodes, maxZoom…) et zoome",
+ "g3la6gdh": "Modifie, par étapes annulables",
+ "n4rtunzw": "Plusieurs modifications en une seule étape annulable : chaque liste fournie remplace l’actuelle (ajouter ensemble un nœud et son arête, pivoter des pièces et effacer les itinéraires de leurs arêtes…)",
+ "qahq33do": "Lance la disposition maintenant, avec animation et annulation possible",
+ "r0ycv2x7": "Le presse-papiers (partagé par tous les MFlow de la page). Avec snapToGrid, coller en un point garde les copies sur la grille",
+ "jdc8ya7k": "Copies de la sélection (avec les arêtes qui la relient) légèrement décalées et sélectionnées ; le presse-papiers reste tel quel. Ctrl+D",
+ "gazeraam": "Fait glisser un nœud avec un pointeur déjà appuyé : ajoutez un nœud depuis une palette extérieure au canvas, puis transmettez-lui l’événement, et il suit le pointeur (guides, insertion dans une arête) jusqu’au relâchement"
+}

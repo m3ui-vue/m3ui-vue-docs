@@ -1,0 +1,16 @@
+{
+ "um29n58l": "Fügt seinem Inhalt ein Label hinzu, nach dem Vorbild des experimentellen <0>Label</0> aus Compose. Das Label wird wie ein einfacher Tooltip platziert (darüber oder, wenn dort kein Platz ist, darunter) und ist zu sehen, solange der Inhalt gedrückt oder gezogen wird oder der Mauszeiger darauf steht, mit <1>persistent</1> immer.",
+ "rqojdcog": "Anders als MTooltip hat es keine Verzögerung, erscheint nicht beim Tastaturfokus, ist nicht interaktiv (Klicks gehen hindurch) und wird nicht animiert. Die Compose-Beispiele verwenden es am Griff eines Schiebereglers, um beim Ziehen den Wert anzuzeigen.",
+ "4ouvqb9q": "Beim Drücken, Ziehen oder Hover",
+ "0lpflwra": "Halte den Button gedrückt (oder fahr mit der Maus darüber): Das Label erscheint sofort und bleibt, bis du loslässt.",
+ "d2g6581x": "Einem gezogenen Griff folgen",
+ "xhclivdm": "Beginnt das Ziehen auf dem Inhalt, bleibt das Label sichtbar, auch wenn der Zeiger ihn verlässt; solange gedrückt wird, folgt das Label dem Inhalt.",
+ "d8h324mk": "Dauerhaft, mit eigenem Inhalt",
+ "mwja8thw": "persistent lässt das Label stehen; #label zeichnet an seiner Stelle, was du willst.",
+ "k7wiwrpw": "Der Text des Labels in einem einfachen Tooltip (invertierte Oberfläche, bodySmall), wie ihn die Compose-Beispiele zeichnen",
+ "z2jgza4q": "isPersistent aus Compose: Das Label ist immer zu sehen, am Inhalt verankert. Ohne die Prop erscheint es nur, solange der Inhalt gedrückt (oder nach dem Drücken gezogen) wird oder eine Maus darüberfährt",
+ "u3x30y6n": "Platziert das Label erneut an seinem Inhalt, falls dieser sich ohne Scrollen oder Größenänderung bewegt hat (solange er gedrückt wird, folgt es ihm von selbst in jedem Frame)",
+ "mlelhn5h": "Ob das Label zu sehen ist",
+ "m6m16rdq": "Der Inhalt, an dem das Label verankert ist",
+ "dfk4p11x": "Das Label selbst, unverändert gezeichnet (label aus Compose); ohne diesen Slot steht text in einem einfachen Tooltip"
+}

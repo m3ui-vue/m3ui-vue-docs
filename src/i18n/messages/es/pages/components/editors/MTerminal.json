@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "Un emulador de terminal construido sobre xterm.js, con una salida estática precargada o con entrada de teclado totalmente interactiva.",
+ "qzxd5i30": "MTerminal necesita <0>@xterm/xterm</0> y <1>@xterm/addon-fit</1> como peer dependencies. Instálalas con: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Emulador de terminal con líneas de salida precargadas.",
+ "kcbwcfjl": "Terminal interactiva",
+ "cfcckmpo": "Terminal que acepta entrada real del teclado: haz clic adentro y prueba a escribir un comando. Usa una ref de template para llamar a los métodos de instancia de más abajo (write/writeln/clear) desde el handler del evento line.",
+ "h5yf22zg": "variant=\"expressive\": un mosaico tonal con una insignia de icono y la terminal pintada sobre la misma superficie tonal (sigue la paleta y el modo oscuro). variant=\"expressive-contained\" la pone en un mosaico de superficie dentro de un marco tonal. No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "vl0qq7ex": "Métodos de instancia (mediante una ref de template)",
+ "9wqv1soa": "MTerminal expone unos pocos métodos imperativos para manejar la salida desde afuera; arriba se usan para responder a los comandos escritos.",
+ "2uixybwb": "Líneas iniciales que se muestran",
+ "c5k5itc7": "Deshabilita la entrada",
+ "2hzc8oot": "Texto de la barra de título",
+ "zy1acfpa": "Altura mínima",
+ "3bsh8pyp": "El aspecto: 'standard' es la terminal con borde; 'expressive', un mosaico tonal con esquinas muy grandes, una insignia de icono y la terminal dibujada sobre la misma superficie tonal; 'expressive-contained' la dibuja en un mosaico de superficie dentro de un marco tonal. No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "pytriwgd": "Se emite por cada pulsación o fragmento de datos sin procesar que recibe xterm (no con readonly)",
+ "lr709kj8": "Se emite con el texto acumulado cuando el usuario presiona Enter; es el evento habitual para manejar un comando enviado"
+}

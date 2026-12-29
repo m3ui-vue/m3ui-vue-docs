@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "Wyłącza przycisk",
+ "uwoxqikl": "Serializuje prop data i uruchamia prawdziwe pobieranie w przeglądarce – bez zależności.",
+ "vdc730w6": "Eksport do CSV / JSON",
+ "javk43fg": "Pola CSV są odpowiednio zabezpieczane (przecinki, cudzysłowy, znaki nowego wiersza).",
+ "faqv8yoh": "Tablica obiektów do wyeksportowania",
+ "mxvdtwyd": "Format eksportu",
+ "t2qngu43": "Nazwa pliku bez rozszerzenia – jest ono dodawane automatycznie",
+ "hu20pu00": "Etykieta przycisku (nadpisuje ją slot domyślny); domyślnie tekst export z locale",
+ "wl1eu9ag": "Początkowa ikona Material Symbol",
+ "mvsgpycv": "Styl wizualny (taki sam jak w MButton)",
+ "hv03b541": "Zastępuje tekst propa label",
+ "38tn6jva": "Emitowane po udanym uruchomieniu pobierania",
+ "pok6yvin": "Emitowane, gdy nie powiedzie się serializacja lub uruchomienie pobierania"
+}

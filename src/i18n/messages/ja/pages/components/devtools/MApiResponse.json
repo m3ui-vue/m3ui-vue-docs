@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "開いているタブ（v-model:tab）",
+ "zlz1vpf7": "API クライアントのレスポンス側です。分類ごとに色分けされたステータスの chip、所要時間とサイズ、ボディ、ヘッダー、Cookie（Set-Cookie から解析）のタブがあります。JSON は MJsonViewer のツリーで整形表示され、隣に生データの表示もあります。HTML はサンドボックス化したフレーム（スクリプトなし）でプレビューし、画像は画像として表示します。コピーとダウンロードはヘッダーにあります。<0>MApiRequest</0> と組み合わせて使えます。M3 の仕様にあるコンポーネントではありません。",
+ "4c7bspbn": "レスポンスの種類",
+ "jgosumos": "JSON（Cookie 付き）、プレビューできる HTML ページ、画像、4xx、5xx、ネットワークエラーです。",
+ "4ugzhzrp": "MApiRequest と組み合わせる",
+ "kc7kd90o": "ページ内で応答する疑似 API を使った、クライアント全体の例です。",
+ "hpq2nisp": "HTTP ステータス。chip は 2xx で success、1xx と 3xx で info、4xx で warning、5xx と 0（ネットワークエラー）で error",
+ "iiw9x3ob": "コードの後のテキスト（OK、Not Found など）",
+ "9t81aifn": "所要時間（ms）",
+ "oel5d256": "レスポンスのサイズ（バイト）",
+ "e6fug6m8": "レスポンスヘッダー。ペアの配列（または改行を含む Record の値）なら、複数の Set-Cookie を保持できる",
+ "alnidt3e": "テキスト、解析済みの値（JSON として表示）、画像の data: / http URL、または Blob",
+ "j2petqla": "JSON の整形表示、HTML のプレビュー、画像のプレビューのどれにするかを決める",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "レスポンスを待っている状態（MLoadingIndicator）",
+ "cfcv305n": "ボディの代わりに表示するネットワークエラー",
+ "fjknqjyy": "ダウンロードするファイルの名前",
+ "zr45nv6n": "ボディ領域の高さ",
+ "5b4ez87c": "レスポンスがまだないときに表示",
+ "bnur3ad1": "ヘッダーの追加ボタン。コピーとダウンロードの前に入る",
+ "ap5nq7j1": "タブが変わったときに発行"
+}

@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "min / max に加えて、どの日を選べるか（Compose の SelectableDates.isSelectableDate）。各日を YYYY-MM-DD で渡して呼び出され、false を返すと無効として表示し、入力されても拒否する",
+ "tbyr53t8": "開いたときのモード: 月グリッド、または locale の順序での日付の入力（Compose の initialDisplayMode = DisplayMode.Input）。v-model:display-mode で切り替えた選択を次回も保持できる",
+ "f5enj0vo": "期間の入力",
+ "iktyyv1h": "リストでスクロールできる月の範囲（指定した年のすべての月）と、入力する日付として受け付ける年の範囲",
+ "h3uuxdi2": "MDateRangePickerModal は引き続き動作しますが、今後のメジャーバージョンで削除されます。代わりに <1>mode=\"modal\"</1> を指定した <0>MDateRangePicker</0> か、<3>MDialog</3> の中に置いた <2>MDateRangePickerInline</2> を使ってください。",
+ "y018dchs": "画面中央に開くモーダルの期間ピッカーで、Compose の DateRangePicker をダイアログに入れたものにあたります。閉じるボタンと「保存」の行の下に（Compose の DateRangePickerSample と同じ配置）、期間をハイライトした月グリッド、またはヘッダーの切り替えボタンで 2 つの日付の入力を表示します。中身は MDateRangePickerInline（ページ内に直接配置するピッカー）や MDateRangePicker の mode=\"modal\" と同じです。",
+ "2c95b2i9": "モーダルの期間ピッカー",
+ "5f3n2zo0": "モーダルの期間ピッカーです。ダイアログの中で開始日と終了日を選ぶと、その範囲がハイライトされます。曜日は上に固定され、その下を月がスクロールします。スマートフォンでは全画面、より広いウィンドウではダイアログになります。開いたままウィンドウのサイズを変えると切り替わります。",
+ "d57xgw3p": "display-mode=\"input\" は、Compose の DateRangeInput で開きます。開始と終了の 2 つのフィールドに locale の順序で入力します。終了日が開始日より前（または開始日が終了日より後）の場合は「無効な期間です」と表示され、受け付けられません。",
+ "qehj6tem": "選択中の期間（v-model）。MDateRangePicker のページの DateRange 型を参照",
+ "tinisged": "'auto' はスマートフォンで全画面、より広いウィンドウでダイアログ（ウィンドウの短辺が 480px 以下なら全画面。MDC-Android の MaterialDatePicker の期間ピッカーと同じ規則）で、サイズ変更に応じて選択を失わずにその場で切り替わる。true は常に画面全体に広がる（Compose の DateRangePickerSample、fillMaxSize）。false は常に高さ最大 568dp、幅 360px のダイアログを画面中央に開く",
+ "nqhtadl7": "確定ボタンのテキスト。デフォルトは現在の locale の「保存」",
+ "0vbokbrl": "終了日を確定したときに発行。v-model を支える"
+}

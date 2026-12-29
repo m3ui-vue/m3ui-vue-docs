@@ -1,0 +1,13 @@
+{
+ "hwgfccfd": "Executa uma função só quando as chamadas a ela param por um momento: pesquisar enquanto a pessoa digita sem uma solicitação por tecla, salvar um rascunho quando ela faz uma pausa. Uma chamada pendente é descartada quando o componente é desmontado.",
+ "890ggpyv": "Pesquisar ao digitar",
+ "gd2pfld5": "Digite rápido: uma única solicitação sai 400ms depois que você para.",
+ "3osl0c4c": "Chame-o dentro de <0>setup</0>: ele registra um hook de desmontagem para cancelar",
+ "a9co8hnm": "Só no final: <0>fn</0> roda ao fim da pausa, nunca na primeira chamada",
+ "8prjeew5": "Para um campo de texto isolado, a própria prop <0>debounce</0> do MTextField e o evento <1>@debounced</1> fazem o mesmo sem este composable",
+ "quo907n8": "Espera até as chamadas pararem por ms milissegundos e então chama fn uma vez com os últimos argumentos",
+ "iiq2rvgk": "A função que recebe o debounce",
+ "liqgmd2v": "Tempo sem chamadas, em milissegundos, antes de fn rodar",
+ "64729xvq": "Chame esta em vez de fn; cada chamada reinicia a espera",
+ "yx8tex96": "Descarta uma chamada pendente. Também roda por conta própria quando o componente é desmontado"
+}

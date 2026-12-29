@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "Un simulateur de prêt immobilier ou de crédit pour une annonce ou une banque : on saisit le prix, l’apport, le taux et la durée ; on obtient la mensualité, la répartition entre capital et intérêts et le tableau d’amortissement annuel. Il gère l’amortissement à mensualités constantes (dit français) et l’amortissement à capital constant (dit allemand, avec des mensualités dégressives). Le calcul est aussi exporté séparément : <0>amortize()</0>.",
+ "lqk0tw1y": "Simulateur pour une annonce",
+ "88wpps0z": "Saisissez le prix, faites glisser l’apport, choisissez une durée. Les frais mensuels s’ajoutent à la mensualité. Changez de système pour voir les mensualités dégressives du système allemand.",
+ "1pwom25y": "Offre en lecture seule et calcul brut",
+ "31raua8w": "readonly n’affiche que les résultats, par exemple sur une offre préapprouvée. amortize() renvoie le tableau complet pour votre propre interface.",
+ "vprxw25t": "Obligatoire. { price, down, rate, years } (v-model) ; rate est un % annuel",
+ "h9x457xj": "Mensualité constante, ou capital constant avec des mensualités dégressives",
+ "5w1wc36j": "Durées proposées, en années",
+ "o8ot37y2": "Frais mensuels en plus de la mensualité : impôts, assurance, charges de copropriété",
+ "sekz2hxr": "Code ISO 4217 pour mettre en forme les montants",
+ "16c1xmrh": "Seulement les résultats, sans champs de saisie (une offre en lecture seule)",
+ "uz9osjyr": "Démarre avec le tableau annuel ouvert",
+ "6gpu92qq": "Remplace le panneau de résultats",
+ "rt4xd37e": "Une valeur saisie a changé"
+}

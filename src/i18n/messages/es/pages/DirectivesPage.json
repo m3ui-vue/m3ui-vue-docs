@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Atributos que agregan comportamiento de la librería a tus propios elementos, para cuando un componente entero sería demasiado. <0>createM3UI()</0> los registra globalmente; sin el plugin, impórtalos por nombre y úsalos en <1><script setup></1> (<2>vRipple</2> pasa a ser <3>v-ripple</3>).",
+ "i31xpsfb": "El ripple de Material 3 al presionar, en cualquier elemento: tarjetas, filas, mosaicos, tus propios botones.",
+ "te45i1fn": "El tinte de Material 3 al pasar el puntero, enfocar, presionar y arrastrar, en cualquier elemento.",
+ "eaexs8nd": "Un tooltip simple en cualquier elemento a partir de un string, sin envolverlo.",
+ "5lu3x66q": "El anillo de foco de Material 3 al enfocar con el teclado, para tus propios elementos enfocables.",
+ "fa3ern8z": "Tu propio encabezado toma el color de scroll cuando el contenido pasa por debajo.",
+ "77vmv1az": "La barra de scroll de Material 3, como indicador fino o arrastrable, en cualquier elemento que se desplace.",
+ "yvvk6p1p": "El parallax del carrusel de Compose: enmascara y desplaza los elementos de una fila con scroll al llegar a los bordes.",
+ "50cugtkh": "Ejecuta una función cuando se mantiene presionado un elemento, sin hacerle también clic.",
+ "u9qezs02": "Ejecuta una función cuando se desliza un elemento hacia la izquierda, la derecha, arriba o abajo.",
+ "8rayyhqs": "Ejecuta una función cuando se presiona fuera de un elemento, para cerrar tus propios paneles.",
+ "4z795rmd": "El elemento real se convierte en su propio placeholder de carga y conserva su tamaño.",
+ "af6abynu": "Le da nombre a un elemento para que los recorridos lo señalen sin un selector CSS.",
+ "dunbz898": "Unas estrellitas titilan sobre un elemento, para atraer la mirada hacia algo nuevo o especial.",
+ "wo4aznsg": "Los elementos aparecen con un fundido o deslizándose al entrar en la vista con el scroll, en cascada a lo largo de una lista."
+}

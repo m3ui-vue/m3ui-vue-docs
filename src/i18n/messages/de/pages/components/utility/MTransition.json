@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Animiert auch die erste Ansicht",
+ "is7w3boe": "Die Übergänge von Material 3 zwischen Ansichten. Shared axis schiebt die neue Ansicht von der Seite herein, während die alte hinausgleitet, beide mit Überblendung, für Navigation vorwärts und zurück (übergib beim Zurückgehen reverse). Fade through blendet die alte Ansicht aus und die neue mit leichtem Zoom ein, für Ziele, die nicht zusammenhängen, wie die Tabs einer Navigationsleiste. Umschließe die Ansicht und ändere ihren key; das funktioniert auch um die Komponente eines RouterView.",
+ "0tf1ohjm": "Shared Axis",
+ "68ucqzyf": "Geh tiefer und zurück: Vorwärts gleitet die Ansicht vom Ende herein, zurück vom Anfang.",
+ "a7h4biff": "Fade Through",
+ "4dlw41ix": "Wechsle die Tabs: Der alte Inhalt blendet aus, der neue blendet ein und zoomt dabei.",
+ "bamillvb": "shared-axis gleitet zwischen Ansichten, die vorwärts/zurück zusammenhängen; fade-through blendet zwischen unabhängigen Zielen über",
+ "m6rovobl": "Shared Axis: spielt die Rückwärtsversion ab (die neue Ansicht kommt von der Anfangsseite her, unter der alten)",
+ "3u30rynk": "Die aktuelle Ansicht. Gib ihr einen key, der mit ihr wechselt (oder verwende v-if / v-else); beide Ansichten überlappen sich während der Animation"
+}

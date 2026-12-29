@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Icono de Material Symbols antes del título",
+ "vc0dz084": "Un boleto con talón desprendible: una tarjeta de embarque, un boleto de autobús o tren, una entrada de concierto o cine, un cupón. Una línea perforada con dos muescas recortadas separa el talón, que suele llevar el código que se escanea: pon un <0>MQRCode</0> o un <1>MBarcode</1> en su slot. Las muescas son recortes reales (una máscara), así que el boleto funciona sobre cualquier fondo.",
+ "w9u6g8uq": "Tarjeta de embarque",
+ "oa2901dc": "En vertical, como la muestra la billetera de un teléfono: la ruta con los horarios, los campos con el asiento destacado y un QR en el talón.",
+ "a8bzxdsg": "Entrada a un evento y un boleto de autobús",
+ "vywbpc5x": "En horizontal, con el talón a la derecha. Encabezado y color propios; el boleto de autobús usa transport=\"directions_bus\".",
+ "8cq4o1xw": "Título en la banda de color: la aerolínea, el evento, la película",
+ "imbqazrl": "Una línea bajo el título",
+ "uct7wd28": "Color de la banda: un rol (primary, secondary, tertiary, error, success) o cualquier color CSS",
+ "l3o680yo": "{ code, name?, time? } de donde empieza el viaje",
+ "bhj31lha": "{ code, name?, time? } de donde termina",
+ "89z8cakw": "Icono de Material Symbols entre from y to (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } en una cuadrícula",
+ "g4nyvbmh": "El talón junto a la parte principal, o debajo, como en una tarjeta de embarque en el teléfono",
+ "y8ccpagh": "Ancho del talón en orientación horizontal",
+ "4rff6mkr": "Radio de las muescas de la perforación, en px",
+ "2l3x4sns": "Reemplaza la fila del título en la banda (un logo, un chip de estado)",
+ "ihf5tyn2": "Contenido de la parte principal, debajo de la ruta y los campos",
+ "ydrkf2k3": "Contenido del talón desprendible: un QR, un código de barras, un número"
+}

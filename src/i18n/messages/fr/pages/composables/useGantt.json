@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "Historique",
+ "60aotie3": "Votre propre barre d’état",
+ "8c5fui95": "L’état et les contrôles du MGantt englobant, depuis un composant placé dans son slot par défaut. En dehors, la ref de template de MGantt expose la même chose (avec ses refs déballées). <0>useResourceTimeline()</0> fait de même pour un MResourceTimeline. Depuis <1>/gantt</1>.",
+ "8465bp4y": "Lit la fin du chemin critique et la marge de la tâche sélectionnée ; Pull in planifie chaque tâche dès qu’elle peut commencer.",
+ "cvf0b1u1": "Les tâches telles qu’elles sont dessinées (récapitulatifs consolidés), la sélection, les récapitulatifs repliés",
+ "9iwuv91j": "L’échelle nommée la plus proche et le zoom",
+ "t4adpw3t": "Zoome, avec un ressort, autour du milieu de la vue",
+ "h4hkudze": "Fait défiler jusqu’à une date (maintenant par défaut) ou une tâche (en dépliant ce qui la masque)",
+ "i7zzbtr6": "Replie les récapitulatifs",
+ "r08lrjex": "Modifie, par étapes annulables (la suppression emporte les enfants et les dépendances qui s’y rattachent)",
+ "oagg99d6": "Dépendances (link refuse les cycles et les doublons)",
+ "94g4x5ds": "scheduleTasks appliqué aux tâches avec le calendrier de MGantt, annulable",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, que le diagramme le mette en évidence ou non",
+ "ms4ml104": "Le jour situé sous un x de la page (pour y déposer quelque chose)",
+ "5mzhjsp9": "Si la liste des tâches est masquée, et de quoi la masquer ou l’afficher",
+ "o0pmo3na": "Zoome et fait défiler pour que toutes les tâches tiennent dans la largeur",
+ "z654rz1d": "Les réservations, la sélection et les ids de celles qui se chevauchent au-delà de la capacité",
+ "cr59b8v4": "Modifie, annulable",
+ "b3om7bda": "L’heure et la ressource situées sous un point de la page"
+}

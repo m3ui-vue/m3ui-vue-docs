@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Registers global keyboard shortcuts for as long as it's mounted, with an optional on-screen overlay listing them grouped by category.",
+ "6cwzlzxk": "Some shortcuts belong to the browser",
+ "ubtzaitf": "The browser handles a few combos itself and never passes them to the page, so a binding on them won't fire. Ctrl/Cmd+N, T, W, Q and Tab, plus Ctrl+Shift+N and Ctrl+Shift+P (new private window in Firefox), can't be taken over at all. Others open browser tools first in at least one browser: Ctrl+Shift+A, C, I, J, K, O, D, Del. Prefer combos the browser leaves alone, such as Ctrl/Cmd+K, Ctrl/Cmd+/, Shift+letter or single keys, and test them in Firefox and Chrome.",
+ "eaamvzil": "Keyboard Shortcuts",
+ "9absz9uz": "Register global keyboard shortcuts with an overlay display grouped by the group field. Try Ctrl/Cmd+S, Ctrl/Cmd+/ or Ctrl/Cmd+K anywhere on this page.",
+ "cs14a4a1": "Sequences",
+ "ict4nfa3": "Separate steps with spaces for Gmail-style shortcuts: 'g i' fires when i follows g within a second. A key that continues a sequence belongs to it, so the plain n binding below doesn't fire for the n of a sequence. Like single plain keys, sequences without a modifier are ignored while typing in a field.",
+ "0y8bk02b": "Disabled Binding",
+ "0zpc8lm5": "Setting disabled on a binding keeps it listed in the overlay (dimmed) but it no longer fires — useful for toggling shortcuts conditionally without rebuilding the array.",
+ "r6wdl8mu": "Array of key combos to register globally — see the type below",
+ "keemxqfl": "Render a visible list of the registered shortcuts (otherwise the component is invisible and only listens)",
+ "p35k8er1": "Key combo, e.g. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' is Cmd on Mac, Ctrl elsewhere), or a sequence of them separated by spaces: 'g i' is g, then i within a second",
+ "xkzoght1": "Display name shown in the overlay",
+ "7b3774b6": "Callback invoked when the combo is pressed",
+ "d3kgj4ww": "Groups related bindings together in the overlay",
+ "e4bsjvbe": "Temporarily disable this binding without removing it from the array"
+}

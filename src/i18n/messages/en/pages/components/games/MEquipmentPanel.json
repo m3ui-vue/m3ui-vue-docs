@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "A paper doll: equipment slots around a figure. Drag equipped items between slots that take them (onto an equipped one to swap). Give it the same <0>dragGroup</0> as an MInventoryGrid and items travel both ways: from the bag onto a slot to equip (what was there goes back where the new one came from), from a slot into the bag to unequip. While something is carried, the slots that take it glow and the one under it shows whether it fits. It uses the library's drag pattern (a long press on touch, so the page still scrolls); Delete or Backspace unequips from the keyboard. Not an M3 spec component.",
+ "xigqei6m": "Gear Up",
+ "n8phz4sw": "Bag and paper doll share dragGroup=\"hero\". Equip the Moonblade over the Shortsword and the sword lands in the blade's old cell; the stats follow the gear.",
+ "6019kxe7": "Car Loadout",
+ "y4yeusrq": "Any figure works: a car drawn in the silhouette slot, slots without accept rules, a rarity given as a CSS color. Focus a slot and press Delete to remove a part.",
+ "b1qnmz8m": "{ id, label, icon? (placeholder), accept? (item types or a test), side?: start | end | bottom }",
+ "xfgaanfy": "Equipped items by slot id (v-model); items are inventory items, their type decides where they go",
+ "o8eibwfd": "Trade items with an MInventoryGrid (or another panel) of the same dragGroup",
+ "2px2x5nm": "Slot size in px",
+ "xvmqt5vh": "No changes",
+ "6haeekg4": "Accessible name (default: the locale's \"Equipment\")",
+ "uxxjz97l": "The equipment after a change",
+ "ohxxe28d": "An item landed on a slot (previous: what was there)",
+ "otn60zpk": "An item left the panel (to the inventory, or Delete / Backspace)",
+ "jd36jwrb": "Dropped on a slot that doesn't take it",
+ "hi8rk7dm": "An equipped item was clicked",
+ "an8gbxsb": "The figure in the middle",
+ "3kg1zlop": "An equipped item's content",
+ "43q3h2n5": "Rich tooltip for an equipped item"
+}

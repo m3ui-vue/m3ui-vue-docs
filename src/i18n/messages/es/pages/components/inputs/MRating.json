@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Icono de Material Symbols",
+ "yqqtav5u": "Un campo de calificación con estrellas, con medios incrementos y cualquier icono de Material Symbols. No forma parte de la especificación oficial de M3, así que está construido con primitivas de M3: pares de iconos rellenos y con contorno, una capa de estado al pasar el puntero y presionar, y un anillo de foco. Haz clic o arrastra para calificar (arrastra más allá del primer icono para borrar), o usa las flechas, <0>Home</0> y <1>End</1> cuando tiene el foco.",
+ "89uzwut2": "Calificación con estrellas, con medios incrementos e iconos propios.",
+ "aow3wnyj": "Color y tamaño propios",
+ "4m7e2avw": "color acepta cualquier string de color CSS, no solo los 4 roles de M3, y size controla las dimensiones de la estrella en píxeles.",
+ "8yyybpk9": "Iconos propios",
+ "27l8f0ix": "icon acepta cualquier icono de Material Symbols: la parte vacía usa su glifo con contorno y la parte rellena, su glifo FILL 1, así que los valores medios funcionan con todos los iconos. Cada fila de abajo es interactiva, con medios incrementos.",
+ "yjr099td": "Valores fraccionarios",
+ "3prsq6br": "Cualquier valor fraccionario se renderiza con exactitud, ideal para mostrar un promedio. Funciona con cualquier icono, no solo con star.",
+ "cnmp3d1g": "Se emite cuando el usuario califica con un clic, arrastrando o con el teclado (v-model). Arrastrar más allá del primer icono emite 0",
+ "7qhmjz9l": "Calificación actual (v-model)",
+ "uqkcdwxr": "Máximo de estrellas",
+ "xau7719l": "Tamaño de la estrella en px",
+ "9kvbsi05": "Solo para mostrar: no recibe el foco y se expone como role=\"img\" con el valor como etiqueta",
+ "0hrix7nj": "Uno de los 4 roles de M3 ('primary' | 'secondary' | 'tertiary' | 'error') o cualquier otro string de color CSS",
+ "ht5tgb7q": "Permite valores de media estrella (clic en la mitad izquierda de un icono). Los valores fraccionarios siempre se renderizan con exactitud, con o sin esta prop",
+ "thi532g6": "Dentro de un MForm o con rules, 0 (sin calificar) no es válido"
+}

@@ -1,0 +1,17 @@
+{
+ "sx6tek55": "Esquema de color claro, oscuro o del sistema. La elección se guarda en localStorage y se aplica como la clase <0>dark</0> en <1><html></1>, que siguen todos los componentes y tokens. Si tienes varias apps en un mismo dominio bajo rutas distintas, cada una guarda la suya con <2>createM3UI({ storagePrefix })</2> (ver <3>useColorPalette</3>).",
+ "9vfb49nl": "Elegir un esquema",
+ "0ckjg88j": "theme es un ref: enlázalo a un control o asígnale un valor. 'system' sigue al sistema operativo y se actualiza al instante cuando este cambia.",
+ "2x3xkih2": "Un solo botón para alternar",
+ "yq4fcm9x": "cycle() recorre los tres esquemas, para un botón compacto en la barra de la app. isDark indica cuál se está mostrando, con system ya resuelto.",
+ "1l6o5jfk": "Estilos en tu propio marcado",
+ "bj82z2o6": "Los tokens del tema cambian solos. Para todo lo demás, la variante dark: de Tailwind está conectada a la misma clase.",
+ "j97enzjg": "El esquema guardado (<0>localStorage['m3-theme']</0>, o <1>'system'</1> si no hay ninguno) se aplica en cuanto carga la librería, antes de que se monte ningún componente, así que al recargar no se ven por un instante los colores equivocados",
+ "l4nhcg1m": "Al cambiar de esquema, los colores se animan durante 250ms. Chrome y Safari hacen la transición de los propios tokens de color en <0><html></0> (registrados con <1>@property</1> solo para el cambio, con las transiciones de los componentes en pausa para que todo se mueva a la vez); Firefox y los navegadores más antiguos hacen la transición de los colores de cada elemento con la clase <2>theme-transitioning</2>. Nada se anima con movimiento reducido ni en el primer pintado. Los cambios de paleta y de contraste se animan igual",
+ "i3t20hmd": "El esquema del sistema operativo se observa mientras haya al menos un componente montado que use <0>useTheme()</0>",
+ "uc2zh0mn": "Las paletas son un ajuste aparte que se combina con el esquema: ver <0>useColorPalette</0>",
+ "iysd2s8v": "Objeto devuelto: el estado vive a nivel de módulo, así que todas las llamadas comparten el mismo tema",
+ "5uhgk0hj": "El esquema elegido. Asígnale un valor para cambiarlo: theme.value = 'dark'",
+ "b25khrb2": "Si ahora mismo se muestra el modo oscuro: theme resuelto según el ajuste del dispositivo cuando es 'system' (un gráfico o el estilo de un mapa pueden seguirlo). En el servidor solo se conoce un 'dark' explícito, así que 'system' se renderiza como claro",
+ "9wjvdb87": "Avanza light → dark → system → light, para un único botón que alterna"
+}

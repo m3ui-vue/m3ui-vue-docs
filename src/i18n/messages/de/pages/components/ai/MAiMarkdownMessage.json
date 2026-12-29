@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0>, deren Text <1>MMarkdown</1> als Markdown rendert: Überschriften, Listen, Tabellen, Zitate, Links und hervorgehobene Codeblöcke, jeder mit einem Button zum Kopieren. Mit jedem gestreamten Stück wird neu gerendert, und der Cursor folgt dem letzten Absatz. Die Komponente liegt in <2>@m3ui-vue/m3ui-vue/markdown</2>, damit markdown-it (eine optionale Peer-Dependency) nicht in den Haupteinstieg gelangt. Rohes HTML im Text wird nie gerendert.",
+ "ra6xkjtq": "Gestreamtes Markdown",
+ "hy3lv078": "Drücke den Button, um die Antwort noch einmal zu streamen: Tabellen, Codeblock und Zitat nehmen Form an, während der Text eintrifft.",
+ "ncldod4o": "Alle Props (role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error), Events und Slots von MAiMessage außer #content",
+ "2vrcg0gg": "Wandelt einzelne Zeilenumbrüche in <br> um",
+ "ru514pke": "Macht aus reinen URLs Links"
+}

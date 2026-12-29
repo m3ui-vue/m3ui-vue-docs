@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Funkcje pomocnicze",
+ "wap8eqte": "Edytor wyrażeń cron, przy którym nikt nie musi pamiętać składni cron: kontrolki dla typowych harmonogramów, samo wyrażenie dla całej reszty, zdanie opisujące jego znaczenie w języku aplikacji oraz najbliższe uruchomienia. Nazwy dni i miesięcy pochodzą z przeglądarki, w języku locale. Gdy ustawione są oba pola dnia, zadanie uruchamia się w dniu pasującym do dowolnego z nich, jak w crontab.",
+ "5pgobzn1": "Zaplanowane zadanie",
+ "vtsn2r0g": "Nocna kopia zapasowa, codziennie o 2:00. Przełącz na „Co tydzień” i wybierz dni albo na „Niestandardowo” i wpisz dowolne wyrażenie; zdanie i następne uruchomienia się dopasują.",
+ "cf41clzu": "Bez kontrolek oraz funkcje pomocnicze",
+ "e9fr8qdq": "Wyłączony builder zostawia samo wyrażenie i jego zdanie. Poniżej describeCron() dla kilku wyrażeń, w języku tej strony: zmień go na górnym pasku.",
+ "ydyp2sa7": "Wyrażenie (v-model): minuta godzina dzień-miesiąca miesiąc dzień-tygodnia, z *, zakresami a-b, krokami */n, listami, nazwami (JAN, MON) i makrami (@daily, @weekly, @monthly, @yearly, @hourly). Emitowane są tylko poprawne wyrażenia.",
+ "8vrbv8ib": "Kontrolki typowych harmonogramów nad wyrażeniem: co kilka minut, co godzinę, codziennie, co tydzień w wybrane dni, co miesiąc w wybrany dzień; wszystko inne to „Niestandardowo”.",
+ "uo2ttagx": "Ile najbliższych uruchomień wymienić poniżej (0: żadnych).",
+ "jdkb8my5": "Etykieta pola; domyślnie „Wyrażenie cron” z locale.",
+ "fav0l1hl": "Styl wszystkich pól komponentu (także selektora godziny).",
+ "kvn7py8o": "Wyłącza komponent.",
+ "t26998f6": "Wewnątrz MForm lub z regułami wyrażenie musi być ustawione",
+ "r2aa2t3x": "Wyrażenie się zmieniło (tylko poprawne; gdy tekst jest niepoprawny, pole pokazuje zamiast tego błąd).",
+ "z8z9f6gj": "Zdanie w języku locale: describeCron('0 9 * * 1-5', useLocale()) → „O 9:00, poniedziałek–piątek”. null, gdy wyrażenie jest niepoprawne.",
+ "nhk45556": "Najbliższe uruchomienia, jako obiekty Date w czasie lokalnym (w ciągu czterech lat).",
+ "s3q3v8bb": "Wartości dozwolone w każdym polu albo null; czy wyrażenie jest poprawne."
+}

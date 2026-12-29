@@ -1,0 +1,16 @@
+{
+ "um29n58l": "Ajoute un libellé à son contenu, d’après le <0>Label</0> expérimental de Compose. Le libellé se place comme une infobulle simple (au-dessus, ou en dessous s’il n’y a pas la place) et s’affiche tant que le contenu est pressé, glissé ou survolé, ou en permanence avec <1>persistent</1>.",
+ "rqojdcog": "Contrairement à MTooltip, il n’a pas de délai, ne s’affiche pas au focus clavier, n’est pas interactif (les clics le traversent) et n’est pas animé. Les exemples de Compose l’utilisent sur la poignée d’un curseur, pour montrer la valeur pendant le glissement.",
+ "4ouvqb9q": "À l’appui, au glissement ou au survol",
+ "0lpflwra": "Maintenez le bouton appuyé (ou survolez-le à la souris) : le libellé s’affiche aussitôt et reste jusqu’à la fin de l’appui.",
+ "d2g6581x": "Suivre une poignée qu’on fait glisser",
+ "xhclivdm": "Un glissement commencé sur le contenu garde le libellé affiché même quand le pointeur en sort ; le libellé suit le contenu tant que l’appui dure.",
+ "d8h324mk": "Permanent, avec un contenu personnalisé",
+ "mwja8thw": "persistent garde le libellé affiché ; #label dessine ce que vous voulez à sa place.",
+ "k7wiwrpw": "Le texte du libellé, dans une infobulle simple (surface inversée, bodySmall), comme dans les exemples de Compose",
+ "z2jgza4q": "isPersistent de Compose : le libellé est toujours affiché, ancré au contenu. Sans elle, il ne s’affiche que tant que le contenu est pressé (ou glissé après un appui) ou survolé à la souris",
+ "u3x30y6n": "Replace le libellé par rapport à son contenu, quand celui-ci a bougé sans défilement ni redimensionnement (pendant l’appui, il suit déjà le contenu à chaque image)",
+ "mlelhn5h": "Indique si le libellé est affiché",
+ "m6m16rdq": "Le contenu auquel le libellé est ancré",
+ "dfk4p11x": "Le libellé lui-même, dessiné tel quel (label de Compose) ; sans lui, du texte dans une infobulle simple"
+}

@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "미리보기의 가로세로 비율.",
+ "2nvvvi7k": "카메라 오류. 컴포넌트가 이미 화면에 알림.",
+ "ijmpp3fr": "카메라로 QR 코드와 바코드를 읽습니다. M3 스타일의 뷰파인더가 코드를 읽을 때마다 반짝입니다. 브라우저의 BarcodeDetector(Android와 데스크톱의 Chrome 및 Edge)를 사용합니다. 이 기능이 없는 브라우저(Firefox, 데스크톱 Safari)에서는 jsQR 같은 감지기를 직접 전달하세요. 전달하지 않으면 브라우저가 지원하지 않는다고 표시합니다. https(또는 localhost)가 필요합니다. 휴대전화에서 아무 QR 코드로나 사용해 보세요.",
+ "mn3hv31i": "스캔하고 읽은 코드 나열하기",
+ "ajkg8kok": "카메라를 켜고 QR 코드를 비추세요. 읽은 코드가 차례로 나열됩니다(링크는 열 수 있음). 같은 코드는 2초 동안 다시 읽지 않습니다.",
+ "lhmqg5pd": "마지막으로 읽은 코드(v-model).",
+ "fa916iak": "BarcodeDetector가 찾을 형식: 'qr_code', 'ean_13', 'code_128', 'data_matrix'…",
+ "4ztwr1nh": "BarcodeDetector가 없는 브라우저(Firefox, 데스크톱 Safari)용으로 직접 전달하는 판독 함수: (frame: ImageData) => { rawValue, format } | null. 예: jsQR(frame.data, frame.width, frame.height).",
+ "wlg9ydle": "첫 코드를 읽은 후 카메라 중지.",
+ "ceyu6l67": "코드를 찾는 주기(ms).",
+ "txz3gwa0": "사용할 카메라.",
+ "s86w3gzt": "버튼을 누를 때가 아니라 마운트될 때 시작.",
+ "8m55jw4w": "{ rawValue, format }: 코드를 읽음(같은 코드는 2초 동안 반복하지 않음).",
+ "8t3iwo15": "코드를 읽음(코드의 텍스트)."
+}

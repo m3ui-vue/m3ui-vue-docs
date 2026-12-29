@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "Emoji-Reaktionen unter einem Beitrag, einem Kommentar oder einer Nachricht: ein Chip pro Emoji mit Anzahl, gefüllt, wenn du selbst reagiert hast, und ein Button mit Schnellreaktionen und der vollständigen Emoji-Auswahl. Ein Druck auf einen Chip oder die Wahl eines Emojis schaltet deine Reaktion um. (Für Reaktionen, die über einem Videoanruf aufsteigen, siehe <0>useReactions</0>.)",
+ "yenl5ai9": "Unter einem Beitrag",
+ "yloiw7ga": "Drücke auf einen Chip, um deine Reaktion hinzuzufügen oder zurückzunehmen; der Button zum Hinzufügen öffnet die Auswahl.",
+ "jjl45npa": "In einem Chat",
+ "9fyxk62l": "size=\"small\" für Sprechblasen im Chat.",
+ "6hmn0vsy": "Die Reaktionen (v-model). Mit v-model wird für dich gezählt",
+ "vittldfq": "Ein Button, der die Schnellreaktionen und die Emoji-Auswahl öffnet",
+ "5kqpeh2q": "Reaktionen mit einem Tipp, oben in der Auswahl",
+ "uwj3n5fv": "Zeigt nur die Anzahlen",
+ "kdr3zphz": "Chips mit small (24px) passen zu Sprechblasen im Chat; medium sind 32px",
+ "lp2gfhao": "Die Reaktionen, nachdem eine umgeschaltet wurde",
+ "swg6nj1r": "Ein Emoji wurde umgeschaltet: Sende es an deinen Server",
+ "lkr9rmxt": "Das Emoji",
+ "yq97b9ds": "Wie viele damit reagiert haben",
+ "ed03c6p3": "Die angemeldete Person gehört dazu (der Chip ist gefüllt)",
+ "j8aji1y5": "Wer reagiert hat, im Tooltip des Chips"
+}

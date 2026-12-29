@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Afficher plus",
+ "h3uzm37f": "Affiche et masque son contenu avec une animation de hauteur jusqu’à la taille exacte du contenu, sans rien à mesurer. Une fois fermé, le contenu est inerte : aucun arrêt de tabulation à l’intérieur, masqué aux lecteurs d’écran. C’est avec lui que s’ouvre <0>MExpansionPanel</0> ; utilisez-le pour tous vos « afficher plus ».",
+ "zocol0k4": "Un bouton à vous l’ouvre et le ferme ; le journal montre after-open et after-close à la fin de chaque animation.",
+ "w53oia9f": "Affiché ou non. Obligatoire.",
+ "yzsa0ou3": "Démonte le contenu une fois fermé (et le remonte à l’ouverture) ; par défaut, il reste en place et garde son état.",
+ "j5sez800": "La durée de l’animation en ms (courbe accentuée de M3). Avec les animations réduites, le changement est immédiat.",
+ "hj18xqa5": "L’animation d’ouverture est terminée.",
+ "c3szf1qn": "L’animation de fermeture est terminée (le contenu est ensuite démonté avec unmountOnClose)."
+}

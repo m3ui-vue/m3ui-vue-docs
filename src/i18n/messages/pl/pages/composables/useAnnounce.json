@@ -1,0 +1,9 @@
+{
+ "jiqgj3kj": "Informuj użytkowników czytników ekranu o zmianach, gdy nic na stronie nie przejmuje fokusu: zapisano wersję roboczą, filtr zostawił 3 wyniki, zerwało się połączenie. Jedna wspólna para regionów live dla całej aplikacji zamiast osobnego regionu w każdym komponencie: utworzona z wyprzedzeniem, aby pierwszy komunikat został odczytany, przenoszona do otwartego okna dialogowego, aby usłyszał ją tam VoiceOver, i spokojna przy szybkich zmianach: przeciąganie suwaka odczytuje miejsce zatrzymania, a nie każdy krok. Komponenty biblioteki też przez nią ogłaszają.",
+ "tg47qcv6": "Co słyszy czytnik ekranu",
+ "q8ufx8cn": "Każda kontrolka coś ogłasza; dziennik po prawej pokazuje, co powiedziały wspólne regiony (włącz czytnik ekranu, aby to usłyszeć). Przeciągnij suwak: odczytane zostanie tylko miejsce zatrzymania. Skopiuj dwa razy: komunikat też zabrzmi dwa razy. Komunikat okna dialogowego jest odczytywany z jego wnętrza.",
+ "s7z95ddn": "W twoim kodzie",
+ "73d0cqbx": "Sprawia, że czytniki ekranu odczytują message, przez dwa regiony live wspólne dla całej aplikacji (jeden polite, jeden assertive), tworzone przy pierwszym użyciu, więc są już na stronie, gdy pojawia się tekst. Gdy okno dialogowe jest otwarte, przenoszą się do niego: VoiceOver ignoruje wszystko poza oknem z aria-modal. Ten sam komunikat podany dwa razy jest odczytywany dwa razy; z komunikatów oddzielonych o mniej niż 100 ms tylko ostatni. useAnnounce() zwraca { announce }",
+ "p04d0oo8": "polite (domyślnie) czeka, aż czytnik ekranu skończy; assertive mu przerywa – dla błędów i zerwanych połączeń",
+ "1by5wyb2": "Opróżnia region po tylu ms, aby komunikatu nie było już przy czytaniu strony"
+}

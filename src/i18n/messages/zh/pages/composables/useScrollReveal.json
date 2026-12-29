@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "v-reveal 背后的引擎，用于你以 ref 持有的元素：v-for 生成的磁贴、用代码构建的区块。它们滚动到视图中时，以 Material 3 的弹簧淡入；多个同时进入时依次出现。减弱动效时关闭。",
+ "uipu18kw": "用 v-for ref 实现的网格",
+ "aklqlpd4": "把网格滚动到视图中，或重新播放：磁贴一个接一个长出来。",
+ "jp0t5534": "元素滚动到视图中时将其显现；组件卸载时停止",
+ "ehxkgrv3": "元素、模板引用、由它们组成的数组（v-for ref）或 getter。之后添加的元素也会被纳入",
+ "ttkpar3y": "effect、distance、delay、stagger、once、threshold、rootMargin、scheme：参见 v-reveal",
+ "5d62a635": "停止监听；已显现的内容保持不变"
+}

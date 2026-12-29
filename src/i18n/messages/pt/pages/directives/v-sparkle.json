@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "Estrelinhas que cintilam sobre um elemento, para chamar a atenção para algo novo ou especial: um novo recurso, um plano premium, uma recompensa. São desenhadas em uma camada sobre o elemento que ignora cliques e leitores de tela, param enquanto ele está fora da tela e não aparecem quando o sistema pede movimento reduzido.",
+ "msz2mwbr": "Adicione v-sparkle a qualquer elemento.",
+ "py7d4m5c": "Ao passar o cursor",
+ "488em5u4": "'hover' só cintila enquanto o ponteiro está sobre o elemento ou o foco do teclado está dentro dele.",
+ "rmkjqdrv": "Cores, formas e ritmo",
+ "nb1pecaq": "Suas próprias cores, formas do MShape em vez de estrelas, em maior número ou tamanho.",
+ "l6030m6f": "Ligar e desligar",
+ "a1vzlm0a": "Vincule false (ou { disabled }) para parar; as que já saíram terminam.",
+ "3xyj8gj0": "O que v-sparkle aceita",
+ "96w586li": "Cintila o tempo todo, nas cores primary e tertiary do tema",
+ "txjy81f9": "Sem brilhos (igual a { disabled: true })",
+ "abtdg7wz": "Só enquanto o ponteiro está sobre ele ou o foco está nele (igual a { trigger })",
+ "m2yfgrdc": "Nessa cor CSS (igual a { color })",
+ "f53ngcpd": "Sem brilhos enquanto for true",
+ "arubvhbx": "'always' (padrão), ou só com o cursor ou o foco no elemento",
+ "d8gxlvi0": "Quaisquer cores CSS ou tokens, uma sorteada por brilho. Padrão: var(--color-primary) e var(--color-tertiary), então um MScheme em volta muda essas cores",
+ "t6knk7u1": "Tamanho dos brilhos em px, cada um um pouco maior ou menor (14)",
+ "0e2077x2": "Brilhos por segundo (3)",
+ "gmha1i9d": "Formas do MShape em vez da estrela de quatro pontas (Heart, Sunny, Flower…)"
+}

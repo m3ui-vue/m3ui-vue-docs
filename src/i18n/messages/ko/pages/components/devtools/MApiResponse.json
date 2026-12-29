@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "열린 탭(v-model:tab)",
+ "zlz1vpf7": "API 클라이언트의 응답 부분입니다. 상태 클래스에 따라 색이 바뀌는 상태 chip, 시간과 크기, 그리고 본문, 헤더, 쿠키(Set-Cookie에서 파싱) 탭으로 구성됩니다. JSON은 MJsonViewer 트리로 정리해 보여 주고 원본 보기도 제공합니다. HTML은 샌드박스 프레임에서(스크립트 없이) 미리 보고, 이미지는 이미지로 표시합니다. 복사와 다운로드는 헤더에 있습니다. <0>MApiRequest</0>와 함께 사용하세요. M3 사양 컴포넌트는 아닙니다.",
+ "4c7bspbn": "응답의 종류",
+ "jgosumos": "JSON(쿠키 포함), 미리 볼 HTML 페이지, 이미지, 4xx, 5xx, 네트워크 오류입니다.",
+ "4ugzhzrp": "MApiRequest와 함께",
+ "kc7kd90o": "페이지 안에서 응답하는 가짜 API에 연결한 전체 클라이언트입니다.",
+ "hpq2nisp": "HTTP 상태. chip은 2xx는 success, 1xx와 3xx는 info, 4xx는 warning, 5xx와 0(네트워크 오류)은 error",
+ "iiw9x3ob": "코드 뒤의 텍스트(OK, Not Found…)",
+ "9t81aifn": "걸린 시간(ms)",
+ "oel5d256": "응답 크기(바이트)",
+ "e6fug6m8": "응답 헤더. 쌍 배열(또는 값에 줄바꿈이 있는 Record)이면 Set-Cookie 여러 개를 유지",
+ "alnidt3e": "텍스트, 파싱된 값(JSON으로 표시), 이미지의 data: / http URL 또는 Blob",
+ "j2petqla": "정리된 JSON, HTML 미리보기, 이미지 미리보기 중 무엇을 보여 줄지 결정",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "응답을 기다리는 중(MLoadingIndicator)",
+ "cfcv305n": "본문 대신 표시할 네트워크 오류",
+ "fjknqjyy": "다운로드한 파일의 이름",
+ "zr45nv6n": "본문 영역의 높이",
+ "5b4ez87c": "응답이 오기 전에 표시",
+ "bnur3ad1": "헤더에서 복사와 다운로드 앞에 놓이는 추가 버튼",
+ "ap5nq7j1": "탭이 바뀌었을 때 발생"
+}

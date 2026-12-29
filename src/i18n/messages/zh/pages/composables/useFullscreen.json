@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "让页面进入全屏，并在用户退出时同步状态。进入全屏的是整个页面，而不是某个元素，因此 layout 中需要变大的部分通过 CSS 实现，周围的菜单、对话框和工具提示照常工作。没有 Fullscreen API 时（iPhone），<0>isFullscreen</0> 仍会切换，按 Escape 也能关闭，所以靠 CSS 变大的 layout 在那里同样可用；浏览器拒绝全屏时（没有 allowfullscreen 的 iframe）也是如此。如果 Escape 先用于关闭对话框或菜单，则不会退出全屏。",
+ "7qn06ua8": "占满屏幕的面板",
+ "wz62epdg": "isFullscreen 开启时，面板会覆盖整个屏幕。在全屏状态下打开菜单：它显示在面板上方。",
+ "1egu035k": "浏览器只在用户手势中允许全屏：请在点击或按键时调用 <0>enter</0> 或 <1>toggle</1>。如果被拒绝，则只保留状态，与没有该 API 时一样",
+ "mjijm2i3": "把你自己的元素作为 <0>target</0> 时，库的菜单、工具提示、对话框和特效会在全屏期间移到该元素内（此时只会绘制它）",
+ "wwnf5nfd": "调用它的组件卸载时会退出全屏",
+ "sxvakkrl": "让页面或其中某个元素进入全屏，并在用户退出时（Esc、返回手势）同步状态",
+ "dpl5os6o": "进入全屏的对象。默认为整个页面（<html>）：由你的 layout 决定哪些部分变大，teleport 到 <body> 的对话框和菜单会继续显示",
+ "xwdtjfki": "全屏时为 true。可写：设置它即可进入或退出，因此可以直接交给 MFloorPlan 的 v-model:fullscreen，也可以用它来放大你的 layout",
+ "sekei9xs": "浏览器是否支持 Fullscreen API（iPhone 上的 Safari 为 false）",
+ "6xq7whlb": "向浏览器请求全屏（需在点击或按键时调用，否则浏览器会拒绝），在手机上会隐藏浏览器的导航界面"
+}

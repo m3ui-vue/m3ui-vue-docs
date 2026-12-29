@@ -1,0 +1,10 @@
+{
+ "dlv3iljl": "Pomiar odległości i powierzchni na <0>MMap</0>, z własną kontrolką (odległość, powierzchnia, czyszczenie). Klikaj, aby dodawać punkty; pomiar kończy dwukrotne kliknięcie, Enter, pierwszy punkt lub ponowne użycie aktywnego przycisku. Zakończone pomiary można dalej edytować (przeciągnij wierzchołek albo środek odcinka, aby dodać nowy), a każda etykieta sumy lub powierzchni, czyli chip M3, ma ✕, który usuwa pomiar. Wartości geodezyjne, w języku strony. Podczas pomiaru kliknięcia mapy należą do tego komponentu: <1>MMapIdentify</1> czeka.",
+ "7u5hdevx": "Odległości i powierzchnie",
+ "jbqlas8b": "Wybierz w kontrolce (w prawym górnym rogu) odległość lub powierzchnię i klikaj mapę, aby dodawać punkty. Każda zmiana trafia do zdarzenia change i na listę poniżej.",
+ "4zcbh9vp": "Udostępnia start(mode), finish(), clear() i remove(index). Na pełnym ekranie Escape kończy pomiar tam, gdzie pozwala na to przeglądarka (Chromium; przytrzymanie Escape zamyka pełny ekran).",
+ "qgt1f38r": "Tryb pomiaru (v-model): ustaw go, aby zacząć pomiar z własnego interfejsu.",
+ "lmsowhfr": "Przyciski (odległość, powierzchnia, czyszczenie) albo false.",
+ "gb6ucbla": "Tryb się zmienił (przez przyciski lub zakończenie pomiaru).",
+ "hk48vl8p": "Wszystkie pomiary, po każdej zmianie: długość w metrach, powierzchnia w m²."
+}

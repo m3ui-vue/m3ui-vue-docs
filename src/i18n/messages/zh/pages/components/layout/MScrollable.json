@@ -1,0 +1,20 @@
+{
+ "w1e79qth": "限定大小的滚动区域，可纵向、横向或双向滚动。它可以用 Material 3 的滚动条代替浏览器的滚动条：细长的滚动指示器，只显示当前位置；或可拖动的交互式滚动条。两者都在滚动时出现，稍后淡出。",
+ "lr5bhy04": "滚动方向",
+ "xkxmpipw": "纵向、横向或双向滚动的限定区域。",
+ "c1stjy4a": "滚动指示器",
+ "0rnfmjpk": "scrollbar=\"indicator\" 绘制 Material 3 的 4px 滚动指示器，代替浏览器的滚动条。滚动即可看到，停止 400ms 后淡出。第二个始终可见。",
+ "i5carebg": "交互式滚动条",
+ "e3ytw6st": "scrollbar=\"interactive\" 绘制 Material 3 的 8px 交互式滚动条。拖动滚动条滑块，或按下轨道跳到该处并继续拖动。悬停时它会保持可见，滑块颜色变深。",
+ "aa9iv5bf": "滚动条颜色与滑块状态",
+ "4m8mr8dt": "scrollbar-colors 接受一个颜色（再叠加 Material 3 的不透明度），或 Compose 中各状态的颜色，每个颜色都按原样使用。v-model:thumb-state 和 thumbInteraction 事件报告滑块的悬停、按下和拖动，类似 Compose 的 thumbInteractionSource。试试悬停、按下和拖动滑块。",
+ "3gx1tser": "滚动方向",
+ "q1c25vhr": "固定高度（CSS 值）",
+ "861g1nx6": "最大高度（CSS 值）",
+ "3v24c1ny": "浏览器的滚动条、Material 3 仅供查看的细长指示器、Material 3 的交互式滚动条（拖动滑块，按下轨道可跳转），或不显示",
+ "uzrjr0o7": "使用指示器或交互式滚动条时，仅在滚动时显示（设为 false 则始终可见）。悬停在交互式滚动条上也会让它保持可见",
+ "g0vmi4pb": "滚动条颜色。传入 CSS 颜色是简写：滑块使用该颜色，不透明度为 Material 3 的 70%（悬停 80%，按下或拖动 95%）。传入对象则对应 Compose 的 InteractiveScrollbarColors，每个颜色都按原样使用：{ thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }；省略的保持默认值（上述不透明度的 outline，以及透明轨道）。指示器使用 thumbColor 和 trackColor",
+ "znuy8m7e": "交互式滚动条滑块在各轴上的状态，{ vertical?: { hovered, pressed, dragged }, horizontal?: … }（v-model:thumb-state，对应 Compose 中提升的 thumbInteractionSource）。绑定后，它也会控制滑块的外观，因此可从外部设置状态来预览（仅限外观：关闭 scrollbarFade 才能看到）",
+ "rlev32q8": "与交互式滚动条滑块的每次交互，与 Compose 发送到 thumbInteractionSource 的相同：{ axis, type, state }，type 为 hover-enter、hover-exit、press、release、press-cancel、drag-start、drag-stop、drag-cancel 之一。按下轨道不算（滑块到达指针下方并开始移动后，会成为拖动）",
+ "nsnyddnt": "每次交互后滑块的状态（v-model:thumb-state）"
+}

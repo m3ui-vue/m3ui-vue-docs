@@ -1,0 +1,23 @@
+{
+ "7z8mzflr": "Campos de pagamento com cartão: número, validade, código de segurança e, opcionalmente, o nome do titular, com uma prévia do cartão ao vivo que vira enquanto o código de segurança é digitado. O número é agrupado como a bandeira o imprime (4-6-5 no American Express), a bandeira é detectada pelos primeiros dígitos, e cada campo é verificado: comprimento, dígito verificador de Luhn, validade futura e o comprimento do código para essa bandeira.",
+ "5bpzfxxg": "Ele só coleta e verifica o que é digitado: não gera tokens nem envia nada. Entregue o valor ao SDK do seu provedor de pagamentos. As verificações também são exportadas separadamente: <0>detectCardBrand</0>, <1>luhnCheck</1>, <2>formatCardNumber</2>, <3>isValidCardNumber</3>, <4>isValidExpiry</4>.",
+ "mevfm4fy": "Cartão com prévia",
+ "zoyge7du": "Experimente 4242 4242 4242 4242 (Visa), 3782 822463 10005 (American Express, código de 4 dígitos) ou 5555 5555 5555 4444 (Mastercard). O foco avança sozinho; o cartão vira no código de segurança.",
+ "df0my1gg": "Formulário de pagamento",
+ "3gx127kp": "validate() (por uma ref de template) mostra o erro de cada campo e retorna se todos são válidos. errors mostra mensagens do seu servidor; um número terminado em 0002 é \"recusado\" aqui.",
+ "6xtnk59c": "Seu próprio logo de bandeira",
+ "5584ejal": "O slot brand substitui o nome da bandeira na prévia, por exemplo pelos seus próprios logos.",
+ "5cqhj7pe": "Por uma ref de template: <0>validate()</0> (mostra todos os erros, retorna um booleano), <1>valid</1>, <2>brand</2> e <3>focus(field?)</3>.",
+ "d84yzedn": "Valor do cartão (v-model): { number (só dígitos), expiry (MM/YY), cvc, name? }",
+ "ffpwu64j": "Mostra a prévia do cartão acima dos campos",
+ "cleyei7x": "Adiciona o campo \"Nome no cartão\"",
+ "1p9wrm9w": "Estilo visual dos campos",
+ "8p7o4q50": "Passa o foco para o próximo campo quando um está completo e válido",
+ "izqjk5ou": "Mensagens de erro mostradas independentemente das verificações incluídas, por exemplo uma recusa do servidor",
+ "2ury6bk3": "Desativa todos os campos",
+ "x5gvgdwo": "Dentro de um MForm ou com rules, um cartão vazio falha (um vazio opcional passa; um digitado pela metade, nunca)",
+ "p5qxtc3w": "Substitui o nome da bandeira na prévia (por exemplo, pelo seu próprio logo)",
+ "yuguzh39": "Emitido a cada mudança",
+ "zs0xrxk4": "Emitido quando todos os campos se tornam válidos",
+ "7mxyifhj": "Emitido quando a bandeira detectada muda"
+}

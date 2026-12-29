@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "L’état et les actions du MFloorPlan englobant, depuis un composant placé dans son slot <0>#overlay</0>. En dehors, la ref de template du plan offre la même chose via <1>plan.context</1> (c’est ainsi que MFloorPlanToolbar et MFloorPlanInspector fonctionnent n’importe où). Chaque modification faite par ce biais est une étape de l’historique d’annulation du plan.",
+ "iu5zo8i7": "Pour un contrôle qui peut se trouver dans le plan ou n’importe où ailleurs, <0>useFloorPlanContext(plan?)</0> prend la ref de template du plan (ou son contexte, un getter, ou rien) et donne un contexte calculé : le plan fourni, sinon celui qui l’englobe, sinon <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector et MFloorPlanLegend l’utilisent pour leur prop <2>plan</2>.",
+ "5kdzvc49": "Votre propre bandeau",
+ "fp6su6iz": "Compte les tables et les places, et ajoute une table pour deux via le plan (l’annulation la retire ensuite).",
+ "rabnqdgg": "Les v-models du plan (y écrire n’est pas une étape annulable ; utilisez update)",
+ "wvjasy62": "Les tables sélectionnées, la zone, le mur ou le décor choisi, l’outil d’édition",
+ "pghocs4x": "Si l’édition est active, les types de décor (intégrés + les vôtres), les statuts, sa taille en unités du plan",
+ "tq2rt0j0": "Ajoute un élément (au milieu du plan sauf position donnée), aussitôt sélectionné ou choisi",
+ "lrzgtqpk": "Modifie une table, une zone, un mur ou un élément de décor : une étape annulable (des modifications rapprochées du même élément n’en font qu’une)",
+ "mjxrubu6": "Suppr et Ctrl+D",
+ "qztbi9qj": "Réunit des tables (canMerge peut refuser) et les sépare",
+ "i4adg3sl": "Historique",
+ "qr5zuwg9": "Aligne les tables, en répartit trois ou plus à intervalles égaux",
+ "6d4ckq36": "Le niveau de zoom (1 : le plan entier) et ce que les boutons de zoom peuvent faire",
+ "vmlgb3z5": "Ce que font les boutons de zoom, avec un ressort : pour vos propres contrôles de zoom"
+}

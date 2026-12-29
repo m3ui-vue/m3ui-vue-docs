@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "Una lista de misiones, cada una con sus objetivos (casillas, o contadores como 4 / 6 con su propia barra), su progreso general (solo los objetivos obligatorios; los contadores, según su fracción), chips de recompensas y un encabezado que la contrae (MCollapse). Al completar el último objetivo obligatorio, la misión celebra una vez: su insignia se transforma en un sol y estalla con el resorte de Expressive, la tarjeta pasa al color de éxito, <0>complete</0> se emite y se anuncia, y hay confeti con <1>celebrate</1>. Con <2>editable</2>, los objetivos se pueden marcar y contar. No es un componente de la especificación de M3.",
+ "izw8qxvb": "Registro de misiones",
+ "7sebr7kc": "Objetivos editables con v-model:quests, misiones abiertas con v-model:expanded y confeti al completarlas. Termina la de las hierbas (tres raíces más y un musgo) para verlo.",
+ "usdvofcv": "Checklist de onboarding",
+ "4cxqo200": "Las mismas piezas para el onboarding de un producto, con un botón de reclamar desde el slot actions cuando todo está hecho.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests con editable)",
+ "gtn0wp45": "Ids de las misiones abiertas (v-model:expanded). Sin definir: todas abiertas, y el componente lleva la cuenta",
+ "6y4nsd2b": "Los objetivos con casilla se alternan y los contadores tienen botones − / +",
+ "r3jqezhr": "Confeti desde una misión cuando se completa (useConfetti)",
+ "pmgowg3x": "Color de énfasis para las misiones sin uno propio: un rol de M3 o cualquier color CSS",
+ "s8ls1f4n": "Nombre accesible (por defecto, el del locale: \"Misiones\")",
+ "wb0xal4b": "Cambió un objetivo (editable)",
+ "oznwd4ji": "Se abrió o se cerró una misión",
+ "z3lmdh54": "Se completaron todos los objetivos obligatorios de la misión (una vez por cada vez que se completa)",
+ "fruzq2dx": "Contenido de la fila de un objetivo en lugar de su etiqueta",
+ "3n3jjiyp": "Al final de una misión abierta: un botón de seguir, abandonar o reclamar"
+}

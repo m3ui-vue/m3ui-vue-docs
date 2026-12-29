@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "O estado e as ações do MDrawCanvas que envolve o componente, a partir do slot padrão dele: a barra de ferramentas e o painel de camadas são construídos sobre ele, e os seus também podem ser. Fora do canvas, a ref de template dele expõe as ações. Vem de <0>/draw</0>.",
+ "7vhmk742": "Sua própria barra lateral",
+ "0zzhz6k1": "Uma barra vertical com algumas ferramentas, um controle deslizante de tamanho e um contador de páginas, no lugar do MDrawToolbar.",
+ "8suj6h32": "Graváveis: o canvas acompanha (e seus v-models são atualizados)",
+ "81r0hnkm": "O desenho e os ids selecionados",
+ "xdcesnv9": "As camadas, a de baixo primeiro, e aquela em que entram os novos itens",
+ "v5vono2e": "Modo de páginas",
+ "8a86bqos": "Edição",
+ "dfmwt6k6": "O desenho ou uma página como texto SVG ou blob PNG"
+}

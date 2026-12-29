@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Envolve o MIconButton e o troca por uma marca de confirmação durante resetDelay ms depois de copiar com sucesso.",
+ "e1gx1ajq": "Copiar para a área de transferência",
+ "qwe55v0x": "Emite copied com o valor copiado, ou error se o navegador recusar a escrita na área de transferência.",
+ "s96vpr65": "Texto copiado para a área de transferência ao clicar",
+ "c81w98in": "Ícone exibido em repouso",
+ "hobj6cyf": "Ícone exibido logo depois de copiar com sucesso",
+ "fxoj2vze": "aria-label em repouso; padrão: o texto copy do locale",
+ "xgegcd5d": "aria-label logo depois de copiar com sucesso; padrão: o texto copied do locale",
+ "gf24m2a7": "Estilo visual (o mesmo do MIconButton)",
+ "9tcguvng": "Forma do botão",
+ "5r1a4puo": "Desativa o botão",
+ "1dsoa535": "Milissegundos até o ícone voltar ao repouso depois de copiar",
+ "3rcf5peq": "Emitido com o valor copiado depois de uma escrita bem-sucedida na área de transferência",
+ "lwm693lv": "Emitido se o navegador recusar a escrita na área de transferência"
+}

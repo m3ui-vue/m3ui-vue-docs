@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "A aba aberta (v-model:tab)",
+ "zlz1vpf7": "O lado da resposta de um cliente de API: um chip de status com a cor de sua classe, o tempo e o tamanho, e abas para o corpo, os cabeçalhos e os cookies (extraídos de Set-Cookie). O JSON aparece formatado como uma árvore do MJsonViewer, com uma visualização bruta ao lado; o HTML tem prévia em um frame com sandbox (sem scripts), e as imagens aparecem como imagens. Copiar e baixar ficam no cabeçalho. Combine-o com <0>MApiRequest</0>. Não é um componente da especificação do M3.",
+ "4c7bspbn": "Tipos de resposta",
+ "jgosumos": "JSON (com cookies), uma página HTML com prévia, uma imagem, um 4xx, um 5xx e um erro de rede.",
+ "4ugzhzrp": "Com MApiRequest",
+ "kc7kd90o": "O cliente completo, com uma API fictícia que responde na página.",
+ "hpq2nisp": "Status HTTP; o chip é success para 2xx, info para 1xx e 3xx, warning para 4xx, error para 5xx e 0 (erro de rede)",
+ "iiw9x3ob": "Texto depois do código (OK, Not Found…)",
+ "9t81aifn": "Quanto tempo levou (ms)",
+ "oel5d256": "Tamanho da resposta em bytes",
+ "e6fug6m8": "Cabeçalhos da resposta; os pares (ou um valor de Record com quebras de linha) preservam vários Set-Cookie",
+ "alnidt3e": "Texto, um valor já analisado (exibido como JSON), uma URL data: / http de uma imagem ou um Blob",
+ "j2petqla": "Decide entre JSON formatado, prévia de HTML ou prévia de imagem",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "Aguardando a resposta (MLoadingIndicator)",
+ "cfcv305n": "Um erro de rede exibido no lugar do corpo",
+ "fjknqjyy": "Nome do arquivo baixado",
+ "zr45nv6n": "Altura da área do corpo",
+ "5b4ez87c": "Exibido antes de haver uma resposta",
+ "bnur3ad1": "Botões extras no cabeçalho, antes de copiar e baixar",
+ "ap5nq7j1": "A aba mudou"
+}

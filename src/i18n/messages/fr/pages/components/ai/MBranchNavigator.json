@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "Le sélecteur « ‹ 2/3 › » sous un message qui a plusieurs versions (il a été modifié, ou sa réponse régénérée). Les flèches font passer le fil à la version précédente ou suivante, suivie jusqu’à sa réponse la plus récente ; il se masque tout seul quand il n’y en a qu’une. Il utilise la même liste à plat que <0>MConversationTree</0>. Ce n’est pas un composant M3.",
+ "sc22mb02": "Réponses régénérées",
+ "yrszoowo": "Appuyez plusieurs fois sur régénérer, puis revenez en arrière dans les versions.",
+ "bf5djgkp": "Toute la conversation (la même liste que MConversationTree)",
+ "3mk4j28h": "Le message du fil actif dont il change la version",
+ "bcakbaa4": "L’id de la feuille active",
+ "r6l810tj": "L’affiche aussi avec une seule version",
+ "mm7xrduo": "Désactive les flèches (pendant le streaming d’une réponse)",
+ "dbiltt64": "Le fil est passé à une autre version (sa feuille la plus récente)",
+ "3ihg2vcn": "Idem, sous forme d’événement simple"
+}

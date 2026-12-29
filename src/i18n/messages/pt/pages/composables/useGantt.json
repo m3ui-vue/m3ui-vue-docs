@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "Histórico",
+ "60aotie3": "Sua própria barra de status",
+ "8c5fui95": "O estado e os controles do MGantt que envolve o componente, a partir do slot padrão dele. Fora dele, a ref de template do MGantt expõe o mesmo (com as refs desembrulhadas). <0>useResourceTimeline()</0> faz o mesmo para um MResourceTimeline. Vem de <1>/gantt</1>.",
+ "8465bp4y": "Lê o fim do caminho crítico e a folga da tarefa selecionada; Pull in agenda tudo para começar assim que possível.",
+ "cvf0b1u1": "As tarefas como aparecem no gráfico (com os resumos consolidados), a seleção, os resumos recolhidos",
+ "9iwuv91j": "A escala nomeada mais próxima e o zoom",
+ "t4adpw3t": "Zoom com mola, em torno do meio da visualização",
+ "h4hkudze": "Rola até uma data (padrão: agora) ou uma tarefa (expandindo o que a esconde)",
+ "i7zzbtr6": "Recolhe resumos",
+ "r08lrjex": "Edição, em etapas que podem ser desfeitas (remover leva junto os filhos e as dependências deles)",
+ "oagg99d6": "Dependências (link recusa ciclos e duplicatas)",
+ "94g4x5ds": "scheduleTasks sobre as tarefas, com o calendário do MGantt; pode ser desfeito",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, esteja o gráfico destacando o caminho crítico ou não",
+ "ms4ml104": "O dia sob uma coordenada x da página (para soltar algo ali)",
+ "5mzhjsp9": "Se a lista de tarefas está oculta, e como ocultá-la ou mostrá-la",
+ "o0pmo3na": "Ajusta o zoom e a rolagem para que todas as tarefas caibam na largura",
+ "z654rz1d": "As reservas, a seleção e os ids que se sobrepõem além da capacidade",
+ "cr59b8v4": "Edição, podendo desfazer",
+ "b3om7bda": "A hora e o recurso sob um ponto da página"
+}

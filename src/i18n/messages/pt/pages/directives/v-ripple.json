@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "O ripple do Material 3 ao pressionar, o mesmo que usam os botões, chips, cards, itens de lista e de menu, botões segmentados e controles de seleção da biblioteca, em qualquer elemento seu: blocos, botões próprios, linhas. Ele se espalha a partir de onde o ponteiro pressionou, na cor do texto do elemento, a menos que você defina outra. Pressionar um controle dentro do elemento (um botão em um card) não gera ripple no elemento. Para desligar o ripple em todo lugar, passe <0>ripple: false</0> a <1>createM3UI()</1> ou defina <2>data-m3-ripple=\"off\"</2> em <3><html></3>.",
+ "hh9hcrxu": "Adicione v-ripple a qualquer elemento. Ele é recortado nos cantos arredondados do elemento, sem precisar de overflow-hidden.",
+ "gan0vhzb": "Passe uma cor CSS, ou um token do tema para que ele acompanhe a paleta e o modo escuro.",
+ "h7c3h4vj": "Como desligar",
+ "mxc1x5ri": "Vincule false, ou { disabled }, ao estado do próprio elemento.",
+ "e31gscb4": "Botões: rippleColor",
+ "tbtk517d": "Os botões da biblioteca usam o mesmo ripple e recebem a cor dele pela prop rippleColor.",
+ "mawffni6": "Cada ripple é desenhado em sua própria camada dentro do elemento, com <0>border-radius: inherit</0>, então acompanha os cantos do elemento, mesmo enquanto eles são animados",
+ "xn97z7ua": "Um elemento com <0>position: static</0> passa a <1>relative</1> na primeira vez que é pressionado; um absolute, fixed ou sticky mantém sua posição",
+ "ur5p0z0u": "Só o botão principal inicia um ripple (clique esquerdo, toque, caneta); o clique direito não",
+ "7iseyv27": "Use-a em elementos HTML. Em um componente, ela vai para o elemento raiz dele, e o Vue a ignora em componentes com mais de uma raiz",
+ "k5w6t5ov": "O visual do ripple (450ms, 15% de opacidade) vem da classe <0>.m3-ripple</0> na folha de estilos do tema da biblioteca",
+ "f0r0brkc": "O que v-ripple aceita",
+ "9j398zbh": "Ripple ligado, na cor do texto do elemento",
+ "2vqeisqb": "Sem ripple (igual a { disabled: true })",
+ "808pki9q": "Ripple ligado, nessa cor CSS (igual a { color })",
+ "1lyvyeg0": "As duas configurações de uma vez",
+ "h2bxtz54": "Sem ripple enquanto for true; vincule ao estado desativado do elemento",
+ "vy02nzs4": "Qualquer cor CSS ou token (var(--color-primary)); padrão: currentColor",
+ "ae70i2sg": "Desenha o ripple neste elemento em vez do host, recortado na forma dele (a camada redonda em volta de uma caixa de seleção, por exemplo). Recebe o host, então os itens de um v-for podem apontar para uma parte de cada um: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "Cresce a partir do centro em vez do ponteiro, como em um controle de seleção"
+}

@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "テキストを <1>MMarkdown</1> で markdown として描画する <0>MAiMessage</0> です。見出し、リスト、表、引用、リンク、そしてコピーボタン付きでハイライトされたコードブロックに対応しています。chunk が届くたびに再描画し、カーソルは最後の段落に付いて動きます。エントリーポイントは <2>@m3ui-vue/m3ui-vue/markdown</2> なので、オプションの peer dependency である markdown-it はメインのエントリーに入りません。テキスト中の生の HTML は決して描画されません。",
+ "ra6xkjtq": "ストリーミングされる markdown",
+ "hy3lv078": "ボタンを押すと、返信がもう一度ストリーミングされます。表、コードブロック、引用が、テキストの到着に合わせて形になっていきます。",
+ "ncldod4o": "MAiMessage のすべての prop（role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error）、イベント、#content を除く slot",
+ "2vrcg0gg": "単独の改行を <br> に変換する",
+ "ru514pke": "裸の URL をリンクにする"
+}

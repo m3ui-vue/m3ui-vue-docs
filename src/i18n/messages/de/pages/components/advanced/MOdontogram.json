@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "Ein Zahnschema. Jeder Zahn hat seine fünf Flächen (mesial zur Mittellinie hin, bukkal zu den Lippen hin) und Befunde für den ganzen Zahn: fehlend, zu extrahieren, Krone, Wurzelkanal, Implantat. Wähle einen Befund und tippe dann auf eine Fläche oder die Nummer eines Zahns; erneutes Tippen entfernt ihn. Per Tastatur ist jeder Zahn ein Halt: Pfeile bewegen, M / D / B / L / O tragen eine Fläche ein, Enter einen Befund für den Zahn, Entf löscht.",
+ "1a7jigr4": "Schema für Erwachsene",
+ "3tpxxc2x": "Eine erfasste Person. Wechsle zur Universal-Nummerierung, um dasselbe Schema mit den Schlüsseln 1–32 zu sehen (die Schlüssel des Werts richten sich nach der verwendeten Nummerierung).",
+ "nlmdc4db": "Milchzähne",
+ "p3tbtodh": "dentition=\"primary\" zeigt die 20 Milchzähne, hier mit den Universal-Buchstaben A–T.",
+ "hmrytdja": "Zahnnummer → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "Ausgewählter Befund oder \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) oder Universal (1–32, A–T)",
+ "5lwgz5bk": "32 bleibende Zähne oder 20 Milchzähne",
+ "rvnw5osl": "Blendet die Befundauswahl aus",
+ "zkejsd82": "Zeigt das Schema, ohne dass es sich ändern lässt",
+ "1kz92kbe": "Ersetzt die Befundauswahl",
+ "v8cxshlq": "Das Schema hat sich geändert",
+ "5qv4sed9": "Ein Befund wurde ausgewählt",
+ "3nn58380": "Ein Zahn hat sich geändert (condition null = gelöscht)"
+}

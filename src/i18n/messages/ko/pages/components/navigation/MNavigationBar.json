@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "M3의 클래식 80dp 하단 탐색 바입니다. 3~5개의 목적지가 있으며, 각각 레이블 위에 알약 모양 표시기에 담긴 아이콘이 놓입니다. 배지, 링크, 비활성화된 항목을 지원합니다. 선택된 항목의 표시기는 스프링으로 커지며 페이드 인합니다.",
+ "hrs3m976": "하단 탐색",
+ "ktwekk8y": "알약 모양 표시기와 배지가 있는 모바일 하단 탐색 바입니다. selectedIcon은 항목이 선택된 동안 아이콘을 바꿉니다(Alerts).",
+ "voynri1l": "선택 시 아이콘 채우기",
+ "yssh1sg9": "fill-selected는 Material Symbols의 FILL 축을 사용해 선택된 항목의 아이콘 자체를 채워서 그리므로 selectedIcon을 따로 지정할 필요가 없습니다. 선택이 옮겨지면 부드럽게 채워집니다. 항목에 fillSelected: false를 지정하면 제외할 수 있습니다(Settings). Compose에는 없는 추가 기능입니다.",
+ "87r0buaa": "선택된 레이블만 표시",
+ "w0tgvejl": ":always-show-label=\"false\"는 선택된 항목의 레이블만 표시합니다. 아이콘은 가운데에 있다가 레이블이 페이드 인하면 위로 올라갑니다. disabled는 항목을 38%로 흐리게 하고 선택할 수 없게 만듭니다(Wallet).",
+ "uvrqghsn": "활성 항목의 값, v-model",
+ "ijt4wlb8": "탐색 바 항목의 배열(아래 타입 참조)",
+ "uelfoydf": "모든 항목의 레이블 표시. false면 선택된 항목만 레이블을 표시하고 아이콘이 위로 올라가 자리를 만듦(Compose의 alwaysShowLabel). 선택되지 않은 항목도 보조 기술에는 레이블이 제공됨",
+ "k8nnd925": "페이지가 아래쪽 및 양옆의 안전 영역(제스처 바, 노치) 아래까지 그려질 때 그만큼 바에 안쪽 여백을 추가. 화면 맨 아래에 놓이지 않는 바에서는 끌 것",
+ "2yvyee6l": "selectedIcon을 따로 지정하는 대신 선택된 항목의 아이콘을 채워서 그림(Material Symbols의 FILL 축, 200ms 동안 부드럽게 전환). Compose에는 없는 추가 기능. 항목의 selectedIcon이 우선하며, 항목 자체의 fillSelected가 이 값을 재정의",
+ "u42gupoc": "컨테이너 색상. Compose의 containerColor와 같음: M3 역할('surface-container-high') 또는 임의의 CSS 색상(없애려면 'transparent')",
+ "m33psn3l": "콘텐츠 색상(Compose의 contentColor): 텍스트 색상과 --m3-content-color. 기본값은 containerColor 위에 쓰는 역할(contentColorFor)이며, 항목은 자체 색상을 유지",
+ "drrczgx7": "항목을 클릭할 때 발생, v-model에 사용",
+ "g65yh8lf": "항목이 선택된 동안 표시할 아이콘(Compose는 채워진 아이콘으로 바꿈). 기본값은 icon",
+ "4lxlz74d": "이 항목에 대해 바의 fillSelected를 재정의(Compose에는 없는 추가 기능)",
+ "yy79yhj0": "아이콘에 표시할 숫자 배지",
+ "tbs1xuql": "숫자 대신 작은 점 배지 표시",
+ "rq8wxap4": "선택할 수 없음: 아이콘과 레이블이 38%로 흐려지고 호버 효과 없음"
+}

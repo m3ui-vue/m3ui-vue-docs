@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "O <0>MAppBarRow</0> empilhado de cima para baixo (o <1>AppBarColumn</1> do M3 Expressive), para uma barra de ferramentas vertical: o que não cabe na altura vai para um menu ⋯. Os mesmos itens, slots e eventos do MAppBarRow.",
+ "qz96uqdh": "Barra de ferramentas flutuante vertical",
+ "8qvq6w95": "Uma barra de ferramentas flutuante vertical se ajusta ao seu conteúdo, então dê à coluna uma max-height: diminua-a e as últimas ferramentas passam para o menu ⋯.",
+ "rf8eegqv": "As ações, da mais importante para a menos importante (os mesmos itens do MAppBarRow)",
+ "ccu1ttm0": "Máximo de itens exibidos antes que o resto vá para o menu (no máximo maxItemCount − 1 quando há mais itens que isso)",
+ "4dfa9er8": "Nome acessível e tooltip do botão ⋯"
+}

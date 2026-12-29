@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "位于 <0>MMap</0> 角落的地点搜索卡片，通过 provider 搜索：默认为 Nominatim（按 Enter 才搜索，这是 Nominatim 使用政策的要求），也可以是你自己的任意函数。选择地点后，地图会飞到该处或适应其范围，并添加标记。",
+ "hqdf0ye1": "搜索地点",
+ "am4p8lbj": "搜索阿根廷的某个地点并按 Enter；选择一个结果即可飞到那里。",
+ "sk17hhnu": "在哪里搜索：函数 (query, signal)，返回地点（{ label, lngLat, bbox?, type? }）。可用 nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded })，或你自己的函数（你的服务器、样式的搜索服务）。",
+ "2gnpb34d": "所在的角落。",
+ "wrt2qb7d": "输入框的占位文字（默认为“搜索地点”）。",
+ "frxm67tf": "结果没有范围时使用的缩放级别。",
+ "icbclxmg": "标记所选的地点。",
+ "7ho8ho8q": "输入时即搜索（带防抖），适用于允许这样做的 provider。",
+ "4neamjxj": "选择结果时触发（地图已飞到该处）。"
+}

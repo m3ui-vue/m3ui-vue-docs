@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "The enclosing MFloorPlan's state and actions, from a component in its <0>#overlay</0> slot. Outside it, the plan's template ref has the same as <1>plan.context</1> (that's how MFloorPlanToolbar and MFloorPlanInspector work anywhere). Every change made through it is a step of the plan's undo history.",
+ "iu5zo8i7": "For a control that may sit inside the plan or anywhere else, <0>useFloorPlanContext(plan?)</0> takes the plan's template ref (or its context, a getter, nothing) and gives a computed context: the plan given, else the enclosing one, else <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector and MFloorPlanLegend use it for their <2>plan</2> prop.",
+ "5kdzvc49": "A Strip of Your Own",
+ "fp6su6iz": "Counts tables and seats, and adds a two-top through the plan (then undo takes it back).",
+ "rabnqdgg": "The plan's v-models (writing them is not an undo step; use update)",
+ "wvjasy62": "Selected tables, the picked zone / wall / decor, the editing tool",
+ "pghocs4x": "Whether it edits, the decor kinds (built-in + yours), the statuses, its size in plan units",
+ "tq2rt0j0": "Add one (at the plan's middle unless placed), selected or picked",
+ "lrzgtqpk": "Change a table, area, wall or decor item: an undo step (quick consecutive changes to the same thing are one)",
+ "mjxrubu6": "Delete and Ctrl+D",
+ "qztbi9qj": "Join tables (canMerge may refuse) and split them",
+ "i4adg3sl": "History",
+ "qr5zuwg9": "Line tables up, space three or more evenly",
+ "6d4ckq36": "The zoom level (1: the whole plan) and what the zoom buttons can do",
+ "vmlgb3z5": "What the zoom buttons do, on a spring: for zoom controls of your own"
+}

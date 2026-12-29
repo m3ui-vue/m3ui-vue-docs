@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "Ao arrastar e a cada tecla pressionada",
+ "fpintf54": "Quando um arraste ou uma tecla termina",
+ "1yipkon0": "O círculo trigonométrico para aulas de trigonometria: arraste o ponto para definir um ângulo e veja seu seno, cosseno e tangente como segmentos, com os ângulos notáveis marcados e seus valores exatos na leitura. O ponto é um controle deslizante para o teclado: as setas avançam um grau (com Shift, 15°), Page Up/Down saltam entre os ângulos notáveis, Home volta a 0. De <0>/math</0>, sem dependências.",
+ "lsms7qvc": "Seno, cosseno e tangente",
+ "0kbe4yy9": "Arraste em qualquer lugar da figura: perto de um ângulo notável, o ponto cai nele, e a leitura mostra os valores exatos.",
+ "tnxmtkez": "Em radianos",
+ "r3hxhzx1": "unit rad coloca o model e a leitura em radianos; labels rad escreve os ângulos notáveis como múltiplos de π.",
+ "viyizg0w": "Sua própria leitura",
+ "qi8nz6tq": "O slot readout recebe os valores; aqui, uma única linha abaixo de um círculo menor sem rótulos.",
+ "h2n63w4s": "O ângulo (v-model), em unit",
+ "uormensg": "Graus ou radianos, para o model e a leitura",
+ "wxqoq0p0": "Quais segmentos desenhar: o cosseno no eixo x, o seno até o ponto, a tangente na reta x = 1",
+ "tvy5ktno": "Marca os múltiplos de 30° e 45°",
+ "w954vied": "Como os ângulos notáveis são rotulados (radianos como múltiplos de π)",
+ "mcbmjue4": "Graus por seta do teclado, e a que valor um arraste se arredonda (0 para nenhum)",
+ "ogc1qir3": "Um arraste a esta quantidade de graus ou menos de um ângulo notável cai nele (0 para desativar)",
+ "1yu9olsg": "O ângulo e seus sin, cos e tan abaixo da figura, exatos para os ângulos notáveis (√3/2)",
+ "foejxc30": "Maior largura em px; encolhe com seu contêiner",
+ "n2i0a7yr": "Sem arrastar nem usar teclas",
+ "3d1x3u5z": "Substitui os valores abaixo da figura (tan é null em 90° e 270°)"
+}

@@ -1,0 +1,19 @@
+{
+ "03amm2og": "Uma calculadora científica sobre o analisador de expressões da própria biblioteca (sem <0>eval</0>): precedência e parênteses, prévia do resultado ao vivo, graus ou radianos, funções inversas atrás de <1>2nd</1>, teclas de memória, <2>Ans</2> e um histórico em que você toca para reutilizar um resultado. As teclas são botões do M3 Expressive que se transformam ao serem pressionados. Com o foco nela, o teclado também funciona: dígitos, operadores, <3>^</3>, parênteses, <4>%</4>, Enter, Backspace, Escape e colar uma expressão. De <5>/math</5>.",
+ "zfwkb25a": "Científica, com histórico",
+ "bwhjo5i3": "Com largura suficiente, o histórico fica ao lado do teclado; toque em uma entrada para reutilizar seu resultado. A unidade de ângulo e o histórico são v-models.",
+ "ogf1p9mi": "Tamanho de celular",
+ "kpp8ms7h": "Em uma calculadora estreita, o histórico fica atrás do botão de relógio no topo.",
+ "wcwowmc6": "Sem as teclas científicas e de memória, e sem o histórico.",
+ "ae59b36m": "Graus ou radianos para a trigonometria (v-model:angle)",
+ "18ays7n5": "Os cálculos feitos até agora, do mais novo ao mais antigo: { expression, result } (v-model:history)",
+ "ejegor68": "Máximo de cálculos guardados",
+ "3btxqegd": "As teclas científicas acima do teclado básico",
+ "h6wqpjw1": "As teclas de memória (MC, MR, M+, M−)",
+ "c4rik1kz": "O histórico: ao lado do teclado quando há espaço, atrás de um botão caso contrário",
+ "b5r8vvfm": "Idioma BCP-47 dos números; padrão: o do app",
+ "n7j0f4ut": "Um cálculo terminou",
+ "jj3h0lca": "A tecla DEG/RAD foi pressionada",
+ "ehok4mmk": "Depois de cada cálculo e quando o histórico é limpo",
+ "se8g3zff": "Substitui a lista do histórico; use(entry) coloca o resultado dela na expressão"
+}

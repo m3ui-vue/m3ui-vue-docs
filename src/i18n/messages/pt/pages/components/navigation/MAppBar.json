@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "Cor de fundo",
+ "158xqzwv": "Uma barra de apps simples e genérica baseada em slots, com áreas inicial, padrão e final: uma alternativa mais leve ao MTopAppBar para quando você não precisa das suas variantes nem dos seus layouts de título. Para a barra de apps inferior do Material 3, use <0>MBottomAppBar</0>.",
+ "okuiwvb7": "Barra de apps",
+ "d3fuos6p": "Barra de apps simples baseada em slots, com áreas inicial, padrão e final.",
+ "3r5lrdol": "Com borda",
+ "w8kdyfk6": "Use a prop bordered para adicionar uma borda inferior em vez de elevação.",
+ "9qi678to": "Adiciona elevação com sombra",
+ "thybmyl8": "Altura compacta (48px em vez de 64px)",
+ "tj0u2el6": "Adiciona uma borda inferior (border-outline-variant)",
+ "8tzyowc1": "Área inicial (por exemplo, botão de voltar, ícone de menu)",
+ "czbyu8o7": "Conteúdo principal (texto do título)",
+ "4lypi1fb": "Botões de ação no final"
+}

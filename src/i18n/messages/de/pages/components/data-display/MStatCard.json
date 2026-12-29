@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Zeigt statt des Werts ein Skeleton als Platzhalter",
+ "wdurpenx": "Eine kompakte Karte für Kennzahlen – Titel, Wert, optionales Icon und Trendanzeige, mit integriertem Skeleton während des Ladens.",
+ "ogjp346d": "Kennzahlkarten",
+ "kf25uzyb": "Zeigen wichtige Kennzahlen mit Trendanzeige und Icon.",
+ "6mxjqq7e": "Ladezustand",
+ "uzskcl67": "Kennzahlkarte mit einem Skeleton als Platzhalter, solange Daten laden.",
+ "o7afpol4": "Footer-Slot",
+ "rdkmq916": "Mit dem Slot #footer fügst du neben der Trendzeile weitere Inhalte hinzu – einen Link, eine zweite Kennzahl, was du willst.",
+ "35do9mlr": "Animierter Wert",
+ "3k36q75g": "Mit animated rollt ein numerischer Wert von 0 hoch, wenn die Karte erscheint (ein Dashboard, das erst gezeichnet wird, wenn die Daten schon da sind), und danach zu jedem neuen Wert; format und locale formatieren ihn wie bei MAnimatedNumber.",
+ "stij0shz": "Beschriftung der Kennzahl – erforderlich",
+ "lym823kl": "Hauptwert der Kennzahl – erforderlich",
+ "ta31czii": "Material Symbol, das rechts in einem farbigen Container erscheint",
+ "3k79kfw2": "Prozentuale Veränderung – positiv: grün/aufwärts, negativ: rot/abwärts, null: neutral/unverändert",
+ "197rgnav": "Text neben der Trendanzeige (z. B. „ggü. Vormonat“); nur mit einem Trend sichtbar",
+ "icmnl83x": "Containerfarbe des Icons",
+ "iirtaaer": "Ein numerischer Wert rollt von 0 hoch, wenn die Karte erscheint, und danach zu jedem neuen Wert (gezeichnet von MAnimatedNumber, mit format und locale). Bei reduzierter Bewegung erscheint er sofort",
+ "w5d5641j": "Optionen von Intl.NumberFormat für einen numerischen Wert (Währung, Prozent, kompakt…), animiert oder nicht",
+ "oxtsetue": "BCP-47-Sprache für format; standardmäßig die Locale der App",
+ "2e6u95y3": "Der Wert, nach deinen Vorstellungen gezeichnet (ersetzt den Text oder, mit animated, die rollende Zahl)",
+ "9s66xzlc": "Zusätzlicher Inhalt nach der Zeile mit Trendanzeige und Beschriftung (wird nur gerendert, wenn trend oder dieser Slot vorhanden ist)"
+}

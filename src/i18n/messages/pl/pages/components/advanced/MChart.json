@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "Cienka nakładka na Chart.js – wykresy liniowe, słupkowe, kołowe, pierścieniowe i radarowe, z kolorami legendy, dymków i osi, które automatycznie podążają za aktywnym motywem M3 (jasny/ciemny i każda zmiana palety). Dostępna z punktu wejścia <0>/chart</0>.",
+ "yu5d7rq0": "MChart wymaga Chart.js i vue-chartjs jako zależności peer. Zainstaluj je poleceniem: <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Podąża za motywem i paletą",
+ "jw9p3ybm": "MChart styluje osie, siatkę, legendę i dymki na podstawie bieżącego motywu, a zestawom danych bez własnych kolorów też nadaje kolory motywu: kolejno primary, tertiary, secondary, success, error i outline (w wykresie kołowym i pierścieniowym po jednym na wycinek). colors ustawia własną kolejność, z ról M3 lub dowolnych kolorów CSS. Wszystko zmienia kolory razem z motywem, paletą lub kontrastem: przełącz je tutaj, a potem najedź na punkt.",
+ "iu4m4jav": "Słupkowy i liniowy",
+ "k7h6wtij": "Wykresy z wieloma zestawami danych i własnym kolorem każdej serii.",
+ "hbapr4gs": "Kołowy i pierścieniowy",
+ "7p47im32": "Wykresy kołowe z innym kolorem każdego segmentu.",
+ "icndgwam": "Radarowy",
+ "kkj7bixw": "Wieloosiowy wykres porównawczy, idealny do porównywania zestawów funkcji.",
+ "dqn5umdo": "Własne opcje",
+ "3aoygn9a": "options jest głęboko scalane z domyślnymi opcjami MChart uwzględniającymi motyw, więc podajesz tylko to, co chcesz nadpisać – tutaj ukrycie legendy.",
+ "17hkg3qz": "Typ wykresu. Wymagane – nie ma wartości domyślnej.",
+ "dbjq2ka1": "Obiekt danych Chart.js z labels i datasets. Wymagane – nie ma wartości domyślnej.",
+ "l1stlwni": "Opcje Chart.js, głęboko scalane z domyślnymi opcjami MChart w stylu M3 (kolory legendy, dymków i osi, które automatycznie podążają za aktywnym motywem)",
+ "a6kmk9kr": "Wysokość wykresu",
+ "nqufggit": "Kolory zestawów danych, które nie ustawiają własnych, po kolei (po jednym na serię; w wykresie kołowym i pierścieniowym na wycinek): nazwy ról M3 lub dowolne kolory CSS. Podążają za motywem. Własne kolory zestawu danych zawsze mają pierwszeństwo"
+}

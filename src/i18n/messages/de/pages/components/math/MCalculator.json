@@ -1,0 +1,19 @@
+{
+ "03amm2og": "Ein wissenschaftlicher Taschenrechner auf dem eigenen Ausdrucksparser der Bibliothek (ohne <0>eval</0>): Rangfolge und Klammern, eine Live-Vorschau des Ergebnisses, Grad oder Bogenmaß, Umkehrfunktionen hinter <1>2nd</1>, Speichertasten, <2>Ans</2> und ein Verlauf, in dem du ein Ergebnis durch Tippen wiederverwendest. Die Tasten sind Buttons von M3 Expressive, die beim Drücken morphen. Mit Fokus funktioniert auch die Tastatur: Ziffern, Operatoren, <3>^</3>, Klammern, <4>%</4>, Enter, Rücktaste, Escape und das Einfügen eines Ausdrucks. Aus <5>/math</5>.",
+ "zfwkb25a": "Wissenschaftlich, mit Verlauf",
+ "bwhjo5i3": "Bei genügend Breite steht der Verlauf neben dem Tastenfeld; tippe auf einen Eintrag, um sein Ergebnis wiederzuverwenden. Winkeleinheit und Verlauf sind v-models.",
+ "ogf1p9mi": "Smartphone-Größe",
+ "kpp8ms7h": "Auf einem schmalen Rechner versteckt sich der Verlauf hinter dem Uhr-Button oben.",
+ "wcwowmc6": "Ohne die wissenschaftlichen Tasten und die Speichertasten und ohne den Verlauf.",
+ "ae59b36m": "Grad oder Bogenmaß für die Trigonometrie (v-model:angle)",
+ "18ays7n5": "Die bisherigen Berechnungen, neueste zuerst: { expression, result } (v-model:history)",
+ "ejegor68": "Höchstzahl der aufbewahrten Berechnungen",
+ "3btxqegd": "Die wissenschaftlichen Tasten über dem einfachen Tastenfeld",
+ "h6wqpjw1": "Die Speichertasten (MC, MR, M+, M−)",
+ "c4rik1kz": "Der Verlauf: neben dem Tastenfeld, wenn Platz ist, sonst hinter einem Button",
+ "b5r8vvfm": "BCP-47-Sprache für die Zahlen; standardmäßig die der App",
+ "n7j0f4ut": "Eine Berechnung ist abgeschlossen",
+ "jj3h0lca": "Die Taste DEG/RAD wurde gedrückt",
+ "ehok4mmk": "Nach jeder Berechnung und wenn der Verlauf gelöscht wird",
+ "se8g3zff": "Ersetzt die Verlaufsliste; use(entry) setzt das Ergebnis in den Ausdruck ein"
+}

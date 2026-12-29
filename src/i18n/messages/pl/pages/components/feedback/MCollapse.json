@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Pokaż więcej",
+ "h3uzm37f": "Pokazuje i ukrywa treść z animacją wysokości do jej dokładnego rozmiaru, bez żadnego mierzenia. Zamknięta treść jest inert: nie da się do niej przejść klawiszem Tab i jest ukryta przed czytnikami ekranu. Korzysta z tego <0>MExpansionPanel</0>; użyj go do każdego własnego „pokaż więcej”.",
+ "zocol0k4": "Przełącza go twój własny przycisk; w dzienniku pojawiają się after-open i after-close, gdy kończą się kolejne animacje.",
+ "w53oia9f": "Czy treść jest widoczna. Wymagany.",
+ "yzsa0ou3": "Odmontowuje treść po zamknięciu (i montuje ją ponownie przy otwarciu); domyślnie zostaje i zachowuje swój stan.",
+ "j5sez800": "Długość animacji w ms (krzywa emphasized z M3). Przy ograniczonym ruchu przełącza się od razu.",
+ "hj18xqa5": "Zakończyła się animacja otwierania.",
+ "c3szf1qn": "Zakończyła się animacja zamykania (po niej, z unmountOnClose, treść jest odmontowywana)."
+}

@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Expuesto (mediante una ref de template)",
+ "vnd44ayr": "Un lienzo con borde que captura los trazos del puntero para obtener una firma. No tiene v-model, porque una firma no es un valor simple: se lee con los eventos o con los métodos expuestos.",
+ "l37fnwne": "Captura de firma",
+ "kuq828c9": "clear(), undo(), isEmpty() y toDataURL() se exponen mediante una ref de template; están pensados para flujos de 2FA, verificación y consentimiento.",
+ "ydshlxix": "Ancho del lienzo en px",
+ "1eb2o8jn": "Alto del lienzo en px",
+ "6lbuwrir": "Grosor del trazo",
+ "1727s7k5": "Color del trazo",
+ "r4qdzy66": "Color de fondo del lienzo",
+ "o8ufdrtj": "Estilo del borde del contenedor",
+ "ibc9algg": "Deshabilita el dibujo",
+ "hvd2j31x": "Dentro de un MForm o con rules, hay que dibujar una firma (su valor en el formulario es la data: URL del PNG)",
+ "d0ux6874": "Se emite en el primer pointerdown de un trazo nuevo",
+ "7u03uc2j": "Se emite al terminar un trazo, con una data: URL del lienzo en PNG",
+ "915pyz5v": "Se emite junto con end, y también después de undo() — con la misma data: URL como payload"
+}

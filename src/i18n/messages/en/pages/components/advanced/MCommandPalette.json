@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "A searchable, keyboard-driven command palette — grouped commands, fuzzy-free substring search, and a global hotkey (Cmd/Ctrl+K by default).",
+ "ihayjxcl": "Command Palette",
+ "ckvpsjq6": "A searchable command palette with keyboard shortcut support. Press Ctrl+K to open, or use the button below.",
+ "aoi7dk09": "Custom Text",
+ "k6f8x4zx": "placeholder, noResultsText, and the navigate/select/close footer hints can all be overridden independently of the active locale — useful for app-specific wording.",
+ "gaiufbf2": "Open/closed state (v-model). Required — there is no default.",
+ "fwua2cfp": "Commands to search over (see the type below). Required — there is no default.",
+ "t3n681in": "Search input placeholder — falls back to the locale's own string when unset",
+ "mszh1a3f": "Empty-state text — falls back to the locale's own string when unset",
+ "f5jt421y": "Global keyboard shortcut key, combined with Cmd/Ctrl, to toggle the palette",
+ "5c5sxfhw": "Footer hint text for the arrow keys — falls back to the locale's own string when unset",
+ "b42o2zjs": "Footer hint text for Enter — falls back to the locale's own string when unset",
+ "pvf1slvg": "Footer hint text for Escape — falls back to the locale's own string when unset",
+ "wrhtdwbt": "Emitted on open/close — powers v-model",
+ "maln5sbs": "Emitted when an item is chosen (click, or Enter) — fires before the item's own onSelect callback runs",
+ "z2r081l5": "Displayed text, also matched against the search query",
+ "p36kub7z": "Keyboard shortcut label shown on the right (display only, not wired up)",
+ "41fgd7va": "Group heading the item is listed under, also matched against the search query",
+ "w6lg5i8k": "Excludes the item from the filtered/results list entirely",
+ "riebkvzt": "Called right after the select event fires and the palette closes"
+}

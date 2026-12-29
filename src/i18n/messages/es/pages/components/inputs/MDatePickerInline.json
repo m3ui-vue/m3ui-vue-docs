@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Selector de fecha",
+ "0bpxe19f": "Fechas seleccionables",
+ "g4e7wru1": "El selector de fecha integrado en la página, el <0>DatePicker</0> de Compose: un encabezado con el título, la fecha elegida como titular y un botón para pasar a escribirla, sobre la cuadrícula del mes. El valor cambia de inmediato, sin botón Aceptar. Para un campo que lo abra, usa MDatePicker; para un diálogo con Cancelar / Aceptar, MDatePicker mode=\"modal\" (el mismo interior).",
+ "frzvyush": "Elige un día y ese es el valor. El título del mes abre la cuadrícula de años; el lápiz pasa a escribir la fecha.",
+ "3uncps05": "Fecha escrita",
+ "81f0v677": "display-mode=\"input\" empieza en el DateInput de Compose: solo dígitos, los separadores del locale dibujados mientras escribes, y un error bajo el campo cuando la fecha no existe, queda fuera de yearRange o no está permitida.",
+ "82h1hfeh": "El ejemplo SelectableDates de Compose: selectableDates bloquea sábados y domingos, y selectableYears permite de 2023 en adelante (los años anteriores aparecen deshabilitados en la cuadrícula de años).",
+ "6isjp7uc": "Sin encabezado",
+ "m1m1zio1": "title en false, show-headline en false y show-mode-toggle en false dejan solo el calendario, como en Compose con title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Fecha seleccionada en formato YYYY-MM-DD (v-model). Cambia en cuanto se elige un día o se escribe una fecha completa y válida; es null mientras la fecha escrita está incompleta o no está permitida",
+ "yvjf6up8": "La cuadrícula del mes, o la fecha escrita en el orden del locale (DisplayMode de Compose). v-model:display-mode conserva lo elegido con el botón",
+ "okp1kj9q": "El título sobre el titular; false lo oculta (title = null de Compose). Por defecto, el del locale: \"Seleccionar fecha\"",
+ "hplmifkv": "Muestra el titular con la fecha elegida (\"Fecha seleccionada\" / \"Fecha introducida\" mientras no hay ninguna)",
+ "3emxhsa4": "Qué días se pueden elegir, además de min/max (SelectableDates.isSelectableDate de Compose): se llama con cada día como YYYY-MM-DD; false lo muestra deshabilitado y lo rechaza al escribirlo",
+ "z3ewe4vl": "Primer y último año que ofrece la cuadrícula de años y que admite una fecha escrita",
+ "i5et8s96": "Divide el título del mes en un botón de mes (una cuadrícula con los doce meses, para saltar a uno con un toque) y un botón de año (la cuadrícula de años). No está en M3, cuyos selectores solo saltan por año; se puede definir para toda la app con createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale para los nombres de meses y días y para el orden de la fecha escrita. Si falta, usa el locale configurado en la app (createM3UI({ locale }))",
+ "ax5u4eiz": "La fecha elegida — hace funcionar v-model",
+ "qub1y2aa": "El título sobre el titular",
+ "6rsu1m3g": "El titular: por defecto, la fecha elegida"
+}

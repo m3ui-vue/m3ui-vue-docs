@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Strzałka",
+ "78gjpx5k": "Zwykły dymek z MTooltip na dowolnym elemencie, bez opakowywania go w komponent: krótka etykieta przycisku z ikoną, ucięta nazwa, kontrolka, która wymaga podpowiedzi. Ten sam wygląd i to samo zachowanie co w MTooltip.",
+ "5ho1mvq6": "Najedź na nie myszą, przejdź do nich klawiszem Tab albo naciśnij je długo na telefonie (takie naciśnięcie nie klika przycisku).",
+ "kbodvlrm": "Położenie i opóźnienie",
+ "17kkq3o0": "Obiekt z opcjami ustawia stronę i opóźnienie przy najechaniu.",
+ "hc4e7l5d": "{ caret: true } dodaje strzałkę wskazującą element, jak caretShape z Compose (TooltipDefaults.caretSize, 16×8dp). Gdy dymek jest nad elementem lub pod nim, strzałka jest na wysokości środka elementu, a gdy obok – w połowie wysokości; przenosi się razem z dymkiem, gdy po jego stronie brakuje miejsca.",
+ "grvwp0f8": "Reaktywny tekst i wyłączanie",
+ "np6sy7td": "Tekst podąża za powiązaną wartością (nawet gdy dymek jest widoczny), a { disabled } go wyłącza.",
+ "steo50u2": "Obsługa jak w dymkach Compose: mysz pokazuje go przy najechaniu, klawiatura przy fokusie (ale nie przy fokusie po kliknięciu), a dotyk i rysik przy długim naciśnięciu, które pochłania kończące je kliknięcie; po długim naciśnięciu dymek znika 1.5s po podniesieniu palca",
+ "2j69q8e2": "Escape ukrywa go bez zamykania otaczającego okna dialogowego, a każde przewinięcie go ukrywa",
+ "j19688on": "Gdy jest widoczny, opisuje element (<0>aria-describedby</0>); jest dodawany na końcu <body>, więc nie przycina go żaden element nadrzędny",
+ "87g4n01e": "Do dymku rozbudowanego (tytuł, treść, działania) użyj <0>MTooltip</0> z <1>rich</1>",
+ "5kcgb78s": "Co przyjmuje v-tooltip",
+ "v7v43zab": "Tekst, z wartościami domyślnymi",
+ "qk5ptpqt": "Tekst i jego ustawienia",
+ "lek8cpdj": "Tekst dymku; gdy jest pusty, nic się nie pokazuje",
+ "wgmau3ri": "Strona elementu, po której pojawia się dymek (domyślnie 'top'; start/end zgodnie z kierunkiem tekstu); gdy brakuje tam miejsca, przenosi się na przeciwną i nie wychodzi poza okno",
+ "t424qxxp": "Opóźnienie pokazania przy najechaniu lub fokusie z klawiatury, w ms (domyślnie 600)",
+ "9hiihd91": "Gdy ma wartość true, dymek nigdy się nie pokazuje",
+ "rjre06zx": "Strzałka wskazująca element (caretShape z Compose): true dla domyślnego 16×8 lub rozmiar w px. Podąża za dymkiem, gdy ten przenosi się na drugą stronę. Domyślnie wyłączona"
+}

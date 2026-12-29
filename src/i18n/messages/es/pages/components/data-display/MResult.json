@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "Una pantalla de resultado completa para el final de un flujo: éxito, errores, estados vacíos y páginas de error HTTP. Cada estado trae su propio icono, colores, título y descripción, y puedes reemplazar cualquiera de ellos. Los textos por defecto salen del locale activo (<0>useLocale</0>), así que siguen el idioma que pases a <1>createM3UI({ locale })</1>.",
+ "s1mzq42p": "Estados",
+ "0rgft3pe": "Los siete estados con sus textos por defecto.",
+ "g5qx3d5m": "Pedido confirmado",
+ "japm7qz0": "Una pantalla de éxito al final de una compra, con título y descripción propios y dos acciones.",
+ "k6jyx76j": "Página no encontrada",
+ "62rcva4q": "Una ruta 404 con los textos por defecto y una forma de volver.",
+ "33ea3jpr": "Acceso denegado",
+ "b66rcgbv": "Un 403 para una página que el usuario con sesión iniciada no puede abrir; ofrece solicitar acceso o cambiar de cuenta.",
+ "ujj03o01": "Error del servidor",
+ "b0ux30sf": "Un 500 con una acción para reintentar. El slot por defecto agrega un enlace a la página de estado y una referencia del error para darle a soporte.",
+ "snddawxg": "Estado vacío",
+ "tndvqhaa": "El estado info sirve como estado vacío, con título y descripción propios y una llamada a la acción.",
+ "7vn5fmio": "Pago fallido",
+ "33034t9e": "Una pantalla de error con una acción para resolverlo y un enlace a soporte en el slot por defecto.",
+ "7mqq8equ": "Obligatoria. Determina el icono, sus colores y el título y la descripción por defecto. Los tres estados HTTP también muestran el código en letra grande encima del icono",
+ "vhbbqdwo": "Título propio; reemplaza el predeterminado del estado",
+ "wvvsarhg": "Descripción propia; reemplaza la predeterminada del estado",
+ "n0i2bcua": "Botones de acción, en una fila centrada debajo de la descripción",
+ "r007nkoy": "Contenido adicional debajo de la fila de acciones, p. ej., un enlace secundario o letra chica"
+}

@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "Kalkulator kredytu hipotecznego lub pożyczki dla ogłoszenia nieruchomości albo banku: na wejściu cena, wkład własny, oprocentowanie i okres; na wyjściu miesięczna rata, podział na kapitał i odsetki oraz roczny harmonogram spłat. Obsługuje system francuski (co miesiąc ta sama rata) i niemiecki (co miesiąc ten sam kapitał, więc raty maleją). Same obliczenia są eksportowane osobno jako <0>amortize()</0>.",
+ "lqk0tw1y": "Kalkulator do ogłoszenia",
+ "88wpps0z": "Wpisz cenę, przeciągnij wkład własny, wybierz okres. Miesięczne opłaty dodatkowe są doliczane do raty. Zmień system, aby zobaczyć malejące raty w harmonogramie niemieckim.",
+ "1pwom25y": "Wycena tylko do odczytu i same obliczenia",
+ "31raua8w": "readonly pokazuje tylko wyniki, np. we wstępnie zatwierdzonej ofercie. amortize() zwraca cały harmonogram do własnego interfejsu.",
+ "vprxw25t": "Wymagane. { price, down, rate, years } (v-model); rate to roczny %",
+ "h9x457xj": "Stała rata albo stały kapitał z malejącymi ratami",
+ "5w1wc36j": "Dostępne okresy, w latach",
+ "o8ot37y2": "Miesięczne koszty doliczane do raty: podatek, ubezpieczenie, opłaty wspólnoty",
+ "sekz2hxr": "Kod ISO 4217 do formatowania kwot",
+ "16c1xmrh": "Same wyniki, bez pól (wycena tylko do odczytu)",
+ "uz9osjyr": "Na początku pokazuje otwarty harmonogram roczny",
+ "6gpu92qq": "Zastępuje panel wyników",
+ "rt4xd37e": "Zmieniła się wartość jednego z pól"
+}

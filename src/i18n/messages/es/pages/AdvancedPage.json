@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Componentes interactivos complejos para calendarios, tableros kanban, agendas, búsqueda, gráficos, shaders y códigos.",
+ "w9ly3bq5": "Una cuadrícula de calendario mensual con eventos de colores en los que se puede hacer clic.",
+ "s80oh4ko": "Una agenda semanal o diaria con cuadrícula horaria para eventos con hora de inicio y de fin.",
+ "ar759zl8": "Un tablero kanban de arrastrar y soltar con tarjetas personalizables.",
+ "hssfscoq": "Una paleta de comandos con búsqueda, manejada con el teclado y con un atajo global.",
+ "45r3b499": "Una capa de búsqueda al estilo Spotlight para resultados asíncronos que provee tu app.",
+ "n9kwf74s": "Un wrapper de Chart.js que sigue el tema: líneas, barras, circular, dona y radar.",
+ "sznev1rj": "Un contenedor canvas para shaders GLSL/WGSL escritos a mano.",
+ "hzfid6ei": "Partículas animadas (enlaces, nieve, burbujas, estrellas) en los colores del tema, sobre tsParticles.",
+ "l3zqtfhg": "Genera un código QR escaneable como SVG en línea.",
+ "8jball7d": "Genera un código de barras como SVG en línea en varias simbologías.",
+ "0wlbjjsx": "Selector de asientos para cines, teatros, autobuses y aviones, dibujado a partir de filas de caracteres.",
+ "i3nrbwfq": "Gráfico de precios OHLC en SVG puro con volumen, medias móviles, desplazamiento y zoom.",
+ "nt60p0zq": "Profundidad de mercado en vivo: compras y ventas con totales, barras de profundidad, spread y destellos.",
+ "kiicu0pa": "Calculadora de préstamos con cuota mensual, desglose de intereses y tabla de amortización.",
+ "rw43xyp8": "Silueta del cuerpo, de frente y de espaldas, con regiones para marcar y niveles de gravedad.",
+ "2dqdw8z6": "Odontograma: 32 o 20 dientes, cinco caras cada uno, numeración FDI o universal.",
+ "vtok7rks": "Planilla de signos vitales: una fila por signo con bandas de normalidad y una retícula compartida.",
+ "9mkm0gu5": "Cuestionario con preguntas de opciones, verdadero o falso, ordenar y escribir, con puntaje y revisión."
+}

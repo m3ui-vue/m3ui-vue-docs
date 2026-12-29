@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "Abstand zwischen den Elementen",
+ "cmqcm4x1": "Standardanzahl der Spalten",
+ "a6g7r7kb": "Spaltenlayout im Pinterest-Stil, das immer die kürzeste Spalte zuerst füllt. Ordnet sich neu an, wenn sich die Größe des Containers ändert (über <0>ResizeObserver</0>) oder der Inhalt des Slots.",
+ "padl1uoo": "Masonry-Layout",
+ "nlux81yd": "Layout im Pinterest-Stil, das immer die kürzeste Spalte zuerst füllt.",
+ "1h4qfb26": "Responsive Spalten",
+ "c6429nqz": "Unterschiedliche Spaltenzahl pro Breakpoint.",
+ "z4c1akf8": "Spalten am Breakpoint sm (640px)",
+ "qepxb8j1": "Spalten am Breakpoint md (768px)",
+ "lkl62js3": "Spalten am Breakpoint lg (1024px)"
+}

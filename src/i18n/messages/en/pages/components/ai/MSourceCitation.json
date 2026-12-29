@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "An inline citation marker for an AI answer: a small numbered pill (or a chip with the site's name) that opens a preview of the source, with its site, title, a snippet and the address, on hover, keyboard focus or a tap. <0>MCitedText</0> turns the <1>[1]</1> markers in a reply into these, and <2>MSourceList</2> lists the sources under it. Not an M3 component; the card is a rich <3>MTooltip</3>.",
+ "u29gaizf": "In an assistant reply",
+ "hl7c2h5n": "MCitedText in MAiMessage's #content slot, the sources in its #footer. Hover a number (or tap it on a phone): the matching source lights up in the list.",
+ "km8rsr2e": "On its own",
+ "wyoufhdm": "Place markers in any text. variant=\"chip\" names the site, as answer engines do.",
+ "qgpak6ti": "The source (see the type below)",
+ "uzk53b6w": "Its number, from 1",
+ "mguq6nm7": "A number pill, or a chip with the site's icon and name",
+ "75azf13v": "Hover delay before the card opens, in ms",
+ "tdngur9o": "The card's link was followed",
+ "tk89yl9a": "Replaces the preview card's content",
+ "zr7tlezz": "The page's title",
+ "l736bq9r": "Its address",
+ "xlk2zrgy": "A passage from it",
+ "0vz9w2ne": "The site's name (default: the URL's host)",
+ "dt7shd6t": "The site's icon URL (else its initial)",
+ "pw4c6uuq": "When it was published, already formatted"
+}

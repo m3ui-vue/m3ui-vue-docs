@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Atributos que adicionam comportamento da biblioteca aos seus próprios elementos, para quando um componente inteiro seria demais. <0>createM3UI()</0> as registra globalmente; sem o plugin, importe-as pelo nome e use-as em <1><script setup></1> (<2>vRipple</2> vira <3>v-ripple</3>).",
+ "i31xpsfb": "O ripple do Material 3 ao pressionar em qualquer elemento: cards, linhas, blocos, seus próprios botões.",
+ "te45i1fn": "A tonalidade do Material 3 ao passar o cursor, focar, pressionar e arrastar em qualquer elemento.",
+ "eaexs8nd": "Um tooltip simples em qualquer elemento a partir de uma string, sem precisar envolvê-lo.",
+ "5lu3x66q": "O anel de foco do Material 3 no foco pelo teclado, para seus próprios elementos focáveis.",
+ "fa3ern8z": "Seu próprio cabeçalho assume a cor de rolagem quando o conteúdo passa por baixo dele.",
+ "77vmv1az": "A barra de rolagem do Material 3, indicador fino ou arrastável, em qualquer elemento que rola.",
+ "yvvk6p1p": "O parallax de carrossel do Compose: mascara e desloca os itens de uma fileira com rolagem quando chegam às bordas.",
+ "50cugtkh": "Executa uma função quando um elemento é mantido pressionado, sem também clicar nele.",
+ "u9qezs02": "Executa uma função quando alguém desliza um elemento para a esquerda, a direita, cima ou baixo.",
+ "8rayyhqs": "Executa uma função quando se pressiona fora de um elemento, para fechar seus próprios painéis.",
+ "4z795rmd": "O elemento real vira seu próprio conteúdo provisório de carregamento e mantém o tamanho.",
+ "af6abynu": "Dá nome a um elemento para que os tours apontem para ele sem um seletor CSS.",
+ "dunbz898": "Pequenas estrelas cintilam sobre um elemento, para chamar a atenção para algo novo ou especial.",
+ "wo4aznsg": "Os elementos aparecem com fade ou deslizando ao entrar na área visível, em cascata ao longo de uma lista."
+}

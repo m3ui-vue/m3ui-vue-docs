@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Zoom, ajustar, bloquear, deshacer y rehacer si quieres, y un botón de eliminar mientras hay algo seleccionado, en una barra de herramientas flotante de M3 sobre un MFlow. Ponlo en el slot por defecto de MFlow. Agrega botones propios en su slot; <0>useFlow()</0> (o la ref de template de MFlow) les da los mismos controles. Se importa desde <1>/flow</1>.",
+ "8zrmjkhj": "Horizontal, con historial y un botón propio",
+ "sfodw7qo": "El candado desactiva mover, conectar y eliminar; la vista aún se puede desplazar y ampliar.",
+ "2ddgciub": "Dónde se ubica sobre el lienzo",
+ "dvk6n5r5": "Dirección de los botones",
+ "pn8jqnzw": "Botones de acercar y alejar",
+ "srqeu70j": "Botón de ajustar la vista",
+ "qb6jusq0": "Botón de bloqueo (v-model:locked de MFlow)",
+ "m2vypo4c": "Botones de deshacer y rehacer",
+ "wph339z7": "Un botón de eliminar que aparece creciendo mientras hay algo eliminable seleccionado (en pantallas táctiles no hay tecla Delete); respeta deletable y beforeDelete",
+ "ahihihik": "Más botones al final"
+}

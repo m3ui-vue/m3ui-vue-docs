@@ -1,0 +1,13 @@
+{
+ "hwgfccfd": "Führt eine Funktion erst aus, wenn eine Weile keine Aufrufe mehr kommen: Suche beim Tippen ohne eine Anfrage pro Tastendruck, Speichern eines Entwurfs nach einer Pause. Ein ausstehender Aufruf wird verworfen, wenn die Komponente entfernt wird.",
+ "890ggpyv": "Suche beim Tippen",
+ "gd2pfld5": "Tippe schnell: 400ms nachdem du aufhörst, geht eine einzige Anfrage raus.",
+ "3osl0c4c": "Rufe es innerhalb von <0>setup</0> auf: Es registriert einen Unmount-Hook zum Abbrechen",
+ "a9co8hnm": "Nur am Ende: <0>fn</0> läuft nach Ablauf der Pause, nie beim ersten Aufruf",
+ "8prjeew5": "Geht es nur um ein Textfeld, erledigen die Prop <0>debounce</0> und das Event <1>@debounced</1> von MTextField dasselbe ohne dieses Composable",
+ "quo907n8": "Wartet, bis ms Millisekunden lang keine Aufrufe mehr kommen, und ruft dann fn einmal mit den letzten Argumenten auf",
+ "iiq2rvgk": "Die zu verzögernde Funktion",
+ "liqgmd2v": "Ruhezeit in Millisekunden, bevor fn läuft",
+ "64729xvq": "Rufe dies statt fn auf; jeder Aufruf startet die Wartezeit neu",
+ "yx8tex96": "Verwirft einen ausstehenden Aufruf. Läuft auch von selbst, wenn die Komponente entfernt wird"
+}

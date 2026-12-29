@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "Proporcje podglądu.",
+ "2nvvvi7k": "Błąd aparatu; komponent sam już o nim informuje.",
+ "ijmpp3fr": "Odczytuje kody QR i kody kreskowe za pomocą aparatu, w wizjerze M3, który błyska przy każdym odczycie. Używa interfejsu BarcodeDetector przeglądarki (Chrome i Edge, na Androidzie i komputerach); w przeglądarkach bez niego (Firefox, Safari na komputerze) przekaż własny detektor, np. jsQR, bo inaczej komponent poinformuje, że przeglądarka tego nie obsługuje. Wymaga https (lub localhost): wypróbuj go na telefonie z dowolnym kodem QR.",
+ "mn3hv31i": "Skanowanie z listą odczytów",
+ "ajkg8kok": "Włącz aparat i skieruj go na kod QR: każdy odczyt trafia na listę (linki można otworzyć). Ten sam kod nie powtarza się przez dwie sekundy.",
+ "lhmqg5pd": "Ostatnio odczytany kod (v-model).",
+ "fa916iak": "Czego szuka BarcodeDetector: 'qr_code', 'ean_13', 'code_128', 'data_matrix'…",
+ "4ztwr1nh": "Własny czytnik dla przeglądarek bez BarcodeDetector (Firefox, Safari na komputerze): (frame: ImageData) => { rawValue, format } | null, np. jsQR(frame.data, frame.width, frame.height).",
+ "wlg9ydle": "Wyłącza aparat po pierwszym kodzie.",
+ "ceyu6l67": "Co ile ms szukać kodu.",
+ "txz3gwa0": "Który aparat.",
+ "s86w3gzt": "Uruchamia się przy montowaniu zamiast po naciśnięciu przycisku.",
+ "8m55jw4w": "{ rawValue, format }: odczytano kod (ten sam nie powtarza się przez 2 s).",
+ "8t3iwo15": "Odczytano kod (jego tekst)."
+}

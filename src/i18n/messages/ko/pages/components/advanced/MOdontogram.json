@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "치과 차트입니다. 모든 치아에는 다섯 면(근심은 정중선 쪽, 협측은 입술 쪽)과 치아 전체 상태인 결손, 발치 예정, 크라운, 신경치료, 임플란트가 있습니다. 상태를 고른 다음 면이나 치아 번호를 탭하세요. 다시 탭하면 지워집니다. 키보드에서는 치아 하나가 포커스 위치 하나입니다. 화살표로 이동하고, M / D / B / L / O로 면을, Enter로 치아 상태를 기록하고, Delete로 지웁니다.",
+ "1a7jigr4": "성인 차트",
+ "3tpxxc2x": "기록이 있는 환자의 차트입니다. Universal 번호로 전환하면 같은 차트가 1–32로 표시됩니다(값의 키는 사용 중인 번호 체계를 따릅니다).",
+ "nlmdc4db": "유치",
+ "p3tbtodh": "dentition=\"primary\"는 유치 20개를 표시합니다. 여기서는 Universal 문자 A–T를 사용합니다.",
+ "hmrytdja": "치아 번호 → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "선택된 상태 또는 \"eraser\"(v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI(11–48) 또는 Universal(1–32, A–T)",
+ "5lwgz5bk": "영구치 32개 또는 유치 20개",
+ "rvnw5osl": "상태 선택기 숨기기",
+ "zkejsd82": "차트를 바꿀 수 없이 보여 주기만 함",
+ "1kz92kbe": "상태 선택기를 대체",
+ "v8cxshlq": "차트가 바뀜",
+ "5qv4sed9": "상태를 선택함",
+ "3nn58380": "치아 하나가 바뀜(condition null = 지워짐)"
+}

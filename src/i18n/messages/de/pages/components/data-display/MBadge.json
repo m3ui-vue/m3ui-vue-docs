@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "Eine kleine Anzeige als Zahl, Text oder Punkt, die über einem anderen Element liegt, etwa einem Icon-Button oder Avatar.",
+ "x1z7ty1e": "Badge",
+ "ryyjbm7k": "Badges mit Zahl, Punktanzeigen und Farbvarianten.",
+ "4fr7rsak": "Text und eigener Inhalt",
+ "orrhxhjb": "Wie Composes Badge(content) kann ein großes Badge beliebigen kurzen Inhalt aufnehmen: Text oder über den Slot #content ein Icon.",
+ "w9jlixlo": "Position",
+ "2vwktb4n": "Mit der Prop position setzt du das Badge an eine beliebige Ecke.",
+ "ximz7f67": "Überlappung",
+ "ina0jw4e": "Lege fest, wie stark das Badge den Inhalt überlappt: outside, edge oder inside.",
+ "gl0rnipv": "Zahlenwert des Badges",
+ "nqim3w56": "Kurzer Text für ein großes Badge, etwa „Neu“ oder „!“ (Composes Badge(content)); ersetzt count",
+ "mpe7uapl": "Zeigt einen kleinen Punkt statt einer Zahl",
+ "tjrsfha7": "Farbe des Badges",
+ "3a190nh7": "Höchstwert, ab dem „N+“ erscheint. Lässt sich mit createM3UI({ defaults: { MBadge: { max } } }) für die ganze App setzen (Einrichtung › Globale Standardwerte); dem folgen auch die Badges an Tabs",
+ "0q4pvhaf": "Ecke, an der das Badge sitzt. start/end folgen der Leserichtung (top-end ist oben rechts, von rechts nach links gelesen oben links); left/right meinen immer genau diese Ecke",
+ "e8d90ygv": "Wie stark das Badge den Inhalt überlappt",
+ "t1wdckmx": "Das Element, auf dem das Badge sitzt",
+ "nl4ljuxg": "Kurzer eigener Inhalt für ein großes Badge (ein Icon, gestalteter Text), wie Composes Badge(content); zeigt das Badge auch allein, anstelle von text/count"
+}

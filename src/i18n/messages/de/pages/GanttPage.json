@@ -1,0 +1,6 @@
+{
+ "ugivunih": "Planung auf einer Zeitachse, die von Stunden bis Jahren zoomt: ein Gantt-Diagramm für Aufgaben und die Reihenfolge, von der sie abhängen, und eine Ressourcen-Zeitachse dafür, wer oder was wann belegt ist. Mit Terminplanung, kritischem Pfad sowie Import und Export für CSV, JSON und Microsoft Project. Aus dem Einstiegspunkt /gantt, ohne Abhängigkeiten.",
+ "qslwdgg3": "Ein Gantt-Diagramm: Aufgaben in einem Baum neben Balken, die du ziehst, in der Größe änderst und verknüpfst, mit automatischer Terminplanung, kritischem Pfad und Basisplänen.",
+ "bafm7ps1": "Personen, Tische oder Räume in Zeilen mit ihren Buchungen entlang der Zeit: Schichten, Reservierungen, Überschneidungen und Konflikte.",
+ "9hn8fgxz": "Die Toolbar für beide, mit Maßstab, Zoom, Heute, Einklappen und Rückgängig."
+}

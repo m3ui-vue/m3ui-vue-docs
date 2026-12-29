@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "A wallet of payment cards, like Google Wallet or a banking app's cards screen. The selected card sits in front of a stack (or a carousel); swipe sideways to go through them and they spring into place. Each card shows its network, the last four digits, the holder and the expiry on a tonal color, with an M3 expressive shape that blooms when the card comes to the front. Tap the front card to turn it over. Arrow keys move between cards, Enter turns one over.",
+ "g3pps629": "Your cards",
+ "d6ueszgx": "Swipe the stack (or drag it with the mouse), tap a dot, or tap the front card to see its back.",
+ "7t9zvr2m": "Carousel, colors and shapes",
+ "tz6v6y54": "layout=\"carousel\" lays the cards side by side. Each card picks its tonal color and expressive shape.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Only the last four digits are shown; the network is detected from number when brand is left out. color is a key role (drawn as its tonal container) or any role or CSS color; shape is an M3 expressive shape",
+ "6mopys15": "The selected card's id (v-model)",
+ "pcygbquj": "The front card shows its back (v-model:flipped)",
+ "49qnex3p": "The others peeking out behind the front card, or side by side with the neighbors at the edges",
+ "cx0nl0fz": "Tapping the front card (or Enter / Space) turns it over",
+ "8g0jjozq": "Dots under the cards",
+ "cunvckb0": "Accessible name of the group",
+ "6ikesmp8": "A card's network wordmark, e.g. a logo",
+ "3k9vj0uy": "A card's whole front",
+ "3fxteh1d": "The back of a card",
+ "aa8k1ipf": "The selected card's id",
+ "0oy21fwl": "The front card turned over or back"
+}

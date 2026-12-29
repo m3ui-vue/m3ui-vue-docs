@@ -1,0 +1,19 @@
+{
+ "03amm2og": "Kalkulator naukowy na własnym parserze wyrażeń biblioteki (bez <0>eval</0>): kolejność działań i nawiasy, podgląd wyniku na żywo, stopnie lub radiany, funkcje odwrotne pod <1>2nd</1>, klawisze pamięci, <2>Ans</2> i historia, w której dotknięcie ponownie używa wyniku. Klawisze to przyciski M3 Expressive, które przekształcają się po naciśnięciu. Gdy kalkulator ma fokus, działa też klawiatura: cyfry, operatory, <3>^</3>, nawiasy, <4>%</4>, Enter, Backspace, Escape oraz wklejanie wyrażeń. Z <5>/math</5>.",
+ "zfwkb25a": "Naukowy, z historią",
+ "bwhjo5i3": "Gdy jest dość miejsca, historia stoi obok klawiatury; dotknij wpisu, aby ponownie użyć jego wyniku. Jednostkę kąta i historię można powiązać przez v-model.",
+ "ogf1p9mi": "Rozmiar telefonu",
+ "kpp8ms7h": "W wąskim kalkulatorze historia chowa się pod przyciskiem zegara u góry.",
+ "wcwowmc6": "Bez klawiszy naukowych i pamięci oraz bez historii.",
+ "ae59b36m": "Stopnie lub radiany w trygonometrii (v-model:angle)",
+ "18ays7n5": "Dotychczasowe obliczenia, od najnowszych: { expression, result } (v-model:history)",
+ "ejegor68": "Maksymalna liczba przechowywanych obliczeń",
+ "3btxqegd": "Klawisze naukowe nad podstawową klawiaturą",
+ "h6wqpjw1": "Klawisze pamięci (MC, MR, M+, M−)",
+ "c4rik1kz": "Historia: obok klawiatury, gdy jest miejsce, w pozostałych przypadkach pod przyciskiem",
+ "b5r8vvfm": "Język BCP-47 dla liczb; domyślnie język aplikacji",
+ "n7j0f4ut": "Zakończono obliczenie",
+ "jj3h0lca": "Naciśnięto klawisz DEG/RAD",
+ "ehok4mmk": "Po każdym obliczeniu i po wyczyszczeniu historii",
+ "se8g3zff": "Zastępuje listę historii; use(entry) wstawia jej wynik do wyrażenia"
+}

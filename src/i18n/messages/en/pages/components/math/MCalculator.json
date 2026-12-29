@@ -1,0 +1,19 @@
+{
+ "03amm2og": "A scientific calculator on the library's own expression parser (no <0>eval</0>): precedence and parentheses, a live preview of the result, degrees or radians, inverse functions behind <1>2nd</1>, memory keys, <2>Ans</2> and a history you tap to reuse a result. Keys are M3 Expressive buttons that morph when pressed. With focus, the keyboard works too: digits, operators, <3>^</3>, parentheses, <4>%</4>, Enter, Backspace, Escape, and pasting an expression. From <5>/math</5>.",
+ "zfwkb25a": "Scientific, with History",
+ "bwhjo5i3": "Wide enough, the history sits beside the keypad; tap an entry to reuse its result. The angle unit and the history are v-models.",
+ "ogf1p9mi": "Phone Size",
+ "kpp8ms7h": "On a narrow calculator the history hides behind the clock button at the top.",
+ "wcwowmc6": "Without the scientific and memory keys, and without the history.",
+ "ae59b36m": "Degrees or radians for trigonometry (v-model:angle)",
+ "18ays7n5": "The calculations so far, newest first: { expression, result } (v-model:history)",
+ "ejegor68": "Most calculations kept",
+ "3btxqegd": "The scientific keys over the basic keypad",
+ "h6wqpjw1": "The memory keys (MC, MR, M+, M−)",
+ "c4rik1kz": "The history: beside the keypad when there is room, behind a button otherwise",
+ "b5r8vvfm": "BCP-47 language for the numbers; defaults to the app's",
+ "n7j0f4ut": "A calculation finished",
+ "jj3h0lca": "The DEG/RAD key was pressed",
+ "ehok4mmk": "After each calculation and when the history is cleared",
+ "se8g3zff": "Replaces the history list; use(entry) puts its result in the expression"
+}

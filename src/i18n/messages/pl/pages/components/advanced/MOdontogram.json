@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "Diagram stomatologiczny. Każdy ząb ma pięć powierzchni (przyśrodkowa w stronę linii pośrodkowej, policzkowa w stronę warg) oraz stany całego zęba: brak, do ekstrakcji, korona, leczenie kanałowe, implant. Wybierz stan, a potem dotknij powierzchni lub numeru zęba; ponowne dotknięcie go usuwa. Z klawiatury każdy ząb to jeden przystanek: strzałki przechodzą między zębami, M / D / B / L / O oznaczają powierzchnię, Enter stan zęba, a Delete czyści.",
+ "1a7jigr4": "Diagram dorosłego",
+ "3tpxxc2x": "Opisany pacjent. Przełącz na numerację uniwersalną, aby zobaczyć ten sam diagram z numerami 1–32 (klucze wartości zależą od używanej numeracji).",
+ "nlmdc4db": "Zęby mleczne",
+ "p3tbtodh": "dentition=\"primary\" pokazuje 20 zębów mlecznych, tutaj z uniwersalnymi literami A–T.",
+ "hmrytdja": "Numer zęba → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "Wybrany stan lub \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) lub uniwersalna (1–32, A–T)",
+ "5lwgz5bk": "32 zęby stałe lub 20 mlecznych",
+ "rvnw5osl": "Ukrywa selektor stanu",
+ "zkejsd82": "Pokazuje diagram bez możliwości zmiany",
+ "1kz92kbe": "Zastępuje selektor stanu",
+ "v8cxshlq": "Diagram się zmienił",
+ "5qv4sed9": "Wybrano stan",
+ "3nn58380": "Zmienił się jeden ząb (condition null = wyczyszczony)"
+}

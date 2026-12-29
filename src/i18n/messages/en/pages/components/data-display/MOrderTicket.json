@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "A kitchen ticket for a kitchen display or an order queue: the order number, where it goes, how long it has been waiting (the header turns amber, then red, as it ages) and its lines with quantities, modifiers and notes. Tapping a line crosses it out; when every line is done, <0>complete</0> fires. Every ticket on the page shares one clock, so a screen full of them costs a single timer.",
+ "17kudo9q": "Kitchen display",
+ "7osq4jse": "Three orders of different ages: 2, 12 and 23 minutes. Tap lines to cross them out; Bump is enabled once every line of a ticket is done.",
+ "j0zgiycd": "Header content and a frozen timer",
+ "kiv3uza2": "The header slot adds chips under the title. finishedAt stops the clock (the icon becomes a check) for a ticket in a \"served\" column; readonly keeps its lines from being ticked.",
+ "wdp9fx1g": "Required. Order number shown big in the header",
+ "3bsi60yz": "Where it goes, e.g. \"Table 7\" or \"Takeaway · Ana\"",
+ "fnpfjfw6": "Material Symbol before the title",
+ "cgkjaal9": "Required. When the order came in; drives the timer",
+ "r8gv0tsa": "When it was finished: freezes the timer",
+ "8zfd3twx": "Required. { id, name, quantity?, modifiers?, note? }; a modifier is a string or { label, kind: add | remove | info }",
+ "vuxobr22": "Ids of the lines done (v-model:done)",
+ "me3g5kg9": "A note for the whole order",
+ "pui4j7fp": "Minutes after which the header turns to the warning color",
+ "55hlr6lr": "Minutes after which the header turns to the error color",
+ "qj5c6a0g": "Lines can't be ticked",
+ "2txhye5w": "Extra content under the title (chips with the waiter, the channel…)",
+ "5dfnxesh": "Replaces a line's content (the tappable row stays)",
+ "etrtp4k7": "Content at the bottom, e.g. a bump button",
+ "sca3ubis": "Ids of the lines marked done",
+ "656nuc1f": "The last line was marked done"
+}

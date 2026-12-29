@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "Un champ de recherche en forme de pilule qui filtre sur place : une liste, un tableau, une grille de produits. Contrairement à MSearchBar, il ne se développe jamais en vue de résultats ; c’est seulement le champ, avec les couleurs et la forme de la barre de recherche de M3.",
+ "bvit50gs": "Filtrer une liste",
+ "2xbadm45": "Liez le texte avec v-model et filtrez ce qui se trouve en dessous. Le bouton d’effacement s’affiche tant qu’il y a du texte ; Échap l’efface aussi et, une fois le champ vide, Échap le quitte et se propage (la boîte de dialogue ou le menu qui l’entoure se ferme donc).",
+ "pu8ub65u": "lg est la barre de recherche de 56px de M3 ; md (48px) et sm (40px, texte body-medium) conviennent aux barres d’outils et aux en-têtes denses.",
+ "apyrq5lw": "Slots, couleurs et Entrée",
+ "6d3w0ka2": "#leading et #trailing accueillent des boutons ou un avatar, comme la barre de recherche d’une application mobile. Vos classes l’emportent sur les valeurs par défaut (ici, un conteneur plus sombre), et @search est émis avec Entrée.",
+ "agi2i51l": "Vos <0>class</0> et <1>style</1> vont sur la pilule ; tous les autres attributs (<2>name</2>, <3>autocomplete</3>, aria-*, les écouteurs comme @focus) vont sur l’input. Une ref de template expose <4>focus()</4>, <5>blur()</5> et <6>inputEl</6>.",
+ "4in7g1wg": "Le texte (v-model)",
+ "203slnyg": "Texte indicatif. Par défaut, le search de la locale",
+ "i7qvyg0r": "Nom accessible quand il n’y a pas de libellé visible. Par défaut, le texte indicatif",
+ "m0qpvcov": "Icône de début, un Material Symbol. '' pour n’en afficher aucune",
+ "ygpwmp6y": "Hauteur : sm 40px (texte body-medium), md 48px, lg 56px (la barre de recherche de M3)",
+ "e9vwcern": "Affiche un bouton d’effacement tant qu’il y a du texte",
+ "t77n1czb": "Échap vide le champ (sans que la touche ferme la boîte de dialogue ou le menu qui l’entoure) ; si le champ est vide, elle le quitte et se propage",
+ "njdqm14l": "Le texte, à chaque frappe — alimente v-model",
+ "bxn8khd9": "Entrée a été pressée, avec le texte",
+ "ynsrv5oo": "Le bouton d’effacement (ou Échap) a vidé le champ",
+ "ta07vglt": "Remplace l’icône de recherche (un avatar, un bouton de menu ou de retour…)",
+ "o3fomos4": "Contenu supplémentaire après le bouton d’effacement (un bouton de micro, un avatar, un menu de filtres…)"
+}

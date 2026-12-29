@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "Der offene Tab (v-model:tab)",
+ "zlz1vpf7": "Die Antwortseite eines API-Clients: ein Status-Chip in der Farbe seiner Klasse, Dauer und Größe sowie Tabs für Body, Header und Cookies (aus Set-Cookie gelesen). JSON erscheint formatiert als MJsonViewer-Baum, mit einer Rohansicht daneben; HTML wird in einem Sandbox-Frame (ohne Skripte) angezeigt, Bilder als Bilder. Kopieren und Herunterladen sitzen im Header. Kombiniere sie mit <0>MApiRequest</0>. Keine Komponente der M3-Spezifikation.",
+ "4c7bspbn": "Arten von Antworten",
+ "jgosumos": "JSON (mit Cookies), eine HTML-Seite als Vorschau, ein Bild, ein 4xx, ein 5xx und ein Netzwerkfehler.",
+ "4ugzhzrp": "Mit MApiRequest",
+ "kc7kd90o": "Der komplette Client, mit einer simulierten API, die direkt auf der Seite antwortet.",
+ "hpq2nisp": "HTTP-Status; der Chip ist success bei 2xx, info bei 1xx und 3xx, warning bei 4xx, error bei 5xx und 0 (Netzwerkfehler)",
+ "iiw9x3ob": "Text nach dem Code (OK, Not Found…)",
+ "9t81aifn": "Wie lange es gedauert hat (ms)",
+ "oel5d256": "Größe der Antwort in Bytes",
+ "e6fug6m8": "Header der Antwort; Paare (oder ein Record-Wert mit Zeilenumbrüchen) erhalten mehrere Set-Cookie",
+ "alnidt3e": "Text, ein geparster Wert (als JSON angezeigt), eine data:-/http-URL eines Bildes oder ein Blob",
+ "j2petqla": "Entscheidet zwischen formatiertem JSON, HTML-Vorschau und Bildvorschau",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "Wartet auf die Antwort (MLoadingIndicator)",
+ "cfcv305n": "Ein Netzwerkfehler, der anstelle eines Bodys erscheint",
+ "fjknqjyy": "Name der heruntergeladenen Datei",
+ "zr45nv6n": "Höhe des Body-Bereichs",
+ "5b4ez87c": "Sichtbar, bevor es eine Antwort gibt",
+ "bnur3ad1": "Zusätzliche Buttons im Header, vor Kopieren und Herunterladen",
+ "ap5nq7j1": "Der Tab hat gewechselt"
+}

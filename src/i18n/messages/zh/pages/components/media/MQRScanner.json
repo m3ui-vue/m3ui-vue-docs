@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "预览的宽高比。",
+ "2nvvvi7k": "相机出错；组件自身已显示提示。",
+ "ijmpp3fr": "用相机读取二维码和条形码，配有 M3 风格的取景框，每次读取时会闪烁。它使用浏览器的 BarcodeDetector（Android 和桌面版的 Chrome 与 Edge）；在不支持的浏览器（Firefox、桌面版 Safari）中，请传入自己的 detector，例如 jsQR，否则组件会提示浏览器不支持。需要 https（或 localhost）：拿手机对着任意二维码试试吧。",
+ "mn3hv31i": "扫描并列出读取结果",
+ "ajkg8kok": "打开相机，对准二维码：每次读取的结果都会列出（链接可以打开）。同一个码在两秒内不会重复读取。",
+ "lhmqg5pd": "最近一次读取的码（v-model）。",
+ "fa916iak": "BarcodeDetector 要识别的格式：'qr_code'、'ean_13'、'code_128'、'data_matrix'…",
+ "4ztwr1nh": "为不支持 BarcodeDetector 的浏览器（Firefox、桌面版 Safari）提供的读取函数：(frame: ImageData) => { rawValue, format } | null，例如 jsQR(frame.data, frame.width, frame.height)。",
+ "wlg9ydle": "读取到第一个码后停止相机。",
+ "ceyu6l67": "识别的间隔，单位为 ms。",
+ "txz3gwa0": "使用哪个摄像头。",
+ "s86w3gzt": "挂载时启动，而不是等待按下按钮。",
+ "8m55jw4w": "{ rawValue, format }：读取到一个码（同一个码在 2 s 内不会重复）。",
+ "8t3iwo15": "读取到一个码（其文本）。"
+}

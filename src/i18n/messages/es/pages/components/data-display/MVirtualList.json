@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "Cuántas filas antes del final se emite end-reached",
+ "aupimdof": "Las últimas filas entraron en la vista (una vez por cada longitud de items): carga más",
+ "nmuyraci": "Una <0>MList</0> que solo renderiza las filas en pantalla, así que diez mil elementos se desplazan como diez. Las filas pueden tener alturas distintas (cada una se mide al renderizarse), admite la selección y el modo de selección de MList, y <1>end-reached</1> te avisa cuándo cargar más. Dale una altura: tiene su propio scroll.",
+ "pk5rstxz": "10,000 filas",
+ "cfgxs7v3": "Una de cada cinco filas tiene tres líneas. Mantén presionada una fila para empezar a seleccionar (selección múltiple) y salta con scrollToIndex.",
+ "5kzggbda": "Feed infinito",
+ "5ikezu7o": "end-reached carga 30 más cada vez (hasta 300), con un indicador de carga en #footer.",
+ "opfa8n0i": "Todos los elementos; solo se renderizan los que están en pantalla (más overscan)",
+ "95jy6tye": "La clave de cada elemento",
+ "qxyktkv7": "Altura estimada antes de medir una fila (pueden ser distintas: cada una se mide al renderizarse)",
+ "xmqzyzxf": "Como en MList",
+ "snevjwcc": "Como en MList (v-model:selected)",
+ "6hjezk53": "Como en MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "Una fila: un MListItem (un solo elemento)",
+ "oae2g6gr": "Después de las filas, p. ej. un indicador de carga",
+ "0m5ecd8e": "Desplaza una fila a la vista"
+}

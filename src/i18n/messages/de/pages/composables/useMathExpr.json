@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "Ein eingetippter Ausdruck, bei jeder Änderung geparst: sein Baum, der Fehler samt Position, solange er unfertig ist, sein TeX, seine Variablen und Funktionen zum Auswerten, Kompilieren und Ableiten. Nichts wirft einen Fehler. Derselbe Parser wird auch in Form einfacher Funktionen exportiert. Aus <0>/math</0>, ohne Abhängigkeiten.",
+ "2zrdi428": "Parsen, auswerten, ableiten",
+ "fukqxz6v": "Gib einen Ausdruck mit x ein.",
+ "k6fp77no": "Funktionen",
+ "y0w5j0ba": "Der Baum (null, solange er sich nicht parsen lässt) und der MathExprError mit seinem Index im Text",
+ "0a35j5pv": "TeX für MMath",
+ "gqxoc7gq": "Die verwendeten Namen, die weder Konstanten noch Funktionen sind",
+ "kv01468b": "Der Wert mit diesen Variablen; NaN, wenn der Ausdruck sich nicht parsen lässt oder ein Name fehlt",
+ "64yhms7b": "Eine einfache JS-Funktion von params (Standard: ['x']), um den Ausdruck oft auszuwerten",
+ "s0rud36b": "Der Baum der Ableitung, vereinfacht (null, wenn es keine gibt)",
+ "rwo7av2m": "Parst oder wirft MathExprError (Meldung + Index). Implizite Produkte (2x, xy, 2(x+1)), sin x ohne Klammern, sin^2 x, |x|, n!, √, π, Hochzahlen (x²)",
+ "yyk3k9es": "Wertet aus; scope liefert Variablen (Zahlen) und deine eigenen Funktionen",
+ "yllqfj88": "Eine schnelle Closure, ohne eval erstellt (CSP-sicher)",
+ "rvnlv6r1": "Zurück zu TeX oder zu Text, nur mit den nötigen Klammern",
+ "kc3lmxm4": "Symbolische Ableitung; Konstanten werden zusammengefasst, triviale Terme entfallen",
+ "u59l8sj3": "Numerische Helfer (adaptives Simpson-Verfahren, Bisektion, zentraler Differenzenquotient)",
+ "lt72orgl": "Was jeder Ausdruck kennt: sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr…; pi, e, tau, phi, inf"
+}

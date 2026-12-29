@@ -1,0 +1,18 @@
+{
+ "34gmp8dx": "Una pila de avatares superpuestos con las personas que participan en algo: los editores de un documento, los miembros de un chat, quién está aquí ahora. Cada uno puede llevar un punto de presencia, los demás se agrupan en \"+N\", y la pila se despliega al pasar el puntero o llegar a ella con Tab; cada avatar muestra el nombre de la persona en un tooltip.",
+ "vl0gw4ps": "Tamaños y excedente",
+ "zlb69yfa": "Pasa el puntero sobre una pila para desplegarla. Presiona +N para ver a quiénes representa.",
+ "gkluylal": "Sobre una superficie de color",
+ "a0ir9cdo": "Pon en ring-color el color de la superficie detrás de la pila para que los anillos recorten con limpieza.",
+ "aa5vewys": "Las personas, primero la que va adelante",
+ "wqauj0dr": "Máximo de avatares que se muestran; si hay más, el último lugar pasa a ser \"+N\"",
+ "69kz9n5z": "Diámetro del avatar en px",
+ "63z56xae": "Despliega la pila al pasar el puntero y con el foco del teclado",
+ "d94mglny": "El anillo entre avatares superpuestos: el color de lo que tienen detrás",
+ "t19z5ccf": "Se presionó el \"+N\", con las personas a las que representa",
+ "tk9lg1rq": "Dibuja un avatar en lugar de la foto o las iniciales",
+ "ue98fy3x": "Tooltip, iniciales y texto alternativo",
+ "w4sdirqg": "URL de la foto",
+ "fwsr1hgl": "Punto de presencia",
+ "vdlwinc4": "Color de contenedor de las iniciales (por defecto, se elige según el nombre)"
+}

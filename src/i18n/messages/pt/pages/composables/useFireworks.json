@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Foguetes que sobem da parte de baixo da tela e explodem: do jeito clássico, com faíscas lançadas do centro em todas as direções, deixando rastros e caindo enquanto se esmaecem, ou dispostas ao longo das formas expressivas do Material 3: anéis, corações, flores, estrelas. Nas cores do seu tema, para os grandes momentos: um marco, um lançamento, um ano novo. Compartilha com o useConfetti o canvas sobre a página, que ignora cliques e leitores de tela e some quando a última faísca se apaga, e não faz nada quando o sistema pede movimento reduzido.",
+ "tfegieqv": "Alguns foguetes, lançados um após o outro: quase todos com explosões clássicas, com uma forma de vez em quando.",
+ "ix2k70qy": "Quantos",
+ "t74exyrg": "count define quantos foguetes sobem, lançados um após o outro.",
+ "emqmq2sy": "Formas e cores",
+ "caegfzkn": "Escolha o visual das explosões, clássico ou com uma forma, e suas cores.",
+ "3wceu2f6": "Um show que dura",
+ "fy27dyy9": "Com duration, os lançamentos continuam por esse tempo, e count passa a ser foguetes por segundo. Infinity continua até você chamar a função que launch() retorna.",
+ "44pfty7j": "Eles aparecem melhor sobre uma superfície escura: no modo claro, as cores pálidas dos contêineres se perdem na página. Passe suas próprias cores (ou use-os no modo escuro) para um show mais intenso.",
+ "5fmoetcn": "Retorna launch(). launchFireworks(options?) é a mesma coisa como função comum, fora de componentes",
+ "9k9r9bkx": "Lança foguetes da parte de baixo da tela que explodem lá no alto. Retorna uma função que encerra antes da hora um show com duration; o que já está no ar termina",
+ "2dhqkn8v": "Quantos foguetes (6, lançados em cerca de um segundo e meio); com duration, foguetes por segundo",
+ "f6kyr3zm": "O visual das explosões, sorteado a cada uma: 'classic' (faíscas lançadas do centro, deixando rastros, que caem enquanto se esmaecem) ou uma forma do MShape ao longo da qual as faíscas se dispõem: Circle (um anel, com outro menor dentro), Heart, Flower, Sunny, Clover4Leaf… Padrão: quase sempre clássico, com uma forma de vez em quando",
+ "l5iaaqt4": "Quaisquer cores CSS, uma por explosão (às vezes duas). Padrão: primary, secondary, tertiary e seus contêineres",
+ "mb6diur6": "Raio da explosão em px. Padrão: um sexto do menor lado da tela, entre 70 e 180",
+ "w8jwts7z": "Continua lançando por este tempo, em ms; count passa a ser foguetes por segundo. Infinity continua até chamar o stop() retornado"
+}

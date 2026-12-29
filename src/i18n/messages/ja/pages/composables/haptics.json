@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "コンポーネントが求める触覚フィードバックです。何かを持ち上げる長押し（v-long-press、MGantt、MResourceTimeline、MFlow、MFloorPlan）、キーのタップ（MPosKeypad）、拒否されたドロップで使われます。デフォルトは短い <0>navigator.vibrate</0> の振動ですが、iOS にはなく、一部の Android WebView では無視されます。ネイティブシェルでは、その触覚機能を <1>setHapticHandler</1> で一度つなげば、すべてのコンポーネントで使われます。",
+ "1tp7uiau": "それぞれの種類",
+ "hhzpug4h": "Android のスマートフォンでは、各ボタンで振動します。呼び出しをログに出すと、ハンドラーが何を受け取るかを確認できます。",
+ "xie5kyrp": "ネイティブの触覚機能（Capacitor）",
+ "nwhgt4hn": "<0>@capacitor/haptics</0> 用のハンドラーです。起動時に一度設定します:",
+ "oz2fnafk": "同じ感触にしたいコンポーネントを持つプラグイン向けに、<0>/kit</0> からも export しています",
+ "2dl97owf": "ハンドラーはコンポーネントごとではなく、グローバル（ページに 1 つ）です",
+ "hm5z2suk": "コンポーネントが触覚フィードバックを求める場面は以前と変わりません。v-long-press の <0>haptic</0> オプションと MPosKeypad の <1>haptics</1> prop で、引き続きオフにできます",
+ "boyafpo2": "現在のハンドラーで、type の触覚フィードバックを再生する。例外は投げない",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff'（Compose の HapticFeedbackType の名前）",
+ "9vq1a40c": "アプリのすべてのコンポーネントについて、触覚フィードバックの再生方法を置き換える",
+ "suc510xx": "独自のハンドラー。null で navigator.vibrate に戻る"
+}

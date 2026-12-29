@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "A pill-shaped search input that filters in place: a list, a table, a grid of products. Unlike MSearchBar, it never expands into a results view; it's just the field, in M3's search bar colors and shape.",
+ "bvit50gs": "Filter a list",
+ "2xbadm45": "v-model the text and filter whatever sits below it. The clear button shows while there's text; Escape clears it too, and once it's empty, Escape leaves the field and passes on (so a dialog or menu around it closes).",
+ "pu8ub65u": "lg is M3's 56px search bar; md (48px) and sm (40px, body-medium text) fit toolbars and dense headers.",
+ "apyrq5lw": "Slots, colors and Enter",
+ "6d3w0ka2": "#leading and #trailing hold buttons or an avatar, like a phone app's search bar. Your classes win over the defaults (here a darker container), and @search fires on Enter.",
+ "agi2i51l": "Your <0>class</0> and <1>style</1> go on the pill; every other attribute (<2>name</2>, <3>autocomplete</3>, aria-*, listeners like @focus) goes on the input. A template ref exposes <4>focus()</4>, <5>blur()</5> and <6>inputEl</6>.",
+ "4in7g1wg": "The text (v-model)",
+ "203slnyg": "Placeholder. Defaults to the locale's search",
+ "i7qvyg0r": "Accessible name when there is no visible label. Defaults to the placeholder",
+ "m0qpvcov": "Leading icon, a Material Symbol. Set to '' for none",
+ "ygpwmp6y": "Height: sm 40px (body-medium text), md 48px, lg 56px (M3's search bar)",
+ "e9vwcern": "Shows a clear button while there's text",
+ "t77n1czb": "Escape empties the field (keeping the key from closing a dialog or menu around it); on an empty field it leaves it and lets the key through",
+ "njdqm14l": "The text, on every keystroke — powers v-model",
+ "bxn8khd9": "Enter was pressed, with the text",
+ "ynsrv5oo": "The clear button (or Escape) emptied the field",
+ "ta07vglt": "Replaces the search icon (an avatar, a menu or back button…)",
+ "o3fomos4": "Extra content after the clear button (a mic button, an avatar, a filter menu…)"
+}

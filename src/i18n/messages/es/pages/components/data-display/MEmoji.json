@@ -1,0 +1,8 @@
+{
+ "xwp8pvid": "Renderiza un solo emoji con un tamaño fijo en píxeles y una etiqueta accesible opcional.",
+ "3ys1o927": "Mostrar emojis",
+ "pz19jkc7": "Renderiza un emoji en cualquier tamaño con una etiqueta accesible.",
+ "fe2z1kj9": "El emoji que se muestra — obligatorio",
+ "ar03qioe": "Tamaño en píxeles (define font-size, width y height)",
+ "4znsjibe": "Etiqueta accesible — si se define, agrega role=\"img\" y aria-label"
+}

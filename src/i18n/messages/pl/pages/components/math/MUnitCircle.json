@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "Podczas przeciągania i przy każdym naciśnięciu klawisza",
+ "fpintf54": "Po zakończeniu przeciągania lub naciśnięciu klawisza",
+ "1yipkon0": "Okrąg jednostkowy na lekcje trygonometrii: przeciągnij punkt, aby ustawić kąt, i zobacz jego sinus, cosinus i tangens jako odcinki, z zaznaczonymi kątami szczególnymi i ich dokładnymi wartościami w odczycie. Dla klawiatury punkt jest suwakiem: strzałki przesuwają o stopień (z Shift o 15°), Page Up/Down przeskakują między kątami szczególnymi, a Home wraca do 0. Z <0>/math</0>, bez zależności.",
+ "lsms7qvc": "Sinus, cosinus i tangens",
+ "0kbe4yy9": "Przeciągnij w dowolnym miejscu rysunku: w pobliżu kąta szczególnego punkt na nim staje, a odczyt pokazuje dokładne wartości.",
+ "tnxmtkez": "W radianach",
+ "r3hxhzx1": "unit rad podaje model i odczyt w radianach; labels rad zapisuje kąty szczególne jako wielokrotności π.",
+ "viyizg0w": "Twój własny odczyt",
+ "qi8nz6tq": "Slot readout dostaje wartości; tutaj jeden wiersz pod mniejszym okręgiem bez etykiet.",
+ "h2n63w4s": "Kąt (v-model), w jednostce unit",
+ "uormensg": "Stopnie lub radiany, dla modelu i odczytu",
+ "wxqoq0p0": "Które odcinki rysować: cosinus na osi x, sinus w górę do punktu, tangens na prostej x = 1",
+ "tvy5ktno": "Zaznacza wielokrotności 30° i 45°",
+ "w954vied": "Jak opisane są kąty szczególne (radiany jako wielokrotności π)",
+ "mcbmjue4": "Liczba stopni na naciśnięcie strzałki, a zarazem zaokrąglenie przy przeciąganiu (0 wyłącza)",
+ "ogc1qir3": "Przeciąganie w odległości najwyżej tylu stopni od kąta szczególnego zatrzymuje się na nim (0 wyłącza)",
+ "1yu9olsg": "Kąt oraz jego sin, cos i tan pod rysunkiem, dokładne dla kątów szczególnych (√3/2)",
+ "foejxc30": "Największa szerokość w px; zmniejsza się razem z kontenerem",
+ "n2i0a7yr": "Bez przeciągania i klawiszy",
+ "3d1x3u5z": "Zastępuje wartości pod rysunkiem (tan ma wartość null przy 90° i 270°)"
+}

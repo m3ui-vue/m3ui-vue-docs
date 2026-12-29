@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "A loading placeholder shape — text, circular, rectangular, or rounded — with pulse or wave animation.",
+ "1uakzubt": "Different skeleton shapes for various content types.",
+ "w4h91rem": "Animation",
+ "4wt5h7ms": "Pulse (default), wave (a moving shimmer highlight), or none.",
+ "wbsnod18": "Shape and Size",
+ "szskj4v8": "radius matches the corners of what's loading, and Tailwind classes size it: the variant's default size and corners give way to w-*, aspect-*, rounded-* and the like. Here, video thumbnails (aspect-video, radius xl) next to their titles, and an app icon (radius md).",
+ "4rqvv4sx": "Card Skeleton",
+ "nzq0rvkb": "Compose skeletons to build loading placeholders for real UI.",
+ "5c4h6pbf": "Skeleton shape",
+ "hhmeiz4x": "CSS width (defaults to 100%, or 40px for circular)",
+ "d9yweh26": "CSS height (defaults to 14px for text, 40px for circular, 100px otherwise)",
+ "ror03fu0": "Number of text lines (text variant only) — the last line renders at 60% width",
+ "cj00g093": "Animation style",
+ "fcml2acj": "Corner radius: an M3 shape step (none, xs 4px, sm 8px, md 12px, lg 16px, xl 28px, full) or any CSS length, to match the card or thumbnail it stands in for. Defaults to the variant's (a Tailwind rounded-* class works too)"
+}

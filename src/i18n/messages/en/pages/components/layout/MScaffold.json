@@ -1,0 +1,20 @@
+{
+ "112t01fp": "A snackbar closed, and how",
+ "mutgpug4": "A text button; pressing it resolves with 'action'",
+ "fnn8maxa": "A close (✕) button",
+ "y5nzuw6g": "4s, 10s, until closed, or ms. Defaults to short, or indefinite with an action (as in Compose). The time doesn't run while the pointer is over the snackbar or focus is in it",
+ "pbjblq6a": "Material 3's app frame, a port of Compose's <0>Scaffold</0>: a top app bar, the content scrolling between the bars, a bottom bar, a floating action button 16dp above it, and a snackbar host that shows snackbars one at a time on top of the FAB, as Compose places them (or, with <1>snackbar-placement=\"above-bar\"</1>, just above the bottom bar with the FAB moving up out of their way, as Gmail does), and tells you whether the user pressed their action. Without a bottom bar, the FAB and the snackbar keep clear of the phone's gesture bar. The scrolling element goes to the top bar slot, so an <2>MTopAppBar</2> can hide or change color as the content scrolls. It has no size of its own: give it one (<3>h-dvh</3> for a whole app). <4>MAppLayout</4> is the other app shell, with a navigation drawer; this one follows Compose's placement and snackbars.",
+ "o9fckmoz": "Scroll the list: the top bar hides and comes back (enter-always). Press the archive button on a row: the snackbar shows on top of the FAB, which stays put (Above bar: just above the bottom bar, and the FAB moves up out of its way); Undo brings the row back. Try the FAB positions.",
+ "v37iv49r": "Where the FAB sits: at the start, center or end, 16dp above the bottom bar, or end-overlay, over the bottom bar (16dp from the bottom)",
+ "yjnts3lh": "Where snackbars show. above-fab (Compose's Scaffold): on top of the FAB, or of the bottom bar without a FAB, never covering the bar, and the FAB stays put. above-bar (Gmail): just above the bottom bar, and the FAB moves up out of their way",
+ "sgw2cn47": "Keeps the content, the FAB and the snackbar clear of the device's safe areas (notch, gesture bar, rounded corners), as Compose's contentWindowInsets does: the content is padded on both sides, and at the top / bottom only where no top / bottom bar handles the inset itself",
+ "jf1o7feg": "A snackbar queue from useSnackbarHost() (Compose's Scaffold(snackbarHost = { SnackbarHost(hostState) })): any code can call its showSnackbar() and the scaffold shows them in its place. Without it the scaffold has its own queue, reached through showSnackbar() on a template ref. See MSnackbarHost for snackbars without a scaffold",
+ "3n3w4uar": "The top app bar. Pass scrollTarget to MTopAppBar's scroll-target so its scroll-behavior follows the content",
+ "jow0xjuq": "The content. It scrolls on its own between the bars",
+ "54kl4lbe": "A navigation bar, bottom app bar or toolbar",
+ "wnh0ytg3": "The floating action button",
+ "qjyz1e7u": "Draws the snackbar yourself (Compose's SnackbarHost(snackbar = ...)). data is the shown one's { message, actionLabel, withDismissAction, duration, actionOnNewLine }; call performAction() or dismiss() to close it. It still shows one at a time, animated, in the same place",
+ "3i07s11u": "Shows a snackbar (after any already showing) above the FAB, or above the bottom bar with snackbar-placement=\"above-bar\", and resolves with how it closed",
+ "cevj76jx": "Closes the snackbar on screen",
+ "4ve5qn1n": "Puts the action (and the close button) on their own line under the message, for a long message or action label"
+}

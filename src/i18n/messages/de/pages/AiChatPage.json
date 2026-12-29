@@ -1,0 +1,23 @@
+{
+ "86f7rc3s": "Die Bausteine für den Chat eines KI-Assistenten, aus Teilen von Material 3 gebaut (keiner davon ist eine Komponente der M3-Spezifikation). Sie sprechen mit keinem Modell: Du streamst die Antwort aus deinem Backend und hängst jedes Stück an den <0>content</0> einer Nachricht an; um Cursor, automatisches Scrollen, Stopp-Button und den Rest kümmern sich die Komponenten. Alles steckt im Haupteinstiegspunkt, außer <1>MAiMarkdownMessage</1>, das in <2>@m3ui-vue/m3ui-vue/markdown</2> liegt, damit markdown-it optional bleibt, und <3>MAgentGraph</3>, das auf MFlow gezeichnet wird und in <4>@m3ui-vue/m3ui-vue/flow</4> liegt.",
+ "pni3smzn": "Ein kompletter Assistent",
+ "c8fpye52": "Wähle einen Vorschlag oder schreib eine Nachricht. Antworten werden gestreamt, bei Lumen Reasoning zuerst der Denkprozess; die Wetterfrage ruft ein Tool auf und nennt ihre Quellen, und das Aufräumen von Branches fragt vorher nach deiner Zustimmung. Lass eine Antwort neu generieren und blättere durch ihre Versionen, sieh zu, wie sich der Kontextring füllt (bei den 8K von Pocket Nano geht das schnell), probiere mitten in der Antwort den Stopp-Button, tippe / oder @, wechsle das Modell und lege ein Bild ab oder füge es ein.",
+ "abmyatyv": "Die scrollende Spalte: folgt gestreamtem Text, solange du unten bist, hält an, wenn du nach oben scrollst, und bietet einen FAB zum Neuesten an.",
+ "6j9dy2j4": "Eine Antwort des Assistenten oder eine Sprechblase von dir, mit Streaming-Cursor, Codeblöcken zum Kopieren und Aktionen für Kopieren, Neugenerieren und Daumen hoch oder runter.",
+ "wkut1giv": "MAiMessage als Markdown gerendert (Tabellen, Listen, hervorgehobener Code), aus dem Einstiegspunkt /markdown.",
+ "k9815d7g": "Das Eingabefeld: wächst mit dem Text, Senden und Stoppen, Anhänge per Dateiauswahl, Ablegen oder Einfügen, eine Modellauswahl, Slash-Befehle und Erwähnungen.",
+ "77b355h6": "Eine Reihe von Prompt-Vorschlägen, die seitlich scrollt oder umbricht.",
+ "3n7r0baj": "Die Überlegungen des Modells, auf eine Zeile eingeklappt: „Denkt nach…“, solange es läuft, danach „Hat 12s nachgedacht“.",
+ "w94z317t": "Ein Tool-Aufruf mit Status, Dauer, Argumenten und Ergebnis als JSON-Bäume.",
+ "py85lm0y": "Eine Modellauswahl, nach Anbieter gruppiert, mit Suche, Chips für Fähigkeiten, Kontextgröße und Hinweisen zu Tempo und Kosten.",
+ "lwd2blbl": "Wie voll das Kontextfenster ist, nach System, Verlauf, Anhängen und Ausgabe, als Balken oder kompakter Ring.",
+ "u66cdrnv": "Eine [1]-Markierung im Text, die beim Darüberfahren oder Antippen eine Vorschau ihrer Quelle zeigt (Website, Titel, Auszug).",
+ "zdwpfl6s": "Text, dessen [n]-Markierungen zu Quellenangaben werden, auch während er gestreamt wird.",
+ "52uqg2yl": "Die Quellen unter einer Antwort, als Zeilen oder als seitliche Kartenreihe.",
+ "osdvfty4": "Ein Agent bittet darum, ein Tool auszuführen: Risikostufe, bearbeitbare JSON-Argumente, genehmigen, ablehnen oder immer erlauben.",
+ "jogwa8xw": "Der Plan eines Agenten als Live-Checkliste mit Teilschritten, verstrichener Zeit, Protokollen und Fortschritt im Kopfbereich.",
+ "fw8cgy5m": "Ein Lauf mit mehreren Agenten auf MFlow: Knotenstatus live, animierte Nachrichten unterwegs, Details per Klick.",
+ "357vyk8q": "Antworten nebeneinander, um die bessere zu wählen, mit Wort-Diff und Bewertungen.",
+ "s3b9t2vh": "Eine Karte eines verzweigten Gesprächs; ein Klick auf einen Punkt springt zu diesem Zweig.",
+ "zxrd8h35": "Der Umschalter ‹ 2/3 › zwischen den bearbeiteten oder neu generierten Versionen einer Nachricht."
+}

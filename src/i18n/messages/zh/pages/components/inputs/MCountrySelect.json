@@ -1,0 +1,14 @@
+{
+ "11bn6bgi": "国家/地区选择器：列出所有国家和地区，名称由浏览器以应用语言提供（Intl.DisplayNames），带旗帜，可边键入边搜索。v-model 是 ISO 代码。基于 <0>MAutocomplete</0> 构建，与 <1>MPhoneInput</1> 使用同一份列表。在顶部栏切换组件语言，可以看到名称随之变化。",
+ "k1xmjaqb": "全部国家/地区，部分置顶",
+ "bo93lq2b": "键入以搜索；preferred 中的排在最前。下面是一个轮廓样式的，仅限南锥体地区，不带旗帜。",
+ "gb7yqr99": "国家/地区的 ISO 3166-1 alpha-2 代码（v-model）：'AR'、'DE'…",
+ "tk2xhhpy": "把这些代码排在最前面（你的用户最常选的国家/地区）。",
+ "rx6gssd0": "只显示这些国家/地区，按此顺序。",
+ "isikmwqb": "每个名称前的旗帜 emoji（Windows 没有旗帜，会显示两个字母）。",
+ "iksaw72f": "默认为 locale 中的“国家/地区”。",
+ "7qa33y45": "下拉列表，或带搜索的对话框（手机）。",
+ "v9ivt27w": "与 MAutocomplete 相同。",
+ "13gda9jb": "校验，与 MTextField 相同（参见 MForm）。",
+ "7astxc1b": "选择了国家/地区（附带代码），或已清除。"
+}

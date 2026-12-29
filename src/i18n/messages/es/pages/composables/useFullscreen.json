@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Pone la página en pantalla completa y detecta cuando la persona sale de ella. Va a pantalla completa la página entera, no un elemento, así que la parte de tu layout que deba crecer lo hace con CSS mientras los menús, diálogos y tooltips a su alrededor siguen funcionando. Sin la Fullscreen API (iPhone), <0>isFullscreen</0> cambia igual y Escape lo desactiva, así que un layout que crece con CSS también funciona ahí; lo mismo cuando el navegador la rechaza (un iframe sin allowfullscreen). Un Escape que primero cierra un diálogo o un menú no sale de pantalla completa.",
+ "7qn06ua8": "Un panel que ocupa la pantalla",
+ "wz62epdg": "El panel cubre la pantalla mientras isFullscreen está activo. Abre el menú en pantalla completa: aparece por encima.",
+ "1egu035k": "Los navegadores solo conceden la pantalla completa a partir de un gesto de la persona: llama a <0>enter</0> o <1>toggle</1> desde un clic o una tecla. Si la rechazan, se conserva solo el estado, como cuando no hay API",
+ "mjijm2i3": "Con tu propio elemento como <0>target</0>, los menús, tooltips, diálogos y efectos de la librería se mueven dentro de él mientras está en pantalla completa (entonces solo se dibuja ese elemento)",
+ "wwnf5nfd": "Al salir del componente que lo llamó, se sale de pantalla completa",
+ "sxvakkrl": "Pantalla completa para la página o un elemento de ella, detectando cuando la persona sale (Esc, el gesto de volver)",
+ "dpl5os6o": "Qué va a pantalla completa. Por defecto, la página entera (<html>): tu layout decide qué crece, y los diálogos y menús con teleport a <body> se siguen viendo",
+ "xwdtjfki": "Activo en pantalla completa. Se puede escribir: asignarlo entra o sale, así que v-model:fullscreen de MFloorPlan puede recibirlo tal cual. O haz crecer tu layout con él",
+ "sekei9xs": "Si el navegador tiene la Fullscreen API (false en Safari de iPhone)",
+ "6xq7whlb": "Se lo pide al navegador (desde un clic o una tecla: si no, los navegadores lo rechazan), con su interfaz de navegación oculta en teléfonos"
+}

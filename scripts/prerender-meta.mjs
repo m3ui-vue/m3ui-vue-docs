@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE_URL, getRoutes } from './routes.mjs'
+import { languages, translations, versionsOf } from './i18n/catalog.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const template = readFileSync(`${dist}index.html`, 'utf8')
@@ -19,8 +20,11 @@ function setMeta(html, attr, key, value) {
   return html.replace(re, `$1${esc(value)}$2`)
 }
 
-function render({ path, title, description }) {
-  const url = `${SITE_URL}${path}`
+/** `lang`: the language of the file; `versions`: the route's translated URLs (versionsOf) */
+function render({ path, title, description }, lang, versions) {
+  // A page not translated yet is still served under /es/… (in English): its canonical is the English one
+  const own = versions.find((v) => v.id === lang) ?? versions[0]
+  const url = `${SITE_URL}${own.path}`
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
   html = setMeta(html, 'name', 'description', description)
   html = setMeta(html, 'property', 'og:title', title)
@@ -29,9 +33,16 @@ function render({ path, title, description }) {
   html = setMeta(html, 'name', 'twitter:title', title)
   html = setMeta(html, 'name', 'twitter:description', description)
   html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${esc(url)}"`)
+  if (lang !== 'en') html = html.replace('<html lang="en">', `<html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>`)
+  if (versions.length > 1) {
+    const links = [...versions, { id: 'x-default', path: versions[0].path }]
+      .map((v) => `    <link rel="alternate" hreflang="${v.id}" href="${esc(SITE_URL + v.path)}" />\n`)
+      .join('')
+    html = html.replace('  </head>', `${links}  </head>`)
+  }
   // The JSON-LD (library + FAQPage) describes the home page, whose FAQ section shows the same answers;
   // Google wants FAQ markup only where the questions are visible, so other pages drop it.
-  return path === '/' ? html : stripJsonLd(html)
+  return path === '/' && lang === 'en' ? html : stripJsonLd(html)
 }
 
 const stripJsonLd = (html) => html.replace(/\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
@@ -42,16 +53,22 @@ const write = (file, html) => {
 }
 
 const routes = getRoutes()
-for (const route of routes) {
-  const html = render(route)
-  if (route.path === '/') {
-    write(`${dist}index.html`, html)
-    continue
-  }
-  // Pages serves /foo from foo.html; foo/index.html covers the case where a foo/ directory also
-  // exists (section overviews like /components/buttons sit next to their components/buttons/ folder).
-  write(`${dist}${route.path.slice(1)}.html`, html)
-  if (routes.some((r) => r.path.startsWith(`${route.path}/`))) write(`${dist}${route.path.slice(1)}/index.html`, html)
+const byLang = Object.fromEntries(languages.map((l) => [l.id, translations(l.id)]))
+for (const lang of ['en', ...languages.map((l) => l.id)]) {
+  const base = lang === 'en' ? dist : `${dist}${lang}/`
+  const own = lang === 'en' ? routes : getRoutes(byLang[lang].t)
+  own.forEach((route, i) => {
+    const html = render(route, lang, versionsOf(routes[i], byLang))
+    if (route.path === '/') {
+      write(`${base}index.html`, html)
+      if (lang !== 'en') write(`${dist}${lang}.html`, html) // /es, without the slash
+      return
+    }
+    // Pages serves /foo from foo.html; foo/index.html covers the case where a foo/ directory also
+    // exists (section overviews like /components/buttons sit next to their components/buttons/ folder).
+    write(`${base}${route.path.slice(1)}.html`, html)
+    if (routes.some((r) => r.path.startsWith(`${route.path}/`))) write(`${base}${route.path.slice(1)}/index.html`, html)
+  })
 }
 write(`${dist}404.html`, stripJsonLd(readFileSync(`${dist}404.html`, 'utf8')))
 
@@ -78,4 +95,4 @@ for (const [from, to] of Object.entries(redirects)) {
   write(`${dist}${from.slice(1)}.html`, html)
   if (routes.some((r) => r.path.startsWith(`${from}/`))) write(`${dist}${from.slice(1)}/index.html`, html)
 }
-console.log(`Prerendered meta for ${routes.length} routes, ${Object.keys(redirects).length} redirects`)
+console.log(`Prerendered meta for ${routes.length} routes in ${languages.length + 1} languages, ${Object.keys(redirects).length} redirects`)

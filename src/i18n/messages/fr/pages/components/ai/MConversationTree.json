@@ -1,0 +1,23 @@
+{
+ "b7554890": "Une carte d’une conversation IA à plusieurs branches. Modifier un message ou régénérer une réponse ajoute une version au lieu de la remplacer ; ce composant dessine chaque message comme un point (les vôtres et ceux de l’assistant ont chacun leur couleur), une ligne par tour, les versions décalées sur le côté et le fil affiché à l’écran en primary. Cliquez sur un point, ou parcourez l’arborescence avec les flèches et Entrée, pour sauter à cette branche. <0>MBranchNavigator</0> est le sélecteur « ‹ 2/3 › » sous chaque message, et des fonctions pures (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) utilisent la même liste à plat. Ce n’est pas un composant M3.",
+ "v0brl0sk": "Les branches d’un projet de voyage",
+ "oaqf86dk": "Le fil suit la feuille active. Utilisez les flèches sous un message pour changer de version, régénérez la dernière réponse pour en ajouter une, ou cliquez sur un point de la carte.",
+ "zsqlgp90": "Fonctions utilitaires",
+ "pfujojjs": "Des fonctions pures exportées par le point d’entrée principal, sur la même liste de <0>ConversationNode</0> (sans Vue).",
+ "ql3plpzu": "Les messages : { id, parentId, role?, content? }, une liste à plat où chacun désigne le message auquel il fait suite",
+ "963j36ll": "La feuille active : la fin du fil affiché à l’écran (par défaut : la feuille la plus récente de la première racine)",
+ "8v0ao3bs": "Espace entre les colonnes, en px",
+ "psfzk90n": "Espace entre les lignes, en px",
+ "byelro43": "Diamètre des points, en px",
+ "ky3lsgpj": "Un point a été choisi : la feuille la plus récente en dessous (ou celle du chemin actuel)",
+ "gkr9pwod": "Un point a été choisi",
+ "e91gurkf": "Remplace le contenu d’un point",
+ "lr0o8qoj": "Les messages, de la racine jusqu’à une feuille",
+ "179lh6cd": "Les versions d’un message (même parent), lui compris",
+ "ro9pdz2f": "Numéro de version d’un message (à partir de 1)",
+ "ipdx93jd": "La feuille atteinte en descendant, par l’enfant situé sur le chemin de prefer, sinon par le plus récent",
+ "n9717bk8": "La nouvelle feuille active après avoir décalé un message de delta versions",
+ "b4bjiz8k": "Ajoute une nouvelle version d’un message (une modification, une réponse régénérée) au même niveau que lui",
+ "x0apz1ch": "Une colonne et une ligne pour chaque message, pour votre propre dessin",
+ "wd57bi7q": "Des maps des nœuds par id et des enfants par id du parent"
+}

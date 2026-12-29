@@ -1,0 +1,19 @@
+{
+ "agtz9pxv": "Anima números com uma mola de verdade, do mesmo jeito que os componentes da biblioteca se movem: passe os valores-alvo e uma função que os escreve. Diferente de uma transição CSS, uma mola que muda no meio do caminho mantém a velocidade e simplesmente segue para o novo alvo. Use as especificações de <0>motionSprings</0>.",
+ "d0cjds3h": "Crescer com uma mola",
+ "ot5ke3ym": "Clique várias vezes, mesmo com ele em movimento: o card muda de alvo sem solavancos. Largura, altura e raio dos cantos são três valores em uma só mola expressiva.",
+ "ccufsfeh": "Seguir o ponteiro",
+ "yyvhztxp": "Mova o ponteiro sobre a caixa: o alvo muda a cada movimento e a mola continua atrás dele, levando sua velocidade, então ela se atrasa e passa um pouco do ponto em vez de parar de repente.",
+ "d7j3swcc": "Contagem crescente",
+ "41v5jxhp": "Um número que vai até o novo valor com uma mola de efeitos (sem passar do ponto), escrevendo o valor arredondado como texto. Reset usa snap() para saltar para zero em vez de contar para trás.",
+ "wbq1kcx7": "Equalizador",
+ "n2x7d4zm": "Doze valores em uma só chamada de useSpring, com novos alvos aleatórios a cada 180ms. Cada um mantém sua própria velocidade entre os alvos, e a mola rápida do esquema expressivo os faz quicar.",
+ "o6yj1288": "Escreva os estilos em <0>apply</0>, não com um <1>:style</1> reativo na mesma propriedade: o Vue aplicaria de novo o valor vinculado a cada nova renderização",
+ "x5qwijc3": "As molas rígidas ficam estáveis: a integração usa passos de 4ms, então um quadro perdido não as faz explodir",
+ "3ub81tax": "O loop para quando todos os valores se acomodam, e na desmontagem",
+ "z42uxyn0": "Leva uma lista de números com uma mola até target() sempre que ele muda, chamando apply uma vez por quadro. Chame-o em setup",
+ "x3n68m85": "Os valores a alcançar, lidos de forma reativa: a mola recomeça (mantendo a velocidade) quando eles mudam",
+ "on4l0591": "Escreve os valores atuais, p. ex., no estilo de um elemento. Roda na montagem com os valores iniciais e depois a cada quadro durante o movimento",
+ "hb90xu2p": "dampingRatio e stiffness; padrão: a mola espacial rápida do esquema Padrão. Escolha uma em motionSprings",
+ "u1tpfv0n": "Salta para o alvo sem animar (p. ex., depois de uma mudança de layout)"
+}

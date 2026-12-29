@@ -1,0 +1,13 @@
+{
+ "jjjsomhq": "flex の代わりに inline-flex を使う",
+ "16eh34jx": "CSS の flexbox を prop で操作する薄いラッパーです。方向、配置、主軸方向の揃え、間隔、折り返しを指定できます。",
+ "7sehp5mj": "横並びの layout",
+ "srwzpoq2": "間隔と中央揃えを指定した横方向の flex です。",
+ "ouzm8ewv": "主軸方向の揃え",
+ "tki9hstd": "主軸に沿って項目を配置します。",
+ "us615olb": "flex の方向",
+ "xsrzlkel": "交差軸方向の配置（align-items）",
+ "gk24jwf4": "主軸方向の配置（justify-content）",
+ "0tw6dugm": "項目の間隔",
+ "o4c7ww6q": "項目の折り返しを許可する"
+}

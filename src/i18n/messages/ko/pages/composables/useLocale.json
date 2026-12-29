@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "라이브러리의 기본 제공 문자열을 앱의 언어로 제공하며, 컴포넌트에 표시되는 것과 같은 문자열입니다. 직접 만든 컴포넌트에서 사용하면 앱이 지원하는 모든 언어에서 \"취소\" 같은 문구가 MConfirmDialog의 문구와 일치합니다.",
+ "au4uy3fx": "직접 만든 컴포넌트에서",
+ "e300496k": "언어를 바꿔 보세요. 문자열은 createM3UI()에 전달한 locale에서 가져오며, locale이 ref이면 실시간으로 바뀝니다.",
+ "mvhkv5gh": "locale 제공하기",
+ "vgfhad46": "createM3UI에 프리셋(또는 직접 만든 부분 객체)을 전달하세요. 생략한 키는 영어로 유지됩니다.",
+ "flz3wgdr": "<0>setup</0> 안에서 호출하세요. <1>createM3UI()</1>가 앱에 제공하는 locale을 읽습니다",
+ "iwrbsss2": "플러그인이 없거나 <0>locale</0> 옵션이 없으면 모든 문자열이 영어로 표시됩니다",
+ "c95rqa1n": "일부 문자열에는 호출하는 곳에서 채우는 자리 표시자가 있습니다. 예를 들어 <0>paginationPage</0>는 <1>'Page {page} of {pages}'</1>이므로 <2>.replace('{page}', …)</2>를 사용하세요",
+ "oghv0bai": "기본 제공 텍스트를 렌더링하는 컴포넌트는 그 텍스트를 prop으로도 받으며, prop이 항상 locale보다 우선합니다",
+ "sxqx2r1t": "반응형 M3Locale을 반환: 영어 기본값에 앱의 locale을 병합한 값. 앱의 locale이 바뀌면 업데이트됨",
+ "zwbrher6": "직접 Intl 형식을 지정할 때 사용하는 BCP-47 언어 태그('en', 'es', …)",
+ "2qunhnhr": "모든 기본 제공 문자열: cancel, confirm, close, search, noResults, previous, next, today, selectDate, …(전체 목록은 i18n 페이지 참조)",
+ "icme8q72": "M3Locale: 영어 문자열. 직접 locale을 만들 때 쓸 수 있도록 내보냄"
+}

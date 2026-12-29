@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "Text der schwebenden Beschriftung",
+ "dsj5vteo": "Platzhalter des Eingabefelds",
+ "ooteiocx": "Hilfetext unter dem Feld",
+ "nyixjxak": "Name des Material-Symbols-Icons (oder beliebiger Inhalt im Slot #leading)",
+ "cbjjxjjv": "Verzögerung (ms), bevor das Event @debounced ausgelöst wird",
+ "vi9dgix5": "Zeigt einen Button zum Löschen der gesamten Auswahl",
+ "sx0u7ikw": "Tippe etwas ein und drück Enter oder Komma, um einen frei gewählten Tag hinzuzufügen. Die Rücktaste im leeren Eingabefeld entfernt den letzten Tag.",
+ "ro1la7uk": "Tag-Eingabe",
+ "awr911mr": "Tippe etwas ein und drück Enter oder Komma, um Tags hinzuzufügen. Die Rücktaste entfernt den letzten Tag.",
+ "tp2jvn0a": "Maximale Anzahl und Pflichtfeld",
+ "ewe668z5": "maxTags begrenzt, wie viele Tags hinzugefügt werden können; required ergänzt die Beschriftung um ein Sternchen.",
+ "9027g0l0": "Entprellt Änderungen an den Tags. Tags erscheinen sofort, @debounced wird aber erst ausgelöst, wenn keine mehr hinzugefügt/entfernt werden.",
+ "wkh5klaf": "Array der Tags (v-model)",
+ "7z2p708q": "Maximale Anzahl erlaubter Tags",
+ "p3sbn7fe": "Erlaubt doppelte Tags",
+ "nxdpopq0": "Wird ausgelöst, wenn ein Tag hinzugefügt oder entfernt wird – Grundlage für v-model",
+ "m31ek8q0": "Wird debounce ms nach der letzten Änderung der Tag-Liste ausgelöst (nur bei debounce > 0)"
+}

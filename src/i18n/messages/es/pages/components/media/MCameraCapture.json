@@ -1,0 +1,15 @@
+{
+ "3uojpehq": "Toma una foto con la cámara del dispositivo: vista previa en vivo, un obturador, cambio entre frontal y trasera, y luego Repetir o Usar foto. La foto sale como un Blob para subir y una data URL para mostrar. La cámara solo se enciende al presionar (o con autostart), se apaga cuando se usa la foto y cuando el componente desaparece, y si se niega el permiso, lo avisa. Necesita https (o localhost). Pruébalo en un teléfono.",
+ "y3zvbq3w": "Una foto de perfil",
+ "m5m0gtft": "Enciende la cámara, toma la foto y úsala o repítela. En un teléfono arranca la cámara trasera y aparece el botón para cambiar.",
+ "iw7qxo8h": "Una ref de template expone <0>start()</0>, <1>stop()</1> y <2>capture()</2>.",
+ "92qk2p56": "La foto usada (v-model), como data URL.",
+ "od2p25vg": "Con qué cámara empezar: la trasera o la de selfies (con la vista previa en espejo, pero guardada tal cual).",
+ "z4gph9og": "La relación de aspecto de la vista previa.",
+ "cmvhlc8f": "El formato y la calidad de la foto.",
+ "sd46t0gq": "La resolución solicitada (el lado más largo, ideal).",
+ "2rd7e7mr": "Enciende la cámara al montarse en lugar de al presionar un botón (el navegador pide permiso en ambos casos).",
+ "pcjbweco": "La foto usada, o null tras Repetir.",
+ "32kn1gzy": "{ blob, dataUrl, width, height }: sube el blob.",
+ "2nvvvi7k": "La cámara falló; el componente ya lo avisa."
+}

@@ -5,6 +5,8 @@
  * enough (a container query, so it also works in a narrow column), stacked on phones: no sideways scrolling.
  * `code` in descriptions renders as inline code.
  */
+import { tr } from '@/i18n'
+
 export interface ApiRow {
   name: string
   /** Type, payload or scope, shown in monospace under the name column's partner */
@@ -39,20 +41,20 @@ function segments(text: string): { text?: string; code?: string }[] {
           <span
             v-if="row.required"
             class="inline-flex h-6 items-center rounded-full bg-tertiary-container px-2.5 text-label-small font-medium text-on-tertiary-container"
-          >required</span>
+          >{{ tr('required') }}</span>
         </div>
 
         <div class="min-w-0">
           <div v-if="hasValue(row.type) || hasValue(row.default)" class="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span v-if="hasValue(row.type)" class="inline-flex min-w-0 max-w-full items-baseline gap-1.5">
-              <span v-if="row.typeLabel" class="text-label-small font-medium uppercase tracking-wider text-on-surface-variant">{{ row.typeLabel }}</span>
+              <span v-if="row.typeLabel" class="text-label-small font-medium uppercase tracking-wider text-on-surface-variant">{{ tr(row.typeLabel) }}</span>
               <code class="api-type min-w-0 whitespace-pre-wrap break-words text-body-small text-tertiary">{{ row.type }}</code>
             </span>
             <span
               v-if="hasValue(row.default)"
               class="inline-flex min-h-6 max-w-full items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 text-label-small text-on-secondary-container"
             >
-              <span class="font-medium">default</span>
+              <span class="font-medium">{{ tr('default') }}</span>
               <code class="api-default break-all">{{ row.default }}</code>
             </span>
           </div>

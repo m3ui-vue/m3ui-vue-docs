@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "La barre de navigation inférieure classique de M3, haute de 80dp : de 3 à 5 destinations, chacune avec une icône dans un indicateur en pilule au-dessus de son libellé, avec badges, liens et éléments désactivés. L’indicateur de l’élément sélectionné grandit et apparaît en fondu, porté par un ressort.",
+ "hrs3m976": "Navigation inférieure",
+ "ktwekk8y": "Barre de navigation inférieure pour mobile, avec indicateur en pilule et badges. selectedIcon change l’icône tant que l’élément est sélectionné (Alerts).",
+ "voynri1l": "Remplie une fois sélectionnée",
+ "yssh1sg9": "fill-selected remplit l’icône de l’élément sélectionné grâce à l’axe FILL de Material Symbols : inutile d’indiquer une deuxième icône avec selectedIcon ; le remplissage se fait en douceur quand la sélection se déplace. Un élément peut s’en exclure avec son propre fillSelected: false (Settings). Un plus, absent de Compose.",
+ "87r0buaa": "Libellé de l’élément sélectionné uniquement",
+ "w0tgvejl": ":always-show-label=\"false\" n’affiche que le libellé de l’élément sélectionné : les icônes sont centrées et montent pendant que leur libellé apparaît en fondu. disabled estompe un élément à 38% et le rend non sélectionnable (Wallet).",
+ "uvrqghsn": "Valeur de l’élément actif, v-model",
+ "ijt4wlb8": "Tableau des éléments de la barre de navigation (voir le type ci-dessous)",
+ "uelfoydf": "Affiche le libellé de tous les éléments. Avec false, seul l’élément sélectionné montre le sien, et l’icône monte pour lui faire de la place (l’alwaysShowLabel de Compose) ; les autres éléments gardent leur libellé pour les technologies d’assistance",
+ "k8nnd925": "Ajoute à la barre une marge interne égale aux zones sûres du bas et des côtés (barre de gestes, encoche) lorsque la page s’affiche dessous. À désactiver pour une barre qui n’est pas en bas de l’écran",
+ "2yvyee6l": "Remplit l’icône de l’élément sélectionné (l’axe FILL de Material Symbols, en douceur sur 200ms) au lieu d’indiquer une deuxième icône avec selectedIcon. Un plus, absent de Compose. Le selectedIcon d’un élément l’emporte ; le fillSelected propre à un élément remplace cette valeur",
+ "u42gupoc": "Couleur de conteneur, comme le containerColor de Compose : un rôle M3 ('surface-container-high') ou n’importe quelle couleur CSS ('transparent' pour aucune)",
+ "m33psn3l": "Couleur du contenu (le contentColor de Compose) : couleur du texte et --m3-content-color. Par défaut, le rôle qui va sur containerColor (contentColorFor) ; les éléments gardent leurs propres couleurs",
+ "drrczgx7": "Émis au clic sur un élément — alimente v-model",
+ "g65yh8lf": "Icône affichée tant que l’élément est sélectionné (Compose passe à une icône remplie) ; par défaut, icon",
+ "4lxlz74d": "Remplace le fillSelected de la barre pour cet élément (un plus, absent de Compose)",
+ "yy79yhj0": "Nombre affiché dans un badge sur l’icône",
+ "tbs1xuql": "Affiche un petit point au lieu d’un nombre",
+ "rq8wxap4": "Non sélectionnable : icône et libellé estompés à 38%, sans survol"
+}

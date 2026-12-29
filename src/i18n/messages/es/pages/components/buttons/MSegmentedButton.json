@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "Selección múltiple",
+ "stft8ac4": "Permite varias selecciones",
+ "lmgrnerv": "Se emite al cambiar la selección — hace funcionar v-model",
+ "oh57uwff": "Una fila de segmentos unidos para elegir entre pocas opciones relacionadas, con selección única o múltiple.",
+ "ul5as39v": "Selección única",
+ "2dymoabz": "Solo un segmento puede estar activo a la vez. Los segmentos se reparten el ancho por igual; el seleccionado muestra una marca de verificación que aparece con un resorte mientras su etiqueta se corre para seguir centrada.",
+ "z0q61pr5": "Varios segmentos pueden estar activos al mismo tiempo. Si hay un icono, este y la marca de verificación se funden uno en otro.",
+ "guh5bos1": "Valor seleccionado, o valores con multiSelect (v-model); del mismo tipo que los valores de las opciones (MSegmentedButton es genérico sobre V extends string | number)",
+ "bz9325ii": "Densidad de los botones",
+ "ncnhhmrb": "Color del segmento seleccionado",
+ "0prhyxf4": "Dentro de un MForm o con rules, debe haber un segmento seleccionado",
+ "if71uj9z": "Valor de la opción. Ponles tipo a las opciones (SegmentedOption<'a' | 'b'>[], o as const) y v-model recibe ese tipo",
+ "o44pqbhl": "Texto del segmento",
+ "iozs62l6": "Nombre del icono de Material Symbols. Se muestra mientras no está seleccionado; al seleccionarlo se funde con la marca de verificación",
+ "8f9gly2z": "Deshabilita el segmento"
+}

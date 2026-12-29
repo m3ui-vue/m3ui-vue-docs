@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "Ein einzelner Emoji-Button, der bei Hover zufällige Emojis durchläuft (wie bei Discord) und beim Klick das gerade gezeigte ausgibt.",
+ "41eav78w": "Hover im Discord-Stil",
+ "uk2x746g": "Fahre über den Button, um zufällige Emojis zu sehen. Klicke, um ihn auszulösen.",
+ "yda7pwyt": "Standard-Emoji bzw. aktuelles Emoji vor jedem Hover-Wechsel oder Klick",
+ "z7vcpje5": "Schriftgröße des Emojis in Pixeln (der Button selbst misst size + 12px)",
+ "aaldgxzq": "Barrierefreie Beschriftung – Standard: 'Emoji {emoji}'",
+ "gbqvetfx": "Wechselt bei Hover zu einem zufälligen Emoji (wie bei Discord)",
+ "lq17q20y": "Beschränkt die Zufallsauswahl auf eine Kategorie-ID (z. B. 'smileys', 'animals'), wenn randomOnHover aktiv ist",
+ "2xcey7wi": "Wird beim Klick mit dem aktuell gezeigten Emoji ausgelöst (dem letzten, zu dem der Hover gewechselt hat)"
+}

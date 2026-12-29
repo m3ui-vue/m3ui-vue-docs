@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Peer dependency requise",
+ "ol0qt5yi": "Données à encoder. Obligatoire — il n’y a pas de valeur par défaut.",
+ "zitrki2m": "aria-label du svg. value par défaut",
+ "yy1hx8fq": "Affiche un QR code en SVG intégré : net à toutes les tailles, sans canvas ni image. Disponible depuis le point d’entrée <0>/qrcode</0>, il n’alourdit donc jamais le bundle principal.",
+ "h4mjzunu": "MQRCode nécessite qrcode-generator comme peer dependency. Installez-la avec : <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "Générateur de QR codes",
+ "1zqdm1eg": "Utilisation de base : une valeur, une taille et un libellé accessible ; à défaut, la valeur elle-même sert d’aria-label.",
+ "jdwi6cef": "Style des modules",
+ "j4ei8j1k": "moduleStyle règle les modules eux-mêmes, indépendamment de rounded (qui n’agit que sur le conteneur). 'square' (par défaut) est la grille classique ; 'dots' arrondit chaque module, mais seulement aux coins où il ne touche pas de voisin, si bien que les blocs reliés, comme les carrés de repérage, restent pleins. Les deux se scannent de la même façon.",
+ "qet4hn6h": "size définit la largeur et la hauteur en pixels : le code est redessiné de zéro (pas mis à l’échelle), les modules restent donc nets à toutes les tailles, dans les deux styles.",
+ "f40270ky": "Couleurs, marge et arrondi",
+ "56o49ekb": "color/background changent la couleur des modules et du fond, margin règle la zone de silence (en modules), et rounded active ou désactive l’arrondi des coins du conteneur.",
+ "19hlv7ty": "Largeur/hauteur en pixels (carré)",
+ "t7vwqmkg": "Zone de silence autour du code, en modules",
+ "0m6xqo86": "Les niveaux élevés tolèrent plus de dégâts ou d’obstruction, au prix d’un code plus dense",
+ "szfpw8z0": "Couleur des modules sombres",
+ "6ygzxlc1": "Couleur des modules clairs / du fond",
+ "ag4c52bh": "Arrondit les coins extérieurs du conteneur",
+ "yqyuidya": "Grille de pixels classique, ou modules arrondis (\"dots\") pour une apparence plus douce — toujours parfaitement lisible par un scanner",
+ "u8855o73": "Affiché à la place du SVG lorsque value est trop longue pour être encodée avec l’errorCorrectionLevel donné"
+}

@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "Otwarta zakładka (v-model:tab)",
+ "zlz1vpf7": "Strona odpowiedzi w kliencie API: chip statusu w kolorze jego klasy, czas i rozmiar oraz zakładki z treścią, nagłówkami i plikami cookie (odczytanymi z Set-Cookie). JSON jest ładnie sformatowany jako drzewo MJsonViewer, z widokiem surowym obok; HTML ma podgląd w ramce sandbox (bez skryptów), a obrazy są pokazywane jako obrazy. Kopiowanie i pobieranie są w nagłówku. Połącz go z <0>MApiRequest</0>. To nie jest komponent ze specyfikacji M3.",
+ "4c7bspbn": "Rodzaje odpowiedzi",
+ "jgosumos": "JSON (z plikami cookie), strona HTML z podglądem, obraz, 4xx, 5xx i błąd sieci.",
+ "4ugzhzrp": "Z MApiRequest",
+ "kc7kd90o": "Cały klient, z udawanym API, które odpowiada na tej stronie.",
+ "hpq2nisp": "Status HTTP; chip ma kolor success dla 2xx, info dla 1xx i 3xx, warning dla 4xx, error dla 5xx i 0 (błąd sieci)",
+ "iiw9x3ob": "Tekst po kodzie (OK, Not Found…)",
+ "9t81aifn": "Ile to trwało (ms)",
+ "oel5d256": "Rozmiar odpowiedzi w bajtach",
+ "e6fug6m8": "Nagłówki odpowiedzi; pary (lub wartość w Record z podziałami wierszy) zachowują kilka nagłówków Set-Cookie",
+ "alnidt3e": "Tekst, sparsowana wartość (pokazywana jako JSON), URL data: / http obrazu lub Blob",
+ "j2petqla": "Decyduje, czy pokazać sformatowany JSON, podgląd HTML czy podgląd obrazu",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "Oczekiwanie na odpowiedź (MLoadingIndicator)",
+ "cfcv305n": "Błąd sieci pokazywany zamiast treści",
+ "fjknqjyy": "Nazwa pobieranego pliku",
+ "zr45nv6n": "Wysokość obszaru treści",
+ "5b4ez87c": "Wyświetlany, dopóki nie ma odpowiedzi",
+ "bnur3ad1": "Dodatkowe przyciski w nagłówku, przed kopiowaniem i pobieraniem",
+ "ap5nq7j1": "Zmieniła się zakładka"
+}

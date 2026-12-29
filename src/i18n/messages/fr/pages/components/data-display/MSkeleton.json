@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "Une forme qui tient la place du contenu pendant le chargement (texte, circulaire, rectangulaire ou arrondie), avec une animation de pulsation ou de vague.",
+ "1uakzubt": "Différentes formes de skeleton selon le type de contenu.",
+ "w4h91rem": "Animation",
+ "4wt5h7ms": "Pulse (par défaut), wave (un reflet qui se déplace) ou none.",
+ "wbsnod18": "Forme et taille",
+ "szskj4v8": "radius reprend les coins de ce qui se charge, et les classes Tailwind en fixent la taille : la taille et les coins par défaut de la variante s’effacent devant w-*, aspect-*, rounded-* et consorts. Ici, des vignettes de vidéo (aspect-video, radius xl) à côté de leurs titres, et une icône d’application (radius md).",
+ "4rqvv4sx": "Skeleton de carte",
+ "nzq0rvkb": "Combinez des skeletons pour représenter une véritable interface pendant son chargement.",
+ "5c4h6pbf": "Forme du skeleton",
+ "hhmeiz4x": "Largeur CSS (100% par défaut, ou 40px pour circular)",
+ "d9yweh26": "Hauteur CSS (par défaut, 14px pour text, 40px pour circular, 100px sinon)",
+ "ror03fu0": "Nombre de lignes de texte (variante text uniquement) ; la dernière ligne occupe 60 % de la largeur",
+ "cj00g093": "Style d’animation",
+ "fcml2acj": "Rayon des coins : un échelon de forme M3 (none, xs 4px, sm 8px, md 12px, lg 16px, xl 28px, full) ou n’importe quelle longueur CSS, pour correspondre à la carte ou à la vignette remplacée. Par défaut, celui de la variante (une classe Tailwind rounded-* fonctionne aussi)"
+}

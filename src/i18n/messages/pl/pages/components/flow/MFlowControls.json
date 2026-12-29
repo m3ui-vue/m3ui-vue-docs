@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Powiększanie, dopasowanie, blokada, opcjonalnie cofanie i ponawianie oraz przycisk usuwania, gdy coś jest zaznaczone, jako pływający pasek narzędzi M3 nad MFlow. Umieść go w slocie domyślnym MFlow. W jego slocie dodasz własne przyciski; <0>useFlow()</0> (lub ref szablonu MFlow) daje im te same funkcje. Z <1>/flow</1>.",
+ "8zrmjkhj": "Poziomo, z historią i własnym przyciskiem",
+ "sfodw7qo": "Blokada wyłącza przesuwanie węzłów, łączenie i usuwanie; widok nadal można przesuwać i powiększać.",
+ "2ddgciub": "Położenie nad płótnem",
+ "dvk6n5r5": "Kierunek ułożenia przycisków",
+ "pn8jqnzw": "Przyciski przybliżania i oddalania",
+ "srqeu70j": "Przycisk dopasowania widoku",
+ "qb6jusq0": "Przycisk blokady (v-model:locked z MFlow)",
+ "m2vypo4c": "Przyciski cofania i ponawiania",
+ "wph339z7": "Przycisk usuwania, który wyrasta, gdy zaznaczono coś, co można usunąć (na ekranie dotykowym nie ma klawisza Delete); uwzględnia deletable i beforeDelete",
+ "ahihihik": "Dodatkowe przyciski na końcu"
+}

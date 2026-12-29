@@ -1,0 +1,8 @@
+{
+ "xwp8pvid": "以固定的像素尺寸渲染单个 emoji 字符，可带无障碍标签。",
+ "3ys1o927": "显示 emoji",
+ "pz19jkc7": "以任意尺寸渲染 emoji，并带无障碍标签。",
+ "fe2z1kj9": "要显示的 emoji 字符，必填",
+ "ar03qioe": "以像素为单位的尺寸（设置 font-size、width 和 height）",
+ "4znsjibe": "无障碍标签，设置后会添加 role=\"img\" 和 aria-label"
+}

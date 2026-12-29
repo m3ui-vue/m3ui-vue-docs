@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "Lista zadań, każde ze swoimi celami (pola wyboru lub liczniki w rodzaju 4 / 6 z własnym paskiem), łącznym postępem (tylko wymagane cele, liczniki według ułamka), chipami nagród i nagłówkiem, który je zwija (MCollapse). Gdy ukończony zostanie ostatni wymagany cel, zadanie świętuje jeden raz: plakietka przekształca się w słońce i wybucha na sprężynie Expressive, karta przybiera kolor sukcesu, <0>complete</0> jest emitowane i ogłaszane czytnikom ekranu, a z <1>celebrate</1> pojawia się też konfetti. Z <2>editable</2> cele można odhaczać i zliczać. Nie jest to komponent ze specyfikacji M3.",
+ "izw8qxvb": "Dziennik zadań",
+ "7sebr7kc": "Edytowalne cele z v-model:quests, otwarte zadania z v-model:expanded i konfetti po ukończeniu. Dokończ zbieranie ziół (jeszcze trzy korzenie i jeden mech), aby to zobaczyć.",
+ "usdvofcv": "Lista zadań na start",
+ "4cxqo200": "Te same elementy we wdrażaniu użytkownika w produkt, z przyciskiem odbioru nagrody ze slotu actions, gdy wszystko jest gotowe.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests z editable)",
+ "gtn0wp45": "Id otwartych zadań (v-model:expanded). Bez ustawienia: wszystkie otwarte, a stan przechowuje komponent",
+ "6y4nsd2b": "Cele z polem wyboru można przełączać, a liczniki otrzymują przyciski − / +",
+ "r3jqezhr": "Konfetti z zadania po jego ukończeniu (useConfetti)",
+ "pmgowg3x": "Kolor akcentu zadań, które nie mają własnego: rola M3 lub dowolny kolor CSS",
+ "s8ls1f4n": "Nazwa dostępnościowa (domyślnie „Zadania” z locale)",
+ "wb0xal4b": "Cel się zmienił (editable)",
+ "oznwd4ji": "Zadanie zostało otwarte lub zamknięte",
+ "z3lmdh54": "Wszystkie wymagane cele zadania zostały ukończone (raz na każde ukończenie)",
+ "fruzq2dx": "Treść wiersza celu zamiast jego etykiety",
+ "3n3jjiyp": "Na końcu otwartego zadania: przycisk śledzenia, porzucenia lub odbioru nagrody"
+}

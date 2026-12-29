@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "Un visor de PDF con búsqueda, miniaturas, el índice y anotaciones, y usePdf para crear tu propio visor. Desde el punto de entrada /pdf, con pdfjs-dist como peer dependency opcional.",
+ "r7tech2m": "Un visor de PDF sobre pdf.js: páginas continuas, zoom y pellizco, búsqueda, miniaturas, índice y anotaciones como JSON.",
+ "e0rggzta": "Firma y completa un PDF: campos de firma, iniciales, fecha y texto, varios firmantes y el archivo firmado."
+}

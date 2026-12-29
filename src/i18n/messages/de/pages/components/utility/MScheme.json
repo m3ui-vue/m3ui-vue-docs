@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Färbt seinen Inhalt mit einem eigenen Farbschema, erzeugt aus einer Seed-Farbe oder der dominanten Farbe eines Bildes: die Inhaltsfarbe von Material You, bei der ein Album, ein Gericht oder ein Profilfoto seine eigene Seite färbt. Jede M3-Klasse und Komponente darin verwendet das Schema, hell oder dunkel wie der Rest der App, während der Rest der App seine Palette behält. Es kann auch eine der Paletten der Bibliothek tragen. Gesetzt wird die Textfarbe, aber kein Hintergrund.",
+ "ntanoa1g": "Aus einer Seed-Farbe",
+ "i25ebiua": "Wähle eine Seed-Farbe: Alles in MScheme folgt ihr, auch Buttons, Chips, Schalter und Schieberegler. Die Seite ringsum behält deine Palette.",
+ "n31wtylu": "Aus einem Bild",
+ "u0dighbb": "Mit image wird die dominante Farbe des Fotos zur Seed-Farbe, gewählt wie bei einem Hintergrundbild unter Android. Der Slot bekommt die ausgelesene Seed-Farbe.",
+ "0cnoj6ap": "Dein eigenes Foto",
+ "jfrk8141": "seedFromImage() liest eine Seed-Farbe aus einer URL, einem img, einer ImageBitmap oder einer ausgewählten Datei. Nichts wird hochgeladen: Das Foto wird im Browser gelesen.",
+ "z75v7i8a": "Mit palette trägt ein Block eine der Paletten der Bibliothek statt eines erzeugten Schemas: So kann eine Theme-Auswahl alle Themes auf einmal zeigen. Klicke eines an, um es auf die ganze Website anzuwenden.",
+ "wxqk1e08": "Dialoge, Sheets und Menüs folgen ihm",
+ "bbt06dhs": "Oberflächen, die aus einem MScheme heraus geöffnet werden, wandern per Teleport in den body und tragen trotzdem sein Schema: Dialoge, Bottom und Side Sheets, Menüs, Tooltips, die Popups der Picker.",
+ "zbk3hfwn": "Dieselbe Seed-Farbe, auf sechs Arten verteilt. tonal-spot ist der Standard von Android; content und fidelity behalten die Seed-Farbe selbst in den Containern.",
+ "s31wlz0z": "seedFromImage und seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> gibt ein Promise mit der Seed-Farbe des Bildes zurück (<1>#rrggbb</1>): Übergib sie an <2>seed</2> von MScheme, an <3>generateScheme()</3> oder an <4>useColorPalette().setSeed()</4>, um die ganze App nach einem Hintergrundbild zu färben. Es nimmt eine URL, ein <5><img></5>, eine <6>ImageBitmap</6> oder einen <7>Blob</7> an und verkleinert das Bild vor dem Auslesen, sodass auch große Fotos schnell gehen. <8>seedFromPixels(rgba)</8> macht dasselbe mit rohen RGBA-Bytes (<9>ImageData.data</9> eines Canvas, ein Videoframe).",
+ "osals9z2": "Seed-Farbe (#rrggbb), aus der das Schema entsteht",
+ "7oa0rtlc": "URL eines Bildes, dessen dominante Farbe zur Seed-Farbe wird, gewählt wie bei einem Hintergrundbild unter Android. Bilder von einem anderen Ursprung brauchen CORS-Header. Sind beide gesetzt, hat seed Vorrang",
+ "tgs4s0jh": "Eine der Paletten (useColorPalette().palettes, auch eigene), nur auf dieses Element angewendet, mit ihrem eigenen CSS und Standardkontrast. Sind seed oder image gesetzt, haben sie Vorrang",
+ "n5y8w9et": "Wie sich die Seed-Farbe im Schema verteilt; bei content und fidelity bleibt sie selbst am besten sichtbar",
+ "jq2u2sw1": "Kontraststufe: 0 Standard, 0.5 mittel, 1 hoch (-1 reduziert)",
+ "xcza3ax0": "Element, das gerendert wird",
+ "w1o1l5as": "Die aus image gelesene Seed-Farbe",
+ "izapuxyg": "Der Inhalt. Erhält { seed, ready }: die verwendete Seed-Farbe (die des Bildes, sobald es gelesen ist) und ob das Schema schon angewendet ist"
+}

@@ -1,0 +1,15 @@
+{
+ "9mo47ycy": "Selected value (v-model)",
+ "nrud21wl": "A group of radio buttons sharing a single selection, column or row layout.",
+ "d61ecgop": "Radio Group",
+ "cs92kdqu": "Grouped radio buttons with vertical or horizontal layout.",
+ "0o7b2n1o": "color accepts any of the 4 M3 roles, same set as MCheckbox/MSwitch.",
+ "ahbu937w": "Options with descriptions",
+ "6n25h41y": "Give an option a description to explain it under its label.",
+ "fzzd0xv3": "Radio options; description adds supporting text under an option",
+ "kkh42g6n": "Group label",
+ "bkmvpzvn": "Layout direction",
+ "gz4kts1h": "Disables all radios",
+ "3q16ocap": "Radio color",
+ "7gof4d9g": "Inside an MForm or with rules, an option must be picked"
+}

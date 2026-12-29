@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Bildschirmfüllendes Overlay mit Scrim und Teleport in den body.",
+ "l21xk63w": "Bildschirmfüllendes Overlay mit Scrim und Teleport in den body. Ein allgemeiner, einfacher Baustein – was darin steht, bestimmst du über den Standard-Slot ganz allein.",
+ "m1nsfpvx": "Overlay",
+ "egb9mhd6": "Viewer im Vollbild",
+ "9qftcsv7": "Ohne Scrim gestalten deine Klassen die Inhaltsebene und ordnen sie an (sie gelten für diese Ebene über dem Scrim, nicht für den teleportierten Wrapper); so wird daraus ein Viewer für Fotos oder Stories. closeOnEscape und lockScroll leisten, was eine modale Ansicht braucht; Escape geht an das zuletzt Geöffnete, bei offenem Dialog schließt es also zuerst den Dialog. transition spielt deinen eigenen Ein- und Austritt ab.",
+ "o2l8xeuu": "Steuert die Sichtbarkeit (v-model)",
+ "zavupfqi": "Dunklen Hintergrund anzeigen",
+ "8bcpibyb": "Schließt bei Escape. Teilt sich den Escape-Stapel der Bibliothek mit MDialog und den Sheets, sodass ein darüber geöffneter Dialog oder ein Menü Escape zuerst erhält",
+ "1zx4wowi": "Sperrt das Scrollen der Seite, solange es offen ist (gemeinsam mit den anderen modalen Oberflächen der Bibliothek, Stapeln ist also sicher)",
+ "rpznxlao": "Name einer <Transition> (deine CSS-Klassen), die statt der standardmäßigen Überblendung abgespielt wird. Das Overlay wird teleportiert, definiere sie also global (in einem <style> ohne scoped oder mit :global() in einem mit scoped)",
+ "s4jzyyfg": "Wird mit false ausgelöst, wenn der Scrim angeklickt wird (oder Escape gedrückt wird, mit closeOnEscape), zur Unterstützung von v-model"
+}

@@ -1,0 +1,9 @@
+{
+ "ik5j288l": "Panels, sheets, and overlays that appear above the main content.",
+ "g1wfljw0": "A sheet that slides up from the bottom, with drag-to-dismiss.",
+ "spapt9iy": "A standard bottom sheet that stays over the screen, peeking until dragged up.",
+ "224r0fo4": "A panel that slides in from the right edge of the screen.",
+ "wg3954ps": "A spinner overlay layered on content, or covering the whole viewport.",
+ "sa42p8vf": "A floating, draggable, resizable window for desktop-style multi-window UIs.",
+ "1dykd4cq": "A draggable Electron title bar for frameless windows."
+}

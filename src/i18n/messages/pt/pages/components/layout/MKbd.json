@@ -1,0 +1,8 @@
+{
+ "a2fklest": "Exibe um atalho de teclado como teclas estilizadas. Puramente visual; combina bem com o MHotkeys ou o MCommandPalette para mostrar o atalho que aciona uma ação.",
+ "5g31d6q3": "Indicação de atalho de teclado",
+ "mold1gny": "Passe uma string delimitada por '+' ou um array de teclas.",
+ "euj5m2yh": "Obrigatório. Uma string delimitada por '+' (\"Ctrl+Shift+K\") ou um array de teclas",
+ "gvm7stve": "Tamanho das teclas",
+ "eubsf1fe": "Separador renderizado entre as teclas"
+}

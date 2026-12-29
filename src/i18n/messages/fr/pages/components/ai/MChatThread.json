@@ -1,0 +1,16 @@
+{
+ "npyanksi": "La colonne défilante d’un chat. Elle reste en bas tant que des messages et du texte en streaming arrivent, cesse de suivre dès que l’utilisateur remonte pour lire, et affiche un FAB pour aller au plus récent, qui le ramène en bas (et reprend le suivi). Donnez-lui une hauteur (<0>flex-1</0> dans une colonne, ou une hauteur fixe) et appelez <1>scrollToBottom()</1> après un envoi de l’utilisateur, pour que son propre message soit toujours visible. Ce n’est pas un composant M3.",
+ "fw48dgyp": "Suivre et revenir en bas",
+ "d3xg2s1c": "Posez une question : la longue réponse arrive en streaming et le fil la suit. Remontez pendant ce temps : le suivi s’arrête et le FAB apparaît ; appuyez dessus pour redescendre.",
+ "jq9vycmu": "Suit le nouveau contenu tant que l’utilisateur est en bas",
+ "dznph0p7": "Distance du bas (px) encore considérée comme « en bas »",
+ "da79lr7b": "Affiche le FAB pour aller au plus récent quand on a remonté",
+ "s766egsp": "Classes du cadre autour des messages (marge interne, largeur maximale, espacement)",
+ "saqejvmw": "Une réponse est en streaming : marque le journal comme occupé pour que les lecteurs d’écran la lisent une fois complète",
+ "cpysj8sn": "L’utilisateur a atteint ou quitté le bas",
+ "xa2hmi2m": "Les messages",
+ "tolk7ahs": "Remplace le FAB pour aller au plus récent",
+ "wmyk4ml7": "Fait défiler jusqu’au message le plus récent et reprend le suivi ; à appeler après un envoi de l’utilisateur",
+ "tj3979ue": "Indique si l’utilisateur est en bas (suivi actif)",
+ "lqpc63fi": "Redescend après un changement que le composant n’a pas pu voir, si l’utilisateur est en bas"
+}

@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "Le libellé flottant d’un champ avec contour repose sur la bordure, avec derrière lui un morceau de fond qui doit correspondre à ce sur quoi le champ est posé. Ce composable trouve ce fond, pour que le libellé interrompe proprement le contour sur n’importe quelle surface. Les champs avec contour de la bibliothèque l’utilisent ; servez-vous-en quand vous construisez votre propre champ.",
+ "q5hglm1c": "Champs intégrés",
+ "e9aekdgv": "MTextField, MSelect, les sélecteurs et les autres champs avec contour le détectent d’eux-mêmes. Donnez le focus à chacun : le fond du libellé correspond à la carte derrière lui.",
+ "y4oacyr0": "Votre propre champ",
+ "tdmgabj7": "Passez-lui le conteneur du champ ; utilisez var(--field-bg) comme fond du libellé.",
+ "bq8zp4i6": "Il remonte à partir du parent du conteneur. Une classe utilitaire du thème (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) est reprise sous forme de variable CSS, si bien que le fond du libellé change de couleur en même temps que le thème",
+ "o01yq7xj": "Pour tout autre élément au fond non transparent, c’est la couleur calculée qui est utilisée ; si rien n’est trouvé avant <0><body></0>, c’est <1>var(--color-surface)</1>",
+ "vdq2e941": "Il cherche à nouveau lorsque la <0>class</0> ou le <1>style</1> de <2><html></2> change (mode sombre, palette) ; un fond qui change plus bas dans l’arbre n’est pas remarqué : dans ce cas, passez la couleur explicitement",
+ "v34ly7ub": "Trouve le fond derrière containerEl au montage et le définit comme --field-bg sur cet élément",
+ "esfmw2ox": "L’élément extérieur du champ ; il reçoit le style en ligne --field-bg",
+ "k23xb5qu": "Getter d’une couleur explicite (p. ex. votre propre prop fieldBg) ; lorsqu’il renvoie une valeur, la détection est ignorée",
+ "zr6kudp2": "La couleur utilisée : celle passée explicitement, sinon celle détectée (var(--color-surface) jusqu’au montage)"
+}

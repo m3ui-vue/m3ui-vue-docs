@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "Com descrição",
+ "yqn07u3f": "Texto de apoio abaixo do rótulo; os leitores de tela o leem como descrição",
+ "xki7p51u": "Um interruptor com rótulo opcional, 4 cores semânticas e as duas variantes de ícone do M3. Clique nele ou arraste a alça: ao soltar, ela se acomoda no lado mais próximo ou no lado para onde você a lançou. Pelo teclado, Espaço ou Enter o alterna.",
+ "2gya75pj": "Interruptores com rótulos.",
+ "4d6js38a": "Cores do interruptor",
+ "zn4ti6ac": "As mesmas 4 cores com nome do MCheckbox/MRadio, aplicadas ao trilho, à alça e ao ícone de ligado.",
+ "78kpukzd": "Sem ícone",
+ "wc602rsj": "O M3 tem oficialmente duas variantes de Switch: com um ícone de marca dentro da alça (o padrão aqui, por compatibilidade com versões anteriores) e sem ele (na verdade, o padrão do próprio Compose; passe icon=false para igualar).",
+ "khkmu5yd": "Ícones na alça",
+ "o0is3q4m": "O thumbContent do Compose: checkedIcon e uncheckedIcon colocam qualquer Material Symbol na alça (16dp, SwitchDefaults.IconSize). Com um ícone de desligado, a alça continua com 24dp quando desligada. Para qualquer outra coisa, o slot #thumb recebe { checked } e mantém as cores do ícone (on-primary-container ligado, surface-container-highest desligado).",
+ "8x9phnuh": "description adiciona um texto de apoio abaixo do rótulo, lido pelos leitores de tela como a descrição do interruptor.",
+ "vaff30w4": "Estado ligado/desligado (v-model)",
+ "y5bru1xx": "Desativa o interruptor",
+ "0rg51ecq": "Texto do rótulo",
+ "vnsuq69p": "Cor do trilho/alça quando ligado",
+ "mp3otnt9": "O M3 tem oficialmente duas variantes de Switch: com um ícone de marca dentro da alça e sem ele (o verdadeiro padrão do Compose). Defina como false para a variante simples, sem ícone.",
+ "cvkd0c3l": "Material Symbol na alça quando ligado (o thumbContent do Compose), no lugar da marca. Aparece mesmo com icon false",
+ "b09inp0p": "Material Symbol na alça quando desligado (por exemplo, close). A alça continua então com 24dp quando desligada, em vez de encolher para 16dp, como a do Compose com conteúdo na alça",
+ "yhfmidw6": "Dentro de um MForm ou com rules, precisa estar ligado",
+ "pc62vc9f": "Conteúdo desenhado dentro da alça, no lugar dos ícones (o thumbContent do Compose; escopo { checked }). Dimensionado para um ícone de 16px (SwitchDefaults.IconSize); com ele, a alça tem 24dp nos dois estados"
+}

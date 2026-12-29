@@ -1,0 +1,23 @@
+{
+ "b7554890": "Mapa rozgałęzionej rozmowy z AI. Zmiana wiadomości lub ponowne wygenerowanie odpowiedzi dodaje wersję, zamiast zastępować poprzednią; komponent rysuje każdą wiadomość jako kropkę (twoje i asystenta w osobnych kolorach), po jednym wierszu na turę, wersje odsunięte w bok, a wątek widoczny na ekranie w kolorze primary. Kliknij kropkę albo przejdź drzewo klawiszami strzałek i klawiszem Enter, aby przejść do tej gałęzi. <0>MBranchNavigator</0> to przełącznik „‹ 2/3 ›” pod każdą wiadomością, a czyste funkcje pomocnicze (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) działają na tej samej płaskiej liście. To nie jest komponent M3.",
+ "v0brl0sk": "Gałęzie planu podróży",
+ "oaqf86dk": "Wątek podąża za aktywnym liściem. Użyj strzałek pod wiadomością, aby przełączać wersje, wygeneruj ponownie ostatnią odpowiedź, aby dodać nową, albo kliknij kropkę na mapie.",
+ "zsqlgp90": "Funkcje pomocnicze",
+ "pfujojjs": "Czyste funkcje eksportowane z głównego punktu wejścia, działające na tej samej liście <0>ConversationNode</0> (nie wymagają Vue).",
+ "ql3plpzu": "Wiadomości: { id, parentId, role?, content? }, płaska lista, w której każda wskazuje wiadomość, po której następuje",
+ "963j36ll": "Aktywny liść: koniec wątku widocznego na ekranie (domyślnie: najnowszy liść pierwszego korzenia)",
+ "8v0ao3bs": "Odstęp między kolumnami, w px",
+ "psfzk90n": "Odstęp między wierszami, w px",
+ "byelro43": "Średnica kropki, w px",
+ "ky3lsgpj": "Wybrano kropkę: najnowszy liść pod nią (lub ten na bieżącej ścieżce)",
+ "gkr9pwod": "Wybrano kropkę",
+ "e91gurkf": "Zastępuje zawartość kropki",
+ "lr0o8qoj": "Wiadomości od korzenia do liścia",
+ "179lh6cd": "Wersje wiadomości (o tym samym rodzicu), łącznie z nią samą",
+ "ro9pdz2f": "Którą wersją jest dana wiadomość (od 1)",
+ "ipdx93jd": "Liść, do którego dociera się w dół, wybierając element podrzędny na ścieżce prefer, a jeśli go nie ma – najnowszy",
+ "n9717bk8": "Nowy aktywny liść po przesunięciu wiadomości o delta wersji",
+ "b4bjiz8k": "Dodaje nową wersję wiadomości (zmianę, ponownie wygenerowaną odpowiedź) jako jej rodzeństwo",
+ "x0apz1ch": "Kolumna i wiersz każdej wiadomości, do własnego rysowania",
+ "wd57bi7q": "Mapy węzłów według id i elementów podrzędnych według id rodzica"
+}

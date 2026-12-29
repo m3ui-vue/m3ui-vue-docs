@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "Ein Textlink, der weiß, wohin er führt. Mit <0>to</0> ist er ein RouterLink von vue-router (in einer App ohne vue-router ein einfacher <1><a href></1>); mit <2>href</2> immer ein <3><a></3>. Links zu einer anderen Website erkennt er an der URL und kümmert sich um den Rest: <4>rel=\"noopener noreferrer\"</4>, ein neuer Tab, das Icon <5>open_in_new</5> und ein Hinweis für Screenreader, dass sich ein neuer Tab öffnet. Er bleibt inline, ein langer Link bricht also mit dem umgebenden Text um.",
+ "z2gjokrm": "Im Fließtext",
+ "bm0ns37w": "Interne Links bleiben im Tab; der externe wird an seiner URL erkannt. Standardmäßig unterstrichen, damit sich ein Link in einem Absatz nicht nur durch die Farbe abhebt.",
+ "gkt7v0jh": "Downloads, Icons und Farben",
+ "blk3icel": "download fügt das Attribut und sein Icon hinzu (ein String benennt die gespeicherte Datei); newTab öffnet eine Seite derselben Website in einem neuen Tab; color nimmt eine Rolle oder inherit an.",
+ "kgf9ni8d": "Ohne Unterstreichung",
+ "2a4gt1cs": "underline=\"none\" ist für Links, die ohnehin klar als solche erkennbar sind, etwa in einem Footer oder einer Navigationsliste; \"hover\" zeigt die Linie nur unter dem Zeiger. Im Fließtext bleib beim Standard.",
+ "2usoavos": "Der Text bleibt lesbar, aber der Link ist abgeschaltet: kein href, aria-disabled und nicht per Tab erreichbar.",
+ "3wweuycx": "Ein Ziel für vue-router: mit vue-router ein RouterLink, ohne ihn ein <a href> (nur als String)",
+ "mfp3utry": "Eine einfache URL, immer als <a href> gerendert",
+ "r0t4dlhi": "Ob er zu einer anderen Website führt. Wird an der URL erkannt (eine absolute http(s)-URL auf einem anderen Host); setze die Prop, um das zu überschreiben",
+ "6d813ui0": "Öffnet in einem neuen Tab (target=\"_blank\" mit noopener). Bei externen Links standardmäßig true",
+ "j89ilt8b": "Eine Datei zum Herunterladen: true oder der Name, unter dem sie gespeichert wird. Zeigt das Download-Icon",
+ "epm07vgy": "Vorangestelltes Material Symbol",
+ "24zl6bvf": "Nachgestelltes Material Symbol; false blendet das automatische open_in_new / download aus",
+ "5410re61": "Textfarbe: eine Farbrolle oder inherit, um die Farbe des umgebenden Textes zu übernehmen",
+ "jls5jr0f": "Links im Fließtext sollten sich durch mehr als die Farbe abheben; hover oder none für Links, die ohnehin klar als solche erkennbar sind (eine Navigationsliste, ein Footer)",
+ "wtjeo0j3": "Blendet den Text ab und schaltet den Link aus: keine Navigation, nicht per Tab erreichbar",
+ "wvpz8l5q": "Mit to und vue-router: ersetzt den aktuellen Verlaufseintrag",
+ "uc5kdvif": "Der native Klick (deaktiviert wird er nicht ausgelöst)",
+ "8mbw5fgb": "Der Text des Links"
+}

@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Couleur d’erreur sur le bouton de confirmation, pour les actions destructrices",
+ "61ww7sx0": "« Êtes-vous sûr ? » en une ligne de code : <0>await confirm({ … })</0> ouvre un MConfirmDialog et se résout en <1>true</1> ou <2>false</2>. Rien à placer dans votre template et aucun v-model à relier : comme avec <3>useToast</3>, la boîte de dialogue se monte d’elle-même la première fois qu’elle est nécessaire, avec la locale de votre application.",
+ "spq0a6iq": "Confirmer une action destructrice",
+ "8ylgvkpa": "danger peint le bouton de confirmation dans la couleur d’erreur.",
+ "tq1too0m": "Faire le travail dans la boîte de dialogue",
+ "s2y070o9": "Avec onConfirm, la boîte de dialogue reste ouverte pendant le travail, avec un spinner sur son bouton ; en cas d’exception, elle reste là pour un nouvel essai. Essayez Publish ci-dessus : la première tentative échoue exprès.",
+ "xpxxh4fy": "Appelable partout dans le navigateur, y compris hors des composants (un store, une garde de routeur)",
+ "h9im8chp": "Ouvre la boîte de dialogue ; true en cas de confirmation, false en cas d’annulation (Annuler, Échap, le bouton de fermeture ou le scrim). Un appel pendant qu’une autre est ouverte attend son tour. Sur le serveur, se résout aussitôt en false",
+ "94wli8q7": "La question, ou ce qui va se passer",
+ "y8bq3of2": "Libellé du bouton de confirmation ; s’il est omis, le confirm de la locale",
+ "03yw24wj": "Libellé du bouton d’annulation ; s’il est omis, le cancel de la locale",
+ "ebrta6lg": "Travail à faire pendant que la boîte de dialogue est encore ouverte : le bouton affiche un spinner jusqu’à la fin, puis la promesse se résout en true. En cas d’exception, elle reste ouverte pour réessayer ou annuler (signalez l’erreur vous-même, par exemple avec un toast)"
+}

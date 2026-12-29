@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Registra atajos de teclado globales mientras está montado, con una capa superpuesta opcional que los lista agrupados por categoría.",
+ "6cwzlzxk": "Algunos atajos son del navegador",
+ "ubtzaitf": "El navegador se ocupa de algunas combinaciones y nunca se las pasa a la página, así que un atajo con ellas no se dispara. Ctrl/Cmd+N, T, W, Q y Tab, más Ctrl+Shift+N y Ctrl+Shift+P (ventana privada nueva en Firefox), no se pueden capturar de ninguna manera. Otras abren antes herramientas del navegador en al menos uno de ellos: Ctrl+Shift+A, C, I, J, K, O, D, Del. Prefiere combinaciones que el navegador no use, como Ctrl/Cmd+K, Ctrl/Cmd+/, Shift+letra o teclas sueltas, y pruébalas en Firefox y Chrome.",
+ "eaamvzil": "Atajos de teclado",
+ "9absz9uz": "Registra atajos de teclado globales y muéstralos en una capa superpuesta, agrupados por el campo group. Prueba Ctrl/Cmd+S, Ctrl/Cmd+/ o Ctrl/Cmd+K en cualquier parte de esta página.",
+ "cs14a4a1": "Secuencias",
+ "ict4nfa3": "Separa los pasos con espacios para tener atajos al estilo de Gmail: 'g i' se dispara cuando i sigue a g en menos de un segundo. Una tecla que continúa una secuencia le pertenece a ella, así que el atajo de la n suelta de abajo no se dispara con la n de una secuencia. Como las teclas sueltas, las secuencias sin modificador se ignoran mientras se escribe en un campo.",
+ "0y8bk02b": "Atajo deshabilitado",
+ "0zpc8lm5": "Con disabled, un atajo sigue en la lista de la capa (atenuado) pero ya no se dispara: útil para activar o desactivar atajos según una condición sin reconstruir el array.",
+ "r6wdl8mu": "Array de combinaciones de teclas que se registran de forma global (ver el tipo más abajo)",
+ "keemxqfl": "Muestra una lista visible de los atajos registrados (si no, el componente es invisible y solo escucha)",
+ "p35k8er1": "Combinación de teclas, p. ej. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' es Cmd en Mac y Ctrl en los demás), o una secuencia de ellas separadas por espacios: 'g i' es g y luego i en menos de un segundo",
+ "xkzoght1": "Nombre que se muestra en la capa",
+ "7b3774b6": "Callback que se llama al presionar la combinación",
+ "d3kgj4ww": "Agrupa en la capa los atajos relacionados",
+ "e4bsjvbe": "Deshabilita temporalmente este atajo sin quitarlo del array"
+}

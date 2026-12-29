@@ -1,0 +1,19 @@
+{
+ "431f48tl": "Um recibo de venda com o visual de impressora térmica, de 58 ou 80 mm de largura: linhas com quantidades, subtotal, descontos e impostos, total, pagamentos e troco. Toda a conta é feita em centavos, então <0>3 × 0.10</0> dá <1>0.30</1>, e não <2>0.30000000000000004</2>. O método exposto <3>print()</3> imprime só o recibo, no tamanho do papel, e <4>totals</4> traz os valores calculados.",
+ "q89fbukk": "Recibo de cafeteria",
+ "82msa1m2": "Um desconto percentual, uma gorjeta, IVA já incluído nos preços e dinheiro com troco. Print abre a caixa de diálogo de impressão do navegador só com o recibo.",
+ "gl1qurp6": "58 mm, bordas retas, pagamento com cartão",
+ "quqv9ana": "paper=\"58mm\" é a bobina estreita das maquininhas de cartão. Um pagamento igual ao total não mostra troco.",
+ "1is2cea0": "Obrigatório. { name, price, quantity?, note? }; price é por unidade",
+ "izq3w7dr": "{ label, amount? | percent?, included? } depois do subtotal, em ordem: negativo para descontos; percent se aplica ao total acumulado; included marca um imposto já contido nos preços (mostra a parte do imposto, não soma nada)",
+ "8savfhy5": "{ method, amount }; pagar mais que o total mostra o troco",
+ "qw360jd5": "Código ISO 4217; sem ele, números simples com 2 casas decimais",
+ "g962y8c9": "Número do recibo abaixo do cabeçalho",
+ "w4mhbuy2": "Data da venda",
+ "1euuyipx": "Largura do papel, usada também por print()",
+ "5rnx07cd": "Bordas rasgadas em cima e embaixo",
+ "a0wpv4og": "Texto na parte de baixo quando o slot footer não é usado",
+ "fk3jplh3": "Logotipo, nome, endereço e identificação fiscal da loja",
+ "qnso7tto": "Uma linha de agradecimento, um QR, a política de devolução",
+ "ejvl4uut": "Substitui uma linha"
+}

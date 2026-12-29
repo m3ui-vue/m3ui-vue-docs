@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "Pendant le glissement et à chaque appui sur une touche",
+ "fpintf54": "Une fois le glissement ou l’appui sur une touche terminé",
+ "1yipkon0": "Le cercle trigonométrique pour les cours de trigonométrie : faites glisser le point pour définir un angle et voyez son sinus, son cosinus et sa tangente sous forme de segments, avec les angles remarquables marqués et leurs valeurs exactes dans l’affichage. Le point est un curseur pour le clavier : les flèches avancent d’un degré (Maj pour 15°), Page préc./suiv. passent d’un angle remarquable à l’autre, Début revient à 0. Depuis <0>/math</0>, sans dépendances.",
+ "lsms7qvc": "Sinus, cosinus et tangente",
+ "0kbe4yy9": "Faites glisser n’importe où sur la figure : près d’un angle remarquable, le point s’y pose et l’affichage donne les valeurs exactes.",
+ "tnxmtkez": "En radians",
+ "r3hxhzx1": "unit rad met le modèle et l’affichage en radians ; labels rad écrit les angles remarquables en multiples de π.",
+ "viyizg0w": "Votre propre affichage",
+ "qi8nz6tq": "Le slot readout reçoit les valeurs ; ici, une seule ligne sous un cercle plus petit, sans étiquettes.",
+ "h2n63w4s": "L’angle (v-model), dans unit",
+ "uormensg": "Degrés ou radians, pour le modèle et l’affichage",
+ "wxqoq0p0": "Les segments à tracer : le cosinus sur l’axe x, le sinus jusqu’au point, la tangente sur la droite x = 1",
+ "tvy5ktno": "Marque les multiples de 30° et de 45°",
+ "w954vied": "L’étiquetage des angles remarquables (radians en multiples de π)",
+ "mcbmjue4": "Degrés par appui sur une flèche, et arrondi appliqué au glissement (0 pour aucun)",
+ "ogc1qir3": "Un glissement à moins de ce nombre de degrés d’un angle remarquable s’y pose (0 pour désactiver)",
+ "1yu9olsg": "L’angle et ses sin, cos et tan sous la figure, exacts pour les angles remarquables (√3/2)",
+ "foejxc30": "Largeur maximale en px ; rétrécit avec son conteneur",
+ "n2i0a7yr": "Sans glissement ni touches",
+ "3d1x3u5z": "Remplace les valeurs sous la figure (tan vaut null à 90° et 270°)"
+}

@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Remplace la vue des arguments",
+ "t5kcescb": "Durée, en ms. Si elle n’est pas définie : mesurée tant que status vaut running",
+ "1lbcl0cv": "Ouverte ou réduite",
+ "dtkv5kbd": "La carte s’est ouverte ou réduite",
+ "vnpgtw7v": "Un appel d’outil fait par un agent IA, sur une carte repliable : son nom, un spinner pendant l’exécution, une coche ou une icône d’erreur ensuite, et sa durée. Ouvrez-la pour voir les arguments et le résultat, affichés dans des arborescences <0>MJsonViewer</0> (les chaînes en texte simple), ou vos propres vues dans des slots. Ce n’est pas un composant M3 ; il est fait de pièces M3.",
+ "676oc1n4": "En cours, terminé, en échec",
+ "jm66xbr1": "Lancez l’appel (il prend environ deux secondes) ou faites-le échouer. Ouvrez la carte pour voir les arguments et le résultat.",
+ "o9waskbk": "Le nom de l’outil (search_web)",
+ "u0c44qyt": "Un titre lisible à la place de « Exécution de {name} » / « {name} exécuté » / « Échec de {name} »",
+ "adajphss": "Un spinner, une coche ou une icône d’erreur",
+ "jnhhprel": "Les arguments : un objet ou un tableau s’affiche en arborescence JSON, une chaîne en texte",
+ "fw7wh5pv": "Ce que l’outil a renvoyé, affiché de la même façon",
+ "dhod3wux": "Raison de l’échec, affichée dans le corps",
+ "jpqrxd01": "Niveaux des arborescences JSON développés au départ",
+ "3fx9oiqt": "Remplace la vue du résultat (un tableau, un aperçu…)",
+ "bd6l5v6n": "Contenu supplémentaire à la fin du corps",
+ "63m4yy9r": "Remplace l’icône d’état"
+}

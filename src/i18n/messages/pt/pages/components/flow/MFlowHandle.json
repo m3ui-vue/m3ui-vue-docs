@@ -1,0 +1,9 @@
+{
+ "l9xihqs5": "Um ponto de conexão para seus próprios nós (dentro de um slot <0>#node-<type></0>): arraste dele até o de outro nó para conectá-los. Ele fica centralizado no lado do nó; mova-o para onde quiser com suas classes ou style, já que é medido onde acaba ficando. Dê um <1>id</1> a cada um quando um nó tiver vários. Enquanto uma conexão é arrastada, o ponto em que ela se encaixaria passa para primary, ou para error quando <2>isValidConnection</2> a recusa. Vem de <3>/flow</3>.",
+ "qspu3x9q": "Portas tipadas",
+ "ugmmwbyt": "Nós com uma porta por sinal, empilhadas nas laterais com classes. isValidConnection só deixa vídeo se ligar a vídeo e áudio a áudio: tente conectar o áudio da câmera à entrada de vídeo do mixer.",
+ "xkeau2th": "Source: as conexões saem dele. Target: as conexões chegam",
+ "vc8ux5qi": "O lado em que fica centralizado e por onde as conexões saem dele; o padrão vem do direction do MFlow. 'auto' fica no meio do nó (ou onde você o colocar), e cada conexão sai ou chega pelo lado voltado para a outra ponta: um ponto de junção, um hub",
+ "j0850rhm": "Necessário quando um nó tem vários do mesmo tipo; as conexões o indicam em sourceHandle / targetHandle",
+ "janhgfu0": "Desligada, ele só ancora conexões (e é desenhado invisível), e arrastar nele move o nó: desligue-a enquanto um nó coberto pelo ponto de conexão estiver selecionado (um ponto de junção) para que possa ser movido. Um toque em um ponto conectável seleciona o nó, arrastar a partir dele conecta"
+}

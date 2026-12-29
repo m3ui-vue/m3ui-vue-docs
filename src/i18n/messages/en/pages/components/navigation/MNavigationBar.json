@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "M3's classic 80dp bottom navigation bar: 3 to 5 destinations, each an icon in a pill indicator over its label, with badges, links and disabled items. The selected item's indicator grows and fades in on a spring.",
+ "hrs3m976": "Bottom Navigation",
+ "ktwekk8y": "Mobile bottom navigation bar with pill indicator and badges. selectedIcon swaps the icon while the item is selected (Alerts).",
+ "voynri1l": "Filled when selected",
+ "yssh1sg9": "fill-selected draws the selected item's own icon filled through the Material Symbols FILL axis, so there's no second selectedIcon to name; the fill eases in as the selection moves. An item can opt out with its own fillSelected: false (Settings). A plus, not in Compose.",
+ "87r0buaa": "Selected label only",
+ "w0tgvejl": ":always-show-label=\"false\" shows only the selected item's label: the icons sit centered and slide up as their label fades in. disabled dims an item to 38% and makes it unselectable (Wallet).",
+ "uvrqghsn": "Active item value, v-model",
+ "ijt4wlb8": "Array of nav bar items (see the type below)",
+ "uelfoydf": "Show every item's label. When false only the selected item shows its label, and the icon slides up to make room for it (Compose's alwaysShowLabel); unselected items stay labelled for assistive technology",
+ "k8nnd925": "Pads the bar by the bottom and side safe areas (gesture bar, notch) when the page draws under them. Turn it off for a bar that doesn't sit at the bottom of the screen",
+ "2yvyee6l": "Draws the selected item's icon filled (the Material Symbols FILL axis, eased in over 200ms) instead of naming a second selectedIcon. A plus, not in Compose. An item's selectedIcon wins; an item's own fillSelected overrides this",
+ "u42gupoc": "Container color, as Compose's containerColor: an M3 role ('surface-container-high') or any CSS color ('transparent' for none)",
+ "m33psn3l": "Content color (Compose's contentColor): text color and --m3-content-color. Defaults to the role that goes on containerColor (contentColorFor); items keep their own colors",
+ "drrczgx7": "Emitted when an item is clicked — powers v-model",
+ "g65yh8lf": "Icon shown while the item is selected (Compose swaps to a filled icon); defaults to icon",
+ "4lxlz74d": "Overrides the bar's fillSelected for this item (a plus, not in Compose)",
+ "yy79yhj0": "Numeric badge count shown on the icon",
+ "tbs1xuql": "Shows a small dot badge instead of a count",
+ "rq8wxap4": "Not selectable: icon and label dimmed to 38%, no hover"
+}

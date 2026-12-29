@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "Uchwyt przeciągania z Material 3: mała kapsułka, za którą zmienia się rozmiar lub położenie, najczęściej linia oddzielająca dwa panele. W spoczynku to cienka pigułka w kolorze outline; trzymana lub przeciągana rośnie i przyjmuje kolor on-surface. Komponent tylko rysuje uchwyt: samo przeciąganie implementujesz ty (MSplitter używa go na swojej linii).",
+ "r0gu5k4j": "Orientacje",
+ "8qycw5mp": "Naciśnij i przytrzymaj uchwyt, aby zobaczyć wygląd po naciśnięciu.",
+ "09d1t4ev": "Zmiana rozmiaru panelu",
+ "1867l4gy": "Umieść uchwyt w 24px przestrzeni między dwoma panelami i przekazuj dragging, dopóki wskaźnik jest wciśnięty.",
+ "xdztmrbr": "vertical to wysoka kapsułka do przeciągania na boki (między panelami obok siebie); horizontal to szeroka, do przeciągania w górę i w dół",
+ "9ndkx45e": "Pokazuje wygląd podczas przeciągania, gdy przeciąga element nadrzędny"
+}

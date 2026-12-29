@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "Eine mit KaTeX gesetzte Formel, inline im Satz oder als Block. Fehlerhaftes TeX zeigt seinen Quelltext in der Fehlerfarbe, mit der Meldung als Tooltip. Rendert auch auf dem Server. Aus <0>/math-tex</0>, das <1>katex</1> braucht:",
+ "zp1oy3kd": "Inline und als Block",
+ "tqlvimyl": "Inline folgt sie Größe und Farbe des Texts; display zentriert sie abgesetzt, optional mit einem tag.",
+ "ldns14at": "Aus einem Ausdruck",
+ "uuzwrova": "expr nimmt, was man in einen Taschenrechner tippt, und schreibt das TeX (mathToTeX).",
+ "1ured8m3": "TeX live",
+ "940vwowi": "Tippe TeX ein: Bei einem Fehler bleibt der Quelltext in der Fehlerfarbe sichtbar.",
+ "x1n5nn6z": "Die Direktive v-math",
+ "xjzb9pbo": "Setzt den Text eines Elements oder das übergebene TeX. .display für einen Block.",
+ "rcc1aavq": "Die Formel als TeX",
+ "6jyznvm9": "Oder ein einfacher Ausdruck (2x^2 - sqrt(x)/3), der für dich in TeX umgeschrieben wird; wird ignoriert, wenn tex gesetzt ist",
+ "in6yxdvt": "Ein eigener zentrierter, abgesetzter Block statt inline",
+ "08y2xhds": "Deine eigenen TeX-Makros: { '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "Was KaTeX schreibt: gesetztes HTML mit verborgenem MathML für Screenreader, nur HTML oder nur MathML (braucht kein Stylesheet, schlichterer Look)",
+ "9i5ljkwu": "Nummer der Gleichung am Ende einer abgesetzten Formel",
+ "7d50af9g": "Die Meldung von KaTeX, wenn sich das TeX nicht parsen lässt, null, sobald es wieder geht"
+}

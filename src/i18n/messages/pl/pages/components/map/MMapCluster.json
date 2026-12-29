@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Wiele punktów na <0>MMap</0>, zgrupowanych w bąbelki z liczbą, które rosną razem z nią i dzielą się przy przybliżaniu; kliknięcie (lub Enter, bo to przyciski) przybliża aż do podziału. Bąbelki to HTML w kolorach i skali typograficznej motywu, więc działają też na stylu rastrowym bez czcionek; pojedyncze punkty to koła w tym samym kolorze. Po zmianie stylu całość jest dodawana ponownie.",
+ "4js6y000": "2000 miejsc",
+ "u79ouqxi": "Zmyślone kawiarnie wokół Córdoby. Przybliżaj kółkiem albo kliknij bąbelek; zmień kolor, paletę lub tryb ciemny.",
+ "trq8hvip": "Twoje własne bąbelki i ich zawartość",
+ "m0tvy7so": "Slot #cluster rysuje każdy bąbelek (pigułkę z liczbą i ikoną przybliżenia), a wyłączone zoomOnClick zamienia kliknięcie w listę miejsc z klastra, z leaves(). Ikona na pigułce nadal przybliża, przez zoomIn().",
+ "hixy2p10": "FeatureCollection z punktami albo jej adres URL. Podmień obiekt, aby ją zaktualizować. Wymagane.",
+ "buxmm31m": "Id źródła (i prefiks jego warstw: id-point-0…). Gdy go brak, jest generowane.",
+ "s93z5oob": "Kolor motywu dla bąbelków i pojedynczych punktów; podąża za paletą i trybem ciemnym.",
+ "cettpq8b": "Jak blisko siebie muszą być punkty, aby się zgrupować, w pikselach (clusterRadius z MapLibre).",
+ "5qqgmdyh": "Powyżej tego przybliżenia nic się nie grupuje (clusterMaxZoom).",
+ "pkjgka1r": "Po kliknięciu bąbelka przybliża do niego aż do podziału. Ustaw false, aby w cluster-click zrobić coś innego.",
+ "g0e123rq": "Jak rysować pojedyncze punkty: warstwy MapLibre bez source (odfiltruj klastry: ['!', ['has', 'point_count']]). Domyślnie koło w kolorze color.",
+ "1u1cb25w": "Wstawia warstwy punktów pod tą warstwą stylu.",
+ "s6cz9tlm": "Nad pojedynczymi punktami pokazuje kursor wskazujący.",
+ "sz99ozss": "clusterProperties (sumy, maksima… dla każdego klastra), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "Kliknięcie pojedynczego punktu: jest w e.features.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: kliknięcie bąbelka.",
+ "cuxnfnae": "Treść bąbelka zamiast domyślnego przycisku (label to liczba w zapisie skróconym: 1.2K). Wywołaj zoomIn() z własnego przycisku."
+}

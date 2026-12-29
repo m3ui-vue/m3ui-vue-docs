@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "A formula typeset by KaTeX, inline in a sentence or as a block. Broken TeX shows its source in the error color, with the message as a tooltip. Renders on the server too. From <0>/math-tex</0>, which needs <1>katex</1>:",
+ "zp1oy3kd": "Inline and Display",
+ "tqlvimyl": "Inline it follows the text's size and color; display centers it in display style, with an optional tag.",
+ "ldns14at": "From an Expression",
+ "uuzwrova": "expr takes what people type in a calculator and writes the TeX (mathToTeX).",
+ "1ured8m3": "Live TeX",
+ "940vwowi": "Type TeX: an error keeps the source visible in the error color.",
+ "x1n5nn6z": "The v-math Directive",
+ "xjzb9pbo": "Typesets an element's own text, or the TeX it's given. .display for a block.",
+ "rcc1aavq": "The formula as TeX",
+ "6jyznvm9": "Or a plain expression (2x^2 - sqrt(x)/3), written as TeX for you; ignored when tex is set",
+ "in6yxdvt": "A centered block of its own, in display style, instead of inline",
+ "08y2xhds": "Your own TeX macros: { '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "What KaTeX writes: typeset HTML plus hidden MathML for screen readers, only HTML, or only MathML (no stylesheet needed, plainer look)",
+ "9i5ljkwu": "Equation number at the end of a display formula",
+ "7d50af9g": "KaTeX's message when the TeX doesn't parse, null once it does again"
+}

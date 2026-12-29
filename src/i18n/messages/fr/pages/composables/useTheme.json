@@ -1,0 +1,17 @@
+{
+ "sx6tek55": "Jeu de couleurs clair, sombre ou du système. Le choix est enregistré dans localStorage et appliqué sous forme de classe <0>dark</0> sur <1><html></1>, que suivent tous les composants et tous les tokens. Plusieurs applications d’un même domaine, sous des chemins différents, gardent chacune le leur avec <2>createM3UI({ storagePrefix })</2> (voir <3>useColorPalette</3>).",
+ "9vfb49nl": "Choisir un jeu de couleurs",
+ "0ckjg88j": "theme est une ref : liez-la à un contrôle ou affectez-lui une valeur. 'system' suit le système d’exploitation et se met à jour en direct lorsqu’il change.",
+ "2x3xkih2": "Un seul bouton bascule",
+ "yq4fcm9x": "cycle() parcourt les trois jeux de couleurs, pour un bouton compact dans la barre d’application. isDark indique lequel est affiché, une fois system résolu.",
+ "1l6o5jfk": "Styliser votre propre balisage",
+ "bj82z2o6": "Les tokens du thème changent d’eux-mêmes. Pour tout le reste, la variante dark: de Tailwind est reliée à la même classe.",
+ "j97enzjg": "Le jeu de couleurs enregistré (<0>localStorage['m3-theme']</0>, <1>'system'</1> s’il n’y en a pas) est appliqué dès le chargement de la bibliothèque, avant le montage du moindre composant : un rechargement ne laisse donc pas apparaître un instant les mauvaises couleurs",
+ "l4nhcg1m": "Le changement anime les couleurs sur 250ms. Chrome et Safari font la transition des tokens de couleur eux-mêmes sur <0><html></0> (enregistrés avec <1>@property</1> le temps du changement, les transitions propres aux composants étant suspendues pour que tout bouge ensemble) ; Firefox et les navigateurs plus anciens font la transition des couleurs de chaque élément avec la classe <2>theme-transitioning</2>. Rien n’est animé avec les animations réduites ni au premier affichage. Les changements de palette et de contraste s’animent de la même façon",
+ "i3t20hmd": "Le jeu de couleurs du système d’exploitation est surveillé tant qu’au moins un composant monté utilise <0>useTheme()</0>",
+ "uc2zh0mn": "Les palettes sont un réglage distinct qui se combine avec le jeu de couleurs : voir <0>useColorPalette</0>",
+ "iysd2s8v": "Objet renvoyé : un état au niveau du module, si bien que tous les endroits qui l’appellent partagent le même thème",
+ "5uhgk0hj": "Le jeu de couleurs choisi. Affectez-lui une valeur pour en changer : theme.value = 'dark'",
+ "b25khrb2": "Indique si le mode sombre est affiché à cet instant : theme résolu d’après le réglage de l’appareil lorsqu’il vaut 'system' (un graphique ou un style de carte peut le suivre). Sur le serveur, seul un 'dark' explicite est connu : 'system' est donc rendu en clair",
+ "9wjvdb87": "Passe de light → dark → system → light, pour un seul bouton bascule"
+}

@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Peer dependency obrigatória",
+ "ol0qt5yi": "Dados a codificar. Obrigatório: não há padrão.",
+ "zitrki2m": "aria-label do svg. O padrão é value",
+ "yy1hx8fq": "Renderiza um QR code como SVG inline: nítido em qualquer tamanho, sem canvas nem arquivos de imagem. Disponível no ponto de entrada <0>/qrcode</0>, então nunca pesa no bundle principal.",
+ "h4mjzunu": "O MQRCode requer qrcode-generator como peer dependency. Instale com: <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "Gerador de QR codes",
+ "1zqdm1eg": "Uso básico: um valor, um tamanho e um rótulo acessível; na falta dele, o próprio valor é usado como aria-label.",
+ "jdwi6cef": "Estilo dos módulos",
+ "j4ei8j1k": "moduleStyle controla os módulos em si, independentemente de rounded (que só afeta o contêiner). 'square' (padrão) é a grade clássica; 'dots' arredonda cada módulo: os cantos só se arredondam onde um módulo não toca um vizinho, então os blocos conectados, como os quadrados dos padrões de localização, continuam sólidos. Os dois são lidos da mesma forma.",
+ "qet4hn6h": "size define a largura/altura em pixels: o código é redesenhado do zero (não redimensionado), então os módulos ficam nítidos em qualquer tamanho, nos dois estilos de módulo.",
+ "f40270ky": "Cores, margem e arredondamento",
+ "56o49ekb": "color/background mudam as cores dos módulos e do fundo, margin controla a zona de silêncio (em módulos) e rounded ativa ou desativa o raio dos cantos do próprio contêiner.",
+ "19hlv7ty": "Largura/altura em pixels (quadrado)",
+ "t7vwqmkg": "Zona de silêncio ao redor do código, em módulos",
+ "0m6xqo86": "Níveis mais altos toleram mais danos/obstrução ao custo de um código mais denso",
+ "szfpw8z0": "Cor dos módulos escuros",
+ "6ygzxlc1": "Cor dos módulos claros / do fundo",
+ "ag4c52bh": "Arredonda os cantos do contêiner externo",
+ "yqyuidya": "Grade de pixels clássica, ou módulos arredondados (\"dots\") para um visual mais suave, igualmente fácil de ler",
+ "u8855o73": "Exibido no lugar do SVG quando value é grande demais para ser codificado com o errorCorrectionLevel indicado"
+}

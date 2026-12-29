@@ -1,0 +1,4 @@
+{
+ "xnnwawth": "Nadaje elementowi nazwę dla przewodników, aby ich kroki mogły wskazać go przez <0>'@name'</0>. To to samo co <1>data-tour=\"name\"</1>. Kilka elementów może mieć tę samą nazwę, np. działanie, które na komputerze jest w kolumnie nawigacji, a na telefonie w dolnym pasku: przewodnik wybiera ten widoczny na ekranie. Vue uruchamia dyrektywy tylko na komponentach z jednym elementem głównym: gdy jest ich więcej (MFab, MMenu, MRating, MSearchBar…), napisz <2>data-tour=\"name\"</2>, co przyjmuje każdy komponent.",
+ "7phql4gs": "Nazwij element, a potem wskaż go w kroku tą nazwą."
+}

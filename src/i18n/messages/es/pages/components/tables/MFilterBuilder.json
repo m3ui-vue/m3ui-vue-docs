@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Funciones auxiliares",
+ "55ps4bix": "Un filtro visual: condiciones de campo · operador · valor, combinadas para que se cumplan todas o alguna, con grupos para mezclas como \"no terminada Y (Ana O más de 5 puntos)\". El tipo de cada campo determina sus operadores y su control (un campo de texto, un número, un selector de fecha, una selección múltiple). El filtro es JSON puro en un v-model; <0>filterRows()</0> lo aplica a las filas de cualquier tabla, o envíalo a tu servidor. Se acomoda según su propio ancho: las condiciones pasan a otra línea cuando es angosto.",
+ "a0s83zgq": "Sobre una tabla",
+ "e11xfhpv": "40 tareas inventadas en un MDataTable, filtradas mientras armas el filtro. Empieza con no terminada Y (asignada a Ana O más de 5 puntos): cambia una condición, agrega una o agrega un grupo.",
+ "299ehg4g": "En un diálogo, con un conteo",
+ "cpbmh4wa": "Un botón Filtros que dice cuántas condiciones hay activas y abre el editor en un MDialog. Los cambios van a una copia que se aplica con Aplicar, así que cancelar deja la tabla como estaba.",
+ "fh0xttlq": "El filtro (v-model): { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, JSON puro que puedes guardar o enviar a un servidor.",
+ "etr5h6vi": "Lo que se puede filtrar: { key (también una ruta con puntos), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Obligatorio.",
+ "xsho4z80": "Hasta qué profundidad se anidan los grupos. 0: solo condiciones, sin grupos.",
+ "174utwut": "El filtro cambió.",
+ "51drcaw3": "Las filas que cumplen el filtro. Las condiciones a medio completar coinciden con todo, así que un filtro sin terminar nunca vacía la tabla.",
+ "zpj9zcxp": "Si una fila cumple el filtro.",
+ "t30op24e": "Cuántas condiciones completas tiene, para un botón \"Filtros (3)\".",
+ "uy9idqrc": "Un filtro del cual partir: createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "Los operadores que ofrece un campo: texto (contiene, es, empieza con…), número (=, >, entre…), fecha (es, es posterior a, es anterior a, entre), select (es alguno de, no es ninguno de), booleano (es sí / no), y está vacío / no está vacío."
+}

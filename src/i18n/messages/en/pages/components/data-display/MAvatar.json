@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "A circular avatar: a photo, an icon, or the initials of a name. A photo that fails to load falls back to the icon or the initials.",
+ "ug5ifs3x": "Avatars",
+ "yjvxw0k9": "Initials extracted from the name prop. Supports different sizes.",
+ "glvs8s0u": "Photo and icon",
+ "a3rmjaow": "src shows a photo (alt defaults to the name). If the URL is broken, the avatar falls back to the icon or the initials instead of a broken image. icon shows a Material Symbol; the default slot takes anything else, clipped to the circle. MListItem and MChatBubble take avatarSrc.",
+ "59kjf227": "Fallback",
+ "93pj1irz": "Use the fallback prop for custom initials when no name is available.",
+ "jid2zu1b": "Avatar Stack",
+ "7c1iva5v": "Overlap avatars with negative spacing for group displays.",
+ "ee1pz8d5": "Full name — initials are extracted automatically (first + last). Takes priority over fallback",
+ "3cbm0nbv": "Custom text shown when name is not provided (e.g. 'AJ'). Falls back to '?' if neither is set",
+ "en5dbwam": "Avatar size in px — also scales the font size proportionally (40%)",
+ "lyxpg3ij": "Photo URL. Shown instead of the initials; if it fails to load, the icon or initials show instead",
+ "fvqlhssl": "Alternative text for the photo. Defaults to name; an avatar without either is decoration",
+ "nymlhqwy": "Material Symbol shown instead of the initials (person, group…), when there is no photo"
+}

@@ -1,0 +1,14 @@
+{
+ "6f140in8": "객체나 URL에서 가져온 GeoJSON을 <0>MMap</0>에 표시합니다. 직접 만든 레이어가 없으면 테마의 primary로 그리고(면, 윤곽선, 선, 점), 팔레트나 다크 모드가 바뀌면 다시 그립니다. 스타일이 바뀌면 다시 추가되며, 지형지물을 클릭할 수 있습니다.",
+ "wd2l4r81": "테마 색상의 점",
+ "59i0vlkn": "점으로 이루어진 FeatureCollection만 있고 다른 설정은 없습니다. 기본 레이어가 테마의 primary로 그립니다. 팔레트나 다크 모드를 바꿔 따라 변하는 모습을 확인해 보세요.",
+ "2vt1av7u": "테마 색상의 배달 구역",
+ "xtbempg4": "라이트 모드와 다크 모드를 따르는 기본 지도 위에, 테마의 primary, secondary, tertiary를 쓰는 직접 만든 레이어로 그린 배달 구역 고리 세 개입니다. 구역을 클릭하면 요금이 표시됩니다. 왼쪽 버튼은 MMapControl이고, 시점은 persist로 다음 방문까지 기억됩니다.",
+ "9cwvjl01": "GeoJSON 객체 또는 URL. 업데이트하려면 객체를 교체. 필수.",
+ "n2lavm2f": "소스 id(레이어의 접두사로도 사용: id-fill, id-line, id-circle…). 생략하면 자동 생성.",
+ "i27lqvee": "source가 없는 MapLibre 레이어. 기본은 팔레트와 다크 모드를 따르는 테마 primary 색상의 fill, outline, line, circle 레이어.",
+ "kjs5bxkv": "스타일의 이 레이어(예: 레이블) 아래에 레이어 삽입.",
+ "afrusrlp": "지형지물 위에서 포인터 커서 표시.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "지형지물 클릭. e.features에 지형지물이, e.lngLat에 위치가 들어 있음."
+}

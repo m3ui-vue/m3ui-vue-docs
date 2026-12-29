@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "Pulpit, który użytkownicy układają sami: przeciągnij widżet, aby go przenieść (pozostałe robią miejsce i przesuwają się w górę), albo pociągnij za róg, aby zmienić jego rozmiar, wszystko na sprężynach. Palcem podnosi się widżet długim naciśnięciem, więc stronę nadal można przewijać; wszystko to działa też z klawiatury (spacja, strzałki, Shift ze strzałkami, Escape). Układ to v-model w komórkach siatki, gotowy do zapisania; treść należy do ciebie. Wąski pulpit układa się w jedną kolumnę. Eksportowane są też funkcje układu (moveItem, compactLayout, normalizeLayout).",
+ "fk8irvrh": "Pulpit analityczny",
+ "h2whgubb": "Przenieś kartę za pasek tytułu (handle), zmień jej rozmiar za róg albo przejdź do niej klawiszem Tab i naciśnij spację. Przypięte ogłoszenie jest static: pozostałe je opływają. Wyłącz edycję, aby wszystko zablokować.",
+ "oysh6zsr": "Twój własny ekran główny",
+ "boo8ttw1": "Różne widżety, które dostosowują się do swojego rozmiaru: poszerz pogodę, aby zobaczyć prognozę, zegar – sekundy, a zespół – imiona (container queries). Pola wyboru i notatka działają bez rozpoczynania przeciągania. Dodawaj widżety z katalogu, usuwaj je przyciskiem ✕ (data-dashboard-action), a układ zapisze się w tej przeglądarce.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } w komórkach (v-model); twoje dodatkowe pola są zachowywane. Dane nachodzące na siebie lub spoza zakresu są poprawiane.",
+ "71dohmmv": "Liczba kolumn.",
+ "i2nvi53d": "Wysokość wiersza i odstęp między komórkami, w px.",
+ "uzyj6i94": "Pozwala przenosić widżety i zmieniać ich rozmiar (myszą, długim naciśnięciem palca lub z klawiatury).",
+ "neq8mw7g": "Uchwyt zmiany rozmiaru w rogu każdego widżetu.",
+ "0nf3ga7z": "Zaczyna przeciąganie tylko od elementu pasującego do tego selektora (paska tytułu) zamiast od dowolnego miejsca widżetu.",
+ "uq6dqo89": "Poniżej tej szerokości (samej siatki) widżety układają się w jedną kolumnę, w kolejności czytania.",
+ "jxetseu4": "Układ się zmienił: zapisz go.",
+ "pfgh8ewi": "Treść widżetu. Kontrolki w środku (przyciski, linki, pola, [data-dashboard-action]) nie zaczynają przeciągania."
+}

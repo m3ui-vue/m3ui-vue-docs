@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "Una pantalla de configuración de atajos, como la de un editor de código: cada comando con su atajo en forma de teclas (⌘ ⇧ ⌥ en una Mac, Ctrl / Shift / Alt en el resto), agrupados y con búsqueda. Haz clic en un atajo, o enfócalo y presiona Enter, y luego presiona la nueva combinación; Escape cancela. Si dos comandos comparten teclas, se señalan, y un punto marca los que cambiaron respecto a su valor por defecto, con un botón para restablecerlos. Los atajos usan la sintaxis de MHotkeys, así que el v-model puede registrarlos directamente. No es un componente de la especificación de M3.",
+ "f2dk5pgz": "Atajos de un editor",
+ "0c4lfvj0": "Haz clic en un atajo y presiona otras teclas. Dale a Replace las teclas de Find para ver un conflicto, busca \"shift\" o graba una secuencia como g y luego x (las secuencias están activadas).",
+ "fh9ahjy9": "Conectado a MHotkeys",
+ "c5i43k1y": "Reasigna una tecla y funciona al instante: el mismo v-model alimenta a MHotkeys. Con conflict=\"replace\", al tomar una tecla que tiene otro comando, ese queda sin asignar.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }: los comandos de la lista. defaultKeys usa la sintaxis de MHotkeys (mod+k, shift+/, g i) y es a lo que vuelve al restablecer",
+ "y03be1hm": "Atajos por id de comando (v-model); si falta un id, usa sus defaultKeys. Se emite completo: las teclas de cada comando, '' si no tiene",
+ "y8k7s1wi": "Muestra el campo de búsqueda (busca en nombres, grupos y teclas: \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Graba ⌘ en Apple / Ctrl en el resto como mod, para que un atajo signifique lo mismo en todas las plataformas",
+ "eydakb52": "Una segunda combinación en menos de un segundo forma una secuencia (g i)",
+ "fq7ihr1q": "Al grabar teclas que ya tiene otro comando: señala ambas filas o le quita las teclas al otro comando",
+ "923d6lb9": "Rotula las teclas como en las plataformas de Apple (⌘ ⇧ ⌥) o como en el resto (Ctrl Shift Alt)",
+ "uq37wx48": "Muestra los encabezados de grupo",
+ "0loh2fo8": "El área del nombre de un comando",
+ "zo15fjqf": "El atajo de cada comando después de un cambio",
+ "j4d4stoy": "Cambió un atajo (se grabó, se quitó o se restableció)",
+ "q5hq6gmt": "Otros comandos ya usan un atajo grabado"
+}

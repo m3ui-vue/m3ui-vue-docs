@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Quais dias podem ser escolhidos, além de min/max (SelectableDates.isSelectableDate do Compose): chamada com cada dia como YYYY-MM-DD; false o mostra desativado e o recusa quando digitado",
+ "tbyr53t8": "O modo em que ele abre: a grade do mês ou a data digitada na ordem do locale (initialDisplayMode = DisplayMode.Input do Compose). v-model:display-mode guarda a escolha do botão para a próxima vez",
+ "f5enj0vo": "Digitar o intervalo",
+ "iktyyv1h": "Os meses que a lista percorre (todos os meses desses anos) e os anos em que uma data digitada pode cair",
+ "h3uuxdi2": "O MDateRangePickerModal continua funcionando, mas será removido em uma versão principal futura. Use <0>MDateRangePicker</0> com <1>mode=\"modal\"</1>, ou <2>MDateRangePickerInline</2> dentro de um <3>MDialog</3>.",
+ "y018dchs": "Um seletor de intervalo de datas modal e centralizado, o DateRangePicker do Compose em uma caixa de diálogo: a grade do mês com o intervalo destacado ou, com o botão do cabeçalho, as duas datas digitadas, sob uma linha com um botão de fechar e Salvar (como o DateRangePickerSample do Compose a dispõe). O conteúdo é o mesmo do MDateRangePickerInline (o seletor disposto na página) e do MDateRangePicker com mode=\"modal\".",
+ "2c95b2i9": "Seletor de intervalo de datas modal",
+ "5f3n2zo0": "Seletor de intervalo de datas modal. Selecione as datas de início e de término em uma caixa de diálogo, com o intervalo destacado. Os dias da semana ficam no topo enquanto os meses rolam abaixo deles. Tela cheia no celular, caixa de diálogo em janelas mais largas: redimensione a janela com ele aberto para vê-lo mudar.",
+ "d57xgw3p": "display-mode=\"input\" o abre no DateRangeInput do Compose: um campo de início e um de término na ordem do locale. Um término anterior ao início (ou um início posterior ao término) mostra “Intervalo de datas inválido” e não é aceito.",
+ "qehj6tem": "Intervalo de datas selecionado (v-model); veja o tipo DateRange na página do MDateRangePicker",
+ "tinisged": "'auto': tela cheia no celular, caixa de diálogo em janelas mais largas (tela cheia enquanto o lado menor da janela tem no máximo 480px, a regra do MaterialDatePicker do MDC-Android para seletores de intervalo), mudando ao vivo ao redimensionar sem perder a seleção. true sempre preenche a tela (DateRangePickerSample do Compose, fillMaxSize); false sempre abre uma caixa de diálogo centralizada de 360px com no máximo 568dp de altura",
+ "nqhtadl7": "O texto do botão de confirmação; padrão: 'Salvar' do locale atual",
+ "0vbokbrl": "Emitido quando a data de término é confirmada; é o que faz v-model funcionar"
+}

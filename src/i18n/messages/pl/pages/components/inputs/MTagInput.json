@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "Tekst pływającej etykiety",
+ "dsj5vteo": "Tekst zastępczy pola",
+ "ooteiocx": "Tekst pomocy pod polem",
+ "nyixjxak": "Nazwa ikony Material Symbol (albo dowolna treść w slocie #leading)",
+ "cbjjxjjv": "Opóźnienie (ms) przed wyemitowaniem zdarzenia @debounced",
+ "vi9dgix5": "Pokazuje przycisk, który czyści wszystko",
+ "sx0u7ikw": "Wpisz tekst i naciśnij Enter lub przecinek, aby dodać dowolny tag. Backspace w pustym polu usuwa ostatni tag.",
+ "ro1la7uk": "Pole tagów",
+ "awr911mr": "Wpisz tekst i naciśnij Enter lub przecinek, aby dodać tagi. Backspace usuwa ostatni tag.",
+ "tp2jvn0a": "Limit tagów i pole wymagane",
+ "ewe668z5": "maxTags ogranicza liczbę tagów, które można dodać; required dodaje gwiazdkę do etykiety.",
+ "9027g0l0": "Opóźnia informowanie o zmianach tagów. Tagi pojawiają się od razu, ale @debounced jest emitowane, gdy użytkownik przestanie je dodawać i usuwać.",
+ "wkh5klaf": "Tablica tagów (v-model)",
+ "7z2p708q": "Maksymalna dozwolona liczba tagów",
+ "p3sbn7fe": "Pozwala na powtarzające się tagi",
+ "nxdpopq0": "Emitowane po każdym dodaniu lub usunięciu tagu – obsługuje v-model",
+ "m31ek8q0": "Emitowane debounce ms po tym, jak lista tagów przestanie się zmieniać (tylko gdy debounce > 0)"
+}

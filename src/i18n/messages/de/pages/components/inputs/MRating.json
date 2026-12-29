@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Material-Symbols-Icon",
+ "yqqtav5u": "Eine Sternebewertung mit halben Schritten und beliebigen Material-Symbols-Icons. Sie gehört nicht zur offiziellen M3-Spezifikation und ist daher aus M3-Bausteinen gebaut: Icon-Paare gefüllt/umrandet, eine Zustandsebene bei Hover und Druck und ein Fokusring. Klicke oder zieh zum Bewerten (über das erste Icon hinaus, um die Bewertung zu löschen), oder verwende mit Fokus die Pfeiltasten, <0>Pos1</0> und <1>Ende</1>.",
+ "89uzwut2": "Sternebewertung mit halben Schritten und eigenen Icons.",
+ "aow3wnyj": "Eigene Farbe und Größe",
+ "4m7e2avw": "color nimmt jede CSS-Farbe als String an, nicht nur die 4 M3-Rollen – und size legt die Größe des Sterns in Pixeln fest.",
+ "8yyybpk9": "Eigene Icons",
+ "27l8f0ix": "icon nimmt jedes Material Symbol an: Der ungefüllte Teil verwendet die umrandete Glyphe, der gefüllte die mit FILL 1, sodass halbe Werte mit jedem Icon funktionieren. Jede Zeile unten ist interaktiv, mit halben Schritten.",
+ "yjr099td": "Anzeige von Bruchteilen",
+ "3prsq6br": "Jeder Bruchteil wird exakt dargestellt, ideal für einen Durchschnittswert. Funktioniert mit jedem Icon, nicht nur mit star.",
+ "cnmp3d1g": "Wird beim Bewerten per Klick, Ziehen oder Tastatur ausgelöst (v-model). Über das erste Icon hinauszuziehen ergibt 0",
+ "7qhmjz9l": "Aktuelle Bewertung (v-model)",
+ "uqkcdwxr": "Höchstzahl der Sterne",
+ "xau7719l": "Größe der Sterne in px",
+ "9kvbsi05": "Reine Anzeige: nicht fokussierbar, ausgezeichnet als role=\"img\" mit dem Wert als Beschriftung",
+ "0hrix7nj": "Eine der 4 M3-Rollen ('primary' | 'secondary' | 'tertiary' | 'error') oder jede andere CSS-Farbe als String",
+ "ht5tgb7q": "Erlaubt halbe Sterne (Klick auf die linke Hälfte eines Icons). Bruchteile werden immer exakt dargestellt, mit oder ohne diese Prop",
+ "thi532g6": "In einem MForm oder mit rules ist 0 (nicht bewertet) ungültig"
+}

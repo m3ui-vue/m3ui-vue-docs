@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "Legenda statusów MFloorPlan: kolor, ikona i nazwa każdego z nich, liczba stolików w danym statusie oraz zajęte miejsca. W trybie interaktywnym filtruje plan: wybranie statusu wyróżnia jego stoliki i przyciemnia pozostałe. Odczytuje statystyki planu, których możesz też użyć we własnym podsumowaniu (<0>plan.stats</0> lub <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Statusy, liczniki i miejsca",
+ "rt8ikizr": "Wybierz status: jego stoliki zostają, a pozostałe są przyciemniane. Wybierz go ponownie, aby zobaczyć wszystkie.",
+ "u5o5n8es": "Kolumna obok planu",
+ "7y5dyktl": "orientation=\"vertical\", tylko wybrane statusy, bez liczników, z odczytem planu powyżej przez jego ref: legenda może być w dowolnym miejscu.",
+ "ndi2evih": "Plan, gdy legenda nie znajduje się w jego slocie #overlay",
+ "co49blty": "Liczba stolików w każdym statusie",
+ "pt2f130x": "Zajęte miejsca spośród wszystkich (z activeSeats stolików)",
+ "5ad7cmu9": "Wybranie statusu wyróżnia jego stoliki na planie (v-model:highlight planu; pozostałe są przyciemniane); ponowne wybranie usuwa wyróżnienie",
+ "0xxrfnrf": "Tylko te klucze statusów, w tej kolejności",
+ "6jkuop9r": "Zawijany wiersz lub kolumna",
+ "hsv9n80d": "Wybrano status (interactive) albo null, gdy wybrano go ponownie, aby usunąć wyróżnienie",
+ "ciuhtdah": "Pojedynczy status: { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "Za statusami i podsumowaniem miejsc"
+}

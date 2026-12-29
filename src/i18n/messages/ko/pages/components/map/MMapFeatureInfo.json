@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "식별 결과를 카드(레이어 이름이 있는 헤더와 서식이 적용된 필드)로 어디에나 표시합니다. 기본으로는 <0>MMapIdentify</0>의 팝업 안에, 또는 identify 이벤트(또는 useMapLayers().identifyFeatures())의 결과를 받는 직접 만든 패널에 표시합니다.",
+ "vbhqmly4": "직접 만든 패널의 결과",
+ "r852m03p": "팝업이 없는 MMapIdentify입니다. identify 이벤트가 오른쪽 위의 카드를 채웁니다. 구역, 자전거 도로, 장소를 클릭해 보세요.",
+ "xypxxp9b": "MMapIdentify의 identify 이벤트(또는 identifyFeatures())가 찾은 결과. 필수.",
+ "b7o6ek9l": "속성값을 원하는 방식으로 표시. 예: URL을 링크로 표시. 스코프: field, result."
+}

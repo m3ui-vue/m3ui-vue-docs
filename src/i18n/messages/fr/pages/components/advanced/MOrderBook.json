@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Décimales des cours",
+ "3cmlge65": "Un carnet d’ordres en direct pour une plateforme d’échange ou un écran de trading : les ventes et les achats avec leurs quantités, leurs totaux cumulés et leurs barres de profondeur, et entre les deux le dernier cours et l’écart. Les niveaux dont la quantité change clignotent, <0>step</0> regroupe les niveaux en tranches plus larges, et cliquer sur un niveau l’émet, par exemple pour remplir le prix d’un formulaire d’ordre.",
+ "jzv3chxn": "Carnet en direct avec regroupement",
+ "qlo9mf93": "Un flux simulé mis à jour chaque seconde. Changez le regroupement ; cliquez sur un niveau pour reprendre son prix dans le formulaire d’ordre.",
+ "ivs4qi01": "Disposition en deux colonnes",
+ "d4pxhjha": "layout=\"split\" place les achats et les ventes côte à côte, avec les barres de profondeur qui partent du milieu. Moins de niveaux pour un widget compact.",
+ "jvihgffr": "Obligatoire. Ordres d’achat sous la forme [price, size], dans n’importe quel ordre",
+ "esqkjqe8": "Obligatoire. Ordres de vente sous la forme [price, size], dans n’importe quel ordre",
+ "7u3jpkp6": "Niveaux affichés de chaque côté",
+ "60zlweoz": "Regroupe les prix en tranches de cette taille (achats arrondis vers le bas, ventes vers le haut)",
+ "jih5c1o7": "Décimales des quantités",
+ "6uxe2a4j": "Dernier cours échangé, au milieu ; sa flèche dépend de la valeur précédente",
+ "cttjyegs": "Ventes au-dessus des achats, ou côte à côte",
+ "ggcrahun": "Fait clignoter les niveaux dont la quantité a changé",
+ "3hmoihsl": "Couleur des achats",
+ "yicficpc": "Couleur des ventes",
+ "wdcvmoir": "Remplace la ligne du dernier cours et de l’écart",
+ "rmbkhnua": "Clic sur un niveau"
+}

@@ -1,0 +1,16 @@
+{
+ "um29n58l": "Le agrega una etiqueta a su contenido, como el <0>Label</0> experimental de Compose. La etiqueta se ubica como un tooltip simple (encima, o debajo si no hay lugar) y se muestra mientras el contenido se presiona, se arrastra o tiene el puntero encima, o siempre con <1>persistent</1>.",
+ "rqojdcog": "A diferencia de MTooltip, no tiene retraso, no se muestra con el foco del teclado, no es interactiva (los clics la atraviesan) y no se anima. Los ejemplos de Compose la usan en el tirador de un control deslizante, para mostrar el valor mientras se arrastra.",
+ "4ouvqb9q": "Al presionar, arrastrar o pasar el puntero",
+ "0lpflwra": "Mantén presionado el botón (o pasa el mouse por encima): la etiqueta aparece al instante y se queda hasta que lo sueltas.",
+ "d2g6581x": "Seguir un tirador arrastrado",
+ "xhclivdm": "Un arrastre que empieza en el contenido mantiene visible la etiqueta aunque el puntero salga de él; la etiqueta sigue al contenido mientras está presionado.",
+ "d8h324mk": "Persistente, con contenido propio",
+ "mwja8thw": "persistent mantiene visible la etiqueta; #label dibuja cualquier cosa en su lugar.",
+ "k7wiwrpw": "El texto de la etiqueta, en un tooltip simple (superficie inversa, bodySmall), como lo dibujan los ejemplos de Compose",
+ "z2jgza4q": "isPersistent de Compose: la etiqueta se muestra siempre, anclada al contenido. Sin ella, solo se muestra mientras el contenido está presionado (o se arrastra desde una presión) o tiene un mouse encima",
+ "u3x30y6n": "Vuelve a ubicar la etiqueta junto a su contenido, para contenido que se movió sin scroll ni cambio de tamaño (mientras está presionado, lo sigue sola en cada fotograma)",
+ "mlelhn5h": "Si la etiqueta se muestra",
+ "m6m16rdq": "El contenido al que está anclada la etiqueta",
+ "dfk4p11x": "La etiqueta en sí, dibujada tal cual (el label de Compose); sin él, text en un tooltip simple"
+}

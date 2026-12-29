@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Découpe son contenu — ou affiche une forme pleine, sans contenu — selon l’une des 35 vraies formes « expressive » de Material 3. Changer <0>shape</0> la transforme en son nouveau contour avec un ressort, au lieu de la changer d’un coup.",
+ "wny2l3sg": "Transformation au clic",
+ "19ju72y1": "Une vraie physique de ressort image par image, pas une transition CSS — cliquez sur la forme.",
+ "5n6jcrz7": "Découper le contenu",
+ "ew2kvezd": "Avec un slot par défaut, MShape découpe tout ce qu’il contient — une image, un dégradé, n’importe quoi — de façon entièrement responsive, sans se limiter à une boîte de taille fixe en pixels.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Choisissez une forme, réglez la vitesse de transformation et basculez animate pour sentir le ressort par vous-même.",
+ "p9l0ytao": "Les 35 formes",
+ "pqjchvhu": "Le catalogue complet de MaterialShapes.kt.",
+ "f76gut15": "L’une des 35 formes expressives de M3 — p. ex. 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "Remplissage SVG utilisé seulement sans contenu dans le slot par défaut (une forme pleine décorative) — ce n’est pas un background-color : donnez-lui sa couleur avec une classe text-* ou directement avec la prop fill, pas avec bg-*",
+ "17my2cdh": "Transforme la forme en son nouveau contour avec un ressort quand shape change — false la change instantanément",
+ "yrvmk96u": "Multiplicateur de la vitesse du ressort de transformation. Agit à la fois sur la raideur et l’amortissement, pour que le ressort garde son caractère, en plus rapide ou plus lent"
+}

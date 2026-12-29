@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "De petites étoiles qui scintillent au-dessus d’un élément, pour attirer l’œil sur quelque chose de nouveau ou de spécial : une nouvelle fonctionnalité, une offre premium, une récompense. Elles sont dessinées dans un calque au-dessus de l’élément qui laisse passer les clics et que les lecteurs d’écran ignorent, se mettent en pause quand il est hors de l’écran et n’apparaissent pas lorsque le système demande des animations réduites.",
+ "msz2mwbr": "Ajoutez v-sparkle à n’importe quel élément.",
+ "py7d4m5c": "Au survol",
+ "488em5u4": "'hover' ne scintille que lorsque le pointeur est au-dessus de l’élément ou que le focus clavier est à l’intérieur.",
+ "rmkjqdrv": "Couleurs, formes et cadence",
+ "nb1pecaq": "Vos propres couleurs, des formes de MShape à la place des étoiles, en plus grand nombre ou en plus grand.",
+ "l6030m6f": "Activer et désactiver",
+ "a1vzlm0a": "Liez false (ou { disabled }) pour l’arrêter ; les étincelles déjà lancées se terminent.",
+ "3xyj8gj0": "Ce qu’accepte v-sparkle",
+ "96w586li": "Scintille en permanence, dans les couleurs primary et tertiary du thème",
+ "txjy81f9": "Pas d’étincelles (équivaut à { disabled: true })",
+ "abtdg7wz": "Seulement lorsque le pointeur est au-dessus ou que le focus est à l’intérieur (équivaut à { trigger })",
+ "m2yfgrdc": "Dans cette couleur CSS (équivaut à { color })",
+ "f53ngcpd": "Pas d’étincelles tant que la valeur est true",
+ "arubvhbx": "'always' (par défaut), ou seulement au survol ou au focus",
+ "d8gxlvi0": "N’importe quelles couleurs CSS ou tokens, une choisie par étincelle. Par défaut : var(--color-primary) et var(--color-tertiary), si bien qu’un MScheme englobant les recolore",
+ "t6knk7u1": "Taille des étincelles en px, chacune un peu plus grande ou plus petite (14)",
+ "0e2077x2": "Étincelles par seconde (3)",
+ "gmha1i9d": "Des formes de MShape à la place de l’étoile à quatre branches (Heart, Sunny, Flower…)"
+}

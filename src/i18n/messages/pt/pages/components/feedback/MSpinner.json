@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "Um pequeno spinner circular de carregamento: um anel comum ou a variante ondulada do M3 Expressive. Para um indicador maior, com transformação de forma, veja MLoadingIndicator.",
+ "1tpdqkp8": "Spinners",
+ "defikkze": "Spinners de carregamento comuns e ondulados em diferentes tamanhos.",
+ "cjgcxpr7": "Dentro de um botão",
+ "uxamobr6": "Um padrão comum: trocar o conteúdo por um spinner do tamanho do texto ao redor enquanto uma ação está pendente. (A prop loading do MButton já faz isso para você; aqui mostramos a peça básica.)",
+ "lwcy35ro": "Tamanho em px",
+ "lbmc7efr": "Estilo de animação ondulada do M3 Expressive: o anel gira enquanto uma onda percorre seu traço, em vez de um giro simples",
+ "5yfj4d1b": "Aria label do papel status do spinner; quando omitida, usa o texto do locale ('Loading')"
+}

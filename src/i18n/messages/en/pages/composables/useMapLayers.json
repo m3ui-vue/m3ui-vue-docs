@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "Outside an MMap (a side panel), pass it the map: its template ref, or a getter for it (() => props.map). Inside one, call it with nothing",
+ "ytad84vz": "The MMap (its template ref) or its context; until it mounts the result is empty and onReady waits",
+ "kwbgybkb": "The layers of an MMap's style as its adapter describes them, with their visibility and opacity: for a layer panel or a base map switcher of your own. It's the state MMapLayers and MMapBaseLayers use, shared, so everything stays in sync. Available from the <0>/map</0> entry point.",
+ "aou0evxo": "A layer panel of your own",
+ "an3kr90f": "Filter chips for the sample style's layers, an opacity slider and the base map as a segmented button, built from library components on useMapLayers. Hiding Districts also hides its outline: children follow their layer.",
+ "zwba4kp4": "Identify with a UI of your own",
+ "8km4114g": "identifyFeatures() does what MMapIdentify does on click, and returns the results: show them wherever you like (MMapFeatureInfo draws them as cards).",
+ "nq2g8aoc": "Inside an <MMap> with an adapter. The state is shared: MMapLayers, MMapBaseLayers and your UI stay in sync",
+ "u7wm55wn": "The adapter's model of the style: title, groups, layers",
+ "uo6n748n": "Its layers (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "A layer's visibility; its children follow it",
+ "hrvr2b9o": "A layer's opacity, on the paint properties of its type; its children follow it",
+ "6zauwpp0": "The listed layers of a group, or the ungrouped ones with null",
+ "qlspoil0": "A whole group at once",
+ "yrbg22gj": "The base maps, the one shown, and switching (null: none)",
+ "r126yrbi": "What MMapIdentify lists on click, for a UI of your own: the identify layers' features at a point, topmost first",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, values formatted by the layer's fields",
+ "97ipguej": "The formatting the components use: a mask (#,###.00: grouping and decimals, in the page's <html lang>), then prefix and suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

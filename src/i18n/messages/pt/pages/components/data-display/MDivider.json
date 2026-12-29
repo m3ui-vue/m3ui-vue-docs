@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "Uma linha separadora fina, horizontal ou vertical, com um rótulo centralizado opcional.",
+ "001kgyda": "Divisor",
+ "4kwlgfuw": "Divisores horizontais e verticais com rótulos opcionais.",
+ "g0eh3xed": "Espessura e cor",
+ "dpegbw55": "Os parâmetros de HorizontalDivider / VerticalDivider do Compose: espessura em px e qualquer papel do M3 ou cor CSS.",
+ "kyp3w4b5": "Ondulada",
+ "ev07dwr6": "Não é do M3 (é um extra): a linha desenhada com a onda dos indicadores de progresso ondulados. Funciona com um rótulo, na vertical, e pode se deslocar com animated.",
+ "53nib79m": "Renderiza como divisor vertical (preenche a altura de um contêiner flex)",
+ "wodf1jjm": "Rótulo de texto no meio do divisor (só na horizontal)",
+ "w294pcmw": "Adiciona margem à esquerda (ml-16) para alinhar com conteúdo que tem ícone inicial",
+ "6nr16cot": "Espessura da linha em px (DividerTokens.Thickness do M3: 1dp)",
+ "al3wameg": "Cor da linha: um papel do M3 (outline-variant, primary, …) ou qualquer cor CSS",
+ "c85dtpr0": "Desenha a linha como uma onda, a dos indicadores de progresso ondulados (é um extra: os divisores do M3 são retos)",
+ "8zpte8yw": "wavy: comprimento de uma onda em px",
+ "lwwmyt1l": "wavy: altura da onda a partir do meio da linha, em px",
+ "8dwv44ml": "wavy: a onda se desloca em direção ao início, um comprimento de onda por segundo (para com movimento reduzido)"
+}

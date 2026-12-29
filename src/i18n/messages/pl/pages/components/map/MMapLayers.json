@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "Lista warstw zbudowana z konwencji stylu, odczytywanych przez adapter <0>MMap</0>: zwijane grupy z częściową widocznością i licznikiem, a dla każdej warstwy widoczność, krycie, opis, legenda i pobieranie, do tego wyszukiwanie. Umieść ją, gdzie chcesz: w rozwijanym <1>MMapControl</1>, jak tutaj, w arkuszu bocznym, panelu wysuwanym albo panelu obok mapy przez <2>map</2>. <3>useMapLayers()</3> daje ten sam stan dla twojej własnej listy.",
+ "snykzaat": "Lista warstw w kontrolce",
+ "ssxg9gjg": "Przykładowy styl z konwencjami Orvian: przycisk warstw rozwija się w listę. Pokazuj, ukrywaj i przygaszaj warstwy i grupy, a po otwarciu warstwy zobacz jej legendę i krycie. Wypróbuj na pełnym ekranie.",
+ "juutnc0z": "Obok mapy",
+ "0mla2vyw": "Poza MMap przekaż liście (i MMapBaseLayers) mapę przez jej ref szablonu. Dopóki mapa się nie zamontuje, nic nie pokazują.",
+ "z5h255ee": "Pokazuje pole wyszukiwania.",
+ "g7mob4r0": "Grupy są na początku zwinięte.",
+ "kayp7yic": "Mapa, gdy lista jest poza nią (panel boczny): ref szablonu komponentu MMap. Zbędne wewnątrz MMap.",
+ "ff9jvet1": "Dodatkowe przyciski w rozwiniętej warstwie. Zakres: layer, visible."
+}

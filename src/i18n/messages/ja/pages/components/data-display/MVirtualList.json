@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "末尾から何行手前で end-reached を発行するか",
+ "aupimdof": "最後の行が表示範囲に入ったときに発行（items の件数ごとに 1 回）。続きを読み込むこと",
+ "nmuyraci": "画面内の行だけを描画する <0>MList</0> です。1 万件でも 10 件のようにスクロールできます。行の高さは異なっていてもかまいません（描画後にそれぞれ測定します）。MList の選択と選択モードを使え、<1>end-reached</1> が追加読み込みのタイミングを知らせます。リスト自体がスクロールするため、高さを指定してください。",
+ "pk5rstxz": "10,000 行",
+ "cfgxs7v3": "5 行ごとに 3 行分のテキストがあります。行を長押しすると選択が始まり（multi-select）、scrollToIndex でジャンプできます。",
+ "5kzggbda": "無限フィード",
+ "5ikezu7o": "end-reached のたびに 30 件ずつ（最大 300 件）読み込み、#footer にローディングインジケーターを表示します。",
+ "opfa8n0i": "すべての項目。描画されるのは画面内のもの（と overscan の分）だけ",
+ "95jy6tye": "各項目のキー",
+ "qxyktkv7": "測定前の行の推定の高さ（行ごとに異なってもよい。描画後にそれぞれ測定する）",
+ "xmqzyzxf": "MList と同じ",
+ "snevjwcc": "MList と同じ（v-model:selected）",
+ "6hjezk53": "MList と同じ（v-model:checked、v-model:selection-mode）",
+ "z7gcszrc": "1 行分: MListItem（単一の要素）",
+ "oae2g6gr": "行の後。ローディングインジケーターなど",
+ "0m5ecd8e": "行を表示範囲までスクロールする"
+}

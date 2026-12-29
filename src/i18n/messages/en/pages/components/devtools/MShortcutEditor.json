@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "A keybindings settings screen, like a code editor's: every command with its shortcut as key chips (⌘ ⇧ ⌥ on a Mac, Ctrl / Shift / Alt elsewhere), grouped and searchable. Click a shortcut, or focus it and press Enter, then press the new combination; Escape cancels. Two commands on the same keys are flagged, and a dot marks the ones changed from their default, with a reset button. Bindings use MHotkeys' syntax, so the v-model can register them directly. Not an M3 spec component.",
+ "f2dk5pgz": "Editor keybindings",
+ "0c4lfvj0": "Click a shortcut and press new keys. Give Replace the keys of Find to see a conflict, search for \"shift\", or record a sequence like g then x (sequences are on).",
+ "fh9ahjy9": "Wired to MHotkeys",
+ "c5i43k1y": "Rebind a key and it works right away: the same v-model feeds MHotkeys. With conflict=\"replace\", taking a key another command has unbinds that one.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }: the commands listed. defaultKeys uses MHotkeys syntax (mod+k, shift+/, g i) and is what reset goes back to",
+ "y03be1hm": "Bindings by command id (v-model); a missing id uses its defaultKeys. Emitted whole: every command's keys, '' when unbound",
+ "y8k7s1wi": "Show the search field (matches names, groups and keys: \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Record ⌘ on Apple / Ctrl elsewhere as mod, so a binding means the same on every platform",
+ "eydakb52": "A second combination within a second makes a sequence (g i)",
+ "fq7ihr1q": "Recording keys another command has: flag both rows, or take the keys from the other command",
+ "923d6lb9": "Label keys as on Apple platforms (⌘ ⇧ ⌥) or as elsewhere (Ctrl Shift Alt)",
+ "uq37wx48": "Show group headers",
+ "0loh2fo8": "A command's name area",
+ "zo15fjqf": "Every command's binding after a change",
+ "j4d4stoy": "One binding changed (recorded, removed or reset)",
+ "q5hq6gmt": "A recorded binding is already used by other commands"
+}

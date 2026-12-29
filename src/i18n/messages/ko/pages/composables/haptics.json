@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "컴포넌트가 요청하는 햅틱 피드백입니다. 무언가를 집어 드는 길게 누르기(v-long-press, MGantt, MResourceTimeline, MFlow, MFloorPlan), 키 탭(MPosKeypad), 거부된 드롭에 사용됩니다. 기본값은 짧은 <0>navigator.vibrate</0> 진동인데, iOS에는 이 기능이 없고 일부 Android WebView는 이를 무시합니다. 네이티브 셸에서는 <1>setHapticHandler</1>로 셸의 햅틱을 한 번 연결하면 모든 컴포넌트가 사용합니다.",
+ "1tp7uiau": "유형별 피드백",
+ "hhzpug4h": "Android 휴대전화에서는 각 버튼이 진동합니다. 호출을 기록하면 핸들러가 무엇을 받는지 볼 수 있습니다.",
+ "xie5kyrp": "네이티브 햅틱(Capacitor)",
+ "nwhgt4hn": "<0>@capacitor/haptics</0>용 핸들러로, 시작할 때 한 번 설정합니다.",
+ "oz2fnafk": "같은 느낌을 내야 하는 컴포넌트가 있는 플러그인을 위해 <0>/kit</0>에서도 내보냄",
+ "2dl97owf": "핸들러는 컴포넌트별이 아니라 전역(페이지당 하나)",
+ "hm5z2suk": "컴포넌트는 이전에 요청하던 곳에서만 요청함. v-long-press의 <0>haptic</0> 옵션과 MPosKeypad의 <1>haptics</1> prop으로 여전히 끌 수 있음",
+ "boyafpo2": "현재 핸들러를 통해 type에 해당하는 햅틱 피드백을 재생. 예외를 던지지 않음",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff'(Compose의 HapticFeedbackType 이름)",
+ "9vq1a40c": "앱의 모든 컴포넌트에서 햅틱 피드백을 재생하는 방식을 대체",
+ "suc510xx": "직접 만든 핸들러. null이면 navigator.vibrate로 되돌아감"
+}

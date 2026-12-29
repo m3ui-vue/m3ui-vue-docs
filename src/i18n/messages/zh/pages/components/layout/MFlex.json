@@ -1,0 +1,13 @@
+{
+ "jjjsomhq": "使用 inline-flex 代替 flex",
+ "16eh34jx": "对 CSS flexbox 的轻量封装，通过 prop 控制方向、对齐、分布、间距和换行。",
+ "7sehp5mj": "横向 layout",
+ "srwzpoq2": "带间距并居中的横向 flex。",
+ "ouzm8ewv": "主轴分布",
+ "tki9hstd": "沿主轴分布各项。",
+ "us615olb": "flex 方向",
+ "xsrzlkel": "交叉轴对齐方式（align-items）",
+ "gk24jwf4": "主轴对齐方式（justify-content）",
+ "0tw6dugm": "项之间的间距",
+ "o4c7ww6q": "允许项换行"
+}

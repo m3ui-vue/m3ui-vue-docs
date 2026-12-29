@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "Un bouton (aussi quand il a un écouteur click)",
+ "yiu4sp8n": "Estompé et non cliquable",
+ "7hqmw42z": "Une carte à jouer aux enseignes françaises : indices dans les coins, symboles disposés comme sur un vrai jeu, grande enseigne sur l’as, lettre encadrée sur les figures, et un joker. <0>faceDown</0> la retourne avec une rotation 3D, le dos est un motif dans une couleur de rôle ou ce que vous voulez par <1>#back</1>, et <2>selected</2> la soulève pour choisir des cartes dans une main. Les lecteurs d’écran entendent « Dame de cœur » (« Reina de corazones », « Herz-Dame »…).",
+ "s27gbai8": "Toute la couleur",
+ "wbyqo1fv": "La disposition des symboles de 2 à 10, l’as, les figures et le joker.",
+ "0oa0sadi": "Une main",
+ "epik9oyt": "Distribuée face cachée, puis retournée carte par carte ; touchez les cartes à garder.",
+ "x6rm5d89": "Dos",
+ "mfwl2vy3": "Touchez pour retourner. Une couleur de rôle, ou votre propre motif par #back.",
+ "hlbn3aow": "<0>click</0> : appui sur une carte cliquable",
+ "xoywoxv8": "<0>#back</0> : le dos de la carte",
+ "t6n3dnin": "<0>#face</0> : remplace toute la face (<1>{ rank, suit }</1>), pour vos propres jeux de cartes",
+ "obi57w41": "Le rang",
+ "9r7j6pd7": "Ignorée pour le joker",
+ "gecru0ks": "Montre le dos ; la changer retourne la carte en 3D",
+ "05tcmcb4": "Largeur en px ; la hauteur suit les proportions poker de 2.5 × 3.5",
+ "we1xb7m0": "La couleur du dos : un rôle M3 ou toute couleur CSS",
+ "2qyrc074": "Soulevée, avec un contour primary",
+ "35yjro1y": "Cœur et carreau",
+ "11fwzonz": "Pique et trèfle"
+}

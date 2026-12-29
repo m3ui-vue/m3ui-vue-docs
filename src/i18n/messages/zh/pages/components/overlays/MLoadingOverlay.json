@@ -1,0 +1,20 @@
+{
+ "ihtynova": "全屏",
+ "wvwlpiwm": "由旋转加载指示器和文字组成的浮层，可以通过 <0>#content</0> slot 叠加在一块内容之上，也可以用 <1>fullscreen</1> 覆盖整个视口。",
+ "2y0wiu16": "卡片上的内联浮层",
+ "xk0dcx5u": "把内容放进 #content slot，即可在其上叠加加载状态。",
+ "g0ellch2": "加载指示器尺寸",
+ "xwsxmj25": "使用 spinnerSize 控制加载指示器的大小。",
+ "jsz085ql": "带文字",
+ "0o71mg6h": "在旋转加载指示器下方显示一条消息，告知用户。",
+ "gbhn88qr": "不透明背景",
+ "fhj25839": "浮层默认是半透明的模糊表面。设置 opaque 可改用纯色背景。",
+ "r9cpgcl4": "使用 fullscreen 时，浮层会 teleport 到 <body>，覆盖整个视口，而不只是 #content slot，适合应用级的全局加载状态。",
+ "7ysbagvy": "显示/隐藏浮层",
+ "03uiman4": "显示在旋转加载指示器下方的加载文字",
+ "4q0j61ic": "通过 teleport 覆盖整个视口，而不是只覆盖 #content slot",
+ "4azh6rz5": "使用纯色表面背景，而不是半透明的模糊背景",
+ "ekch5trp": "旋转加载指示器的大小，单位为 px",
+ "2zvjlkgi": "浮层所覆盖的内容（仅在 fullscreen 为 false 时使用）",
+ "7nm3r3hj": "显示在旋转加载指示器/文字下方的额外内容，两种模式都适用"
+}

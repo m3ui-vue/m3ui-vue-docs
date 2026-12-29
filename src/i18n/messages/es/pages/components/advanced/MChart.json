@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "Una capa fina sobre Chart.js: gráficos de líneas, barras, circulares, de anillo y de radar, con colores de leyenda, tooltip y ejes que siguen automáticamente el tema M3 activo (claro/oscuro y cualquier cambio de paleta). Disponible en el punto de entrada <0>/chart</0>.",
+ "yu5d7rq0": "MChart requiere Chart.js y vue-chartjs como peer dependencies. Instálalas con: <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Sigue el tema y la paleta",
+ "jw9p3ybm": "MChart da a sus ejes, cuadrícula, leyenda y tooltips el estilo del tema actual, y a los datasets que no definen sus propios colores les asigna los del tema: primary, tertiary, secondary, success, error y outline, por turno (uno por porción en un gráfico circular o de anillo). Con colors eliges tu propio orden, con roles de M3 o cualquier color CSS. Todo cambia de color cuando cambia el tema, la paleta o el contraste: cámbialos aquí y luego pasa el puntero sobre un punto.",
+ "iu4m4jav": "Barras y líneas",
+ "k7h6wtij": "Gráficos con varios datasets y colores propios por serie.",
+ "hbapr4gs": "Circular y anillo",
+ "7p47im32": "Gráficos circulares con un color distinto por segmento.",
+ "icndgwam": "Radar",
+ "kkj7bixw": "Gráfico comparativo de varios ejes, ideal para comparar conjuntos de funciones.",
+ "dqn5umdo": "Opciones personalizadas",
+ "3aoygn9a": "options se fusiona en profundidad sobre los valores por defecto de MChart, que siguen el tema, así que solo indicas lo que quieres reemplazar; aquí, ocultar la leyenda.",
+ "17hkg3qz": "Tipo de gráfico. Obligatorio: no tiene valor por defecto.",
+ "dbjq2ka1": "Objeto data de Chart.js con labels y datasets. Obligatorio: no tiene valor por defecto.",
+ "l1stlwni": "Opciones de Chart.js, fusionadas en profundidad sobre los valores por defecto de MChart con tema M3 (colores de leyenda, tooltip y ejes que siguen automáticamente el tema activo)",
+ "a6kmk9kr": "Altura del gráfico",
+ "nqufggit": "Colores para los datasets que no definen los suyos, en orden (uno por serie; por porción en un gráfico circular o de anillo): nombres de roles de M3 o cualquier color CSS. Siguen el tema. Los colores propios de un dataset siempre tienen prioridad"
+}

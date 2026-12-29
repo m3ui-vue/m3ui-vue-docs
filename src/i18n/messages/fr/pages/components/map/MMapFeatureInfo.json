@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Les résultats d’identification sous forme de cartes d’information (un en-tête avec le nom du calque, puis ses champs mis en forme), où vous voulez : dans le popup de <0>MMapIdentify</0> par défaut, ou dans votre propre panneau, alimenté par son événement identify (ou par useMapLayers().identifyFeatures()).",
+ "vbhqmly4": "Les résultats dans votre propre panneau",
+ "r852m03p": "MMapIdentify sans son popup : son événement identify remplit une carte d’information en haut à droite. Cliquez sur un quartier, une piste cyclable ou un lieu.",
+ "xypxxp9b": "Ce qu’a trouvé l’événement identify de MMapIdentify (ou identifyFeatures()). Obligatoire.",
+ "b7o6ek9l": "Dessine la valeur d’une propriété à votre façon, p. ex. une URL sous forme de lien. Scope : field, result."
+}

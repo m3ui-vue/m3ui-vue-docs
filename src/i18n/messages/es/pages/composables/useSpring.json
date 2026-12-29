@@ -1,0 +1,19 @@
+{
+ "agtz9pxv": "Anima números con un resorte de verdad, como se mueven los propios componentes de la librería: dale los valores de destino y una función que los escriba. A diferencia de una transición CSS, un resorte que cambia a mitad de camino conserva su velocidad y simplemente se dirige al nuevo destino. Usa las especificaciones de <0>motionSprings</0>.",
+ "d0cjds3h": "Crecer con un resorte",
+ "ot5ke3ym": "Haz clic varias veces, incluso mientras se mueve: la tarjeta cambia de destino sin sacudidas. El ancho, el alto y el radio de las esquinas son tres valores en un mismo resorte de Expressive.",
+ "ccufsfeh": "Seguir al puntero",
+ "yyvhztxp": "Mueve el puntero sobre la caja: el destino cambia con cada movimiento y el resorte lo persigue conservando su velocidad, así que va por detrás y se pasa un poco en lugar de frenar en seco.",
+ "d7j3swcc": "Contar hacia arriba",
+ "41v5jxhp": "Un número que llega a su nuevo valor con un resorte de efectos (sin pasarse) y escribe el valor redondeado como texto. Al restablecer se usa snap() para saltar a cero en lugar de contar hacia atrás.",
+ "wbq1kcx7": "Ecualizador",
+ "n2x7d4zm": "Doce valores en una sola llamada a useSpring, con un destino nuevo al azar cada 180ms. Cada uno conserva su propia velocidad entre destinos, y el resorte rápido de Expressive los hace rebotar.",
+ "o6yj1288": "Escribe los estilos en <0>apply</0>, no con un <1>:style</1> reactivo sobre la misma propiedad: Vue volvería a aplicar el valor enlazado en cada renderizado",
+ "x5qwijc3": "Los resortes rígidos se mantienen estables: integra en pasos de 4ms, así que un fotograma perdido no los hace explotar",
+ "3ub81tax": "El bucle se detiene cuando todos los valores se han asentado, y al desmontarse",
+ "z42uxyn0": "Lleva con un resorte una lista de números hacia target() cada vez que cambia, llamando a apply una vez por fotograma. Llámalo en setup",
+ "x3n68m85": "Los valores de destino, leídos de forma reactiva: el resorte se reinicia (conservando su velocidad) cuando cambian",
+ "on4l0591": "Escribe los valores actuales, p. ej. en el estilo de un elemento. Se ejecuta al montarse con los valores iniciales y luego en cada fotograma mientras hay movimiento",
+ "hb90xu2p": "dampingRatio y stiffness; por defecto, el resorte espacial rápido Standard. Toma uno de motionSprings",
+ "u1tpfv0n": "Salta al destino sin animar (p. ej. después de un cambio de layout)"
+}

@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "Una calculadora de hipotecas o préstamos para el anuncio de un inmueble o un banco: entran el precio, el anticipo, la tasa y el plazo; salen la cuota mensual, el reparto entre capital e intereses y la tabla de amortización por año. Calcula el sistema francés (la misma cuota todos los meses) y el alemán (el mismo capital todos los meses, así que las cuotas bajan). El cálculo se exporta aparte como <0>amortize()</0>.",
+ "lqk0tw1y": "Calculadora para un anuncio",
+ "88wpps0z": "Escribe el precio, arrastra el anticipo, elige un plazo. Los gastos mensuales se suman a la cuota. Cambia de sistema para ver las cuotas decrecientes del alemán.",
+ "1pwom25y": "Cotización de solo lectura y el cálculo a secas",
+ "31raua8w": "readonly muestra solo los resultados, p. ej., en una oferta preaprobada. amortize() devuelve la tabla completa para tu propia interfaz.",
+ "vprxw25t": "Obligatorio. { price, down, rate, years } (v-model); rate es el % anual",
+ "h9x457xj": "Cuota fija, o capital fijo con cuotas decrecientes",
+ "5w1wc36j": "Plazos que se ofrecen, en años",
+ "o8ot37y2": "Gastos mensuales que se suman a la cuota: impuestos, seguro, expensas",
+ "sekz2hxr": "Código ISO 4217 para dar formato a los importes",
+ "16c1xmrh": "Solo los resultados, sin campos (una cotización de solo lectura)",
+ "uz9osjyr": "Empieza con la tabla anual abierta",
+ "6gpu92qq": "Reemplaza el panel de resultados",
+ "rt4xd37e": "Cambió uno de los datos"
+}

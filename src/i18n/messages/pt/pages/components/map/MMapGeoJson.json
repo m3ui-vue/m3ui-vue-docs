@@ -1,0 +1,14 @@
+{
+ "6f140in8": "GeoJSON em um <0>MMap</0>, a partir de um objeto ou de uma URL. Sem layers próprias, é desenhado na cor primary do tema (preenchimentos, contornos, linhas e pontos) e redesenhado quando a paleta ou o modo escuro muda; é adicionado de novo depois de uma mudança de estilo, e seus elementos podem ser clicados.",
+ "wd2l4r81": "Pontos com o tema",
+ "59i0vlkn": "Uma FeatureCollection de pontos, sem mais nada: as camadas padrão a desenham na cor primary do tema. Mude a paleta ou o modo escuro para vê-la acompanhar.",
+ "2vt1av7u": "Zonas de entrega, com o tema",
+ "xtbempg4": "Três anéis de entrega com layers próprias nas cores primary, secondary e tertiary do tema, sobre um mapa base que acompanha os modos claro e escuro. Clique em uma zona para ver a taxa. Os botões à esquerda são um MMapControl, e a visualização é lembrada entre visitas com persist.",
+ "9cwvjl01": "Um objeto ou URL GeoJSON. Substitua o objeto para atualizá-lo. Obrigatório.",
+ "n2lavm2f": "O id da fonte (e o prefixo de suas camadas: id-fill, id-line, id-circle…). Gerado quando omitido.",
+ "i27lqvee": "Camadas do MapLibre sem source. Por padrão: camadas de preenchimento, contorno, linha e círculo na cor primary do tema, acompanhando a paleta e o modo escuro.",
+ "kjs5bxkv": "Insere suas camadas abaixo desta camada do estilo (por exemplo, a dos rótulos).",
+ "afrusrlp": "Mostra o cursor de mão sobre seus elementos.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "Um clique em um de seus elementos: e.features os contém, e.lngLat diz onde."
+}

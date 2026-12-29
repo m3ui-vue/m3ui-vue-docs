@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "Ein Posteingang: Benachrichtigungen nach Tagen gruppiert und mit relativen Zeitangaben, ungelesene markiert, ein Filter „Alle“ / „Ungelesen“, „Alle als gelesen markieren“ und Verwerfen per Wischen (oder per Button oder Entf). Die Liste ist das v-model. Du platzierst ihn, wo du willst: in einem Menü unter einer Glocke, in einem Side Sheet, auf einer Seite. Für flüchtige Toasts gibt es <0>useNotification()</0>.",
+ "hf43281k": "Unter einer Glocke",
+ "b30w9ngk": "Die Glocke zeigt, wie viele ungelesen sind. Öffne eine, wisch eine zur Seite (oder fahr darüber, um ihre Buttons zu sehen), filtere nach ungelesenen oder simuliere eine neue.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model): Lesen und Verwerfen ändern die Liste.",
+ "yal6zf75": "Der Titel des Headers; standardmäßig „Benachrichtigungen“ aus der Locale, ein leerer Text blendet den Header aus.",
+ "6voo1uxl": "Der Filter „Alle“ / „Ungelesen“.",
+ "2wxy99nn": "Seitliches Wischen, der Verwerfen-Button oder Entf entfernt eine Benachrichtigung.",
+ "twdn156v": "Begrenzt die Höhe der Liste, die dann innen scrollt (die Tagesüberschriften bleiben oben stehen).",
+ "diwzdpge": "Angeklickt (oder Enter): wird dabei auch als gelesen markiert.",
+ "25v4trrv": "Verworfen.",
+ "fhyo93c5": "Die Liste hat sich geändert.",
+ "goj6wztj": "Der Inhalt einer Benachrichtigung.",
+ "maf2npgg": "Was erscheint, wenn die Liste leer ist."
+}

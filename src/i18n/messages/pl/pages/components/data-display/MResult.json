@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "Pełny ekran wyniku na koniec procesu: sukces, błędy, puste stany i strony błędów HTTP. Każdy status ma własną ikonę, kolory, tytuł i opis, a każdy z tych elementów możesz nadpisać. Domyślne teksty pochodzą z aktywnego locale (<0>useLocale</0>), więc są w języku przekazanym do <1>createM3UI({ locale })</1>.",
+ "s1mzq42p": "Statusy",
+ "0rgft3pe": "Siedem statusów z domyślnymi tekstami.",
+ "g5qx3d5m": "Zamówienie potwierdzone",
+ "japm7qz0": "Ekran sukcesu na koniec zakupów, z własnym tytułem i opisem oraz dwoma działaniami.",
+ "k6jyx76j": "Strona „Nie znaleziono”",
+ "62rcva4q": "Trasa 404 z domyślnymi tekstami i drogą powrotną.",
+ "33ea3jpr": "Odmowa dostępu",
+ "b66rcgbv": "Błąd 403 dla strony, której zalogowany użytkownik nie może otworzyć, z możliwością poproszenia o dostęp lub zmiany konta.",
+ "ujj03o01": "Błąd serwera",
+ "b0ux30sf": "Błąd 500 z możliwością ponowienia próby. Slot domyślny dodaje link do strony statusu i numer błędu, który można podać pomocy technicznej.",
+ "snddawxg": "Pusty stan",
+ "tndvqhaa": "Status info sprawdza się jako pusty stan, z własnym tytułem i opisem oraz wezwaniem do działania.",
+ "7vn5fmio": "Płatność nie powiodła się",
+ "33034t9e": "Ekran błędu z działaniem naprawczym i linkiem do pomocy w slocie domyślnym.",
+ "7mqq8equ": "Wymagany. Określa ikonę, jej kolory oraz domyślny tytuł i opis. Trzy statusy HTTP pokazują też kod dużą czcionką nad ikoną",
+ "vhbbqdwo": "Własny tytuł, zastępuje domyślny dla statusu",
+ "wvvsarhg": "Własny opis, zastępuje domyślny dla statusu",
+ "n0i2bcua": "Przyciski działań, w wyśrodkowanym wierszu pod opisem",
+ "r007nkoy": "Dodatkowa treść pod wierszem działań, np. drugi link lub drobny druk"
+}

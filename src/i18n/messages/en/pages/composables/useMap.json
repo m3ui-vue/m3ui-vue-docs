@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "The map of the enclosing MMap, for controls, layers and tools of your own: MapLibre's Map and module, listeners that clean up after themselves, a way to re-add your layers after a style change, and a shared flag for whichever tool owns the map's clicks. The map components are built on it. Available from the <0>/map</0> entry point.",
+ "w1xcd39a": "A tool of your own",
+ "hghn87y0": "A drop-pins tool in the map's controls (it gets the M3 look and tooltips like the built-in ones). While it's on it owns the clicks through activeTool, so the identify of the sample layers waits; turn it off and clicking a district shows its data again.",
+ "vcus7tkx": "Your own layers",
+ "q5bmetl2": "A style change (MMap's mapStyle) drops every source and layer the style didn't bring: add yours in onReady and again when styleVersion changes, as MMapGeoJson does.",
+ "09n9ob67": "Theme colors in your layers",
+ "s3hm3bx2": "Controls, popups and anything in HTML take the theme through CSS. What MapLibre paints on its canvas needs plain color values: read them from the theme's tokens, and again when the theme, the palette or the contrast changes. MMapGeoJson's default layers and MMapMeasure do exactly this.",
+ "b9xagkx9": "Outside an MMap (a side panel), pass it the map: its template ref, or a getter for it (() => props.map). Inside one, call it with nothing",
+ "ytad84vz": "The MMap (its template ref) or its context; until it mounts the result is empty and onReady waits",
+ "r61jyqas": "Inside <MMap>, or given one (it throws otherwise); its listeners go when that component unmounts",
+ "nt6hmynd": "MapLibre's Map, once its style loaded (undefined before, and on the server)",
+ "xida9h7l": "The maplibre-gl module MMap loaded: its classes (Marker, Popup, LngLatBounds…) without importing it yourself",
+ "9nbhnauq": "Runs fn once the map exists (right away if it does), not before the component is mounted, so template refs are there",
+ "q7sn9pp8": "A map event listener (click, moveend, style.load…)",
+ "x9rdj133": "A listener for one layer's features (click, mouseenter, mousemove…; e.features holds them). Keyed by layer id, it survives style changes",
+ "1a4zp6ig": "Bumped on every style load: watch it to add your sources and layers again after the style changes",
+ "wfqxp1uf": "The tool that owns the map's clicks (MMapMeasure sets 'measure'). Set it while yours does, and back to null after: MMapIdentify waits meanwhile"
+}

@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "미리 정해진 모서리/가장자리 위치",
+ "8mtcymgj": "placement를 사용할 때 가장자리와의 거리(두 축에 모두 적용)",
+ "0jwi15vk": "가로 오프셋. X축에서 offset 재정의",
+ "v8f3u6r4": "세로 오프셋. Y축에서 offset 재정의",
+ "mctq5pqu": "오른쪽 오프셋",
+ "xru168f6": "아래쪽 오프셋",
+ "ydcyhucv": "모든 방향을 0으로 설정",
+ "wa41k6h4": "MAbsolute와 API가 같지만 <0>position: fixed</0>를 사용합니다. 위치가 지정된 조상이 아니라 뷰포트를 기준으로 요소를 배치합니다.",
+ "qbtdr56n": "고정 위치 지정",
+ "quglx8jg": "MFixed로 요소를 뷰포트에 고정하세요. MAbsolute와 같은 placement, offset, offsetX, offsetY prop을 지원합니다.",
+ "r2z3b0l7": "위쪽 오프셋(숫자 = px)",
+ "zqechkmx": "왼쪽 오프셋"
+}

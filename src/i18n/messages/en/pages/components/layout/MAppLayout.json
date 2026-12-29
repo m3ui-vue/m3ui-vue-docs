@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "Full app shell — drawer, header, content, footer, and fab slots.",
+ "xvq98qiq": "App Shell",
+ "6g0j122h": "Full app layout with drawer, header, content, footer, and fab slots. Use the height prop to embed inside a container instead of filling the viewport.",
+ "5kvm6yen": "Drawer on the Right",
+ "3zmrx6nf": "Use drawerRight to place the drawer on the right side. Combine with MNavigationDrawer side=\"right\" for the correct border.",
+ "flge978l": "Container height (CSS value). Use \"100%\" to fit inside a parent instead of the viewport.",
+ "n13qj8dv": "Place the drawer slot on the right side of the layout",
+ "nswuemzp": "Side navigation (e.g. MNavigationDrawer). Use drawerRight prop to place it on the right.",
+ "xylsem3q": "Top bar (e.g. MTopAppBar)",
+ "2cvd44gy": "Main scrollable content",
+ "o7vig4up": "Bottom bar or status area",
+ "wgp0oy5h": "Floating elements (e.g. MFab) rendered outside the scroll area"
+}

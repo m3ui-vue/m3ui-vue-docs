@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "xterm.js로 만든 터미널 에뮬레이터입니다. 미리 채운 정적 출력으로도, 키보드로 입력하는 대화형으로도 사용할 수 있습니다.",
+ "qzxd5i30": "MTerminal에는 <0>@xterm/xterm</0>과 <1>@xterm/addon-fit</1>이 피어 의존성으로 필요합니다. 다음 명령으로 설치하세요: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "출력 줄을 미리 채운 터미널 에뮬레이터입니다.",
+ "kcbwcfjl": "대화형 터미널",
+ "cfcckmpo": "실제 키보드 입력을 받는 터미널입니다. 안쪽을 클릭하고 명령을 입력해 보세요. line 이벤트 핸들러에서 템플릿 ref로 아래의 인스턴스 메서드(write/writeln/clear)를 호출합니다.",
+ "h5yf22zg": "variant=\"expressive\": 아이콘 배지가 있는 토널 타일이며, 터미널도 같은 토널 표면에 그려집니다(팔레트와 다크 모드를 따름). variant=\"expressive-contained\"는 터미널을 토널 프레임 안의 표면 타일에 넣습니다. M3 사양의 스타일은 아니며(M3에는 편집기 컴포넌트가 없음), 표와 캘린더가 사용하는 M3 Expressive 표현 요소로 만들었습니다. createM3UI({ expressive: true })를 사용하면 기본값이 됩니다.",
+ "vl0qq7ex": "인스턴스 메서드(템플릿 ref 사용)",
+ "9wqv1soa": "MTerminal은 외부에서 출력을 제어하는 명령형 메서드를 몇 가지 노출합니다. 위의 데모에서는 입력된 명령에 응답하는 데 사용합니다.",
+ "2uixybwb": "처음에 표시할 줄",
+ "c5k5itc7": "입력 비활성화",
+ "2hzc8oot": "제목 표시줄 텍스트",
+ "zy1acfpa": "최소 높이",
+ "3bsh8pyp": "스타일: 'standard'는 윤곽선이 있는 터미널. 'expressive'는 아주 큰 모서리와 아이콘 배지가 있는 토널 타일이며 터미널도 같은 토널 표면에 그립니다. 'expressive-contained'는 토널 프레임 안의 표면 타일에 그립니다. M3 사양의 스타일은 아니며(M3에는 편집기 컴포넌트가 없음), 표와 캘린더가 사용하는 M3 Expressive 표현 요소로 만들었습니다. createM3UI({ expressive: true })를 사용하면 기본값이 됩니다.",
+ "pytriwgd": "xterm이 원시 키 입력이나 데이터 조각을 받을 때마다 발생(readonly가 아닐 때)",
+ "lr709kj8": "사용자가 Enter를 누르면 버퍼에 쌓인 텍스트와 함께 발생. 제출된 명령을 처리할 때 주로 쓰는 이벤트"
+}

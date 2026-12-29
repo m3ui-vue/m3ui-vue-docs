@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "A roulette wheel, European or American, with the pockets in the real order. The wheel turns one way and the ball the other; the ball drops off the track, bounces on the frets, lands in its pocket and rides it while the wheel slows down. <0>spin(number)</0> lands it where you say (from your server for real bets); <1>spin()</1> draws a pocket with <2>crypto.getRandomValues</2>. Pair it with MRouletteTable and <3>settleRoulette()</3>.",
+ "qbqtwejx": "Wheel and History",
+ "6tzspa0n": "Switch variants; the last ten numbers show below.",
+ "ht3a454s": "A Number You Choose, Theme Colors",
+ "0zglxf6t": "spin(17) always lands on 17. Pockets in the palette's error and tertiary.",
+ "gm6hosnm": "Without a number, <0>spin()</0> draws every pocket with the same chance, as a fair wheel does: the house edge comes from the payouts (<1>settleRoulette()</1> pays 35 to 1 on 37 or 38 pockets), not from the wheel.",
+ "tggqt4y5": "<0>#center</0>: content over the wheel's center",
+ "12hpgbq5": "<0>spin(number?)</0>: throws the ball and resolves with the number at rest",
+ "9nd3mmvg": "<0>reset()</0>: ball back on the track, no number marked",
+ "2ay9gru2": "Rules exported for both client and server: <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Single zero (37 pockets) or double zero (38), in the real pocket order",
+ "x46958wc": "Diameter in px; unset, 320px or the width a class gives it",
+ "ux6b2u85": "Milliseconds from the throw until the ball rests",
+ "cck7memu": "Pocket colors; casino red, black and green by default",
+ "ayadkfwr": "Keep the last number outlined on the wheel",
+ "9s4lq1k9": "Accessible name (defaults to the locale's)",
+ "ofgujsp8": "The ball is thrown, with the pocket it will land in",
+ "iz4mqsno": "The ball is at rest"
+}

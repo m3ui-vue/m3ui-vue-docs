@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "An outlined field's floating label sits on the border, with a patch of background behind it that has to match whatever the field is placed on. This finds that background, so the label cuts cleanly through the outline on any surface. The library's outlined fields use it; reach for it when you build a field of your own.",
+ "q5hglm1c": "Built-in fields",
+ "e9aekdgv": "MTextField, MSelect, the pickers and the other outlined fields detect it by themselves. Focus each one: the label's patch matches the card behind it.",
+ "y4oacyr0": "A field of your own",
+ "tdmgabj7": "Give it the field's container; use var(--field-bg) as the label's background.",
+ "bq8zp4i6": "It walks up from the container's parent. A theme utility class (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) is picked up as its CSS variable, so the patch changes color together with the theme",
+ "o01yq7xj": "Any other element with a non-transparent background is used as its computed color; if nothing is found before <0><body></0>, it's <1>var(--color-surface)</1>",
+ "vdq2e941": "It looks again when the <0>class</0> or <1>style</1> of <2><html></2> changes (dark mode, palette); a background that changes further down isn't noticed, so pass the color explicitly in that case",
+ "v34ly7ub": "Finds the background behind containerEl on mount and sets it as --field-bg on that element",
+ "esfmw2ox": "The field's outer element; it receives the --field-bg inline style",
+ "k23xb5qu": "Getter for an explicit color (e.g. your own fieldBg prop); when it returns a value, detection is skipped",
+ "zr6kudp2": "The color in use: the explicit one, else the detected one (var(--color-surface) until mounted)"
+}

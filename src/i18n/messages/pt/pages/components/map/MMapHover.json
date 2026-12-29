@@ -1,0 +1,8 @@
+{
+ "2ff8hhif": "Ligado (v-model).",
+ "me82h4ae": "Um resumo dos elementos sob o cursor (os campos que as convenções do estilo marcam para hover) em um pequeno popup que o segue, com um botão de ligar/desligar entre os controles do mapa. É coisa de mouse: telas sensíveis ao toque não têm hover, então combine-o com o <0>MMapIdentify</0>.",
+ "jmncmgol": "Um resumo sob o cursor",
+ "kqbtino6": "Passe o cursor sobre um bairro, uma ciclovia ou um lugar do estilo de exemplo; o botão dele (no canto superior direito) o desliga.",
+ "qgm7ehd3": "O botão de ligar/desligar entre os controles do mapa, ou false.",
+ "sko01ii9": "Ligado ou desligado pelo botão."
+}

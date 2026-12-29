@@ -20,6 +20,7 @@ function warmCodeMirror() {
 </script>
 
 <script setup lang="ts">
+import { tr } from '@/i18n'
 /**
  * One live demo: title + description, a connected button group to switch Preview / Template / Script, a copy button,
  * and the stage (an inset surface inside a tinted frame). API unchanged: `title`, `description?`, `code`, `script?`,
@@ -120,16 +121,16 @@ const codeIsScript = computed(() => !props.code.trimStart().startsWith('<'))
 const narrow = useNarrow()
 const options = computed<ButtonGroupOption<View>[]>(() => {
   const o: { value: View; label: string; icon: string }[] = [
-    { value: 'preview', label: 'Preview', icon: 'visibility' },
-    { value: 'template', label: codeIsScript.value ? 'Code' : 'Template', icon: 'code' },
+    { value: 'preview', label: tr('Preview'), icon: 'visibility' },
+    { value: 'template', label: codeIsScript.value ? tr('Code') : tr('Template'), icon: 'code' },
   ]
-  if (props.script) o.push({ value: 'script', label: 'Script', icon: 'data_object' })
+  if (props.script) o.push({ value: 'script', label: tr('Script'), icon: 'data_object' })
   return narrow.value ? o.map(({ value, label, icon }) => ({ value, icon, ariaLabel: label })) : o
 })
 
 // Copies what's on screen: the script on the Script view, the template otherwise
 const copyValue = computed(() => (view.value === 'script' && props.script ? props.script : props.code))
-const copyLabel = computed(() => (view.value === 'script' && props.script ? 'Copy script' : codeIsScript.value ? 'Copy code' : 'Copy template'))
+const copyLabel = computed(() => (view.value === 'script' && props.script ? tr('Copy script') : codeIsScript.value ? tr('Copy code') : tr('Copy template')))
 
 // The code views are built the first time they're opened, then kept. Every demo used to create one or two hidden
 // CodeMirror editors up front: on a page with 15+ demos that was ~30 editors (~13 ms each) built in a burst right
@@ -175,7 +176,7 @@ function setView(v: View | null) {
           v-if="view === 'preview' && (overflowing || flush)"
           icon="open_in_full"
           label="Full screen"
-          v-tooltip="'Full screen'"
+          v-tooltip="tr('Full screen')"
           variant="tonal"
           size="sm"
           @click="expanded = true"

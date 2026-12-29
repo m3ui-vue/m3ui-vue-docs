@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "Emitowane, gdy przełącznik zmienia tryb między selektorem a wpisywaniem z klawiatury – obsługuje v-model:display-mode",
+ "l3c7vkge": "Selektor godziny M3 w układzie strony: <0>TimePicker</0> (tarcza zegara), <1>TimeInput</1> (wpisywana godzina i minuta) i <2>TimeScroll</2> (kółka) z Compose bez okna dialogowego, tekstu głównego i OK / Anuluj. Wartość podąża za każdą zmianą. Okno dialogowe to <3>MTimePicker mode=\"modal\"</3>, a pole z rozwijanym panelem to <4>MTimePicker</4>.",
+ "c4l4eey3": "Tarcza zegara",
+ "pqkrbgfv": "Wybierz godzinę, potem minuty; v-model aktualizuje się na bieżąco. Klawiatura: Tab przechodzi do tarczy, strzałki poruszają się po niej, Enter wybiera.",
+ "gyvhqxl6": "Wpisywanie z klawiatury",
+ "eofusd3m": "display-mode=\"input\" to TimeInput z Compose: wpisywana godzina i minuta, każda z etykietą, stosowane, gdy tylko są poprawne.",
+ "bw0f9opm": "Przewijanie bez kontenera, z przełącznikiem",
+ "9bj3h5xi": "UncontainedTimePickerSample z Compose: kółka, a w bocznej kolumnie AM/PM i przełącznik klawiatury, który przechodzi do pól wpisywania i z powrotem.",
+ "no7eudi2": "Żywy, w poziomie",
+ "ju7bla3k": "vibrant nadaje wygląd M3 Expressive; layout=\"horizontal\" umieszcza tarczę obok pól godziny (TimePickerLayoutType.Horizontal z Compose).",
+ "t4unen2j": "Godzina (HH:MM, 24-godzinna; v-model), aktualizowana przy każdej zmianie. Null pokazuje 12:00",
+ "2odkjlzd": "Zegar 24-godzinny (wewnętrzny pierścień 13–23 na tarczy, kółko 00–23) zamiast 1–12 z AM/PM",
+ "kb3eghet": "Krok minut przy przeciąganiu po tarczy, na kółkach i przy wpisywaniu",
+ "hobgwn8b": "Selektor: tarcza zegara (TimePicker z Compose) albo kółka przewijania (TimeScroll)",
+ "d2u5um9k": "Pokazuje selektor albo wpisywanie z klawiatury (TimeInput z Compose); v-model:display-mode",
+ "0fu13uvb": "Układ tarczy (TimePickerLayoutType z Compose): pola nad tarczą, obok niej albo auto, zależnie od orientacji okna przeglądarki",
+ "m59ogxip": "Żywy wygląd M3 Expressive (TimePicker(shapes) / vibrantColors() z Compose)",
+ "ydtn0blc": "Przycisk przełączający między selektorem a wpisywaniem z klawiatury. W trybie scroll to forma bez kontenera z Compose (wyższe pola, boczna kolumna z AM/PM i przełącznikiem); przy tarczy przycisk jest pod nią",
+ "269btl9s": "Godzina (HH:MM, 24-godzinna) przy każdej zmianie – obsługuje v-model"
+}

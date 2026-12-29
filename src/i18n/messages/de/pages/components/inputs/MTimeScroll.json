@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "Schrittweite der Minuten",
+ "mdwegmtt": "Die scrollende Uhrzeitauswahl von Material 3 Expressive: ein Stundenrad und ein Minutenrad nebeneinander, dazu im 12-Stunden-Format ein Umschalter für AM/PM. Ziehen, schnell wischen, Mausrad oder Pfeiltasten: alles geht. Der Wert ändert sich, während sich die Räder drehen; setz sie also in einen Dialog oder ein Formular, wenn du einen Bestätigungsschritt brauchst. Für einen fertigen Dialog mit OK/Abbrechen und Tastatureingabe verwende <0>MTimePicker</0> mit <1>mode=\"modal\" picker=\"scroll\"</1>.",
+ "wxne7j0o": "Der Wert ist immer HH:MM im 24-Stunden-Format, egal was die Räder zeigen. AM und PM erscheinen in der Sprache der App.",
+ "k1l06dau": "use24h zeigt 00–23 und lässt den Umschalter für AM/PM weg.",
+ "6kb2gyko": "minuteStep beschränkt das Minutenrad auf Vielfache davon, z. B. Viertelstunden für eine Buchung.",
+ "mzqlfuff": "Ohne Container, mit Umschalter",
+ "3apl64hz": "Füllst du den Slot toggle, bekommst du das containerlose TimeScroll aus Compose: höhere Räder und eine Seitenspalte mit den AM/PM-Pillen und darunter dem Bedienelement des Slots. MTimePickerInline mit mode=\"scroll\" und toggle verbindet es mit der Tastatureingabe.",
+ "qm7fxf5j": "vibrant verwendet die Formen von M3 Expressive: ein schmaleres Trennzeichen und einen AM/PM-Stapel, der so hoch ist wie die Räder.",
+ "fdjdeam2": "Ausgewählte Uhrzeit als HH:MM im 24-Stunden-Format (v-model); null zeigt 12:00 AM (00:00 im 24-Stunden-Modus)",
+ "m7l5q3fb": "24-Stunden-Rad (00–23) statt 1–12 mit AM/PM",
+ "fsoxup61": "Schrittweite der Minuten; das Minutenrad zeigt nur Vielfache davon",
+ "s3j5f628": "Deaktiviert die Räder und den Umschalter für AM/PM",
+ "lzan685t": "Die lebhaften Formen von M3 Expressive (TimeScroll(shapes = …) in Compose): ein 16dp breites Trennzeichen und ein AM/PM-Stapel von 56 × 120dp in 8dp Abstand (Standard: 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "Das containerlose TimeScroll(toggle = …) aus Compose: ein Bedienelement unter AM/PM in einer Seitenspalte neben höheren Rädern (136dp, Elemente im Abstand von 60dp), z. B. ein Icon-Button, der zur Tastatureingabe wechselt. Die toggle-Prop von MTimePickerInline verwendet ihn",
+ "y6hy3okt": "Die Uhrzeit als HH:MM (24-Stunden-Format), sobald sich ein Rad oder AM/PM ändert"
+}

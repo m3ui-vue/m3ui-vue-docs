@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "La légende des statuts d’un MFloorPlan : la couleur, l’icône et le nom de chacun, le nombre de tables concernées et les places occupées. Interactive, elle filtre le plan : choisir un statut met ses tables en évidence et estompe les autres. Elle lit les statistiques du plan, que vous pouvez aussi utiliser pour votre propre résumé (<0>plan.stats</0> ou <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Statuts, nombres et places",
+ "rt8ikizr": "Choisissez un statut : ses tables restent, les autres s’estompent. Choisissez-le à nouveau pour toutes les revoir.",
+ "u5o5n8es": "Une colonne à côté du plan",
+ "7y5dyktl": "orientation=\"vertical\", seulement les statuts voulus, sans les nombres, en lisant le plan ci-dessus par sa ref : une légende peut se placer n’importe où.",
+ "ndi2evih": "Le plan, quand la légende n’est pas dans son slot #overlay",
+ "co49blty": "Nombre de tables ayant chaque statut",
+ "pt2f130x": "Les places occupées sur le total (d’après activeSeats des tables)",
+ "5ad7cmu9": "Choisir un statut met ses tables en évidence sur le plan (v-model:highlight du plan ; les autres s’estompent) ; le choisir à nouveau annule la mise en évidence",
+ "0xxrfnrf": "Seulement ces clés de statut, dans cet ordre",
+ "6jkuop9r": "Une rangée qui passe à la ligne, ou une colonne",
+ "hsv9n80d": "Un statut a été choisi (interactive), ou null s’il est choisi à nouveau pour annuler la mise en évidence",
+ "ciuhtdah": "Un statut : { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "Après les statuts et le résumé des places"
+}

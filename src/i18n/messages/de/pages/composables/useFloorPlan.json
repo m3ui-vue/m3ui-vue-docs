@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "Zustand und Aktionen des umgebenden MFloorPlan, aus einer Komponente in seinem Slot <0>#overlay</0>. Außerhalb davon bietet die Template-Ref des Plans dasselbe als <1>plan.context</1> (so funktionieren MFloorPlanToolbar und MFloorPlanInspector überall). Jede Änderung darüber ist ein Schritt im Rückgängig-Verlauf des Plans.",
+ "iu5zo8i7": "Für ein Steuerelement, das im Plan oder irgendwo sonst sitzen kann, nimmt <0>useFloorPlanContext(plan?)</0> die Template-Ref des Plans entgegen (oder seinen Kontext, einen Getter oder nichts) und liefert einen berechneten Kontext: den des übergebenen Plans, sonst den umgebenden, sonst <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector und MFloorPlanLegend verwenden es für ihre Prop <2>plan</2>.",
+ "5kdzvc49": "Eine eigene Leiste",
+ "fp6su6iz": "Zählt Tische und Plätze und fügt über den Plan einen Zweiertisch hinzu (Rückgängig nimmt ihn dann wieder weg).",
+ "rabnqdgg": "Die v-models des Plans (sie zu beschreiben ist kein Rückgängig-Schritt; verwende dafür update)",
+ "wvjasy62": "Ausgewählte Tische, die gewählte Zone / Wand / Dekoration, das Bearbeitungswerkzeug",
+ "pghocs4x": "Ob bearbeitet wird, die Dekorationsarten (integrierte + deine), die Status, die Größe in Planeinheiten",
+ "tq2rt0j0": "Fügt eins hinzu (in der Mitte des Plans, wenn keine Position angegeben ist), gleich ausgewählt",
+ "lrzgtqpk": "Ändert einen Tisch, einen Bereich, eine Wand oder eine Dekoration: ein Rückgängig-Schritt (schnell aufeinanderfolgende Änderungen am selben Objekt zählen als einer)",
+ "mjxrubu6": "Entf und Strg+D",
+ "qztbi9qj": "Tische zusammenstellen (canMerge kann ablehnen) und wieder trennen",
+ "i4adg3sl": "Verlauf",
+ "qr5zuwg9": "Richtet Tische aus und verteilt drei oder mehr gleichmäßig",
+ "6d4ckq36": "Die Zoomstufe (1: der ganze Plan) und was die Zoom-Buttons gerade tun können",
+ "vmlgb3z5": "Was die Zoom-Buttons tun, mit Feder: für eigene Zoom-Steuerelemente"
+}

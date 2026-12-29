@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "前置的 Material Symbol 图标",
+ "l0ce555x": "用于筛选、输入或操作的紧凑元素：可使用具名的语义色调或任意 CSS 颜色，支持图标、点击、选择和移除。设置 <0>type</0> 后，它就是 Material 3 四种 chip 之一：assist、filter、input 或 suggestion。",
+ "ib7ahg52": "Material 3 Chip",
+ "bgey6t7s": "设置 type 后，MChip 就是 Material 3 的四种 chip 之一。辅助 chip（assist）启动一个操作；建议 chip（suggestion）提供一个操作；筛选 chip（filter）可切换（v-model:selected），对勾会滑入；输入 chip（input）保存用户输入的内容，带头像和移除按钮。辅助、筛选和建议 chip 还有凸起样式。",
+ "0u8o6wxi": "色调",
+ "ur0t7j90": "具名的语义色调和自定义 CSS 颜色。",
+ "oqo4ip37": "图标与交互",
+ "wsza0eap": "可点击、可选择和禁用的 chip。选中的 chip 会变形为完整的胶囊形。",
+ "wjvr8076": "可移除的 chip",
+ "65uajpw8": "可通过 remove 事件移除的 chip。",
+ "1i1h8qsp": "色调或任意 CSS 颜色字符串",
+ "ac8t0ja4": "选中/激活状态，选中时 chip 的形状从圆角矩形变形为完整的胶囊形",
+ "bvi2fe8e": "显示移除（X）按钮",
+ "qprx6ioa": "使 chip 成为可交互的 <button>，带悬停/按下/聚焦反馈（否则渲染为普通的 <span>）",
+ "ri1q926u": "Material 3 的四种 chip 之一，样式遵循规范且始终可交互（tone 不适用）：assist（操作）、filter（通过 v-model:selected 开关；选中时对勾滑入）、input（用户输入的一段内容，带 #avatar slot，可设置 removable）、suggestion。不设置则为按色调着色的通用 chip",
+ "pexqrnuy": "设置了 type 的 assist、filter 和 suggestion chip：使用 surface-container-low 和 1 级高度，而不是轮廓",
+ "40fghv50": "设置了 type 的 chip：后置的 Material Symbol 图标（例如在用于打开菜单的筛选 chip 上使用 arrow_drop_down）",
+ "mfsnzir5": "点击可点击且未禁用的 chip 时触发",
+ "rmmur78v": "点击移除（X）按钮时触发（仅限 removable）",
+ "1y4e9ord": "筛选和输入 chip：点击时触发，附带新的选中状态，用于支持 v-model:selected"
+}

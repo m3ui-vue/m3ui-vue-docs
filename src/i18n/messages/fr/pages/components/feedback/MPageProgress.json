@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "Hauteur des barres en px",
+ "fvwhcgob": "Couleur des barres",
+ "4jtzx3mh": "Une fine barre fixée au bord supérieur ou inférieur de la fenêtre d’affichage, pour l’état de chargement d’une page ou d’une route : reliée automatiquement à vue-router par défaut, ou pilotée entièrement à la main avec usePageProgress().",
+ "ga8vz55q": "Reliée automatiquement au routeur de ce site",
+ "w537ab99": "Montée une seule fois dans App.vue avec la prop auto par défaut. Naviguez n’importe où dans cette documentation, y compris avec le bouton ci-dessous, et la barre s’anime toute seule grâce aux hooks beforeEach/afterEach de vue-router. Il suffit de placer le composant dans votre layout racine. Changez position ci-dessous pour déplacer la vraie barre entre le haut et le bas de la page.",
+ "46jtmtk0": "Contrôle manuel avec usePageProgress()",
+ "aii7nkgt": "Le même état partagé que MPageProgress lit en interne : appelez start() quand le travail commence, done() quand il se termine, ou set(pct) si vous connaissez la progression réelle (un envoi de fichier, par exemple). Utile sans vue-router, ou en complément pour les chargements hors navigation (un fetch, une tâche en arrière-plan).",
+ "1i77jddu": "Bord de la fenêtre d’affichage auquel la barre est fixée",
+ "kd4k9g95": "Se relie automatiquement à beforeEach/afterEach/onError de vue-router lorsqu’un routeur est détecté sur l’instance de l’application. Mettez false pour tout piloter avec usePageProgress().",
+ "swyqzop1": "Objet renvoyé — état partagé au niveau du module, pour que MPageProgress et tous les appelants restent synchronisés",
+ "812wwl3n": "Pourcentage actuel (0–100), en lecture seule dans la pratique",
+ "rh3ltlur": "Indique si la barre est actuellement visible ou animée",
+ "3fwz7nzg": "Démarre (ou redémarre) la barre à 5 % et la fait avancer doucement vers 90 % pendant que le vrai travail se termine",
+ "us7ni2ix": "Définit un pourcentage explicite, pour les appelants qui connaissent la progression réelle (un envoi de fichier, par exemple)",
+ "drugs9qj": "Amène la barre à 100 % et la fait disparaître en fondu"
+}

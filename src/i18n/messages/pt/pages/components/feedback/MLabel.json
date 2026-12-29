@@ -1,0 +1,16 @@
+{
+ "um29n58l": "Acrescenta um rótulo ao conteúdo, como o <0>Label</0> experimental do Compose. O rótulo é posicionado como um tooltip simples (acima, ou abaixo quando não há espaço) e aparece enquanto o conteúdo está sendo pressionado, arrastado ou sob o cursor, ou sempre, com <1>persistent</1>.",
+ "rqojdcog": "Ao contrário do MTooltip, ele não tem atraso, não aparece com o foco do teclado, não é interativo (os cliques passam por ele) e não é animado. Os exemplos do Compose o usam na alça de um controle deslizante, para mostrar o valor enquanto ela é arrastada.",
+ "4ouvqb9q": "Ao pressionar, arrastar ou passar o cursor",
+ "0lpflwra": "Mantenha o botão pressionado (ou passe o cursor sobre ele): o rótulo aparece na hora e fica até você soltar.",
+ "d2g6581x": "Acompanhando uma alça arrastada",
+ "xhclivdm": "Um arraste que começa no conteúdo mantém o rótulo visível mesmo quando o ponteiro sai dele; o rótulo acompanha o conteúdo enquanto ele está pressionado.",
+ "d8h324mk": "Persistente, com conteúdo personalizado",
+ "mwja8thw": "persistent mantém o rótulo visível; #label desenha qualquer coisa no lugar dele.",
+ "k7wiwrpw": "O texto do rótulo, em um tooltip simples (superfície inversa, bodySmall), como nos exemplos do Compose",
+ "z2jgza4q": "O isPersistent do Compose: o rótulo aparece sempre, ancorado ao conteúdo. Sem ela, só aparece enquanto o conteúdo está pressionado (ou é arrastado depois de pressionado) ou com o cursor do mouse sobre ele",
+ "u3x30y6n": "Reposiciona o rótulo junto ao conteúdo, para conteúdo que se moveu sem rolagem nem redimensionamento (enquanto está pressionado, o rótulo já o acompanha a cada quadro)",
+ "mlelhn5h": "Se o rótulo está visível",
+ "m6m16rdq": "O conteúdo ao qual o rótulo está ancorado",
+ "dfk4p11x": "O próprio rótulo, desenhado como está (o label do Compose); sem ele, o texto em um tooltip simples"
+}

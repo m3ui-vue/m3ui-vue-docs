@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "O rótulo flutuante de um campo com contorno fica sobre a borda, com um pedaço de fundo atrás que precisa combinar com a superfície em que o campo está. Este composable encontra esse fundo, para que o rótulo recorte o contorno de forma limpa em qualquer superfície. Os campos com contorno da biblioteca o usam; recorra a ele ao construir seu próprio campo.",
+ "q5hglm1c": "Campos incluídos",
+ "e9aekdgv": "MTextField, MSelect, os seletores e os outros campos com contorno detectam o fundo por conta própria. Coloque o foco em cada um: o recorte do rótulo combina com o card atrás dele.",
+ "y4oacyr0": "Seu próprio campo",
+ "tdmgabj7": "Passe o contêiner do campo; use var(--field-bg) como fundo do rótulo.",
+ "bq8zp4i6": "A busca sobe a partir do pai do contêiner. Uma classe utilitária do tema (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) é usada como sua variável CSS, então o recorte muda de cor junto com o tema",
+ "o01yq7xj": "De qualquer outro elemento com fundo não transparente, usa a cor computada; se nada for encontrado antes de <0><body></0>, usa <1>var(--color-surface)</1>",
+ "vdq2e941": "A busca se repete quando <0>class</0> ou <1>style</1> de <2><html></2> muda (modo escuro, paleta); um fundo que muda mais abaixo na árvore não é percebido, então, nesse caso, passe a cor explicitamente",
+ "v34ly7ub": "Encontra o fundo atrás de containerEl na montagem e o define como --field-bg nesse elemento",
+ "esfmw2ox": "O elemento externo do campo; recebe o estilo inline --field-bg",
+ "k23xb5qu": "Getter de uma cor explícita (p. ex., sua própria prop fieldBg); quando retorna um valor, a detecção é ignorada",
+ "zr6kudp2": "A cor em uso: a explícita ou, na falta dela, a detectada (var(--color-surface) até a montagem)"
+}

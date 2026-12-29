@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "Gotowe okno potwierdzenia na bazie MDialog – tytuł, komunikat, przyciski anulowania i potwierdzenia, kolor ostrzegający przed ryzykownym działaniem i stan ładowania, więc nie musisz tworzyć własnego do każdego pytania „czy na pewno?”. Aby zapytać z kodu bez umieszczania okna w szablonie, użyj <0>useConfirm()</0>, które otwiera je za ciebie i zwraca promise.",
+ "u9vc4yen": "Okno potwierdzenia",
+ "jlq9xups": "Gotowe okno potwierdzenia ze stanem ładowania i trybem danger.",
+ "xhergexa": "Z ikoną",
+ "9frcwcjb": "icon umieszcza główną ikonę M3 nad tytułem, który jest wtedy wyśrodkowany, jak w AlertDialog z ikoną. iconContentColor zmienia jej kolor (domyślnie secondary).",
+ "8ujx4fso": "Bez przycisku zamykania",
+ "fgakuzdh": "Ustaw closable na false, aby ukryć X w nagłówku i wymagać od użytkownika wyboru między anulowaniem a potwierdzeniem.",
+ "lwg32fse": "Treść komunikatu potwierdzenia",
+ "lhplmwoq": "Etykieta przycisku potwierdzenia – w razie braku używany jest tekst z locale",
+ "lunpg77x": "Etykieta przycisku anulowania – w razie braku używany jest tekst z locale",
+ "3h2vs7ty": "Kolor błędu na przycisku potwierdzenia, dla działań destrukcyjnych",
+ "qwaawple": "Pokazuje spinner na przycisku potwierdzenia i wyłącza anulowanie",
+ "lt4ktstf": "Przekazywany bezpośrednio do closable w MDialog – pokazuje lub ukrywa przycisk zamykania (X) w nagłówku",
+ "ungz7yh2": "Material Symbol nad tytułem, jak ikona AlertDialog w M3 (24dp, kolor secondary); wyśrodkowuje tytuł. Slot #icon przyjmuje zamiast tego własną treść",
+ "dt3jhpxo": "Kolor ikony, jak iconContentColor w AlertDialog (domyślnie secondary): rola M3 lub dowolny kolor CSS",
+ "myz3z8ou": "Główna ikona zamiast propa icon (slot #icon z MDialog): wyśrodkowuje tytuł",
+ "pvba9rpu": "Emitowane, gdy okno dialogowe ma się otworzyć lub zamknąć – obsługuje v-model",
+ "4jojutsh": "Emitowane po kliknięciu przycisku potwierdzenia – okno pozostaje otwarte, dopóki kod wywołujący nie ustawi modelValue na false (lub nie wyłączy loading)"
+}

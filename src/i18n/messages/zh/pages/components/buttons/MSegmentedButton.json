@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "多选",
+ "stft8ac4": "允许多选",
+ "lmgrnerv": "选择变化时触发，用于支持 v-model",
+ "oh57uwff": "一行相连的分段，用于在少量相关选项中选择，可单选或多选。",
+ "ul5as39v": "单选",
+ "2dymoabz": "同一时间只能激活一个分段。各分段平分宽度；选中的分段会以弹簧动画显示对勾，标签随之侧移以保持居中。",
+ "z0q61pr5": "可以同时激活多个分段。有图标时，图标与对勾交叉淡变。",
+ "guh5bos1": "选中的值，启用 multiSelect 时为多个值（v-model）；类型由选项的值推导（MSegmentedButton 是 V extends string | number 上的泛型组件）",
+ "bz9325ii": "按钮密度",
+ "ncnhhmrb": "选中分段的颜色",
+ "0prhyxf4": "在 MForm 内或设置了 rules 时，必须选中一个分段",
+ "if71uj9z": "选项的值。为选项标注类型（SegmentedOption<'a' | 'b'>[]，或 as const）后，v-model 会得到同样的类型",
+ "o44pqbhl": "分段文字",
+ "iozs62l6": "Material Symbol 图标名称。未选中时显示；选中时与对勾交叉淡变",
+ "8f9gly2z": "禁用该分段"
+}

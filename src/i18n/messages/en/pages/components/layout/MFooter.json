@@ -1,0 +1,15 @@
+{
+ "gf8dlwqo": "Page footer with slots for brand, content, social links, and a bottom bar. Responsive padding adapts to screen size.",
+ "xx1iz8km": "Simple Footer",
+ "ovf0nl3h": "Minimal footer with just a bottom bar for copyright.",
+ "4s8qxht9": "Full Footer",
+ "qsqbymae": "Complete footer with brand, navigation columns, social links, and a bottom bar.",
+ "0sfij2td": "Inverse Surface",
+ "4ff6jtjr": "Dark footer using the inverse surface for contrast against light pages.",
+ "pcy85s96": "Add a top border (border-outline-variant)",
+ "k2k00m6d": "Background surface color",
+ "pu146hn9": "Logo and tagline area (top)",
+ "bc2oysku": "Main content area (navigation columns, etc.)",
+ "s5vsh4d3": "Social media icon buttons (flex row with gap)",
+ "cd2h5n62": "Bottom bar with copyright / legal links (separated by a top border)"
+}

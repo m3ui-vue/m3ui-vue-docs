@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "无需 Tailwind 类的声明式绝对定位。支持手动偏移、快捷位置和按轴控制。请与作为定位父元素的 <0>MRelative</0> 搭配使用。",
+ "57cp7sf0": "手动偏移",
+ "bcjg9j4p": "使用 top、right、bottom、left 这几个 prop 精确定位。",
+ "3hy17z7w": "铺满父元素的浮层",
+ "5zodrsar": "使用 inset 填满整个父元素。",
+ "xpmxeqql": "快捷位置",
+ "asyrfqfg": "使用 placement 定位到角落、边缘或中心，无需手动设置偏移。",
+ "ryb9xxcq": "分别设置 X / Y 偏移",
+ "uzgbo4tm": "使用 offsetX 和 offsetY 为两个轴设置不同的距离。它们会覆盖通用的 offset prop。",
+ "bt2xnmw2": "预设的角落/边缘位置",
+ "8mtcymgj": "使用 placement 时与边缘的距离（两个轴都适用）",
+ "0jwi15vk": "水平偏移，在 X 轴上覆盖 offset",
+ "v8f3u6r4": "垂直偏移，在 Y 轴上覆盖 offset",
+ "drr2pv8l": "顶部偏移（数字 = px）。placement 和 top/right/bottom/left 均未设置时，默认为 8px",
+ "mctq5pqu": "右侧偏移",
+ "xru168f6": "底部偏移",
+ "nensv0s6": "左侧偏移。placement 和 top/right/bottom/left 均未设置时，默认为 8px",
+ "ydcyhucv": "将四边都设为 0"
+}

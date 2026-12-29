@@ -1,0 +1,8 @@
+{
+ "okquhfmn": "Les éléments d’une boutique : prix, cartes produit, panier et totaux, à associer à MProductConfigurator (les options d’un produit), MCreditCardInput, MTrackingTimeline et MReceipt. Tous les prix sont dessinés par MPrice : une seule valeur par défaut pour l’application, <0>createM3UI({ defaults: { MPrice: { currency: 'EUR' } } })</0>, définit la devise de toute la boutique. Depuis le point d’entrée principal, sans dépendances ; l’état du panier reste entre vos mains.",
+ "ix7rfzvc": "Un prix dans la langue et la devise de l’application, avec l’ancien prix barré, la remise, une unité, les centimes en exposant, Gratuit et un total qui défile.",
+ "xc2gbq1b": "Une pilule − 2 + compacte, où l’on peut aussi saisir la valeur, et dont le − devient une suppression au minimum.",
+ "olt6f1iq": "Un produit avec ses photos, ses badges, sa note et son prix, un bouton favori et un bouton d’ajout qui devient un sélecteur de quantité.",
+ "b7u5s4ws": "Une ligne de panier : miniature, options, sélecteur de quantité et total qui défile ; en lecture seule pour le récapitulatif d’une commande.",
+ "a7leeosy": "Sous-total, remise, livraison, taxes et total, un champ pour le code promo et le bouton de paiement."
+}

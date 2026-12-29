@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "타입 스케일",
+ "bkaj81pk": "강조",
+ "20xtc8dz": "텍스트 색상",
+ "e8eqdl11": "텍스트 정렬",
+ "rjdhqidj": "넘치는 텍스트를 말줄임표로 자르기",
+ "q1awq1m6": "Material 3 타이포그래피 변형 15가지를 모두 렌더링하며, 시맨틱 HTML 태그를 자동으로 선택합니다.",
+ "aiha4eoc": "Material 3 타이포그래피 변형 15가지 전체.",
+ "7gpeimhn": "M3 Expressive에는 모든 스타일마다 강조 버전이 짝으로 있습니다. 크기, 줄 높이, 자간은 같고 굵기만 더 굵습니다. 선택된 항목, 핵심 수치, 히어로 제목 등에 쓰려면 어떤 변형에든 -emphasized를 붙이세요.",
+ "8ed49ks2": "색상 및 굵기",
+ "xo11xe4o": "다양한 색상과 굵기의 조합.",
+ "6p7tukad": "텍스트 자르기",
+ "xrbhylpw": "한 줄 자르기와 여러 줄 제한.",
+ "7dic27c6": "Material 3 타입 스케일의 타이포그래피 변형. M3 Expressive의 더 굵은 버전은 -emphasized를 붙여 사용(headline-large-emphasized 등)",
+ "073pkw0n": "렌더링할 HTML 태그(변형에 따라 자동 선택: display/headline은 h1/h2/h3, title/body는 p, label은 span)",
+ "27wal95f": "텍스트를 지정한 줄 수로 제한",
+ "gd4lui7c": "글꼴 굵기 재정의"
+}

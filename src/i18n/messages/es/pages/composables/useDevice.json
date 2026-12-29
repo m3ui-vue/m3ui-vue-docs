@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "Un composable que indica de forma reactiva si el viewport tiene tamaño de móvil, con un único listener de resize compartido, sin importar cuántos componentes lo llamen. Con renderizado en el servidor parte del viewport que recibió <0>createM3UI({ initialState: { viewport } })</0> (el módulo de Nuxt lo guarda en una cookie), así un teléfono recibe su versión móvil desde el servidor en lugar de cambiar después de cargar.",
+ "yryfrgiz": "Detección de móvil",
+ "0ol7ba2p": "Composable reactivo que indica si el viewport tiene tamaño de móvil (< 768px).",
+ "q60061u7": "El punto de quiebre es fijo, <0>768px</0>; por ahora no se puede configurar",
+ "h7nwp8cs": "El listener de resize es compartido — solo se agrega uno a <0>window</0>, sin importar cuántos componentes llamen a <1>useDevice()</1>, con un conteo interno de referencias",
+ "uy43nq7d": "El listener se quita solo cuando se desmonta el último consumidor, y se vuelve a agregar (con una lectura nueva) si después se monta otro",
+ "206vkcer": "El objeto que devuelve useDevice().",
+ "pl6u9ipt": "true cuando window.innerWidth está por debajo del punto de quiebre de 768px. Correcto desde el primer renderizado en el navegador; con renderizado en el servidor, según el viewport que recibió createM3UI (la cookie de viewport del módulo de Nuxt), y si no, false"
+}

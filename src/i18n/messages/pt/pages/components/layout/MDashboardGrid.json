@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "Um dashboard que as pessoas reorganizam: arraste um widget para movê-lo (os demais abrem espaço e sobem), arraste seu canto para redimensioná-lo, tudo com molas. O dedo pega um widget com um toque longo, então a página continua rolando; o teclado também faz tudo (Espaço, setas, Shift e setas, Escape). O layout é o v-model, em células da grade, pronto para salvar; o conteúdo é seu. Quando estreito, ele se empilha em uma coluna. As funções de layout (moveItem, compactLayout, normalizeLayout) também são exportadas.",
+ "fk8irvrh": "Um dashboard de análise",
+ "h2whgubb": "Mova um card pela barra de título (handle), redimensione-o pelo canto, ou vá até um com Tab e pressione Espaço. O aviso fixado é static: os outros fluem ao redor dele. Desative a edição para bloqueá-lo.",
+ "oysh6zsr": "Uma tela inicial só sua",
+ "boo8ttw1": "Widgets de tipos diferentes que se adaptam ao próprio tamanho: alargue o do tempo para ver a previsão, o relógio para ver os segundos, a equipe para ver os nomes (container queries). As caixas de seleção e a nota funcionam sem iniciar um arraste. Adicione widgets do catálogo, remova-os com o ✕ (data-dashboard-action), e o layout fica salvo neste navegador.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } em células (v-model); outros campos seus vão junto. Entradas sobrepostas ou fora dos limites são corrigidas.",
+ "71dohmmv": "Colunas.",
+ "i2nvi53d": "A altura de uma linha e o espaço entre células, em px.",
+ "uzyj6i94": "Permite que as pessoas movam e redimensionem os widgets (mouse, toque longo com o dedo ou teclado).",
+ "neq8mw7g": "Uma alça de redimensionamento no canto de cada widget.",
+ "0nf3ga7z": "Só inicia um arraste a partir de um elemento que corresponda a este seletor (uma barra de título), em vez de qualquer lugar do widget.",
+ "uq6dqo89": "Abaixo desta largura (a da própria grade), os widgets se empilham em uma coluna, na ordem de leitura.",
+ "jxetseu4": "O layout mudou: salve-o.",
+ "pfgh8ewi": "O conteúdo de um widget. Os controles dentro dele (botões, links, inputs, [data-dashboard-action]) não iniciam um arraste."
+}

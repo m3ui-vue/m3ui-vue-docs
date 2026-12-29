@@ -1,0 +1,23 @@
+{
+ "7z8mzflr": "Des champs de paiement par carte : numéro, expiration, code de sécurité et, en option, le nom du titulaire, avec un aperçu en direct de la carte, qui se retourne pendant la saisie du code de sécurité. Le numéro est groupé comme l’imprime son réseau (4-6-5 pour American Express), le réseau est détecté dès les premiers chiffres, et chaque champ est vérifié : longueur, somme de contrôle de Luhn, expiration future et longueur du code pour ce réseau.",
+ "5bpzfxxg": "Il ne fait que recueillir et vérifier la saisie : il ne tokenise rien et n’envoie rien. Transmettez la valeur au SDK de votre prestataire de paiement. Les vérifications sont aussi exportées séparément : <0>detectCardBrand</0>, <1>luhnCheck</1>, <2>formatCardNumber</2>, <3>isValidCardNumber</3>, <4>isValidExpiry</4>.",
+ "mevfm4fy": "Carte avec aperçu",
+ "zoyge7du": "Essayez 4242 4242 4242 4242 (Visa), 3782 822463 10005 (American Express, code à 4 chiffres) ou 5555 5555 5555 4444 (Mastercard). Le focus avance tout seul ; la carte se retourne au code de sécurité.",
+ "df0my1gg": "Formulaire de paiement",
+ "3gx127kp": "validate() (par une ref de template) affiche l’erreur de chaque champ et indique si tous sont valides. errors affiche les messages de votre serveur ; ici, un numéro qui se termine par 0002 est « refusé ».",
+ "6xtnk59c": "Votre propre logo de marque",
+ "5584ejal": "Le slot brand remplace le nom du réseau sur l’aperçu, p. ex. par vos propres logos.",
+ "5cqhj7pe": "Par une ref de template : <0>validate()</0> (affiche toutes les erreurs, renvoie un booléen), <1>valid</1>, <2>brand</2> et <3>focus(field?)</3>.",
+ "d84yzedn": "Valeur de la carte (v-model) : { number (chiffres uniquement), expiry (MM/YY), cvc, name? }",
+ "ffpwu64j": "Affiche l’aperçu de la carte au-dessus des champs",
+ "cleyei7x": "Ajoute le champ « Nom sur la carte »",
+ "1p9wrm9w": "Style visuel des champs",
+ "8p7o4q50": "Passe le focus au champ suivant une fois qu’un champ est complet et valide",
+ "izqjk5ou": "Messages d’erreur affichés quelles que soient les vérifications intégrées, p. ex. un refus du serveur",
+ "2ury6bk3": "Désactive tous les champs",
+ "x5gvgdwo": "Dans un MForm ou avec rules, une carte vide est refusée (une carte facultative vide est acceptée ; une carte saisie à moitié ne l’est jamais)",
+ "p5qxtc3w": "Remplace le nom du réseau sur l’aperçu (p. ex. par votre propre logo)",
+ "yuguzh39": "Émis à chaque changement",
+ "zs0xrxk4": "Émis lorsque tous les champs deviennent valides",
+ "7mxyifhj": "Émis lorsque le réseau détecté change"
+}

@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Funções auxiliares",
+ "55ps4bix": "Um filtro visual: condições de campo · operador · valor, combinadas para que todas ou alguma delas correspondam, com grupos para misturas como “não concluída E (Ana OU mais de 5 pontos)”. O tipo de cada campo define seus operadores e sua entrada (um campo de texto, um número, um seletor de data, uma seleção múltipla). O filtro é JSON simples em um v-model; <0>filterRows()</0> o aplica às linhas de qualquer tabela, ou envie-o ao seu servidor. Ele se organiza pela própria largura: quando é estreito, as condições passam para a linha de baixo.",
+ "a0s83zgq": "Sobre uma tabela",
+ "e11xfhpv": "40 tarefas inventadas em um MDataTable, filtradas enquanto você monta. Começa com não concluída E (atribuída a Ana OU mais de 5 pontos): mude uma condição, adicione uma, ou um grupo.",
+ "299ehg4g": "Em uma caixa de diálogo, com contagem",
+ "cpbmh4wa": "Um botão Filters que diz quantas condições estão ativas e abre o construtor em um MDialog. As edições vão para uma cópia, aplicada com Apply, então cancelar não mexe na tabela.",
+ "fh0xttlq": "O filtro (v-model): { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, JSON simples que você pode salvar ou enviar a um servidor.",
+ "etr5h6vi": "O que pode ser filtrado: { key (um caminho com pontos funciona), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Obrigatório.",
+ "xsho4z80": "Até que profundidade os grupos podem ser aninhados. 0: só condições, sem grupos.",
+ "174utwut": "O filtro mudou.",
+ "51drcaw3": "As linhas que passam. As regras ainda incompletas correspondem a tudo, então um filtro pela metade nunca esvazia a tabela.",
+ "zpj9zcxp": "Se uma linha passa.",
+ "t30op24e": "Quantas condições completas ele tem, para um botão \"Filters (3)\".",
+ "uy9idqrc": "Um filtro para começar: createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "Os operadores que um campo oferece: texto (contém, é, começa com…), número (=, >, entre…), data (é, é depois de, é antes de, entre), seleção (é algum de, não é nenhum de), booleano (é sim / não), além de está vazio / não está vazio."
+}

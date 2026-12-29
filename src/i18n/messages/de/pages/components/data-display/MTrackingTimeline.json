@@ -1,0 +1,23 @@
+{
+ "bnpd7b2t": "Name des Knotens",
+ "imbqazrl": "Eine Zeile unter dem Titel",
+ "wbetgmrn": "Der Fortschritt einer Bestellung für Lieferungen, Fahrten und Sendungen: oben die Etappe und die Ankunftszeit, ein Balken aus Etappen-Icons, dessen aktueller Abschnitt sich unterwegs füllt, Zustände für verspätet und storniert, darunter die Etappen mit ihren Zeiten. Keine Komponente aus der M3-Spezifikation, sondern aus <0>MTimeline</0>, MCollapse und den Farbrollen von M3 gebaut.",
+ "p27xylye": "Ein Paket",
+ "0mybo26p": "Verschieb die Etappe und den aktuellen Abschnitt; öffne die Details, um die Zeiten zu sehen.",
+ "eosgrgtn": "Mit einer Karte",
+ "3ip2u17e": "progress von MMapRoute treibt den aktuellen Abschnitt an; der Kurier kommt in #extra.",
+ "ajrii5au": "Die Etappen, der Reihe nach",
+ "3q70mu78": "Die aktuelle Etappe (ab 0 gezählt); frühere sind erledigt. steps.length − 1, also die letzte, bedeutet zugestellt",
+ "5ipm7ltw": "Wie weit der Abschnitt der aktuellen Etappe zurückgelegt ist, 0–1 (z. B. progress von MMapRoute)",
+ "0ff1nprw": "Die voraussichtliche Ankunft: verbleibende Minuten und Uhrzeit, aktualisiert sich selbst",
+ "gzjuv5ps": "Pünktlich, verspätet (tertiary, ein Chip) oder abgesagt (error; nichts bewegt sich)",
+ "uf3j5pdq": "Der Titel anstelle des Namens der aktuellen Etappe",
+ "w9otria8": "Bietet die Etappen mit ihren Zeiten in einer Liste an, die sich darunter öffnet",
+ "klv0lvx7": "Ob die Details offen sind (v-model:expanded)",
+ "gid3qdt1": "Die Details wurden geöffnet oder geschlossen",
+ "qcigt8a8": "Ersetzt den Titel. Scope: { step, index }",
+ "7higazf3": "Inhalt zwischen dem Balken und den Details: der Kurier, ein Anruf-Button, eine Karte",
+ "irg3b80z": "Eine Zeile darunter in den Details",
+ "r0escfgq": "Ein Material Symbol für ihren Punkt",
+ "c91h9o6y": "Wann sie stattfand (oder erwartet wird), steht in den Details"
+}

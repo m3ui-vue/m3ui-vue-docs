@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Uso",
+ "sizczg36": "Llena toda la ventana (o el padre cuando <0>fixed=false</0>). Útil para pantallas de carga, páginas de inicio o fondos de modales.",
+ "2aocax6y": "No se renderiza en vivo en esta página — un elemento realmente fijo que llena la ventana taparía el resto de la documentación.",
+ "bp1j0o69": "Usa position: fixed para llenar la ventana en vez del elemento padre"
+}

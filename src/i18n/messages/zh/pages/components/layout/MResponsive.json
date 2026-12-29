@@ -1,0 +1,8 @@
+{
+ "qy0g4vhi": "要渲染的 HTML 标签",
+ "s9pyiaad": "使用纯 CSS（Tailwind 的 <0>hidden</0>/<1>block</1> 工具类）在特定断点显示或隐藏内容，无需 JS 的 resize 监听器。",
+ "a9dljj1z": "响应式显隐",
+ "oqmizood": "在不同断点显示或隐藏元素。",
+ "8elif97y": "仅在此断点范围内显示内容",
+ "zohtjmzi": "在此断点范围内隐藏内容"
+}

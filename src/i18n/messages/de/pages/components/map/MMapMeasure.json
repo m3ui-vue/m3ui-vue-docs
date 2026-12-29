@@ -1,0 +1,10 @@
+{
+ "dlv3iljl": "Entfernungen und Flächen auf einer <0>MMap</0> messen, mit eigenem Bedienelement (Entfernung, Fläche, löschen). Klicke, um Punkte hinzuzufügen; ein Doppelklick, Enter, der erste Punkt oder noch einmal der aktive Button schließt ab. Fertige Messungen bleiben bearbeitbar (zieh einen Eckpunkt oder einen Mittelpunkt, um einen hinzuzufügen), und jede Beschriftung mit Summe oder Fläche, ein M3-Chip, hat ein ✕, das sie löscht. Geodätische Werte in der Sprache der Seite. Beim Messen gehören ihr die Klicks der Karte: <1>MMapIdentify</1> wartet.",
+ "7u5hdevx": "Entfernungen und Flächen",
+ "jbqlas8b": "Wähle im Bedienelement (oben rechts) Entfernung oder Fläche und klicke auf die Karte, um Punkte hinzuzufügen. Jede Änderung kommt über das Event change heraus, unten aufgelistet.",
+ "4zcbh9vp": "Stellt start(mode), finish(), clear() und remove(index) bereit. Im Vollbild beendet Escape eine Messung, wo der Browser es zulässt (Chromium; Escape gedrückt halten verlässt das Vollbild).",
+ "qgt1f38r": "Der Messmodus (v-model): Setz ihn, um das Messen über deine eigene Oberfläche zu starten.",
+ "lmsowhfr": "Seine Buttons (Entfernung, Fläche, löschen) oder false.",
+ "gb6ucbla": "Der Modus hat sich geändert (über die Buttons oder weil eine Messung beendet wurde).",
+ "hk48vl8p": "Alle Messungen, nach jeder Änderung: Länge in Metern, Fläche in m²."
+}

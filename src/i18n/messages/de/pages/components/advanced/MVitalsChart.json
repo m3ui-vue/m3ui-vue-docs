@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "Eine Verlaufskurve für Vitalwerte: eine Zeile pro Vitalzeichen über einer gemeinsamen Zeitachse. Jede Zeile zeigt ihren Normalbereich als grünes Band, Messwerte außerhalb davon in Rot und den neuesten Wert mit dem Hinweis „Hoch“ / „Niedrig“. Der Blutdruck oder jeder andere Doppelwert wird als Balken vom unteren zum oberen Wert gezeichnet, mit einem Bereich pro Wert. Fahr darüber (oder fokussiere das Diagramm und verwende die Pfeiltasten), um ein Fadenkreuz über alle Zeilen zu bewegen; die Werte daneben folgen ihm. Reines SVG, keine Diagrammbibliothek.",
+ "yo7li6ks": "24 Stunden auf der Station",
+ "t5xk2w1l": "Fieber am Nachmittag bringt Herzfrequenz, Temperatur, Blutdruck und Atmung aus dem Normalbereich und lässt den SpO₂ absinken.",
+ "s6djsu4v": "Erforderlich. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] }; ein Wertepaar wie [120, 80] ist ein Messwert mit Spanne",
+ "z58jl0vx": "Höhe des Plots jeder Zeile, in px",
+ "vo5faq9w": "Beginn der Zeitachse (standardmäßig der erste Messwert)",
+ "5clh0hme": "Ende der Zeitachse (standardmäßig der letzte Messwert)",
+ "f24f6fw7": "Ersetzt die Beschriftungsspalte einer Zeile",
+ "9b622nc6": "Zeitpunkt unter dem Fadenkreuz (Epochen-ms)"
+}

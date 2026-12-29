@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "<0>MAppBarRow</0> stacked top to bottom (M3 Expressive <1>AppBarColumn</1>), for a vertical toolbar: what doesn't fit the height goes into a ⋯ menu. Same items, slots and events as MAppBarRow.",
+ "qz96uqdh": "Vertical floating toolbar",
+ "8qvq6w95": "A vertical floating toolbar sizes to its content, so give the column a max-height: lower it and the last tools move into the ⋯ menu.",
+ "rf8eegqv": "The actions, most important first (same items as MAppBarRow)",
+ "ccu1ttm0": "Most items shown before the rest go into the menu (at most maxItemCount − 1 with more items than this)",
+ "4dfa9er8": "Accessible name and tooltip of the ⋯ button"
+}

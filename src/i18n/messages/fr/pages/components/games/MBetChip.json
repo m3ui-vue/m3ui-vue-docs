@@ -1,0 +1,15 @@
+{
+ "wbxotbza": "Un jeton de casino avec sa valeur, coloré selon celle-ci comme dans la plupart des casinos, ou avec un rôle ou une couleur de votre choix. Empilez-les avec <0>stack</0> ; en boutons avec <1>selected</1>, ils forment le présentoir où le joueur choisit combien mise chaque toucher sur MRouletteTable.",
+ "m2xzamtq": "Présentoir de jetons",
+ "pywrn22q": "Choisissez la valeur à miser.",
+ "9x0tbqhe": "Piles, couleurs et texte",
+ "2oodfdmh": "<0>click</0> : appui sur un jeton cliquable",
+ "n0duvz2s": "La valeur du jeton (son nom accessible, et sa couleur si color n’est pas définie)",
+ "8uv3ybfj": "Un rôle M3 ou toute couleur CSS ; à défaut, selon la valeur : 1 blanc, 5 rouge, 25 vert, 100 noir, 500 violet, 1000 orange, 5000 gris-bleu",
+ "wsakbfck": "Diamètre en px",
+ "szrnrpz3": "Jetons empilés (12 dessinés au maximum)",
+ "bgwjl7op": "Soulevé, avec un anneau primary",
+ "36cuia9v": "Un bouton (aussi quand il a un écouteur click)",
+ "yiu4sp8n": "Estompé et non cliquable",
+ "wmx84uj8": "Texte sur le jeton ; à défaut, la valeur en forme compacte selon la locale (1K, 2,5 mil…)"
+}

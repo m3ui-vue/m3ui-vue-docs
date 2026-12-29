@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "カスタムラベル",
+ "q24ymaxf": "MCodeEditor の上に作られた、JSON を理解するエディターです。入力しながら検証し、整形と圧縮のショートカットを追加します。",
+ "cprci2l0": "MJsonEditor は MCodeEditor の上に作られているので、同じ CodeMirror の peer dependency が必要です。インストール方法: <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "JSON エディター",
+ "cpnz3yun": "シンタックスハイライトと検証付きで JSON データを編集します。",
+ "bvdblcwu": "検証バッジとボタンのテキストを、アプリ全体の locale とは別に labels prop で上書きします。",
+ "ix0s735s": "variant=\"expressive\": 有効かどうかを示すピル、連結ボタングループになった整形 / 圧縮、error-container のカードに出る解析エラー。JSON を壊すとエラー状態を確認できます。M3 の仕様にある見た目ではなく（M3 にエディターのコンポーネントはありません）、テーブルやカレンダーが使う M3 Expressive の表現から組み立てたものです。createM3UI({ expressive: true }) でデフォルトになります。",
+ "0dapwnh0": "JSON データ（v-model、有効な JSON なら何でも可）",
+ "4etze3gf": "読み取り専用モード",
+ "r8l3h8gm": "最小の高さ",
+ "m8coxq4z": "最大の高さ",
+ "t8zvgkk8": "有効 / 無効のバッジと、整形 / 圧縮ボタンのテキストの上書き（下の型を参照）。デフォルトは useLocale() から取得",
+ "thzaev4y": "MForm の中、または rules がある場合、null にはできない。解析できないテキストは常に検証エラーになる",
+ "5kmlov21": "MCodeEditor と同じ見た目の指定。'standard'、'expressive'（トーナルのタイル、有効かどうかを示すピル、連結ボタングループになった整形と圧縮、error-container のカードに出る解析エラー）、'expressive-contained'（同じものをトーナルの枠に収める）。M3 の仕様にある見た目ではなく（M3 にエディターのコンポーネントはない）、テーブルやカレンダーが使う M3 Expressive の表現から組み立てたもの。createM3UI({ expressive: true }) でデフォルトになる",
+ "ini61meg": "テキストが有効な JSON になるたびに、解析した値とともに発行。v-model を支える",
+ "0h6um51t": "フィールドはすべて任意。未設定のものは使用中の locale の文字列になる",
+ "sl4i0q43": "JSON を解析できたときの検証バッジのテキスト（'Valid'）",
+ "log1xfc8": "解析できなかったときの検証バッジのテキスト（'Invalid'）",
+ "d1oan1tm": "整形ボタンのラベル（'Format'）",
+ "nggjvfh4": "圧縮ボタンのラベル（'Minify'）"
+}

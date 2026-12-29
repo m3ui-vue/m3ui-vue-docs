@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Atrybuty, które dodają zachowania biblioteki do twoich własnych elementów, gdy cały komponent to za dużo. <0>createM3UI()</0> rejestruje je globalnie; bez wtyczki zaimportuj je po nazwie i użyj w <1><script setup></1> (<2>vRipple</2> staje się <3>v-ripple</3>).",
+ "i31xpsfb": "Efekt ripple z Material 3 przy naciśnięciu na dowolnym elemencie: kartach, wierszach, kafelkach, twoich własnych przyciskach.",
+ "te45i1fn": "Zabarwienie Material 3 dla najechania, fokusu, naciśnięcia i przeciągania na dowolnym elemencie.",
+ "eaexs8nd": "Zwykły dymek na dowolnym elemencie, z ciągu znaków i bez owijania elementu.",
+ "5lu3x66q": "Obwódka fokusu Material 3 przy fokusie z klawiatury, dla twoich własnych elementów.",
+ "fa3ern8z": "Twój własny nagłówek przyjmuje kolor stanu po przewinięciu, gdy treść wsuwa się pod niego.",
+ "77vmv1az": "Pasek przewijania Material 3, cienki wskaźnik lub wersja do przeciągania, na dowolnym przewijanym elemencie.",
+ "yvvk6p1p": "Paralaksa karuzeli z Compose: maskuje i przesuwa elementy przewijanego rzędu, gdy zbliżają się do krawędzi.",
+ "50cugtkh": "Uruchamia funkcję, gdy element zostanie naciśnięty i przytrzymany, bez wywoływania kliknięcia.",
+ "u9qezs02": "Uruchamia funkcję po przesunięciu palcem po elemencie w lewo, w prawo, w górę lub w dół.",
+ "8rayyhqs": "Uruchamia funkcję, gdy naciśnięcie trafi poza element, aby zamykać twoje własne panele.",
+ "4z795rmd": "Prawdziwy element staje się własnym skeletonem ładowania i zachowuje swój rozmiar.",
+ "af6abynu": "Nadaje elementowi nazwę, aby przewodniki mogły na niego wskazywać bez selektora CSS.",
+ "dunbz898": "Małe gwiazdki migoczą nad elementem, aby przyciągnąć wzrok do czegoś nowego lub wyjątkowego.",
+ "wo4aznsg": "Elementy pojawiają się lub wsuwają, gdy wchodzą w widok, kaskadowo wzdłuż listy."
+}

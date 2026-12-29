@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "Ile wierszy przed końcem emitowane jest end-reached",
+ "aupimdof": "W polu widzenia pojawiły się ostatnie wiersze (raz dla każdej długości items): doładuj dane",
+ "nmuyraci": "<0>MList</0>, która renderuje tylko wiersze widoczne na ekranie, więc dziesięć tysięcy elementów przewija się jak dziesięć. Wiersze mogą mieć różną wysokość (każdy jest mierzony po wyrenderowaniu), zaznaczanie i tryb zaznaczania działają jak w MList, a <1>end-reached</1> informuje, kiedy doładować dane. Nadaj jej wysokość: przewija się sama.",
+ "pk5rstxz": "10 000 wierszy",
+ "cfgxs7v3": "Co piąty wiersz ma trzy linie. Naciśnij długo wiersz, aby zacząć zaznaczanie (multi-select), i przeskakuj za pomocą scrollToIndex.",
+ "5kzggbda": "Nieskończony feed",
+ "5ikezu7o": "end-reached za każdym razem doładowuje 30 kolejnych (do 300), ze wskaźnikiem ładowania w #footer.",
+ "opfa8n0i": "Wszystkie elementy; renderowane są tylko te widoczne na ekranie (plus overscan)",
+ "95jy6tye": "Klucz każdego elementu",
+ "qxyktkv7": "Szacowana wysokość wiersza przed pomiarem (wiersze mogą się różnić: każdy jest mierzony po wyrenderowaniu)",
+ "xmqzyzxf": "Tak jak w MList",
+ "snevjwcc": "Tak jak w MList (v-model:selected)",
+ "6hjezk53": "Tak jak w MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "Jeden wiersz: MListItem (pojedynczy element)",
+ "oae2g6gr": "Za wierszami, np. wskaźnik ładowania",
+ "0m5ecd8e": "Przewija wiersz do widoku"
+}

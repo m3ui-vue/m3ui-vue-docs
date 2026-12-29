@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "M3 snackbars without <0>MScaffold</0> (Compose's <1>SnackbarHost</1> and <2>SnackbarHostState</2>). <3>useSnackbarHost()</3> makes a queue that any code can call <4>showSnackbar()</4> on; it waits for the snackbar before it and resolves with how its own closed. <5>MSnackbarHost</5> shows them one at a time, fading and scaling in and out, and closes each after its duration. Like Compose's, the host places nothing: put it where snackbars go, e.g. <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. Made at module level, one queue serves the whole app; made in a component, what's left is dismissed when it unmounts. <7>MScaffold</7> uses this same host, and takes a queue too (<8>snackbar-host-state</8>). For the colored toasts (success, warning, error) see <9>useToast()</9>.",
+ "j9ewyirn": "Anywhere",
+ "29e8q5y3": "Press the buttons: each snackbar waits for the one before it. Undo resolves the promise with 'action'.",
+ "f6za6ghw": "The queue to show (Compose's hostState), from useSnackbarHost(). Without it the host makes its own, reached through showSnackbar() on a template ref",
+ "112t01fp": "A snackbar closed, and how",
+ "da3vdnwm": "Draws the snackbar yourself (Compose's SnackbarHost(snackbar = ...)). data is the shown one's { message, actionLabel, withDismissAction, duration, actionOnNewLine }. It still shows one at a time, animated, in the same place",
+ "orvf5kvn": "Shows a snackbar after any already showing or waiting, and resolves with how it closed: the action pressed, or dismissed (timeout, close button, dismiss())",
+ "pslc1jxd": "The snackbar on screen (Compose's currentSnackbarData), reactive",
+ "bzq1a8l0": "Closes the one on screen as if its action was pressed ('action')",
+ "z8j4u9du": "Closes the one on screen ('dismissed'); the next in line follows",
+ "5u5py2lg": "Closes the one on screen and drops the waiting ones",
+ "mutgpug4": "A text button; pressing it resolves with 'action'",
+ "fnn8maxa": "A close (✕) button",
+ "y5nzuw6g": "4s, 10s, until closed, or ms. Defaults to short, or indefinite with an action (as in Compose). The time doesn't run while the pointer is over the snackbar or focus is in it",
+ "23q65q7o": "Puts the action (and the close button) on their own line, for a long message or label"
+}

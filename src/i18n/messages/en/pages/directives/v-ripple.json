@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "The Material 3 press ripple, the same one the library's buttons, chips, cards, list and menu items, segmented buttons and selection controls use, on any element of your own: tiles, custom buttons, rows. It spreads from where the pointer pressed, in the element's text color unless you give it one. Pressing a control inside the element (a button in a card) doesn't ripple the element. To turn the ripple off everywhere, pass <0>ripple: false</0> to <1>createM3UI()</1> or set <2>data-m3-ripple=\"off\"</2> on <3><html></3>.",
+ "hh9hcrxu": "Add v-ripple to any element. It is clipped to the element's rounded corners, with no overflow-hidden needed.",
+ "gan0vhzb": "Pass a CSS color, or a theme token so it follows the palette and dark mode.",
+ "h7c3h4vj": "Turning it off",
+ "mxc1x5ri": "Bind false, or { disabled }, to the element's own state.",
+ "e31gscb4": "Buttons: rippleColor",
+ "tbtk517d": "The library's buttons use the same ripple, and take its color through a rippleColor prop.",
+ "mawffni6": "Each ripple is drawn in its own layer inside the element, with <0>border-radius: inherit</0>, so it follows the element's corners, even while they animate",
+ "xn97z7ua": "An element with <0>position: static</0> is made <1>relative</1> on the first press; an absolute, fixed or sticky one keeps its position",
+ "ur5p0z0u": "Only the primary button starts a ripple (left click, touch, pen); right clicks don't",
+ "7iseyv27": "Use it on HTML elements. On a component it lands on the component's root element, and Vue ignores it on components with more than one root",
+ "k5w6t5ov": "The ripple's look (450ms, 15% opacity) comes from the <0>.m3-ripple</0> class in the library's theme stylesheet",
+ "f0r0brkc": "What v-ripple accepts",
+ "9j398zbh": "Ripple on, in the element's text color",
+ "2vqeisqb": "No ripple (same as { disabled: true })",
+ "808pki9q": "Ripple on, in that CSS color (same as { color })",
+ "1lyvyeg0": "Both settings at once",
+ "h2bxtz54": "No ripple while true; bind it to the element's disabled state",
+ "vy02nzs4": "Any CSS color or token (var(--color-primary)); defaults to currentColor",
+ "ae70i2sg": "Draw the ripple in this element instead of the host, clipped to its shape (the round layer around a checkbox, say). It receives the host, so the items of a v-for can point at a part of each one: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "Grow from the center instead of from the pointer, like a selection control"
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { RouterLink } from 'vue-router'
 import { MShape } from '@m3ui-vue/m3ui-vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -142,8 +143,8 @@ const expressiveRows = [
   { components: 'MCalendar, MScheduler', prop: 'variant', value: "'expressive'", note: 'The expressive calendar and scheduler.' },
   { components: 'Editors: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown', prop: 'variant', value: "'expressive'", note: 'Tonal tiles with big corners instead of outlines, pill headers, morphing toolbar toggles (set expressive-contained per component for the framed look).' },
   { components: 'MExpansionPanel', prop: 'variant', value: "'expressive'", note: 'Tonal tiles with extra-large corners; panels side by side join into a group and the open one springs apart.' },
-  { components: 'The whole app', prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
-  { components: 'The whole app', prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
+  { components: tr('The whole app'), prop: 'motionScheme', value: "'expressive'", note: 'Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.' },
+  { components: tr('The whole app'), prop: 'colorScheme', value: "'expressive'", note: 'Softer text on containers in light mode. Unless you set colorScheme yourself.' },
 ]
 
 // Every prop defaults can set (M3ComponentDefaults / M3GroupDefaults in the library's types)

@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "Código ISO 4217 para formatar os preços",
+ "qa4jv2b2": "Desativa tudo",
+ "uw1cbyv4": "A seleção mudou",
+ "ayhq71du": "Escolhe a variante e os adicionais de um produto com o preço atualizado ao vivo: o ponto, o acompanhamento e os adicionais de um prato, o tamanho e a cor de uma camiseta, as bebidas de um combo. Um grupo é de escolha única, de escolha múltipla com mín./máx. ou uma quantidade por opção, desenhado como lista, chips ou amostras de cor. <0>isAvailable</0> risca as combinações que não existem, e o botão de adicionar fica desativado até que a regra de cada grupo seja cumprida.",
+ "o7ats6o6": "Prato de restaurante",
+ "vtyxj6u5": "Escolhas únicas obrigatórias, um acompanhamento em chips com acréscimo, até 3 adicionais (um esgotado) e até 3 molhos contados por opção.",
+ "w23qwlh9": "Variantes de loja com estoque",
+ "zc4a2q5l": "Amostras para a cor e chips para o tamanho. isAvailable consulta uma tabela de estoque: escolher Forest deixa só M e L, e escolher XS risca as cores que não têm esse tamanho.",
+ "0fuk962n": "Obrigatório. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "Seleção pela chave do grupo: uma string (single), string[] (multiple) ou { option: count } (quantity)",
+ "ixrybrbc": "Preço antes das opções",
+ "3gh9bpa1": "Unidades (v-model:quantity); null esconde o controle de quantidade",
+ "nxaa9fst": "Máximo de unidades",
+ "fijkargv": "Rótulo do botão de adicionar, que mostra o total; sem ele não há botão",
+ "jd16aw96": "Risca as opções que não existem com o resto da seleção",
+ "n8jxsjqb": "Acima dos grupos: a foto, o nome e a descrição do produto",
+ "jrq09yvx": "Substitui o rótulo de uma opção na exibição list",
+ "r2bkwrot": "Substitui o botão de adicionar",
+ "8l6uc2bf": "As unidades mudaram",
+ "eri3jyrs": "O botão de adicionar foi pressionado com uma seleção válida"
+}

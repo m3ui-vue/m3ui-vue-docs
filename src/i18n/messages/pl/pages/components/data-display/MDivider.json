@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "Cienka linia oddzielająca, pozioma lub pionowa, z opcjonalną etykietą na środku.",
+ "001kgyda": "Linia oddzielająca",
+ "4kwlgfuw": "Poziome i pionowe linie oddzielające z opcjonalnymi etykietami.",
+ "g0eh3xed": "Grubość i kolor",
+ "dpegbw55": "Parametry HorizontalDivider / VerticalDivider z Compose: grubość w px i dowolna rola M3 lub kolor CSS.",
+ "kyp3w4b5": "Falisty",
+ "ev07dwr6": "Spoza M3 (dodatek): linia rysowana jako fala, ta sama co w falistych wskaźnikach postępu. Działa z etykietą i w pionie, a z animated może się przesuwać.",
+ "53nib79m": "Renderuje pionową linię oddzielającą (wypełnia wysokość kontenera flex)",
+ "wodf1jjm": "Etykieta tekstowa na środku linii (tylko w poziomie)",
+ "w294pcmw": "Dodaje lewy margines (ml-16), aby wyrównać linię do treści z ikoną początkową",
+ "6nr16cot": "Grubość linii w px (DividerTokens.Thickness z M3: 1dp)",
+ "al3wameg": "Kolor linii: rola M3 (outline-variant, primary, …) lub dowolny kolor CSS",
+ "c85dtpr0": "Rysuje linię jako falę, tę samą co w falistych wskaźnikach postępu (dodatek: linie oddzielające w M3 są proste)",
+ "8zpte8yw": "wavy: długość jednej fali w px",
+ "lwwmyt1l": "wavy: wysokość fali od środka linii, w px",
+ "8dwv44ml": "wavy: fala przesuwa się w stronę początku, o jedną długość fali na sekundę (przy ograniczonym ruchu stoi)"
+}

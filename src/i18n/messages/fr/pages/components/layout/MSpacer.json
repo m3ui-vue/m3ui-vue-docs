@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Pas de props",
+ "qv19tje1": "Écarte les éléments flex voisins — rend un simple div <0>flex: 1</0>. Utilisez-le dans MFlex/MStack (ou tout conteneur flex) pour pousser un groupe d’éléments vers le bord opposé.",
+ "2sltqh9d": "Espace flexible",
+ "z6kugha0": "Écarte les éléments dans un conteneur flex (flex: 1).",
+ "5y5bdznj": "MSpacer rend un simple div flex-1, sans props configurables."
+}

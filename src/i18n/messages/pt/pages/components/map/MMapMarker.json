@@ -1,0 +1,15 @@
+{
+ "9htk00ac": "Um ponto em um <0>MMap</0>: um alfinete na cor primary do tema ou seu próprio conteúdo, arrastável, com a posição como v-model, e um popup próprio que se abre ao clicar.",
+ "sxbk3slw": "Marcadores e alfinetes",
+ "vnfxnvdg": "Marcadores com conteúdo próprio e um popup cada, e alfinetes adicionados ao clicar no mapa (arraste-os: a posição é um v-model).",
+ "842b06br": "Posição (v-model com draggable). Obrigatório.",
+ "svhcp6jd": "A cor do alfinete, um valor de cor simples (o MapLibre a escreve como atributo SVG, onde var() não funciona). Padrão: a primary do tema; ignorada com conteúdo próprio.",
+ "3tozuw2k": "Permite que o usuário o arraste.",
+ "jc2k9pdk": "Qual parte fica sobre lngLat. Por padrão, a ponta do alfinete (a posição do próprio MapLibre) e o centro do conteúdo próprio.",
+ "xa6jhavw": "Deslocamento em pixels. O padrão do alfinete, o [0, -14] do MapLibre, é o que coloca a ponta sobre lngLat.",
+ "mpnf2dmv": "Rotação em graus.",
+ "lx1fapvb": "Arrastado para uma nova posição (draggable): é o que faz v-model:lng-lat funcionar.",
+ "03kj664q": "O marcador foi clicado.",
+ "7su8amqf": "O próprio marcador, em vez do alfinete (qualquer elemento, ancorado por anchor).",
+ "ahoebsqj": "Conteúdo de um popup que se abre quando o marcador é clicado."
+}

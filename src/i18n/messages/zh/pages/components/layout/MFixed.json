@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "预设的角落/边缘位置",
+ "8mtcymgj": "使用 placement 时与边缘的距离（两个轴都适用）",
+ "0jwi15vk": "水平偏移，在 X 轴上覆盖 offset",
+ "v8f3u6r4": "垂直偏移，在 Y 轴上覆盖 offset",
+ "mctq5pqu": "右侧偏移",
+ "xru168f6": "底部偏移",
+ "ydcyhucv": "将四边都设为 0",
+ "wa41k6h4": "API 与 MAbsolute 相同，但使用 <0>position: fixed</0>。元素相对于视口定位，而不是相对于已定位的祖先元素。",
+ "qbtdr56n": "固定定位",
+ "quglx8jg": "使用 MFixed 将元素固定在视口中。支持与 MAbsolute 相同的 placement、offset、offsetX 和 offsetY prop。",
+ "r2z3b0l7": "顶部偏移（数字 = px）",
+ "zqechkmx": "左侧偏移"
+}

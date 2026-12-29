@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "Opacidad",
+ "lkm6qguc": "Agrega al valor un control de opacidad y un canal alfa",
+ "6wzefr2w": "Cuántos colores recientes se conservan",
+ "38npodj0": "Muestra un botón para tomar un color de la pantalla, donde el navegador lo permite (Chrome, Edge)",
+ "i1khbhqj": "MColorPickerModal sigue funcionando, pero se quitará en una versión mayor futura. Usa <0>MColorPicker</0> con <1>mode=\"modal\"</1> en su lugar.",
+ "jrz6n3s0": "El mismo selector que MColorPicker en un diálogo (construido sobre MDialog): área de saturación/brillo, control de matiz, cuentagotas, campos HEX/RGB/HSL, colores recientes y muestras predefinidas. El color solo se aplica al confirmar; la vista previa lo muestra junto al original (haz clic en el original para volver).",
+ "w51bc2mq": "Selector de color modal",
+ "he78l9su": "Se abre desde cualquier activador; v-model solo cambia cuando el usuario confirma.",
+ "wfmz6u56": "alpha agrega un control de opacidad; el valor confirmado es #rrggbbaa cuando el color no es totalmente opaco.",
+ "m8z5bv6w": "Color seleccionado en formato hexadecimal (v-model): #rrggbb, o #rrggbbaa cuando alpha está activo y el color no es opaco",
+ "ftx3vs3e": "Muestras de color predefinidas que aparecen en el diálogo",
+ "rdr0sbhi": "Recuerda los colores confirmados y los muestra sobre los predefinidos (localStorage, compartidos por todos los selectores)",
+ "932wbqh7": "Se emite cuando se confirma un color — hace funcionar v-model. Solo al confirmar, no mientras se arrastra"
+}

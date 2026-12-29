@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "Um emulador de terminal construído sobre o xterm.js: com uma saída estática já preenchida ou totalmente interativo, com entrada pelo teclado.",
+ "qzxd5i30": "O MTerminal exige <0>@xterm/xterm</0> e <1>@xterm/addon-fit</1> como peer dependencies. Instale-os com: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Emulador de terminal com linhas de saída já preenchidas.",
+ "kcbwcfjl": "Terminal interativo",
+ "cfcckmpo": "Um terminal que aceita entrada real do teclado: clique dentro dele e experimente digitar um comando. Usa uma ref de template para chamar os métodos da instância abaixo (write/writeln/clear) no handler do evento line.",
+ "h5yf22zg": "variant=\"expressive\": um bloco tonal com um selo de ícone e o terminal pintado sobre a mesma superfície tonal (acompanha a paleta e o modo escuro). variant=\"expressive-contained\" o coloca em um bloco de superfície dentro de uma moldura tonal. Não é um visual da especificação do M3 (o M3 não tem componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) o torna o padrão.",
+ "vl0qq7ex": "Métodos da instância (via ref de template)",
+ "9wqv1soa": "O MTerminal expõe alguns métodos imperativos para controlar a saída de fora, usados acima para responder aos comandos digitados.",
+ "2uixybwb": "Linhas exibidas inicialmente",
+ "c5k5itc7": "Desativa a entrada",
+ "2hzc8oot": "Texto da barra de título",
+ "zy1acfpa": "Altura mínima",
+ "3bsh8pyp": "O visual: 'standard' é o terminal com contorno; 'expressive', um bloco tonal com cantos extragrandes, um selo de ícone e o terminal desenhado sobre a mesma superfície tonal; 'expressive-contained' o desenha em um bloco de superfície dentro de uma moldura tonal. Não é um visual da especificação do M3 (o M3 não tem componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) o torna o padrão.",
+ "pytriwgd": "Emitido a cada tecla ou bloco de dados bruto que o xterm recebe (exceto em readonly)",
+ "lr709kj8": "Emitido com o texto acumulado quando o usuário pressiona Enter; é o evento habitual para tratar um comando enviado"
+}

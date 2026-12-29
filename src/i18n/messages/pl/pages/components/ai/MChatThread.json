@@ -1,0 +1,16 @@
+{
+ "npyanksi": "Przewijana kolumna czatu. Trzyma się dołu, gdy napływają wiadomości i strumieniowany tekst, przestaje podążać, gdy tylko użytkownik przewinie w górę, aby coś przeczytać, i pokazuje FAB przejścia do najnowszych, który przenosi z powrotem na dół (i znów włącza podążanie). Nadaj jej wysokość (<0>flex-1</0> w kolumnie albo stałą) i wywołaj <1>scrollToBottom()</1> po wysłaniu wiadomości, aby własna wiadomość użytkownika zawsze była widoczna. To nie jest komponent M3.",
+ "fw48dgyp": "Podążanie i powrót na dół",
+ "d3xg2s1c": "Zadaj pytanie: długa odpowiedź napływa, a wątek za nią podąża. Przewiń w górę w trakcie: podążanie się zatrzyma i pojawi się FAB; naciśnij go, aby wrócić.",
+ "jq9vycmu": "Podąża za nową treścią, gdy użytkownik jest na dole",
+ "dznph0p7": "Jak blisko dołu (px) nadal liczy się jako „na dole”",
+ "da79lr7b": "Pokazuje FAB przejścia do najnowszych po przewinięciu w górę",
+ "s766egsp": "Klasy kontenera wokół wiadomości (odstęp wewnętrzny, maksymalna szerokość, odstęp)",
+ "saqejvmw": "Odpowiedź napływa: oznacza dziennik jako zajęty, aby czytniki ekranu odczytały ją dopiero w całości",
+ "cpysj8sn": "Użytkownik dotarł na dół lub go opuścił",
+ "xa2hmi2m": "Wiadomości",
+ "tolk7ahs": "Zastępuje FAB przejścia do najnowszych",
+ "wmyk4ml7": "Przewija do najnowszej wiadomości i znów za nimi podąża; wywołaj po wysłaniu przez użytkownika",
+ "tj3979ue": "Czy użytkownik jest na dole (podążanie)",
+ "lqpc63fi": "Przechodzi na dół po zmianie, której komponent nie mógł zauważyć, jeśli użytkownik tam jest"
+}

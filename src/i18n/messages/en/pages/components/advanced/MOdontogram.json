@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "A dental chart. Every tooth has its five surfaces (mesial toward the midline, buccal toward the lips) and whole-tooth conditions: missing, to extract, crown, root canal, implant. Pick a condition, then tap a surface or a tooth's number; tapping again removes it. With the keyboard each tooth is one stop: arrows move, M / D / B / L / O chart a surface, Enter a tooth condition, Delete clears.",
+ "1a7jigr4": "Adult chart",
+ "3tpxxc2x": "A charted patient. Switch to Universal numbering to see the same chart keyed 1–32 (the value is keyed by the numbering in use).",
+ "nlmdc4db": "Primary teeth",
+ "p3tbtodh": "dentition=\"primary\" shows the 20 baby teeth, here with Universal letters A–T.",
+ "hmrytdja": "Tooth number → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "Condition picked, or \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) or Universal (1–32, A–T)",
+ "5lwgz5bk": "32 adult teeth or 20 primary teeth",
+ "rvnw5osl": "Hides the condition picker",
+ "zkejsd82": "Shows the chart without changing it",
+ "1kz92kbe": "Replaces the condition picker",
+ "v8cxshlq": "The chart changed",
+ "5qv4sed9": "A condition was picked",
+ "3nn58380": "One tooth changed (condition null = cleared)"
+}

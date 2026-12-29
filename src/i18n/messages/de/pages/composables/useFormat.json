@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Zahlen, Geld, Prozentwerte, Größen, Einheiten, Datumsangaben, relative Zeiten, Dauern, Listen und Plurale, geschrieben, wie es in der Sprache der App üblich ist. Eine Stelle statt eines <0>Intl</0>-Formatierers pro Komponente: Jeder wird einmal erstellt und wiederverwendet, Geld folgt derselben Regel wie die Preiskomponenten der Bibliothek (AR$, MX$, US$ statt eines bloßen $), und Templates ziehen bei einem Sprachwechsel von selbst mit. <1>createFormatter(lang)</1> leistet dasselbe außerhalb von Vue.",
+ "4pobm3lr": "Alle Formatierer, in jeder Sprache",
+ "igsi1ku8": "Wähle eine Sprache und bewege den Regler: Ein Wert läuft durch alle Formatierer.",
+ "bb21oxad": "In einer Komponente",
+ "l9i5hal8": "Formatierer in der Sprache der App (useFormat, aus createM3UI({ locale })) oder in einer, die du nennst (createFormatter, ohne Vue). Auf Intl aufgebaut, jeder Formatierer wird zwischengespeichert; bei einer Sprache, die Intl nicht kennt, wird Englisch verwendet",
+ "ch0kaw2z": "Die Sprache, in der er schreibt",
+ "b8mja5z5": "Eine Zahl; die Optionen von Intl.NumberFormat werden durchgereicht",
+ "h9mys1bp": "Ein Betrag: Währungen mit Dollarzeichen nennen ihr Land (AR$, MX$, US$), sofern display nicht gesetzt ist (narrowSymbol: ein einfaches $); ohne Währung zwei Dezimalstellen. trimZeros lässt bei ganzen Beträgen die Dezimalstellen weg. Dieselbe Regel wie bei MPrice",
+ "wciurheb": "0.2 → 20 %, mit digits Dezimalstellen (0)",
+ "cwpfozce": "1,3 Mio.; mit display long: 1,3 Millionen",
+ "po08wf3d": "In der größten Einheit, bei der der Wert ≥ 1 bleibt: 5,3 MB",
+ "6zbuyrat": "Eine Einheit der units-Helfer (km, °C, m²…) oder ein Einheitenname aus Intl (kilometer-per-hour, liter); display short, long oder narrow",
+ "pb02w22l": "Ein Date, Epoch-ms oder ein ISO-String, per Preset (short, medium (Standard), long, full, time, datetime) oder mit den Optionen von Intl.DateTimeFormat. Ein ungültiges Datum ergibt einen leeren String",
+ "oowpu824": "In der Einheit, die ein Mensch wählen würde: vor 3 Minuten, morgen, in 2 Wochen. Mit numeric always: in 1 Tag",
+ "j4f270zc": "short (Standard), long, narrow oder digital (1:30:00); Teile mit null entfallen",
+ "w0dz1g7e": "a, b und c; mit type or: a, b oder c; mit type unit: a, b, c",
+ "1yvsnd0r": "Die Form für die Anzahl nach den Pluralregeln der Sprache ({ one, few, many, other… }); # ist die Anzahl, geschrieben wie in der Sprache üblich; zero gilt, wenn angegeben, für genau 0"
+}

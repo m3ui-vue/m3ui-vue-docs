@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "先頭の Material Symbols のアイコン",
+ "l0ce555x": "絞り込み、入力、アクションのためのコンパクトな要素です。名前付きの意味的なトーンまたは任意の CSS カラーを使え、アイコン、クリック、選択、削除にも対応しています。<0>type</0> を指定すると、代わりに Material 3 の 4 種類の chip（assist、filter、input、suggestion）のひとつになります。",
+ "ib7ahg52": "Material 3 の chip",
+ "bgey6t7s": "type を指定すると、MChip は Material 3 の 4 種類の chip のひとつになります。assist はアクションを開始し、suggestion はアクションを提案します。filter はオンとオフを切り替え（v-model:selected）、チェックマークがスライドして現れます。input はユーザーが入力した内容を表し、アバターと削除ボタンを持ちます。assist、filter、suggestion にはエレベーション付きのスタイルもあります。",
+ "0u8o6wxi": "トーン",
+ "ur0t7j90": "名前付きの意味的なトーンと、任意の CSS カラー。",
+ "oqo4ip37": "アイコンと操作",
+ "wsza0eap": "クリックできる chip、選択できる chip、無効な chip。選択した chip のシェイプは、完全なピル型にモーフします。",
+ "wjvr8076": "削除できる chip",
+ "65uajpw8": "remove イベントを使って取り除ける chip。",
+ "1i1h8qsp": "色のトーン、または任意の CSS カラーの文字列",
+ "ac8t0ja4": "選択中 / アクティブの状態。選択すると、chip のシェイプが角丸の四角形から完全なピル型にモーフする",
+ "bvi2fe8e": "削除（X）ボタンを表示する",
+ "qprx6ioa": "chip を、ホバー / 押下 / フォーカスに反応する操作可能な <button> にする（指定しない場合は通常の <span> としてレンダリングされる）",
+ "ri1q926u": "Material 3 の 4 種類の chip のひとつにする。仕様どおりのスタイルで、常に操作可能（tone は適用されない）: assist（アクション）、filter（v-model:selected でオン / オフ。選択中はチェックマークがスライドして現れる）、input（ユーザーが入力した内容。#avatar slot と removable を使える）、suggestion。トーンで色付けする汎用の chip では指定しない",
+ "pexqrnuy": "type が assist、filter、suggestion の chip: アウトラインの代わりに surface-container-low とエレベーション 1 を使う",
+ "40fghv50": "type を指定した chip: 末尾の Material Symbols のアイコン（例: メニューを開く filter の chip の arrow_drop_down）",
+ "mfsnzir5": "クリック可能で無効ではない chip がクリックされたときに発行",
+ "rmmur78v": "削除（X）ボタンがクリックされたときに発行（removable のみ）",
+ "1y4e9ord": "filter と input の chip: クリック時に新しい選択状態とともに発行。v-model:selected を支える"
+}

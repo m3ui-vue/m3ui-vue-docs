@@ -1,0 +1,15 @@
+{
+ "9htk00ac": "A point on an <0>MMap</0>: a pin in the theme's primary or your own content, draggable with its position as a v-model, and a popup of your own that opens on click.",
+ "sxbk3slw": "Markers and pins",
+ "vnfxnvdg": "Markers with your own content and a popup each, and pins added by clicking the map (drag them around: their position is a v-model).",
+ "842b06br": "Position (v-model with draggable). Required.",
+ "svhcp6jd": "The pin's color, a plain color value (MapLibre writes it as an SVG attribute, where var() doesn't work). Defaults to the theme's primary; ignored with custom content.",
+ "3tozuw2k": "Let the user drag it.",
+ "jc2k9pdk": "Which part sits on lngLat. By default the pin's tip (MapLibre's own placement), and the center of custom content.",
+ "xa6jhavw": "Offset in pixels. The pin's default, MapLibre's [0, -14], is what puts its tip on lngLat.",
+ "mpnf2dmv": "Rotation in degrees.",
+ "lx1fapvb": "Dragged to a new position (draggable): powers v-model:lng-lat.",
+ "03kj664q": "The marker was clicked.",
+ "7su8amqf": "The marker itself, instead of the pin (any element, anchored by anchor).",
+ "ahoebsqj": "Content of a popup that opens when the marker is clicked."
+}

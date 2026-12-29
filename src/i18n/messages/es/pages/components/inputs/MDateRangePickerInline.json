@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "El título sobre el titular",
+ "up6ar2td": "El selector de rango de fechas integrado en la página, el <0>DateRangePicker</0> de Compose: un encabezado con el título, el rango como titular y un botón para pasar a escribir ambas fechas, sobre los meses: los días de la semana fijos arriba y todos los meses de yearRange uno debajo de otro, con scroll (VerticalMonthsList de Compose; sin flechas ni cuadrícula de años). Mientras se elige mide 568dp de alto (ContainerHeight); dale una clase de altura para cambiarlo. Un clic empieza el rango, el siguiente lo termina, y un día anterior lo empieza de nuevo. Para un campo que lo abra, usa MDateRangePicker; para un diálogo, MDateRangePicker con mode=\"modal\" (por dentro es lo mismo).",
+ "brnx8arr": "Selector de rango de fechas",
+ "rubnermc": "Elige un inicio y un fin; la banda los une. Si vuelves a elegir, empieza un rango nuevo.",
+ "ibf39j7b": "Escribir el rango de fechas",
+ "kdluwpn0": "display-mode=\"input\" empieza en el DateRangeInput de Compose: los campos de inicio y fin, uno al lado del otro. Un fin anterior al inicio muestra \"Rango de fechas no válido\" y el rango no cambia.",
+ "wsbeb0dk": "Rango seleccionado (v-model); ver el tipo DateRange en la página de MDateRangePicker. Cambia en cada paso: end es null mientras el rango está a medio elegir",
+ "56wrz3kt": "La cuadrícula del mes o las dos fechas escritas en el orden del locale (DisplayMode de Compose). v-model:display-mode conserva lo elegido con el botón",
+ "4egyrffe": "El título sobre el titular; false lo oculta. Por defecto: el \"Seleccionar rango\" del locale (\"Introducir fechas\" mientras se escribe)",
+ "dxhkapx1": "Muestra el titular con el rango (\"Fecha de inicio - Fecha de finalización\" mientras no haya uno)",
+ "0vhxkx9t": "Qué días se pueden elegir, además de min/max (SelectableDates.isSelectableDate de Compose); con false el día se muestra deshabilitado y se rechaza si se escribe",
+ "htrcejmu": "Qué años se pueden elegir (SelectableDates.isSelectableYear): un año excluido queda deshabilitado con todos sus días",
+ "iktyyv1h": "Los meses que recorre la lista (todos los de estos años) y los años en los que puede caer una fecha escrita",
+ "nwrxqz6t": "Locale para los nombres de meses y días y el orden de las fechas escritas. Si falta, usa el locale configurado en la app (createM3UI({ locale }))",
+ "fx3dmx9x": "El rango en cada paso — hace funcionar v-model",
+ "s1tolg5f": "El titular: \"inicio - fin\" por defecto"
+}

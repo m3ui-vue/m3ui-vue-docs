@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Dados de seis faces em 3D que são lançados, quicam duas vezes e se acomodam em suas faces, com as faces opostas somando 7, como nos de verdade. <0>roll([3, 5])</0> cai nesses valores; <1>roll()</1> os sorteia com <2>crypto.getRandomValues</2>. As faces são um <3>v-model</3>, e os leitores de tela ouvem os valores e o total.",
+ "m1fcfpu4": "Um par",
+ "jnkqxsi6": "Toque nos dados.",
+ "wbjwk18s": "Cinco dados, um papel de cor, lançados por código",
+ "r55r0cy2": "roll() sem valores, ou roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0>: lança os dados e resolve com os valores; enquanto um lançamento está em andamento, retorna esse lançamento",
+ "abkgzuzy": "As faces à mostra (v-model); a quantidade de valores é a quantidade de dados",
+ "b1filkpp": "Quantos dados, quando não há v-model",
+ "y8p2o0e2": "A aresta de um dado em px",
+ "hel84v8e": "Cor do corpo: um papel do M3 ou qualquer cor CSS (padrão: marfim, com o ponto do 1 em vermelho, como em dados de verdade)",
+ "z1zkxhpv": "Cor dos pontos; sem definir, a cor on do corpo",
+ "rec0rxp0": "Milissegundos que dura um lançamento",
+ "umq3whyu": "Tocar nos dados os lança (eles passam a ser um botão)",
+ "xaj4q8o5": "Sem lançamentos",
+ "yfgjcy0w": "Os dados caíram",
+ "ewua59ez": "Um lançamento começa, com os valores em que vai cair",
+ "ajy4rj4z": "Todos os dados já caíram"
+}

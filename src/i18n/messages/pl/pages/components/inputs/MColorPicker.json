@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "Pole z obramowaniem, które otwiera selektor koloru w rozwijanym panelu: obszar nasycenia i jasności, suwak odcienia, pobieranie koloru z ekranu, pola HEX/RGB/HSL, ostatnie kolory i gotowe próbki. Wartość aktualizuje się na żywo podczas wybierania; podgląd pokazuje kolor, z którym otwarto panel, obok nowego (kliknij go, aby wrócić). Strzałki przesuwają punkt w obszarze i suwaki (z Shift co 10).",
+ "um1de0gr": "Selektor koloru",
+ "qitye20j": "Przeciągnij w obszarze lub na suwaku odcienia, wpisz wartość HEX, RGB lub HSL albo wybierz próbkę. Wybrane kolory pojawiają się w sekcji „Ostatnie”.",
+ "bv5uleeg": "Własne presety",
+ "9g8o9tf8": "Zastąp 21 domyślnych próbek paletą własnej marki.",
+ "ttyn3rdj": "Krycie",
+ "16xf94db": "alpha dodaje suwak krycia i pole A; wartość przyjmuje postać #rrggbbaa, gdy kolor nie jest w pełni kryjący. Zarówno w panelu, jak i w oknie dialogowym z mode=\"modal\".",
+ "k7tubzlf": "Z mode=\"modal\" pole otwiera ten sam selektor jako okno dialogowe, a nie panel pod polem; jego tytułem jest etykieta (lub dialog-title), a kolor zmienia się dopiero po naciśnięciu „Potwierdź”, a nie na żywo jak w panelu. Wygodne na małych ekranach.",
+ "fjbqzh3j": "Wybrany kolor w formacie hex (v-model): #rrggbb albo #rrggbbaa, gdy alpha jest włączone, a kolor nie jest w pełni kryjący. Aktualizuje się na żywo podczas wybierania",
+ "pr6k1unk": "Jak się otwiera: jako panel pod polem albo ten sam selektor w oknie dialogowym (tytułem jest etykieta, a wartość zmienia się po potwierdzeniu); albo auto: okno dialogowe w kompaktowym oknie (o szerokości poniżej 600px, telefon), a w pozostałych przypadkach docked",
+ "4tbnkkea": "Tytuł okna dialogowego (mode=\"modal\"); domyślnie etykieta, a w razie jej braku selectColor z locale",
+ "j7nedrwh": "Gotowe próbki kolorów widoczne w panelu",
+ "lkm6qguc": "Dodaje suwak krycia i kanał alfa w wartości",
+ "j4xemh9s": "Zapamiętuje wybrane kolory i pokazuje je nad presetami (localStorage, wspólne dla wszystkich selektorów)",
+ "6wzefr2w": "Ile ostatnich kolorów zachować",
+ "38npodj0": "Pokazuje przycisk pobierania koloru z ekranu, jeśli obsługuje to przeglądarka (Chrome, Edge)"
+}

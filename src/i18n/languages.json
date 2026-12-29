@@ -1,0 +1,11 @@
+[
+  { "id": "es", "label": "Español" },
+  { "id": "fr", "label": "Français" },
+  { "id": "pt", "label": "Português" },
+  { "id": "de", "label": "Deutsch" },
+  { "id": "pl", "label": "Polski" },
+  { "id": "ja", "label": "日本語" },
+  { "id": "zh", "label": "中文" },
+  { "id": "ko", "label": "한국어" },
+  { "id": "ar", "label": "العربية" }
+]

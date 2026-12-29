@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "Uma tela de configuração de atalhos de teclado, como a de um editor de código: cada comando com seu atalho em chips de teclas (⌘ ⇧ ⌥ no Mac, Ctrl / Shift / Alt nos demais), agrupados e com pesquisa. Clique em um atalho, ou coloque o foco nele e pressione Enter, e depois pressione a nova combinação; Escape cancela. Dois comandos com as mesmas teclas são sinalizados, e um ponto marca os que foram alterados em relação ao padrão, com um botão para redefinir. Os atalhos usam a sintaxe do MHotkeys, então o v-model pode registrá-los diretamente. Não é um componente da especificação do M3.",
+ "f2dk5pgz": "Atalhos de um editor",
+ "0c4lfvj0": "Clique em um atalho e pressione novas teclas. Dê a Replace as teclas de Find para ver um conflito, pesquise “shift” ou grave uma sequência como g e depois x (as sequências estão ativadas).",
+ "fh9ahjy9": "Conectado ao MHotkeys",
+ "c5i43k1y": "Troque uma tecla e ela funciona na hora: o mesmo v-model alimenta o MHotkeys. Com conflict=\"replace\", usar uma tecla de outro comando deixa esse comando sem atalho.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }: os comandos listados. defaultKeys usa a sintaxe do MHotkeys (mod+k, shift+/, g i) e é para onde o botão de redefinir volta",
+ "y03be1hm": "Atalhos por id de comando (v-model); um id ausente usa seu defaultKeys. É emitido inteiro: as teclas de todos os comandos, '' quando não há atalho",
+ "y8k7s1wi": "Exibe o campo de pesquisa (busca em nomes, grupos e teclas: \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Grava ⌘ na Apple / Ctrl nas demais como mod, para que um atalho signifique o mesmo em todas as plataformas",
+ "eydakb52": "Uma segunda combinação em menos de um segundo forma uma sequência (g i)",
+ "fq7ihr1q": "Ao gravar teclas que outro comando já tem: sinalizar as duas linhas ou tirar as teclas do outro comando",
+ "923d6lb9": "Mostra as teclas como nas plataformas da Apple (⌘ ⇧ ⌥) ou como nas demais (Ctrl Shift Alt)",
+ "uq37wx48": "Exibe os cabeçalhos de grupo",
+ "0loh2fo8": "A área do nome de um comando",
+ "zo15fjqf": "O atalho de cada comando depois de uma mudança",
+ "j4d4stoy": "Um atalho mudou (gravado, removido ou redefinido)",
+ "q5hq6gmt": "Um atalho gravado já é usado por outros comandos"
+}

@@ -1,0 +1,22 @@
+{
+ "pexwfn6k": "A printable certificate or diploma for a course, an award or a training. It keeps an A4 shape at any width and scales its type with it (container query units), so the same component works as a thumbnail, on screen and on paper. <0>print()</0> prints just the certificate on an A4 page. Signatures can carry an image, for example one drawn in an <1>MSignaturePad</1>.",
+ "ag80a535": "Build your own",
+ "jc9gi03o": "Every text, the look, the color, the seal and the orientation can be changed here. Sign in the pad to put the signature over the first line, then print.",
+ "8u3e9w4t": "Award, portrait, with a custom seal color",
+ "wf1egd2a": "orientation=\"portrait\" and color=\"tertiary\"; a thumbnail keeps the same proportions.",
+ "khsmjyw1": "Required. Who receives it",
+ "8fwh3xnx": "Big title",
+ "aavv494k": "Line before the name",
+ "1l1z22mv": "What it is for",
+ "u3uma9pn": "Issuing organization, at the top",
+ "eaxrjtfm": "Date awarded, shown over a line",
+ "9n927iaz": "Certificate number or verification code",
+ "217gi2kn": "{ name, role?, image? }; image is a URL or data URL, e.g. from MSignaturePad",
+ "84dcy4vx": "Double frame and serif, a colored band, or a hairline",
+ "wd6h9xri": "Accent: a role or any CSS color",
+ "1oksec7y": "Icon in the seal; false hides it",
+ "y1q0kms3": "A4 shape",
+ "hw4g49lx": "The issuer's logo",
+ "592cavy2": "Replaces the seal",
+ "9wl8qni3": "Extra content under the description (grade, hours, a QR to verify)"
+}

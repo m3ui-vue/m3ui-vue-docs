@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Diámetro en px",
+ "ecg30q7v": "Una moneda lanzada en 3D: sube en parábola, gira, crece al acercarse al ojo y cae. <0>flip('tails')</0> la hace caer de ese lado; <1>flip()</1> lo sortea con <2>crypto.getRandomValues</2>. Las palabras siguen el idioma de la app (Cara/Cruz, Pile/Face, Kopf/Zahl…), y <3>#heads</3>/<4>#tails</4> aceptan cualquier cara.",
+ "9i5pe845": "Cara o cruz",
+ "rmyn0f5q": "Toca la moneda; el marcador cuenta los resultados.",
+ "ffsix2qg": "Tus propias caras",
+ "fgxt7wl5": "Un sorteo de saque inicial con slots para cada lado, en el color primario.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1>: las dos caras",
+ "3ncdtrxs": "<0>flip(side?)</0>: la lanza y se resuelve con el lado en que cayó",
+ "jo1u9m1u": "El lado que se ve (v-model)",
+ "tz3uuc05": "Color de la moneda: un rol de M3 o cualquier color CSS (dorado por defecto)",
+ "edha6o6l": "Icono en la cara",
+ "i41w0wjh": "Icono en la cruz",
+ "kns4gu4x": "Milisegundos en el aire",
+ "uyj87zy6": "Tocar la moneda la lanza (en ese caso es un botón)",
+ "i1aellhp": "No se puede lanzar",
+ "4mdu22un": "La moneda cayó",
+ "jm7vqmbb": "Empieza un lanzamiento, con el lado en que va a caer"
+}

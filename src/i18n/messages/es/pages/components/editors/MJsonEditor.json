@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "Etiquetas personalizadas",
+ "q24ymaxf": "Un editor que entiende JSON, construido sobre MCodeEditor: valida mientras escribes y agrega atajos para formatear y minificar.",
+ "cprci2l0": "MJsonEditor está construido sobre MCodeEditor, así que requiere las mismas peer dependencies de CodeMirror. Instálalas con: <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "Editor de JSON",
+ "cpnz3yun": "Edita datos JSON con resaltado de sintaxis y validación.",
+ "bvdblcwu": "Reemplaza el texto de la insignia de validación y de los botones con la prop labels, sin depender del locale de la app.",
+ "ix0s735s": "variant=\"expressive\": una píldora de validez, Formatear / Minificar como grupo de botones conectado y los errores de análisis en una tarjeta error-container. Rompe el JSON para ver el estado de error. No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "0dapwnh0": "Datos JSON (v-model, cualquier JSON válido)",
+ "4etze3gf": "Modo de solo lectura",
+ "r8l3h8gm": "Altura mínima",
+ "m8coxq4z": "Altura máxima",
+ "t8zvgkk8": "Reemplazos para el texto de la insignia válido/inválido y de los botones de formatear/minificar (ver el tipo más abajo); por defecto, los de useLocale()",
+ "thzaev4y": "Dentro de un MForm o con rules, no puede ser null; un texto que no se puede analizar siempre falla",
+ "5kmlov21": "El aspecto, como en MCodeEditor: 'standard'; 'expressive' (mosaico tonal, una píldora de validez, Formatear y Minificar como grupo de botones conectado y el error de análisis en una tarjeta error-container); 'expressive-contained' (lo mismo dentro de un marco tonal). No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "ini61meg": "Se emite con el valor ya analizado cada vez que el texto es JSON válido — hace funcionar v-model",
+ "0h6um51t": "Todos los campos son opcionales: los que omitas usan el locale activo",
+ "sl4i0q43": "Texto de la insignia de validación cuando el JSON se puede analizar ('Válido')",
+ "log1xfc8": "Texto de la insignia de validación cuando no se puede ('Inválido')",
+ "d1oan1tm": "Etiqueta del botón que da formato ('Formatear')",
+ "nggjvfh4": "Etiqueta del botón que minifica ('Minificar')"
+}

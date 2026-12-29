@@ -1,0 +1,15 @@
+{
+ "onuwaqxy": "El nodo por defecto de MFlow, y un punto de partida para los tuyos: una tarjeta M3 con un icono, una etiqueta y un subtítulo, más un punto de conexión en cada lado por el que pasan las aristas (donde llegan y de donde salen). Lleva un contorno primary al seleccionarlo y se eleva al arrastrarlo. Úsalo dentro de un slot <0>#node-<type></0> para conservar el aspecto y los puntos de conexión, y agrega tu propio contenido. Se importa desde <1>/flow</1>.",
+ "n4j1seey": "Variantes y contenido",
+ "sfme25pn": "Las tres variantes de tarjeta, los colores del icono y un nodo propio con un chip en el slot trailing y un botón en el cuerpo.",
+ "y8uox6it": "El título",
+ "6jmb2f5r": "Una segunda línea",
+ "3v22cx95": "Un Material Symbol, en un cuadrado de color",
+ "rp0ks8hd": "El estilo de tarjeta de M3",
+ "igetx13d": "Rol de color del cuadrado del icono",
+ "zh5uv6bz": "Qué puntos de conexión dibuja",
+ "35l7ln93": "Los lados de los puntos de conexión; por defecto, los del nodo, y si no, los de direction de MFlow",
+ "j7zmfh6d": "Debajo del encabezado, dentro de la tarjeta",
+ "bqg5b15t": "En lugar del cuadrado del icono",
+ "lszhsbah": "Al final del encabezado (un estado, un botón de menú); los controles que contenga no inician un arrastre"
+}

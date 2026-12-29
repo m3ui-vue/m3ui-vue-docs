@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "El estado y las acciones del MFloorPlan que lo contiene, desde un componente en su slot <0>#overlay</0>. Fuera de él, la ref de template del plano tiene lo mismo en <1>plan.context</1> (así funcionan MFloorPlanToolbar y MFloorPlanInspector en cualquier lugar). Cada cambio hecho a través de él es un paso del historial de deshacer del plano.",
+ "iu5zo8i7": "Para un control que puede estar dentro del plano o en cualquier otro lugar, <0>useFloorPlanContext(plan?)</0> recibe la ref de template del plano (o su contexto, un getter, nada) y da un contexto calculado: el del plano indicado o, si no, el del que lo contiene o, si no, <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector y MFloorPlanLegend lo usan para su prop <2>plan</2>.",
+ "5kdzvc49": "Tu propia franja",
+ "fp6su6iz": "Cuenta mesas y asientos, y agrega una mesa para dos a través del plano (así deshacer la quita).",
+ "rabnqdgg": "Los v-model del plano (escribirlos no es un paso de deshacer; usa update)",
+ "wvjasy62": "Mesas seleccionadas, la zona / pared / decoración elegida, la herramienta de edición",
+ "pghocs4x": "Si se está editando, los tipos de decoración (incluidos + tuyos), los estados, su tamaño en unidades del plano",
+ "tq2rt0j0": "Agrega uno (en el centro del plano si no se indica posición), seleccionado o elegido",
+ "lrzgtqpk": "Cambia una mesa, área, pared o elemento de decoración: un paso de deshacer (los cambios rápidos y consecutivos a lo mismo cuentan como uno)",
+ "mjxrubu6": "Eliminar y Ctrl+D",
+ "qztbi9qj": "Une mesas (canMerge puede negarse) y las separa",
+ "i4adg3sl": "Historial",
+ "qr5zuwg9": "Alinea mesas, distribuye tres o más con el mismo espacio",
+ "6d4ckq36": "El nivel de zoom (1: el plano completo) y qué pueden hacer los botones de zoom",
+ "vmlgb3z5": "Lo que hacen los botones de zoom, con un resorte: para controles de zoom propios"
+}

@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Caret",
+ "78gjpx5k": "MTooltip's plain tooltip on any element, without wrapping it in a component: a short label for an icon button, a truncated name, a control that needs a hint. Same look and the same behavior as MTooltip.",
+ "5ho1mvq6": "Hover with the mouse, tab to them with the keyboard, or long-press them on a phone (the press doesn't click the button).",
+ "kbodvlrm": "Placement and delay",
+ "17kkq3o0": "An options object sets the side and the hover delay.",
+ "hc4e7l5d": "{ caret: true } adds a caret pointing at the element, as Compose's caretShape (TooltipDefaults.caretSize, 16×8dp). Under the element's middle above or below it, halfway down beside it; it moves with the tooltip when there's no room on its side.",
+ "grvwp0f8": "Reactive text, and turning it off",
+ "np6sy7td": "The text follows its binding (even while it shows), and { disabled } turns it off.",
+ "steo50u2": "Input as Compose's tooltips: a mouse shows it on hover, the keyboard on focus (not a click's focus), touch and pen on a long press, which swallows the click it ends in; after a long press it hides 1.5s after the finger lifts",
+ "2j69q8e2": "Escape hides it without closing a dialog around it, and any scroll hides it",
+ "j19688on": "While it shows, the element is described by it (<0>aria-describedby</0>); it's added to the end of <body>, so no parent clips it",
+ "87g4n01e": "For a rich tooltip (a title, content, actions), use <0>MTooltip</0> with <1>rich</1>",
+ "5kcgb78s": "What v-tooltip accepts",
+ "v7v43zab": "The text, with the defaults",
+ "qk5ptpqt": "The text and its settings",
+ "lek8cpdj": "The tooltip's text; nothing shows while it's empty",
+ "wgmau3ri": "Side of the element it shows on (default 'top'; start/end follow the text direction); it moves to the opposite side when its own has no room, and stays inside the window",
+ "t424qxxp": "Delay before it shows on hover or keyboard focus, in ms (default 600)",
+ "9hiihd91": "Never shows while true",
+ "rjre06zx": "A caret pointing at the element (Compose's caretShape): true for the default 16×8, or a size in px. It follows the tooltip when it moves to the other side. Off by default"
+}

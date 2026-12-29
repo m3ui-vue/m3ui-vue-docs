@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Umhüllt MIconButton und wechselt nach erfolgreichem Kopieren für resetDelay ms zu einem Häkchen.",
+ "e1gx1ajq": "In die Zwischenablage kopieren",
+ "qwe55v0x": "Löst copied mit dem kopierten Wert aus oder error, wenn der Browser das Schreiben in die Zwischenablage verweigert.",
+ "s96vpr65": "Text, der beim Klick in die Zwischenablage kopiert wird",
+ "c81w98in": "Icon im Ruhezustand",
+ "hobj6cyf": "Icon direkt nach erfolgreichem Kopieren",
+ "fxoj2vze": "aria-label im Ruhezustand; standardmäßig der Text copy der Locale",
+ "xgegcd5d": "aria-label direkt nach erfolgreichem Kopieren; standardmäßig der Text copied der Locale",
+ "gf24m2a7": "Visueller Stil (wie bei MIconButton)",
+ "9tcguvng": "Form des Buttons",
+ "5r1a4puo": "Deaktiviert den Button",
+ "1dsoa535": "Millisekunden, bis das Icon nach dem Kopieren in den Ruhezustand zurückkehrt",
+ "3rcf5peq": "Wird nach erfolgreichem Schreiben in die Zwischenablage mit dem kopierten Wert ausgelöst",
+ "lwm693lv": "Wird ausgelöst, wenn der Browser das Schreiben in die Zwischenablage verweigert"
+}

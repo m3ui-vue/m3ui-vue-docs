@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "Skrzynka odbiorcza: powiadomienia pogrupowane według dni z czasem względnym, oznaczone nieprzeczytane, filtr Wszystkie / Nieprzeczytane, oznaczanie wszystkich jako przeczytane oraz odrzucanie przesunięciem palcem (przyciskiem albo klawiszem Delete). Lista to v-model. Umieścisz ją, gdzie chcesz: w menu pod dzwonkiem, w arkuszu bocznym, na stronie. Do przelotnych toastów służy <0>useNotification()</0>.",
+ "hf43281k": "Pod dzwonkiem",
+ "b30w9ngk": "Dzwonek pokazuje liczbę nieprzeczytanych. Otwórz jedno powiadomienie, przesuń inne w bok (albo najedź na nie, aby zobaczyć przyciski), odfiltruj nieprzeczytane lub zasymuluj nadejście nowego.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model): czytanie i odrzucanie zmieniają tę listę.",
+ "yal6zf75": "Tytuł nagłówka; domyślnie „Powiadomienia” z locale, pusty ukrywa nagłówek.",
+ "6voo1uxl": "Filtr Wszystkie / Nieprzeczytane.",
+ "2wxy99nn": "Przesunięcie w bok, przycisk odrzucania lub klawisz Delete usuwa powiadomienie.",
+ "twdn156v": "Ogranicza wysokość listy, która przewija się wtedy wewnątrz (nagłówki dni pozostają przyklejone).",
+ "diwzdpge": "Kliknięto powiadomienie (lub naciśnięto Enter): zostaje też oznaczone jako przeczytane.",
+ "25v4trrv": "Odrzucono powiadomienie.",
+ "fhyo93c5": "Lista się zmieniła.",
+ "goj6wztj": "Treść pojedynczego powiadomienia.",
+ "maf2npgg": "To, co widać, gdy lista jest pusta."
+}

@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "Leading Material Symbol icon",
+ "l0ce555x": "Compact elements for filters, input, or actions — named semantic tones or any CSS color, with optional icon, click, selection, and removal support. With <0>type</0> it's one of Material 3's four chips instead: assist, filter, input or suggestion.",
+ "ib7ahg52": "Material 3 Chips",
+ "bgey6t7s": "With type, MChip is one of Material 3's four chips. Assist chips start an action; suggestion chips offer one; filter chips toggle (v-model:selected) with a check that slides in; input chips hold something the user entered, with an avatar and a remove button. Assist, filter and suggestion chips also come elevated.",
+ "0u8o6wxi": "Tones",
+ "ur0t7j90": "Named semantic tones and custom CSS colors.",
+ "oqo4ip37": "With Icons & Interaction",
+ "wsza0eap": "Clickable, selectable, and disabled chips. A selected chip's shape morphs into a full pill.",
+ "wjvr8076": "Removable Chips",
+ "65uajpw8": "Chips that can be dismissed via the remove event.",
+ "1i1h8qsp": "Color tone or any CSS color string",
+ "ac8t0ja4": "Selected/active state — the chip's shape morphs from a rounded rect to a full pill when selected",
+ "bvi2fe8e": "Show a remove (X) button",
+ "qprx6ioa": "Makes the chip an interactive <button> with hover/press/focus feedback (otherwise renders as a plain <span>)",
+ "ri1q926u": "One of Material 3's four chips, styled by the spec and always interactive (tone doesn't apply): assist (an action), filter (on/off with v-model:selected; a check slides in while selected), input (a piece of user input, with an #avatar slot and removable), suggestion. Leave unset for the generic tone-colored chip",
+ "pexqrnuy": "Typed assist, filter and suggestion chips: surface-container-low with elevation 1 instead of an outline",
+ "40fghv50": "Typed chips: a trailing Material Symbol icon (e.g. arrow_drop_down on a filter chip that opens a menu)",
+ "mfsnzir5": "Emitted when a clickable, non-disabled chip is clicked",
+ "rmmur78v": "Emitted when the remove (X) button is clicked (removable only)",
+ "1y4e9ord": "Filter and input chips: emitted on click with the new selected state — powers v-model:selected"
+}

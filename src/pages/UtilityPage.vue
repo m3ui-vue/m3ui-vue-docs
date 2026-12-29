@@ -6,7 +6,7 @@ const components = [
   { name: 'MScheme', description: 'Paints its content with its own color scheme, from a seed color or an image\'s dominant color.' },
   { name: 'MFileUpload', description: 'Drag-and-drop file upload zone with previews and progress tracking.' },
   { name: 'MImageCropper', description: 'Crop a picture to a frame you drag and resize, at an aspect or free, square or round; rotate, flip and export.' },
-  { name: 'MDragDropList', description: 'Reorder a list of items via native HTML5 drag-and-drop.' },
+  { name: 'MDragDropList', description: 'Reorder a list by dragging, with a mouse, a finger or the keyboard.' },
   { name: 'MSwipeToDismiss', description: 'Swipe content left or right to dismiss it, uncovering actions behind.' },
   { name: 'MSwipeActions', description: 'A row that reveals actions when swiped sideways, also reachable by keyboard.' },
   { name: 'MSelectionBox', description: 'Rubber-band selection over any items, with Shift to add and Ctrl / ⌘ to toggle.' },

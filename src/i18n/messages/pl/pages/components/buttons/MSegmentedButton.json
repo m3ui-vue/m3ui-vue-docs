@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "Wybór wielu",
+ "stft8ac4": "Pozwala zaznaczyć wiele opcji",
+ "lmgrnerv": "Emitowane przy zmianie zaznaczenia – obsługuje v-model",
+ "oh57uwff": "Rząd złączonych segmentów do wyboru z małego zestawu powiązanych opcji – jednej lub wielu.",
+ "ul5as39v": "Wybór jednego",
+ "2dymoabz": "Aktywny może być tylko jeden segment naraz. Segmenty dzielą szerokość po równo; w zaznaczonym na sprężynie pojawia się znacznik, a etykieta przesuwa się w bok, aby pozostać na środku.",
+ "z0q61pr5": "Aktywnych może być kilka segmentów jednocześnie. Gdy segment ma ikonę, ikona i znacznik płynnie się przenikają.",
+ "guh5bos1": "Wybrana wartość lub wartości z multiSelect (v-model); typowane według wartości opcji (MSegmentedButton jest generyczny względem V extends string | number)",
+ "bz9325ii": "Gęstość przycisków",
+ "ncnhhmrb": "Kolor zaznaczonego segmentu",
+ "0prhyxf4": "Wewnątrz MForm lub z rules segment musi być zaznaczony",
+ "if71uj9z": "Wartość opcji. Otypuj opcje (SegmentedOption<'a' | 'b'>[] lub as const), a v-model dostanie ten typ",
+ "o44pqbhl": "Tekst segmentu",
+ "iozs62l6": "Nazwa ikony Material Symbol. Widoczna przed zaznaczeniem; po zaznaczeniu przechodzi płynnie w znacznik",
+ "8f9gly2z": "Wyłącza segment"
+}

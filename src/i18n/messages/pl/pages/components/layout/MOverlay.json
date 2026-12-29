@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Pełnoekranowa nakładka ze scrimem i teleportem do body.",
+ "l21xk63w": "Pełnoekranowa nakładka ze scrimem i teleportem do body. Uniwersalny element niskiego poziomu – treść w slocie domyślnym zależy wyłącznie od ciebie.",
+ "m1nsfpvx": "Nakładka",
+ "egb9mhd6": "Przeglądarka pełnoekranowa",
+ "9qftcsv7": "Bez scrimu to twoje klasy nadają kolor i układ warstwie treści (trafiają właśnie na nią, nad scrimem, a nie na teleportowany element zewnętrzny), więc powstaje przeglądarka zdjęć lub relacji. closeOnEscape i lockScroll robią to, czego potrzebuje okno modalne; Escape trafia do tego, co otwarto jako ostatnie, więc przy otwartym oknie dialogowym najpierw zamyka właśnie je. transition odtwarza twoją własną animację wejścia i wyjścia.",
+ "o2l8xeuu": "Steruje widocznością (v-model)",
+ "zavupfqi": "Pokazuje ciemne tło",
+ "8bcpibyb": "Zamyka po naciśnięciu Escape. Korzysta z tego samego stosu Escape biblioteki co MDialog i arkusze, więc okno dialogowe lub menu otwarte nad nakładką dostaje Escape jako pierwsze",
+ "1zx4wowi": "Blokuje przewijanie strony, gdy nakładka jest otwarta (blokada wspólna z innymi powierzchniami modalnymi biblioteki, więc można je bezpiecznie nakładać)",
+ "rpznxlao": "Nazwa <Transition> (twoje klasy CSS) odtwarzanego zamiast domyślnego zanikania. Nakładka jest teleportowana, więc zdefiniuj klasy globalnie (w <style> bez scoped albo przez :global() w stylu scoped)",
+ "s4jzyyfg": "Emitowane z wartością false po kliknięciu scrimu (lub naciśnięciu Escape przy closeOnEscape), do obsługi v-model"
+}

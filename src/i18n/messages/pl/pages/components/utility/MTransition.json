@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Animuje też pierwszy widok",
+ "is7w3boe": "Przejścia między widokami z Material 3. Shared axis wsuwa nowy widok z boku, gdy stary się wysuwa, a oba płynnie zmieniają przezroczystość – do nawigacji w przód i wstecz (przy powrocie przekaż reverse). Fade through wygasza stary widok i pokazuje nowy z lekkim powiększeniem – dla niepowiązanych miejsc, np. zakładek paska nawigacji. Opakuj widok i zmieniaj jego key; działa też wokół komponentu z RouterView.",
+ "0tf1ohjm": "Shared axis",
+ "68ucqzyf": "Wejdź głębiej i wróć: ruch do przodu wsuwa widok od końca, a powrót od początku.",
+ "a7h4biff": "Fade through",
+ "4dlw41ix": "Przełączaj zakładki: stara treść zanika, a nowa pojawia się z lekkim powiększeniem.",
+ "bamillvb": "shared-axis przesuwa widoki, między którymi istnieje relacja w przód/wstecz; fade-through płynnie przechodzi między niepowiązanymi miejscami",
+ "m6rovobl": "Shared axis: odtwarza wersję wsteczną (nowy widok wsuwa się od strony początkowej, pod starym)",
+ "3u30rynk": "Bieżący widok. Nadaj mu key, który zmienia się razem z nim (lub użyj v-if / v-else); podczas animacji oba widoki nachodzą na siebie"
+}

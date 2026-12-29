@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "La question",
+ "nwz7rpx2": "Explique pourquoi l’application a besoin d’une autorisation avant que le système ne la demande, comme le recommande Android : une boîte de dialogue M3 avec l’icône de l’autorisation, son utilité, <0>Continuer</0> (puis la demande du système lui-même) et <1>Pas maintenant</1>. Une fois que l’utilisateur l’a refusée définitivement, le système ne la demande plus ; <2>denied</2> en fait alors la porte de sortie : ce qu’il faut changer et <3>Ouvrir les paramètres</3>. Basé sur MDialog ; ce n’est pas un composant de la spécification M3. Dans une application Capacitor, <4>usePermission()</4> le pilote à partir des appels d’autorisation d’un plugin.",
+ "6g6d94px": "Avant de demander",
+ "4hfju8ew": "Demandez l’autorisation quand la fonctionnalité en a besoin, pas au démarrage. Activez denied pour voir l’état de refus définitif.",
+ "jc21bs7w": "Le Material Symbol de l’autorisation (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "Ce que l’application en fait, en une ou deux phrases",
+ "lvu0gs0z": "Refusée définitivement : le système ne la demandera plus, les paramètres sont donc proposés à la place de Continuer",
+ "fneacwar": "Le texte après un refus (par défaut : text)",
+ "uzpkri3w": "Masque Ouvrir les paramètres quand l’application ne peut pas les ouvrir (il ne reste alors que le bouton Fermer)",
+ "v92ljj2a": "Remplace le texte (une liste de ce que permet l’autorisation, une illustration)",
+ "35mf1322": "Chaque bouton la ferme d’abord, la demande du système ne s’ouvre donc jamais par-dessus",
+ "6i7jq4gv": "Continuer : le moment d’interroger le système",
+ "ifb61ep3": "Pas maintenant, Échap, retour ou le scrim",
+ "7jrtumwi": "Ouvrir les paramètres (uniquement avec denied)"
+}

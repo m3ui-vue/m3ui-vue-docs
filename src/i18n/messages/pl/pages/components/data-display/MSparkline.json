@@ -1,0 +1,23 @@
+{
+ "yip4cq59": "Interaktywnie",
+ "b38tdxge": "Mały wykres trendu, rysowany jako SVG bez biblioteki wykresów: linia, obszar lub słupki, do umieszczenia obok liczby w karcie statystyk, tabeli lub na liście. Wypełnia swoje pudełko (rozmiar nadajesz klasami), a gdy dane się zmieniają, kształt przechodzi do nowych wartości na sprężynie. Czytniki ekranu zamiast rysunku odczytują podsumowanie danych.",
+ "0tgwpb8n": "Ten sam tydzień jako linia, obszar i słupki.",
+ "jiv58prb": "Karty statystyk na żywo",
+ "akibrset": "Z MAnimatedNumber: co dwie sekundy nowy punkt, linia przesuwa się na sprężynie, a liczba się przewija.",
+ "p83k37mc": "Na liście",
+ "lxbsoymo": "Lista obserwowanych: każda linia na zielono lub czerwono względem wczorajszego zamknięcia, narysowanego jako przerywana linia bazowa.",
+ "1sahvjtc": "Najedź na wykres: hover podaje indeks pod wskaźnikiem, tutaj pokazany z MAnimatedNumber.",
+ "bh86cb6n": "Wartości, od najstarszej",
+ "dmjp9hjy": "Linia, linia z delikatnym wypełnieniem pod spodem lub słupki",
+ "6zavlwd6": "Rola koloru M3 (primary, tertiary, error, success...) lub dowolny kolor CSS",
+ "y4201t75": "Gładka krzywa przez punkty (monotoniczna: nigdy nie wychodzi poza ich wartości) zamiast prostych odcinków",
+ "euxl2pfy": "Kropka na ostatnim punkcie (linia i obszar)",
+ "hvix06p8": "Grubość linii w px",
+ "qk4mxzig": "Ustala dół skali (w przeciwnym razie najniższa wartość, a dla słupków 0)",
+ "lvrvpm9u": "Ustala górę skali (w przeciwnym razie najwyższa wartość)",
+ "nt0gfrgs": "Przerywana linia odniesienia na tej wartości: cel, wczorajsze zamknięcie",
+ "zrd3t9do": "Kropka podąża za wskaźnikiem, a hover jest emitowane z indeksem pod nim",
+ "hyjax014": "Nazwa dostępnościowa; domyślnie podsumowanie danych (pierwsza, ostatnia, najniższa, najwyższa) w języku aplikacji",
+ "erkyzl7y": "Przejście do nowych danych na sprężynie; false (lub ograniczony ruch) przeskakuje od razu",
+ "b3akewfl": "Z interactive: indeks punktu pod wskaźnikiem albo null, gdy wskaźnik opuści wykres"
+}

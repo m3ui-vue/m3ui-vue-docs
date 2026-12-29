@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Posição predefinida em um canto ou uma borda",
+ "8mtcymgj": "Distância das bordas ao usar placement (vale para os dois eixos)",
+ "0jwi15vk": "Deslocamento horizontal; substitui offset no eixo X",
+ "v8f3u6r4": "Deslocamento vertical; substitui offset no eixo Y",
+ "mctq5pqu": "Deslocamento à direita",
+ "xru168f6": "Deslocamento inferior",
+ "ydcyhucv": "Define todos os lados como 0",
+ "wa41k6h4": "A mesma API do MAbsolute, mas com <0>position: fixed</0>. Posiciona os elementos em relação à área visível, não a um ancestral posicionado.",
+ "qbtdr56n": "Posicionamento fixo",
+ "quglx8jg": "Use o MFixed para fixar elementos na área visível. Suporta as mesmas props placement, offset, offsetX e offsetY do MAbsolute.",
+ "r2z3b0l7": "Deslocamento superior (número = px)",
+ "zqechkmx": "Deslocamento à esquerda"
+}

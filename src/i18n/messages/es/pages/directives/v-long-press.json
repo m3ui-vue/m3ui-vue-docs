@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Modo de selección",
+ "41nirvgb": "El handler, con los valores por defecto",
+ "ixokdh3l": "El handler y sus ajustes",
+ "vt3ywa6p": "Desactivada mientras sea true",
+ "dfvscqbn": "Llama a una función cuando se mantiene presionado un elemento, con un dedo, un lápiz o el mouse. Un botón con pulsación larga no hace además clic, el menú de pulsación larga del navegador no se abre, y mover el dedo (un desplazamiento) la cancela.",
+ "l81q0vkf": "Haz clic en el botón y luego mantenlo presionado. El atributo data-long-pressing lo encoge mientras lo sostienes.",
+ "hc4z1xm9": "El patrón habitual en un teléfono: mantener presionada una foto empieza la selección y, después, los toques seleccionan. Desplazarse sobre la cuadrícula no lo activa.",
+ "gejtqd4l": "Solo cuenta el botón principal (clic izquierdo, táctil, lápiz). El handler recibe el <0>pointerdown</0> que inició la presión, para conocer su posición",
+ "qvicp80h": "Una vez que se activa, se descarta el clic en el que termina la presión, y también el menú contextual del navegador (y el globo de copiar/compartir de iOS)",
+ "uiiou8mg": "En pantallas táctiles, un desplazamiento mueve el dedo más allá de la tolerancia, así que recorrer una lista de elementos con pulsación larga no los activa",
+ "mn52cfgl": "Lo que acepta v-long-press",
+ "uhbkeml4": "Se llama cuando la presión duró lo suficiente, con el pointerdown que la inició",
+ "mc9wmqqd": "Cuánto tiempo hay que mantener presionado, en ms (por defecto, 500)",
+ "z3tp316c": "Cuánto (px) se puede mover el puntero antes de que cuente como desplazamiento o arrastre y la cancele (por defecto, 10)",
+ "wkvf366w": "Una vibración corta cuando se activa, si el dispositivo lo admite (por defecto, true)",
+ "1294cq9t": "También con el mouse (por defecto, true); false es solo para táctil y lápiz"
+}

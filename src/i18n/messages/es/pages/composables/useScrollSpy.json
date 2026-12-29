@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "El motor detrás de MScrollSpy, para tu propio marcado: qué sección de una página o de una caja con scroll se está leyendo. La activa es la última sección cuya parte superior pasó la línea de offset, y al final del scroll gana la última sección aunque sea demasiado corta para llegar hasta ahí. Un IntersectionObserver que observa esa línea detecta los cruces y un listener de scroll pasivo cubre el resto. No es una API de M3 (es un extra).",
+ "4ocoomfd": "Una barra de capítulos",
+ "1kmq4czu": "Una barra fija dentro de la caja muestra el capítulo que se está leyendo; sus botones saltan con scrollTo. El offset es el alto de la barra.",
+ "elskoshc": "Detecta qué sección se está leyendo; se detiene cuando el componente se desmonta. No hace nada en el servidor",
+ "r4ptfsf4": "Un selector CSS (se busca dentro de root cuando es un elemento), o un array de elementos y/o ids, en el orden del documento",
+ "hf1ber7c": "El contenedor de scroll (por defecto: el ancestro con scroll más cercano a la primera sección, o la ventana)",
+ "m4atbbqm": "Px desde la parte superior del área de scroll hasta la línea que tiene que pasar una sección, p. ej. un encabezado fijo; scrollTo también detiene ahí las secciones (0 por defecto)",
+ "0wbb5664": "Mantiene sincronizado el hash de la URL; 'push' agrega una entrada al historial por cada scrollTo, y el scroll manual la reemplaza. Si al iniciar el hash nombra una sección, hace scroll hasta ella (false por defecto)",
+ "c358radn": "Id de la sección activa, null por encima de la primera",
+ "w4r4bodm": "Su índice en targets, -1 por encima de la primera",
+ "o5cwvgfj": "Ids de las secciones encontradas",
+ "itdna7rc": "Hace scroll hasta llevar una sección a la línea de offset (suave por defecto, instantáneo con movimiento reducido). Queda activa hasta que termina el scroll o la persona hace scroll, sin parpadear por las secciones intermedias",
+ "kqkkp994": "Vuelve a buscar las secciones después de que cambia el contenido"
+}

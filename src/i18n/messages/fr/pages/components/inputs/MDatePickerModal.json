@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "Sélection de l’année",
+ "huss0rt8": "Saisir la date au clavier",
+ "0bpxe19f": "Dates sélectionnables",
+ "3emxhsa4": "Les jours qui peuvent être choisis, en plus de min/max (SelectableDates.isSelectableDate de Compose) : appelée avec chaque jour au format YYYY-MM-DD ; false l’affiche désactivé et le refuse à la saisie",
+ "s9umuugt": "MDatePickerModal fonctionne toujours, mais sera supprimé dans une prochaine version majeure. Utilisez plutôt <0>MDatePicker</0> avec <1>mode=\"modal\"</1> (un champ qui ouvre cette même boîte de dialogue), ou <2>MDatePickerInline</2> dans un <3>MDialog</3>.",
+ "615cs1n6": "Un sélecteur de date modal et centré, le DatePickerDialog de Compose autour d’un DatePicker : la grille du mois ou, avec le bouton bascule de l’en-tête, la date saisie dans l’ordre de la locale, puis Cancel / OK. Son contenu est le même que celui de MDatePickerInline (le sélecteur posé dans la page) et de MDatePicker avec mode=\"modal\".",
+ "neqdldoz": "Sélecteur de date modal",
+ "dsshfq4u": "Sélecteur de date modal avec modes calendrier et saisie au clavier. Passez de la vue calendrier à la saisie de texte avec l’icône de modification. Touchez le titre du mois pour passer à une autre année.",
+ "0zr9fjut": "Le titre du mois (avec ▾) ouvre une grille d’années, comme dans M3 : choisissez-en une pour y aller en gardant le mois, puis choisissez le jour. Les flèches parcourent la grille. Ici, une date de naissance : yearRange propose les années 1920 à 2100 et max (aujourd’hui) désactive celles qui suivent l’année en cours, comme Compose avec ses dates sélectionnables.",
+ "0cgq6chl": "display-mode=\"input\" l’ouvre sur le DateInput de Compose : un champ avec contour qui n’accepte que des chiffres et affiche les séparateurs de la locale (DD/MM/YYYY en Espagne, MM/DD/YYYY aux États-Unis). Une date qui n’existe pas, sort de yearRange ou n’est pas autorisée affiche l’erreur de Compose et laisse OK désactivé. L’icône de calendrier de l’en-tête revient à la grille.",
+ "mwti69si": "selectableDates décide jour par jour lesquels peuvent être choisis, en plus de min/max (SelectableDates de Compose) : ici, seulement les jours de semaine. Un week-end saisi au clavier est refusé avec « Date not allowed ». selectableYears fait de même pour des années entières.",
+ "smqpgey4": "Date sélectionnée au format YYYY-MM-DD (v-model)",
+ "5vboexvk": "Première et dernière années proposées par la grille des années (ouverte depuis le titre du mois) et acceptées pour une date saisie ; les années sans aucun jour entre min et max sont désactivées",
+ "jahi5svu": "Divise le titre du mois en un bouton de mois (une grille des douze mois, pour en atteindre un d’un seul geste) et un bouton d’année (la grille des années). Absent de M3, dont les sélecteurs ne sautent que d’année en année ; réglable pour toute l’application avec createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })",
+ "tbyr53t8": "Le mode à l’ouverture : la grille du mois, ou la date saisie dans l’ordre de la locale (initialDisplayMode = DisplayMode.Input de Compose). v-model:display-mode conserve le choix du bouton bascule pour la fois suivante",
+ "mm2wv1or": "Émis lorsqu’une date est confirmée — alimente v-model"
+}

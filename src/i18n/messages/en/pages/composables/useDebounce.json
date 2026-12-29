@@ -1,0 +1,13 @@
+{
+ "hwgfccfd": "Runs a function only after calls to it stop for a moment: search as you type without a request per keystroke, save a draft after the user pauses. A pending call is dropped when the component unmounts.",
+ "890ggpyv": "Search as you type",
+ "gd2pfld5": "Type quickly: one request goes out 400ms after you stop.",
+ "3osl0c4c": "Call it inside <0>setup</0>: it registers an unmount hook to cancel",
+ "a9co8hnm": "Trailing only: <0>fn</0> runs at the end of the pause, never on the first call",
+ "8prjeew5": "For a text field alone, MTextField's own <0>debounce</0> prop and <1>@debounced</1> event do the same without this composable",
+ "quo907n8": "Waits until calls stop for ms milliseconds, then calls fn once with the last arguments",
+ "iiq2rvgk": "The function to debounce",
+ "liqgmd2v": "Quiet time in milliseconds before fn runs",
+ "64729xvq": "Call this instead of fn; each call restarts the wait",
+ "yx8tex96": "Drops a pending call. Also runs by itself when the component unmounts"
+}

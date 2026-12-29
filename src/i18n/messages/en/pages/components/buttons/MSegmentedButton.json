@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "Multi Select",
+ "stft8ac4": "Allow multiple selections",
+ "lmgrnerv": "Emitted on selection change — powers v-model",
+ "oh57uwff": "A row of joined segments for choosing between a small set of related options — single or multi select.",
+ "ul5as39v": "Single Select",
+ "2dymoabz": "Only one segment can be active at a time. Segments share the width equally; the selected one shows a check that springs in while its label slides aside to stay centered.",
+ "z0q61pr5": "Multiple segments can be active simultaneously. With an icon, the icon and the check crossfade.",
+ "guh5bos1": "Selected value, or values with multiSelect (v-model); typed after the options' values (MSegmentedButton is generic over V extends string | number)",
+ "bz9325ii": "Button density",
+ "ncnhhmrb": "Selected segment color",
+ "0prhyxf4": "Inside an MForm or with rules, a segment must be selected",
+ "if71uj9z": "Option value. Type the options (SegmentedOption<'a' | 'b'>[], or as const) and v-model gets that type",
+ "o44pqbhl": "Segment text",
+ "iozs62l6": "Material Symbol icon name. Shown while unselected; crossfades with the check when selected",
+ "8f9gly2z": "Disables the segment"
+}

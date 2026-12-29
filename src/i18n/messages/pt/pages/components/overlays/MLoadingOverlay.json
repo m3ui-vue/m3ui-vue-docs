@@ -1,0 +1,20 @@
+{
+ "ihtynova": "Tela cheia",
+ "wvwlpiwm": "Uma sobreposição com spinner e texto, colocada sobre um conteúdo pelo slot <0>#content</0> ou cobrindo toda a área visível com <1>fullscreen</1>.",
+ "2y0wiu16": "Sobreposição inline em um card",
+ "xk0dcx5u": "Envolva o conteúdo no slot #content para sobrepor a ele um estado de carregamento.",
+ "g0ellch2": "Tamanhos do spinner",
+ "xwsxmj25": "Use spinnerSize para controlar o tamanho do indicador de carregamento.",
+ "jsz085ql": "Com texto",
+ "0o71mg6h": "Exiba uma mensagem abaixo do spinner para informar o usuário.",
+ "gbhn88qr": "Fundo opaco",
+ "fhj25839": "Por padrão, a sobreposição é uma superfície translúcida e desfocada. Defina opaque para usar um fundo sólido.",
+ "r9cpgcl4": "Com fullscreen, a sobreposição vai por Teleport para o <body> e cobre toda a área visível, e não só o slot #content: útil para um estado de carregamento global do app.",
+ "7ysbagvy": "Exibe/oculta a sobreposição",
+ "03uiman4": "Mensagem de carregamento exibida abaixo do spinner",
+ "4q0j61ic": "Cobre toda a área visível por meio de um Teleport, em vez de só o slot #content",
+ "4azh6rz5": "Fundo surface sólido em vez de um translúcido e desfocado",
+ "ekch5trp": "Tamanho do spinner em px",
+ "2zvjlkgi": "O conteúdo sobre o qual a sobreposição fica (usado só quando fullscreen é false)",
+ "7nm3r3hj": "Conteúdo adicional exibido abaixo do spinner e do texto, nos dois modos"
+}

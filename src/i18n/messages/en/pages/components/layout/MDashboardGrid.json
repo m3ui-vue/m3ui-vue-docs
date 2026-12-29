@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "A dashboard people rearrange: drag a widget to move it (the rest make room and float up), drag its corner to resize it, everything on springs. A finger picks a widget up with a long press, so the page still scrolls; the keyboard does it all too (Space, arrows, Shift and arrows, Escape). The layout is the v-model, in grid cells, ready to save; the content is yours. Narrow, it stacks in one column. The layout functions (moveItem, compactLayout, normalizeLayout) are exported too.",
+ "fk8irvrh": "An analytics dashboard",
+ "h2whgubb": "Move a card by its title bar (handle), resize it from its corner, or Tab to one and press Space. The pinned notice is static: the others flow around it. Turn editing off to lock it.",
+ "oysh6zsr": "A home screen of your own",
+ "boo8ttw1": "Widgets of different kinds that adapt to their size: widen the weather for its forecast, the clock for its seconds, the team for names (container queries). The checkboxes and the note work without starting a drag. Add widgets from the catalog, remove them with their ✕ (data-dashboard-action), and the layout is saved in this browser.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } in cells (v-model); other fields of yours ride along. Overlapping or out-of-range input is fixed up.",
+ "71dohmmv": "Columns.",
+ "i2nvi53d": "A row's height and the gap between cells, in px.",
+ "uzyj6i94": "Let people move and resize widgets (mouse, a long press with a finger, or the keyboard).",
+ "neq8mw7g": "A resize handle on each widget's corner.",
+ "0nf3ga7z": "Only start a drag from an element matching this selector (a title bar), instead of anywhere on the widget.",
+ "uq6dqo89": "Below this width (the grid's own) the widgets stack in one column, in reading order.",
+ "jxetseu4": "The layout changed: save it.",
+ "pfgh8ewi": "A widget's content. Controls inside it (buttons, links, inputs, [data-dashboard-action]) don't start a drag."
+}

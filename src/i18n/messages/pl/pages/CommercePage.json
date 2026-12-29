@@ -1,0 +1,8 @@
+{
+ "okquhfmn": "Elementy sklepu: ceny, karty produktów, koszyk i jego podsumowanie, do pary z MProductConfigurator (opcje produktu), MCreditCardInput, MTrackingTimeline i MReceipt. Każdą cenę rysuje MPrice, więc jedno ustawienie dla całej aplikacji, <0>createM3UI({ defaults: { MPrice: { currency: 'EUR' } } })</0>, określa walutę całego sklepu. Z głównego punktu wejścia, bez zależności; stan koszyka pozostaje po twojej stronie.",
+ "ix7rfzvc": "Cena w języku i walucie aplikacji, z przekreśloną poprzednią ceną, rabatem, jednostką, groszami w indeksie górnym, napisem „za darmo” i animowaną sumą.",
+ "xc2gbq1b": "Kompaktowa pigułka − 2 +, w której można też wpisać liczbę, a jej − przy minimum zamienia się w usuwanie.",
+ "olt6f1iq": "Produkt ze zdjęciami, plakietkami, oceną i ceną, przełącznikiem ulubionych i przyciskiem dodawania, który zmienia się w licznik ilości.",
+ "b7u5s4ws": "Pozycja koszyka: miniatura, opcje, licznik ilości i animowana suma; tylko do odczytu w podsumowaniu zamówienia.",
+ "a7leeosy": "Suma częściowa, rabat, dostawa, podatki i suma końcowa, pole kuponu i przycisk zamówienia."
+}

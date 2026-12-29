@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "Z mapą",
+ "ebv3ajxh": "W formularzu",
+ "he0g7mcl": "Tak jak w MTextField.",
+ "mc61njpg": "Pole adresu do dowolnego formularza: wyszukuje miejsca i wyświetla je pod polem do wyboru, a wybrane miejsce, razem ze współrzędnymi, trafia do v-model. Nie potrzebuje mapy. Domyślnie pyta Nominatim z OpenStreetMap, którego publiczny serwer nie pozwala na wyszukiwanie w trakcie pisania, więc szuka dopiero Enter (pole o tym informuje); z własnym geokoderem <0>instant</0> wyszukuje w trakcie pisania. Ma wspólny <1>provider</1> z <2>MMapSearch</2>.",
+ "jkz9u8i1": "Formularz dostawy: wpisz ulicę i naciśnij Enter, a potem wybierz ją strzałkami i klawiszem Enter albo kliknięciem. Formularz dostaje miejsce pokazane poniżej, razem ze współrzędnymi. Późniejsza edycja adresu je czyści.",
+ "pmsepnzs": "To samo pole nad MMap: wybór miejsca przenosi tam mapę i je oznacza. Jego provider szuka w Argentynie i preferuje okolice Córdoby (countryCodes i viewbox). Tym razem z obramowaniem.",
+ "z8jjsrlb": "Ref szablonu udostępnia <0>search()</0>, <1>clear()</1> i <2>focus()</2>. Pamiętaj o <3>zasadach korzystania z Nominatim</3> (jedno wyszukiwanie na sekundę, bez autouzupełniania, identyfikujący nagłówek referrer) albo skieruj <4>url</4> na własny serwer.",
+ "h1e9xvks": "Wybrane miejsce (v-model): { label, lngLat, bbox?, type? }. Edycja tekstu po wyborze ustawia je z powrotem na null.",
+ "9j6gv8sf": "Gdzie szukać: nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) lub twoja własna funkcja (query, signal) => Promise<MapSearchResult[]>, taka sama jak w MMapSearch.",
+ "hrzwmjgu": "Wyszukuje w trakcie pisania, z debounce, dla providerów, którzy na to pozwalają. Publiczny serwer Nominatim nie pozwala: domyślnie wyszukuje Enter.",
+ "dj0d9f3z": "Opóźnienie przed wyszukiwaniem w trakcie pisania, w ms.",
+ "8wyj0vz1": "Liczba znaków potrzebna do wyszukiwania.",
+ "nmewsusy": "Etykieta pola; domyślnie „Adres”, tekst z locale.",
+ "assh5ct0": "Styl pola.",
+ "kr2qp554": "Material Symbol po lewej (lub dowolna treść w slocie #leading)",
+ "9dpv96k0": "Walidacja, tak jak w MTextField (zobacz MForm). W MAddressField sprawdzane jest wybrane miejsce, więc required wymaga wybrania miejsca.",
+ "wcsk7jqv": "Wybrano miejsce albo zmieniono tekst po jego wybraniu (null).",
+ "xvi1t8re": "Wybrano miejsce."
+}

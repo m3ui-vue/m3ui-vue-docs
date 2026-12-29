@@ -1,0 +1,22 @@
+{
+ "pexwfn6k": "Certyfikat lub dyplom do druku za kurs, nagrodę lub szkolenie. Przy każdej szerokości zachowuje proporcje A4 i skaluje razem z nią tekst (jednostki container query), więc ten sam komponent sprawdza się jako miniatura, na ekranie i na papierze. <0>print()</0> drukuje sam certyfikat na stronie A4. Podpisy mogą zawierać obraz, na przykład narysowany w <1>MSignaturePad</1>.",
+ "ag80a535": "Zbuduj własne",
+ "jc9gi03o": "Możesz tu zmienić wszystkie teksty, wygląd, kolor, pieczęć i orientację. Podpisz się w polu, aby umieścić podpis nad pierwszą linią, a potem wydrukuj.",
+ "8u3e9w4t": "Nagroda, w pionie, z własnym kolorem pieczęci",
+ "wf1egd2a": "orientation=\"portrait\" i color=\"tertiary\"; miniatura zachowuje te same proporcje.",
+ "khsmjyw1": "Wymagany. Kto go otrzymuje",
+ "8fwh3xnx": "Duży tytuł",
+ "aavv494k": "Wiersz przed imieniem i nazwiskiem",
+ "1l1z22mv": "Za co jest przyznawany",
+ "u3uma9pn": "Organizacja, która go wydaje, u góry",
+ "eaxrjtfm": "Data przyznania, wyświetlana nad linią",
+ "9n927iaz": "Numer certyfikatu lub kod weryfikacyjny",
+ "217gi2kn": "{ name, role?, image? }; image to URL lub data URL, np. z MSignaturePad",
+ "84dcy4vx": "Podwójna ramka i czcionka szeryfowa, kolorowy pas lub cienka linia",
+ "wd6h9xri": "Akcent: rola lub dowolny kolor CSS",
+ "1oksec7y": "Ikona w pieczęci; false ją ukrywa",
+ "y1q0kms3": "Orientacja A4",
+ "hw4g49lx": "Logo wydawcy",
+ "592cavy2": "Zastępuje pieczęć",
+ "9wl8qni3": "Dodatkowa treść pod opisem (ocena, godziny, kod QR do weryfikacji)"
+}

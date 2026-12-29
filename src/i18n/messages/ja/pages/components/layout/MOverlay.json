@@ -1,0 +1,13 @@
+{
+ "q4su7114": "scrim 付きで body に teleport する、全画面のオーバーレイ。",
+ "l21xk63w": "scrim 付きで body に teleport する、全画面のオーバーレイです。汎用の低レベルな部品で、コンテンツはデフォルト slot で自由に決められます。",
+ "m1nsfpvx": "オーバーレイ",
+ "egb9mhd6": "全画面ビューアー",
+ "9qftcsv7": "scrim をなくすと、指定したクラスがコンテンツのレイヤーの見た目と配置を決めます（クラスは teleport されたラッパーではなく、scrim の上にあるこのレイヤーに付きます）。これで写真やストーリーのビューアーになります。closeOnEscape と lockScroll は、モーダルに必要な動作を加えます。Escape は最後に開いたものに届くため、ダイアログが開いていれば先にダイアログが閉じます。transition で、独自の表示と非表示のアニメーションを再生できます。",
+ "o2l8xeuu": "表示を制御する（v-model）",
+ "zavupfqi": "暗い背景を表示する",
+ "8bcpibyb": "Escape で閉じる。ライブラリの Escape スタックを MDialog やシートと共有しているため、上に開いたダイアログやメニューが先に Escape を受け取る",
+ "1zx4wowi": "開いている間、ページのスクロールをロックする（ライブラリの他のモーダルサーフェスと共有しているため、重ねても安全）",
+ "rpznxlao": "デフォルトのフェードの代わりに再生する <Transition> の名前（独自の CSS クラス）。オーバーレイは teleport されるため、クラスはグローバルに定義する（scoped でない <style>、または scoped の中の :global()）",
+ "s4jzyyfg": "scrim がクリックされたとき（または closeOnEscape で Escape が押されたとき）に false を渡して発行。v-model に対応するためのもの"
+}

@@ -1,0 +1,19 @@
+{
+ "q1ists29": "一行应用栏操作，放不下的会收进 ⋮ 溢出菜单（M3 Expressive 的 <0>AppBarRow</0>）。把它放在 <1>MTopAppBar</1>、<2>MBottomAppBar</2> 或 <3>MToolbar</3> 的操作区：放得下的项按顺序保持为带工具提示的图标按钮，其余的以标签形式显示在菜单中。垂直工具栏请使用 <4>MAppBarColumn</4>。",
+ "m7aqcw7q": "自适应操作",
+ "qpe1ljnh": "拖动外框的角：放不下的操作会移入 ⋮ 菜单。切换项在两处都保持自己的状态。",
+ "bew4c5pq": "最大项数",
+ "vfwbfz5o": "无论空间多大，maxItemCount 都会限制栏中的操作数量：设为 3 时显示两个，第三个位置留给 ⋮ 按钮。",
+ "zk7g2she": "在悬浮工具栏中",
+ "poz3qgo2": "悬浮工具栏的大小由内容决定，因此请给这一行设置 max-width：放不下的会收进菜单。",
+ "krtdrpir": "自定义项",
+ "4wuqxt6l": "设置了 custom: true 的项，在栏中由 #item slot 绘制，在菜单中由 #menu-item 绘制（Compose 的 customItem）。",
+ "8j8ceerb": "各项操作，最重要的排在最前。每一项包含：`label`（工具提示、无障碍名称和菜单文字）、`icon`、`onClick`、用于切换项的 `checked` + `onCheckedChange`、`disabled`、`key`、`custom`（由 slot 绘制）",
+ "4a21ecbl": "栏中最多显示多少项，其余的进入菜单。项数超过该值时，最多显示 maxItemCount − 1 项：最后一个位置是 ⋮ 按钮",
+ "d31aatom": "从上到下堆叠，并按高度适配（即 MAppBarColumn 的做法）",
+ "0j65f09k": "⋮ 按钮的无障碍名称和工具提示",
+ "d7n0z0h4": "绘制栏中的 `custom` 项。Props：`{ item }`",
+ "8fmcx4wx": "绘制溢出菜单中的 `custom` 项。Props：`{ item, close }`",
+ "2wsyks79": "点击了栏中或菜单中的某一项（在该项自己的 onClick 之后）",
+ "ucs45qf9": "切换项的状态改变（在该项自己的 onCheckedChange 之后）"
+}

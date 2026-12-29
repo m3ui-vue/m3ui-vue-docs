@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "La pregunta",
+ "nwz7rpx2": "Explica por qué la app necesita un permiso antes de que el sistema lo pida, como recomienda Android: un diálogo M3 con el icono del permiso, para qué sirve, <0>Continuar</0> (y después el aviso del propio sistema) y <1>Ahora no</1>. Cuando el usuario ya lo denegó definitivamente, el sistema deja de preguntar, así que <2>denied</2> lo convierte en la salida: qué cambiar y <3>Abrir ajustes</3>. Construido sobre MDialog; no es un componente de la especificación de M3. En una app de Capacitor, <4>usePermission()</4> lo controla a partir de las llamadas de permisos del propio plugin.",
+ "6g6d94px": "Antes de preguntar",
+ "4hfju8ew": "Pregunta cuando la función lo necesita, no al iniciar. Activa denied para ver el estado de denegado definitivamente.",
+ "jc21bs7w": "El Material Symbol del permiso (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "Para qué lo usa la app, en una o dos frases",
+ "lvu0gs0z": "Denegado definitivamente: el sistema no volverá a preguntar, así que ofrece los ajustes en lugar de Continuar",
+ "fneacwar": "El texto una vez denegado (por defecto, text)",
+ "uzpkri3w": "Oculta Abrir ajustes cuando la app no puede abrirlos (el único botón es entonces Cerrar)",
+ "v92ljj2a": "Reemplaza el texto (una lista de lo que habilita el permiso, una ilustración)",
+ "35mf1322": "Todos los botones lo cierran primero, así el aviso del sistema nunca se abre encima",
+ "6i7jq4gv": "Continuar: el momento de pedírselo al sistema",
+ "ifb61ep3": "Ahora no, Escape, atrás o el scrim",
+ "7jrtumwi": "Abrir ajustes (solo con denied)"
+}

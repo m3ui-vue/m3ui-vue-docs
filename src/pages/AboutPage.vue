@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 // About: a poster hero (the h1 + intro <p> pair stays first and plain: scripts/routes.mjs reads it for the meta
 // description), the numbers, the principles, what comes from Material and what goes beyond it, Tailwind, the story,
 // the license and FadelLabs (who makes it). Built from the same pieces as the home (HomeSectionHead, useInView) and
 // the page headers (bold tone blocks, MShape marks, 40-48px corners).
+import fadelLabsLogo from '@/assets/fadellabs.svg'
+import fadelLabsLogoDark from '@/assets/fadellabs-dark.svg'
 import { computed, defineAsyncComponent, onUnmounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { MAnimatedNumber, MButton, MChip, MIcon, MShape, vReveal } from '@m3ui-vue/m3ui-vue'
@@ -57,11 +60,11 @@ const componentCount = sections.find((s) => s.title === 'Components')!.items.red
 const numbersEl = ref<HTMLElement | null>(null)
 const numbersSeen = useInView(numbersEl, { once: true })
 const numbers = [
-  { value: componentCount, label: 'components', to: '/components/buttons', cls: 'bg-primary text-on-primary rounded-[48px] col-span-2 sm:row-span-2', big: true },
+  { value: componentCount, label: tr('components'), to: '/components/buttons', cls: 'bg-primary text-on-primary rounded-[48px] col-span-2 sm:row-span-2', big: true },
   { value: 40, label: 'color palettes', to: '/styles/palettes', cls: 'bg-secondary-container text-on-secondary-container rounded-[20px]' },
   { value: 35, label: 'morphing shapes', to: '/styles/shapes', cls: 'bg-tertiary-container text-on-tertiary-container rounded-[48px]' },
-  { value: composableNames.length, label: 'composables', to: '/composables', cls: 'bg-surface-container-high text-on-surface rounded-[48px]' },
-  { value: directiveNames.length, label: 'directives', to: '/directives', cls: 'bg-surface-container-highest text-on-surface rounded-[20px]' },
+  { value: composableNames.length, label: tr('composables'), to: '/composables', cls: 'bg-surface-container-high text-on-surface rounded-[48px]' },
+  { value: directiveNames.length, label: tr('directives'), to: '/directives', cls: 'bg-surface-container-highest text-on-surface rounded-[20px]' },
   { value: examples.length, label: 'example apps', to: '/examples', cls: 'bg-tertiary text-on-tertiary rounded-[20px] col-span-2 sm:col-span-4' },
 ]
 const shown = ref(numbers.map(() => 0))
@@ -124,9 +127,9 @@ const hoveredMaterial = ref(-1)
 const materialShape = (i: number, shape: ShapeName) => (hoveredMaterial.value === i && !reduced ? 'Circle' : shape)
 
 const beyondMaterial = [
-  'Floating windows', 'Code editor', 'Markdown', 'Rich text editor', 'JSON editor & viewer', 'Terminal',
-  'Data tables', 'Kanban', 'Scheduler', 'Calendar', 'Command palette', 'Map layer switcher', 'Charts',
-  'QR & barcodes', 'Transfer list', 'Tour', 'Layout helpers', 'Toasts & notifications',
+  tr('Floating windows'), tr('Code editor'), 'Markdown', tr('Rich text editor'), tr('JSON editor & viewer'), 'Terminal',
+  tr('Data tables'), 'Kanban', tr('Scheduler'), tr('Calendar'), tr('Command palette'), tr('Map layer switcher'), tr('Charts'),
+  tr('QR & barcodes'), tr('Transfer list'), 'Tour', tr('Layout helpers'), tr('Toasts & notifications'),
 ]
 
 const roles = [
@@ -167,10 +170,10 @@ const customCode = `<!-- No library component here: only Tailwind classes from t
 const history = [
   { date: '2021', title: 'Material Design 3 comes out', description: 'I wanted it in my Vue projects, but couldn\'t find an implementation that matched what I was looking for.', icon: 'auto_awesome', shape: 'Sunny' as ShapeName, tone: 'primary' },
   { date: '2021 – 2026', title: 'Components scattered across apps', description: 'I kept building components locally for each app, and sometimes used Quasar because it was more mature.', icon: 'folder_copy', shape: 'Clover4Leaf' as ShapeName, tone: 'secondary' },
-  { date: 'June 2026', title: 'One library instead of many copies', description: 'v0.1.0, born together with FadelLabs: the idea was to stop recreating the same components in every project and keep them in one place, to build its SaaS products on.', icon: 'rocket_launch', shape: 'Cookie6Sided' as ShapeName, tone: 'tertiary' },
+  { date: tr('June 2026'), title: 'One library instead of many copies', description: 'v0.1.0, born together with FadelLabs: the idea was to stop recreating the same components in every project and keep them in one place, to build its SaaS products on.', icon: 'rocket_launch', shape: 'Cookie6Sided' as ShapeName, tone: 'tertiary' },
   { date: '2026', title: 'Growing from real apps', description: 'Floating windows, map layer controls, editors and layout components came over from apps I had already built.', icon: 'construction', shape: 'Gem' as ShapeName, tone: 'secondary' },
-  { date: 'October 2026', title: '1.0: all of M3 core', description: 'Every Material Design 3 core component in the library, reviewed against the official Compose source.', icon: 'verified', shape: 'Cookie9Sided' as ShapeName, tone: 'secondary' },
-  { date: 'December 2026', title: '2.0: M3 Expressive', description: 'Everything new Google added in Material 3 Expressive: tonal fields, morphing buttons, the vibrant time picker, button groups that overflow into a menu, the determinate loading indicator, tooltip carets and more, ported from the Compose source.', icon: 'auto_awesome_motion', shape: 'SoftBurst' as ShapeName, tone: 'primary' },
+  { date: tr('October 2026'), title: '1.0: all of M3 core', description: 'Every Material Design 3 core component in the library, reviewed against the official Compose source.', icon: 'verified', shape: 'Cookie9Sided' as ShapeName, tone: 'secondary' },
+  { date: tr('December 2026'), title: '2.0: M3 Expressive', description: 'Everything new Google added in Material 3 Expressive: tonal fields, morphing buttons, the vibrant time picker, button groups that overflow into a menu, the determinate loading indicator, tooltip carets and more, ported from the Compose source.', icon: 'auto_awesome_motion', shape: 'SoftBurst' as ShapeName, tone: 'primary' },
 ]
 
 // ── Community ──
@@ -398,7 +401,7 @@ const community = [
 
       <div class="grid items-stretch gap-3 lg:grid-cols-2">
         <div class="min-w-0 overflow-hidden rounded-[32px]">
-          <MCodeEditor v-if="codeNear" :model-value="customCode" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="360px" />
+          <MCodeEditor v-if="codeNear" :model-value="customCode" variant="expressive" language="html" :readonly="true" :line-numbers="false" min-height="60px" max-height="360px" />
           <div v-else class="h-[320px] bg-surface-container" aria-hidden="true" />
         </div>
         <div class="relative isolate flex items-center justify-center overflow-hidden rounded-[32px] bg-surface-container-lowest p-8">
@@ -528,14 +531,13 @@ const community = [
       aria-labelledby="about-fadellabs"
     >
       <MShape shape="Clover8Leaf" class="pointer-events-none absolute -end-12 -top-14 -z-10 h-56 w-56 text-primary opacity-10" aria-hidden="true" />
-      <span class="relative flex size-20 shrink-0 items-center justify-center" aria-hidden="true">
-        <MShape shape="Cookie12Sided" class="absolute inset-0 size-full text-primary" />
-        <MIcon name="science" :size="36" class="relative text-on-primary" />
-      </span>
       <div class="min-w-0">
-        <p class="text-label-large font-medium uppercase tracking-[0.12em] text-primary">Powered by</p>
-        <h2 id="about-fadellabs" class="text-[clamp(2rem,5cqw,2.75rem)] font-bold leading-none tracking-[-0.04em]">FadelLabs</h2>
-        <p class="mt-2 max-w-2xl text-body-large text-on-surface-variant">
+        <p class="mb-3 text-label-large font-medium uppercase tracking-[0.12em] text-primary">Powered by</p>
+        <h2 id="about-fadellabs">
+          <img :src="fadelLabsLogo" alt="FadelLabs" width="463" height="72" class="h-auto w-[clamp(13rem,34cqw,19rem)] dark:hidden" />
+          <img :src="fadelLabsLogoDark" alt="FadelLabs" width="463" height="72" class="hidden h-auto w-[clamp(13rem,34cqw,19rem)] dark:block" />
+        </h2>
+        <p class="mt-4 max-w-2xl text-body-large text-on-surface-variant">
           FadelLabs is the company where I build SaaS products, and M3UI Vue was born alongside it: I started the
           library to build FadelLabs' apps, and they still run on it every day. That's where it comes from, and it
           changes nothing about how it works: it stays open source, MIT and free for everyone.

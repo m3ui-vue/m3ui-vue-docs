@@ -1,0 +1,10 @@
+{
+ "c7h7j646": "Cliquez sur une entité pour voir ses données : les propriétés que les conventions du style marquent pour l’identification, avec leurs noms, préfixes, suffixes et masques numériques, de tous les calques identifiables sous le clic, dans un popup avec un marqueur. Ou affichez-les vous-même depuis son événement identify, avec <0>MMapFeatureInfo</0>. Il attend tant qu’un autre outil a la main sur les clics de la carte (<1>MMapMeasure</1> en pleine mesure).",
+ "25jc0q7j": "Cliquer pour voir les données",
+ "ay5vmsb2": "Cliquez sur un quartier, une piste cyclable ou un lieu du style d’exemple : ses propriétés mises en forme s’ouvrent dans un popup à l’endroit du clic.",
+ "vc90mzsr": "Écoute les clics (mettez-le en pause quand un autre outil les utilise).",
+ "j75jja34": "Affiche les résultats dans un popup à l’endroit du clic. false pour les afficher vous-même depuis l’événement identify (avec MMapFeatureInfo).",
+ "vxfxw9l7": "Marque l’endroit où l’utilisateur a cliqué tant qu’il y a des résultats.",
+ "nbw7qnme": "Chaque clic, avec ce qui a été trouvé à cet endroit.",
+ "tqbod58b": "Remplace le contenu du popup. Scope : results, lngLat, close."
+}

@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "A countdown to a date for launches, sales, bookings and events: days, hours, minutes and seconds with rolling digits, in boxes or as one line of text. Unit names come from <0>Intl</0> in your app's language, so there's nothing to translate. It ticks on the second boundary with a single timer, emits <1>finished</1> once when it reaches zero, and screen readers get the whole time left as a <2>role=\"timer\"</2> label.",
+ "3s320pv6": "Launch",
+ "kx8k80o9": "The default: one box per unit with its name below.",
+ "he6ckzzn": "Inline",
+ "p2630em9": "One line of text that sits in a sentence or a banner, in any size.",
+ "3tgbmf3e": "Units",
+ "188brcm9": "A booking hold in hours and minutes only: the days fold into the hours, and the seconds round up into the minutes.",
+ "e8a6bv47": "Finished and Custom Slots",
+ "dq0j448o": "#finished replaces it once it reaches zero, and the finished event fires once. The default slot draws your own: it gets days, hours, minutes, seconds, total and finished.",
+ "nsmsfhyb": "<0>finished</0>: once when it reaches zero (not on mount if <1>to</1> is already past)",
+ "0cdgfvax": "<0>tick</0>: every second, with the parts",
+ "gdy1qqah": "<0>#default</0>: replaces the rendering; gets <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0>: shown instead of the countdown once it reaches zero",
+ "zuzoampz": "The moment it counts down to: a Date, a timestamp in ms, or a date string",
+ "6w2389wf": "Units shown. One left out folds into the next larger one shown (no days → 52 hours), and the smallest one shown rounds up (30s left reads 1 min without seconds)",
+ "86mtybml": "boxes: each unit in its own container with its name below; inline: one line of text (3d 7h 42m 10s)",
+ "gvxaao4b": "Digit size: title-large, display-small or display-medium",
+ "1tum2i3c": "Unit names, from Intl in the app's language and plural-aware (1 día, 3 días). Inline without labels separates with colons",
+ "osyn2bfp": "Hide leading units while they are zero (no “0 days” a few hours before); the smallest unit always stays",
+ "mxwln13s": "Roll the digits (MAnimatedNumber); false, or the system's reduced motion, swaps them",
+ "ofjh3e6f": "BCP-47 language for the unit names; defaults to the app's locale (lang)"
+}

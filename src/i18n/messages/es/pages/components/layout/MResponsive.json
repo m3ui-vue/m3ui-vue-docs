@@ -1,0 +1,8 @@
+{
+ "qy0g4vhi": "Etiqueta HTML que se renderiza",
+ "s9pyiaad": "Muestra u oculta contenido en breakpoints específicos con CSS puro (las utilidades <0>hidden</0>/<1>block</1> de Tailwind), sin un listener de resize en JS.",
+ "a9dljj1z": "Visibilidad adaptable",
+ "oqmizood": "Muestra u oculta elementos en distintos breakpoints.",
+ "8elif97y": "Muestra el contenido solo en este rango de breakpoints",
+ "zohtjmzi": "Oculta el contenido en este rango de breakpoints"
+}

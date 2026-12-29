@@ -1,0 +1,19 @@
+{
+ "q1ists29": "A row of app bar actions that collapses what doesn't fit into a ⋮ overflow menu (M3 Expressive <0>AppBarRow</0>). Put it in the actions of an <1>MTopAppBar</1>, <2>MBottomAppBar</2> or <3>MToolbar</3>: items stay as icon buttons with a tooltip while they fit, in order, and the rest show in the menu by their label. For a vertical toolbar use <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Adaptive actions",
+ "qpe1ljnh": "Drag the frame's corner: the actions that don't fit move into the ⋮ menu. Toggles keep their state in both places.",
+ "bew4c5pq": "Max item count",
+ "vfwbfz5o": "maxItemCount caps the actions in the bar whatever the room: with 3, two show and the third place goes to the ⋮ button.",
+ "zk7g2she": "In a floating toolbar",
+ "poz3qgo2": "A floating toolbar sizes to its content, so give the row a max-width: what doesn't fit it collapses.",
+ "krtdrpir": "Custom items",
+ "4wuqxt6l": "An item with custom: true is drawn by the #item slot in the bar and by #menu-item in the menu (Compose's customItem).",
+ "8j8ceerb": "The actions, most important first. Each one: `label` (tooltip, accessible name and menu text), `icon`, `onClick`, `checked` + `onCheckedChange` for a toggle, `disabled`, `key`, `custom` (drawn by the slots)",
+ "4a21ecbl": "Most items in the bar before the rest go into the menu. With more items than this, at most maxItemCount − 1 show: the last place is the ⋮ button",
+ "d31aatom": "Stacks them top to bottom and fits the height (what MAppBarColumn does)",
+ "0j65f09k": "Accessible name and tooltip of the ⋮ button",
+ "d7n0z0h4": "Draws a `custom` item in the bar. Props: `{ item }`",
+ "8fmcx4wx": "Draws a `custom` item in the overflow menu. Props: `{ item, close }`",
+ "2wsyks79": "An item was clicked, in the bar or in the menu (after its own onClick)",
+ "ucs45qf9": "A toggle item was flipped (after its own onCheckedChange)"
+}

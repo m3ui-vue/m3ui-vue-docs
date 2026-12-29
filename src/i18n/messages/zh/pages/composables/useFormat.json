@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "数字、金额、百分比、文件大小、单位、日期、相对时间、时长、列表和复数，都按应用语言的习惯书写。统一在一处处理，不必每个组件各写一个 <0>Intl</0> 格式化器：每个格式化器只创建一次并重复使用，金额遵循与库中价格组件相同的规则（用 AR$、MX$、US$，而不是单独的 $），语言切换时模板会自动更新。<1>createFormatter(lang)</1> 在 Vue 之外提供同样的功能。",
+ "4pobm3lr": "所有格式化器，任意语言",
+ "igsi1ku8": "选一种语言并移动滑块：同一个值会经过每个格式化器。",
+ "bb21oxad": "在组件中",
+ "l9i5hal8": "使用应用语言（useFormat，取自 createM3UI({ locale })）或指定语言（createFormatter，无需 Vue）的格式化器。基于 Intl 构建，每个格式化器都会缓存；遇到 Intl 不支持的语言时回退到英语",
+ "ch0kaw2z": "书写所用的语言",
+ "b8mja5z5": "数字；Intl.NumberFormat 的选项会原样传入",
+ "h9mys1bp": "金额：使用美元符号的货币会标明国家（AR$、MX$、US$），除非设置了 display（narrowSymbol：单独的 $）；未指定货币时保留两位小数。trimZeros 会去掉整数金额的小数部分。规则与 MPrice 相同",
+ "wciurheb": "0.2 → 20 %，保留 digits 位小数（0）",
+ "cwpfozce": "1.3M；display 为 long 时：1.3 million",
+ "po08wf3d": "使用能让数值 ≥ 1 的最大单位：5.3 MB",
+ "6zbuyrat": "units 辅助函数中的单位（km、°C、m²…）或 Intl 单位名称（kilometer-per-hour、liter）；display 可为 short、long 或 narrow",
+ "pb02w22l": "Date、毫秒时间戳或 ISO 字符串，按预设（short、medium（默认）、long、full、time、datetime）或 Intl.DateTimeFormat 选项格式化。无效日期返回空字符串",
+ "oowpu824": "使用人们习惯的单位：3 minutes ago、tomorrow、in 2 weeks。numeric 为 always 时：in 1 day",
+ "j4f270zc": "short（默认）、long、narrow 或 digital（1:30:00）；为零的部分会省略",
+ "w0dz1g7e": "a, b and c；type 为 or：a, b or c；type 为 unit：a, b, c",
+ "1yvsnd0r": "按该语言的复数规则选取与数量对应的形式（{ one, few, many, other… }）；# 代表数量，按该语言的习惯书写；提供 zero 时，仅在数量恰好为 0 时使用"
+}

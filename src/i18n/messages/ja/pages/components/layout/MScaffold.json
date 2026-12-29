@@ -1,0 +1,20 @@
+{
+ "112t01fp": "snackbar が閉じたときに、その閉じ方とともに発行",
+ "mutgpug4": "テキストボタン。押すと 'action' で解決される",
+ "fnn8maxa": "閉じる（✕）ボタン",
+ "y5nzuw6g": "4 秒、10 秒、閉じられるまで、または ms。デフォルトは short、アクションがあれば indefinite（Compose と同じ）。ポインターが snackbar の上にある間や、フォーカスが中にある間は時間が進まない",
+ "pbjblq6a": "Material 3 のアプリの枠組みで、Compose の <0>Scaffold</0> の移植です。トップアプリバー、バーの間でスクロールするコンテンツ、ボトムバー、その 16dp 上のフローティングアクションボタン、そして snackbar をひとつずつ表示するホストで構成されます。snackbar は Compose と同じく FAB の上に表示され（<1>snackbar-placement=\"above-bar\"</1> なら Gmail のようにボトムバーのすぐ上に出て、FAB が上へよけます）、アクションが押されたかどうかを伝えます。ボトムバーがなければ、FAB と snackbar はスマートフォンのジェスチャーバーを避けます。スクロールする要素はトップバーの slot に渡されるので、<2>MTopAppBar</2> はコンテンツのスクロールに合わせて隠れたり色を変えたりできます。自身のサイズは持たないので、指定してください（アプリ全体なら <3>h-dvh</3>）。<4>MAppLayout</4> はナビゲーションドロワーを備えたもうひとつのアプリの外枠で、こちらは配置と snackbar を Compose に合わせています。",
+ "o9fckmoz": "リストをスクロールすると、トップバーが隠れ、また戻ります（enter-always）。行のアーカイブボタンを押すと、動かない FAB の上に snackbar が表示されます（「Above bar」ではボトムバーのすぐ上に出て、FAB が上へよけます）。「Undo」で行が戻ります。FAB の位置も試してみてください。",
+ "v37iv49r": "FAB の位置。start、center、end はボトムバーの 16dp 上、end-overlay はボトムバーに重ねる（下端から 16dp）",
+ "yjnts3lh": "snackbar を表示する位置。above-fab（Compose の Scaffold）: FAB の上、FAB がなければボトムバーの上。バーを覆うことはなく、FAB は動かない。above-bar（Gmail）: ボトムバーのすぐ上。FAB は上へよける",
+ "sgw2cn47": "Compose の contentWindowInsets と同じく、コンテンツ、FAB、snackbar がデバイスのセーフエリア（ノッチ、ジェスチャーバー、丸い角）にかからないようにする。コンテンツには左右にパディングが付き、上下にはトップバーやボトムバーが inset を処理しない側だけに付く",
+ "jf1o7feg": "useSnackbarHost() で作る snackbar のキュー（Compose の Scaffold(snackbarHost = { SnackbarHost(hostState) })）。どのコードからでも showSnackbar() を呼べ、scaffold が所定の位置に表示する。指定しなければ scaffold が自身のキューを持ち、テンプレート参照の showSnackbar() で使える。scaffold なしの snackbar は MSnackbarHost を参照",
+ "3n3w4uar": "トップアプリバー。scrollTarget を MTopAppBar の scroll-target に渡すと、scroll-behavior がコンテンツに追従する",
+ "jow0xjuq": "コンテンツ。バーの間で単独でスクロールする",
+ "54kl4lbe": "ナビゲーションバー、ボトムアプリバー、またはツールバー",
+ "wnh0ytg3": "フローティングアクションボタン",
+ "qjyz1e7u": "snackbar を独自に描画する（Compose の SnackbarHost(snackbar = ...)）。data は表示中の snackbar の { message, actionLabel, withDismissAction, duration, actionOnNewLine }。閉じるには performAction() か dismiss() を呼ぶ。ひとつずつ、アニメーション付きで、同じ場所に表示される点は変わらない",
+ "3i07s11u": "snackbar を（表示中のものがあればその後に）FAB の上に表示する。snackbar-placement=\"above-bar\" ならボトムバーの上に表示する。どう閉じたかで解決される",
+ "cevj76jx": "表示中の snackbar を閉じる",
+ "4ve5qn1n": "アクション（と閉じるボタン）をメッセージの下の別の行に置く。長いメッセージやアクションのラベル向け"
+}

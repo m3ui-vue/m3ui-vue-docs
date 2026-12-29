@@ -1,0 +1,16 @@
+{
+ "285w5id2": "L’indicateur de chargement de M3 Expressive : il se transforme sans cesse d’une forme arrondie à l’autre (éclat doux, cookie, pentagone, pilule, soleil, ovale) grâce à un ressort sous-amorti, tout en tournant lentement. Il existe en variante simple et en variante contenue (sur un cercle). Les formes sont les vrais polygones de MaterialShapes, tels que Compose les dessine.",
+ "aaja9z38": "Indicateurs de chargement",
+ "w0upuqqb": "Une forme simple, dans chaque couleur, et la variante contenue (sur un cercle).",
+ "bzc4rf14": "La prop size définit l’encombrement total (en variante contenue, la forme active est réduite en proportion à l’intérieur du conteneur).",
+ "vx0jsrjm": "Avec progress (de 0 à 1), l’indicateur montre l’avancement d’une tâche, comme le LoadingIndicator déterminé de Compose : un cercle qui grandit jusqu’à devenir l’éclat doux en faisant un demi-tour dans le sens inverse des aiguilles d’une montre. Simple ou contenu.",
+ "q1e8wl1l": "Formes personnalisées",
+ "m9rd7cy3": "shapes accepte n’importe quelle suite de noms de MaterialShapes, comme LoadingIndicator(polygons) de Compose : l’indicateur indéterminé les parcourt en boucle (la dernière se retransforme en la première), le déterminé va de la première à la dernière à mesure que progress augmente.",
+ "cnspph1a": "Encombrement total en px. La forme active est en retrait à l’intérieur (rapport 38/48), sauf avec contained, où elle occupe 55 % de size.",
+ "h5eu88tt": "Entoure la forme d’un conteneur circulaire rempli et la colore avec le rôle OnXContainer au lieu du rôle X seul",
+ "y2txxgjj": "Couleur de la forme active (et du conteneur, avec contained)",
+ "8dyw1rks": "aria-label du rôle status de l’indicateur — à défaut, le texte de la locale ('Loading')",
+ "heykyy33": "Rend l’indicateur déterminé (LoadingIndicator(progress) de Compose) : de 0 à 1, valeur bornée. Un cercle se transforme en éclat doux et tourne jusqu’à 180° dans le sens inverse des aiguilles d’une montre à mesure qu’il grandit ; les changements sont adoucis par ProgressIndicatorDefaults.ProgressAnimationSpec. Une progressbar pour les technologies d’assistance. Omettez-la pour la boucle indéterminée",
+ "gmz6j7o4": "Indique si un changement de progress est animé ou dessiné aussitôt (pour une valeur qui suit déjà quelque chose en direct, comme un doigt)",
+ "k8udyvzz": "Votre propre suite de formes M3 (les noms de MaterialShapes qu’accepte MShape, au moins deux) à la place des sept par défaut, comme LoadingIndicator(polygons) de Compose : en boucle ou, avec progress, de la première à la dernière sur toute la plage. Comme celles par défaut, elles sont dessinées à partir des vrais polygones"
+}

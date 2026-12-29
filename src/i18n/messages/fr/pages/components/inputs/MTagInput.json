@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "Texte du libellé flottant",
+ "dsj5vteo": "Texte indicatif du champ",
+ "ooteiocx": "Texte d’aide sous le champ",
+ "nyixjxak": "Nom de l’icône Material Symbols (ou tout contenu dans le slot #leading)",
+ "cbjjxjjv": "Délai (ms) avant l’émission de l’événement @debounced",
+ "vi9dgix5": "Affiche un bouton pour tout effacer",
+ "sx0u7ikw": "Saisissez un texte et appuyez sur Entrée ou sur la virgule pour ajouter une étiquette libre. Retour arrière dans un champ vide retire la dernière étiquette.",
+ "ro1la7uk": "Saisie d’étiquettes",
+ "awr911mr": "Saisissez un texte et appuyez sur Entrée ou sur la virgule pour ajouter des étiquettes. Retour arrière retire la dernière.",
+ "tp2jvn0a": "Nombre maximal d’étiquettes et champ obligatoire",
+ "ewe668z5": "maxTags limite le nombre d’étiquettes ; required ajoute un astérisque au libellé.",
+ "9027g0l0": "Retarde la notification des changements. Les étiquettes apparaissent aussitôt, mais @debounced n’est émis que lorsque l’utilisateur cesse d’en ajouter ou d’en retirer.",
+ "wkh5klaf": "Tableau d’étiquettes (v-model)",
+ "7z2p708q": "Nombre maximal d’étiquettes autorisé",
+ "p3sbn7fe": "Autorise les étiquettes en double",
+ "nxdpopq0": "Émis chaque fois qu’une étiquette est ajoutée ou retirée — alimente v-model",
+ "m31ek8q0": "Émis debounce ms après le dernier changement de la liste d’étiquettes (seulement si debounce > 0)"
+}

@@ -1,0 +1,14 @@
+{
+ "6f140in8": "GeoJSON auf einer <0>MMap</0>, aus einem Objekt oder einer URL. Ohne eigene Ebenen wird es in primary aus dem Theme gezeichnet (Flächen, Umrisse, Linien und Punkte) und neu gezeichnet, wenn sich Palette oder Dunkelmodus ändern; nach einem Stilwechsel wird es wieder hinzugefügt, und seine Objekte sind anklickbar.",
+ "wd2l4r81": "Punkte im Theme",
+ "59i0vlkn": "Eine FeatureCollection mit Punkten, sonst nichts: Die Standardebenen zeichnen sie in primary aus dem Theme. Wechsle die Palette oder den Dunkelmodus und sieh zu, wie sie mitziehen.",
+ "2vt1av7u": "Lieferzonen, im Theme",
+ "xtbempg4": "Drei Lieferringe mit eigenen Ebenen in primary, secondary und tertiary aus dem Theme, über einer Grundkarte, die Hell- und Dunkelmodus folgt. Klicke auf eine Zone, um ihre Gebühr zu sehen. Die Buttons links sind ein MMapControl, und mit persist bleibt die Ansicht zwischen den Besuchen erhalten.",
+ "9cwvjl01": "Ein GeoJSON-Objekt oder eine URL. Ersetze das Objekt, um es zu aktualisieren. Erforderlich.",
+ "n2lavm2f": "Die ID der Quelle (und das Präfix ihrer Ebenen: id-fill, id-line, id-circle…). Wird erzeugt, wenn du sie weglässt.",
+ "i27lqvee": "MapLibre-Ebenen ohne source. Standardmäßig: Ebenen für Fläche, Umriss, Linie und Kreis in primary aus dem Theme, die Palette und Dunkelmodus folgen.",
+ "kjs5bxkv": "Die Ebenen unter dieser Ebene des Stils einfügen (z. B. unter seinen Beschriftungen).",
+ "afrusrlp": "Zeigt über den Objekten einen Handzeiger.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "Ein Klick auf eines der Objekte: e.features enthält sie, e.lngLat die Position."
+}

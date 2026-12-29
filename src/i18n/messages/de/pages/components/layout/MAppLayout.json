@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "Komplettes App-Gerüst – Slots für Drawer, Header, Inhalt, Footer und FAB.",
+ "xvq98qiq": "App-Gerüst",
+ "6g0j122h": "Vollständiges App-Layout mit Slots für Drawer, Header, Inhalt, Footer und FAB. Mit der height-Prop bettest du es in einen Container ein, statt den Viewport zu füllen.",
+ "5kvm6yen": "Drawer auf der rechten Seite",
+ "3zmrx6nf": "Mit drawerRight platzierst du den Drawer auf der rechten Seite. Kombiniere es mit MNavigationDrawer side=\"right\", damit der Rahmen stimmt.",
+ "flge978l": "Höhe des Containers (CSS-Wert). \"100%\" passt ihn in ein Elternelement statt in den Viewport ein.",
+ "n13qj8dv": "Platziert den drawer-Slot auf der rechten Seite des Layouts",
+ "nswuemzp": "Seitliche Navigation (z. B. MNavigationDrawer). Mit der drawerRight-Prop kommt sie nach rechts.",
+ "xylsem3q": "Obere Leiste (z. B. MTopAppBar)",
+ "2cvd44gy": "Scrollbarer Hauptinhalt",
+ "o7vig4up": "Untere Leiste oder Statusbereich",
+ "wgp0oy5h": "Schwebende Elemente (z. B. MFab), außerhalb des Scrollbereichs gerendert"
+}

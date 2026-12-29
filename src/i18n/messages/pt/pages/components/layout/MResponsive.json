@@ -1,0 +1,8 @@
+{
+ "qy0g4vhi": "Tag HTML a renderizar",
+ "s9pyiaad": "Mostra ou oculta conteúdo em breakpoints específicos com CSS puro (os utilitários <0>hidden</0>/<1>block</1> do Tailwind), sem listener de redimensionamento em JS.",
+ "a9dljj1z": "Visibilidade responsiva",
+ "oqmizood": "Mostre ou oculte elementos em breakpoints diferentes.",
+ "8elif97y": "Mostra o conteúdo só neste intervalo de breakpoints",
+ "zohtjmzi": "Oculta o conteúdo neste intervalo de breakpoints"
+}

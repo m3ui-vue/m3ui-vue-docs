@@ -1,0 +1,8 @@
+{
+ "bpc8gngq": "Diseña un formulario sin código: agrega campos desde la paleta, arrástralos para ordenarlos, define la etiqueta, el nombre, las reglas, el ancho y las opciones de cada uno y cuándo se muestra, y luego pruébalo en la vista previa. El resultado es un schema JSON que <0>MFormRenderer</0> dibuja en cualquier parte: encuestas y formularios de registro o de pedido que tus usuarios arman por su cuenta. No es un componente de la especificación de M3.",
+ "3g7vbm3p": "Arma un formulario",
+ "yrmafjz9": "Elige un campo para editarlo a la derecha; arrastra las tarjetas para reordenarlas. La vista previa prueba el formulario; JSON es lo que contiene v-model.",
+ "0ho2bvee": "El formulario en construcción (v-model): JSON simple, lo que dibuja MFormRenderer",
+ "grskedxz": "Los tipos de campo de la paleta, en orden. Por defecto, todos",
+ "83oz57bj": "El schema cambió"
+}

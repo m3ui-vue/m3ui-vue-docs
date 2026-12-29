@@ -1,0 +1,18 @@
+{
+ "34gmp8dx": "A stack of overlapping avatars for the people on something: a document's editors, a chat's members, who's here now. Each can carry a presence dot, the rest fold into \"+N\", and hovering or tabbing into the stack spreads it out; every avatar names its person in a tooltip.",
+ "vl0gw4ps": "Sizes and overflow",
+ "zlb69yfa": "Hover a stack to spread it. Press +N to see who it stands for.",
+ "gkluylal": "On a colored surface",
+ "a0ir9cdo": "Set ring-color to the surface behind the stack so the rings cut cleanly.",
+ "aa5vewys": "The people, the one in front first",
+ "wqauj0dr": "Most avatars shown; when there are more, the last place becomes \"+N\"",
+ "69kz9n5z": "Avatar diameter in px",
+ "63z56xae": "Spread the stack out on hover and keyboard focus",
+ "d94mglny": "The ring between overlapping avatars: the color of what they sit on",
+ "t19z5ccf": "The \"+N\" was pressed, with the people it stands for",
+ "tk9lg1rq": "Draws one avatar instead of the photo or initials",
+ "ue98fy3x": "Tooltip, initials and alt text",
+ "w4sdirqg": "Photo URL",
+ "fwsr1hgl": "Presence dot",
+ "vdlwinc4": "Container color of the initials (picked from the name by default)"
+}

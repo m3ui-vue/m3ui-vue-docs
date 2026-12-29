@@ -1,0 +1,9 @@
+{
+ "ik5j288l": "Panels, Sheets und Overlays, die über dem Hauptinhalt erscheinen.",
+ "g1wfljw0": "Ein Sheet, das von unten hereingleitet und sich durch Ziehen schließen lässt.",
+ "spapt9iy": "Ein Bottom Sheet vom Typ Standard, das über dem Bildschirm bleibt und nur hervorschaut, bis es hochgezogen wird.",
+ "224r0fo4": "Ein Panel, das vom rechten Bildschirmrand hereingleitet.",
+ "wg3954ps": "Ein Overlay mit Spinner, das über Inhalt liegt oder den ganzen Viewport bedeckt.",
+ "sa42p8vf": "Ein schwebendes, ziehbares Fenster in veränderbarer Größe, für Oberflächen mit mehreren Fenstern wie auf dem Desktop.",
+ "1dykd4cq": "Eine ziehbare Electron-Titelleiste für rahmenlose Fenster."
+}

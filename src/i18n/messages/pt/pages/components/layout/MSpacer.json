@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Sem props",
+ "qv19tje1": "Afasta irmãos em um flex: renderiza um simples div com <0>flex: 1</0>. Use-o dentro do MFlex/MStack (ou de qualquer contêiner flex) para empurrar um grupo de itens até a outra ponta.",
+ "2sltqh9d": "Espaçador",
+ "z6kugha0": "Afasta os itens em um contêiner flex (flex: 1).",
+ "5y5bdznj": "O MSpacer renderiza um simples div flex-1, sem props configuráveis."
+}

@@ -2,7 +2,16 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { examples } from './examples/registry'
 import redirects from './redirects.json'
 import { nextTick } from 'vue'
+import { lang, langBase, isTranslated, loadPageMessages, pageTranslated, tr } from './i18n'
 import { flushDemos } from './composables/useDemoQueue'
+
+// A page and, in another language, its messages first: a page's data is translated as its module runs.
+const pageName = (path: string) => path.replace(/^\.\/pages\/|\.vue$/g, '')
+type Loader = () => Promise<unknown>
+const translated = (path: string, loader: Loader) =>
+  (lang === 'en' ? loader : () => loadPageMessages(pageName(path)).then(loader)) as RouteRecordRaw['component']
+const topPages = import.meta.glob(['./pages/*.vue', './pages/integrations/*.vue'])
+const page = (name: string) => translated(name, topPages[`./pages/${name}.vue`]!)
 
 // Auto-discovers per-component doc pages from src/pages/components/<section>/<Component>.vue
 // so adding a new component page doesn't require a manual route entry here — the file's own
@@ -11,7 +20,7 @@ import { flushDemos } from './composables/useDemoQueue'
 // 'MDatePicker' -> 'Date Picker · Material 3 Vue component (MDatePicker)'. Same as componentTitle in scripts/routes.mjs.
 function componentTitle(name: string) {
   const label = name.replace(/^M(?=[A-Z])/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-  return `${label} · Material 3 Vue component (${name})`
+  return `${label} · ${tr('Material 3 Vue component')} (${name})`
 }
 
 const componentPageModules = import.meta.glob('./pages/components/**/*.vue')
@@ -21,8 +30,8 @@ const componentRoutes: RouteRecordRaw[] = Object.entries(componentPageModules).m
   const [, section, component] = match
   return {
     path: `/components/${section}/${component.toLowerCase()}`,
-    component: loader as RouteRecordRaw['component'],
-    meta: { title: componentTitle(component) },
+    component: translated(path, loader),
+    meta: { page: pageName(path), title: componentTitle(component) },
   }
 })
 
@@ -31,7 +40,7 @@ const integrationPageModules = import.meta.glob('./pages/integrations/*/*.vue')
 const integrationRoutes: RouteRecordRaw[] = Object.entries(integrationPageModules).map(([path, loader]) => {
   const [, integration, name] = path.match(/\.\/pages\/integrations\/([^/]+)\/([^/]+)\.vue$/)!
   const label = integration.charAt(0).toUpperCase() + integration.slice(1)
-  return { path: `/integrations/${integration}/${name.toLowerCase()}`, component: loader as RouteRecordRaw['component'], meta: { title: `${name} · ${label}` } }
+  return { path: `/integrations/${integration}/${name.toLowerCase()}`, component: translated(path, loader), meta: { page: pageName(path), title: `${name} · ${label}` } }
 })
 
 // Same for the top-level Composables and Directives groups: src/pages/<group>/<name>.vue → /<group>/<name>.
@@ -40,8 +49,8 @@ const groupRoutes: RouteRecordRaw[] = Object.entries(groupPageModules).map(([pat
   const [, group, name] = path.match(/\.\/pages\/(composables|directives)\/([^/]+)\.vue$/)!
   return {
     path: `/${group}/${name.toLowerCase()}`,
-    component: loader as RouteRecordRaw['component'],
-    meta: { title: name },
+    component: translated(path, loader),
+    meta: { page: pageName(path), title: name },
   }
 })
 
@@ -51,210 +60,211 @@ const groupRoutes: RouteRecordRaw[] = Object.entries(groupPageModules).map(([pat
 const movedPages: RouteRecordRaw[] = Object.entries(redirects).map(([path, redirect]) => ({ path, redirect }))
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(langBase),
   routes: [
     ...componentRoutes,
     ...groupRoutes,
     ...movedPages,
     {
       path: '/composables',
-      component: () => import('./pages/ComposablesPage.vue'),
-      meta: { title: 'Composables' },
+      component: page('ComposablesPage'),
+      meta: { page: 'ComposablesPage', title: tr('Composables') },
     },
     {
       path: '/directives',
-      component: () => import('./pages/DirectivesPage.vue'),
-      meta: { title: 'Directives' },
+      component: page('DirectivesPage'),
+      meta: { page: 'DirectivesPage', title: tr('Directives') },
     },
     {
       path: '/',
-      component: () => import('./pages/HomePage.vue'),
+      component: page('HomePage'),
+      meta: { page: 'HomePage' },
     },
     {
       path: '/getting-started/setup',
-      component: () => import('./pages/SetupPage.vue'),
-      meta: { title: 'Setup' },
+      component: page('SetupPage'),
+      meta: { page: 'SetupPage', title: tr('Setup') },
     },
     {
       path: '/getting-started/nuxt',
-      component: () => import('./pages/NuxtPage.vue'),
-      meta: { title: 'Nuxt & SSR' },
+      component: page('NuxtPage'),
+      meta: { page: 'NuxtPage', title: tr('Nuxt & SSR') },
     },
     {
       path: '/integrations/electron',
-      component: () => import('./pages/integrations/ElectronPage.vue'),
-      meta: { title: 'Electron setup' },
+      component: page('integrations/ElectronPage'),
+      meta: { page: 'integrations/ElectronPage', title: tr('Electron setup') },
     },
     {
       path: '/integrations/tauri',
-      component: () => import('./pages/integrations/TauriPage.vue'),
-      meta: { title: 'Tauri setup' },
+      component: page('integrations/TauriPage'),
+      meta: { page: 'integrations/TauriPage', title: tr('Tauri setup') },
     },
     {
       path: '/integrations/capacitor',
-      component: () => import('./pages/integrations/CapacitorPage.vue'),
-      meta: { title: 'Capacitor setup' },
+      component: page('integrations/CapacitorPage'),
+      meta: { page: 'integrations/CapacitorPage', title: tr('Capacitor setup') },
     },
     ...integrationRoutes,
     {
       path: '/getting-started/i18n',
-      component: () => import('./pages/I18nPage.vue'),
-      meta: { title: 'Internationalization (i18n)' },
+      component: page('I18nPage'),
+      meta: { page: 'I18nPage', title: tr('Internationalization (i18n)') },
     },
     {
       path: '/getting-started/rtl',
-      component: () => import('./pages/RtlPage.vue'),
-      meta: { title: 'Right to left (RTL)' },
+      component: page('RtlPage'),
+      meta: { page: 'RtlPage', title: tr('Right to left (RTL)') },
     },
     {
       path: '/getting-started/create',
-      component: () => import('./pages/CreatePage.vue'),
-      meta: { title: 'Create a project' },
+      component: page('CreatePage'),
+      meta: { page: 'CreatePage', title: tr('Create a project') },
     },
     {
       path: '/community',
-      component: () => import('./pages/CommunityPage.vue'),
-      meta: { title: 'Community' },
+      component: page('CommunityPage'),
+      meta: { page: 'CommunityPage', title: tr('Community') },
     },
     {
       path: '/getting-started/testing',
-      component: () => import('./pages/TestingPage.vue'),
-      meta: { title: 'Testing' },
+      component: page('TestingPage'),
+      meta: { page: 'TestingPage', title: tr('Testing') },
     },
     {
       path: '/getting-started/plugins',
-      component: () => import('./pages/PluginsPage.vue'),
-      meta: { title: 'Plugins' },
+      component: page('PluginsPage'),
+      meta: { page: 'PluginsPage', title: tr('Plugins') },
     },
     {
       path: '/getting-started/ai',
-      component: () => import('./pages/AiPage.vue'),
-      meta: { title: 'AI agents' },
+      component: page('AiPage'),
+      meta: { page: 'AiPage', title: tr('AI agents') },
     },
     {
       path: '/components/buttons',
-      component: () => import('./pages/ButtonsPage.vue'),
-      meta: { title: 'Buttons · Material 3 Vue components' },
+      component: page('ButtonsPage'),
+      meta: { page: 'ButtonsPage', title: `${tr('Buttons')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/inputs',
-      component: () => import('./pages/InputsPage.vue'),
-      meta: { title: 'Inputs · Material 3 Vue components' },
+      component: page('InputsPage'),
+      meta: { page: 'InputsPage', title: `${tr('Inputs')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/feedback',
-      component: () => import('./pages/FeedbackPage.vue'),
-      meta: { title: 'Feedback · Material 3 Vue components' },
+      component: page('FeedbackPage'),
+      meta: { page: 'FeedbackPage', title: `${tr('Feedback')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/data-display',
-      component: () => import('./pages/DataDisplayPage.vue'),
-      meta: { title: 'Data Display · Material 3 Vue components' },
+      component: page('DataDisplayPage'),
+      meta: { page: 'DataDisplayPage', title: `${tr('Data Display')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/navigation',
-      component: () => import('./pages/NavigationPage.vue'),
-      meta: { title: 'Navigation · Material 3 Vue components' },
+      component: page('NavigationPage'),
+      meta: { page: 'NavigationPage', title: `${tr('Navigation')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/layout',
-      component: () => import('./pages/LayoutPage.vue'),
-      meta: { title: 'Layout · Material 3 Vue components' },
+      component: page('LayoutPage'),
+      meta: { page: 'LayoutPage', title: `${tr('Layout')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/overlays',
-      component: () => import('./pages/OverlaysPage.vue'),
-      meta: { title: 'Overlays · Material 3 Vue components' },
+      component: page('OverlaysPage'),
+      meta: { page: 'OverlaysPage', title: `${tr('Overlays')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/tables',
-      component: () => import('./pages/TablesPage.vue'),
-      meta: { title: 'Tables · Material 3 Vue components' },
+      component: page('TablesPage'),
+      meta: { page: 'TablesPage', title: `${tr('Tables')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/utility',
-      component: () => import('./pages/UtilityPage.vue'),
-      meta: { title: 'Utility · Material 3 Vue components' },
+      component: page('UtilityPage'),
+      meta: { page: 'UtilityPage', title: `${tr('Utility')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/editors',
-      component: () => import('./pages/EditorsPage.vue'),
-      meta: { title: 'Editors & Viewers · Material 3 Vue components' },
+      component: page('EditorsPage'),
+      meta: { page: 'EditorsPage', title: `${tr('Editors & Viewers')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/advanced',
-      component: () => import('./pages/AdvancedPage.vue'),
-      meta: { title: 'Advanced · Material 3 Vue components' },
+      component: page('AdvancedPage'),
+      meta: { page: 'AdvancedPage', title: `${tr('Advanced')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/map',
-      component: () => import('./pages/MapPage.vue'),
-      meta: { title: 'Map · Material 3 Vue components' },
+      component: page('MapPage'),
+      meta: { page: 'MapPage', title: `${tr('Map')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/media',
-      component: () => import('./pages/MediaPage.vue'),
-      meta: { title: 'Media · Material 3 Vue components' },
+      component: page('MediaPage'),
+      meta: { page: 'MediaPage', title: `${tr('Media')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/pdf',
-      component: () => import('./pages/PdfPage.vue'),
-      meta: { title: 'PDF · Material 3 Vue components' },
+      component: page('PdfPage'),
+      meta: { page: 'PdfPage', title: `${tr('PDF')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/flow',
-      component: () => import('./pages/FlowPage.vue'),
-      meta: { title: 'Flow · Material 3 Vue components' },
+      component: page('FlowPage'),
+      meta: { page: 'FlowPage', title: `${tr('Flow')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/gantt',
-      component: () => import('./pages/GanttPage.vue'),
-      meta: { title: 'Gantt · Material 3 Vue components' },
+      component: page('GanttPage'),
+      meta: { page: 'GanttPage', title: `${tr('Gantt')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/commerce',
-      component: () => import('./pages/CommercePage.vue'),
-      meta: { title: 'Commerce · Material 3 Vue components' },
+      component: page('CommercePage'),
+      meta: { page: 'CommercePage', title: `${tr('Commerce')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/floorplan',
-      component: () => import('./pages/FloorPlanPage.vue'),
-      meta: { title: 'Floor plan · Material 3 Vue components' },
+      component: page('FloorPlanPage'),
+      meta: { page: 'FloorPlanPage', title: `${tr('Floor plan')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/games',
-      component: () => import('./pages/GamesPage.vue'),
-      meta: { title: 'Games · Material 3 Vue components' },
+      component: page('GamesPage'),
+      meta: { page: 'GamesPage', title: `${tr('Games')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/draw',
-      component: () => import('./pages/DrawPage.vue'),
-      meta: { title: 'Drawing · Material 3 Vue components' },
+      component: page('DrawPage'),
+      meta: { page: 'DrawPage', title: `${tr('Drawing')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/math',
-      component: () => import('./pages/MathPage.vue'),
-      meta: { title: 'Math · Material 3 Vue components' },
+      component: page('MathPage'),
+      meta: { page: 'MathPage', title: `${tr('Math')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/education',
-      component: () => import('./pages/EducationPage.vue'),
-      meta: { title: 'Education · Material 3 Vue components' },
+      component: page('EducationPage'),
+      meta: { page: 'EducationPage', title: `${tr('Education')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/ai',
-      component: () => import('./pages/AiChatPage.vue'),
-      meta: { title: 'AI chat · Material 3 Vue components' },
+      component: page('AiChatPage'),
+      meta: { page: 'AiChatPage', title: `${tr('AI chat')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/components/devtools',
-      component: () => import('./pages/DevToolsPage.vue'),
-      meta: { title: 'DevTools · Material 3 Vue components' },
+      component: page('DevToolsPage'),
+      meta: { page: 'DevToolsPage', title: `${tr('DevTools')} · ${tr('Material 3 Vue components')}` },
     },
     {
       path: '/examples',
-      component: () => import('./pages/ExamplesPage.vue'),
-      meta: { title: 'Examples' },
+      component: page('ExamplesPage'),
+      meta: { page: 'ExamplesPage', title: tr('Examples') },
     },
     // Example apps render full screen, outside the docs layout (App.vue checks meta.fullscreen).
     ...examples.map((e): RouteRecordRaw => ({
@@ -264,48 +274,48 @@ const router = createRouter({
     })),
     {
       path: '/styles/palettes',
-      component: () => import('./pages/PalettesPage.vue'),
-      meta: { title: 'Color Palettes' },
+      component: page('PalettesPage'),
+      meta: { page: 'PalettesPage', title: tr('Color Palettes') },
     },
     {
       path: '/styles/colors',
-      component: () => import('./pages/ColorsPage.vue'),
-      meta: { title: 'Colors' },
+      component: page('ColorsPage'),
+      meta: { page: 'ColorsPage', title: tr('Colors') },
     },
     {
       path: '/styles/typography',
-      component: () => import('./pages/TypographyPage.vue'),
-      meta: { title: 'Typography' },
+      component: page('TypographyPage'),
+      meta: { page: 'TypographyPage', title: tr('Typography') },
     },
     {
       path: '/styles/shapes',
-      component: () => import('./pages/ShapesPage.vue'),
-      meta: { title: 'Shapes' },
+      component: page('ShapesPage'),
+      meta: { page: 'ShapesPage', title: tr('Shapes') },
     },
     {
       path: '/styles/spacing',
-      component: () => import('./pages/SpacingPage.vue'),
-      meta: { title: 'Spacing' },
+      component: page('SpacingPage'),
+      meta: { page: 'SpacingPage', title: tr('Spacing') },
     },
     {
       path: '/styles/motion',
-      component: () => import('./pages/MotionPage.vue'),
-      meta: { title: 'Motion' },
+      component: page('MotionPage'),
+      meta: { page: 'MotionPage', title: tr('Motion') },
     },
     {
       path: '/styles/palette-builder',
-      component: () => import('./pages/PaletteBuilderPage.vue'),
-      meta: { title: 'Palette Builder' },
+      component: page('PaletteBuilderPage'),
+      meta: { page: 'PaletteBuilderPage', title: tr('Palette Builder') },
     },
     {
       path: '/changelog',
-      component: () => import('./pages/ChangelogPage.vue'),
-      meta: { title: 'Changelog' },
+      component: page('ChangelogPage'),
+      meta: { page: 'ChangelogPage', title: tr('Changelog') },
     },
     {
       path: '/about',
-      component: () => import('./pages/AboutPage.vue'),
-      meta: { title: 'About' },
+      component: page('AboutPage'),
+      meta: { page: 'AboutPage', title: tr('About') },
     },
   ],
 })
@@ -315,7 +325,8 @@ const router = createRouter({
 // exists on a cold chunk load, so poll for it instead.
 // Same titles as the per-route HTML written by scripts/prerender-meta.mjs (from scripts/routes.mjs).
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} — M3UI Vue` : 'M3UI Vue — Material Design 3 components for Vue 3 + Tailwind'
+  pageTranslated.value = isTranslated(String(to.meta.page))
+  document.title = to.meta.title ? `${to.meta.title} — M3UI Vue` : tr('M3UI Vue — Material Design 3 components for Vue 3 + Tailwind')
 })
 
 router.afterEach((to) => {

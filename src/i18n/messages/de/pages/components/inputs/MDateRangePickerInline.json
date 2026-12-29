@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "Der Titel über der Überschrift",
+ "up6ar2td": "Die Auswahl für Zeiträume direkt auf der Seite, <0>DateRangePicker</0> aus Compose: ein Kopfbereich mit dem Titel, dem Zeitraum als Überschrift und einem Umschalter zum Eintippen beider Daten, darunter die Monate: die Wochentage oben fixiert und alle Monate von yearRange untereinander, zum Scrollen (VerticalMonthsList in Compose; ohne Pfeile oder Jahresraster). Beim Auswählen ist sie 568dp hoch (ContainerHeight); mit einer Höhenklasse änderst du das. Ein Klick beginnt den Zeitraum, der nächste beendet ihn, und ein früherer Tag beginnt ihn neu. Für ein Feld, das sie öffnet, verwende MDateRangePicker; für einen Dialog MDateRangePicker mit mode=\"modal\" (mit demselben Innenleben).",
+ "brnx8arr": "Auswahl für Zeiträume",
+ "rubnermc": "Wähle Start und Ende; das Band verbindet sie. Wählst du erneut, beginnt ein neuer Zeitraum.",
+ "ibf39j7b": "Eingabe des Zeitraums",
+ "kdluwpn0": "display-mode=\"input\" startet mit DateRangeInput aus Compose: Felder für Start und Ende nebeneinander. Ein Ende vor dem Start zeigt „Ungültiger Zeitraum“, und der Zeitraum bleibt unverändert.",
+ "wsbeb0dk": "Ausgewählter Zeitraum (v-model) – siehe Typ DateRange auf der Seite zu MDateRangePicker. Ändert sich bei jedem Schritt: end ist null, solange der Zeitraum erst halb gewählt ist",
+ "56wrz3kt": "Das Monatsraster oder die beiden Daten zum Eintippen in der Reihenfolge der Locale (DisplayMode in Compose). v-model:display-mode merkt sich die Wahl des Umschalters",
+ "4egyrffe": "Der Titel über der Überschrift; false blendet ihn aus. Standard: „Bereich auswählen“ aus der Locale („Daten eingeben“ beim Eintippen)",
+ "dxhkapx1": "Zeigt die Überschrift mit dem Zeitraum („Startdatum - Enddatum“, solange es keinen gibt)",
+ "0vhxkx9t": "Welche Tage wählbar sind, zusätzlich zu min/max (SelectableDates.isSelectableDate in Compose); bei false ist der Tag deaktiviert und wird beim Eintippen abgelehnt",
+ "htrcejmu": "Welche Jahre wählbar sind (SelectableDates.isSelectableYear): Ein ausgeschlossenes Jahr ist samt all seinen Tagen deaktiviert",
+ "iktyyv1h": "Die Monate, durch die die Liste scrollt (alle Monate dieser Jahre), und die Jahre, in denen ein eingetipptes Datum liegen darf",
+ "nwrxqz6t": "Locale für Monats- und Tagesnamen und die Reihenfolge beim Eintippen der Daten. Fällt auf die konfigurierte Locale der App zurück (createM3UI({ locale }))",
+ "fx3dmx9x": "Der Zeitraum bei jedem Schritt – Grundlage für v-model",
+ "s1tolg5f": "Die Überschrift: standardmäßig „Start - Ende“"
+}

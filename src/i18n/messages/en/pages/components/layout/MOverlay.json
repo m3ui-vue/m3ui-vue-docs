@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Full-screen overlay with scrim and teleport to body.",
+ "l21xk63w": "Full-screen overlay with scrim and teleport to body. A generic low-level building block — content is entirely up to you via the default slot.",
+ "m1nsfpvx": "Overlay",
+ "egb9mhd6": "Full-screen viewer",
+ "9qftcsv7": "Without a scrim, your classes paint and lay out the content layer (they go on it, over the scrim, not on the teleported wrapper), so it becomes a photo or story viewer. closeOnEscape and lockScroll do what a modal needs; Escape goes to whatever opened last, so with the dialog open it closes the dialog first. transition plays your own enter/leave.",
+ "o2l8xeuu": "Controls visibility (v-model)",
+ "zavupfqi": "Show dark backdrop",
+ "8bcpibyb": "Closes on Escape. It shares the library's Escape stack with MDialog and the sheets, so a dialog or menu opened over it takes Escape first",
+ "1zx4wowi": "Locks the page's scroll while open (shared with the library's other modal surfaces, so stacking is safe)",
+ "rpznxlao": "Name of a <Transition> (your CSS classes) to play instead of the default fade. The overlay is teleported, so define them globally (an unscoped <style>, or :global() in a scoped one)",
+ "s4jzyyfg": "Emitted with false when the scrim is clicked (or Escape is pressed with closeOnEscape), for v-model support"
+}

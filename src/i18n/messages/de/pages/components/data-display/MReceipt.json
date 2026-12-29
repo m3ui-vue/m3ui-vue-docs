@@ -1,0 +1,19 @@
+{
+ "431f48tl": "Ein Kassenbon im Look eines Thermodruckers, 58 oder 80 mm breit: Positionen mit Mengen, Zwischensumme, Rabatte und Steuern, Gesamtbetrag, Zahlungen und Rückgeld. Gerechnet wird durchgehend in Cent, daher ergibt <0>3 × 0.10</0> genau <1>0.30</1> und nicht <2>0.30000000000000004</2>. Das exponierte <3>print()</3> druckt nur den Bon, passend zum Papier, und <4>totals</4> liefert die berechneten Beträge.",
+ "q89fbukk": "Bon aus dem Café",
+ "82msa1m2": "Ein prozentualer Rabatt, ein Trinkgeld, in den Preisen enthaltene Mehrwertsteuer und Barzahlung mit Rückgeld. Print öffnet den Druckdialog des Browsers nur mit dem Bon.",
+ "gl1qurp6": "58 mm, gerade Kanten, Kartenzahlung",
+ "quqv9ana": "paper=\"58mm\" ist die schmale Rolle kleiner Kartenterminals. Entspricht die Zahlung dem Gesamtbetrag, erscheint kein Rückgeld.",
+ "1is2cea0": "Erforderlich. { name, price, quantity?, note? }; price gilt pro Einheit",
+ "izq3w7dr": "{ label, amount? | percent?, included? } nach der Zwischensumme, in dieser Reihenfolge: negativ für Rabatte; ein Prozentsatz bezieht sich auf die laufende Summe; included markiert eine Steuer, die schon in den Preisen steckt (zeigt den Steueranteil, addiert nichts)",
+ "8savfhy5": "{ method, amount }; wird mehr als der Gesamtbetrag gezahlt, erscheint das Rückgeld",
+ "qw360jd5": "ISO-4217-Code; ohne ihn einfache Zahlen mit 2 Nachkommastellen",
+ "g962y8c9": "Bonnummer unter dem Header",
+ "w4mhbuy2": "Datum des Verkaufs",
+ "1euuyipx": "Papierbreite, auch von print() verwendet",
+ "5rnx07cd": "Abgerissene Kanten oben und unten",
+ "a0wpv4og": "Text am unteren Rand, wenn der Slot footer nicht verwendet wird",
+ "fk3jplh3": "Logo, Name, Adresse und Steuernummer des Geschäfts",
+ "qnso7tto": "Ein Dankeschön, ein QR-Code, die Rückgabebedingungen",
+ "ejvl4uut": "Ersetzt eine Position"
+}

@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Pinta seu conteúdo com um esquema de cores próprio, criado a partir de uma cor semente ou da cor dominante de uma imagem: a cor de conteúdo do Material You, em que um álbum, um prato ou uma foto de perfil dá cor à própria página. Todas as classes e componentes M3 dentro dele usam o esquema, no claro ou no escuro como o resto do app, enquanto o resto do app mantém sua paleta. Ele também pode vestir uma das paletas da biblioteca. Define a cor do texto e nenhum fundo.",
+ "ntanoa1g": "A partir de uma cor semente",
+ "i25ebiua": "Escolha uma cor semente: tudo dentro do MScheme a segue, incluindo botões, chips, interruptores e controles deslizantes. A página ao redor mantém sua paleta.",
+ "n31wtylu": "A partir de uma imagem",
+ "u0dighbb": "Com image, a cor dominante da foto vira a cor semente, escolhida como o Android escolhe a de um papel de parede. O slot recebe a cor semente lida.",
+ "0cnoj6ap": "Sua própria foto",
+ "jfrk8141": "seedFromImage() lê uma cor semente de uma URL, um img, um ImageBitmap ou um arquivo escolhido pelo usuário. Nada é enviado: a foto é lida no navegador.",
+ "z75v7i8a": "Com palette, um bloco veste uma das paletas da biblioteca em vez de um esquema gerado: um seletor de temas pode exibir todos os temas de uma vez. Clique em uma para aplicá-la ao site inteiro.",
+ "wxqk1e08": "Caixas de diálogo, páginas e menus o acompanham",
+ "bbt06dhs": "As superfícies abertas de dentro de um MScheme vão por teleport para o body e ainda vestem o esquema dele: caixas de diálogo, páginas inferiores e laterais, menus, tooltips, os popups dos seletores.",
+ "zbk3hfwn": "A mesma cor semente distribuída de seis formas. tonal-spot é o padrão do Android; content e fidelity mantêm a própria cor semente nos contêineres.",
+ "s31wlz0z": "seedFromImage e seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> retorna uma promise da cor semente da imagem (<1>#rrggbb</1>): passe-a ao <2>seed</2> do MScheme, a <3>generateScheme()</3> ou a <4>useColorPalette().setSeed()</4> para colorir o app inteiro a partir de um papel de parede. Aceita uma URL, um <5><img></5>, um <6>ImageBitmap</6> ou um <7>Blob</7>, e reduz a imagem antes de lê-la, então fotos grandes são rápidas. <8>seedFromPixels(rgba)</8> faz o mesmo a partir de bytes RGBA brutos (o <9>ImageData.data</9> de um canvas, um quadro de vídeo).",
+ "osals9z2": "Cor semente (#rrggbb) a partir da qual o esquema é criado",
+ "7oa0rtlc": "URL de uma imagem cuja cor dominante vira a cor semente, escolhida como o Android escolhe a de um papel de parede. Imagens de outra origem precisam de cabeçalhos CORS. seed tem prioridade quando os dois estão definidos",
+ "tgs4s0jh": "Uma das paletas (useColorPalette().palettes, incluindo as personalizadas), aplicada só a este elemento com o próprio CSS dela, no contraste padrão. seed e image têm prioridade quando definidos",
+ "n5y8w9et": "Como a cor semente se distribui no esquema; content e fidelity são as que mais mantêm visível a própria cor semente",
+ "jq2u2sw1": "Nível de contraste: 0 padrão, 0.5 médio, 1 alto (-1 reduzido)",
+ "xcza3ax0": "Elemento a renderizar",
+ "w1o1l5as": "A cor semente lida de image",
+ "izapuxyg": "O conteúdo. Recebe { seed, ready }: a cor semente em uso (a da imagem quando já foi lida) e se o esquema já está aplicado"
+}

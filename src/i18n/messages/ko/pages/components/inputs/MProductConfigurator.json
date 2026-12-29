@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "가격 형식에 사용할 ISO 4217 코드",
+ "qa4jv2b2": "모두 비활성화",
+ "uw1cbyv4": "선택이 바뀜",
+ "ayhq71du": "상품의 옵션과 추가 항목을 고르면 가격이 실시간으로 바뀝니다. 요리의 굽기, 사이드, 토핑이나 셔츠의 크기와 색상, 세트 메뉴의 음료 등에 사용합니다. 그룹은 단일 선택, 최소/최대가 있는 다중 선택, 옵션별 개수 중 하나이며 목록, chip, 색상 견본으로 표시됩니다. <0>isAvailable</0>은 존재하지 않는 조합에 취소선을 긋고, 추가 버튼은 모든 그룹의 규칙을 충족할 때까지 비활성화됩니다.",
+ "o7ats6o6": "레스토랑 요리",
+ "vtyxj6u5": "필수 단일 선택, 추가 요금이 있는 chip 형태의 사이드, 최대 3개의 추가 항목(하나는 품절), 옵션별로 개수를 세는 최대 3개의 소스.",
+ "w23qwlh9": "재고가 있는 상점 옵션",
+ "zc4a2q5l": "색상은 색상 견본, 크기는 chip으로 표시합니다. isAvailable은 재고 표를 확인합니다. Forest를 고르면 M과 L만 남고, XS를 고르면 그 크기가 없는 색상에 취소선이 그어집니다.",
+ "0fuk962n": "필수. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "그룹 키별 선택: 문자열(single), string[](multiple), { option: count }(quantity)",
+ "ixrybrbc": "옵션을 더하기 전 가격",
+ "3gh9bpa1": "수량(v-model:quantity). null이면 스테퍼를 숨김",
+ "nxaa9fst": "최대 수량",
+ "fijkargv": "합계를 표시하는 추가 버튼의 레이블. 없으면 버튼도 없음",
+ "jd16aw96": "나머지 선택과 조합할 수 없는 옵션에 취소선 표시",
+ "n8jxsjqb": "그룹 위쪽: 상품의 사진, 이름, 설명",
+ "jrq09yvx": "목록 표시에서 옵션의 레이블을 대체",
+ "r2bkwrot": "추가 버튼을 대체",
+ "8l6uc2bf": "수량이 바뀜",
+ "eri3jyrs": "유효한 선택 상태에서 추가 버튼을 누름"
+}

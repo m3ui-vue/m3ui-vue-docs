@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "Die Engine hinter v-reveal, für Elemente, die du in Refs hältst: Kacheln aus einem v-for, ein im Code gebauter Abschnitt. Sie blenden mit den Federn von Material 3 ein, sobald sie ins Bild scrollen, und zwar gestaffelt, wenn mehrere zugleich erscheinen. Bei reduzierter Bewegung aus.",
+ "uipu18kw": "Ein Raster aus einer v-for-Ref",
+ "aklqlpd4": "Scrolle das Raster ins Bild oder spiele es erneut ab: Die Kacheln wachsen eine nach der anderen heran.",
+ "jp0t5534": "Blendet Elemente ein, sobald sie ins Bild scrollen; endet, wenn die Komponente entfernt wird",
+ "ehxkgrv3": "Ein Element, eine Template-Ref, ein Array davon (eine v-for-Ref) oder ein Getter. Später hinzugefügte Elemente werden mit erfasst",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: siehe v-reveal",
+ "5d62a635": "Beendet die Beobachtung; was eingeblendet wurde, bleibt"
+}

@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Usage",
+ "sizczg36": "Fills the entire viewport (or parent when <0>fixed=false</0>). Useful for loading screens, splash pages, or modal backdrops.",
+ "2aocax6y": "Not rendered live on this page — a truly fixed, viewport-filling element would cover the rest of the docs.",
+ "bp1j0o69": "Use position: fixed to fill the viewport instead of the parent element"
+}

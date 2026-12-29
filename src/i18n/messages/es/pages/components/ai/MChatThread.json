@@ -1,0 +1,16 @@
+{
+ "npyanksi": "La columna con scroll de un chat. Se mantiene al final mientras llegan mensajes y texto en streaming, deja de seguirlos en cuanto el usuario sube a leer y muestra un FAB para ir a lo último, que lo lleva de vuelta abajo (y vuelve a seguir). Dale una altura (<0>flex-1</0> en una columna, o una fija) y llama a <1>scrollToBottom()</1> cuando el usuario envía, así su propio mensaje siempre queda a la vista. No es un componente de M3.",
+ "fw48dgyp": "Seguir y volver abajo",
+ "d3xg2s1c": "Pregunta algo: la respuesta larga llega en streaming y el chat la sigue. Sube mientras llega: deja de seguirla y aparece el FAB; presiónalo para volver abajo.",
+ "jq9vycmu": "Sigue el contenido nuevo mientras el usuario está al final",
+ "dznph0p7": "A qué distancia del final (px) todavía se considera que está al final",
+ "da79lr7b": "Muestra el FAB para ir a lo último cuando se ha subido",
+ "s766egsp": "Clases para la caja que rodea los mensajes (padding, ancho máximo, separación)",
+ "saqejvmw": "Está llegando una respuesta: marca el registro como ocupado para que los lectores de pantalla la lean cuando esté completa",
+ "cpysj8sn": "El usuario llegó al final o se alejó de él",
+ "xa2hmi2m": "Los mensajes",
+ "tolk7ahs": "Reemplaza el FAB para ir a lo último",
+ "wmyk4ml7": "Baja hasta el mensaje más nuevo y vuelve a seguir; llámalo cuando el usuario envía",
+ "tj3979ue": "Si el usuario está al final (siguiendo)",
+ "lqpc63fi": "Baja hasta el final tras un cambio que no pudo detectar, si el usuario está ahí"
+}

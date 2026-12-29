@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Helpers",
+ "55ps4bix": "A visual filter: conditions of field · operator · value, combined so all or any of them match, with groups for mixes like \"not done AND (Ana OR more than 5 points)\". Each field's type picks its operators and its input (a text field, a number, a date picker, a multi-select). The filter is plain JSON in a v-model; <0>filterRows()</0> applies it to any table's rows, or send it to your server. It lays out by its own width: conditions wrap when it's narrow.",
+ "a0s83zgq": "Over a table",
+ "e11xfhpv": "40 made-up tasks in an MDataTable, filtered as you build. It starts with not done AND (assigned to Ana OR more than 5 points): change a condition, add one, or a group.",
+ "299ehg4g": "In a dialog, with a count",
+ "cpbmh4wa": "A Filters button that says how many conditions are on, opening the builder in an MDialog. Edits go into a copy, applied on Apply, so cancelling leaves the table alone.",
+ "fh0xttlq": "The filter (v-model): { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, plain JSON you can save or send to a server.",
+ "etr5h6vi": "What can be filtered: { key (a dotted path works), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Required.",
+ "xsho4z80": "How deep groups nest. 0: conditions only, no groups.",
+ "174utwut": "The filter changed.",
+ "51drcaw3": "The rows that pass. Rules still being filled in match everything, so a half-built filter never empties the table.",
+ "zpj9zcxp": "Whether one row passes.",
+ "t30op24e": "How many complete conditions it has, for a \"Filters (3)\" button.",
+ "uy9idqrc": "A filter to start from: createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "The operators a field offers: text (contains, is, starts with…), number (=, >, between…), date (is, after, before, between), select (is any of, is none of), boolean (is yes / no), and is empty / not empty."
+}

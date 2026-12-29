@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "オーバーフロー",
+ "09maka7c": "Material 3 のボトムアプリバーです。小さな画面の下部にナビゲーションと主要なアクションを置き、末尾には FAB も付けられます。<0>flexible</0> を指定すると Material 3 Expressive のフレキシブルなボトムアプリバーになり、高さが低くなって、アクションがバー全体に広がります。コンテンツを下へスクロールしている間は隠すこともできます。",
+ "t3do71sh": "FAB 付きのボトムアプリバー",
+ "n4zgpva7": "高さは 80px で surface-container の上に置かれ、アクションは先頭側、FAB は末尾側に並びます。FAB はバーに合わせてセカンダリの色になり、影なしで平らに載ります。",
+ "ibg065ok": "MAppBarRow をバーのコンテンツにした例です（Compose の BottomAppBarWithOverflow）。FAB の横に収まらないアクションは ⋮ メニューに入ります。枠の角をドラッグしてみてください。",
+ "t0vqnfsj": "フレキシブルなボトムアプリバー",
+ "5bko7xdu": "M3 Expressive のフレキシブルなバーです。高さは 64px で、アクションがバー全体に広がります。間隔の取り方を選んでみてください。2 つ目は primary-container を使ったビビッドなバーです。",
+ "l4q7qt80": "スクロールで隠す（exit-always）",
+ "ryx4aprv": "リストをスクロールしてみてください。コンテンツが下へ進むとバーがたたまれ、上へ戻すと再び現れます。空いた場所はリストが使います。途中で止めると、近い方の端にスナップします。scroll-target を指定しない場合はウィンドウに追従します。",
+ "tcrvom0g": "M3 Expressive の FlexibleBottomAppBar: 高さは 80px ではなく 64px、左右のパディングは 16px、アクションはバー全体に広がり、FAB の slot はない",
+ "y95ly3dm": "アクションの広げ方。fixed は中央に寄せ、48px のボックス同士の間隔を 32px にする（アイコンボタン同士は 40px）。Compose の FlexibleFixedHorizontalArrangement に相当",
+ "7nhprogz": "コンテナの色: surface-container、またはビビッドなバーにする各色の container",
+ "ra5u2y9a": "exit-always は、コンテンツを下へスクロールしている間バーをたたみ、上へスクロールすると戻す。途中で止まると近い方の端にスナップする",
+ "kmj8fgjw": "exit-always が追従する対象: 要素、またはその CSS セレクター",
+ "lzzvbef5": "exit-always のとき、バー自体を下へドラッグするとたたまれ、上へドラッグすると戻る。離した後はスクロールと同じく慣性で動いてスナップする（Compose の appBarDragModifier）。ジェスチャーはバーが受け取るため、バーから始めたドラッグではページがスクロールしない。false でオフ",
+ "a04jro0i": "アクション。通常は MIconButton を並べる",
+ "8dgqyr3q": "標準のバーの末尾に置く FAB。ここに置いた MFab は、M3 のボトムアプリバーの FAB と同じくセカンダリの色になり、影が消える"
+}

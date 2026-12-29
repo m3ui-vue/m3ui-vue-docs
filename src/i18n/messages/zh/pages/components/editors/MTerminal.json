@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "基于 xterm.js 构建的终端模拟器：可显示预先填充的静态输出，也可完全交互，接受键盘输入。",
+ "qzxd5i30": "MTerminal 需要 <0>@xterm/xterm</0> 和 <1>@xterm/addon-fit</1> 作为对等依赖。安装命令：<2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "带有预先填充输出行的终端模拟器。",
+ "kcbwcfjl": "交互式终端",
+ "cfcckmpo": "接受真实键盘输入的终端：点击其中并键入一条命令试试。它在 line 事件处理函数中，通过模板引用调用下方的实例方法（write/writeln/clear）。",
+ "h5yf22zg": "variant=\"expressive\"：带图标徽标的色调磁贴，终端绘制在同一色调表面上（跟随调色板和深色模式）。variant=\"expressive-contained\" 则把它放在色调外框内的表面磁贴上。这不是 M3 规范中的外观（M3 没有编辑器组件），而是基于表格和日历所用的 M3 Expressive 设计语言构建的。createM3UI({ expressive: true }) 会将其设为默认。",
+ "vl0qq7ex": "实例方法（通过模板引用调用）",
+ "9wqv1soa": "MTerminal 暴露了几个命令式方法，用于从外部控制输出；上方的演示就用它们来回应键入的命令。",
+ "2uixybwb": "初始显示的行",
+ "c5k5itc7": "禁用输入",
+ "2hzc8oot": "标题栏文字",
+ "zy1acfpa": "最小高度",
+ "3bsh8pyp": "外观：'standard' 是带轮廓的终端；'expressive' 是采用超大圆角的色调磁贴，带图标徽标，终端绘制在同一色调表面上；'expressive-contained' 把终端绘制在色调外框内的表面磁贴上。这不是 M3 规范中的外观（M3 没有编辑器组件），而是基于表格和日历所用的 M3 Expressive 设计语言构建的。createM3UI({ expressive: true }) 会将其设为默认。",
+ "pytriwgd": "xterm 每次收到原始按键或数据块时触发（readonly 时除外）",
+ "lr709kj8": "用户按下 Enter 时触发，附带缓冲的文本；处理提交的命令通常使用该事件"
+}

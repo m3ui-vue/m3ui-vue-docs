@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Resultados da identificação como cards (um cabeçalho com o nome da camada e depois seus campos formatados), em qualquer lugar: por padrão, dentro do popup do <0>MMapIdentify</0>, ou em um painel seu alimentado pelo evento identify dele (ou por identifyFeatures() de useMapLayers()).",
+ "vbhqmly4": "Resultados em um painel próprio",
+ "r852m03p": "O MMapIdentify sem o popup: seu evento identify preenche um card no canto superior direito. Clique em um bairro, uma ciclovia ou um lugar.",
+ "xypxxp9b": "O que o evento identify do MMapIdentify (ou identifyFeatures()) encontrou. Obrigatório.",
+ "b7o6ek9l": "Desenha o valor de uma propriedade do seu jeito, por exemplo uma URL como link. Escopo: field, result."
+}

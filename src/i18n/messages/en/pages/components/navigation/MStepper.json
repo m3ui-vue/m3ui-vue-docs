@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Layout direction",
+ "a5nn1jky": "A multi-step wizard, horizontal or vertical, with icons, descriptions, and optional/error states.",
+ "afeykq0r": "Horizontal Stepper",
+ "rmxckrrp": "Multi-step wizard with icons and descriptions.",
+ "vsu1jcyv": "Error and Optional Steps",
+ "pcdakbow": "A step with error: true shows in the error color with a warning icon; optional: true adds an 'Optional' hint below the label.",
+ "e1pavl34": "Vertical Stepper",
+ "djfe7bpu": "Vertical layout for longer step descriptions.",
+ "29bcw233": "Vertical with Step Content",
+ "g02r1te2": "Use the dynamic #step-{i} slot to render custom content (e.g. a form) below the active step only, in vertical direction.",
+ "5fv0tnfc": "Active step index (0-based), v-model",
+ "4hdbza27": "Step definitions (see the type below)",
+ "25xa4vqx": "When true, steps are not clickable — only the active step changes via v-model from outside. When false, any non-active step can be clicked to jump to it.",
+ "kslt8fdp": "Vertical direction only: content shown below a step's label/description while that step (index i) is the active one, e.g. #step-0, #step-1.",
+ "cphpjerf": "Step title",
+ "rle07z9q": "Secondary text below the label",
+ "1wca6i9x": "Material Symbol icon shown in the circle (inactive/active states only)",
+ "z5jzvwq5": "Shows an \"Optional\" hint below the label",
+ "3szuprv6": "Renders the circle/label in the error color with a warning icon"
+}

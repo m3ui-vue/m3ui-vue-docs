@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Paints its content with a color scheme of its own, built from a seed color or from an image's dominant color: Material You's content color, where an album, a dish or a profile photo colors its own page. Every M3 class and component inside uses the scheme, in light or dark like the rest of the app, while the rest of the app keeps its palette. It can also wear one of the library's palettes. It sets the text color and no background.",
+ "ntanoa1g": "From a Seed",
+ "i25ebiua": "Pick a seed: everything inside MScheme follows it, buttons, chips, switches and sliders included. The page around it keeps your palette.",
+ "n31wtylu": "From an Image",
+ "u0dighbb": "With image, the photo's dominant color becomes the seed, picked the way Android picks a wallpaper's. The slot gets the seed it read.",
+ "0cnoj6ap": "Your Own Photo",
+ "jfrk8141": "seedFromImage() reads a seed from a URL, an img, an ImageBitmap or a file the user picked. Nothing is uploaded: the photo is read in the browser.",
+ "z75v7i8a": "With palette, a block wears one of the library's palettes instead of a generated scheme: a theme picker can show every theme at once. Click one to apply it to the whole site.",
+ "wxqk1e08": "Dialogs, Sheets and Menus Follow It",
+ "bbt06dhs": "Surfaces opened from inside an MScheme are teleported to the body, and still wear its scheme: dialogs, bottom and side sheets, menus, tooltips, the pickers' popups.",
+ "zbk3hfwn": "The same seed spread six ways. tonal-spot is Android's default; content and fidelity keep the seed itself in the containers.",
+ "s31wlz0z": "seedFromImage and seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> returns a promise of the image's seed color (<1>#rrggbb</1>): pass it to MScheme's <2>seed</2>, to <3>generateScheme()</3>, or to <4>useColorPalette().setSeed()</4> to color the whole app from a wallpaper. It takes a URL, an <5><img></5>, an <6>ImageBitmap</6> or a <7>Blob</7>, and scales the image down before reading it, so big photos are fast. <8>seedFromPixels(rgba)</8> does the same from raw RGBA bytes (a canvas's <9>ImageData.data</9>, a video frame).",
+ "osals9z2": "Seed color (#rrggbb) the scheme is built from",
+ "7oa0rtlc": "An image URL whose dominant color becomes the seed, picked as Android picks a wallpaper's. Cross-origin images need CORS headers. seed wins while both are set",
+ "tgs4s0jh": "One of the palettes (useColorPalette().palettes, custom ones included), applied to this element only with its own CSS, in its standard contrast. seed and image win while set",
+ "n5y8w9et": "How the seed spreads into the scheme; content and fidelity keep the seed's own color most visible",
+ "jq2u2sw1": "Contrast level: 0 standard, 0.5 medium, 1 high (-1 reduced)",
+ "xcza3ax0": "Element to render",
+ "w1o1l5as": "The seed color read from image",
+ "izapuxyg": "The content. Receives { seed, ready }: the seed in use (the image's once it's read) and whether the scheme is applied yet"
+}

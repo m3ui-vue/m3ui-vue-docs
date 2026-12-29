@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "基于 MDialog 的现成确认对话框：标题、消息、取消和确认按钮、危险颜色模式和加载状态，不必为每个“确定吗？”提示都自己写一个。要在代码中询问而不放置组件，可使用 <0>useConfirm()</0>，它会替你打开对话框并返回 promise。",
+ "u9vc4yen": "确认对话框",
+ "jlq9xups": "现成的确认对话框，带加载状态和危险模式。",
+ "xhergexa": "带图标",
+ "9frcwcjb": "icon 在标题上方放置 M3 的主图标，标题随之居中，与带图标的 AlertDialog 相同。iconContentColor 可更改其颜色（默认为 secondary）。",
+ "8ujx4fso": "不带关闭按钮",
+ "fgakuzdh": "将 closable 设为 false 可隐藏头部的 X，让用户必须通过“取消”或“确认”来选择。",
+ "lwg32fse": "确认消息正文",
+ "lhplmwoq": "确认按钮的标签，省略时使用 locale 中的文字",
+ "lunpg77x": "取消按钮的标签，省略时使用 locale 中的文字",
+ "3h2vs7ty": "确认按钮使用错误色，用于破坏性操作",
+ "qwaawple": "在确认按钮上显示旋转加载指示器，并禁用取消按钮",
+ "lt4ktstf": "直接传给 MDialog 的 closable：显示或隐藏头部的关闭（X）按钮",
+ "ungz7yh2": "显示在标题上方的 Material Symbol，同 M3 AlertDialog 的 icon（24dp，secondary 颜色）；会让标题居中。如需自定义内容，请使用 #icon slot",
+ "dt3jhpxo": "图标的颜色，同 AlertDialog 的 iconContentColor（默认 secondary）：M3 颜色角色或任意 CSS 颜色",
+ "myz3z8ou": "主图标，代替 icon prop（即 MDialog 的 #icon）：会让标题居中",
+ "pvba9rpu": "对话框应打开或关闭时触发，用于支持 v-model",
+ "4jojutsh": "点击确认按钮时触发；对话框会保持打开，直到调用方将 modelValue 设为 false（或清除 loading）"
+}

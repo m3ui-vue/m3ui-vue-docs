@@ -1,0 +1,13 @@
+{
+ "9odapyhy": "Caja de superficie genérica con padding, radio, elevación y borde: una pieza básica para layouts puntuales que no justifican un componente dedicado.",
+ "d0g11qut": "Variantes de superficie",
+ "f5k9hqcz": "Todas las opciones de color de superficie disponibles.",
+ "uo4ndw0o": "Elevación y borde",
+ "yn5cib0i": "Los niveles de elevación 0 a 5 de M3 (las utilidades shadow-elevation-1 … shadow-elevation-5) y la opción de borde.",
+ "20a7ozga": "Variante del color de superficie",
+ "y5wqlvtm": "Tamaño del padding",
+ "5xrg0nq8": "Radio del borde",
+ "alp6sg0e": "Nivel de elevación de la sombra (niveles 0–5 de M3)",
+ "eyzl1ygi": "Muestra el borde",
+ "qy0g4vhi": "Etiqueta HTML que se renderiza"
+}

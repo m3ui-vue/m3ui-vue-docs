@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "El estado y las acciones del MDrawCanvas que lo contiene, desde un componente en su slot por defecto: la barra de herramientas y el panel de capas están construidos sobre él, y los tuyos también pueden estarlo. Fuera de él, la ref de template del canvas expone las acciones. Desde <0>/draw</0>.",
+ "7vhmk742": "Tu propio riel lateral",
+ "0zzhz6k1": "Un riel vertical con algunas herramientas, un control deslizante de tamaño y un contador de páginas, en lugar de MDrawToolbar.",
+ "8suj6h32": "Se pueden escribir: el canvas los sigue (y sus v-model se actualizan)",
+ "81r0hnkm": "El dibujo y los ids seleccionados",
+ "xdcesnv9": "Las capas, de abajo hacia arriba, y aquella donde van los elementos nuevos",
+ "v5vono2e": "Modo de páginas",
+ "8a86bqos": "Edición",
+ "dfmwt6k6": "El dibujo o una página como texto SVG o como blob PNG"
+}

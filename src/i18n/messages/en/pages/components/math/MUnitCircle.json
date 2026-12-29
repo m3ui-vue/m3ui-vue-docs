@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "While dragging and on each key press",
+ "fpintf54": "Once a drag or a key press ends",
+ "1yipkon0": "The unit circle for trigonometry lessons: drag the point to set an angle and watch its sine, cosine and tangent as segments, with the special angles marked and their exact values in the readout. The point is a slider for the keyboard: arrows step by a degree (Shift for 15°), Page Up/Down jump between special angles, Home goes back to 0. From <0>/math</0>, no dependencies.",
+ "lsms7qvc": "Sine, Cosine and Tangent",
+ "0kbe4yy9": "Drag anywhere on the figure: near a special angle it lands on it, and the readout shows the exact values.",
+ "tnxmtkez": "In Radians",
+ "r3hxhzx1": "unit rad makes the model and the readout radians; labels rad writes the special angles as multiples of π.",
+ "viyizg0w": "Your Own Readout",
+ "qi8nz6tq": "The readout slot gets the values; here a single line under a smaller circle without labels.",
+ "h2n63w4s": "The angle (v-model), in unit",
+ "uormensg": "Degrees or radians, for the model and the readout",
+ "wxqoq0p0": "Which segments to draw: cosine on the x axis, sine up to the point, tangent on the line x = 1",
+ "tvy5ktno": "Marks the multiples of 30° and 45°",
+ "w954vied": "How the special angles are labeled (radians as multiples of π)",
+ "mcbmjue4": "Degrees per arrow key, and what a drag rounds to (0 for none)",
+ "ogc1qir3": "A drag within this many degrees of a special angle lands on it (0 to turn off)",
+ "1yu9olsg": "The angle and its sin, cos and tan under the figure, exact for special angles (√3/2)",
+ "foejxc30": "Largest width in px; it shrinks with its container",
+ "n2i0a7yr": "No dragging or keys",
+ "3d1x3u5z": "Replaces the values under the figure (tan is null at 90° and 270°)"
+}

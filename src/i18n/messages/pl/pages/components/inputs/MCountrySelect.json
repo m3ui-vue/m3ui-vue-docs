@@ -1,0 +1,14 @@
+{
+ "11bn6bgi": "Selektor kraju: wszystkie kraje, z nazwami w języku aplikacji dostarczanymi przez przeglądarkę (Intl.DisplayNames), z flagą i wyszukiwaniem podczas pisania. v-model to kod ISO. Zbudowany na <0>MAutocomplete</0>, z tą samą listą krajów co <1>MPhoneInput</1>. Zmień język komponentów na górnym pasku, aby zobaczyć, jak zmieniają się nazwy.",
+ "k1xmjaqb": "Wszystkie kraje, kilka na początku",
+ "bo93lq2b": "Pisz, aby wyszukiwać; kraje z preferred są na początku. Poniżej wersja z obramowaniem, ograniczona do krajów Cono Sur, bez flag.",
+ "gb7yqr99": "Kod kraju ISO 3166-1 alpha-2 (v-model): 'AR', 'DE'…",
+ "tk2xhhpy": "Te kody na początku, nad pozostałymi (kraje, które twoi użytkownicy wybierają najczęściej).",
+ "rx6gssd0": "Tylko te kraje, w tej kolejności.",
+ "isikmwqb": "Emoji flagi przed każdą nazwą (Windows ich nie ma: pokazuje dwie litery).",
+ "iksaw72f": "Domyślnie „Kraj” z locale.",
+ "7qa33y45": "Lista rozwijana lub okno dialogowe z wyszukiwaniem (na telefonach).",
+ "v9ivt27w": "Tak jak w MAutocomplete.",
+ "13gda9jb": "Walidacja, jak w MTextField (zobacz MForm).",
+ "7astxc1b": "Wybrano kraj (jego kod) lub wyczyszczono pole."
+}

@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "组件所请求的触感反馈：拿起对象的长按（v-long-press、MGantt、MResourceTimeline、MFlow、MFloorPlan）、按键轻触（MPosKeypad）、被拒绝的放置。默认是一次短促的 <0>navigator.vibrate</0> 振动，iOS 不支持，某些 Android WebView 也会忽略；在原生外壳中，用 <1>setHapticHandler</1> 接入一次原生触感，所有组件就都会使用它。",
+ "1tp7uiau": "各种类型",
+ "hhzpug4h": "在 Android 手机上，每个按钮都会振动。记录调用，看看处理函数会收到什么。",
+ "xie5kyrp": "原生触感（Capacitor）",
+ "nwhgt4hn": "用于 <0>@capacitor/haptics</0> 的处理函数，在启动时设置一次：",
+ "oz2fnafk": "也从 <0>/kit</0> 导出，供希望组件手感一致的插件使用",
+ "2dl97owf": "处理函数是全局的（每个页面一个），而不是每个组件一个",
+ "hm5z2suk": "组件只在原有的场合请求反馈：v-long-press 的 <0>haptic</0> 选项和 MPosKeypad 的 <1>haptics</1> prop 仍可将其关闭",
+ "boyafpo2": "通过当前处理函数播放 type 对应的触感反馈。不会抛出异常",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff'（Compose 的 HapticFeedbackType 名称）",
+ "9vq1a40c": "替换触感反馈的播放方式，对应用中的所有组件生效",
+ "suc510xx": "你自己的处理函数；null 恢复为 navigator.vibrate"
+}

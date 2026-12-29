@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "플로팅 레이블 텍스트",
+ "dsj5vteo": "입력란의 자리 표시자",
+ "ooteiocx": "필드 아래의 도움말 텍스트",
+ "nyixjxak": "Material Symbol 아이콘 이름(또는 #leading slot의 모든 콘텐츠)",
+ "cbjjxjjv": "@debounced 이벤트가 발생하기까지의 지연(ms)",
+ "vi9dgix5": "모두 지우기 버튼 표시",
+ "sx0u7ikw": "입력하고 Enter나 쉼표를 누르면 자유 형식 태그가 추가됩니다. 빈 입력란에서 Backspace를 누르면 마지막 태그가 제거됩니다.",
+ "ro1la7uk": "태그 입력",
+ "awr911mr": "입력하고 Enter나 쉼표를 눌러 태그를 추가합니다. Backspace는 마지막 태그를 제거합니다.",
+ "tp2jvn0a": "최대 태그 수와 필수",
+ "ewe668z5": "maxTags는 추가할 수 있는 태그 수를 제한하고, required는 레이블에 별표를 붙입니다.",
+ "9027g0l0": "태그 변경을 디바운스합니다. 태그는 바로 나타나지만 @debounced는 사용자가 추가나 제거를 멈춘 뒤에 발생합니다.",
+ "wkh5klaf": "태그 배열(v-model)",
+ "7z2p708q": "허용되는 최대 태그 수",
+ "p3sbn7fe": "중복 태그 허용",
+ "nxdpopq0": "태그가 추가되거나 제거될 때마다 발생. v-model에 사용",
+ "m31ek8q0": "태그 목록의 변경이 멈추고 debounce ms가 지나면 발생(debounce > 0일 때만)"
+}

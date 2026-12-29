@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "Przycisk (także wtedy, gdy ma listener click)",
+ "yiu4sp8n": "Przyciemniony i nieklikalny",
+ "7hqmw42z": "Karta do gry z francuskiej talii: indeksy w rogach, symbole ułożone jak w prawdziwej talii, duży symbol na asie, litera w ramce na figurach i joker. <0>faceDown</0> odwraca ją w 3D, rewers to wzór w kolorze roli albo cokolwiek ze slotu <1>#back</1>, a <2>selected</2> unosi ją przy wybieraniu kart z ręki. Czytniki ekranu odczytują „Dama kier” („Reina de corazones”, „Herz-Dame”…).",
+ "s27gbai8": "Cały kolor",
+ "wbyqo1fv": "Układy symboli dla 2–10, as, figury i joker.",
+ "0oa0sadi": "Ręka",
+ "epik9oyt": "Karty rozdane zakryte i odkrywane po kolei; dotknij tych, które chcesz zatrzymać.",
+ "x6rm5d89": "Rewersy",
+ "mfwl2vy3": "Dotknij, aby odwrócić. Kolor roli albo własny projekt przez #back.",
+ "hlbn3aow": "<0>click</0>: naciśnięto klikalną kartę",
+ "xoywoxv8": "<0>#back</0>: rewers karty",
+ "t6n3dnin": "<0>#face</0>: zastępuje cały awers (<1>{ rank, suit }</1>), dla własnych talii",
+ "obi57w41": "Wartość karty",
+ "9r7j6pd7": "Ignorowany dla jokera",
+ "gecru0ks": "Pokazuje rewers; zmiana wartości odwraca kartę w 3D",
+ "05tcmcb4": "Szerokość w px; wysokość wynika z pokerowych proporcji 2.5 × 3.5",
+ "we1xb7m0": "Kolor rewersu: rola M3 lub dowolny kolor CSS",
+ "2qyrc074": "Uniesiona, z obrysem primary",
+ "35yjro1y": "Kier i karo",
+ "11fwzonz": "Pik i trefl"
+}

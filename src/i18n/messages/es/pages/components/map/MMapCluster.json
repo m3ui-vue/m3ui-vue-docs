@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Muchos puntos en un <0>MMap</0>, agrupados en burbujas con su cantidad que crecen con ella y se dividen al acercar el mapa; un clic (o Enter, son botones) acerca hasta que una se divide. Las burbujas son HTML con los colores y la escala tipográfica del tema, así que también funciona un estilo ráster sin fuentes; los puntos que quedan solos son círculos del mismo color. Se vuelve a agregar tras un cambio de estilo.",
+ "4js6y000": "2,000 lugares",
+ "u79ouqxi": "Cafés inventados en los alrededores de Córdoba. Haz zoom con la rueda o clic en una burbuja; cambia el color, la paleta o el modo oscuro.",
+ "trq8hvip": "Tus propias burbujas, y lo que tienen dentro",
+ "m0tvy7so": "Un slot #cluster dibuja cada burbuja (una píldora con su cantidad y un icono de zoom), y con zoomOnClick desactivado un clic muestra la lista de lugares del grupo, obtenida de leaves(). El icono de la píldora sigue acercando el mapa, con zoomIn().",
+ "hixy2p10": "Una FeatureCollection de puntos, o su URL. Reemplaza el objeto para actualizarla. Obligatorio.",
+ "buxmm31m": "El id de la fuente (y el prefijo de sus capas: id-point-0…). Se genera si falta.",
+ "s93z5oob": "El color del tema para las burbujas y los puntos sueltos; sigue la paleta y el modo oscuro.",
+ "cettpq8b": "Qué tan cerca deben estar los puntos para agruparse, en píxeles (clusterRadius de MapLibre).",
+ "5qqgmdyh": "Por encima de este zoom no se agrupa nada (clusterMaxZoom).",
+ "pkjgka1r": "Al hacer clic en una burbuja, acerca el mapa hasta que se divide. Ponlo en false para hacer otra cosa en cluster-click.",
+ "g0e123rq": "Cómo dibujar los puntos sueltos: capas de MapLibre sin source (excluye los grupos con un filtro: ['!', ['has', 'point_count']]). Por defecto, un círculo en color.",
+ "1u1cb25w": "Inserta las capas de puntos debajo de esta capa del estilo.",
+ "s6cz9tlm": "Muestra el cursor de mano sobre los puntos sueltos.",
+ "sz99ozss": "clusterProperties (sumas, máximos… por grupo), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "Un clic en un punto suelto: está en e.features.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: un clic en una burbuja.",
+ "cuxnfnae": "El contenido de una burbuja en lugar del botón por defecto (label es la cantidad, compacta: 1.2K). Llama a zoomIn() desde tu propio botón."
+}

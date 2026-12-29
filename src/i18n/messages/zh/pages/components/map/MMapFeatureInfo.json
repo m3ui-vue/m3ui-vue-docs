@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "以卡片显示要素识别结果（头部为图层名称，下方是格式化后的字段），可放在任何地方：默认位于 <0>MMapIdentify</0> 的弹窗中，也可以放在你自己的面板里，由其 identify 事件（或 useMapLayers().identifyFeatures()）提供数据。",
+ "vbhqmly4": "在自己的面板中显示结果",
+ "r852m03p": "不带弹窗的 MMapIdentify：由其 identify 事件填充右上角的卡片。点击某个城区、自行车道或地点。",
+ "xypxxp9b": "MMapIdentify 的 identify 事件（或 identifyFeatures()）找到的结果。必填。",
+ "b7o6ek9l": "按你的方式绘制属性值，例如将 URL 显示为链接。作用域：field、result。"
+}

@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "Fora de um MMap (um painel lateral), passe o mapa: a ref de template dele ou um getter para ela (() => props.map). Dentro de um, chame sem argumentos",
+ "ytad84vz": "O MMap (a ref de template dele) ou seu contexto; até ele ser montado, o resultado fica vazio e onReady espera",
+ "kwbgybkb": "As camadas do estilo de um MMap como o adaptador dele as descreve, com visibilidade e opacidade: para seu próprio painel de camadas ou seletor de mapa base. É o estado que MMapLayers e MMapBaseLayers usam, compartilhado, então tudo fica sincronizado. Disponível no ponto de entrada <0>/map</0>.",
+ "aou0evxo": "Seu próprio painel de camadas",
+ "an3kr90f": "Chips de filtro para as camadas do estilo de exemplo, um controle deslizante de opacidade e o mapa base como botão segmentado, feitos com componentes da biblioteca sobre useMapLayers. Ocultar Districts também oculta seu contorno: os filhos acompanham a camada.",
+ "zwba4kp4": "Identificação com sua própria interface",
+ "8km4114g": "identifyFeatures() faz o que o MMapIdentify faz ao clicar e retorna os resultados: mostre-os onde quiser (o MMapFeatureInfo os desenha como cards).",
+ "nq2g8aoc": "Dentro de um <MMap> com um adaptador. O estado é compartilhado: MMapLayers, MMapBaseLayers e sua interface ficam sincronizados",
+ "u7wm55wn": "O modelo do estilo feito pelo adaptador: título, grupos, camadas",
+ "uo6n748n": "Suas camadas (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "A visibilidade de uma camada; os filhos acompanham",
+ "hrvr2b9o": "A opacidade de uma camada, nas propriedades de pintura do tipo dela; os filhos acompanham",
+ "6zauwpp0": "As camadas listadas de um grupo, ou as sem grupo com null",
+ "qlspoil0": "Um grupo inteiro de uma vez",
+ "yrbg22gj": "Os mapas base, o que está à vista e a troca (null: nenhum)",
+ "r126yrbi": "O que o MMapIdentify lista ao clicar, para sua própria interface: as feições das camadas identify em um ponto, a de cima primeiro",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, com os valores formatados pelos campos da camada",
+ "97ipguej": "A formatação que os componentes usam: uma máscara (#,###.00: agrupamento e casas decimais, no <html lang> da página), depois prefixo e sufixo",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

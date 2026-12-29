@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "A compact quantity stepper, \"− 2 +\" in a pill, for cart lines and product cards. The number can be typed: it's a spinbutton, so the arrows step, Page Up and Page Down step ten, and Home and End go to the limits. With <0>removable</0> the − turns into a delete button at the minimum. Not an M3 spec component: icon buttons on a tonal, outlined or filled pill.",
+ "b9dp50dm": "Variants and Sizes",
+ "2466sl8o": "Tonal (secondary container) by default, outlined for a quieter line, filled for emphasis; 40 or 32px tall. max stops the + at the stock.",
+ "0smquks9": "Removing at the Minimum",
+ "ualnhqeh": "removable turns the − into a delete button at the minimum, which emits remove: the quantity of a cart line never goes to zero by itself.",
+ "in8ex2oy": "By Weight",
+ "ctgew2ff": "A decimal step (a deli counter, fabric by the meter) keeps its own decimals: 0.1 + 0.2 is 0.3 here.",
+ "0rcjbx2h": "Required. The quantity (v-model)",
+ "zt7loedw": "The lowest quantity",
+ "oeu4mvcv": "The highest (the stock)",
+ "j2jptm19": "What a step adds; a typed number is rounded to it",
+ "e2asj4db": "At the minimum, the − becomes a delete button that emits remove",
+ "neph3fha": "The pill: secondary container, an outline, or primary",
+ "6v7he91c": "32 or 40px tall",
+ "fj8jmqwm": "What the number is the quantity of, for assistive technology (the product name)",
+ "zlu4tsr8": "The new quantity, clamped to min…max and rounded to step",
+ "wj7mrhmp": "The delete button at the minimum was pressed (removable)"
+}

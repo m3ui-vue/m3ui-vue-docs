@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Date Picker",
+ "0bpxe19f": "Selectable dates",
+ "g4e7wru1": "The date picker laid out in the page, Compose's <0>DatePicker</0>: a header with the title, the picked date as the headline and a toggle to typing it, over the month grid. The value changes right away, with no OK button. For a field that opens it, use MDatePicker; for a dialog with Cancel / OK, MDatePicker mode=\"modal\" (the same insides).",
+ "frzvyush": "Pick a day and it's the value. The month title opens the year grid; the pencil switches to typing the date.",
+ "3uncps05": "Date Input",
+ "81f0v677": "display-mode=\"input\" starts on Compose's DateInput: digits only, the locale's delimiters drawn as you type, and an error under the field when the date doesn't exist, falls outside yearRange or isn't allowed.",
+ "82h1hfeh": "Compose's SelectableDates sample: selectableDates blocks Saturdays and Sundays, selectableYears allows 2023 onwards (earlier years are disabled in the year grid).",
+ "6isjp7uc": "Without header",
+ "m1m1zio1": "title false, show-headline false and show-mode-toggle false leave only the calendar, as Compose with title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Selected date in YYYY-MM-DD format (v-model). Changes as soon as a day is picked or a whole valid date is typed; null while a typed date is incomplete or not allowed",
+ "yvjf6up8": "The month grid, or the date typed in the locale's order (Compose's DisplayMode). v-model:display-mode keeps the toggle's choice",
+ "okp1kj9q": "The title over the headline; false hides it (Compose's title = null). Default: the locale's \"Select date\"",
+ "hplmifkv": "Show the headline with the picked date (\"Selected date\" / \"Entered date\" while there is none)",
+ "3emxhsa4": "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed",
+ "z3ewe4vl": "First and last year the year grid offers and a typed date may fall in",
+ "i5et8s96": "Split the month title into a month button (a grid of the twelve months, to jump to one in one tap) and a year button (the year grid). Not in M3, whose pickers only jump by year; settable app-wide with createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale for month/day names and the typed date's order. Falls back to the app's configured locale (createM3UI({ locale }))",
+ "ax5u4eiz": "The picked date — powers v-model",
+ "qub1y2aa": "The title over the headline",
+ "6rsu1m3g": "The headline: the picked date by default"
+}

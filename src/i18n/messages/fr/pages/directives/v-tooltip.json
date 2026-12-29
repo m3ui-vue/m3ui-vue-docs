@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Pointe",
+ "78gjpx5k": "L’infobulle simple de MTooltip sur n’importe quel élément, sans l’envelopper dans un composant : un court libellé pour un bouton icône, un nom tronqué, un contrôle qui demande une explication. Même apparence et même comportement que MTooltip.",
+ "5ho1mvq6": "Survolez-les à la souris, atteignez-les avec Tab au clavier, ou faites un appui prolongé sur un téléphone (l’appui ne clique pas sur le bouton).",
+ "kbodvlrm": "Position et délai",
+ "17kkq3o0": "Un objet d’options définit le côté et le délai au survol.",
+ "hc4e7l5d": "{ caret: true } ajoute une pointe dirigée vers l’élément, comme caretShape de Compose (TooltipDefaults.caretSize, 16×8dp). Face au milieu de l’élément quand l’infobulle est au-dessus ou en dessous, à mi-hauteur quand elle est à côté ; elle se déplace avec l’infobulle quand la place manque de son côté.",
+ "grvwp0f8": "Texte réactif et désactivation",
+ "np6sy7td": "Le texte suit sa liaison (même pendant l’affichage), et { disabled } la désactive.",
+ "steo50u2": "Mêmes interactions que les infobulles de Compose : la souris l’affiche au survol, le clavier au focus (pas celui d’un clic), le doigt et le stylet par un appui prolongé, qui absorbe le clic final ; après un appui prolongé, elle se masque 1.5s après que le doigt s’est levé",
+ "2j69q8e2": "Échap la masque sans fermer la boîte de dialogue qui l’entoure, et tout défilement la masque",
+ "j19688on": "Tant qu’elle est affichée, l’élément est décrit par elle (<0>aria-describedby</0>) ; elle est ajoutée à la fin de <body>, donc aucun parent ne la rogne",
+ "87g4n01e": "Pour une infobulle riche (un titre, du contenu, des actions), utilisez <0>MTooltip</0> avec <1>rich</1>",
+ "5kcgb78s": "Ce qu’accepte v-tooltip",
+ "v7v43zab": "Le texte, avec les valeurs par défaut",
+ "qk5ptpqt": "Le texte et ses réglages",
+ "lek8cpdj": "Le texte de l’infobulle ; rien ne s’affiche tant qu’il est vide",
+ "wgmau3ri": "Côté de l’élément où elle s’affiche ('top' par défaut ; start/end suivent le sens du texte) ; elle passe du côté opposé quand la place manque du sien, et reste dans la fenêtre",
+ "t424qxxp": "Délai avant l’affichage au survol ou au focus clavier, en ms (600 par défaut)",
+ "9hiihd91": "Ne s’affiche jamais tant que la valeur est true",
+ "rjre06zx": "Une pointe dirigée vers l’élément (caretShape de Compose) : true pour les 16×8 par défaut, ou une taille en px. Elle suit l’infobulle quand celle-ci change de côté. Désactivée par défaut"
+}

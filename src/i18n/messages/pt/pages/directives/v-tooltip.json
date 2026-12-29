@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Seta",
+ "78gjpx5k": "O tooltip simples do MTooltip em qualquer elemento, sem envolvê-lo em um componente: um rótulo curto para um botão de ícone, um nome truncado, um controle que precisa de uma dica. O mesmo visual e o mesmo comportamento do MTooltip.",
+ "5ho1mvq6": "Passe o cursor com o mouse, chegue até eles com Tab no teclado ou use um toque longo no celular (o toque longo não clica no botão).",
+ "kbodvlrm": "Posição e atraso",
+ "17kkq3o0": "Um objeto de opções define o lado e o atraso ao passar o cursor.",
+ "hc4e7l5d": "{ caret: true } adiciona uma seta que aponta para o elemento, como o caretShape do Compose (TooltipDefaults.caretSize, 16×8dp). Alinhada ao meio do elemento quando está acima ou abaixo dele, na metade da altura quando está ao lado; ela se move com o tooltip quando não há espaço no lado dele.",
+ "grvwp0f8": "Texto reativo e como desligar",
+ "np6sy7td": "O texto acompanha seu binding (mesmo enquanto está visível), e { disabled } o desliga.",
+ "steo50u2": "Interação como nos tooltips do Compose: o mouse o mostra ao passar o cursor, o teclado ao focar (não o foco de um clique), e o toque e a caneta com um toque longo, que absorve o clique em que termina; depois de um toque longo, ele se oculta 1,5 s após o dedo sair da tela",
+ "2j69q8e2": "Escape o oculta sem fechar a caixa de diálogo em volta, e qualquer rolagem o oculta",
+ "j19688on": "Enquanto está visível, ele descreve o elemento (<0>aria-describedby</0>); é adicionado ao fim de <body>, então nenhum pai o corta",
+ "87g4n01e": "Para um tooltip rico (título, conteúdo, ações), use <0>MTooltip</0> com <1>rich</1>",
+ "5kcgb78s": "O que v-tooltip aceita",
+ "v7v43zab": "O texto, com os valores padrão",
+ "qk5ptpqt": "O texto e suas configurações",
+ "lek8cpdj": "O texto do tooltip; nada aparece enquanto está vazio",
+ "wgmau3ri": "Lado do elemento em que aparece (padrão: 'top'; start/end seguem a direção do texto); passa para o lado oposto quando não há espaço no seu e fica sempre dentro da janela",
+ "t424qxxp": "Atraso até aparecer ao passar o cursor ou com o foco do teclado, em ms (padrão: 600)",
+ "9hiihd91": "Nunca aparece enquanto for true",
+ "rjre06zx": "Uma seta que aponta para o elemento (o caretShape do Compose): true para o tamanho padrão de 16×8, ou um tamanho em px. Acompanha o tooltip quando ele passa para o outro lado. Desligada por padrão"
+}

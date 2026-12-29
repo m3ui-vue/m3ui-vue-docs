@@ -1,0 +1,15 @@
+{
+ "hnf44lty": "Ein Inline-Banner für Statusmeldungen im Kontext – Info, Erfolg, Warnung oder Fehler.",
+ "h0pp6899": "Vier Varianten für verschiedene Zusammenhänge.",
+ "snocfb9x": "Schließbar",
+ "djtyyoqw": "Hinweise mit einem Button zum Schließen. Steuere die Sichtbarkeit mit v-if und reagiere mit @close auf das Schließen.",
+ "7mm43sx9": "Mit Aktionen",
+ "wmskyjrd": "Mit dem Slot #actions fügst du Buttons unter dem Text des Hinweises hinzu.",
+ "0neswjvi": "Variante und Farbe des Hinweises",
+ "hum5rwk7": "Fetter Titeltext",
+ "lre0jee5": "Schließen-Button anzeigen",
+ "ccq14dwl": "ARIA-Label des Schließen-Buttons (ersatzweise der Text der Locale)",
+ "xexwgt3w": "Wird ausgelöst, wenn der Schließen-Button angeklickt wird. Die Sichtbarkeit liegt beim Elternelement – kombiniere es mit v-if/v-else, um den Hinweis wirklich auszublenden.",
+ "rjryvc6z": "Inhalt des Hinweises",
+ "qv227kwf": "Optionale Reihe von Aktions-Buttons unter dem Inhalt"
+}

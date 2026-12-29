@@ -1,0 +1,23 @@
+{
+ "86f7rc3s": "Elementy czatu asystenta AI zbudowane z części Material 3 (żaden z nich nie jest komponentem ze specyfikacji M3). Nie rozmawiają z żadnym modelem: strumieniujesz odpowiedź ze swojego backendu i dopisujesz każdy fragment do <0>content</0> wiadomości, a komponenty zajmują się kursorem, automatycznym przewijaniem, przyciskiem zatrzymania i całą resztą. Wszystko jest w głównym punkcie wejścia oprócz <1>MAiMarkdownMessage</1>, który znajduje się w <2>@m3ui-vue/m3ui-vue/markdown</2>, aby markdown-it pozostał opcjonalny, oraz <3>MAgentGraph</3>, który jest rysowany na MFlow i znajduje się w <4>@m3ui-vue/m3ui-vue/flow</4>.",
+ "pni3smzn": "Kompletny asystent",
+ "c8fpye52": "Wybierz sugestię albo wpisz wiadomość. Odpowiedzi napływają strumieniowo, a Lumen Reasoning najpierw pokazuje swój tok myślenia; pytanie o pogodę wywołuje narzędzie i podaje źródła, a porządkowanie gałęzi prosi najpierw o twoją zgodę. Wygeneruj odpowiedź ponownie i przechodź między jej wersjami, obserwuj, jak zapełnia się pierścień kontekstu (8K w Pocket Nano zapełnia się szybko), wypróbuj przycisk zatrzymania w trakcie odpowiedzi, wpisz / lub @, zmień model i upuść lub wklej obraz.",
+ "abmyatyv": "Przewijana kolumna: podąża za strumieniowanym tekstem, gdy jesteś na dole, zatrzymuje się, gdy przewiniesz w górę, i proponuje FAB prowadzący do najnowszych wiadomości.",
+ "6j9dy2j4": "Odpowiedź asystenta lub dymek użytkownika, z kursorem strumieniowania, blokami kodu z kopiowaniem oraz działaniami: kopiuj, wygeneruj ponownie, kciuk w górę lub w dół.",
+ "wkut1giv": "MAiMessage renderowany jako markdown (tabele, listy, podświetlany kod), z punktu wejścia /markdown.",
+ "k9815d7g": "Pole wiadomości: rośnie razem z tekstem, wysyłanie i zatrzymywanie, załączniki z selektora plików, przez upuszczenie lub wklejenie, selektor modelu, polecenia z ukośnikiem i wzmianki.",
+ "77b355h6": "Rząd sugestii promptów, który przewija się w bok albo zawija.",
+ "3n7r0baj": "Rozumowanie modelu zwinięte do jednego wiersza: „Thinking…” w trakcie, „Thought for 12s” po zakończeniu.",
+ "w94z317t": "Wywołanie narzędzia ze stanem, czasem trwania oraz argumentami i wynikiem jako drzewami JSON.",
+ "py85lm0y": "Selektor modelu z podziałem na dostawców, z wyszukiwaniem, chipami możliwości, rozmiarem kontekstu i wskazówkami o szybkości i koszcie.",
+ "lwd2blbl": "Zapełnienie okna kontekstu w podziale na system, historię, załączniki i wyjście, jako pasek lub kompaktowy pierścień.",
+ "u66cdrnv": "Znacznik [1] w tekście, który po najechaniu lub dotknięciu pokazuje podgląd źródła (witryna, tytuł, fragment).",
+ "zdwpfl6s": "Tekst, w którym znaczniki [n] stają się cytowaniami, także podczas strumieniowania.",
+ "52uqg2yl": "Źródła pod odpowiedzią, jako wiersze lub przewijany w bok rząd kart.",
+ "osdvfty4": "Agent prosi o zgodę na uruchomienie narzędzia: poziom ryzyka, edytowalne argumenty JSON, zatwierdź, odrzuć lub zawsze zezwalaj.",
+ "jogwa8xw": "Plan agenta jako lista zadań na żywo, z podkrokami, czasem wykonania, logami i nagłówkiem z postępem.",
+ "fw8cgy5m": "Praca wielu agentów na MFlow: stan węzłów na żywo, animowane wiadomości w drodze, szczegóły po kliknięciu.",
+ "357vyk8q": "Odpowiedzi obok siebie, aby wybrać lepszą, z porównaniem słowo po słowie i ocenami.",
+ "s3b9t2vh": "Mapa rozgałęzionej rozmowy; kliknij kropkę, aby przejść do danej gałęzi.",
+ "zxrd8h35": "Przełącznik ‹ 2/3 › między edytowanymi lub ponownie wygenerowanymi wersjami wiadomości."
+}

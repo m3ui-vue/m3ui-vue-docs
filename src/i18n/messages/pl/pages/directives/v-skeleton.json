@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Zamienia prawdziwy element w jego własny skeleton: zachowuje rozmiar i narożniki, ukrywa treść i przyjmuje odcień oraz animację MSkeleton, więc układ nie przeskakuje, gdy pojawią się dane. Nie trzeba pisać osobnego HTML dla skeletonu i pilnować jego zgodności z prawdziwym.",
+ "dl8dm1p8": "Karta profilu",
+ "uoy3qou7": "Każda część karty jest własnym skeletonem; karta wokół nich pozostaje.",
+ "oznkciay": "Tekst zastępczy podczas ładowania danych",
+ "c0lsway3": "Zanim pojawią się dane, wyrenderuj wiersze z tekstem zastępczym: to on wyznacza rozmiar każdego skeletonu, więc lista ma od razu docelową wysokość.",
+ "l7951vle": "Treść pozostaje w układzie, tylko niewidoczna: to ona nadaje rozmiar skeletonowi. Pusty element nie ma rozmiaru, więc daj mu tekst zastępczy lub wymiary",
+ "gq1lxi92": "Podczas ładowania tło, kolor tekstu, obramowanie i cień elementu ustępują miejsca skeletonowi, element nie reaguje na wskaźnik i ma atrybut <0>aria-busy</0>",
+ "qds4cjty": "Narożniki pochodzą z elementu: <0>rounded-full</0> na wierszu tekstu daje kształt pigułki, jak w wariancie text komponentu MSkeleton. Tekst, który ma być tylko tak szeroki jak jego treść, wymaga elementu nadrzędnego inline lub <1>items-start</1>",
+ "8fp10qqp": "Przy ograniczonym ruchu nie jest animowany. Gdy nie ma prawdziwego elementu, który można zasłonić, użyj <0>MSkeleton</0>",
+ "wjpnrkad": "Co przyjmuje v-skeleton",
+ "rcfgsceg": "Pokazuje skeleton, gdy true (animacja pulse)",
+ "rrv1c3g9": "Ładowanie i animacja",
+ "knz09sp6": "Pokazuje skeleton, gdy true",
+ "8dy148wg": "Animacje MSkeleton (domyślnie 'pulse')"
+}

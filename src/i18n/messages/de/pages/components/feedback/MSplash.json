@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "Ein Startbildschirm über der ganzen App, während sie startet: das Logo (ein Bild oder ein Material Symbol) zentriert auf der Oberflächenfarbe, der Name der App, ein Ladeindikator, falls es länger dauert, und ein Ausgang, bei dem das Logo etwas wächst, während alles ausblendet. M3 überlässt den Startbildschirm der Plattform, das hier ist also keine Komponente der Spezifikation; es ist das Stück, das den nativen Splash einer App (Android, iOS) fortsetzt, während deine ihre Daten lädt.",
+ "xx3vs8su": "Beim Start",
+ "gtxvszmk": "Starte mit sichtbarem Splash und schalte ihn aus, sobald die App bereit ist. Nach Ablauf von loadingDelay erscheint ein Ladeindikator.",
+ "g2s1kxd9": "In einer nativen App",
+ "1hjlfnnx": "Das System zeigt seinen eigenen Splash, während die WebView startet. Lass ihn stehen, bis MSplash auf dem Bildschirm ist, und blende ihn dann bei <0>@shown</0> aus (das Event wartet auf das Bild des Logos und die Schriften, damit dazwischen nichts blinkt):",
+ "ees7iwfh": "Gib dem nativen Splash denselben Hintergrund und dasselbe Logo wie MSplash: Unter Android zeigt Capacitor zwischen dem Icon des Systems und deiner Seite sein eigenes Splash-Bild (<0>res/drawable/splash</0>). Siehe <1>Capacitor</1>.",
+ "6q0rug2r": "Solange er auf dem Bildschirm ist (bis sein Ausgang endet), trägt <0><html></0> das Attribut <1>data-m3-splash</1>, für Bedienelemente, die kein Seitenelement verdecken kann: In Electron mit nativen Fensterbuttons malt MTitleBar die Buttons des Systems in der Farbe des Splash, sodass sie mit ihm verschmelzen.",
+ "z8h0rvtz": "Sichtbar, solange true (beginne mit true); false spielt den Ausgang ab, frühestens nach minDuration",
+ "wwbjkpm5": "Bild-URL des Logos",
+ "o9yjgjbf": "Ein Material Symbol anstelle eines Bilds",
+ "c2qiv5pj": "Größe des Logos in px",
+ "jd4bq3d0": "Der Name der App, unter dem Logo (auch der barrierefreie Name)",
+ "51m5mh2b": "Zeigt einen Ladeindikator, wenn der Splash nach loadingDelay noch zu sehen ist",
+ "9swdx4ed": "ms, bis der Ladeindikator erscheint",
+ "qgtaf8r1": "Bleibt, einmal sichtbar, mindestens so lange (ms) stehen, damit er bei einem schnellen Start nicht nur aufblitzt",
+ "q695e3b7": "Ersetzt das Logo",
+ "9ajezef3": "Unter allem anderen, am unteren Rand, außerhalb der Safe Area (eine Markenzeile, eine Version)",
+ "jsarp43c": "Mit geladenem Logo auf dem Bildschirm (Bild dekodiert, Schriften bereit): der Moment, einen nativen Splash darunter auszublenden",
+ "wxwy8quj": "Der Ausgang ist beendet, der Splash ist weg"
+}

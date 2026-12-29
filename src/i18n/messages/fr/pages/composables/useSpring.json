@@ -1,0 +1,19 @@
+{
+ "agtz9pxv": "Anime des nombres avec un vrai ressort, comme bougent les composants de la bibliothèque : donnez-lui les valeurs cibles et une fonction qui les écrit. Contrairement à une transition CSS, un ressort modifié en plein mouvement garde sa vitesse et se dirige simplement vers la nouvelle cible. Utilisez les réglages de <0>motionSprings</0>.",
+ "d0cjds3h": "Grandir avec un ressort",
+ "ot5ke3ym": "Cliquez plusieurs fois, même pendant le mouvement : la carte change de cible sans à-coup. La largeur, la hauteur et le rayon des coins sont trois valeurs sur un même ressort Expressive.",
+ "ccufsfeh": "Suivre le pointeur",
+ "yyvhztxp": "Déplacez le pointeur au-dessus de la zone : la cible change à chaque mouvement et le ressort la poursuit en gardant sa vitesse ; il traîne donc un peu derrière et la dépasse légèrement au lieu de s’arrêter net.",
+ "d7j3swcc": "Compter",
+ "41v5jxhp": "Un nombre qui rejoint sa nouvelle valeur avec un ressort d’effets (sans dépassement), en écrivant la valeur arrondie comme texte. Reset utilise snap() pour revenir d’un coup à zéro au lieu de décompter.",
+ "wbq1kcx7": "Égaliseur",
+ "n2x7d4zm": "Douze valeurs dans un seul appel à useSpring, dont la cible change au hasard toutes les 180ms. Chacune garde sa propre vitesse d’une cible à l’autre, et le ressort rapide Expressive les fait rebondir.",
+ "o6yj1288": "Écrivez les styles dans <0>apply</0>, et non avec un <1>:style</1> réactif sur la même propriété : Vue réappliquerait la valeur liée à chaque nouveau rendu",
+ "x5qwijc3": "Les ressorts raides restent stables : l’intégration se fait par pas de 4ms, si bien qu’une image sautée ne les fait pas diverger",
+ "3ub81tax": "La boucle s’arrête une fois toutes les valeurs stabilisées, ainsi qu’au démontage",
+ "z42uxyn0": "Anime une liste de nombres vers target() chaque fois qu’elle change, avec un ressort, en appelant apply une fois par image. À appeler dans setup",
+ "x3n68m85": "Les valeurs vers lesquelles tend le ressort, lues de façon réactive : il repart (en gardant sa vitesse) lorsqu’elles changent",
+ "on4l0591": "Écrit les valeurs actuelles, p. ex. dans le style d’un élément. S’exécute au montage avec les valeurs de départ, puis à chaque image pendant le mouvement",
+ "hb90xu2p": "dampingRatio et stiffness ; par défaut, le ressort spatial rapide Standard. Prenez-en un dans motionSprings",
+ "u1tpfv0n": "Saute à la cible sans animation (p. ex. après un changement de mise en page)"
+}

@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Complex interactive components for calendars, kanban boards, schedulers, search, charts, shaders, and codes.",
+ "w9ly3bq5": "A monthly calendar grid with color-coded, clickable events.",
+ "s80oh4ko": "A week or day time-grid scheduler for start/end-time events.",
+ "ar759zl8": "A drag-and-drop kanban board with customizable card rendering.",
+ "hssfscoq": "A searchable, keyboard-driven command palette with a global hotkey.",
+ "45r3b499": "A spotlight-style search overlay for consumer-driven async results.",
+ "n9kwf74s": "A theme-aware Chart.js wrapper — line, bar, pie, doughnut, and radar.",
+ "sznev1rj": "A canvas container for hand-written GLSL/WGSL shaders.",
+ "hzfid6ei": "Animated particles (links, snow, bubbles, stars) in the theme's colors, on tsParticles.",
+ "l3zqtfhg": "Generates a scannable QR code as inline SVG.",
+ "8jball7d": "Generates a barcode as inline SVG in several symbologies.",
+ "0wlbjjsx": "Seat picker for cinemas, theaters, buses and planes, drawn from rows of characters.",
+ "i3nrbwfq": "OHLC price chart in plain SVG with volume, moving averages, pan and zoom.",
+ "nt60p0zq": "Live market depth: bids and asks with totals, depth bars, spread and flashes.",
+ "kiicu0pa": "Loan calculator with monthly payment, interest split and amortization schedule.",
+ "rw43xyp8": "Front and back body silhouette with regions to mark, with severity levels.",
+ "2dqdw8z6": "Dental chart: 32 or 20 teeth, five surfaces each, FDI or Universal numbering.",
+ "vtok7rks": "Vitals flowsheet: rows per vital sign with normal bands and a shared crosshair.",
+ "9mkm0gu5": "Quiz with choice, true/false, ordering and typed questions, score and review."
+}

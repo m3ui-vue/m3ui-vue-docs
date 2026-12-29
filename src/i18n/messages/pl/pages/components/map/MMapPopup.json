@@ -1,0 +1,14 @@
+{
+ "rhk465a6": "Popup z twoją treścią w wybranym punkcie <0>MMap</0>, na powierzchni w kolorze motywu, otwierany i zamykany przez v-model. Popup znacznika to jego slot #popup; ten jest do wszystkiego innego: kliknięcia na mapie, wyniku wyszukiwania, obiektu.",
+ "jwo1rxuz": "Popup w miejscu kliknięcia",
+ "b1twj1i2": "Kliknij mapę w dowolnym miejscu: popup przeniesie się tam ze współrzędnymi punktu i przyciskiem do ich skopiowania. Zamyka go przycisk zamykania (lub kolejne kliknięcie).",
+ "nwj3trkr": "Pozycja. Wymagana.",
+ "5a44kxlg": "Widoczny (v-model): false, gdy użytkownik go zamknie.",
+ "2fzx2dy0": "Pokazuje przycisk zamykania.",
+ "rmh22voy": "Zamyka go po kliknięciu mapy.",
+ "ikada08c": "Strona względem lngLat; domyślnie ta, po której jest miejsce.",
+ "thjcsw2x": "Przesunięcie od lngLat: piksele, [x, y] albo osobno dla każdej strony ({ bottom: [0, -38], … }). Domyślnie brak: czubek dotyka punktu.",
+ "5ujziecx": "Maksymalna szerokość.",
+ "tywsxdqk": "Zamknięto go przyciskiem zamykania lub kliknięciem mapy (closeOnClick): obsługuje v-model:open.",
+ "2fflnz2z": "Treść popupu: cokolwiek, także komponenty biblioteki."
+}

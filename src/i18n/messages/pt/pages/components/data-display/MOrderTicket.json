@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "Uma comanda para uma tela de cozinha ou uma fila de pedidos: o número do pedido, para onde vai, há quanto tempo está esperando (o cabeçalho fica âmbar e depois vermelho conforme o tempo passa) e suas linhas com quantidades, modificadores e observações. Tocar em uma linha a risca; quando todas estão prontas, <0>complete</0> é emitido. Todas as comandas da página compartilham um só relógio, então uma tela cheia delas custa um único timer.",
+ "17kudo9q": "Tela de cozinha",
+ "7osq4jse": "Três pedidos de idades diferentes: 2, 12 e 23 minutos. Toque nas linhas para riscá-las; Bump é ativado quando todas as linhas de uma comanda estão prontas.",
+ "j0zgiycd": "Conteúdo do cabeçalho e um timer congelado",
+ "kiv3uza2": "O slot header adiciona chips abaixo do título. finishedAt para o relógio (o ícone vira um sinal de visto) de uma comanda em uma coluna de “servidos”; readonly impede que suas linhas sejam marcadas.",
+ "wdp9fx1g": "Obrigatório. Número do pedido, exibido grande no cabeçalho",
+ "3bsi60yz": "Para onde vai, por exemplo “Mesa 7” ou “Para viagem · Ana”",
+ "fnpfjfw6": "Material Symbol antes do título",
+ "cgkjaal9": "Obrigatório. Quando o pedido chegou; é o que move o timer",
+ "r8gv0tsa": "Quando foi finalizado: congela o timer",
+ "8zfd3twx": "Obrigatório. { id, name, quantity?, modifiers?, note? }; um modificador é uma string ou { label, kind: add | remove | info }",
+ "vuxobr22": "Ids das linhas prontas (v-model:done)",
+ "me3g5kg9": "Uma observação para o pedido inteiro",
+ "pui4j7fp": "Minutos após os quais o cabeçalho passa para a cor de aviso",
+ "55hlr6lr": "Minutos após os quais o cabeçalho passa para a cor de erro",
+ "qj5c6a0g": "As linhas não podem ser marcadas",
+ "2txhye5w": "Conteúdo extra abaixo do título (chips com o garçom, o canal…)",
+ "5dfnxesh": "Substitui o conteúdo de uma linha (a área tocável permanece)",
+ "etrtp4k7": "Conteúdo na parte de baixo, por exemplo um botão para concluir a comanda",
+ "sca3ubis": "Ids das linhas marcadas como prontas",
+ "656nuc1f": "A última linha foi marcada como pronta"
+}

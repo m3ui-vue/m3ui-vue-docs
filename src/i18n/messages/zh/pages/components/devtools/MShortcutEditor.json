@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "类似代码编辑器的快捷键设置界面：列出每个命令及其快捷键，以按键 chip 显示（Mac 上为 ⌘ ⇧ ⌥，其他平台为 Ctrl / Shift / Alt），可分组、可搜索。点击快捷键，或聚焦后按 Enter，再按下新的组合键；Escape 取消。两个命令使用相同按键时会标记出来，圆点标出已偏离默认值的命令，并提供重置按钮。绑定使用 MHotkeys 的语法，因此 v-model 可以直接用来注册快捷键。不属于 M3 规范的组件。",
+ "f2dk5pgz": "编辑器快捷键",
+ "0c4lfvj0": "点击一个快捷键并按下新按键。把 Find 的按键分配给 Replace 可以看到冲突；搜索“shift”；或录制 g 然后 x 这样的按键序列（序列已启用）。",
+ "fh9ahjy9": "接入 MHotkeys",
+ "c5i43k1y": "重新绑定按键后立即生效：同一个 v-model 也传给了 MHotkeys。设置 conflict=\"replace\" 时，占用另一个命令的按键会解除那个命令的绑定。",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }：列出的命令。defaultKeys 使用 MHotkeys 语法（mod+k、shift+/、g i），重置时会恢复到它",
+ "y03be1hm": "按命令 id 组织的绑定（v-model）；缺少的 id 使用其 defaultKeys。触发时给出完整内容：所有命令的按键，未绑定时为 ''",
+ "y8k7s1wi": "显示搜索框（匹配名称、分组和按键：\"ctrl\"、\"shift+p\"）",
+ "tkdgrcme": "将 Apple 平台的 ⌘ 和其他平台的 Ctrl 录制为 mod，让同一个绑定在所有平台上含义一致",
+ "eydakb52": "一秒内按下第二个组合键，即构成序列（g i）",
+ "fq7ihr1q": "录制到其他命令已使用的按键时：标记两行，或从另一个命令夺走按键",
+ "923d6lb9": "按键标签使用 Apple 平台的写法（⌘ ⇧ ⌥）或其他平台的写法（Ctrl Shift Alt）",
+ "uq37wx48": "显示分组标题",
+ "0loh2fo8": "命令的名称区域",
+ "zo15fjqf": "发生变化后所有命令的绑定",
+ "j4d4stoy": "某个绑定变化时触发（录制、移除或重置）",
+ "q5hq6gmt": "录制的绑定已被其他命令使用时触发"
+}

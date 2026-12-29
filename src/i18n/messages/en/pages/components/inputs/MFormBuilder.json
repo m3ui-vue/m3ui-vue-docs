@@ -1,0 +1,8 @@
+{
+ "bpc8gngq": "Design a form without code: add fields from the palette, drag them into order, set each one's label, name, rules, width, choices and when it shows, then try it in the preview. The result is a JSON schema that <0>MFormRenderer</0> draws anywhere: surveys, sign-up and order forms your users set up themselves. Not an M3 spec component.",
+ "3g7vbm3p": "Build a form",
+ "yrmafjz9": "Pick a field to edit it on the right; drag the cards to reorder. Preview tries the form; JSON is what v-model holds.",
+ "0ho2bvee": "The form being built (v-model): plain JSON, what MFormRenderer draws",
+ "grskedxz": "The field types in the palette, in order. All by default",
+ "83oz57bj": "The schema changed"
+}

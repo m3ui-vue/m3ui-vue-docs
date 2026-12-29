@@ -1,0 +1,22 @@
+{
+ "pexwfn6k": "Um certificado ou diploma para imprimir, de um curso, um prêmio ou um treinamento. Mantém a forma de um A4 em qualquer largura e ajusta a tipografia em proporção (unidades de container query), então o mesmo componente serve como miniatura, na tela e no papel. <0>print()</0> imprime só o certificado, em uma página A4. As assinaturas podem ter uma imagem, por exemplo, uma desenhada em um <1>MSignaturePad</1>.",
+ "ag80a535": "Crie os seus",
+ "jc9gi03o": "Todos os textos, o visual, a cor, o selo e a orientação podem ser mudados aqui. Assine no quadro para colocar a assinatura sobre a primeira linha e depois imprima.",
+ "8u3e9w4t": "Prêmio, na vertical, com uma cor de selo personalizada",
+ "wf1egd2a": "orientation=\"portrait\" e color=\"tertiary\"; uma miniatura mantém as mesmas proporções.",
+ "khsmjyw1": "Obrigatório. Quem o recebe",
+ "8fwh3xnx": "Título grande",
+ "aavv494k": "Linha antes do nome",
+ "1l1z22mv": "Pelo que é concedido",
+ "u3uma9pn": "Organização emissora, no topo",
+ "eaxrjtfm": "Data de emissão, exibida sobre uma linha",
+ "9n927iaz": "Número do certificado ou código de verificação",
+ "217gi2kn": "{ name, role?, image? }; image é uma URL ou uma data URL, p. ex., do MSignaturePad",
+ "84dcy4vx": "Moldura dupla e serifa, uma faixa colorida ou uma linha fina",
+ "wd6h9xri": "Destaque: um papel ou qualquer cor CSS",
+ "1oksec7y": "Ícone no selo; false o oculta",
+ "y1q0kms3": "Forma do A4",
+ "hw4g49lx": "O logotipo do emissor",
+ "592cavy2": "Substitui o selo",
+ "9wl8qni3": "Conteúdo extra abaixo da descrição (nota, horas, um QR para verificar)"
+}

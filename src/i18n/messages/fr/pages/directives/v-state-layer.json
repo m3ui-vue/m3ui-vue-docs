@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Utilisez-la sur des éléments HTML. Sur un composant, elle s’applique à son élément racine, et Vue l’ignore sur les composants qui ont plusieurs racines",
+ "vy02nzs4": "N’importe quelle couleur CSS ou token (var(--color-primary)) ; currentColor par défaut",
+ "rc23b943": "La couche d’état de Material 3 sur n’importe lequel de vos éléments : une teinte dans la couleur de son texte qui montre comment on peut interagir avec lui, à 8% au survol, 10% au focus clavier et pendant l’appui, et 16% pendant le glissement. Le même retour que donnent les boutons, les chips et les éléments de liste de la bibliothèque. Associez-la à v-ripple pour obtenir l’appui M3 complet.",
+ "vnhls6nw": "Survolez les lignes, appuyez dessus ou atteignez-les au clavier avec Tab. Avec v-ripple, c’est le retour d’un élément de liste M3.",
+ "w04xxkwl": "Passez une couleur CSS, ou un token du thème pour qu’elle suive la palette et le mode sombre. Elle épouse les coins de l’élément.",
+ "vrxh2yga": "Désactivé et glissé",
+ "nb77kiu6": "Liez { disabled } à l’état de l’élément (un bouton désactivé n’en reçoit déjà aucune), et { dragged } pendant que vous le faites glisser.",
+ "ulgspmih": "La couche est un span à l’intérieur de l’élément, avec <0>border-radius: inherit</0> et sans événements de pointeur ; un élément en <1>position: static</1> passe en <2>relative</2>",
+ "dqidpogy": "Le survol n’apparaît que sur les appareils qui permettent vraiment de survoler, si bien que toucher l’écran d’un téléphone ne laisse pas la couche affichée ; le focus n’apparaît qu’au clavier (<0>:focus-visible</0>) : donnez donc un <1>tabindex</1> aux éléments non interactifs",
+ "qpbkp7rr": "Les opacités viennent des règles <0>.m3-state-layer</0> dans la feuille de style du thème de la bibliothèque",
+ "kxrvu1to": "Ce qu’accepte v-state-layer",
+ "8ucj1myf": "Couche d’état activée, dans la couleur du texte de l’élément",
+ "is1t9nez": "Pas de couche d’état (équivaut à { disabled: true })",
+ "tpf5r2uy": "Couche d’état activée, dans cette couleur CSS (équivaut à { color })",
+ "abasazfj": "Pas de couche d’état tant que la valeur est true ; à lier à l’état désactivé de l’élément. Les éléments avec disabled ou aria-disabled=\"true\" n’en reçoivent pas dans tous les cas",
+ "7vgyawxi": "Maintient l’état glissé (16%) tant que la valeur est true, p. ex. pendant que vous faites glisser l’élément"
+}

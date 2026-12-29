@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "Ein Umschalter für die Grundebenen des Stils (die, die seine Konventionen als Grundkarten kennzeichnen, jeweils mit Vorschaubild), jeweils eine oder keine, aus dem Adapter von <0>MMap</0>: <1>genericAdapter</1> mit <2>metadata: { base: true, image }</2> in jedem Stil, <3>orvianAdapter()</3> mit <4>isbaselayer</4> oder dein eigener. Woher du Grundkarten bekommst: <5>Grundkarten</5>. Seinen Zustand teilt er mit <6>MMapLayers</6> und <7>useMapLayers()</7>.",
+ "lcwlh26s": "Grundkarten in einer Ecke",
+ "1h8mm3ix": "Die Grundkarten des Beispielstils als Vorschaubilder in einer Karte, in einem schlichten MMapControl: Wähle eine oder keine.",
+ "cukgdbac": "Jeder Stil, mit genericAdapter",
+ "fdean7ga": "Ein einfacher Stil mit drei Raster-Grundkarten (OpenStreetMap, OpenTopoMap und die Satellitenbilder von Esri): In den metadata jeder Ebene steht base: true, dazu ein Titel und ein Vorschaubild. Grundebenen tauchen in der Liste von MMapLayers nicht auf; children (eine Liste von Ebenen-IDs) fasst die vielen Ebenen einer Vektor-Grundkarte in einem Eintrag zusammen.",
+ "291y4vlj": "Präfix für die Pfade der Vorschaubilder (z. B. /images/); vollständige URLs bleiben, wie sie sind.",
+ "k5mvf04e": "Bietet die Option „keine Grundebene“ an.",
+ "vdsbyixi": "In einer Spalte anordnen.",
+ "ad6x7d9p": "Die Karte, wenn der Umschalter außerhalb steht (ein seitliches Panel): die Template-Ref der MMap. Innerhalb der MMap nicht nötig."
+}

@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "v-reveal을 움직이는 엔진으로, ref로 가지고 있는 요소에 사용합니다. v-for로 만든 타일이나 코드로 구성한 섹션이 그 예입니다. 요소가 스크롤되어 보이기 시작하면 Material 3 스프링으로 나타나며, 여러 개가 함께 들어오면 차례로 이어집니다. 동작 줄이기를 사용하면 꺼집니다.",
+ "uipu18kw": "v-for ref로 만든 그리드",
+ "aklqlpd4": "그리드가 보이도록 스크롤하거나 다시 재생해 보세요. 타일이 하나씩 커지며 나타납니다.",
+ "jp0t5534": "요소가 스크롤되어 보이면 나타나게 함. 컴포넌트가 마운트 해제되면 중지",
+ "ehxkgrv3": "요소, 템플릿 ref, 이들의 배열(v-for ref) 또는 getter. 나중에 추가된 요소도 감지",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: v-reveal 참조",
+ "5d62a635": "감시를 중지. 이미 나타난 요소는 그대로 유지"
+}

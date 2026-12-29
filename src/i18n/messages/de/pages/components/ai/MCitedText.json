@@ -1,0 +1,13 @@
+{
+ "z9v9v8hk": "Text mit Quellenmarkern: Jedes <0>[1]</0> oder <1>[1, 3]</1> wird zu einer <2>MSourceCitation</2> mit Vorschaukarte. Das funktioniert auch, während die Antwort streamt (ein Marker erscheint, sobald seine schließende Klammer da ist), und im Slot <4>#content</4> von <3>MAiMessage</3>. Eine Zahl ohne Quelle bleibt Text. Keine M3-Komponente.",
+ "c1ddjohn": "Streaming, synchron mit den Quellen",
+ "oz93bdrq": "Streame die Antwort und sieh zu, wie die Marker erscheinen; fahr über einen, um seine Quelle hervorzuheben.",
+ "j4erc478": "Chips",
+ "sd5fa92h": "variant=\"chip\" zeigt die Website jeder Quelle statt ihrer Nummer.",
+ "kby7oh70": "Der Text mit Markern wie [1] oder [1, 3]; Leerzeilen trennen Absätze",
+ "91eo2ikw": "Die Quellen, auf die sich die Nummern der Marker beziehen, ab 1",
+ "at3245dt": "Das Aussehen der Marker",
+ "4hlikstn": "Der Marker unter dem Zeiger oder mit Fokus, um eine Zeile in MSourceList hervorzuheben",
+ "j0tbwjfh": "Zeiger oder Fokus haben einen Marker erreicht oder verlassen",
+ "xc0sv7m3": "Ersetzt den Inhalt aller Vorschaukarten"
+}

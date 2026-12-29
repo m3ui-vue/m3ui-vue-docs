@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "Własne etykiety",
+ "q24ymaxf": "Edytor JSON zbudowany na MCodeEditor – sprawdza poprawność podczas pisania i dodaje skróty formatowania i minifikacji.",
+ "cprci2l0": "MJsonEditor jest zbudowany na MCodeEditor, więc wymaga tych samych zależności peer CodeMirror. Zainstaluj je poleceniem: <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "Edytor JSON",
+ "cpnz3yun": "Edytuj dane JSON z podświetlaniem składni i walidacją.",
+ "bvdblcwu": "Nadpisz teksty plakietki walidacji i przycisków przez prop labels, niezależnie od locale całej aplikacji.",
+ "ix0s735s": "variant=\"expressive\": pigułka poprawności, „Formatuj” i „Minifikuj” jako połączona grupa przycisków oraz błędy parsowania w karcie error-container. Zepsuj JSON, aby zobaczyć stan błędu. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "0dapwnh0": "Dane JSON (v-model, dowolny poprawny JSON)",
+ "4etze3gf": "Tryb tylko do odczytu",
+ "r8l3h8gm": "Minimalna wysokość",
+ "m8coxq4z": "Maksymalna wysokość",
+ "t8zvgkk8": "Nadpisuje teksty plakietki poprawności oraz przycisków formatowania i minifikacji (zobacz typ poniżej) – wartości domyślne pochodzą z useLocale()",
+ "thzaev4y": "Wewnątrz MForm lub z regułami nie może być null; tekst, którego nie da się sparsować, zawsze jest błędem",
+ "5kmlov21": "Wygląd, jak w MCodeEditor: 'standard'; 'expressive' (tonalny kafelek, pigułka poprawności, formatowanie i minifikacja jako połączona grupa przycisków, błąd parsowania w karcie error-container); 'expressive-contained' (to samo wewnątrz tonalnej ramki). Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "ini61meg": "Emitowane ze sparsowaną wartością, gdy tekst jest poprawnym JSON-em – obsługuje v-model",
+ "0h6um51t": "Wszystkie pola są opcjonalne – w razie braku używany jest tekst z aktywnego locale",
+ "sl4i0q43": "Tekst plakietki walidacji, gdy JSON jest poprawny ('Valid')",
+ "log1xfc8": "Tekst plakietki walidacji, gdy nie jest ('Invalid')",
+ "d1oan1tm": "Etykieta przycisku formatowania ('Format')",
+ "nggjvfh4": "Etykieta przycisku minifikacji ('Minify')"
+}

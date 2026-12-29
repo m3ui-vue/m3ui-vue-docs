@@ -1,0 +1,14 @@
+{
+ "x2pcbcq9": "Graba una nota de voz: una forma de onda en vivo y un cronómetro mientras graba (pausar, reanudar, detener, descartar), y después la grabación, para escucharla sobre su propia forma de onda y enviarla o descartarla. El resultado es un Blob con su duración y los picos de la forma de onda. El micrófono solo está encendido mientras se graba. Necesita https (o localhost): pruébalo también en un teléfono.",
+ "8e7vk4li": "Notas de voz, como en un chat",
+ "3m3imfsl": "Graba, escucha sobre la forma de onda y envía: las notas enviadas aparecen arriba y se reproducen desde su URL de blob. Limitado a un minuto.",
+ "q3s9qwv3": "Una ref de template expone <0>start()</0>, <1>pause()</1>, <2>resume()</2>, <3>stop()</3> y <4>discard()</4>.",
+ "cummc4ja": "La grabación usada (v-model): { blob, url, duration, mimeType, peaks }. En reposo se muestra con el botón de reproducir y su forma de onda.",
+ "skmoez6c": "Se detiene sola tras esta cantidad de segundos (0: sin límite).",
+ "rjnnecwv": "Cuántas barras tiene la forma de onda (también la longitud de peaks).",
+ "h3so17c3": "Omite la revisión: la grabación se usa en cuanto se detiene (como en un chat que envía al soltar).",
+ "wtnwbpb0": "El formato que se pide si el navegador puede grabarlo; por defecto WebM/Opus o, si no, MP4 (Safari).",
+ "3mt0po2u": "La grabación usada: sube el blob.",
+ "8n82tqdp": "La grabación usada, o null tras Descartar.",
+ "zh0pruii": "El micrófono falló; el componente ya lo avisa."
+}

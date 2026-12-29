@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "説明付き",
+ "yqn07u3f": "ラベルの下の補助テキスト。スクリーンリーダーは説明として読み上げる",
+ "xki7p51u": "任意のラベル、4 つの意味を持つ色、M3 の両方のアイコンのバリアントを備えたスイッチです。クリックするか、つまみをドラッグします。離すと、近い側、または弾いた方向の側に落ち着きます。キーボードでは Space または Enter で切り替えます。",
+ "2gya75pj": "ラベル付きのスイッチです。",
+ "4d6js38a": "スイッチの色",
+ "zn4ti6ac": "MCheckbox/MRadio と同じ 4 つの名前付きの色が、トラック、つまみ、オンのときのアイコンに適用されます。",
+ "78kpukzd": "アイコンなし",
+ "wc602rsj": "M3 の Switch には公式に 2 つのバリアントがあります。つまみの中にチェックのアイコンがあるもの（後方互換性のため、ここではこちらがデフォルト）と、ないもの（Compose 自体のデフォルトはこちらで、icon=false で同じになります）です。",
+ "khkmu5yd": "つまみのアイコン",
+ "o0is3q4m": "Compose の thumbContent に当たります。checkedIcon と uncheckedIcon は、任意の Material Symbol をつまみに入れます（16dp、SwitchDefaults.IconSize）。オフのアイコンがあると、つまみはオフでも 24dp のままです。それ以外のものには #thumb slot を使います。{ checked } を受け取り、アイコンの色を保ちます（オンは on-primary-container、オフは surface-container-highest）。",
+ "8x9phnuh": "description は、ラベルの下に補助テキストを追加します。スクリーンリーダーはスイッチの説明として読み上げます。",
+ "vaff30w4": "オン / オフの状態（v-model）",
+ "y5bru1xx": "スイッチを無効にする",
+ "0rg51ecq": "ラベルのテキスト",
+ "vnsuq69p": "オンのときのトラック / つまみの色",
+ "mp3otnt9": "M3 の Switch には公式に 2 つのバリアントがある。つまみの中にチェックのアイコンがあるものと、ないもの（Compose の実際のデフォルト）。false でアイコンなしになる",
+ "cvkd0c3l": "オンのときに、チェックの代わりにつまみに入れる Material Symbol（Compose の thumbContent）。icon が false でも表示される",
+ "b09inp0p": "オフのときにつまみに入れる Material Symbol（close など）。この場合、Compose の thumbContent と同じく、つまみはオフでも 16dp に縮まず 24dp のまま",
+ "yhfmidw6": "MForm の中、または rules を指定したとき、オンを必須にする",
+ "pc62vc9f": "アイコンの代わりに、つまみの中に描くコンテンツ（Compose の thumbContent。scope は { checked }）。16px のアイコンに合わせたサイズで（SwitchDefaults.IconSize）、使うとつまみはどちらの状態でも 24dp になる"
+}

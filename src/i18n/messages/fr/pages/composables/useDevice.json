@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "Un composable qui suit de façon réactive si la fenêtre d’affichage a la taille d’un mobile, à l’aide d’un unique écouteur resize partagé sur window, quel que soit le nombre de composants qui l’appellent. Avec le rendu côté serveur, il part de la fenêtre d’affichage passée à <0>createM3UI({ initialState: { viewport } })</0> (le module Nuxt la conserve dans un cookie) : un téléphone reçoit donc son balisage mobile dès le serveur, au lieu de basculer après le chargement.",
+ "yryfrgiz": "Détection du mobile",
+ "0ol7ba2p": "Composable réactif qui suit si la fenêtre d’affichage a la taille d’un mobile (< 768px).",
+ "q60061u7": "Le point de rupture est fixé à <0>768px</0> et n’est pas configurable pour l’instant",
+ "h7nwp8cs": "L’écouteur resize est partagé : un seul est attaché à <0>window</0>, quel que soit le nombre de composants qui appellent <1>useDevice()</1>, grâce à un comptage de références interne",
+ "uy43nq7d": "L’écouteur est retiré automatiquement au démontage du dernier composant qui l’utilise, puis rattaché (avec une nouvelle lecture) si un autre est monté ensuite",
+ "206vkcer": "L’objet renvoyé par useDevice().",
+ "pl6u9ipt": "true lorsque window.innerWidth est inférieur au point de rupture de 768px. Correct dès le premier rendu dans le navigateur ; avec le rendu côté serveur, la fenêtre d’affichage passée à createM3UI (le cookie viewport du module Nuxt), sinon false"
+}

@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "Um botão de um único emoji que percorre um conjunto aleatório ao passar o cursor (no estilo do Discord) e, ao clicar, emite o emoji que está aparecendo.",
+ "41eav78w": "Efeito no estilo do Discord",
+ "uk2x746g": "Passe o cursor sobre o botão para ver emojis aleatórios. Clique para acioná-lo.",
+ "yda7pwyt": "Emoji padrão/atual, exibido antes de passar o cursor ou clicar",
+ "z7vcpje5": "Tamanho da fonte do emoji em pixels (o botão mede size + 12px)",
+ "aaldgxzq": "Rótulo acessível; padrão: 'Emoji {emoji}'",
+ "gbqvetfx": "Troca por um emoji aleatório ao passar o cursor (no estilo do Discord)",
+ "lq17q20y": "Limita o conjunto aleatório ao id de uma categoria (p. ex., 'smileys', 'animals') quando randomOnHover está ativado",
+ "2xcey7wi": "Emitido ao clicar com o emoji exibido no momento (o último a que se chegou ao passar o cursor)"
+}

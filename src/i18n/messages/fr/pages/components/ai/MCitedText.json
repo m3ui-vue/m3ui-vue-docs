@@ -1,0 +1,13 @@
+{
+ "z9v9v8hk": "Du texte avec des marqueurs de citation : chaque <0>[1]</0> ou <1>[1, 3]</1> devient un <2>MSourceCitation</2> avec sa carte d’aperçu. Il fonctionne pendant le streaming de la réponse (un marqueur apparaît dès que son crochet fermant arrive) et dans le slot <4>#content</4> de <3>MAiMessage</3>. Un numéro sans source reste du texte. Ce n’est pas un composant M3.",
+ "c1ddjohn": "En streaming, avec les sources synchronisées",
+ "oz93bdrq": "Lancez la réponse en streaming et regardez les marqueurs apparaître ; survolez-en un pour éclairer sa source.",
+ "j4erc478": "Chips",
+ "sd5fa92h": "variant=\"chip\" affiche le site de chaque source à la place de son numéro.",
+ "kby7oh70": "Le texte, avec des marqueurs [1] ou [1, 3] ; les lignes vides séparent les paragraphes",
+ "91eo2ikw": "Les sources que numérotent les marqueurs, à partir de 1",
+ "at3245dt": "L’apparence des marqueurs",
+ "4hlikstn": "Le marqueur sous le pointeur ou qui a le focus, pour éclairer une ligne de MSourceList",
+ "j0tbwjfh": "Le pointeur ou le focus est arrivé sur un marqueur ou l’a quitté",
+ "xc0sv7m3": "Remplace le contenu de toutes les cartes d’aperçu"
+}

@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "Der Umschalter „‹ 2/3 ›“ unter einer Nachricht mit mehreren Versionen (sie wurde bearbeitet oder ihre Antwort neu generiert). Die Pfeile bringen den Verlauf zur vorherigen oder nächsten Version und folgen ihr bis zu deren neuester Antwort; solange es nur eine gibt, blendet er sich aus. Er arbeitet mit derselben flachen Liste wie <0>MConversationTree</0>. Keine M3-Komponente.",
+ "sc22mb02": "Neu generierte Antworten",
+ "yrszoowo": "Generiere die Antwort ein paarmal neu und geh dann durch die Versionen zurück.",
+ "bf5djgkp": "Das ganze Gespräch (dieselbe Liste, die MConversationTree bekommt)",
+ "3mk4j28h": "Die Nachricht im aktiven Verlauf, deren Versionen umgeschaltet werden",
+ "bcakbaa4": "Die ID des aktiven Blatts",
+ "r6l810tj": "Erscheint auch bei nur einer Version",
+ "mm7xrduo": "Deaktiviert die Pfeile (während eine Antwort streamt)",
+ "dbiltt64": "Der Verlauf ist zu einer anderen Version gewechselt (deren neuestem Blatt)",
+ "3ihg2vcn": "Dasselbe, als einfaches Event"
+}

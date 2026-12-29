@@ -1,0 +1,16 @@
+{
+ "g8pr6v71": "Un écran avec la feuille inférieure standard de Material 3 : la feuille se place sur le bas du contenu, sans scrim, et dépasse un peu lorsqu’elle est partiellement développée, tandis que le contenu derrière reste utilisable. Faites glisser la feuille vers le haut et vers le bas (une fois tout en haut, son contenu défile), ou touchez sa poignée. Pour une feuille qui bloque l’écran derrière un scrim, utilisez <0>MBottomSheet</0>.",
+ "xcvk8fdu": "Feuille inférieure standard",
+ "jkaix15u": "Un écran façon carte géographique, avec une liste de lieux dans la feuille. Faites-la glisser vers le haut (de plus de 56px, ou d’un geste rapide), faites défiler la liste une fois la feuille tout en haut, puis ramenez-la vers le bas depuis le début de la liste. Un balayage ne peut pas la faire disparaître : c’est skipHiddenState, activé par défaut. peek-height vaut 80 pour que le titre de la feuille se voie sous la poignée de 48px ; avec les 56 par défaut, on ne voit que la poignée et le haut du contenu, comme dans Compose.",
+ "kt6b7ug5": "Masquable (skipHiddenState à false)",
+ "jku3nh7q": "Avec skip-hidden-state à false, un balayage vers le bas peut aussi faire disparaître la feuille, et v-model la ramène.",
+ "a656ymla": "L’état de la feuille (v-model) : partial en montre peekHeight, expanded la montre en entier, hidden la masque",
+ "gbt04ge8": "Hauteur visible, en px, de la feuille partiellement développée",
+ "llneydak": "Exclut l’état masqué : un balayage ne peut donc pas faire disparaître la feuille. Passez-la à false pour une feuille que l’on peut écarter puis ramener",
+ "ji8bijmo": "Permet de faire glisser la feuille ; avec false, elle ne bouge que par v-model et par la poignée",
+ "xhh29gqg": "Largeur maximale en px ; la feuille est centrée lorsque l’écran est plus large",
+ "qecmsnpo": "Le contenu de l’écran. Il reçoit en bas une marge interne égale à peekHeight pour que rien ne se cache sous la feuille",
+ "d4edwsli": "Le contenu de la feuille, sous la poignée. Il défile une fois la feuille entièrement développée",
+ "5yk8x7h6": "Une barre d’application au-dessus du contenu (la feuille peut monter par-dessus)",
+ "zguryvdv": "Émis lorsque la feuille se pose dans un autre état après un glissement ou un appui sur la poignée — alimente v-model"
+}

@@ -1,0 +1,23 @@
+{
+ "7z8mzflr": "Campos para pagar con tarjeta: número, vencimiento, código de seguridad y, si quieres, el nombre del titular, con una vista previa en vivo de la tarjeta que se voltea mientras se escribe el código de seguridad. El número se agrupa como lo imprime su red (4-6-5 para American Express), la red se detecta por los primeros dígitos y se comprueban todos los campos: la longitud, el dígito de control Luhn, un vencimiento futuro y la longitud del código para esa red.",
+ "5bpzfxxg": "Solo recoge y comprueba lo que se escribe: no tokeniza ni envía nada. Entrega el valor al SDK de tu proveedor de pagos. Las comprobaciones también se exportan por separado: <0>detectCardBrand</0>, <1>luhnCheck</1>, <2>formatCardNumber</2>, <3>isValidCardNumber</3>, <4>isValidExpiry</4>.",
+ "mevfm4fy": "Tarjeta con vista previa",
+ "zoyge7du": "Prueba con 4242 4242 4242 4242 (Visa), 3782 822463 10005 (American Express, código de 4 dígitos) o 5555 5555 5555 4444 (Mastercard). El foco avanza solo; la tarjeta se voltea en el código de seguridad.",
+ "df0my1gg": "Formulario de pago",
+ "3gx127kp": "validate() (mediante una ref de template) muestra el error de cada campo y devuelve si todos son válidos. errors muestra mensajes de tu servidor; aquí, un número terminado en 0002 se \"rechaza\".",
+ "6xtnk59c": "Tu propia marca",
+ "5584ejal": "El slot brand reemplaza el nombre de la red en la vista previa, p. ej. con tus propios logos.",
+ "5cqhj7pe": "Mediante una ref de template: <0>validate()</0> (muestra todos los errores y devuelve un booleano), <1>valid</1>, <2>brand</2> y <3>focus(field?)</3>.",
+ "d84yzedn": "Valor de la tarjeta (v-model): { number (solo dígitos), expiry (MM/YY), cvc, name? }",
+ "ffpwu64j": "Muestra la vista previa de la tarjeta sobre los campos",
+ "cleyei7x": "Agrega el campo \"Nombre en la tarjeta\"",
+ "1p9wrm9w": "Estilo visual de los campos",
+ "8p7o4q50": "Pasa el foco al campo siguiente cuando uno está completo y es válido",
+ "izqjk5ou": "Mensajes de error que se muestran al margen de las comprobaciones integradas, p. ej. un rechazo del servidor",
+ "2ury6bk3": "Deshabilita todos los campos",
+ "x5gvgdwo": "Dentro de un MForm o con rules, una tarjeta vacía no es válida (si es opcional, vacía sí lo es; a medio escribir, nunca)",
+ "p5qxtc3w": "Reemplaza el nombre de la red en la vista previa (p. ej. con tu propio logo)",
+ "yuguzh39": "Se emite en cada cambio",
+ "zs0xrxk4": "Se emite cuando todos los campos pasan a ser válidos",
+ "7mxyifhj": "Se emite cuando cambia la red detectada"
+}

@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "直径，单位 px",
+ "ecg30q7v": "3D 抛硬币：硬币沿抛物线上升、翻转，靠近视线时变大，然后落下。<0>flip('tails')</0> 落在该面；<1>flip()</1> 用 <2>crypto.getRandomValues</2> 随机抽取一面。文字跟随应用语言（Cara/Cruz、Pile/Face、Kopf/Zahl…），<3>#heads</3>/<4>#tails</4> 可以放入任意图案。",
+ "9i5pe845": "正面还是反面",
+ "rmyn0f5q": "轻触硬币；下方会统计结果。",
+ "ffsix2qg": "自定义两面",
+ "fgxt7wl5": "开球前的抛硬币，两面都使用 slot，颜色为主色。",
+ "s2f5b7nz": "<0>#heads</0>、<1>#tails</1>：硬币的两面",
+ "3ncdtrxs": "<0>flip(side?)</0>：抛出硬币，并以落下的一面 resolve",
+ "jo1u9m1u": "当前朝上的一面（v-model）",
+ "tz3uuc05": "硬币颜色：M3 角色或任意 CSS 颜色（默认为金色）",
+ "edha6o6l": "正面的图标",
+ "i41w0wjh": "反面的图标",
+ "kns4gu4x": "在空中停留的毫秒数",
+ "uyj87zy6": "轻触硬币即可抛出（此时它是一个按钮）",
+ "i1aellhp": "不可抛掷",
+ "4mdu22un": "硬币已落下",
+ "jm7vqmbb": "开始抛掷，附带将会落在的一面"
+}

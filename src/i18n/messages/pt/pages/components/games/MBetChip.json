@@ -1,0 +1,15 @@
+{
+ "wbxotbza": "Uma ficha de cassino com seu valor, colorida por denominação como na maioria dos cassinos, ou com um papel de cor ou uma cor sua. Empilhe-as com <0>stack</0>; como botões com <1>selected</1>, formam o porta-fichas em que o jogador escolhe quanto cada toque aposta no MRouletteTable.",
+ "m2xzamtq": "Porta-fichas",
+ "pywrn22q": "Escolha o valor da aposta.",
+ "9x0tbqhe": "Pilhas, cores e texto",
+ "2oodfdmh": "<0>click</0>: uma ficha clicável foi pressionada",
+ "n0duvz2s": "O valor da ficha (seu nome acessível e também sua cor, a menos que color seja definida)",
+ "8uv3ybfj": "Um papel do M3 ou qualquer cor CSS; sem definir, por denominação: 1 branca, 5 vermelha, 25 verde, 100 preta, 500 roxa, 1000 laranja, 5000 azul-acinzentada",
+ "wsakbfck": "Diâmetro em px",
+ "szrnrpz3": "Fichas empilhadas (até 12 desenhadas)",
+ "bgwjl7op": "Elevada, com um anel na cor primária",
+ "36cuia9v": "Um botão (também quando tem um listener de click)",
+ "yiu4sp8n": "Esmaecida e não clicável",
+ "wmx84uj8": "Texto na ficha; sem definir, o valor em formato compacto conforme o locale (1K, 2,5 mil…)"
+}

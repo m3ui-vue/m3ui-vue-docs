@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "L’onglet ouvert (v-model:tab)",
+ "zlz1vpf7": "Le côté réponse d’un client d’API : un chip de statut coloré selon sa classe, la durée et la taille, et des onglets pour le corps, les en-têtes et les cookies (extraits de Set-Cookie). Le JSON est mis en forme dans un arbre MJsonViewer, avec une vue brute à côté ; le HTML a un aperçu dans un cadre isolé (sans scripts) et les images s’affichent comme des images. La copie et le téléchargement sont dans l’en-tête. Associez-le à <0>MApiRequest</0>. Ce n’est pas un composant de la spécification M3.",
+ "4c7bspbn": "Types de réponses",
+ "jgosumos": "Du JSON (avec des cookies), une page HTML à prévisualiser, une image, une 4xx, une 5xx et une erreur réseau.",
+ "4ugzhzrp": "Avec MApiRequest",
+ "kc7kd90o": "Le client complet, avec une fausse API qui répond dans la page.",
+ "hpq2nisp": "Statut HTTP ; le chip prend success pour 2xx, info pour 1xx et 3xx, warning pour 4xx, error pour 5xx et 0 (erreur réseau)",
+ "iiw9x3ob": "Texte après le code (OK, Not Found…)",
+ "9t81aifn": "Durée de la requête (ms)",
+ "oel5d256": "Taille de la réponse en octets",
+ "e6fug6m8": "En-têtes de la réponse ; des paires (ou une valeur de Record avec des sauts de ligne) permettent de garder plusieurs Set-Cookie",
+ "alnidt3e": "Du texte, une valeur déjà analysée (affichée en JSON), une URL data: / http d’une image, ou un Blob",
+ "j2petqla": "Détermine s’il faut un JSON mis en forme, un aperçu HTML ou un aperçu d’image",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "En attente de la réponse (MLoadingIndicator)",
+ "cfcv305n": "Une erreur réseau affichée à la place d’un corps",
+ "fjknqjyy": "Nom du fichier téléchargé",
+ "zr45nv6n": "Hauteur de la zone du corps",
+ "5b4ez87c": "Affiché tant qu’il n’y a pas de réponse",
+ "bnur3ad1": "Boutons supplémentaires dans l’en-tête, avant la copie et le téléchargement",
+ "ap5nq7j1": "L’onglet a changé"
+}

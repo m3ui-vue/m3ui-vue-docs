@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "How many rows before the end end-reached fires",
+ "aupimdof": "The last rows came into view (once per length of items): load more",
+ "nmuyraci": "An <0>MList</0> that only renders the rows on screen, so ten thousand items scroll like ten. Rows can have different heights (each is measured once rendered), it takes MList's selection and selection mode, and <1>end-reached</1> tells you when to load more. Give it a height: it scrolls itself.",
+ "pk5rstxz": "10,000 rows",
+ "cfgxs7v3": "Every fifth row has three lines. Long-press a row to start selecting (multi-select), and jump with scrollToIndex.",
+ "5kzggbda": "Infinite feed",
+ "5ikezu7o": "end-reached loads 30 more each time (up to 300), with a loading indicator in #footer.",
+ "opfa8n0i": "All the items; only those on screen (plus overscan) are rendered",
+ "95jy6tye": "Each item's key",
+ "qxyktkv7": "Estimated row height before a row is measured (rows can differ: each is measured once rendered)",
+ "xmqzyzxf": "As on MList",
+ "snevjwcc": "As on MList (v-model:selected)",
+ "6hjezk53": "As on MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "One row: an MListItem (a single element)",
+ "oae2g6gr": "After the rows, e.g. a loading indicator",
+ "0m5ecd8e": "Scrolls a row into view"
+}

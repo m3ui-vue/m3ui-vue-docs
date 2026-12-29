@@ -10,6 +10,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { MIcon, MShape } from '@m3ui-vue/m3ui-vue'
 import { slugify, prefersReducedMotion } from './docsIdentity'
+import { sourceOf } from '@/i18n'
 import { flushDemos, demosPending } from '@/composables/useDemoQueue'
 
 const props = defineProps<{ page: HTMLElement }>()
@@ -38,7 +39,7 @@ function collect() {
     const label = (el.dataset.tocTitle ?? el.textContent ?? '').trim()
     if (!label) continue
     if (!el.id) {
-      const base = slugify(label) || 'section'
+      const base = slugify(sourceOf(label)) || 'section'
       let id = base
       for (let n = 2; used.has(id) || document.getElementById(id); n++) id = `${base}-${n}`
       el.id = id

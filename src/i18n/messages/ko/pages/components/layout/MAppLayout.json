@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "앱 전체의 틀: 드로어, 헤더, 콘텐츠, 푸터, FAB slot.",
+ "xvq98qiq": "앱의 틀",
+ "6g0j122h": "드로어, 헤더, 콘텐츠, 푸터, FAB slot을 갖춘 앱 전체 layout입니다. 뷰포트를 채우는 대신 컨테이너 안에 넣으려면 height prop을 사용하세요.",
+ "5kvm6yen": "오른쪽 드로어",
+ "3zmrx6nf": "drawerRight를 사용하면 드로어가 오른쪽에 놓입니다. 테두리가 올바르게 표시되도록 MNavigationDrawer의 side=\"right\"와 함께 사용하세요.",
+ "flge978l": "컨테이너 높이(CSS 값). 뷰포트 대신 부모에 맞추려면 \"100%\"를 사용하세요.",
+ "n13qj8dv": "드로어 slot을 layout의 오른쪽에 배치",
+ "nswuemzp": "측면 탐색(예: MNavigationDrawer). 오른쪽에 배치하려면 drawerRight prop을 사용하세요.",
+ "xylsem3q": "상단 바(예: MTopAppBar)",
+ "2cvd44gy": "스크롤되는 주요 콘텐츠",
+ "o7vig4up": "하단 바 또는 상태 영역",
+ "wgp0oy5h": "스크롤 영역 밖에 렌더링되는 플로팅 요소(예: MFab)"
+}

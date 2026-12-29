@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "배경 색상",
+ "158xqzwv": "앞쪽, 기본, 뒤쪽 영역을 slot으로 채우는 단순한 범용 앱 바입니다. MTopAppBar의 변형이나 제목 줄 layout이 필요 없을 때 쓰는 가벼운 대안입니다. Material 3의 하단 앱 바가 필요하면 <0>MBottomAppBar</0>를 사용하세요.",
+ "okuiwvb7": "앱 바",
+ "d3fuos6p": "앞쪽, 기본, 뒤쪽 영역을 slot으로 채우는 단순한 앱 바.",
+ "3r5lrdol": "테두리",
+ "w8kdyfk6": "고도 대신 하단 테두리를 추가하려면 bordered prop을 사용하세요.",
+ "9qi678to": "그림자 고도 추가",
+ "thybmyl8": "촘촘한 높이(64px 대신 48px)",
+ "tj0u2el6": "하단 테두리 추가(border-outline-variant)",
+ "8tzyowc1": "앞쪽 영역(예: 뒤로 버튼, 메뉴 아이콘)",
+ "czbyu8o7": "주요 콘텐츠(제목 텍스트)",
+ "4lypi1fb": "뒤쪽 작업 버튼"
+}

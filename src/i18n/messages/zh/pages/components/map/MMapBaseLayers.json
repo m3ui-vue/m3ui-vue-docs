@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "用于切换样式中底图图层的切换器（样式约定中标记为底图的图层，每个都有缩略图），一次选一个或不选，数据来自 <0>MMap</0> 的适配器：在任意样式上使用 <1>genericAdapter</1> 和 <2>metadata: { base: true, image }</2>，使用 <3>orvianAdapter()</3> 和 <4>isbaselayer</4>，或使用你自己的适配器。底图从哪里获取：<5>底图</5>。它的状态与 <6>MMapLayers</6> 和 <7>useMapLayers()</7> 共享。",
+ "lcwlh26s": "角落里的底图",
+ "1h8mm3ix": "示例样式的底图以缩略图形式显示在卡片中，卡片放在无外框的 MMapControl 里：选一个，或不选。",
+ "cukgdbac": "任意样式，使用 genericAdapter",
+ "fdean7ga": "带有三个栅格底图的普通样式（OpenStreetMap、OpenTopoMap 和 Esri 的卫星影像）：每个图层的 metadata 都注明 base: true，并带有标题和缩略图。底图图层不会出现在 MMapLayers 的列表中；children（图层 id 列表）可将矢量底图的众多图层归入同一个条目。",
+ "291y4vlj": "缩略图路径的前缀（例如 /images/）；完整的 URL 保持不变。",
+ "k5mvf04e": "提供“无底图”选项。",
+ "vdsbyixi": "排成一列。",
+ "ad6x7d9p": "切换器位于地图之外（侧边面板）时使用的地图：MMap 的模板引用。在 MMap 内部时不需要。"
+}

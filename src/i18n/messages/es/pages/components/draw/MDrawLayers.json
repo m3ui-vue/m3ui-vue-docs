@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "Las capas de un MDrawCanvas, la de arriba primero: toca una para dibujar en ella, muéstrala u ocúltala, bloquéala (lo que contiene no se puede borrar, seleccionar ni mover), haz doble clic para cambiarle el nombre, reordena con las flechas, agrega o elimina (al eliminarla se va lo que contiene). Edita el <0>v-model:layers</0> del lienzo. Por defecto se ubica arriba a la derecha. Desde <1>/draw</1>.",
+ "r5jtsss0": "Un fondo bloqueado",
+ "r2rlnq5b": "La capa de fondo está bloqueada: dibuja encima en Ink, borra con libertad, y el cielo se queda. Oculta Tree para ver lo que hay detrás."
+}

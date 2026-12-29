@@ -1,0 +1,14 @@
+{
+ "rhk465a6": "A popup with your own content at a point of an <0>MMap</0>, in the theme's surface, opened and closed through a v-model. A marker's popup is its #popup slot; this one is for anything else: a click on the map, a search result, a feature.",
+ "jwo1rxuz": "A popup where you click",
+ "b1twj1i2": "Click anywhere on the map: the popup moves there with the point's coordinates and a button to copy them. Its close button (or another click) closes it.",
+ "nwj3trkr": "Position. Required.",
+ "5a44kxlg": "Shown (v-model): false when the user closes it.",
+ "2fzx2dy0": "Show a close button.",
+ "rmh22voy": "Close it when the map is clicked.",
+ "ikada08c": "Its side of lngLat; by default the side with room.",
+ "thjcsw2x": "Offset from lngLat: pixels, [x, y], or one per side ({ bottom: [0, -38], … }). By default none: its tip touches the point.",
+ "5ujziecx": "Maximum width.",
+ "tywsxdqk": "Closed by its close button or a click on the map (closeOnClick): powers v-model:open.",
+ "2fflnz2z": "The popup's content: anything, library components included."
+}

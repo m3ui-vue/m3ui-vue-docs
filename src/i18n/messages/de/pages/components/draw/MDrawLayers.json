@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "Die Ebenen eines MDrawCanvas, oberste zuerst: Tippe auf eine, um darauf zu zeichnen, blende sie ein oder aus, sperre sie (was darauf liegt, lässt sich nicht radieren, auswählen oder verschieben), benenne sie per Doppelklick um, sortiere mit den Pfeilen um, füge hinzu oder lösche (samt allem, was darauf liegt). Das Panel bearbeitet <0>v-model:layers</0> des Canvas. Es sitzt standardmäßig oben rechts. Aus <1>/draw</1>.",
+ "r5jtsss0": "Ein gesperrter Hintergrund",
+ "r2rlnq5b": "Die Hintergrundebene ist gesperrt: Zeichne auf Ink darüber, radiere nach Belieben, und der Himmel bleibt. Blende Tree aus, um dahinter zu sehen."
+}

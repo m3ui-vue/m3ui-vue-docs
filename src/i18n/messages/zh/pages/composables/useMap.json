@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "所在 MMap 的地图，用于自制控件、图层和工具：包括 MapLibre 的 Map 和模块、会自行清理的监听器、在样式变化后重新添加图层的方式，以及一个共享标志，表明地图的点击当前归哪个工具处理。地图组件都基于它构建。可从 <0>/map</0> 入口导入。",
+ "w1xcd39a": "自制工具",
+ "hghn87y0": "放在地图控件中的图钉工具（与内置控件一样拥有 M3 外观和工具提示）。开启时，它通过 activeTool 接管点击，因此示例图层的要素识别会暂停；关闭后，点击某个区又会显示其数据。",
+ "vcus7tkx": "自己的图层",
+ "q5bmetl2": "样式变化（MMap 的 mapStyle）会丢弃所有不属于该样式的数据源和图层：请在 onReady 中添加你的，并在 styleVersion 变化时重新添加，MMapGeoJson 就是这样做的。",
+ "09n9ob67": "在图层中使用主题颜色",
+ "s3hm3bx2": "控件、弹窗和一切 HTML 内容都通过 CSS 获得主题。MapLibre 在 canvas 上绘制的内容则需要普通颜色值：从主题的 token 中读取，并在主题、调色板或对比度变化时重新读取。MMapGeoJson 的默认图层和 MMapMeasure 正是这样做的。",
+ "b9xagkx9": "在 MMap 之外（侧边面板）使用时，把地图传给它：地图的模板引用，或返回它的 getter（() => props.map）。在 MMap 内部则无需传参",
+ "ytad84vz": "MMap（其模板引用）或它的 context；在它挂载之前，结果为空，onReady 会等待",
+ "r61jyqas": "在 <MMap> 内使用，或传入一个 MMap（否则会抛出错误）；该组件卸载时，监听器随之移除",
+ "nt6hmynd": "MapLibre 的 Map，样式加载完成后可用（在此之前以及在服务端为 undefined）",
+ "xida9h7l": "MMap 加载的 maplibre-gl 模块：无需自行导入即可使用其中的类（Marker、Popup、LngLatBounds…）",
+ "9nbhnauq": "地图存在后运行 fn（已存在则立即运行），但不会早于组件挂载，因此模板引用已经可用",
+ "q7sn9pp8": "地图事件监听器（click、moveend、style.load…）",
+ "x9rdj133": "针对某个图层要素的监听器（click、mouseenter、mousemove…；要素在 e.features 中）。以图层 id 为键，样式变化后依然有效",
+ "1a4zp6ig": "每次样式加载时递增：监听它，以便在样式变化后重新添加你的数据源和图层",
+ "wfqxp1uf": "接管地图点击的工具（MMapMeasure 会设为 'measure'）。你的工具接管时设置它，结束后设回 null：在此期间 MMapIdentify 会等待"
+}

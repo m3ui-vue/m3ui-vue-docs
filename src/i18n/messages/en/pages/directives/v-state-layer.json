@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Use it on HTML elements. On a component it lands on the component's root element, and Vue ignores it on components with more than one root",
+ "vy02nzs4": "Any CSS color or token (var(--color-primary)); defaults to currentColor",
+ "rc23b943": "The Material 3 state layer on any element of your own: a tint in its text color that shows how you can interact with it, at 8% on hover, 10% on keyboard focus and while pressed, and 16% while dragged. The same feedback the library's buttons, chips and list items give. Pair it with v-ripple for the full M3 press.",
+ "vnhls6nw": "Hover the rows, press them, or tab to them with the keyboard. Together with v-ripple it's the feedback of an M3 list item.",
+ "w04xxkwl": "Pass a CSS color, or a theme token so it follows the palette and dark mode. It follows the element's corners.",
+ "vrxh2yga": "Disabled and dragged",
+ "nb77kiu6": "Bind { disabled } to the element's own state (a disabled button gets none on its own), and { dragged } while you drag it.",
+ "ulgspmih": "The layer is a span inside the element with <0>border-radius: inherit</0> and no pointer events; an element with <1>position: static</1> is made <2>relative</2>",
+ "dqidpogy": "Hover only shows on devices that really hover, so a tap on a phone doesn't leave the layer on; focus shows on keyboard focus only (<0>:focus-visible</0>), so give non-interactive elements a <1>tabindex</1>",
+ "qpbkp7rr": "The opacities come from the <0>.m3-state-layer</0> rules in the library's theme stylesheet",
+ "kxrvu1to": "What v-state-layer accepts",
+ "8ucj1myf": "State layer on, in the element's text color",
+ "is1t9nez": "No state layer (same as { disabled: true })",
+ "tpf5r2uy": "State layer on, in that CSS color (same as { color })",
+ "abasazfj": "No state layer while true; bind it to the element's disabled state. Elements with disabled or aria-disabled=\"true\" get none either way",
+ "7vgyawxi": "Holds the dragged state (16%) while true, e.g. while you drag the element"
+}

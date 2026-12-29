@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Pilha flex com espaço, alinhamento e divisores opcionais entre os itens.",
+ "o4c7ww6q": "Permite que os itens quebrem de linha",
+ "o5lt030l": "Pilha horizontal",
+ "ejznnhy3": "Layout em linha com controle de espaço e alinhamento.",
+ "tj02ss6f": "Pilha vertical",
+ "thslt528": "Layout em coluna que empilha os itens na vertical.",
+ "8tw3919q": "Com divisores",
+ "cnhw72xn": "Divisores automáticos entre os itens da pilha: a prop gap é ignorada em favor do espaçamento do próprio divisor.",
+ "xhrr227u": "Direção da pilha",
+ "1kbhozvz": "Espaço entre os itens (ignorado quando divider é true)",
+ "uh6y8yg3": "Alinhamento no eixo transversal",
+ "ficwob8u": "Alinhamento no eixo principal",
+ "qcadmc61": "Exibe divisores entre os itens em vez de um espaço",
+ "51jnnn66": "Usa inline-flex"
+}

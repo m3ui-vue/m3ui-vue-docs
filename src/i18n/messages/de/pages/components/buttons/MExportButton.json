@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "Deaktiviert den Button",
+ "uwoxqikl": "Serialisiert die Prop data und startet einen echten Browser-Download – ohne Abhängigkeiten.",
+ "vdc730w6": "Als CSV / JSON exportieren",
+ "javk43fg": "CSV-Felder werden maskiert (Kommas, Anführungszeichen, Zeilenumbrüche).",
+ "faqv8yoh": "Array der zu exportierenden Objekte",
+ "mxvdtwyd": "Exportformat",
+ "t2qngu43": "Dateiname ohne Endung – sie wird automatisch ergänzt",
+ "hu20pu00": "Beschriftung des Buttons (wird vom Standard-Slot überschrieben); standardmäßig der Text export der Locale",
+ "wl1eu9ag": "Vorangestelltes Material-Symbols-Icon",
+ "mvsgpycv": "Visueller Stil (wie bei MButton)",
+ "hv03b541": "Ersetzt den Text der Prop label",
+ "38tn6jva": "Wird ausgelöst, nachdem ein Download erfolgreich gestartet wurde",
+ "pok6yvin": "Wird ausgelöst, wenn das Serialisieren oder das Starten des Downloads fehlschlägt"
+}

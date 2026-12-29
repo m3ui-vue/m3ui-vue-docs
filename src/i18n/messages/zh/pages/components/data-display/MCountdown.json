@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "用于发布、促销、预订和活动的日期倒计时：天、小时、分钟和秒，数字滚动，可显示为方框或一行文字。单位名称来自应用语言的 <0>Intl</0>，因此无需翻译。它用单个定时器在整秒处跳动，归零时触发一次 <1>finished</1>，屏幕阅读器则通过 <2>role=\"timer\"</2> 标签获得完整的剩余时间。",
+ "3s320pv6": "发布",
+ "kx8k80o9": "默认样式：每个单位一个方框，名称在下方。",
+ "he6ckzzn": "内联",
+ "p2630em9": "一行文字，可放在句子或横幅中，大小任意。",
+ "3tgbmf3e": "单位",
+ "188brcm9": "仅以小时和分钟显示的预订保留时间：天数折算为小时，秒数向上进位到分钟。",
+ "e8a6bv47": "结束状态与自定义 slot",
+ "dq0j448o": "归零后由 #finished 取代倒计时，finished 事件触发一次。默认 slot 可自行绘制：它会收到 days、hours、minutes、seconds、total 和 finished。",
+ "nsmsfhyb": "<0>finished</0>：归零时触发一次（如果 <1>to</1> 在挂载时已过去，则不触发）",
+ "0cdgfvax": "<0>tick</0>：每秒触发，附带各个部分",
+ "gdy1qqah": "<0>#default</0>：替换渲染内容；会收到 <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0>：归零后代替倒计时显示",
+ "zuzoampz": "倒计时的目标时刻：Date、以毫秒为单位的时间戳，或日期字符串",
+ "6w2389wf": "显示的单位。省略的单位会折算到显示中的下一个单位（没有天数 → 52 小时），显示中的最小单位向上进位（不显示秒时，剩余 30 秒显示为 1 分钟）",
+ "86mtybml": "boxes：每个单位在自己的容器中，名称在下方；inline：一行文字（3d 7h 42m 10s）",
+ "gvxaao4b": "数字大小：title-large、display-small 或 display-medium",
+ "1tum2i3c": "单位名称，来自应用语言的 Intl，并能处理复数（1 día、3 días）。inline 不带标签时用冒号分隔",
+ "osyn2bfp": "隐藏为零的前导单位（剩几小时时不显示“0 天”）；最小的单位始终保留",
+ "mxwln13s": "滚动数字（MAnimatedNumber）；设为 false 或系统启用了减弱动效时，直接切换数字",
+ "ofjh3e6f": "单位名称所用的 BCP-47 语言；默认为应用的 locale（lang）"
+}

@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Substitui a visualização dos argumentos",
+ "t5kcescb": "Quanto tempo levou, em ms. Se não for definido, é medido enquanto status é running",
+ "1lbcl0cv": "Aberto ou recolhido",
+ "dtkv5kbd": "Foi aberto ou recolhido",
+ "vnpgtw7v": "Uma chamada de ferramenta feita por um agente de IA, em um card que se recolhe: seu nome, um spinner enquanto roda, depois um ícone de confirmação ou de erro, e quanto tempo levou. Abra-o para ver os argumentos e o resultado, exibidos como árvores <0>MJsonViewer</0> (as strings, como texto simples), ou suas próprias visualizações por meio dos slots. Não é um componente do M3; é feito com partes do M3.",
+ "676oc1n4": "Em execução, concluída, com falha",
+ "jm66xbr1": "Execute a chamada (leva uns dois segundos) ou faça-a falhar. Abra o card para ver os argumentos e o resultado.",
+ "o9waskbk": "O nome da ferramenta (search_web)",
+ "u0c44qyt": "Um título legível em vez de \"Executando {name}\" / \"{name} executado\" / \"{name} falhou\"",
+ "adajphss": "Um spinner, um ícone de confirmação ou um de erro",
+ "jnhhprel": "Os argumentos: um objeto ou array aparece como árvore JSON, uma string como texto",
+ "fw7wh5pv": "O que ela retornou, exibido da mesma forma",
+ "dhod3wux": "Por que falhou, exibido no corpo",
+ "jpqrxd01": "Níveis das árvores JSON expandidos no início",
+ "3fx9oiqt": "Substitui a visualização do resultado (uma tabela, uma prévia…)",
+ "bd6l5v6n": "Conteúdo extra no fim do corpo",
+ "63m4yy9r": "Substitui o ícone de status"
+}

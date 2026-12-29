@@ -1,0 +1,11 @@
+{
+ "mca86gst": "Compose의 carouselParallaxScrollEffect입니다. 일반 스크롤 행이나 열의 항목에 사용하면, 각 항목이 가장자리에 가까워질 때 마스크로 가려지고 콘텐츠가 스크롤과 반대로 움직입니다. 이 패럴랙스로 크기가 서로 다른 항목이 이어지는 uncontained 다중 비율 캐러셀을 만들 수 있습니다. 강도는 Compose처럼 항목의 가로세로 비율을 따릅니다.",
+ "qqp918w3": "다중 비율 행",
+ "pgmdkzxv": "너비가 서로 다른 이미지가 가로로 스크롤되는 행이며, 각 이미지에 v-carousel-parallax=\"28\"을 적용했습니다. 스크롤해 보세요. 들어오고 나가는 항목이 마스크로 가려지고 그림이 미끄러지듯 움직입니다.",
+ "bl4o9zdh": "Compose의 <0>Modifier.carouselParallaxScrollEffect</0>에서 포팅했습니다(마스크, 이동, 강도 공식). <1>clip-path</1>와 <2>translate</2>로 그리며, 오른쪽에서 왼쪽 방향에서는 좌우가 반전됩니다",
+ "5zv83ovo": "스크롤 컨테이너의 항목에 사용하며, MCarousel에는 사용하지 않습니다. MCarousel의 항목은 모두 크기가 같고 자체 keyline으로 마스크됩니다",
+ "691sr8ve": "v-carousel-parallax가 받는 값",
+ "gpgvgywi": "마스크의 모서리 반경(px 또는 CSS 길이), Compose의 shape에 해당",
+ "xmelzk4a": "꺼짐",
+ "5w75wh04": "radius, scroller(요소, 선택자 또는 창. 기본값: 가장 가까운 스크롤 가능한 상위 요소), disabled"
+}

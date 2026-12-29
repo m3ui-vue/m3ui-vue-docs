@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "Wybór roku",
+ "huss0rt8": "Wpisywanie daty",
+ "0bpxe19f": "Daty do wyboru",
+ "3emxhsa4": "Które dni można wybrać, dodatkowo względem min/max (SelectableDates.isSelectableDate z Compose): wywoływane z każdym dniem jako YYYY-MM-DD; false pokazuje dzień jako wyłączony i odrzuca go przy wpisywaniu",
+ "s9umuugt": "MDatePickerModal nadal działa, ale zostanie usunięty w jednej z kolejnych głównych wersji. Użyj zamiast niego <0>MDatePicker</0> z <1>mode=\"modal\"</1> (pole, które otwiera to samo okno dialogowe) albo <2>MDatePickerInline</2> wewnątrz <3>MDialog</3>.",
+ "615cs1n6": "Modalny, wyśrodkowany selektor daty, DatePickerDialog z Compose wokół DatePicker: siatka miesiąca albo, po użyciu przełącznika w nagłówku, data wpisywana w kolejności z locale, a pod nią Anuluj / OK. Wnętrze ma takie samo jak MDatePickerInline (selektor w układzie strony) i MDatePicker z mode=\"modal\".",
+ "neqdldoz": "Modalny selektor daty",
+ "dsshfq4u": "Modalny selektor daty z trybem kalendarza i wpisywania z klawiatury. Między kalendarzem a polem tekstowym przełączasz się ikoną edycji. Dotknij tytułu miesiąca, aby przejść do innego roku.",
+ "0zr9fjut": "Tytuł miesiąca (z ▾) otwiera siatkę lat, jak w M3: wybierz rok, aby do niego przejść z zachowaniem miesiąca, a potem wybierz dzień. Po siatce poruszasz się strzałkami. Tutaj data urodzenia: yearRange obejmuje lata od 1920 do 2100, a max (dzisiaj) wyłącza lata po bieżącym, tak jak Compose przy swoich datach do wyboru.",
+ "0cgq6chl": "display-mode=\"input\" otwiera go na DateInput z Compose: polu z obramowaniem, które przyjmuje tylko cyfry i samo dodaje separatory z locale (DD/MM/YYYY w Hiszpanii, MM/DD/YYYY w USA). Data nieistniejąca, spoza yearRange lub niedozwolona pokazuje błąd z Compose i pozostawia OK wyłączone. Ikona kalendarza w nagłówku wraca do siatki.",
+ "mwti69si": "selectableDates decyduje dzień po dniu, które daty można wybrać, dodatkowo względem min/max (SelectableDates z Compose): tutaj tylko dni robocze. Wpisany weekend zostaje odrzucony z komunikatem „Niedozwolona data”. selectableYears robi to samo dla całych lat.",
+ "smqpgey4": "Wybrana data w formacie YYYY-MM-DD (v-model)",
+ "5vboexvk": "Pierwszy i ostatni rok w siatce lat (otwieranej z tytułu miesiąca), a zarazem zakres dla wpisywanej daty; lata bez żadnego dnia w zakresie min/max są wyłączone",
+ "jahi5svu": "Dzieli tytuł miesiąca na przycisk miesiąca (siatka dwunastu miesięcy, aby przejść do wybranego jednym dotknięciem) i przycisk roku (siatka lat). Nie ma tego w M3, którego selektory przeskakują tylko między latami; do ustawienia w całej aplikacji przez createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })",
+ "tbyr53t8": "Tryb, w którym się otwiera: siatka miesiąca albo data wpisywana w kolejności z locale (initialDisplayMode = DisplayMode.Input z Compose). v-model:display-mode zachowuje wybór z przełącznika na następny raz",
+ "mm2wv1or": "Emitowane, gdy data zostanie potwierdzona – obsługuje v-model"
+}

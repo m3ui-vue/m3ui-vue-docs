@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "バーコードをインライン SVG で描画します。エントリーポイントは <0>/barcode</0> です。",
+ "q9vlhdre": "peer dependency が必要",
+ "ey8pkbpb": "MBarcode には peer dependency として jsbarcode が必要です。インストール方法: <0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "バーコード生成",
+ "fmpbow4h": "jsbarcode（オプションの peer dependency）を使い、インライン SVG で描画します。エントリーポイントは /barcode です。CODE128、EAN13、EAN8、UPC、CODE39、ITF14、MSI、pharmacode、codabar などに対応しています。",
+ "390urs5z": "表示オプション",
+ "cce2kqog": "displayValue は人が読めるテキストの表示を切り替えます。margin はクワイエットゾーンを px で指定し、fontSize は表示中のテキストの大きさを変えます。",
+ "ol0qt5yi": "エンコードするデータ。必須で、デフォルトはない",
+ "fgrl25rz": "シンボル体系: 'CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF14', 'MSI', 'pharmacode', 'codabar' のほか、jsbarcode が対応するもの",
+ "x5vt50hb": "最も細いバーの幅（px）",
+ "ifvdob97": "バーの高さ（px）",
+ "7mx3xtcm": "エンコードしたテキストをバーの下に表示する",
+ "fvwhcgob": "バーの色",
+ "9m8zki7f": "背景色",
+ "axzhy9aw": "バーコードの周囲のクワイエットゾーン（px）",
+ "n59d4dxy": "表示する値のフォントサイズ",
+ "zitrki2m": "svg の aria-label。デフォルトは value",
+ "ulgy97hq": "value が指定した format に対して無効なとき（数字以外の EAN13 など）に、SVG の代わりに表示"
+}

@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Helpers",
+ "wap8eqte": "A cron expression editor that nobody needs to remember cron for: controls for the common schedules, the expression itself for anything else, a sentence saying what it means in the app's language and the next times it runs. Day and month names come from the browser, in the locale's language. When both day fields are set, a day matching either runs, as crontab does.",
+ "5pgobzn1": "A scheduled job",
+ "vtsn2r0g": "A nightly backup, daily at 2:00. Switch to Weekly and pick days, or to Custom and type any expression; the sentence and the next runs follow.",
+ "cf41clzu": "Without the builder, and the helpers",
+ "e9fr8qdq": "builder off leaves the expression and its sentence. Below, describeCron() on a few expressions, in this site's language: switch it in the top bar.",
+ "ydyp2sa7": "The expression (v-model): minute hour day-of-month month day-of-week, with *, ranges a-b, steps */n, lists, names (JAN, MON) and macros (@daily, @weekly, @monthly, @yearly, @hourly). Only valid expressions are emitted.",
+ "8vrbv8ib": "Controls for the common schedules above the expression: every few minutes, hourly, daily, weekly on some days, monthly on a day; anything else is Custom.",
+ "uo2ttagx": "How many upcoming runs to list under it (0: none).",
+ "jdkb8my5": "The field's label; the locale's \"Cron expression\" by default.",
+ "fav0l1hl": "Field style, of all its fields (the time picker too).",
+ "kvn7py8o": "Disables it.",
+ "t26998f6": "Inside an MForm or with rules, an expression must be set",
+ "r2aa2t3x": "The expression changed (valid ones only; while the text is invalid the field shows an error instead).",
+ "z8z9f6gj": "A sentence in the locale's language: describeCron('0 9 * * 1-5', useLocale()) → \"At 9:00 AM, Monday to Friday\". null when invalid.",
+ "nhk45556": "The next times it runs, as Dates in local time (within four years).",
+ "s3q3v8bb": "The values each field allows, or null; whether it's valid."
+}

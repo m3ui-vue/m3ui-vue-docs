@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "Wyrażenie wpisywane przez użytkownika, analizowane przy każdej zmianie: jego drzewo, błąd wraz z pozycją, dopóki jest niedokończone, jego TeX, jego zmienne oraz funkcje, które je obliczają, kompilują i różniczkują. Nic nie zgłasza wyjątków. Ten sam parser jest eksportowany jako zwykłe funkcje. Z punktu wejścia <0>/math</0>, bez zależności.",
+ "2zrdi428": "Analiza, obliczanie, różniczkowanie",
+ "fukqxz6v": "Wpisz wyrażenie zmiennej x.",
+ "k6fp77no": "Funkcje",
+ "y0w5j0ba": "Drzewo (null, dopóki wyrażenia nie da się przeanalizować) i MathExprError z indeksem w tekście",
+ "0a35j5pv": "TeX dla MMath",
+ "gqxoc7gq": "Użyte nazwy, które nie są stałymi ani funkcjami",
+ "kv01468b": "Wartość dla podanych zmiennych; NaN, gdy wyrażenia nie da się przeanalizować lub brakuje nazwy",
+ "64yhms7b": "Zwykła funkcja JS przyjmująca params (domyślnie ['x']), do wielokrotnego obliczania",
+ "s0rud36b": "Drzewo pochodnej, uproszczone (null, gdy pochodnej nie ma)",
+ "rwo7av2m": "Analizuje albo zgłasza MathExprError (message + index). Iloczyny domyślne (2x, xy, 2(x+1)), sin x bez nawiasów, sin^2 x, |x|, n!, √, π, indeksy górne (x²)",
+ "yyk3k9es": "Oblicza; scope dostarcza zmienne (liczby) i twoje własne funkcje",
+ "yllqfj88": "Szybkie domknięcie, zbudowane bez eval (zgodne z CSP)",
+ "rvnlv6r1": "Z powrotem do TeX lub tekstu, tylko z niezbędnymi nawiasami",
+ "kc3lmxm4": "Pochodna symboliczna; stałe są obliczane, a trywialne składniki pomijane",
+ "u59l8sj3": "Numeryczne funkcje pomocnicze (adaptacyjna metoda Simpsona, bisekcja, różnica centralna)",
+ "lt72orgl": "To, co zna każde wyrażenie: sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr…; pi, e, tau, phi, inf"
+}

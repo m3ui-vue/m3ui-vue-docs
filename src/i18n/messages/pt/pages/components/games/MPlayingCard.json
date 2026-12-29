@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "Um botão (também quando tem um listener de click)",
+ "yiu4sp8n": "Esmaecida e não clicável",
+ "7hqmw42z": "Uma carta de baralho francês: índices nos cantos, símbolos distribuídos como em um baralho de verdade, um naipe grande no ás, uma letra emoldurada nas figuras e um curinga. <0>faceDown</0> a vira com um giro em 3D, o verso é um padrão em um papel de cor ou qualquer coisa por meio de <1>#back</1>, e <2>selected</2> a eleva para escolher cartas de uma mão. Os leitores de tela ouvem “Dama de copas” (“Reina de corazones”, “Herz-Dame”…).",
+ "s27gbai8": "O naipe inteiro",
+ "wbyqo1fv": "Distribuição dos símbolos de 2 a 10, o ás, as figuras e o curinga.",
+ "0oa0sadi": "Uma mão",
+ "epik9oyt": "Distribuídas viradas para baixo e reveladas uma a uma; toque nas cartas para escolher as que quer manter.",
+ "x6rm5d89": "Versos",
+ "mfwl2vy3": "Toque para virar. Um papel de cor ou seu próprio desenho por meio de #back.",
+ "hlbn3aow": "<0>click</0>: uma carta clicável foi pressionada",
+ "xoywoxv8": "<0>#back</0>: o verso da carta",
+ "t6n3dnin": "<0>#face</0>: substitui a face inteira (<1>{ rank, suit }</1>), para baralhos próprios",
+ "obi57w41": "O valor da carta",
+ "9r7j6pd7": "Ignorado no curinga",
+ "gecru0ks": "Mostra o verso; mudá-la vira a carta em 3D",
+ "05tcmcb4": "Largura em px; a altura segue a proporção de pôquer 2.5 × 3.5",
+ "we1xb7m0": "A cor do verso: um papel do M3 ou qualquer cor CSS",
+ "2qyrc074": "Elevada, com um contorno na cor primária",
+ "35yjro1y": "Copas e ouros",
+ "11fwzonz": "Espadas e paus"
+}

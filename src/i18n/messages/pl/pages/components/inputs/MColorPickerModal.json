@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "Krycie",
+ "lkm6qguc": "Dodaje suwak krycia i kanał alfa w wartości",
+ "6wzefr2w": "Ile ostatnich kolorów zachować",
+ "38npodj0": "Pokazuje przycisk pobierania koloru z ekranu, jeśli obsługuje to przeglądarka (Chrome, Edge)",
+ "i1khbhqj": "MColorPickerModal nadal działa, ale zostanie usunięty w jednej z kolejnych głównych wersji. Użyj zamiast niego <0>MColorPicker</0> z <1>mode=\"modal\"</1>.",
+ "jrz6n3s0": "Ten sam selektor co MColorPicker, ale w oknie dialogowym (na bazie MDialog): obszar nasycenia i jasności, suwak odcienia, pobieranie koloru z ekranu, pola HEX/RGB/HSL, ostatnie kolory i gotowe próbki. Kolor zostaje zastosowany dopiero po potwierdzeniu; podgląd pokazuje go obok pierwotnego (kliknij pierwotny, aby wrócić).",
+ "w51bc2mq": "Modalny selektor koloru",
+ "he78l9su": "Otwiera się z dowolnego elementu wyzwalającego; v-model zmienia się dopiero po potwierdzeniu przez użytkownika.",
+ "wfmz6u56": "alpha dodaje suwak krycia; potwierdzona wartość ma postać #rrggbbaa, gdy kolor nie jest w pełni kryjący.",
+ "m8z5bv6w": "Wybrany kolor w formacie hex (v-model): #rrggbb albo #rrggbbaa, gdy alpha jest włączone, a kolor nie jest w pełni kryjący",
+ "ftx3vs3e": "Gotowe próbki kolorów widoczne w oknie dialogowym",
+ "rdr0sbhi": "Zapamiętuje potwierdzone kolory i pokazuje je nad presetami (localStorage, wspólne dla wszystkich selektorów)",
+ "932wbqh7": "Emitowane po potwierdzeniu koloru – obsługuje v-model. Tylko przy potwierdzeniu, nie podczas przeciągania"
+}

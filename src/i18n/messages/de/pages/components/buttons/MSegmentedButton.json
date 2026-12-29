@@ -1,0 +1,17 @@
+{
+ "aonhv3ua": "Mehrfachauswahl",
+ "stft8ac4": "Erlaubt mehrere ausgewählte Optionen",
+ "lmgrnerv": "Wird bei Änderung der Auswahl ausgelöst – Grundlage für v-model",
+ "oh57uwff": "Eine Reihe verbundener Segmente zur Auswahl aus wenigen zusammengehörigen Optionen – mit Einfach- oder Mehrfachauswahl.",
+ "ul5as39v": "Einfachauswahl",
+ "2dymoabz": "Es kann immer nur ein Segment aktiv sein. Alle Segmente sind gleich breit; das ausgewählte zeigt ein Häkchen, das einfedert, während die Beschriftung zur Seite gleitet, um zentriert zu bleiben.",
+ "z0q61pr5": "Mehrere Segmente können gleichzeitig aktiv sein. Bei Segmenten mit Icon blenden Icon und Häkchen ineinander über.",
+ "guh5bos1": "Ausgewählter Wert oder mit multiSelect mehrere Werte (v-model); Typ abgeleitet aus den Werten der Optionen (MSegmentedButton ist generisch über V extends string | number)",
+ "bz9325ii": "Dichte der Buttons",
+ "ncnhhmrb": "Farbe des ausgewählten Segments",
+ "0prhyxf4": "In einem MForm oder mit rules muss ein Segment ausgewählt sein",
+ "if71uj9z": "Wert der Option. Typisiere die Optionen (SegmentedOption<'a' | 'b'>[] oder as const), dann bekommt v-model diesen Typ",
+ "o44pqbhl": "Text des Segments",
+ "iozs62l6": "Name des Material-Symbols-Icons. Wird angezeigt, solange das Segment nicht ausgewählt ist; blendet bei Auswahl zum Häkchen über",
+ "8f9gly2z": "Deaktiviert das Segment"
+}

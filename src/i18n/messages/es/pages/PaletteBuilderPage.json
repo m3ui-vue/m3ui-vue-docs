@@ -1,0 +1,6 @@
+{
+ "xq4xbfvo": "Elige tus colores semilla, mira todos los tokens generados y aplica la paleta a esta página en tiempo real. El esquema sale del algoritmo de color dinámico de Google, el mismo que usa la librería para <0>su opción seed</0>, o del algoritmo clásico del creador, que mantiene los colores muy saturados más cerca de los que eliges. Cuando te guste, copia el CSS y ponlo en tu proyecto, o ajusta antes a mano cualquier token.",
+ "q0a5fdvi": "Vista previa de componentes",
+ "m42wdrd3": "Todos los componentes, en tu paleta.",
+ "svqxp4in": "Todos los componentes de abajo reaccionan en tiempo real a la paleta activa, incluida cualquier vista previa personalizada del creador de arriba (Ver en la página)."
+}

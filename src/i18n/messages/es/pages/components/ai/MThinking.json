@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "El razonamiento de un modelo plegado en una línea: \"Pensando…\" con un destello mientras corre, \"Pensó durante 12s\" al terminar, y se abre para mostrar el texto del razonamiento. El tiempo se mide desde que <0>status</0> pasa a <1>running</1> hasta que cambia, o viene de <2>duration</2>. Las etiquetas vienen del locale. No es un componente de M3; está construido con piezas de M3.",
+ "gguq99y7": "Pensando, y después listo",
+ "o6cstxqh": "Inícialo y abre el encabezado para ver llegar el razonamiento; al terminar, la etiqueta dice cuánto tardó.",
+ "cith1o12": "Todavía razonando (la etiqueta destella), o terminado",
+ "61qo33q9": "El texto del razonamiento, o usa el slot por defecto. Sin ninguno de los dos, el encabezado no se abre",
+ "t5kcescb": "Cuánto tardó, en ms. Si se omite, se mide mientras status es running",
+ "yeh2u7ha": "Reemplaza \"Pensando…\" / \"Pensó durante {duration}\"",
+ "c7naq0o8": "Material Symbol antes de la etiqueta; vacío para no mostrar ninguno",
+ "1lbcl0cv": "Abierta o contraída",
+ "dtkv5kbd": "Se abrió o se contrajo",
+ "dq8lf0yf": "El razonamiento, en lugar del texto de content",
+ "zbekwvk6": "Reemplaza el icono inicial"
+}

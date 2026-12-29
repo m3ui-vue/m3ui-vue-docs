@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "Um wrapper leve do Chart.js: tipos linha, barra, pizza, rosca e radar, com as cores da legenda, do tooltip e dos eixos seguindo automaticamente o tema M3 ativo (claro/escuro e qualquer troca de paleta). Disponível no ponto de entrada <0>/chart</0>.",
+ "yu5d7rq0": "O MChart requer Chart.js e vue-chartjs como peer dependencies. Instale-os com: <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Acompanha o tema e a paleta",
+ "jw9p3ybm": "O MChart estiliza seus eixos, grade, legenda e tooltips com o tema atual, e dá também as cores do tema aos datasets que não definem as suas: primary, tertiary, secondary, success, error e outline, nessa ordem (uma por fatia em uma pizza ou rosca). colors define sua própria ordem, com papéis do M3 ou qualquer cor CSS. Tudo muda de cor quando o tema, a paleta ou o contraste mudam: troque-os aqui e depois passe o cursor sobre um ponto.",
+ "iu4m4jav": "Barras e linhas",
+ "k7h6wtij": "Gráficos com vários datasets e cores próprias por série.",
+ "hbapr4gs": "Pizza e rosca",
+ "7p47im32": "Gráficos circulares com cores distintas por segmento.",
+ "icndgwam": "Radar",
+ "kkj7bixw": "Gráfico comparativo de vários eixos, ideal para comparar conjuntos de recursos.",
+ "dqn5umdo": "Opções personalizadas",
+ "3aoygn9a": "options é mesclado em profundidade sobre os padrões do próprio MChart, que seguem o tema, então você só precisa indicar o que quer substituir; aqui, esconder a legenda.",
+ "17hkg3qz": "Tipo de gráfico. Obrigatório: não há padrão.",
+ "dbjq2ka1": "Objeto data do Chart.js com labels e datasets. Obrigatório: não há padrão.",
+ "l1stlwni": "Opções do Chart.js, mescladas em profundidade sobre os padrões M3 do próprio MChart (cores da legenda/tooltip/eixos que seguem automaticamente o tema ativo)",
+ "a6kmk9kr": "Altura do gráfico",
+ "nqufggit": "Cores para os datasets que não definem as suas, em ordem (uma por série; por fatia em uma pizza ou rosca): nomes de papéis do M3 ou qualquer cor CSS. Seguem o tema. As cores do próprio dataset sempre têm prioridade"
+}

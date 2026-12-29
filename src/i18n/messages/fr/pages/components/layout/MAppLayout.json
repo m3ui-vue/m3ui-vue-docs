@@ -1,0 +1,14 @@
+{
+ "63ewdxww": "Structure complète d’application — slots drawer, header, content, footer et fab.",
+ "xvq98qiq": "Structure d’application",
+ "6g0j122h": "Mise en page complète d’application, avec les slots drawer, header, content, footer et fab. Utilisez la prop height pour l’intégrer dans un conteneur au lieu de remplir la fenêtre d’affichage.",
+ "5kvm6yen": "Panneau latéral à droite",
+ "3zmrx6nf": "Utilisez drawerRight pour placer le panneau latéral à droite. Associez-le à side=\"right\" de MNavigationDrawer pour obtenir la bonne bordure.",
+ "flge978l": "Hauteur du conteneur (valeur CSS). Utilisez \"100%\" pour l’adapter à un parent plutôt qu’à la fenêtre d’affichage.",
+ "n13qj8dv": "Place le slot drawer du côté droit de la mise en page",
+ "nswuemzp": "Navigation latérale (p. ex. MNavigationDrawer). Utilisez la prop drawerRight pour la placer à droite.",
+ "xylsem3q": "Barre supérieure (p. ex. MTopAppBar)",
+ "2cvd44gy": "Contenu principal défilant",
+ "o7vig4up": "Barre inférieure ou zone d’état",
+ "wgp0oy5h": "Éléments flottants (p. ex. MFab) affichés hors de la zone de défilement"
+}

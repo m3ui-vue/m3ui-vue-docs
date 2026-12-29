@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "Przełącznik „‹ 2/3 ›” pod wiadomością, która ma kilka wersji (została zmieniona albo jej odpowiedź wygenerowano ponownie). Strzałki przenoszą wątek do poprzedniej lub następnej wersji, aż do jej najnowszej odpowiedzi; gdy wersja jest tylko jedna, przełącznik się ukrywa. Działa na tej samej płaskiej liście co <0>MConversationTree</0>. To nie jest komponent M3.",
+ "sc22mb02": "Ponownie wygenerowane odpowiedzi",
+ "yrszoowo": "Kilka razy wygeneruj odpowiedź ponownie, a potem cofaj się przez wersje.",
+ "bf5djgkp": "Cała rozmowa (ta sama lista, którą przyjmuje MConversationTree)",
+ "3mk4j28h": "Wiadomość w aktywnym wątku, której wersje przełącza",
+ "bcakbaa4": "Identyfikator aktywnego liścia",
+ "r6l810tj": "Pokazuje go także przy jednej wersji",
+ "mm7xrduo": "Wyłącza strzałki (podczas strumieniowania odpowiedzi)",
+ "dbiltt64": "Wątek przeszedł do innej wersji (jej najnowszego liścia)",
+ "3ihg2vcn": "To samo, jako zwykłe zdarzenie"
+}

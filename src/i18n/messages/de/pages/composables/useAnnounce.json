@@ -1,0 +1,9 @@
+{
+ "jiqgj3kj": "Sag Screenreadern, was sich geändert hat, wenn nichts auf der Seite den Fokus bekommt: ein gespeicherter Entwurf, ein Filter mit noch 3 Ergebnissen, eine verlorene Verbindung. Ein gemeinsames Paar Live-Regionen für die ganze App statt eines pro Komponente, vorab erzeugt, damit schon die erste Nachricht vorgelesen wird, in einen offenen Dialog verschoben, damit VoiceOver sie dort hört, und ruhig bei schnellen Änderungen: Ziehst du einen Schieberegler, wird vorgelesen, wo er stehen bleibt, nicht jeder Schritt. Auch die Komponenten der Bibliothek machen ihre Ansagen darüber.",
+ "tg47qcv6": "Was ein Screenreader hört",
+ "q8ufx8cn": "Jedes Bedienelement sagt etwas an; das Protokoll rechts zeigt, was die gemeinsamen Regionen gesagt haben (schalte einen Screenreader ein, um es zu hören). Zieh den Schieberegler: Vorgelesen wird nur, wo er stehen bleibt. Kopiere zweimal: Es wird zweimal vorgelesen. Die Nachricht des Dialogs wird aus dem Dialog heraus vorgelesen.",
+ "s7z95ddn": "In deinem Code",
+ "73d0cqbx": "Lässt Screenreader message vorlesen, über zwei Live-Regionen, die sich die ganze App teilt (eine polite, eine assertive), beim ersten Aufruf erzeugt, damit sie schon auf der Seite sind, wenn der Text ankommt. Solange ein Dialog offen ist, wandern sie hinein: VoiceOver ignoriert alles außerhalb eines Dialogs mit aria-modal. Dieselbe Nachricht zweimal wird zweimal vorgelesen; folgen Nachrichten in weniger als 100 ms aufeinander, nur die letzte. useAnnounce() gibt { announce } zurück",
+ "p04d0oo8": "polite (Standard) wartet, bis der Screenreader fertig ist; assertive unterbricht ihn, für Fehler und verlorene Verbindungen",
+ "1by5wyb2": "Leert die Region nach so vielen ms, damit die Nachricht beim Lesen der Seite nicht noch einmal auftaucht"
+}

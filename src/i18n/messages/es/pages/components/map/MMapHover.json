@@ -1,0 +1,8 @@
+{
+ "2ff8hhif": "Encendido (v-model).",
+ "me82h4ae": "Un resumen de los elementos bajo el puntero (los campos que las convenciones del estilo marcan para mostrar al pasar por encima) en un popup pequeño que lo sigue, con un botón para activarlo y desactivarlo entre los controles del mapa. Es algo para el mouse: las pantallas táctiles no detectan el paso del puntero, así que combínalo con <0>MMapIdentify</0>.",
+ "jmncmgol": "Un resumen bajo el puntero",
+ "kqbtino6": "Pasa el puntero sobre un barrio, una ciclovía o un lugar del estilo de ejemplo; su botón (arriba a la derecha) lo desactiva.",
+ "qgm7ehd3": "Su botón para activarlo y desactivarlo entre los controles del mapa, o false.",
+ "sko01ii9": "Se activó o desactivó con su botón."
+}

@@ -1,0 +1,8 @@
+{
+ "95dindg8": "Des lecteurs vidéo et audio, portés depuis l’interface Material 3 de Media3 pour Compose, avec les commandes multimédias de l’écran verrouillé, et useMediaPlayer pour créer votre propre lecteur. Le tout depuis le point d’entrée /media, sans dépendances (hls.js seulement si vous diffusez du HLS là où le navigateur ne sait pas le lire).",
+ "2gb0zfd5": "Le lecteur vidéo Material 3 de Media3 : sous-titres, chapitres, gestes, touches, plein écran, image dans l’image et HLS.",
+ "b39kvjzn": "Un lecteur audio : le mini-contrôleur de Media3, ou une barre complète avec lecture aléatoire, répétition, vitesse et volume.",
+ "3je9ehxb": "Enregistre des messages vocaux avec une forme d’onde en direct ; le résultat est un Blob avec sa durée et ses pics.",
+ "f2a6ljxc": "Prend une photo avec la caméra de l’appareil : aperçu, déclencheur, avant / arrière, reprise ; le résultat est un Blob.",
+ "4wj3i3v0": "Lit les QR codes et les codes-barres avec la caméra à travers un viseur M3 (BarcodeDetector, ou votre propre lecteur)."
+}

@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "The preview's aspect ratio.",
+ "2nvvvi7k": "The camera failed; the component already says so.",
+ "ijmpp3fr": "Reads QR codes and barcodes with the camera, through an M3 viewfinder that flashes on each read. It uses the browser's BarcodeDetector (Chrome and Edge, on Android and desktop); in browsers without it (Firefox, desktop Safari), pass a detector of yours, such as jsQR, or it says the browser can't. Needs https (or localhost): try it on a phone with any QR code.",
+ "mn3hv31i": "Scan, and list what's read",
+ "ajkg8kok": "Turn the camera on and point it at a QR code: each read is listed (links open). The same code isn't repeated for two seconds.",
+ "lhmqg5pd": "The last code read (v-model).",
+ "fa916iak": "What BarcodeDetector looks for: 'qr_code', 'ean_13', 'code_128', 'data_matrix'…",
+ "4ztwr1nh": "Your reader for browsers without BarcodeDetector (Firefox, desktop Safari): (frame: ImageData) => { rawValue, format } | null, e.g. jsQR(frame.data, frame.width, frame.height).",
+ "wlg9ydle": "Stop the camera after the first code.",
+ "ceyu6l67": "How often to look, in ms.",
+ "txz3gwa0": "Which camera.",
+ "s86w3gzt": "Start on mount instead of on a button press.",
+ "8m55jw4w": "{ rawValue, format }: a code was read (the same one isn't repeated for 2 s).",
+ "8t3iwo15": "A code was read (its text)."
+}

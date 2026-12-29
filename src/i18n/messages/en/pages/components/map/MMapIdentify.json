@@ -1,0 +1,10 @@
+{
+ "c7h7j646": "Click a feature for its data: the properties the style's conventions mark to identify, with their names, prefixes, suffixes and number masks, from every identifiable layer under the click, in a popup with a marker. Or show them yourself from its identify event, with <0>MMapFeatureInfo</0>. It waits while another tool owns the map's clicks (<1>MMapMeasure</1> measuring).",
+ "25jc0q7j": "Click for the data",
+ "ay5vmsb2": "Click a district, a bike lane or a place of the sample style: its formatted properties open in a popup at the click.",
+ "vc90mzsr": "Listen to clicks (pause it while another tool uses them).",
+ "j75jja34": "Show the results in a popup at the click. false to show them yourself from the identify event (with MMapFeatureInfo).",
+ "vxfxw9l7": "Mark where the user clicked while there are results.",
+ "nbw7qnme": "Every click, with what was found there.",
+ "tqbod58b": "Replaces the popup's content. Scope: results, lngLat, close."
+}

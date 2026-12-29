@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "Controles seus no início",
+ "k6x7bjv9": "Controles seus no fim",
+ "8dla3d1q": "Uma barra de ferramentas para um MGantt ou um MResourceTimeline: exibir / ocultar a lista de tarefas (MGantt), o zoom em escalas com nome, aumentar e diminuir o zoom, ajustar tudo, hoje, recolher e expandir, desfazer e refazer. Coloque-a no slot padrão deles. Com o dedo, seus botões têm 48 px. De <0>/gantt</0>.",
+ "lztmulbg": "Com seus próprios controles",
+ "o5bnf9m2": "O slot end contém um botão Add que chama o addTasks() do gráfico.",
+ "upsim7ge": "As escalas oferecidas em um botão segmentado; [] o oculta",
+ "vde3qz2c": "Exibir / ocultar a lista de tarefas do MGantt (v-model:grid-collapsed)",
+ "2o98p89c": "Botões de diminuir e aumentar o zoom",
+ "604p7kho": "Ajustar tudo: dá zoom e rola para que todas as tarefas caibam na largura",
+ "yhgvsra0": "Rolar até hoje",
+ "ho0ymdgk": "Expandir tudo / recolher tudo, quando há algo que se recolhe",
+ "9ic914mv": "Desfazer e refazer (não em readonly)"
+}

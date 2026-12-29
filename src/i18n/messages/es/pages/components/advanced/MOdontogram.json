@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "Una ficha dental. Cada diente tiene sus cinco caras (la mesial hacia la línea media, la vestibular hacia los labios) y condiciones del diente entero: ausente, extracción indicada, corona, endodoncia, implante. Elige una condición y toca una cara o el número de un diente; si lo tocas otra vez, se quita. Con el teclado, cada diente es una sola parada: las flechas mueven, M / D / B / L / O marcan una cara, Enter una condición del diente y Delete borra.",
+ "1a7jigr4": "Ficha de adulto",
+ "3tpxxc2x": "Un paciente con su ficha completa. Cambia a la numeración Universal para ver la misma ficha con claves 1–32 (el valor usa como claves la numeración en uso).",
+ "nlmdc4db": "Dientes temporales",
+ "p3tbtodh": "dentition=\"primary\" muestra los 20 dientes de leche, aquí con las letras A–T del sistema Universal.",
+ "hmrytdja": "Número de diente → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "Condición elegida, o \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) o Universal (1–32, A–T)",
+ "5lwgz5bk": "32 dientes de adulto o 20 temporales",
+ "rvnw5osl": "Oculta el selector de condiciones",
+ "zkejsd82": "Muestra la ficha sin poder cambiarla",
+ "1kz92kbe": "Reemplaza el selector de condiciones",
+ "v8cxshlq": "La ficha cambió",
+ "5qv4sed9": "Se eligió una condición",
+ "3nn58380": "Cambió un diente (condition null = borrada)"
+}

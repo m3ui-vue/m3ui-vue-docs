@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "Mapa MapLibre i komponenty, które umieszcza się w środku: znaczniki, popupy, GeoJSON, kontrolki, listy warstw z konwencji stylu, identyfikacja, najechanie, pomiary, filtry i wyszukiwanie. Wszystko z punktu wejścia /map, z maplibre-gl jako opcjonalną zależnością peer.",
+ "ort5bt19": "Mapa MapLibre dla dowolnego stylu, z widokiem jako v-model i kontrolkami M3, które podążają za motywem.",
+ "3whvx19n": "Pinezka w kolorze motywu lub twoja własna treść w danym punkcie, z możliwością przeciągania i popupem.",
+ "v1xkdxh9": "Popup z twoją własną treścią w punkcie mapy.",
+ "3rrc28g5": "GeoJSON rysowany w kolorach motywu lub na twoich własnych warstwach, klikalny.",
+ "ketp00zs": "Wiele punktów zgrupowanych w bąble z licznikami, które dzielą się przy powiększaniu.",
+ "318vvg6s": "Trasa dostawy lub podróży: odcinek przebyty i pozostały, przystanki i pojazd, który jedzie wzdłuż drogi.",
+ "juk4vsby": "Twoja własna kontrolka w rogu: przyciski z ikonami, cokolwiek innego albo przycisk, który rozwija się w panel.",
+ "ru0m2iz2": "Lista warstw z konwencji stylu: grupy, widoczność, krycie i legendy.",
+ "hnilfweh": "Przełącznik warstw bazowych stylu z miniaturami.",
+ "qtumtykk": "Kliknij obiekt, aby zobaczyć jego sformatowane dane w popupie lub we własnym panelu.",
+ "1ohpu281": "Wyniki identyfikacji jako karty, w dowolnym miejscu.",
+ "vkzhv3qt": "Podsumowanie obiektów pod wskaźnikiem, z własnym przełącznikiem.",
+ "dbyh7tpf": "Mierzenie odległości i powierzchni, z możliwością edycji i etykietami M3.",
+ "fu38wa2v": "Rysowanie i edycja punktów, linii i wielokątów jako GeoJSON w v-model.",
+ "ztseod2b": "Filtruje warstwę według wartości jednej właściwości, w postaci chipów.",
+ "fzd6iu46": "Karta wyszukiwania miejsc, z Nominatim lub twoim własnym geokoderem.",
+ "6iywed4n": "Pole adresu z wyszukiwaniem miejsc do dowolnego formularza; v-model to wybrane miejsce ze współrzędnymi."
+}

@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "缩放、适配视图、锁定、可选的撤销和重做，以及有选中内容时出现的删除按钮，以 M3 悬浮工具栏的形式显示在 MFlow 之上。把它放在 MFlow 的默认 slot 中。可在它的 slot 中添加你自己的按钮；<0>useFlow()</0>（或 MFlow 的模板引用）提供同样的控制。来自 <1>/flow</1>。",
+ "8zrmjkhj": "横向，带历史记录和自定义按钮",
+ "sfodw7qo": "锁定后不能移动、连接和删除，但视图仍可平移和缩放。",
+ "2ddgciub": "在画布上的位置",
+ "dvk6n5r5": "按钮的排列方向",
+ "pn8jqnzw": "放大和缩小按钮",
+ "srqeu70j": "适配视图按钮",
+ "qb6jusq0": "锁定按钮（MFlow 的 v-model:locked）",
+ "m2vypo4c": "撤销和重做按钮",
+ "wph339z7": "选中可删除的内容时展开出现的删除按钮（触摸设备没有 Delete 键）；遵循 deletable 和 beforeDelete",
+ "ahihihik": "末尾的更多按钮"
+}

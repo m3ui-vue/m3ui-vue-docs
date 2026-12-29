@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0> ونصه معروض كـ markdown عبر <1>MMarkdown</1>: عناوين وقوائم وجداول واقتباسات وروابط وكتل شيفرة ملوّنة، لكل منها زر نسخ. يُعاد العرض مع وصول كل جزء من البث، ويتبع المؤشر آخر فقرة. يوجد في <2>@m3ui-vue/m3ui-vue/markdown</2> ليبقى markdown-it (اعتمادية نظيرة اختيارية) خارج نقطة الدخول الرئيسية. ولا يُعرض HTML الخام الموجود في النص أبدًا.",
+ "ra6xkjtq": "بث markdown",
+ "hy3lv078": "اضغط الزر لبث الرد من جديد: تتشكل الجداول وكتلة الشيفرة والاقتباس مع وصول النص.",
+ "ncldod4o": "كل الـ props في MAiMessage (role، content، streaming، smooth، name، avatar، avatarSrc، avatarIcon، actions، feedback، error) وأحداثه والـ slots فيه، ما عدا #content",
+ "2vrcg0gg": "تحويل الأسطر الجديدة المفردة إلى <br>",
+ "ru514pke": "تحويل عناوين URL المجرّدة إلى روابط"
+}

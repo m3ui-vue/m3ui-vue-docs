@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "Um controle de toque na tela para jogos web em celulares e tablets: um analógico com zona morta (ou um direcional), botões de ação ABXY (ou A / B), botões de ombro, select / start e um analógico direito opcional. Feito para vários dedos ao mesmo tempo: cada grupo acompanha o próprio ponteiro, um dedo pode deslizar pelos botões de ação ou pelo direcional (as diagonais pressionam duas direções), e o analógico volta com uma mola quando você o solta. Leia-o com eventos (<0>stick</0>, <1>press</1>, <2>release</2>) ou consulte <3>state()</3> no loop do seu jogo. Feedback tátil ao pressionar. Cada controle também é um botão de verdade para teclados e leitores de tela (Espaço / Enter o mantém pressionado, as setas empurram um analógico com foco). Continua da esquerda para a direita em páginas RTL. Não é um componente da especificação do M3. Funciona melhor em uma tela de toque.",
+ "6cclaziy": "Pilote a nave",
+ "gnq3zzt0": "A página consulta state() a cada quadro: o analógico dirige, manter B pressionado acelera, A dispara. O painel mostra os valores analógicos depois da zona morta.",
+ "l6zml2m6": "Direcional retrô",
+ "0jafvget": "left=\"dpad\" e right=\"ab\", lidos por eventos press: cada vez que você pressiona, o herói avança um bloco (deslize o polegar pelo direcional).",
+ "cacp35js": "Dois analógicos",
+ "o75f3c1j": "Os dois analógicos, os botões de ombro e os de menu, lidos por eventos (experimente com os dois polegares ao mesmo tempo).",
+ "dpnpe6wm": "Por uma ref de template: <0>state()</0> retorna <1>{ left, right, buttons }</1> (os analógicos e um Set dos botões pressionados) para o loop de um jogo, e <2>isPressed(button)</2>.",
+ "6mlrhic2": "O grupo da esquerda",
+ "kku5bihb": "Botões de ação",
+ "pc09zvpg": "Um segundo analógico ao lado dos botões de ação",
+ "1rh5ocib": "Botões de ombro L e R",
+ "ndc4ejq0": "Select e start no meio",
+ "xvyqcw9e": "Fração do raio do analógico que conta como 0 (os valores fora dela são reescalados para 0…1)",
+ "6lmf4e5e": "Tamanho dos controles",
+ "vfat955v": "Um leve feedback tátil cada vez que se pressiona (o haptic() da biblioteca, que um app nativo pode substituir)",
+ "xkremrbb": "Nome acessível (padrão: “Controle”, do locale)",
+ "iya5nmao": "Um analógico se moveu: x para a direita / y para baixo em -1…1 (como na Gamepad API), angle em graus",
+ "34e26n2x": "Um botão foi pressionado: 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "Um botão foi solto",
+ "b7yp75sj": "O conteúdo de um botão de ação em vez da letra"
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { computed, ref, onMounted } from 'vue'
 import { MButton, MChip, MIcon, MTextField, MSegmentedButton } from '@m3ui-vue/m3ui-vue'
 import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'

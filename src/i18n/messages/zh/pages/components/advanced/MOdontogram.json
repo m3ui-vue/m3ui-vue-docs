@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "牙位图。每颗牙有五个牙面（近中面朝向中线，颊面朝向嘴唇），以及针对整颗牙的状况：缺失、待拔除、牙冠、根管治疗、种植体。先选择一种状况，再轻触某个牙面或牙位编号；再次轻触即可移除。使用键盘时，每颗牙是一个停靠点：方向键移动，M / D / B / L / O 标记牙面，Enter 标记整颗牙的状况，Delete 清除。",
+ "1a7jigr4": "成人牙位图",
+ "3tpxxc2x": "一位已有记录的患者。切换到通用编号，可以看到同一张图以 1–32 为键（值以当前使用的编号为键）。",
+ "nlmdc4db": "乳牙",
+ "p3tbtodh": "dentition=\"primary\" 显示 20 颗乳牙，这里使用通用编号的字母 A–T。",
+ "hmrytdja": "牙位编号 → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] }（v-model）",
+ "rc5h8tti": "选中的状况，或 \"eraser\"（v-model:tool）",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI（11–48）或通用编号（1–32、A–T）",
+ "5lwgz5bk": "32 颗恒牙或 20 颗乳牙",
+ "rvnw5osl": "隐藏状况选择器",
+ "zkejsd82": "只显示牙位图，不可更改",
+ "1kz92kbe": "替换状况选择器",
+ "v8cxshlq": "牙位图发生变化",
+ "5qv4sed9": "选择了某种状况",
+ "3nn58380": "某颗牙发生变化（condition 为 null = 已清除）"
+}

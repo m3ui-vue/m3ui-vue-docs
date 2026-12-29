@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Opakowuje przewijaną listę i emituje load, gdy widoczny staje się znacznik na jej końcu, obserwowany przez IntersectionObserver – logikę pobierania kolejnych elementów podajesz ty.",
+ "ghykmk2j": "Nieskończone przewijanie",
+ "mdjidluu": "Automatycznie wczytuje kolejne treści, gdy przewijanie zbliża się do końca (przewiń ramkę poniżej).",
+ "qr63wvom": "Z disabled nie jest podłączany żaden obserwator i load nigdy nie jest emitowane – przydatne dla listy, która jest już kompletna, a nie ma pokazywać komunikatu ended.",
+ "9ppwpjll": "Trwa wczytywanie kolejnych elementów – pokazuje slot loading",
+ "1i5aye72": "Całkowicie wyłącza wczytywanie (bez podłączonego obserwatora)",
+ "84o9wf7x": "Odległość od znacznika w px, przy której zaczyna się wczytywanie",
+ "rvuiu07r": "Tekst podczas wczytywania (domyślnie z bieżącego locale, „Ładowanie...”)",
+ "0pw1u9m9": "Tekst na końcu listy (domyślnie z bieżącego locale, „Nie ma więcej elementów”)",
+ "bv8lorbd": "Nie ma więcej elementów do wczytania – pokazuje slot end i przestaje obserwować",
+ "3pesndmi": "Emitowane, gdy znacznik pojawia się w widoku i trzeba pobrać kolejne elementy",
+ "jaiz97in": "Sama lista treści",
+ "wjctwyvk": "Własny wskaźnik ładowania, wyświetlany, gdy loading ma wartość true",
+ "0hgiedd9": "Własna treść na końcu listy, wyświetlana, gdy ended ma wartość true",
+ "5f5v67i9": "Treść wyświetlana, gdy nie trwa wczytywanie ani nie osiągnięto końca (domyślnie pusta)"
+}

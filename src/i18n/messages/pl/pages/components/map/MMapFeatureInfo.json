@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Wyniki identyfikacji jako karty (nagłówek z nazwą warstwy, a pod nim sformatowane pola), w dowolnym miejscu: domyślnie w popupie <0>MMapIdentify</0> albo w twoim własnym panelu, zasilanym jego zdarzeniem identify (lub przez useMapLayers().identifyFeatures()).",
+ "vbhqmly4": "Wyniki we własnym panelu",
+ "r852m03p": "MMapIdentify bez popupu: jego zdarzenie identify wypełnia kartę w prawym górnym rogu. Kliknij dzielnicę, ścieżkę rowerową lub miejsce.",
+ "xypxxp9b": "To, co znalazło zdarzenie identify komponentu MMapIdentify (lub identifyFeatures()). Wymagane.",
+ "b7o6ek9l": "Wyświetla wartość właściwości po swojemu, np. adres URL jako link. Zakres: field, result."
+}

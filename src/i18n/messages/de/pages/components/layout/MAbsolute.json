@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Deklarative absolute Positionierung ohne Tailwind-Klassen. Unterstützt manuelle Abstände, Kürzel für die Platzierung und Kontrolle pro Achse. Kombiniere es mit <0>MRelative</0> als positionierendem Elternelement.",
+ "57cp7sf0": "Manuelle Abstände",
+ "bcjg9j4p": "Verwende die Props top, right, bottom und left für eine genaue Positionierung.",
+ "3hy17z7w": "Overlay mit inset",
+ "5zodrsar": "Verwende inset, um das gesamte Elternelement zu füllen.",
+ "xpmxeqql": "Kürzel für die Platzierung",
+ "asyrfqfg": "Verwende placement, um ohne manuelle Abstände in Ecken, an Rändern oder in der Mitte zu positionieren.",
+ "ryb9xxcq": "Getrennte Abstände für X und Y",
+ "uzgbo4tm": "Verwende offsetX und offsetY für unterschiedliche Abstände pro Achse. Sie überschreiben die allgemeine offset-Prop.",
+ "bt2xnmw2": "Vordefinierte Platzierung in einer Ecke oder an einem Rand",
+ "8mtcymgj": "Abstand zu den Rändern bei Verwendung von placement (gilt für beide Achsen)",
+ "0jwi15vk": "Horizontaler Abstand – überschreibt offset für die X-Achse",
+ "v8f3u6r4": "Vertikaler Abstand – überschreibt offset für die Y-Achse",
+ "drr2pv8l": "Abstand von oben (Zahl = px). Standardmäßig 8px, wenn weder placement noch top/right/bottom/left gesetzt ist",
+ "mctq5pqu": "Abstand von rechts",
+ "xru168f6": "Abstand von unten",
+ "nensv0s6": "Abstand von links. Standardmäßig 8px, wenn weder placement noch top/right/bottom/left gesetzt ist",
+ "ydcyhucv": "Setzt alle Seiten auf 0"
+}

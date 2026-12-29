@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "Uma caixa de entrada: notificações agrupadas por dia com horários relativos, as não lidas marcadas, um filtro Todas / Não lidas, marcar todas como lidas e deslizar (ou um botão, ou Delete) para dispensar. A lista é o v-model. Ela fica onde você a colocar: um menu sob um sino, uma página lateral, uma página inteira. Para toasts passageiros existe <0>useNotification()</0>.",
+ "hf43281k": "Sob um sino",
+ "b30w9ngk": "O sino mostra quantas não foram lidas. Abra uma, deslize outra para o lado (ou passe o cursor para ver os botões), filtre as não lidas ou simule a chegada de uma nova.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model): ler e dispensar a alteram.",
+ "yal6zf75": "O título do cabeçalho; por padrão, o “Notificações” do locale; vazio oculta o cabeçalho.",
+ "6voo1uxl": "O filtro Todas / Não lidas.",
+ "2wxy99nn": "Deslizar para o lado, o botão de dispensar ou Delete removem uma.",
+ "twdn156v": "Limita a altura da lista, com rolagem interna (os cabeçalhos dos dias ficam fixos).",
+ "diwzdpge": "Clicada (ou Enter): também é marcada como lida.",
+ "25v4trrv": "Dispensada.",
+ "fhyo93c5": "A lista mudou.",
+ "goj6wztj": "O conteúdo de uma notificação.",
+ "maf2npgg": "O que aparece quando não há nada para listar."
+}

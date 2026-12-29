@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Funciones auxiliares",
+ "wap8eqte": "Un editor de expresiones cron que no obliga a nadie a recordar cron: controles para las programaciones habituales, la propia expresión para todo lo demás, una frase que dice qué significa en el idioma de la app y las próximas ejecuciones. Los nombres de días y meses vienen del navegador, en el idioma del locale. Cuando los dos campos de día están definidos, se ejecuta en los días que cumplan cualquiera de los dos, como hace crontab.",
+ "5pgobzn1": "Una tarea programada",
+ "vtsn2r0g": "Una copia de seguridad nocturna, todos los días a las 2:00. Cambia a Semanal y elige días, o a Personalizado y escribe cualquier expresión; la frase y las próximas ejecuciones la siguen.",
+ "cf41clzu": "Sin los controles, y las funciones auxiliares",
+ "e9fr8qdq": "Con builder desactivado quedan la expresión y su frase. Abajo, describeCron() con algunas expresiones, en el idioma de este sitio: cámbialo en la barra superior.",
+ "ydyp2sa7": "La expresión (v-model): minuto hora día-del-mes mes día-de-la-semana, con *, rangos a-b, pasos */n, listas, nombres (JAN, MON) y macros (@daily, @weekly, @monthly, @yearly, @hourly). Solo se emiten expresiones válidas.",
+ "8vrbv8ib": "Controles para las programaciones habituales encima de la expresión: cada pocos minutos, cada hora, a diario, algunos días de la semana, un día del mes; todo lo demás es Personalizado.",
+ "uo2ttagx": "Cuántas próximas ejecuciones se listan debajo (0: ninguna).",
+ "jdkb8my5": "La etiqueta del campo; por defecto, la del locale, \"Expresión cron\".",
+ "fav0l1hl": "Estilo de todos sus campos (también el selector de hora).",
+ "kvn7py8o": "Lo deshabilita.",
+ "t26998f6": "Dentro de un MForm o con rules, debe haber una expresión",
+ "r2aa2t3x": "La expresión cambió (solo las válidas; mientras el texto no es válido, el campo muestra un error).",
+ "z8z9f6gj": "Una frase en el idioma del locale: describeCron('0 9 * * 1-5', useLocale()) → \"A las 9:00, lunes a viernes\". null si no es válida.",
+ "nhk45556": "Las próximas veces que se ejecuta, como Dates en hora local (dentro de los próximos cuatro años).",
+ "s3q3v8bb": "Los valores que permite cada campo, o null; si es válida."
+}

@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "Convertit les retours à la ligne simples en <br>",
+ "e4a5db6c": "Affiche une source markdown en HTML mis en forme : titres, listes, tableaux, citations, liens et blocs de code délimités, avec coloration syntaxique et mise en évidence de lignes facultatives et un bouton de copie.",
+ "mv4zkp83": "Rendu Markdown",
+ "e8s6wij9": "Affichez du contenu markdown avec coloration syntaxique, listes, liens et plus encore. Installez highlight.js pour colorer le code.",
+ "7skjo8or": "Retours à la ligne et linkify",
+ "ie5ioqp2": "Avec linkify désactivé, les URL brutes s’affichent comme du texte simple et non comme des liens ; breaks détermine si un retour à la ligne simple devient un <br>.",
+ "kc91wko2": "Avec math, KaTeX compose $…$ dans la ligne et $$…$$ en bloc centré. KaTeX reste facultatif : /markdown ne l’importe jamais, vous lui passez une fonction de chargement (ou simplement math dès que quelque chose de /math-tex est importé). Un $ suivi d’une espace, ou un $ fermant suivi d’un chiffre, reste un signe dollar. Importez vous-même katex/dist/katex.min.css.",
+ "kgpsbm4p": "variant=\"expressive\" change le style des blocs : blocs de code tonals avec un bouton de copie en pilule, citations en SecondaryContainer, tableaux segmentés, séparateur en pilule. variant=\"expressive-contained\" place en plus le document dans une carte tonale. Cette apparence ne vient pas de la spécification M3 (M3 n’a pas de composant éditeur) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut.",
+ "o0jbqkxt": "Texte source markdown",
+ "njiuycb5": "Détecte automatiquement les URL brutes et les transforme en liens",
+ "n7k1p7nr": "Donne à chaque bloc de code délimité un bouton de copie toujours visible (sans cette prop, seuls les blocs dont la ligne d’information contient copy en ont un, affiché au survol)",
+ "bqzxmjqj": "Compose $…$ dans la ligne et $$…$$ en bloc avec KaTeX : une fonction de chargement (() => import('katex')), ou true pour utiliser le KaTeX de /math-tex une fois que l’application l’importe. Sans KaTeX, le TeX s’affiche comme du code, avec un seul avertissement dans la console",
+ "28xjkvnk": "L’apparence de ses blocs : 'standard' ; 'expressive' dessine les blocs de code, les citations, les tableaux et le bouton de copie sur des surfaces tonales avec l’échelle de formes augmentée (sans contours) ; 'expressive-contained' place en plus tout le document dans une carte tonale. Elle ne vient pas de la spécification M3 (M3 n’a pas de composant éditeur) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut."
+}

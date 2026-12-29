@@ -1,0 +1,16 @@
+{
+ "odfrhd9i": "L’état derrière <0>MPageProgress</0>, la fine barre de chargement en haut de la page. MPageProgress suit de lui-même les navigations de vue-router ; appelez ce composable pour l’afficher dans tout autre cas : une requête, un enregistrement, un envoi de fichier.",
+ "dsexcwse": "Autour d’un travail asynchrone",
+ "tuw7kwtn": "start() quand le travail commence et done() quand il se termine. Observez le haut de cette page.",
+ "xkwizv4n": "Progression réelle",
+ "5953inhp": "Lorsque le travail indique où il en est, définissez le pourcentage avec set() au lieu de laisser la barre avancer toute seule. progress et isActive sont des refs : vous pouvez donc afficher la même valeur ailleurs.",
+ "p9cns1h5": "Il n’y a qu’une barre pour toute l’application : des appels à <0>start()</0> qui se chevauchent la font repartir, et le premier <1>done()</1> la termine",
+ "p214hfcj": "Il fonctionne sans aucun composant monté, mais rien ne s’affiche sans un <0>MPageProgress</0> (ou votre propre barre qui lit <1>progress</1>) dans la page",
+ "080r1snk": "Pour piloter MPageProgress uniquement à la main, désactivez son branchement au routeur avec <0>:auto=\"false\"</0>",
+ "i1g6pnjx": "Objet renvoyé : un état au niveau du module, si bien que MPageProgress et tous les endroits qui l’appellent restent synchronisés",
+ "cqwmm71m": "Pourcentage actuel, 0–100",
+ "jqo0zxum": "Indique si la barre est affichée",
+ "5hpbbu9v": "Affiche la barre à 5% et la fait avancer peu à peu vers 90% pendant le travail",
+ "sekhcolq": "Définit un pourcentage réel (borné à 0–100), pour un travail qui indique sa progression",
+ "3cowlt9p": "Remplit la barre et la masque 200ms plus tard"
+}

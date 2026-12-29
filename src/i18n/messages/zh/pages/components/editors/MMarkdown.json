@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "把单个换行转换为 <br>",
+ "e4a5db6c": "把 markdown 源码渲染为带样式的 HTML：标题、列表、表格、块引用、链接，以及围栏代码块，可选语法高亮、行高亮和复制按钮。",
+ "mv4zkp83": "Markdown 渲染器",
+ "e8s6wij9": "渲染 markdown 内容，支持语法高亮、列表、链接等。安装 highlight.js 可为代码着色。",
+ "7skjo8or": "换行与自动链接",
+ "ie5ioqp2": "关闭 linkify 后，纯文本 URL 按普通文字渲染，不会变成链接；breaks 控制单个换行是否变成 <br>。",
+ "kc91wko2": "启用 math 后，KaTeX 会把 $…$ 排版为行内公式，把 $$…$$ 排版为居中的块级公式。KaTeX 仍是可选的：/markdown 从不导入它，由你传入加载函数（如果已经导入了 /math-tex 中的任何内容，只写 math 即可）。后面跟空格的 $，或后面跟数字的结束 $，仍按美元符号处理。请自行导入 katex/dist/katex.min.css。",
+ "kgpsbm4p": "variant=\"expressive\" 会改变各个块的样式：色调代码块配胶囊形复制按钮，引用使用 SecondaryContainer，分段式表格，胶囊形分隔线。variant=\"expressive-contained\" 还会把文档放进色调卡片。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。",
+ "o0jbqkxt": "Markdown 源文本",
+ "njiuycb5": "自动识别纯文本 URL 并变成链接",
+ "n7k1p7nr": "为每个围栏代码块添加始终可见的复制按钮（不启用时，只有信息字符串中带 copy 的代码块才有，且仅在悬停时显示）",
+ "bqzxmjqj": "用 KaTeX 把 $…$ 排版为行内公式，把 $$…$$ 排版为块级公式：传入加载函数（() => import('katex')），或传入 true，在应用导入 /math-tex 后使用其中的 KaTeX。没有 KaTeX 时，TeX 会显示为代码，并在控制台警告一次",
+ "28xjkvnk": "各个块的外观：'standard'；'expressive' 在色调表面上绘制代码块、引用、表格和复制按钮，使用增大的圆角阶梯（没有轮廓）；'expressive-contained' 还会把整个文档放进色调卡片。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。"
+}

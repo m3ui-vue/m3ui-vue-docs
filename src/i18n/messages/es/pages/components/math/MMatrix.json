@@ -1,0 +1,21 @@
+{
+ "a0v6j156": "Una matriz entre corchetes que se puede editar, con su álgebra debajo. Las celdas aceptan números, fracciones y expresiones (<0>1/3</0>, <1>-2.5</1>, <2>√2</2>, <3>pi/4</3>); una celda que todavía no se puede evaluar conserva su texto y un subrayado de error. Las flechas del teclado se mueven entre las celdas, Enter baja, y un bloque pegado desde una hoja de cálculo se completa a partir de la celda donde cae. Se importa de <4>/math</4>; la aritmética también se exporta (<5>matrixDeterminant</5>, <6>matrixInverse</6>, <7>matrixRref</7>…).",
+ "xpj4tc6s": "Editor con herramientas",
+ "fldvgbfq": "Elige una operación: la inversa y la forma escalonada listan cada operación de fila, resuelta en fracciones exactas.",
+ "zbl395re": "Algunas herramientas, con paréntesis",
+ "9belbgk1": "tools acepta una lista; brackets, round, bar o none.",
+ "ax6nv53p": "Solo lectura",
+ "f3qb7f16": "Para mostrar un resultado. augmented dibuja la barra de la matriz ampliada de un sistema; con fractions desactivado se ven decimales.",
+ "n333udpu": "La matriz, filas de números (v-model)",
+ "ymj5tsqz": "La muestra sin poder editarla",
+ "zumcqvc1": "Botones para agregar y quitar filas y columnas",
+ "gqsbbkv7": "Límites al cambiar el tamaño (y al pegar)",
+ "6wbya3ln": "Los corchetes que la rodean (bar para un determinante)",
+ "wiw1x744": "Muestra los valores como fracciones cuando lo son (1/3); si no, como decimales",
+ "6y40h67i": "Nombre que se muestra antes (A =), también su nombre accesible",
+ "1smjj94w": "Una línea vertical antes de esta columna, para [A | b]",
+ "2clotzp2": "Las operaciones que se ofrecen debajo, como chips de filtro",
+ "8oom7sw3": "Lista las operaciones de fila de la inversa, el rango y la forma escalonada",
+ "uwaev9xm": "Ancho de una celda, en caracteres (las celdas crecen con lo que se escribe)",
+ "x0didafl": "Después de cada edición, pegado o cambio de tamaño válido"
+}

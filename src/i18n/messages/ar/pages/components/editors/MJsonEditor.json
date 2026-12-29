@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "تسميات مخصّصة",
+ "q24ymaxf": "محرر يفهم JSON مبني على MCodeEditor — يتحقق أثناء الكتابة ويضيف اختصارين للتنسيق والتصغير.",
+ "cprci2l0": "MJsonEditor مبني على MCodeEditor، لذا يتطلب اعتماديات CodeMirror النظيرة نفسها. ثبّتها بـ <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "محرر JSON",
+ "cpnz3yun": "حرّر بيانات JSON مع تلوين الصياغة والتحقق.",
+ "bvdblcwu": "تجاوز نص شارة التحقق ونصوص الأزرار عبر الـ prop المسماة labels، بمعزل عن الـ locale العام للتطبيق.",
+ "ix0s735s": "variant=\"expressive\": كبسولة لحالة الصلاحية، وFormat / Minify كمجموعة أزرار متصلة، وأخطاء التحليل في بطاقة error-container. أفسِد الـ JSON لترى حالة الخطأ. ليس هذا مظهرًا من مواصفة M3 (لا يوجد في M3 مكوّن محرر): فهو مبني من مفردات M3 Expressive التي تستخدمها الجداول والتقويم. ويجعله createM3UI({ expressive: true }) المظهر الافتراضي.",
+ "0dapwnh0": "بيانات JSON (v-model، أي JSON صالح)",
+ "4etze3gf": "وضع القراءة فقط",
+ "r8l3h8gm": "الحد الأدنى للارتفاع",
+ "m8coxq4z": "الحد الأقصى للارتفاع",
+ "t8zvgkk8": "تجاوزات لنص شارة الصلاحية ونصّي زرّي التنسيق والتصغير (انظر النوع أدناه) — تأتي القيم الافتراضية من useLocale()",
+ "thzaev4y": "داخل MForm أو مع rules، لا يمكن أن تكون القيمة null؛ والنص الذي يتعذّر تحليله يفشل دائمًا",
+ "5kmlov21": "المظهر، كما في MCodeEditor: 'standard'؛ و'expressive' (مربع نغمي، وكبسولة لحالة الصلاحية، وFormat وMinify كمجموعة أزرار متصلة، وخطأ التحليل في بطاقة error-container)؛ و'expressive-contained' (المظهر نفسه داخل إطار نغمي). ليس هذا مظهرًا من مواصفة M3 (لا يوجد في M3 مكوّن محرر): فهو مبني من مفردات M3 Expressive التي تستخدمها الجداول والتقويم. ويجعله createM3UI({ expressive: true }) المظهر الافتراضي.",
+ "ini61meg": "يُطلَق مع القيمة المحلّلة كلما كان النص JSON صالحًا — وعليه يعتمد v-model",
+ "0h6um51t": "كل الحقول اختيارية — وما لم يُضبط منها يأتي من الـ locale النشط",
+ "sl4i0q43": "نص شارة التحقق عندما يُحلَّل الـ JSON بنجاح ('Valid')",
+ "log1xfc8": "نص شارة التحقق عندما يتعذّر تحليله ('Invalid')",
+ "d1oan1tm": "تسمية زر التنسيق ('Format')",
+ "nggjvfh4": "تسمية زر التصغير ('Minify')"
+}

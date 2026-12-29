@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Renders a Material Symbols Outlined glyph by name. Color follows the surrounding text color (set it with a Tailwind text-* class).",
+ "c66l5q7j": "Icons",
+ "fgu0077d": "Renders Material Symbols Outlined. Browse all icons at fonts.google.com/icons.",
+ "afj9q770": "Scale icons to any pixel size.",
+ "tgz6fl3a": "filled switches the glyph to its filled version. Material 3 uses it for selected icons, e.g. the active tab of a navigation bar.",
+ "07qi4zv5": "Weight and grade",
+ "c9hrg6q7": "The Material Symbols font is variable: weight sets the stroke (100–700), grade fine-tunes its thickness without changing the size (-50 for light icons on a dark background, up to 200 for emphasis), opticalSize the stroke tuned for a size (20–48). The axes need the font loaded with them, as the link in Setup does.",
+ "z2n8oyeb": "Material Symbol name (e.g. \"settings\", \"favorite\") — required",
+ "hy1zd7s0": "Icon size in px",
+ "3j36j7hd": "Filled glyph (the font's FILL axis), as M3 draws a selected icon. Needs the font loaded with FILL, as in Setup",
+ "bg4nlc4g": "Stroke weight, the font's wght axis: 100 (thin) to 700 (bold); 400 is the default",
+ "6z1hhp4u": "Grade, the GRAD axis: -50 (lighter, for light icons on dark) to 200 (heavier, for emphasis); 0 is the default",
+ "e6o3lar5": "Optical size, the opsz axis (20–48): the stroke tuned for that size. Defaults to follow size",
+ "dofp2zw1": "Mirror the glyph in a right-to-left layout. By default only the icons that point along the text are (arrows, chevrons, send, undo, redo, lists…); true or false forces it for this one",
+ "hr0weaas": "What the icon means, when nothing next to it says so: it becomes an image with this name. Without it the icon is decorative and hidden from screen readers, which would otherwise read its name (e.g. \"arrow_drop_down\")"
+}

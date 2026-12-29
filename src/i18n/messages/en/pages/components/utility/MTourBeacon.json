@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "A quiet way to announce something new: a pulsing dot on it. Nothing opens until it's clicked, and once read it's gone for good.",
+ "apay524d": "What's New",
+ "26zsh8mr": "Click a dot. It's remembered by its id, with the tours of useTour().",
+ "botz7oz1": "What it's remembered by once read",
+ "68bcbsq4": "The card's title, and the dot's accessible name",
+ "qnb11xvx": "The card's text",
+ "pu8atcdw": "An image over the text",
+ "5jjx2qan": "Starts this tour (a defineTour() id) instead of opening the card",
+ "vr7lg043": "Change it to show the dot again to who has already read it",
+ "vwg8vfbl": "The card's side of the element",
+ "ee7zswav": "The corner the dot sits on",
+ "8srqj6hy": "The dot's color role",
+ "jcs2v47u": "The dot was clicked",
+ "ydhk8m5j": "The card was closed, or the tour started: the dot goes away",
+ "dbaq6opc": "What it's about; the dot sits on its corner",
+ "k5s2p7me": "Replaces the card's title and text"
+}

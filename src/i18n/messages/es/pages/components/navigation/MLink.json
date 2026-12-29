@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "Un enlace de texto que sabe a dónde va. Con <0>to</0> es un RouterLink de vue-router (un <1><a href></1> común en una app sin vue-router); con <2>href</2>, siempre un <3><a></3>. Los enlaces a otro sitio se detectan por la URL y se resuelven por ti: <4>rel=\"noopener noreferrer\"</4>, una pestaña nueva, el icono <5>open_in_new</5> y un aviso para los lectores de pantalla de que abre otra pestaña. Es inline, así que un enlace largo pasa de línea con el texto que lo rodea.",
+ "z2gjokrm": "Dentro de un texto",
+ "bm0ns37w": "Los enlaces internos se quedan en la pestaña; el externo se detecta por su URL. Subrayados por defecto, para que un enlace en un párrafo no se distinga solo por el color.",
+ "gkt7v0jh": "Descargas, iconos y colores",
+ "blk3icel": "download agrega el atributo y su icono (un string da nombre al archivo guardado); newTab abre una página del mismo sitio en otra pestaña; color acepta un rol o inherit.",
+ "kgf9ni8d": "Sin subrayado",
+ "2a4gt1cs": "underline=\"none\" para enlaces que ya se reconocen como tales, como los de un pie de página o una lista de navegación; \"hover\" muestra la línea solo al pasar el puntero. Dentro de un texto, conserva el valor por defecto.",
+ "2usoavos": "El texto sigue siendo legible, pero el enlace está desactivado: sin href, con aria-disabled y fuera del orden de tabulación.",
+ "3wweuycx": "Una ubicación de vue-router: un RouterLink con vue-router, un <a href> (solo string) sin él",
+ "mfp3utry": "Una URL común, siempre renderizada como <a href>",
+ "r0t4dlhi": "Si lleva a otro sitio. Se detecta por la URL (una URL http(s) absoluta en otro host); defínela para reemplazar la detección",
+ "6d813ui0": "Abre en otra pestaña (target=\"_blank\" con noopener). Por defecto, true en los enlaces externos",
+ "j89ilt8b": "Un archivo para descargar: true, o el nombre con el que se guarda. Muestra el icono de descarga",
+ "epm07vgy": "Material Symbol inicial",
+ "24zl6bvf": "Material Symbol final; false oculta el automático de open_in_new / download",
+ "5410re61": "Color del texto: un rol de color, o inherit para tomar el color del texto que lo rodea",
+ "jls5jr0f": "Los enlaces dentro de un texto deben distinguirse por algo más que el color; hover o none son para enlaces que ya se reconocen como tales (una lista de navegación, un pie de página)",
+ "wtjeo0j3": "Muestra el texto atenuado y desactiva el enlace: sin navegación, fuera del orden de tabulación",
+ "wvpz8l5q": "Con to y vue-router: reemplaza la entrada actual del historial",
+ "uc5kdvif": "El clic nativo (no se emite si está deshabilitado)",
+ "8mbw5fgb": "El texto del enlace"
+}

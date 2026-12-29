@@ -1,0 +1,21 @@
+{
+ "a0v6j156": "Macierz w nawiasach, którą można edytować, z działaniami pod spodem. Komórki przyjmują liczby, ułamki i wyrażenia (<0>1/3</0>, <1>-2.5</1>, <2>√2</2>, <3>pi/4</3>); komórka, której jeszcze nie da się obliczyć, zachowuje swój tekst i ma podkreślenie w kolorze błędu. Strzałki przechodzą między komórkami, Enter schodzi w dół, a blok wklejony z arkusza kalkulacyjnego wypełnia tabelę od komórki, w którą trafił. Z <4>/math</4>; eksportowana jest też arytmetyka (<5>matrixDeterminant</5>, <6>matrixInverse</6>, <7>matrixRref</7>…).",
+ "xpj4tc6s": "Edytor z narzędziami",
+ "fldvgbfq": "Wybierz działanie: macierz odwrotna i postać schodkowa wypisują każdą operację na wierszach, na dokładnych ułamkach.",
+ "zbl395re": "Wybrane narzędzia, nawiasy okrągłe",
+ "9belbgk1": "tools przyjmuje listę; brackets to round, bar lub none.",
+ "ax6nv53p": "Tylko do odczytu",
+ "f3qb7f16": "Do pokazania wyniku. augmented rysuje kreskę macierzy rozszerzonej układu równań; wyłączone fractions pokazuje liczby dziesiętne.",
+ "n333udpu": "Macierz, wiersze liczb (v-model)",
+ "ymj5tsqz": "Pokazuje ją bez możliwości edycji",
+ "zumcqvc1": "Przyciski dodawania i usuwania wierszy oraz kolumn",
+ "gqsbbkv7": "Granice zmiany rozmiaru (i wklejania)",
+ "6wbya3ln": "Nawiasy wokół macierzy (bar dla wyznacznika)",
+ "wiw1x744": "Pokazuje wartości jako ułamki tam, gdzie nimi są (1/3), a w pozostałych przypadkach jako liczby dziesiętne",
+ "6y40h67i": "Nazwa pokazywana przed macierzą (A =), a zarazem jej nazwa dostępnościowa",
+ "1smjj94w": "Pionowa linia przed tą kolumną, dla [A | b]",
+ "2clotzp2": "Działania dostępne pod macierzą, jako chipy filtrów",
+ "8oom7sw3": "Wypisuje operacje na wierszach dla macierzy odwrotnej, rzędu i postaci schodkowej",
+ "uwaev9xm": "Szerokość komórki w znakach (komórki rosną wraz z wpisywanym tekstem)",
+ "x0didafl": "Po każdej poprawnej edycji, wklejeniu lub zmianie rozmiaru"
+}

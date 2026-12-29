@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "Pytanie",
+ "nwz7rpx2": "Wyjaśnia, dlaczego aplikacja potrzebuje uprawnienia, zanim zapyta o nie system, jak zaleca Android: okno dialogowe M3 z ikoną uprawnienia, jego celem, przyciskiem <0>Dalej</0> (potem pojawia się pytanie systemu) i <1>Nie teraz</1>. Gdy użytkownik odmówi na stałe, system przestaje pytać, więc <2>denied</2> zmienia okno w drogę wyjścia: co zmienić i <3>Otwórz ustawienia</3>. Zbudowany na MDialog; to nie jest komponent ze specyfikacji M3. W aplikacji Capacitor <4>usePermission()</4> steruje nim przez wywołania uprawnień samej wtyczki.",
+ "6g6d94px": "Zanim zapytasz",
+ "4hfju8ew": "Pytaj, gdy funkcja tego potrzebuje, a nie przy starcie. Przełącz denied, aby zobaczyć stan trwałej odmowy.",
+ "jc21bs7w": "Material Symbol uprawnienia (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "Do czego aplikacja go używa, w jednym lub dwóch zdaniach",
+ "lvu0gs0z": "Trwała odmowa: system nie zapyta ponownie, więc zamiast „Dalej” pojawiają się ustawienia",
+ "fneacwar": "Tekst po odmowie (domyślnie: text)",
+ "uzpkri3w": "Ukrywa „Otwórz ustawienia”, gdy aplikacja nie może ich otworzyć (wtedy jedynym przyciskiem jest zamknięcie)",
+ "v92ljj2a": "Zastępuje tekst (lista tego, co umożliwia uprawnienie, ilustracja)",
+ "35mf1322": "Każdy przycisk najpierw je zamyka, więc pytanie systemu nigdy nie otwiera się nad nim",
+ "6i7jq4gv": "„Dalej”: moment, w którym należy zapytać system",
+ "ifb61ep3": "„Nie teraz”, Escape, wstecz lub scrim",
+ "7jrtumwi": "„Otwórz ustawienia” (tylko z denied)"
+}

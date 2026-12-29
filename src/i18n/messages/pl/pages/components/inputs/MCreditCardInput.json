@@ -1,0 +1,23 @@
+{
+ "7z8mzflr": "Pola płatności kartą: numer, data ważności, kod bezpieczeństwa i opcjonalnie imię i nazwisko posiadacza, z podglądem karty na żywo, która odwraca się podczas wpisywania kodu. Numer jest grupowany tak, jak drukuje go dana organizacja płatnicza (4-6-5 dla American Express), organizacja jest rozpoznawana po pierwszych cyfrach, a każde pole jest sprawdzane: długość, suma kontrolna Luhna, data ważności w przyszłości i długość kodu dla danej organizacji.",
+ "5bpzfxxg": "Komponent tylko zbiera i sprawdza to, co wpisano: niczego nie tokenizuje ani nie wysyła. Przekaż wartość do SDK swojego dostawcy płatności. Funkcje sprawdzające są też eksportowane osobno: <0>detectCardBrand</0>, <1>luhnCheck</1>, <2>formatCardNumber</2>, <3>isValidCardNumber</3>, <4>isValidExpiry</4>.",
+ "mevfm4fy": "Karta z podglądem",
+ "zoyge7du": "Wypróbuj 4242 4242 4242 4242 (Visa), 3782 822463 10005 (American Express, kod 4-cyfrowy) lub 5555 5555 5555 4444 (Mastercard). Fokus sam przechodzi dalej; przy kodzie bezpieczeństwa karta się odwraca.",
+ "df0my1gg": "Formularz płatności",
+ "3gx127kp": "validate() (przez ref szablonu) pokazuje błąd każdego pola i zwraca informację, czy wszystkie są poprawne. errors pokazuje komunikaty z serwera; numer kończący się na 0002 zostaje tutaj „odrzucony”.",
+ "6xtnk59c": "Własny znak organizacji płatniczej",
+ "5584ejal": "Slot brand zastępuje nazwę organizacji na podglądzie, np. własnymi logotypami.",
+ "5cqhj7pe": "Przez ref szablonu: <0>validate()</0> (pokazuje wszystkie błędy, zwraca wartość logiczną), <1>valid</1>, <2>brand</2> i <3>focus(field?)</3>.",
+ "d84yzedn": "Dane karty (v-model): { number (same cyfry), expiry (MM/YY), cvc, name? }",
+ "ffpwu64j": "Pokazuje podgląd karty nad polami",
+ "cleyei7x": "Dodaje pole „Imię i nazwisko na karcie”",
+ "1p9wrm9w": "Styl wizualny pól",
+ "8p7o4q50": "Przenosi fokus do następnego pola, gdy bieżące jest kompletne i poprawne",
+ "izqjk5ou": "Komunikaty błędów wyświetlane niezależnie od wbudowanej kontroli, np. odmowa z serwera",
+ "2ury6bk3": "Wyłącza wszystkie pola",
+ "x5gvgdwo": "Wewnątrz MForm lub z rules pusta karta nie przechodzi walidacji (pusta, ale opcjonalna, przechodzi; wpisana do połowy nigdy)",
+ "p5qxtc3w": "Zastępuje nazwę organizacji płatniczej na podglądzie (np. własnym logo)",
+ "yuguzh39": "Emitowane przy każdej zmianie",
+ "zs0xrxk4": "Emitowane, gdy wszystkie pola stają się poprawne",
+ "7mxyifhj": "Emitowane, gdy zmienia się rozpoznana organizacja płatnicza"
+}

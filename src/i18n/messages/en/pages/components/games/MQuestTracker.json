@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "A list of quests, each with its objectives (checkboxes, or counters like 4 / 6 with their own bar), its overall progress (required objectives only, counters by their fraction), reward chips and a header that collapses it (MCollapse). When the last required objective is done the quest celebrates once: its badge morphs to a sun and bursts on the Expressive spring, the card turns to the success color, <0>complete</0> is emitted and announced, plus confetti with <1>celebrate</1>. With <2>editable</2> the objectives can be ticked and counted. Not an M3 spec component.",
+ "izw8qxvb": "Quest Log",
+ "7sebr7kc": "Editable objectives with v-model:quests, open quests with v-model:expanded, and confetti on completion. Finish the herbs (three more roots, one moss) to see it.",
+ "usdvofcv": "Onboarding Checklist",
+ "4cxqo200": "The same pieces for product onboarding, with a claim button from the actions slot once everything is done.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests with editable)",
+ "gtn0wp45": "Ids of the open quests (v-model:expanded). Unset: all open, managed inside",
+ "6y4nsd2b": "Checkbox objectives toggle and counters get − / + buttons",
+ "r3jqezhr": "Confetti from a quest when it completes (useConfetti)",
+ "pmgowg3x": "Accent for quests without their own: an M3 role or any CSS color",
+ "s8ls1f4n": "Accessible name (default: the locale's \"Quests\")",
+ "wb0xal4b": "An objective changed (editable)",
+ "oznwd4ji": "A quest opened or closed",
+ "z3lmdh54": "The quest's required objectives all became done (once per completion)",
+ "fruzq2dx": "Content of an objective row instead of its label",
+ "3n3jjiyp": "At the end of an open quest: a track, abandon or claim button"
+}

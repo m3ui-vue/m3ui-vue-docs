@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Datumsauswahl",
+ "0bpxe19f": "Auswählbare Daten",
+ "g4e7wru1": "Die Datumsauswahl direkt auf der Seite, <0>DatePicker</0> aus Compose: ein Kopfbereich mit dem Titel, dem ausgewählten Datum als Überschrift und einem Umschalter zum Eintippen, darunter das Monatsraster. Der Wert ändert sich sofort, ohne OK-Button. Für ein Feld, das sie öffnet, verwende MDatePicker; für einen Dialog mit Abbrechen / OK MDatePicker mode=\"modal\" (mit demselben Innenleben).",
+ "frzvyush": "Wähle einen Tag, und schon ist er der Wert. Der Monatstitel öffnet das Jahresraster; der Stift wechselt zum Eintippen des Datums.",
+ "3uncps05": "Datumseingabe",
+ "81f0v677": "display-mode=\"input\" startet mit DateInput aus Compose: nur Ziffern, die Trennzeichen der Locale erscheinen beim Tippen, und unter dem Feld steht ein Fehler, wenn es das Datum nicht gibt, es außerhalb von yearRange liegt oder nicht erlaubt ist.",
+ "82h1hfeh": "Das SelectableDates-Beispiel aus Compose: selectableDates sperrt Samstage und Sonntage, selectableYears erlaubt Jahre ab 2023 (frühere sind im Jahresraster deaktiviert).",
+ "6isjp7uc": "Ohne Kopfbereich",
+ "m1m1zio1": "title false, show-headline false und show-mode-toggle false lassen nur den Kalender übrig, wie Compose mit title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Ausgewähltes Datum im Format YYYY-MM-DD (v-model). Ändert sich, sobald ein Tag gewählt oder ein vollständiges gültiges Datum eingetippt ist; null, solange ein eingetipptes Datum unvollständig oder nicht erlaubt ist",
+ "yvjf6up8": "Das Monatsraster oder das Datum zum Eintippen in der Reihenfolge der Locale (DisplayMode in Compose). v-model:display-mode merkt sich die Wahl des Umschalters",
+ "okp1kj9q": "Der Titel über der Überschrift; false blendet ihn aus (title = null in Compose). Standard: „Datum auswählen“ aus der Locale",
+ "hplmifkv": "Zeigt die Überschrift mit dem ausgewählten Datum („Ausgewähltes Datum“ / „Eingegebenes Datum“, solange es keines gibt)",
+ "3emxhsa4": "Welche Tage wählbar sind, zusätzlich zu min/max (SelectableDates.isSelectableDate in Compose): wird mit jedem Tag als YYYY-MM-DD aufgerufen; bei false ist er deaktiviert und wird beim Eintippen abgelehnt",
+ "z3ewe4vl": "Erstes und letztes Jahr, die das Jahresraster anbietet und in denen ein eingetipptes Datum liegen darf",
+ "i5et8s96": "Teilt den Monatstitel in einen Monats-Button (ein Raster der zwölf Monate, um mit einem Tippen zu einem zu springen) und einen Jahres-Button (das Jahresraster). Nicht in M3, dessen Picker nur jahrweise springen; app-weit einstellbar mit createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale für Monats- und Tagesnamen und die Reihenfolge beim Eintippen des Datums. Fällt auf die konfigurierte Locale der App zurück (createM3UI({ locale }))",
+ "ax5u4eiz": "Das ausgewählte Datum – Grundlage für v-model",
+ "qub1y2aa": "Der Titel über der Überschrift",
+ "6rsu1m3g": "Die Überschrift: standardmäßig das ausgewählte Datum"
+}

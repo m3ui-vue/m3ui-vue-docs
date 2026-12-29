@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Opakowuje MIconButton i po udanym skopiowaniu na resetDelay ms zmienia ikonę na znacznik.",
+ "e1gx1ajq": "Kopiowanie do schowka",
+ "qwe55v0x": "Emituje copied ze skopiowaną wartością albo error, jeśli przeglądarka odmówi zapisu w schowku.",
+ "s96vpr65": "Tekst kopiowany do schowka po kliknięciu",
+ "c81w98in": "Ikona w stanie spoczynku",
+ "hobj6cyf": "Ikona wyświetlana zaraz po udanym skopiowaniu",
+ "fxoj2vze": "aria-label w stanie spoczynku; domyślnie tekst copy z locale",
+ "xgegcd5d": "aria-label zaraz po udanym skopiowaniu; domyślnie tekst copied z locale",
+ "gf24m2a7": "Styl wizualny (taki sam jak w MIconButton)",
+ "9tcguvng": "Kształt przycisku",
+ "5r1a4puo": "Wyłącza przycisk",
+ "1dsoa535": "Liczba milisekund od skopiowania do powrotu ikony spoczynku",
+ "3rcf5peq": "Emitowane ze skopiowaną wartością po udanym zapisie w schowku",
+ "lwm693lv": "Emitowane, gdy przeglądarka odmówi zapisu w schowku"
+}

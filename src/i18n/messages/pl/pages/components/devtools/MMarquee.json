@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "Niekończący się pasek na ściany logotypów, notowania giełdowe, komunikaty o statusie lub karty z opiniami. Treść jest powtarzana dokładnie tyle razy, ile trzeba do wypełnienia obszaru, a pasek w każdej pętli przesuwa się o jedną kopię, więc nie widać ani szwu, ani przeskoku. Działa jako Web Animation wykonywana przez kompozytor (bez JavaScriptu w każdej klatce), zatrzymuje się po najechaniu lub uzyskaniu fokusu, zanika przy krawędziach, a gdy użytkownik prosi o ograniczony ruch, staje całkowicie i zmienia się w zwykły przewijany pasek. To nie jest komponent ze specyfikacji M3.",
+ "r38e33mz": "Ściana logotypów",
+ "vc1x4p5a": "Najedź, aby zatrzymać. Suwak szybkości zmienia tempo pętli bez przeskoku.",
+ "263e5vuo": "Notowania giełdowe",
+ "v090bab7": "Gęsty pasek biegnący w stronę krawędzi końcowej, z przyciskiem pauzy dla każdego, kto woli go zatrzymać.",
+ "m9bfg0zd": "Karty z opiniami, dwa wiersze",
+ "qmo5jla0": "Karty z prawdziwą treścią; drugi wiersz biegnie w przeciwną stronę, wolniej. Wejdź do niego klawiszem Tab: fokus zatrzymuje wiersz.",
+ "fh4h1f8u": "Pionowy kanał statusów",
+ "bruoelr3": "direction=\"up\" w kontenerze o ustalonej wysokości: tablica statusów, która cały czas się przewija.",
+ "wcw87m3d": "Kierunek ruchu treści: ku początkowi kierunku czytania (w lewo w LTR, w prawo w RTL), ku jego końcowi, w górę lub w dół. W pionie marquee musi mieć ustaloną wysokość",
+ "kcxzxcjc": "Szybkość w px na sekundę",
+ "q3hqghlb": "Odstęp między elementami oraz między kolejnymi kopiami (px)",
+ "orz9x1j7": "Zatrzymuje ruch, gdy jest nad nim kursor myszy",
+ "lhbq9v0r": "Zatrzymuje ruch, gdy coś w środku ma fokus klawiatury",
+ "unjgfu1z": "Zatrzymany (v-model:paused, przełączany też przyciskiem pauzy)",
+ "99y96ota": "Wygasza treść przy obu krawędziach; długość CSS określa, jak daleko (domyślnie 48px)",
+ "mrqylfki": "Pokazuje na końcu mały przycisk pauzy / odtwarzania, aby każdy mógł zatrzymać ruch (WCAG 2.2.2)",
+ "1ibvvxvp": "Nazwa dostępnościowa regionu",
+ "hpzbrb8b": "Elementy, powtarzane jeden za drugim. Każda kopia oprócz pierwszej jest ukryta przed technologiami wspomagającymi i ma inert, więc do linków i przycisków dociera się tylko raz",
+ "a6mbk3d8": "Naciśnięto przycisk pauzy (lub wywołano pause() / play())"
+}

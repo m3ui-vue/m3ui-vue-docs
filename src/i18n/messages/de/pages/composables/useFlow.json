@@ -1,0 +1,22 @@
+{
+ "i4adg3sl": "Verlauf",
+ "n96t0rq2": "Zustand und Steuerung des umgebenden MFlow, aus jeder Komponente, die darin gerendert wird: ein Panel in seinem Standard-Slot, ein eigener Knoten in einem Slot <0>#node-<type></0>. Außerhalb des Canvas stellt die Template-Ref von MFlow dasselbe bereit, mit einem Unterschied, der an Vue liegt: Über eine Template-Ref kommen die Refs bereits entpackt an (<1>flow.value.viewport.zoom</1>, <2>flow.value.canUndo</2>), während <3>useFlow()</3> sie als Refs zurückgibt (<4>flow.viewport.value.zoom</4>). <5>useFlowNode()</5> liefert der Komponente eines Knotens <6>node</6>, <7>selected</7> und <8>dragging</8>. Aus <9>/flow</9>.",
+ "60aotie3": "Eine eigene Statusleiste",
+ "d1uujo95": "Eine Komponente im Standard-Slot von MFlow liest Zoom und Auswahl und wählt aus, zentriert und löscht über useFlow.",
+ "yannapor": "Der aktuelle Zustand",
+ "vf8veboa": "Die Ansicht ({ x, y, zoom }) und die Größe des Canvas in px",
+ "dapnfjuz": "Beschreibbar: die Sperre",
+ "r5zd52ig": "Ein Knoten, seine gemessene Größe, seine Ecke in Flow-Koordinaten (Elternknoten eingerechnet)",
+ "33vop632": "Knoten, die einen Knoten oder ein Rechteck im Flow überlappen (um einen Knoten auf einem anderen abzulegen)",
+ "poml7otc": "Der SVG-Pfad (d, Flow-Koordinaten), auf dem eine Verbindung gerade gezeichnet wird, samt eigener Route und edgeSpacing: um sie anderswo zu zeichnen, z. B. in einem exportierten Bild",
+ "ofqal2jm": "Die Verbindung, die nahe an einem Flow-Punkt verläuft (radius standardmäßig 8): { edge, position, direction, routes? }, also die Stelle, an der der Punkt auf ihr liegt (mit snapToGrid auf dem Raster), ihre Richtung dort und, bei einer Verbindung mit eigener Route, die Routen, mit denen beide Hälften ihre Form behalten, wenn sie dort geteilt wird. Um etwas auf einer Verbindung abzulegen, z. B. einen Abzweig",
+ "dgmfhlp5": "Zwischen Seiten- und Flow-Koordinaten umrechnen (z. B. um ein aus einer Palette gezogenes Element abzulegen)",
+ "vr7cct57": "Bewegt die Ansicht, standardmäßig animiert",
+ "8mopinir": "Einpassen (padding, nodes, maxZoom…) und zoomen",
+ "g3la6gdh": "Bearbeiten, in Schritten, die sich rückgängig machen lassen",
+ "n4rtunzw": "Mehrere Änderungen als ein Rückgängig-Schritt: Jede übergebene Liste ersetzt die aktuelle (einen Knoten samt Verbindung hinzufügen, Teile drehen und die Routen ihrer Verbindungen löschen…)",
+ "qahq33do": "Ordnet sofort an, animiert und rückgängig zu machen",
+ "r0ycv2x7": "Die Zwischenablage (alle MFlow auf der Seite teilen sie sich). Mit snapToGrid bleiben die Kopien beim Einfügen an einem Punkt auf dem Raster",
+ "jdc8ya7k": "Kopien der Auswahl (samt den Verbindungen dazwischen), um einen Schritt versetzt und ausgewählt; die Zwischenablage bleibt unverändert. Strg+D",
+ "gazeraam": "Zieht einen Knoten mit einem Zeiger, der schon gedrückt ist: Füge einen Knoten aus einer Palette außerhalb des Canvas hinzu und übergib ihm das Event, dann folgt er dem Zeiger (mit Hilfslinien und Einfügen in eine Verbindung), bis du loslässt"
+}

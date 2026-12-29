@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Zoomen, einpassen, sperren, optional rückgängig machen und wiederholen, dazu ein Löschen-Button, solange etwas ausgewählt ist – als schwebende M3-Toolbar über einem MFlow. Setz sie in den Standard-Slot von MFlow. In ihrem Slot ergänzt du eigene Buttons; <0>useFlow()</0> (oder die Template-Ref von MFlow) gibt ihnen dieselben Funktionen. Aus <1>/flow</1>.",
+ "8zrmjkhj": "Horizontal, mit Verlauf und einem eigenen Button",
+ "sfodw7qo": "Die Sperre schaltet Verschieben, Verbinden und Löschen ab; die Ansicht lässt sich weiterhin verschieben und zoomen.",
+ "2ddgciub": "Wo sie über dem Canvas sitzt",
+ "dvk6n5r5": "Richtung der Buttons",
+ "pn8jqnzw": "Buttons zum Vergrößern und Verkleinern",
+ "srqeu70j": "Button zum Einpassen der Ansicht",
+ "qb6jusq0": "Sperren-Button (v-model:locked von MFlow)",
+ "m2vypo4c": "Buttons für Rückgängig und Wiederholen",
+ "wph339z7": "Ein Löschen-Button, der hereinwächst, solange etwas Löschbares ausgewählt ist (bei Touch gibt es keine Entf-Taste); er beachtet deletable und beforeDelete",
+ "ahihihik": "Weitere Buttons am Ende"
+}

@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Własne etykiety",
+ "0h6um51t": "Wszystkie pola są opcjonalne – w razie braku używany jest tekst z aktywnego locale",
+ "tm9hmpu7": "Widok drzewa tylko do odczytu, rozwijany rekurencyjnie, do przeglądania danych zgodnych z JSON.",
+ "md1l5b1w": "Przeglądarka JSON",
+ "w1ky9iw4": "Drzewo tylko do odczytu do przeglądania danych JSON, z rozwijaniem i zwijaniem.",
+ "shjvonat": "Nadpisz tekst jednostki w zwiniętych węzłach przez prop labels, niezależnie od locale całej aplikacji.",
+ "vxqwuqst": "variant=\"expressive\": przyciski rozwijania w kształcie pigułek, w których strzałka obraca się na sprężynie, pigułki z liczbą elementów w zwiniętych węzłach oraz tonalne wartości logiczne i null. Otwórz i zamknij kilka węzłów. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "yl06zpxp": "Dane do wyświetlenia (dowolna wartość zgodna z JSON)",
+ "k5jh2r9g": "Nazwa węzła głównego",
+ "b3dnbxnp": "Liczba domyślnie rozwiniętych poziomów",
+ "o8bmppih": "Nadpisuje tekst podsumowania zwiniętego węzła (zobacz typ poniżej) – wartości domyślne pochodzą z useLocale()",
+ "3psk78wn": "Wygląd: 'standard' to pole z obramowaniem; 'expressive' to tonalny kafelek z przyciskami rozwijania w kształcie pigułek, w których strzałka obraca się na sprężynie, pigułkami z liczbą elementów w zwiniętych węzłach i tonalnymi wartościami logicznymi / null; 'expressive-contained' umieszcza drzewo w kafelku powierzchni wewnątrz tonalnej ramki. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "253g0sov": "Rozmiar zwiniętego węzła tablicy: szablon z {count} (dozwolone bloki liczby mnogiej, zobacz formatMessage) lub samo słowo pokazywane po liczbie",
+ "ok8fh5tv": "Rozmiar zwiniętego węzła obiektu, w tym samym formacie co elements"
+}

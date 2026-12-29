@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "Des réactions en emoji sous une publication, un commentaire ou un message : un chip par emoji avec son nombre, rempli si vous faites partie des personnes qui ont réagi, et un bouton avec des réactions rapides et le sélecteur d’emoji complet. Appuyer sur un chip ou choisir un emoji ajoute ou retire votre réaction. (Pour des réactions qui s’envolent par-dessus un appel vidéo, voyez <0>useReactions</0>.)",
+ "yenl5ai9": "Sous une publication",
+ "yloiw7ga": "Appuyez sur un chip pour ajouter ou retirer votre réaction ; le bouton d’ajout ouvre le sélecteur.",
+ "jjl45npa": "Dans une discussion",
+ "9fyxk62l": "size=\"small\" pour les bulles de discussion.",
+ "6hmn0vsy": "Les réactions (v-model). Avec v-model, le composant fait le compte pour vous",
+ "vittldfq": "Un bouton qui ouvre les réactions rapides et le sélecteur d’emoji",
+ "5kqpeh2q": "Réactions en un toucher, en haut du sélecteur",
+ "uwj3n5fv": "Affiche seulement les nombres",
+ "kdr3zphz": "Les chips small (24px) conviennent aux bulles de discussion ; medium fait 32px",
+ "lp2gfhao": "Les réactions après l’ajout ou le retrait de l’une d’elles",
+ "swg6nj1r": "Un emoji a été ajouté ou retiré : envoyez-le à votre serveur",
+ "lkr9rmxt": "L’emoji",
+ "yq97b9ds": "Combien de personnes ont réagi avec lui",
+ "ed03c6p3": "L’utilisateur actuel en fait partie (le chip est rempli)",
+ "j8aji1y5": "Qui a réagi, dans l’infobulle du chip"
+}

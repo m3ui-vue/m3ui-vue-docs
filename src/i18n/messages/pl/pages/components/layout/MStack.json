@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Stos flex z odstępem, wyrównaniem i opcjonalnymi liniami oddzielającymi elementy.",
+ "o4c7ww6q": "Pozwala zawijać elementy",
+ "o5lt030l": "Stos poziomy",
+ "ejznnhy3": "Układ w wierszu z kontrolą odstępu i wyrównania.",
+ "tj02ss6f": "Stos pionowy",
+ "thslt528": "Układ w kolumnie, z elementami jeden pod drugim.",
+ "8tw3919q": "Z liniami oddzielającymi",
+ "cnhw72xn": "Automatyczne linie między elementami stosu – prop gap jest wtedy ignorowany, bo linia ma własne odstępy.",
+ "xhrr227u": "Kierunek stosu",
+ "1kbhozvz": "Odstęp między elementami (ignorowany, gdy divider ma wartość true)",
+ "uh6y8yg3": "Wyrównanie w osi poprzecznej",
+ "ficwob8u": "Wyrównanie w osi głównej",
+ "qcadmc61": "Pokazuje między elementami linie oddzielające zamiast odstępu",
+ "51jnnn66": "Używa inline-flex"
+}

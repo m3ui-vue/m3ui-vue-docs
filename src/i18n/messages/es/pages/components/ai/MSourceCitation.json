@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "Una marca de cita en línea para una respuesta de IA: una pequeña píldora numerada (o un chip con el nombre del sitio) que abre una vista previa de la fuente, con su sitio, título, un fragmento y la dirección, al pasar el puntero, con el foco del teclado o con un toque. <0>MCitedText</0> convierte en estas las marcas <1>[1]</1> de una respuesta, y <2>MSourceList</2> lista las fuentes debajo. No es un componente de M3; la tarjeta es un <3>MTooltip</3> enriquecido.",
+ "u29gaizf": "En la respuesta de un asistente",
+ "hl7c2h5n": "MCitedText en el slot #content de MAiMessage, con las fuentes en su #footer. Pasa el puntero sobre un número (o tócalo en un teléfono): la fuente correspondiente se ilumina en la lista.",
+ "km8rsr2e": "Por sí sola",
+ "wyoufhdm": "Pon marcas en cualquier texto. variant=\"chip\" nombra el sitio, como hacen los buscadores con respuestas.",
+ "qgpak6ti": "La fuente (ver el tipo más abajo)",
+ "uzk53b6w": "Su número, desde 1",
+ "mguq6nm7": "Una píldora con el número, o un chip con el icono y el nombre del sitio",
+ "75azf13v": "Retardo antes de que se abra la tarjeta al pasar el puntero, en ms",
+ "tdngur9o": "Se siguió el enlace de la tarjeta",
+ "tk89yl9a": "Reemplaza el contenido de la tarjeta de vista previa",
+ "zr7tlezz": "El título de la página",
+ "l736bq9r": "Su dirección",
+ "xlk2zrgy": "Un pasaje de la página",
+ "0vz9w2ne": "El nombre del sitio (por defecto, el host de la URL)",
+ "dt7shd6t": "La URL del icono del sitio (si no, su inicial)",
+ "pw4c6uuq": "Cuándo se publicó, ya con formato"
+}

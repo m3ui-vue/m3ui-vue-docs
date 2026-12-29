@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "Wert des aktiven Eintrags, v-model",
+ "ijt4wlb8": "Array der Einträge in der Navigationsleiste (siehe Typ weiter unten)",
+ "k8nnd925": "Gibt der Leiste Innenabstand für die unteren und seitlichen Safe Areas (Gestenleiste, Notch), wenn die Seite darunter zeichnet. Schalte das für eine Leiste ab, die nicht am unteren Bildschirmrand sitzt",
+ "2yvyee6l": "Zeichnet das Icon des ausgewählten Eintrags gefüllt (die FILL-Achse der Material Symbols, über 200ms eingeblendet), statt ein zweites selectedIcon anzugeben. Ein Extra, nicht in Compose. selectedIcon eines Eintrags hat Vorrang; dessen eigenes fillSelected überschreibt diese Prop",
+ "u42gupoc": "Containerfarbe, wie containerColor in Compose: eine M3-Rolle ('surface-container-high') oder eine beliebige CSS-Farbe ('transparent' für keine)",
+ "m33psn3l": "Inhaltsfarbe (contentColor in Compose): Textfarbe und --m3-content-color. Standardmäßig die Rolle, die auf containerColor gehört (contentColorFor); die Einträge behalten ihre eigenen Farben",
+ "drrczgx7": "Wird ausgelöst, wenn ein Eintrag angeklickt wird – Grundlage für v-model",
+ "g65yh8lf": "Icon, solange der Eintrag ausgewählt ist (Compose wechselt zu einem gefüllten Icon); standardmäßig icon",
+ "4lxlz74d": "Überschreibt fillSelected der Leiste für diesen Eintrag (ein Extra, nicht in Compose)",
+ "yy79yhj0": "Zahl im Badge auf dem Icon",
+ "tbs1xuql": "Zeigt ein kleines Punkt-Badge statt einer Zahl",
+ "rq8wxap4": "Nicht auswählbar: Icon und Beschriftung auf 38 % abgeblendet, kein Hover",
+ "ip8jg1b7": "Die niedrigere Navigationsleiste von M3 Expressive (64dp statt der klassischen 80dp von MNavigationBar) – wirklich eine eigene Komponente, nicht nur eine Größenvariante.",
+ "5jzkhjy8": "Gleiche Breite – kleine Bildschirme",
+ "7ltm3lu9": "Der Standard: Die Einträge füllen die Leiste von Rand zu Rand, mit dem Icon oben, genau wie auf einem Smartphone im Hochformat. selectedIcon tauscht das Icon, solange der Eintrag ausgewählt ist (Alerts).",
+ "2hnsy79z": "Zentriert + Icon am Anfang – mittlere Bildschirme",
+ "v2a9nqev": "arrangement='centered' gruppiert die Einträge zur Mitte hin, statt sie zu strecken, und iconPosition='start' setzt das Icon neben die Beschriftung in eine gemeinsame Pille – zusammen empfohlen für ein Smartphone im Querformat, ein Foldable oder ein Tablet.",
+ "9vnxnj5t": "Deaktivierter Eintrag",
+ "cpntda7u": "disabled macht einen Eintrag nicht auswählbar: Icon und Beschriftung werden auf 38 % abgeblendet, und es gibt kein Hover, etwa für einen Bereich, den dieses Konto noch nicht nutzen kann.",
+ "6psyudlr": "'equal' füllt die Leiste von Rand zu Rand (kleine Bildschirme); 'centered' gruppiert die Einträge zur Mitte hin, empfohlen für mittlere Bildschirme und Querformat",
+ "9nagnb11": "'top' stapelt das Icon über die Beschriftung; 'start' setzt es daneben in eine breitere Pille – meist zusammen mit arrangement='centered'"
+}

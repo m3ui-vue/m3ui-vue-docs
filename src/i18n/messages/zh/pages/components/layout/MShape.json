@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "将内容裁剪成 Material 3 的 35 种真正“富有表现力”的形状之一；没有内容时，则渲染一个填充的形状。改变 <0>shape</0> 时，会以弹簧动效变形为新的轮廓，而不是瞬间切换。",
+ "wny2l3sg": "点击变形",
+ "19ju72y1": "逐帧计算的真实弹簧物理，而不是 CSS 过渡：点击形状试试。",
+ "5n6jcrz7": "裁剪内容",
+ "ew2kvezd": "使用默认 slot 时，MShape 会裁剪其中的任何内容：图片、渐变，什么都行；完全响应式，不受固定像素框的限制。",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "选一个形状，调整变形速度，再切换 animate，亲自感受弹簧。",
+ "p9l0ytao": "全部 35 种形状",
+ "pqjchvhu": "完整的 MaterialShapes.kt 形状目录。",
+ "f76gut15": "M3 的 35 种富有表现力的形状之一，例如 'Cookie9Sided'、'Clover4Leaf'、'Gem'、'Sunny'、'Heart'",
+ "81oi7xzn": "SVG 填充色，仅在默认 slot 没有内容时使用（装饰性的纯色形状）；它不是 background-color，因此请用 text-* 类或直接用 fill prop 着色，而不是 bg-*",
+ "17my2cdh": "shape 变化时，以弹簧动效变形为新的轮廓；设为 false 则瞬间切换",
+ "yrvmk96u": "变形弹簧的速度倍数。会同时缩放刚度和阻尼，因此弹簧的特性不变，只是更快或更慢"
+}

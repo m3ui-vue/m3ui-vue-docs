@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "Fuera de un MMap (un panel lateral), pásale el mapa: su ref de template o un getter que lo devuelva (() => props.map). Dentro de uno, llámalo sin nada",
+ "ytad84vz": "El MMap (su ref de template) o su contexto; hasta que se monta, el resultado está vacío y onReady espera",
+ "m90terlz": "Filtros para las capas de un MMap que conservan los filtros que su estilo ya tiene: una capa que solo dibuja parques lo sigue haciendo, filtres lo que filtres encima. MMapFilter (chips para los valores de una propiedad) está construido sobre él; úsalo para cualquier otro filtro: un rango, una fecha, una búsqueda, varias propiedades a la vez. Disponible desde el punto de entrada <0>/map</0>.",
+ "nnig459a": "Un filtro de rango propio",
+ "62b23asr": "Un MSlider en modo de rango sobre la población de los distritos de muestra: solo quedan en el mapa los que están dentro (pasa el puntero sobre ellos para ver sus cifras).",
+ "s3g0zboy": "Dentro de un <MMap>. MMapFilter está construido sobre él",
+ "vsmz3v8e": "Filtra una capa con una expresión de filtro de MapLibre, además del filtro que su estilo ya tiene (se aplican ambos); null recupera el del estilo",
+ "9xt2zcb1": "Los valores distintos de una propiedad entre las features de la capa cargadas en el mapa (en teselas vectoriales, las que están a la vista), ordenados"
+}

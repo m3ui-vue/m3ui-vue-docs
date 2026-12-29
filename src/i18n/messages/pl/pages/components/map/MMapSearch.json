@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "Karta wyszukiwania miejsc w rogu <0>MMap</0>, korzystająca z dostawcy: domyślnie Nominatim (szuka po naciśnięciu Enter, jak wymaga jego regulamin) albo dowolnej twojej funkcji. Wybranie miejsca przenosi do niego mapę lub dopasowuje ją do jego obszaru i zaznacza je.",
+ "hqdf0ye1": "Szukaj miejsc",
+ "am4p8lbj": "Wyszukaj miejsce w Argentynie i naciśnij Enter; wybierz wynik, aby mapa się tam przeniosła.",
+ "sk17hhnu": "Gdzie szukać: funkcja (query, signal) zwracająca miejsca ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) albo twoja własna (twój serwer, usługi wyszukiwania stylu).",
+ "2gnpb34d": "Róg.",
+ "wrt2qb7d": "Tekst zastępczy pola (domyślnie „Szukaj miejsc”).",
+ "frxm67tf": "Przybliżenie dla wyniku bez podanego obszaru.",
+ "icbclxmg": "Zaznacza wybrane miejsce.",
+ "7ho8ho8q": "Szuka podczas pisania (z opóźnieniem), dla dostawców, którzy na to pozwalają.",
+ "4neamjxj": "Wybrano wynik (mapa się do niego przeniosła)."
+}

@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "Una paleta de comandos con búsqueda y manejada por teclado: comandos agrupados, búsqueda por subcadena exacta (no difusa) y un atajo global (Cmd/Ctrl+K por defecto).",
+ "ihayjxcl": "Paleta de comandos",
+ "ckvpsjq6": "Una paleta de comandos con búsqueda y atajo de teclado. Presiona Ctrl+K para abrirla o usa el botón de abajo.",
+ "aoi7dk09": "Texto personalizado",
+ "k6f8x4zx": "placeholder, noResultsText y las indicaciones de navegar/seleccionar/cerrar del pie se pueden reemplazar sin depender del locale activo: útil para textos específicos de tu app.",
+ "gaiufbf2": "Estado abierto/cerrado (v-model). Obligatorio: no tiene valor por defecto.",
+ "fwua2cfp": "Comandos en los que se busca (ver el tipo más abajo). Obligatorio: no tiene valor por defecto.",
+ "t3n681in": "Placeholder del campo de búsqueda; si se omite, usa el texto del locale",
+ "mszh1a3f": "Texto del estado vacío; si se omite, usa el texto del locale",
+ "f5jt421y": "Tecla del atajo global que, combinada con Cmd/Ctrl, abre o cierra la paleta",
+ "5c5sxfhw": "Indicación del pie para las flechas; si se omite, usa el texto del locale",
+ "b42o2zjs": "Indicación del pie para Enter; si se omite, usa el texto del locale",
+ "pvf1slvg": "Indicación del pie para Escape; si se omite, usa el texto del locale",
+ "wrhtdwbt": "Se emite al abrir o cerrar — hace funcionar v-model",
+ "maln5sbs": "Se emite al elegir un elemento (clic o Enter), antes de que se ejecute el callback onSelect del propio elemento",
+ "z2r081l5": "Texto mostrado, que también se compara con la búsqueda",
+ "p36kub7z": "Atajo de teclado que se muestra a la derecha (solo visual, no está conectado)",
+ "41fgd7va": "Encabezado del grupo en el que aparece el elemento, que también se compara con la búsqueda",
+ "w6lg5i8k": "Excluye por completo el elemento de la lista de resultados",
+ "riebkvzt": "Se llama justo después de que se emite el evento select y se cierra la paleta"
+}

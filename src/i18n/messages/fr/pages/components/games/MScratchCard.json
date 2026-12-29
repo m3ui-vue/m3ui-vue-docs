@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "Une couche à gratter par-dessus n’importe quel contenu. Grattez avec le doigt ou la souris ; au-delà de <0>threshold</0>, le reste disparaît en fondu et <1>revealed</1> est émis. Donnez-lui une taille avec une classe. Au clavier et avec un lecteur d’écran, on dispose à la place d’un bouton Révéler (atteignez-le avec Tab), et le contenu leur reste caché jusque-là.",
+ "2ubj0psg": "Bon de réduction",
+ "xe1al079": "Grattez la carte ; des confettis à la révélation.",
+ "mbhsrclm": "<0>#default</0> : ce qui se trouve sous la couche",
+ "vo6xyvo1": "<0>#cover</0> : contenu supplémentaire sur la couche, qui disparaît au premier grattage",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (ref de template)",
+ "qph0qpm8": "Couleur de la couche : un rôle M3 ('secondary') ou toute couleur CSS",
+ "dj267mr1": "Une image peinte sur la couche (de même origine ou autorisée par CORS)",
+ "q6zcer7b": "Texte sur la couche (par défaut, « Grattez ici », le texte de la locale) ; vide pour aucun",
+ "itzsq52t": "Largeur du grattage en px",
+ "41qdqzp4": "Part grattée à partir de laquelle le reste s’efface tout seul",
+ "z7rd3duy": "Empêche de gratter",
+ "jx8zyhqp": "La part déjà grattée, de 0 à 1",
+ "uf10kajh": "Une seule fois, quand la couche a disparu"
+}

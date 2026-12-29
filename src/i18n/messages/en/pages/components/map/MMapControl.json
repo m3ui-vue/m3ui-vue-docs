@@ -1,0 +1,16 @@
+{
+ "89ogzfuw": "Your own control in a corner of an <0>MMap</0>, stacked with MapLibre's. As a control group (the default), icon buttons get the zoom buttons' M3 look; without it, anything goes. Give it a #panel and a button in it expands the control in place into your own content, with its size springing open and closed.",
+ "7708875v": "A control group",
+ "ya8fc1ps": "Icon buttons with a click handler each, in the zoom buttons' look: aria-pressed marks the active one, and a title becomes the library's tooltip. Here, a 3D tilt and back to north, through MMap's view v-models.",
+ "50dpxiqc": "Expanding into a panel",
+ "by6lapx5": "A button that expands, in its corner, into a panel of your own: here a map style picker. Its size springs open and closed, and the button below it moves along. It closes from its ✕, on Escape or with a press outside it; v-model:expanded follows it.",
+ "7j0yjs1y": "Anything in a corner",
+ "66cxnwp8": "With :group=\"false\" the control is bare: here an M3 card with sliders for the map's rotation and tilt, made of library components and wired with useMap(). It follows the map both ways: rotate or tilt it with the right mouse button, Ctrl + drag or two fingers, and the sliders move too.",
+ "c1qby15y": "The corner, stacked with MapLibre's controls.",
+ "a11rvld4": "A control group like the zoom buttons: buttons inside get the same M3 look (aria-pressed for the active one, title for the tooltip). false for anything else, bare: a card, a search bar, a legend, an MFab…",
+ "l7yo40sx": "Expanded into its #panel (v-model:expanded).",
+ "gogj427j": "Spring its size when its content changes size (expanding, or anything else), so the controls below it move along.",
+ "s9fntj9q": "The panel opened or closed (its toggle, close, Escape or a press outside it): powers v-model:expanded.",
+ "4fb0psuh": "The control's content. With a #panel, its scope has expanded and toggle: call toggle from your button.",
+ "oprnyjuh": "What the control expands into, in place, on a surface of its own (your buttons inside keep their own look). Scope: close."
+}

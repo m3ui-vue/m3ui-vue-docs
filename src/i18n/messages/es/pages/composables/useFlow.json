@@ -1,0 +1,22 @@
+{
+ "i4adg3sl": "Historial",
+ "n96t0rq2": "El estado y los controles del MFlow que lo contiene, desde cualquier componente renderizado dentro de él: un panel en su slot por defecto, un nodo tuyo en un slot <0>#node-<type></0>. Fuera del canvas, la ref de template de MFlow expone lo mismo, con una diferencia que introduce Vue: a través de una ref de template los refs llegan desenvueltos (<1>flow.value.viewport.zoom</1>, <2>flow.value.canUndo</2>), mientras que <3>useFlow()</3> los devuelve como refs (<4>flow.viewport.value.zoom</4>). <5>useFlowNode()</5> le da al componente de un nodo su <6>node</6>, <7>selected</7> y <8>dragging</8>. Desde <9>/flow</9>.",
+ "60aotie3": "Tu propia barra de estado",
+ "d1uujo95": "Un componente en el slot por defecto de MFlow lee el zoom y la selección, y selecciona, centra y elimina mediante useFlow.",
+ "yannapor": "El estado actual",
+ "vf8veboa": "La vista ({ x, y, zoom }) y el tamaño del canvas en px",
+ "dapnfjuz": "Se puede escribir: el bloqueo",
+ "r5zd52ig": "Un nodo, su tamaño medido, su esquina en coordenadas del flujo (con los padres sumados)",
+ "33vop632": "Nodos que se superponen con un nodo o con un rectángulo del flujo (para soltar un nodo sobre otro)",
+ "poml7otc": "La ruta SVG (d, en coordenadas del flujo) con la que se dibuja una arista ahora mismo, incluidos su propio trazado y edgeSpacing: para dibujarla en otro lugar, p. ej. en una imagen exportada",
+ "ofqal2jm": "La arista que pasa cerca de un punto del flujo (radio 8 por defecto): { edge, position, direction, routes? }, en qué parte de ella cae el punto (sobre la cuadrícula a lo largo de ella, con snapToGrid), en qué sentido corre ahí y, para una arista con trazado propio, los trazados que conservan la forma de cada mitad si se divide ahí. Para soltar algo sobre una arista, p. ej. una unión",
+ "dgmfhlp5": "Entre coordenadas de la página y coordenadas del flujo (p. ej. para soltar un elemento arrastrado desde una paleta)",
+ "vr7cct57": "Mueve la vista, con animación por defecto",
+ "8mopinir": "Ajuste a la vista (padding, nodes, maxZoom…) y zoom",
+ "g3la6gdh": "Edición, en pasos que se pueden deshacer",
+ "n4rtunzw": "Varias ediciones como un solo paso de deshacer: cada lista indicada reemplaza a la actual (agregar juntos un nodo y su arista, girar piezas y limpiar los trazados de sus aristas…)",
+ "qahq33do": "Organiza ahora, con animación y con opción de deshacer",
+ "r0ycv2x7": "El portapapeles (compartido por todos los MFlow de la página). Con snapToGrid, pegar en un punto mantiene las copias en la cuadrícula",
+ "jdc8ya7k": "Copias de la selección (con las aristas entre ellas) a un paso de distancia, seleccionadas; el portapapeles queda como estaba. Ctrl+D",
+ "gazeraam": "Arrastra un nodo con un puntero que ya está presionado: agrega un nodo desde una paleta fuera del canvas, pásale el evento y sigue al puntero (guías, inserción en una arista) hasta que se suelta"
+}

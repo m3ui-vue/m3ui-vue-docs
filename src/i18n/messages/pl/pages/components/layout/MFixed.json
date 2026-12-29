@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Gotowe położenie w rogu lub przy krawędzi",
+ "8mtcymgj": "Odległość od krawędzi przy użyciu placement (dla obu osi)",
+ "0jwi15vk": "Przesunięcie w poziomie – nadpisuje offset dla osi X",
+ "v8f3u6r4": "Przesunięcie w pionie – nadpisuje offset dla osi Y",
+ "mctq5pqu": "Odległość od prawej",
+ "xru168f6": "Odległość od dołu",
+ "ydcyhucv": "Ustawia wszystkie boki na 0",
+ "wa41k6h4": "To samo API co MAbsolute, ale z <0>position: fixed</0>. Pozycjonuje elementy względem okna przeglądarki, a nie pozycjonowanego przodka.",
+ "qbtdr56n": "Pozycjonowanie fixed",
+ "quglx8jg": "Użyj MFixed, aby przypiąć elementy do okna przeglądarki. Obsługuje te same propsy co MAbsolute: placement, offset, offsetX i offsetY.",
+ "r2z3b0l7": "Odległość od góry (liczba = px)",
+ "zqechkmx": "Odległość od lewej"
+}

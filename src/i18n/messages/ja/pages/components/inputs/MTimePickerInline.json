@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "切り替えボタンでピッカーとキーボード入力が切り替わったときに発行。v-model:display-mode を支える",
+ "l3c7vkge": "ページ内に直接配置する M3 のタイムピッカーです。Compose の <0>TimePicker</0>（時計の文字盤）、<1>TimeInput</1>（時と分の入力）、<2>TimeScroll</2>（ホイール）を、ダイアログも見出しも OK / キャンセルもなしで使えます。値はすべての変更に追従します。ダイアログには <3>MTimePicker mode=\"modal\"</3> を、ドロップダウン付きのフィールドには <4>MTimePicker</4> を使ってください。",
+ "c4l4eey3": "時計の文字盤",
+ "pqkrbgfv": "時を選び、続けて分を選びます。v-model は選ぶたびに更新されます。キーボードでは、Tab で文字盤に移動し、矢印キーで回り、Enter で選びます。",
+ "gyvhqxl6": "キーボード入力",
+ "eofusd3m": "display-mode=\"input\" は Compose の TimeInput です。時と分をそれぞれラベル付きのフィールドに入力し、有効な値になるとすぐに反映されます。",
+ "bw0f9opm": "切り替え付きのコンテナなしのスクロール",
+ "9bj3h5xi": "Compose の UncontainedTimePickerSample です。ホイールの横の列に AM/PM とキーボードへの切り替えボタンが並び、ボタンで入力フィールドとホイールを行き来できます。",
+ "no7eudi2": "ビビッド、横向き",
+ "ju7bla3k": "vibrant は M3 Expressive の見た目にします。layout=\"horizontal\" は文字盤を時刻のフィールドの横に置きます（Compose の TimePickerLayoutType.Horizontal）。",
+ "t4unen2j": "時刻（HH:MM、24 時間表記、v-model）。変更のたびに更新される。null は 12:00 を表示する",
+ "2odkjlzd": "1〜12 と AM/PM の代わりに 24 時間表記を使う（文字盤では内側に 13〜23 の輪、ホイールでは 00〜23）",
+ "kb3eghet": "文字盤のドラッグ、ホイール、入力した分に使う分の刻み",
+ "hobgwn8b": "ピッカーの種類: 時計の文字盤（Compose の TimePicker）またはスクロールホイール（TimeScroll）",
+ "d2u5um9k": "ピッカーまたはキーボード入力（Compose の TimeInput）を表示する。v-model:display-mode",
+ "0fu13uvb": "文字盤の配置（Compose の TimePickerLayoutType）: フィールドを文字盤の上に置く、横に置く、またはビューポートの向きに応じて自動で選ぶ",
+ "m59ogxip": "M3 Expressive のビビッドな見た目（Compose の TimePicker(shapes) / vibrantColors()）",
+ "ydtn0blc": "ピッカーとキーボード入力を切り替えるボタン。mode が scroll のときは Compose のコンテナなしの形（高いフィールドと、AM/PM と切り替えボタンが並ぶ横の列）になり、文字盤ではその下に置かれる",
+ "269btl9s": "変更のたびに渡される時刻（HH:MM、24 時間表記）。v-model を支える"
+}

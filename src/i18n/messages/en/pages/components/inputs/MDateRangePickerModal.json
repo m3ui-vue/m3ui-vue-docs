@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Which days can be picked, on top of min/max (Compose's SelectableDates.isSelectableDate): called with each day as YYYY-MM-DD; false shows it disabled and refuses it when typed",
+ "tbyr53t8": "The mode it opens in: the month grid, or the date typed in the locale's order (Compose's initialDisplayMode = DisplayMode.Input). v-model:display-mode keeps the toggle's choice for the next time",
+ "f5enj0vo": "Typing the range",
+ "iktyyv1h": "The months the list scrolls through (every month of these years) and the years a typed date may fall in",
+ "h3uuxdi2": "MDateRangePickerModal keeps working but will be removed in a later major. Use <0>MDateRangePicker</0> with <1>mode=\"modal\"</1>, or <2>MDateRangePickerInline</2> inside an <3>MDialog</3> instead.",
+ "y018dchs": "A modal, centered date range picker, Compose's DateRangePicker in a dialog: the month grid with the range highlighted or, with the header's toggle, the two dates typed, under a row with a close button and Save (as Compose's DateRangePickerSample lays it out). Its insides are the same as MDateRangePickerInline's (the picker laid out in the page) and MDateRangePicker's mode=\"modal\".",
+ "2c95b2i9": "Date Range Picker Modal",
+ "5f3n2zo0": "Modal date range picker. Select start and end dates within a dialog with range highlighting. The weekdays stay on top while the months scroll under them. Full screen on phones, a dialog on wider windows: resize the window while it's open to see it switch.",
+ "d57xgw3p": "display-mode=\"input\" opens it on Compose's DateRangeInput: a start and an end field in the locale's order. An end before the start (or a start after the end) shows \"Invalid date range input\" and isn't taken.",
+ "qehj6tem": "Selected date range (v-model) — see the DateRange type on the MDateRangePicker page",
+ "tinisged": "'auto': full screen on phones, a dialog on wider windows (full screen while the window's shorter side is at most 480px, MDC-Android MaterialDatePicker's rule for range pickers), switching live on resize without losing the selection. true always fills the screen (Compose's DateRangePickerSample, fillMaxSize); false always opens a centered 360px dialog at most 568dp tall",
+ "nqhtadl7": "The confirm button's text — defaults to the current locale's 'Save'",
+ "0vbokbrl": "Emitted when the end date is confirmed — powers v-model"
+}

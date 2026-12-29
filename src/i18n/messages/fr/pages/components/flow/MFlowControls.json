@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Zoom, ajustement, verrouillage, annuler et rétablir en option, et un bouton de suppression quand quelque chose est sélectionné, dans une barre d’outils flottante M3 par-dessus un MFlow. Placez-le dans le slot par défaut de MFlow. Ajoutez vos propres boutons dans son slot ; <0>useFlow()</0> (ou la ref de template de MFlow) leur donne les mêmes commandes. À importer depuis <1>/flow</1>.",
+ "8zrmjkhj": "Horizontal, avec historique et un bouton à vous",
+ "sfodw7qo": "Le verrou désactive le déplacement, la connexion et la suppression ; la vue peut toujours être déplacée et zoomée.",
+ "2ddgciub": "Où il se place par-dessus le canvas",
+ "dvk6n5r5": "Orientation des boutons",
+ "pn8jqnzw": "Boutons de zoom avant et arrière",
+ "srqeu70j": "Bouton d’ajustement à la vue",
+ "qb6jusq0": "Bouton de verrouillage (v-model:locked de MFlow)",
+ "m2vypo4c": "Boutons annuler et rétablir",
+ "wph339z7": "Un bouton de suppression qui apparaît en grandissant quand un élément supprimable est sélectionné (il n’y a pas de touche Suppr sur un écran tactile) ; il respecte deletable et beforeDelete",
+ "ahihihik": "D’autres boutons à la fin"
+}

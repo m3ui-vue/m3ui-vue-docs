@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "A layer list built from the style's conventions, read by <0>MMap</0>'s adapter: collapsible groups with partial visibility and a count, each layer's visibility, opacity, description, legend and download, and a search. Put it wherever you like: in an expanding <1>MMapControl</1> as here, a side sheet, a drawer, or a panel beside the map through <2>map</2>. <3>useMapLayers()</3> gives the same state for a list of your own.",
+ "snykzaat": "A layer list in a control",
+ "ssxg9gjg": "A sample style with the Orvian conventions: the layers button expands into the list. Show, hide and fade layers and groups, open one for its legend and opacity. Try it in fullscreen.",
+ "juutnc0z": "Beside the map",
+ "0mla2vyw": "Outside the MMap, give the list (and MMapBaseLayers) the map through its template ref. Until the map mounts they show nothing.",
+ "z5h255ee": "Show the search field.",
+ "g7mob4r0": "Groups start collapsed.",
+ "kayp7yic": "The map, when the list is outside it (a side panel): the MMap's template ref. Not needed inside the MMap.",
+ "ff9jvet1": "Extra buttons in an expanded layer. Scope: layer, visible."
+}

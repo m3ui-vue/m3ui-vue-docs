@@ -1,0 +1,13 @@
+{
+ "a5k3942p": "Dois painéis redimensionáveis divididos por uma barra arrastável com a alça de arrastar do Material 3 (MDragHandle). A alça cresce e escurece enquanto você a segura, e também funciona pelo teclado: foque-a com Tab e use as setas (com Shift, passos de 10%) ou Home/End.",
+ "u610ynab": "Divisor horizontal",
+ "bowd2mkk": "Arraste a alça para redimensionar dois painéis lado a lado.",
+ "5itmn51u": "Divisor vertical",
+ "ccigyvon": "Painéis superior e inferior com arraste vertical.",
+ "euir1f3g": "Direção da divisão",
+ "15gxbnsm": "Porcentagem inicial da divisão",
+ "z2ldv2ik": "Porcentagem mínima do painel",
+ "gruw8aap": "Porcentagem máxima do painel",
+ "rp05qrhv": "Conteúdo do primeiro painel (esquerdo/superior)",
+ "61q8yn1w": "Conteúdo do segundo painel (direito/inferior)"
+}

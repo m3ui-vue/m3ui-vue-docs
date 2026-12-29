@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "Opacity",
+ "lkm6qguc": "Adds an opacity slider and an alpha channel to the value",
+ "6wzefr2w": "How many recent colors to keep",
+ "38npodj0": "Show a button to pick a color from the screen, where the browser supports it (Chrome, Edge)",
+ "i1khbhqj": "MColorPickerModal keeps working but will be removed in a later major. Use <0>MColorPicker</0> with <1>mode=\"modal\"</1> instead.",
+ "jrz6n3s0": "The same picker as MColorPicker in a dialog (built on MDialog): saturation/brightness area, hue slider, eyedropper, HEX/RGB/HSL fields, recent colors and preset swatches. The color only applies on confirm; the preview shows it next to the original (click the original to go back).",
+ "w51bc2mq": "Color Picker Modal",
+ "he78l9su": "Opens from any trigger; v-model only changes when the user confirms.",
+ "wfmz6u56": "alpha adds an opacity slider; the confirmed value is #rrggbbaa when the color isn't fully opaque.",
+ "m8z5bv6w": "Selected color in hex format (v-model): #rrggbb, or #rrggbbaa when alpha is on and the color isn't opaque",
+ "ftx3vs3e": "Preset color swatches shown in the dialog",
+ "rdr0sbhi": "Remember confirmed colors and show them above the presets (localStorage, shared by every picker)",
+ "932wbqh7": "Emitted when a color is confirmed — powers v-model. Only fires on confirm, not while dragging"
+}

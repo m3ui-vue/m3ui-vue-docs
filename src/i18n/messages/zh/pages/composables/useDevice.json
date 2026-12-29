@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "响应式地跟踪视口是否为手机尺寸的 composable，无论有多少组件调用，背后都只有一个共享的 window resize 监听器。使用服务端渲染时，它以传给 <0>createM3UI({ initialState: { viewport } })</0> 的视口为初始值（Nuxt 模块把它存在 cookie 里），因此手机从服务端起就能拿到移动版标记，而不是加载后再切换。",
+ "yryfrgiz": "移动端检测",
+ "0ol7ba2p": "响应式 composable，跟踪视口是否为手机尺寸（< 768px）。",
+ "q60061u7": "断点固定为 <0>768px</0>，目前不可配置",
+ "h7nwp8cs": "resize 监听器是共享的：无论有多少组件调用 <1>useDevice()</1>，<0>window</0> 上都只会挂一个，内部使用引用计数",
+ "uy43nq7d": "最后一个使用者卸载后，监听器会自动移除；之后有新的使用者挂载时，会重新添加（并重新读取一次）",
+ "206vkcer": "useDevice() 返回的对象。",
+ "pl6u9ipt": "window.innerWidth 小于 768px 断点时为 true。在浏览器中，首次渲染时就是正确的；使用服务端渲染时，取传给 createM3UI 的视口（Nuxt 模块的视口 cookie），否则为 false"
+}

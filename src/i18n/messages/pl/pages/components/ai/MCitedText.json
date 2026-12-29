@@ -1,0 +1,13 @@
+{
+ "z9v9v8hk": "Tekst ze znacznikami cytowań: każde <0>[1]</0> lub <1>[1, 3]</1> staje się komponentem <2>MSourceCitation</2> z kartą podglądu. Działa podczas strumieniowania odpowiedzi (znacznik pojawia się, gdy dotrze nawias zamykający) i w slocie <4>#content</4> komponentu <3>MAiMessage</3>. Numer bez źródła pozostaje tekstem. To nie jest komponent M3.",
+ "c1ddjohn": "Strumieniowanie, zsynchronizowane ze źródłami",
+ "oz93bdrq": "Uruchom strumieniowanie odpowiedzi i patrz, jak pojawiają się znaczniki; najedź na jeden z nich, aby podświetlić jego źródło.",
+ "j4erc478": "Chipy",
+ "sd5fa92h": "variant=\"chip\" pokazuje witrynę każdego źródła zamiast jego numeru.",
+ "kby7oh70": "Tekst ze znacznikami [1] lub [1, 3]; puste wiersze dzielą akapity",
+ "91eo2ikw": "Źródła, które numerują znaczniki, od 1",
+ "at3245dt": "Wygląd znaczników",
+ "4hlikstn": "Znacznik pod wskaźnikiem lub z fokusem, do podświetlenia wiersza w MSourceList",
+ "j0tbwjfh": "Wskaźnik lub fokus wszedł na znacznik albo go opuścił",
+ "xc0sv7m3": "Zastępuje zawartość każdej karty podglądu"
+}

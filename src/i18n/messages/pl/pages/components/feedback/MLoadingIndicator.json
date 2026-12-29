@@ -1,0 +1,16 @@
+{
+ "285w5id2": "Wskaźnik ładowania M3 Expressive – powoli się obracając, bez przerwy przekształca się między zaokrąglonymi kształtami (miękki rozbłysk, ciastko, pięciokąt, pigułka, słońce, owal) na słabo tłumionej sprężynie. Dostępny w wariancie zwykłym i z kontenerem (na kole). Kształty to prawdziwe wielokąty MaterialShapes, takie, jakie rysuje Compose.",
+ "aaja9z38": "Wskaźniki ładowania",
+ "w0upuqqb": "Zwykły kształt w każdym kolorze oraz wariant z kontenerem (na kole).",
+ "bzc4rf14": "Prop size określa cały zajmowany obszar (w wariancie z kontenerem aktywny kształt jest w nim proporcjonalnie mniejszy).",
+ "vx0jsrjm": "Z progress (od 0 do 1) wskaźnik pokazuje, jak bardzo zaawansowane jest zadanie, tak jak określony LoadingIndicator z Compose: koło, które rośnie w miękki rozbłysk i wykonuje przy tym pół obrotu w lewo. Zwykły lub z kontenerem.",
+ "q1e8wl1l": "Własne kształty",
+ "m9rd7cy3": "shapes przyjmuje dowolną sekwencję nazw MaterialShapes, jak LoadingIndicator(polygons) z Compose: wskaźnik nieokreślony przechodzi przez nie w pętli (ostatni przekształca się z powrotem w pierwszy), a określony przechodzi od pierwszego do ostatniego, w miarę jak rośnie progress.",
+ "cnspph1a": "Cały zajmowany obszar w px. Aktywny kształt jest w nim nieco mniejszy (proporcja 38/48), a w wariancie z kontenerem skaluje się do 55% rozmiaru.",
+ "h5eu88tt": "Umieszcza kształt w wypełnionym kole kontenera i zmienia jego kolor na rolę OnXContainer zamiast samej roli X",
+ "y2txxgjj": "Kolor aktywnego kształtu (oraz kontenera, jeśli jest włączony)",
+ "8dyw1rks": "aria-label dla roli status wskaźnika – w razie braku używany jest tekst z locale („Ładowanie”)",
+ "heykyy33": "Zmienia wskaźnik w określony (LoadingIndicator(progress) z Compose): od 0 do 1, z przycinaniem do zakresu. Koło przekształca się w miękki rozbłysk i w miarę wzrostu obraca się w lewo o maksymalnie 180°; zmiany są płynne, zgodnie z ProgressIndicatorDefaults.ProgressAnimationSpec. Dla technologii wspomagających jest to progressbar. Pomiń, aby uzyskać nieokreśloną pętlę",
+ "gmz6j7o4": "Czy zmiana postępu następuje płynnie, czy jest rysowana od razu (dla wartości, która już podąża za czymś na żywo, np. za palcem)",
+ "k8udyvzz": "Własna sekwencja kształtów M3 (nazwy MaterialShapes, które przyjmuje MShape, co najmniej dwie) zamiast domyślnych siedmiu, jak LoadingIndicator(polygons) z Compose: w pętli albo, z progress, od pierwszego do ostatniego w całym zakresie. Tak jak domyślne, są rysowane z prawdziwych wielokątów"
+}

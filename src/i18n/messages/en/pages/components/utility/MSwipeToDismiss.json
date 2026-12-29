@@ -1,0 +1,16 @@
+{
+ "o60zm0s5": "Content you can swipe left or right to dismiss, uncovering a background behind it, like the archive and delete actions behind a message. Swipe past the threshold or flick it to dismiss; anything less springs back. Vertical scrolling keeps working on touch screens. Once swiped away it stays there, so you decide what happens next: remove the item, or bring it back by setting v-model to settled.",
+ "y9s7kesz": "Archive and Delete",
+ "h39ee6bg": "Swipe right to archive, left to delete. The background changes color once letting go would dismiss.",
+ "xcyx9ye2": "Swipe to Toggle",
+ "rlblk67p": "Reset v-model when it's dismissed and the row slides back: here a swipe either way marks a task done or not done.",
+ "os6i66eq": "State (v-model). It stays dismissed until you set it back to settled, which animates it back",
+ "lz2rx5wm": "Allow swiping in the reading direction (right in left-to-right languages)",
+ "erv1hkg5": "Allow swiping against the reading direction (left in left-to-right languages)",
+ "5x7wle67": "Turns the swipe gesture off",
+ "80ia2o2e": "How far, in px, the content has to move before releasing dismisses it (a quick flick dismisses sooner)",
+ "zxpej46v": "Emitted when it settles in a new state",
+ "zffzyw36": "Emitted when the content is swiped away",
+ "tylr8upx": "The content that moves. Give it a background so it covers what is behind",
+ "l3d2uymk": "What the swipe uncovers. Receives { direction, target, progress }: the side being swiped, the state it would settle in if released now, and how far it has moved (0 to 1)"
+}

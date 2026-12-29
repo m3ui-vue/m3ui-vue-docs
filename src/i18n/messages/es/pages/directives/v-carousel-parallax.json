@@ -1,0 +1,11 @@
+{
+ "mca86gst": "El carouselParallaxScrollEffect de Compose: en los elementos de una fila o columna común con scroll, cada elemento se enmascara al acercarse a los bordes y su contenido se desplaza en contra del scroll, un paralaje que da un carrusel sin contenedor y de varias proporciones (elementos de distintos tamaños). La intensidad depende de la relación de aspecto del elemento, como en Compose.",
+ "qqp918w3": "Fila de varias proporciones",
+ "pgmdkzxv": "Una fila de imágenes de distintos anchos con scroll horizontal, cada una con v-carousel-parallax=\"28\". Haz scroll: los elementos que entran y salen se enmascaran y su imagen se desliza.",
+ "bl4o9zdh": "Un port de <0>Modifier.carouselParallaxScrollEffect</0> de Compose (las fórmulas de máscara, traslación e intensidad), dibujado con <1>clip-path</1> y <2>translate</2>; se refleja de derecha a izquierda",
+ "5zv83ovo": "Va en los elementos de cualquier contenedor de scroll, no en MCarousel, cuyos elementos tienen todos el mismo tamaño y se enmascaran con sus keylines",
+ "691sr8ve": "Qué acepta v-carousel-parallax",
+ "gpgvgywi": "Radio de las esquinas de la máscara (px o cualquier longitud CSS), el shape de Compose",
+ "xmelzk4a": "Desactivado",
+ "5w75wh04": "radius, scroller (elemento, selector o ventana; por defecto: el ancestro con scroll más cercano), disabled"
+}

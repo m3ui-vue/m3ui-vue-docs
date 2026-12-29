@@ -1,0 +1,17 @@
+{
+ "35kmqjwy": "Führt eine Funktion aus, wenn außerhalb eines Elements gedrückt wird: Schließe so dein eigenes Panel, Popover oder Inline-Bearbeitungsfeld. Die Menüs, Auswahlfelder und Dialoge der Bibliothek tun das bereits von selbst.",
+ "n3hgrrqn": "Ein Panel schließen",
+ "8bshtuwm": "Öffne das Panel und klicke irgendwo anders hin. Der Toggle-Button ist ausgenommen, ein Klick darauf schaltet also um, statt zu schließen und wieder zu öffnen.",
+ "afn2rvrq": "Inline-Bearbeitung",
+ "e8wdg75d": "Klicke auf den Titel, um ihn zu bearbeiten; ein Klick irgendwo anders beendet die Bearbeitung. Mit event: 'click' tut es das Markieren von Text mit Loslassen außerhalb nicht.",
+ "0s2ltwd5": "Sie lauscht erst nach dem Event, durch das das Element gemountet wurde, sodass der Klick, der ein Panel geöffnet hat, es nicht sofort wieder schließt",
+ "jp2ngwhj": "Nur die primäre Taste zählt (Linksklick, Touch, Stift): Ein Rechtsklick außerhalb schließt nichts",
+ "t41ciovd": "Inhalt, den das Element anderswohin teleportiert (ein im Panel geöffnetes Menü), liegt im DOM nicht darin: Nimm seinen Selektor in <0>exclude</0> auf",
+ "b9shziiq": "Was v-click-outside annimmt",
+ "41nirvgb": "Der Handler, mit den Standardwerten",
+ "ixokdh3l": "Der Handler und seine Einstellungen",
+ "m6cq781e": "Wird mit dem Event aufgerufen, das außerhalb gelandet ist",
+ "ree37ctp": "Elemente oder CSS-Selektoren, die ebenfalls als innerhalb zählen: der Button, der das Panel umschaltet, ein Popup, das das Panel nach <body> teleportiert",
+ "3nlk4448": "'pointerdown' (Standard) reagiert schon zu Beginn des Drückens, wie Menüs; 'click' erst am Ende, sodass das Hinausziehen beim Markieren von Text nicht zählt",
+ "vt3ywa6p": "Ausgeschaltet, solange true"
+}

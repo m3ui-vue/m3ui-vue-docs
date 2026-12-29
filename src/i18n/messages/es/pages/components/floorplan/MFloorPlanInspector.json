@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Edita lo que está elegido en un MFloorPlan: una mesa (nombre, lugares, forma, tamaño, ángulo; separar su unión), varias mesas (unirlas), una zona (nombre, color, tamaño), una pared (grosor, una esquina para eliminar) o decoración (nombre, tamaño, ángulo, el lado de una puerta). Un encabezado nombra lo elegido y reúne sus acciones como botones de icono: bloquear (para que no se mueva mientras se edita el resto), duplicar, eliminar y cerrar. El ángulo llega a los rectos con un toque y gira 15° con los botones de al lado; los tamaños van en la unidad de <0>measure</0> del plano (metros, celdas…). Un slot por tipo agrega campos propios, con un <1>update</1> que entra en el historial de deshacer del plano. Todos los controles tienen un área táctil de 48px.",
+ "p4q2e6iu": "Un campo propio",
+ "878minah": "Elige una mesa: el slot #table agrega un interruptor Wheelchair access, que se guarda en table.data. Haz Shift + clic en dos mesas para unirlas.",
+ "uxdtthz1": "Sobre el plano, en celdas",
+ "0faxxbul": "placement en overlay: una tarjeta sobre la esquina del plano que aparece mientras hay algo elegido, sin quitarle espacio. measure está en celdas de 60 unidades, con pasos de media celda. En un teléfono, la tarjeta ocupa el ancho de la parte inferior y se contrae hasta su encabezado.",
+ "cgpm90qw": "El plano, cuando el inspector no está dentro de su slot #overlay",
+ "a2h4qiuj": "Colores que se ofrecen para las zonas: roles de M3 o colores CSS",
+ "uvrlyu6r": "Botones de unir (varias mesas) y separar (una mesa unida)",
+ "oio1068r": "Los campos tonales de M3 Expressive",
+ "caaggkvv": "inline: solo el contenido, en un contenedor tuyo. side: un panel siempre presente (junto al plano, o debajo en un teléfono), que indica qué hacer mientras no hay nada elegido. overlay: una tarjeta flotante que solo aparece cuando hay algo elegido, para ponerla sobre el plano como elemento hermano (no en su slot #overlay, que se mueve al desplazar); en un teléfono es tan ancha como su contenedor y se contrae hasta su encabezado",
+ "hh3w85ax": "Disposición para teléfono: la tarjeta flotante a todo el ancho, con contraer en lugar de cerrar",
+ "je6bfmhx": "Debajo de los campos de una mesa: { table, update } (update(patch) es un paso de deshacer)",
+ "7fvsv406": "Debajo de varias mesas elegidas: { ids }",
+ "pyt3ddm7": "Debajo de los campos de una zona: { area, update }",
+ "v6lajo0f": "Debajo de los campos de una pared: { wall, update }",
+ "f24s35up": "Debajo de los campos de un elemento de decoración: { item, kind, update }",
+ "pbmnt3v0": "Cuando no hay nada elegido (inline y side)"
+}

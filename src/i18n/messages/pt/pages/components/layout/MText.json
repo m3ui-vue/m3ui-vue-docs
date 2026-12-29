@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "Escala tipográfica",
+ "bkaj81pk": "Enfatizada",
+ "20xtc8dz": "Cor do texto",
+ "e8eqdl11": "Alinhamento do texto",
+ "rjdhqidj": "Corta o texto com reticências quando não cabe",
+ "q1awq1m6": "Renderiza qualquer uma das 15 variantes tipográficas do Material 3, com uma tag HTML semântica escolhida automaticamente.",
+ "aiha4eoc": "As 15 variantes tipográficas do Material 3.",
+ "7gpeimhn": "O M3 Expressive dá a cada estilo um par enfatizado: o mesmo tamanho, altura da linha e espaçamento entre letras, com mais peso. Adicione -emphasized a qualquer variante, por exemplo para o item selecionado, um número importante ou um título principal.",
+ "8ed49ks2": "Cores e peso",
+ "xo11xe4o": "Diferentes combinações de cor e peso.",
+ "6p7tukad": "Corte do texto",
+ "xrbhylpw": "Corte em uma linha e limite de várias linhas.",
+ "7dic27c6": "Variante tipográfica da escala do Material 3; adicione -emphasized (headline-large-emphasized…) para o par com mais peso do M3 Expressive",
+ "073pkw0n": "Tag HTML a renderizar (escolhida automaticamente conforme a variante: h1/h2/h3 para display/headline, p para title/body, span para label)",
+ "27wal95f": "Limita o texto a um número específico de linhas",
+ "gd4lui7c": "Substitui o peso da fonte"
+}

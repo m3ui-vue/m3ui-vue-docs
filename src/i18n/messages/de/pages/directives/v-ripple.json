@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "Der Ripple von Material 3 beim Drücken, derselbe wie in den Buttons, Chips, Karten, Listen- und Menüeinträgen, segmentierten Buttons und Auswahlelementen der Bibliothek, auf jedem deiner eigenen Elemente: Kacheln, eigene Buttons, Zeilen. Er breitet sich von der Stelle aus, an der der Zeiger gedrückt hat, in der Textfarbe des Elements, sofern du keine andere angibst. Wird ein Bedienelement im Element gedrückt (ein Button in einer Karte), löst das keinen Ripple am Element aus. Um den Ripple überall auszuschalten, übergib <0>ripple: false</0> an <1>createM3UI()</1> oder setze <2>data-m3-ripple=\"off\"</2> auf <3><html></3>.",
+ "hh9hcrxu": "Setze v-ripple auf ein beliebiges Element. Er wird an den abgerundeten Ecken des Elements beschnitten, ganz ohne overflow-hidden.",
+ "gan0vhzb": "Übergib eine CSS-Farbe oder ein Token des Themes, damit er der Palette und dem Dunkelmodus folgt.",
+ "h7c3h4vj": "Ausschalten",
+ "mxc1x5ri": "Binde false oder { disabled } an den Zustand des Elements.",
+ "e31gscb4": "Buttons: rippleColor",
+ "tbtk517d": "Die Buttons der Bibliothek verwenden denselben Ripple und nehmen seine Farbe über die Prop rippleColor entgegen.",
+ "mawffni6": "Jeder Ripple wird in einer eigenen Ebene innerhalb des Elements gezeichnet, mit <0>border-radius: inherit</0>, sodass er dessen Ecken folgt, auch während sie animiert werden",
+ "xn97z7ua": "Ein Element mit <0>position: static</0> wird beim ersten Drücken auf <1>relative</1> gesetzt; bei absolute, fixed oder sticky bleibt die Position erhalten",
+ "ur5p0z0u": "Nur die primäre Taste startet einen Ripple (Linksklick, Touch, Stift); Rechtsklicks nicht",
+ "7iseyv27": "Verwende sie auf HTML-Elementen. Auf einer Komponente landet sie auf deren Wurzelelement, und bei Komponenten mit mehr als einer Wurzel ignoriert Vue sie",
+ "k5w6t5ov": "Das Aussehen des Ripples (450ms, 15 % Deckkraft) stammt aus der Klasse <0>.m3-ripple</0> im Theme-Stylesheet der Bibliothek",
+ "f0r0brkc": "Was v-ripple annimmt",
+ "9j398zbh": "Ripple an, in der Textfarbe des Elements",
+ "2vqeisqb": "Kein Ripple (dasselbe wie { disabled: true })",
+ "808pki9q": "Ripple an, in dieser CSS-Farbe (dasselbe wie { color })",
+ "1lyvyeg0": "Beide Einstellungen auf einmal",
+ "h2bxtz54": "Kein Ripple, solange true; binde es an den deaktivierten Zustand des Elements",
+ "vy02nzs4": "Beliebige CSS-Farbe oder Token (var(--color-primary)); Standard: currentColor",
+ "ae70i2sg": "Zeichnet den Ripple in diesem Element statt im Host, an dessen Form beschnitten (etwa die runde Ebene um ein Kontrollkästchen). Erhält den Host, sodass die Elemente eines v-for jeweils auf einen Teil von sich zeigen können: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "Wächst von der Mitte statt vom Zeiger aus, wie bei einem Auswahlelement"
+}

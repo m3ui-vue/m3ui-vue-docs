@@ -1,0 +1,11 @@
+{
+ "mca86gst": "carouselParallaxScrollEffect aus Compose: Auf den Elementen einer einfachen scrollenden Reihe oder Spalte wird jedes Element maskiert, wenn es sich den Rändern nähert, und sein Inhalt verschiebt sich gegen die Scrollrichtung. Diese Parallaxe ergibt ein Karussell im Stil uncontained mit gemischten Seitenverhältnissen (Elemente verschiedener Größe). Die Stärke richtet sich wie in Compose nach dem Seitenverhältnis des Elements.",
+ "qqp918w3": "Reihe mit gemischten Seitenverhältnissen",
+ "pgmdkzxv": "Eine horizontal scrollende Reihe aus verschieden breiten Bildern, jedes mit v-carousel-parallax=\"28\". Scrolle sie: Elemente, die herein- oder hinauskommen, werden maskiert, und ihr Bild gleitet.",
+ "bl4o9zdh": "Eine Portierung von <0>Modifier.carouselParallaxScrollEffect</0> aus Compose (Formeln für Maske, Verschiebung und Stärke), gezeichnet mit <1>clip-path</1> und <2>translate</2>; bei Leserichtung von rechts nach links gespiegelt",
+ "5zv83ovo": "Sie gehört auf die Elemente eines beliebigen Scroll-Containers, nicht auf MCarousel, dessen Elemente alle gleich groß sind und von seinen Keylines maskiert werden",
+ "691sr8ve": "Was v-carousel-parallax annimmt",
+ "gpgvgywi": "Eckenradius der Maske (px oder eine beliebige CSS-Länge), entspricht shape in Compose",
+ "xmelzk4a": "Aus",
+ "5w75wh04": "radius, scroller (Element, Selektor oder window; Standard: der nächste scrollende Vorfahre), disabled"
+}

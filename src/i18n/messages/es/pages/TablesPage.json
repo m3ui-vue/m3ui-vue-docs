@@ -1,0 +1,9 @@
+{
+ "g19ld7tw": "Componentes para mostrar datos tabulares con ordenamiento, búsqueda y paginación.",
+ "wtlqfd5f": "Una tabla simple: columnas ordenables, búsqueda, paginación y selección opcional.",
+ "wqlq6x2n": "Tabla con muchas funciones: redimensionar, fijar y ocultar columnas, agrupación, densidad, filas expandibles, exportación a CSV.",
+ "1mvovfag": "Tabla jerárquica con filas expandibles para datos anidados, como sistemas de archivos.",
+ "liougnld": "Renderizado virtualizado para desplazarse con fluidez por miles de filas.",
+ "7whzl2de": "Celdas editables como un pequeño Excel: fórmulas, control de relleno, copiar y pegar con Excel, filas inmovilizadas.",
+ "lqwf7577": "Filtros visuales (campo · operador · valor, todos / cualquiera, grupos) y filterRows() para aplicarlos a cualquier tabla."
+}

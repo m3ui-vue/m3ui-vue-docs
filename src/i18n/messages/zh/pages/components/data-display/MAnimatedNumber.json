@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "数字、时间或时长，各位数字以弹簧动画滚动到新值，如同里程表：每一位独立滚动，数值增大时向上，减小时向下，新增或消失的位数会展开和收起。支持应用语言下的任意 <0>Intl</0> 格式：货币、百分比、单位、紧凑数字、时钟和日期。屏幕阅读器读出的是数值，而不是逐位数字。大小和颜色的设置方式与文字相同。",
+ "qhfqcr4y": "计数器",
+ "9ggn964h": "从 99 → 100 可看到新的一位展开，从 100 → 99 可看到它收起。",
+ "jd58nxrl": "挂载时滚入",
+ "1vxjmvg6": "数据到达后才绘制的屏幕不会再改变数值，因此不会有任何滚动：from 为数字指定一个起始值，出现时从它滚入。减弱动效时会直接显示数值。",
+ "vyt3hane": "货币",
+ "jd3h87gc": "以欧元显示的购物车合计：分隔符和货币符号遵循 locale。",
+ "xif9fs1k": "实时数值",
+ "yhzzoj8g": "每两秒更新一次的价格：没有变化的数字保持不动。",
+ "w2qpvbuc": "任意格式",
+ "1c040ti6": "选择一种格式：各国货币自己的符号和分隔符、百分比、紧凑数字和单位。Intl.NumberFormat 接受的格式都可以使用。",
+ "uxfhnmcx": "时钟与计时器",
+ "co33uqnp": "Date 以时间形式滚动（Intl.DateTimeFormat，采用所在 locale 的时钟格式）；type=\"duration\" 把秒数显示为 m:ss，超过一小时则加上小时。分和秒的十位只在 0-5 之间滚动，因此 59 → 00 只需一步。",
+ "639jki20": "值：数字、表示时间的 Date，或表示时长的秒数",
+ "dw0md2q7": "number（Intl.NumberFormat）、datetime（Intl.DateTimeFormat；Date 或时间戳）或 duration（秒数显示为 h:mm:ss，仅在有小时时显示小时）。值为 Date 时默认为 datetime，否则为 number",
+ "drc1hb45": "对应类型的 Intl 选项：数字用 { style: 'currency', currency: 'EUR' }、{ style: 'percent' }、{ style: 'unit', unit: 'celsius' }、{ notation: 'compact' }；时间用 { timeStyle: 'medium' }（默认）、{ hour: '2-digit', minute: '2-digit' }、{ dateStyle: 'short' }。时长不使用它。使用美元符号的货币在任何语言中都会标明国家（AR$、MX$、US$）；设置 currencyDisplay 可得到 Intl 自身的输出（'symbol' 会把本地比索显示为单独的 $）",
+ "8thui66j": "格式所用的 BCP-47 语言（es-AR 对应阿根廷比索和分隔符）；默认为应用的 locale（lang）",
+ "e7714gej": "滚动所用的弹簧；默认为 Standard SlowSpatial（从容落定，没有明显回弹）。motionSprings 提供 M3 的各种弹簧",
+ "2h9hnz4y": "滚动到新值；设为 false（或系统启用了减弱动效）时直接跳到新值",
+ "6gouyyk4": "首次出现时从该值滚入（例如 0），适合数据就绪后才绘制的屏幕；不设置则直接显示首个值。时间用时间戳，时长用秒数"
+}

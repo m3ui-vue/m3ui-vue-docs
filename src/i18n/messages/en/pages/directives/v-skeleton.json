@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Turns the real element into its own loading placeholder: it keeps its size and corners, hides its content and takes MSkeleton's tint and animation, so the layout doesn't jump when the data arrives. No separate skeleton markup to keep in sync with the real one.",
+ "dl8dm1p8": "Profile card",
+ "uoy3qou7": "Each part of the card is its own placeholder; the card around them stays.",
+ "oznkciay": "Placeholder text while the data loads",
+ "c0lsway3": "Before the data exists, render the rows with stand-in text: it sizes each placeholder, so the list keeps the height it will have.",
+ "l7951vle": "The content stays in the layout, only invisible: it's what gives the placeholder its size. An empty element has none, so give it stand-in text or a size",
+ "gq1lxi92": "While loading, the element's background, text color, border and shadow give way to the placeholder, it ignores the pointer, and it's <0>aria-busy</0>",
+ "qds4cjty": "Corners come from the element: <0>rounded-full</0> on a line of text gives the pill shape of MSkeleton's text variant. Inline text that should be only as wide as itself needs an inline or <1>items-start</1> parent",
+ "8fp10qqp": "With reduced motion it doesn't animate. For placeholders with no real element behind them, use <0>MSkeleton</0>",
+ "wjpnrkad": "What v-skeleton accepts",
+ "rcfgsceg": "Shows the placeholder while true (pulse animation)",
+ "rrv1c3g9": "Loading and the animation",
+ "knz09sp6": "Shows the placeholder while true",
+ "8dy148wg": "MSkeleton's animations (default 'pulse')"
+}

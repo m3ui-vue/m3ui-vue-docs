@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "细分隔线，水平或垂直，可带居中的标签。",
+ "001kgyda": "分隔线",
+ "4kwlgfuw": "水平和垂直分隔线，可带标签。",
+ "g0eh3xed": "粗细与颜色",
+ "dpegbw55": "Compose 的 HorizontalDivider / VerticalDivider 参数：以 px 为单位的粗细，以及任意 M3 角色或 CSS 颜色。",
+ "kyp3w4b5": "波浪",
+ "ev07dwr6": "不属于 M3（额外提供）：把线条绘制成波浪进度指示器的波浪形。可搭配标签使用，也支持垂直方向，启用 animated 后还会流动。",
+ "53nib79m": "渲染为垂直分隔线（填满 flex 容器的高度）",
+ "wodf1jjm": "分隔线中间的文字标签（仅限水平方向）",
+ "w294pcmw": "增加左侧外边距（ml-16），与带前置图标的内容对齐",
+ "6nr16cot": "线条粗细，单位 px（M3 DividerTokens.Thickness：1dp）",
+ "al3wameg": "线条颜色：M3 角色（outline-variant、primary…）或任意 CSS 颜色",
+ "c85dtpr0": "把线条绘制成波浪，与波浪进度指示器相同（额外提供：M3 分隔线是直的）",
+ "8zpte8yw": "wavy：单个波浪的长度，单位 px",
+ "lwwmyt1l": "wavy：波浪距线条中心的高度，单位 px",
+ "8dwv44ml": "wavy：波浪朝起始端流动，每秒一个波长（减弱动效时停止）"
+}

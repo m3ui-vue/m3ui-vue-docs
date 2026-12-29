@@ -1,0 +1,14 @@
+{
+ "rhk465a6": "Um popup com seu próprio conteúdo em um ponto de um <0>MMap</0>, na superfície do tema, aberto e fechado por um v-model. O popup de um marcador é o slot #popup dele; este serve para todo o resto: um clique no mapa, um resultado de pesquisa, um elemento.",
+ "jwo1rxuz": "Um popup onde você clica",
+ "b1twj1i2": "Clique em qualquer lugar do mapa: o popup vai até lá com as coordenadas do ponto e um botão para copiá-las. O botão de fechar (ou outro clique) o fecha.",
+ "nwj3trkr": "Posição. Obrigatório.",
+ "5a44kxlg": "Visível (v-model): false quando o usuário o fecha.",
+ "2fzx2dy0": "Exibe um botão de fechar.",
+ "rmh22voy": "Fecha-o quando o mapa é clicado.",
+ "ikada08c": "O lado de lngLat em que fica; por padrão, o lado com espaço.",
+ "thjcsw2x": "Deslocamento a partir de lngLat: pixels, [x, y] ou um por lado ({ bottom: [0, -38], … }). Por padrão, nenhum: a ponta toca o ponto.",
+ "5ujziecx": "Largura máxima.",
+ "tywsxdqk": "Fechado pelo botão de fechar ou por um clique no mapa (closeOnClick): é o que faz v-model:open funcionar.",
+ "2fflnz2z": "O conteúdo do popup: qualquer coisa, inclusive componentes da biblioteca."
+}

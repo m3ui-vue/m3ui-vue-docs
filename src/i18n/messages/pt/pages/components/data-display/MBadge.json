@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "Um pequeno indicador numérico, de texto ou de ponto sobreposto a outro elemento, como um botão de ícone ou um avatar.",
+ "x1z7ty1e": "Selo",
+ "ryyjbm7k": "Selos numéricos, indicadores de ponto e variantes de cor.",
+ "4fr7rsak": "Texto e conteúdo personalizado",
+ "orrhxhjb": "Como o Badge(content) do Compose, um selo grande pode ter qualquer conteúdo curto: texto, ou um ícone pelo slot #content.",
+ "w9jlixlo": "Posição",
+ "2vwktb4n": "Coloque o selo em qualquer canto com a prop position.",
+ "ximz7f67": "Sobreposição",
+ "ina0jw4e": "Controle quanto o selo se sobrepõe ao conteúdo: outside, edge ou inside.",
+ "gl0rnipv": "Valor numérico do selo",
+ "nqim3w56": "Texto curto para um selo grande, como \"Novo\" ou \"!\" (o Badge(content) do Compose); ocupa o lugar de count",
+ "mpe7uapl": "Mostra um ponto pequeno em vez de um número",
+ "tjrsfha7": "Cor do selo",
+ "3a190nh7": "Valor máximo antes de mostrar \"N+\". Pode ser definido para o app inteiro com createM3UI({ defaults: { MBadge: { max } } }) (Configuração › Padrões globais), que os selos das abas também seguem",
+ "0q4pvhaf": "Canto onde o selo é colocado. start/end seguem a direção de leitura (top-end é o canto superior direito, ou o superior esquerdo da direita para a esquerda); left/right são sempre esse canto",
+ "e8d90ygv": "Quanto o selo se sobrepõe ao conteúdo",
+ "t1wdckmx": "O elemento sobre o qual o selo fica",
+ "nl4ljuxg": "Conteúdo próprio curto para um selo grande (um ícone, texto com estilo), como o Badge(content) do Compose; mostra o selo mesmo sem outras props, no lugar de text/count"
+}

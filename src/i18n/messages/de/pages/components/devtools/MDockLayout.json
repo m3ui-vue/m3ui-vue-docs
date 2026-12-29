@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "Ein Arbeitsbereich wie in einer IDE: Die Fläche teilt sich nebeneinander oder übereinander, beliebig tief (jede Trennlinie ist ein MSplitter), und jeder Teil ist eine Gruppe von Panels mit Tabs (MEditorTabs). Zieh einen Tab aus seiner Reihe, um ihn anzudocken: auf die linke, rechte, obere oder untere Hälfte einer anderen Gruppe, um sie zu teilen, auf ihre Mitte, um ihn zu ihren Tabs zu legen, oder an einen Rand des gesamten Layouts, mit einer Vorschau, die dorthin federt, wo er landet. Das Layout ist ein einfacher JSON-Baum in <0>v-model</0>, ein Arbeitsbereich lässt sich also speichern und wiederherstellen, und die exportierten Funktionen <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> und Co. ändern es per Code. Keine M3-Komponente.",
+ "nlgxkrh2": "Ein Arbeitsbereich",
+ "i7299x43": "Zieh einen Tab (etwa Terminal) aus seiner Reihe auf die rechte Hälfte der Editoren oder ganz an den Rand des Arbeitsbereichs. Zieh an den Trennlinien. Doppelklicke auf eine leere Stelle einer Tab-Reihe oder verwende ihren ⤢-Button, um eine Gruppe zu maximieren (Escape stellt sie wieder her). Ein Rechtsklick auf einen Tab bietet „Rechts teilen“ / „Unten teilen“ ohne Ziehen. Das Panel Layout JSON zeigt das v-model, während es sich ändert; Save layout und Restore bewahren es im localStorage auf. Escape bricht ein Ziehen ab.",
+ "v1haiqlv": "Schmal: eine Tab-Reihe",
+ "pgycgv53": "Unterhalb von compactWidth (standardmäßig 600px) weichen die Teilungen einer einzigen Reihe mit allen Panels, der Arbeitsbereich funktioniert also auch auf dem Smartphone. Das Layout selbst bleibt erhalten, bis wieder Platz ist.",
+ "4ziepudy": "Layoutfunktionen",
+ "o9ptofm4": "Reine Funktionen auf dem Baum, die jeweils einen neuen zurückgeben: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, dazu <6>dockGroups()</6>, <7>dockPanelIds()</7> und <8>dockFindPanel()</8> zum Auslesen. In eine andere Gruppe verschobene Panels werden dort neu eingebunden; ein Tab-Wechsel innerhalb einer Gruppe erhält ihren Zustand.",
+ "vw90jc7m": "Das Layout: ein Baum aus Teilungen { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } und Gruppen { type: group, id, panels: string[], active? }. Einfaches JSON: speichern und zum Wiederherstellen zurückgeben",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: was der Tab jedes Panels zeigt",
+ "9uam8kcw": "Tabs lassen sich innerhalb einer Reihe umsortieren und docken anderswo an, wenn man sie herauszieht",
+ "disdpboc": "Gib false zurück, damit ein Panel offen bleibt (z. B. um erst zu fragen, ob gespeichert werden soll)",
+ "9xoc21zi": "Die ID der maximierten Gruppe",
+ "5s13ia1q": "Schmaler als dieser Wert (px) kommen alle Panels in eine einzige Tab-Reihe",
+ "6tq2vj9g": "Kleinster Anteil einer Teilung, in Prozent",
+ "5ribmqej": "Der Inhalt eines Panels, nach seiner ID",
+ "cfbdipz1": "Jedes Panel ohne eigenen Slot",
+ "t242tvya": "Sichtbar, wenn kein Panel offen ist",
+ "5kkrcyxp": "Das Layout hat sich geändert: durch Ablegen, eine Trennlinie oder einen umsortierten, geöffneten oder geschlossenen Tab",
+ "4cgo0h3a": "Eine Gruppe wurde maximiert oder wiederhergestellt",
+ "kcule8h1": "Ein Panel wurde geschlossen (nachdem beforeClose zugestimmt hat)",
+ "38fqyayx": "Ein Panel wurde durch Ziehen oder über ein Menü angedockt (target null: der Rand des Layouts)"
+}

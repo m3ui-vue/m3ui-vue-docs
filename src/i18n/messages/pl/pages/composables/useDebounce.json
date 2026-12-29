@@ -1,0 +1,13 @@
+{
+ "hwgfccfd": "Uruchamia funkcję dopiero wtedy, gdy jej wywołania na chwilę ustaną: wyszukiwanie w trakcie pisania bez żądania przy każdym klawiszu, zapis wersji roboczej, gdy użytkownik przerwie pisanie. Oczekujące wywołanie przepada, gdy komponent zostaje odmontowany.",
+ "890ggpyv": "Wyszukiwanie w trakcie pisania",
+ "gd2pfld5": "Pisz szybko: jedno żądanie zostanie wysłane 400ms po tym, jak przestaniesz.",
+ "3osl0c4c": "Wywołaj go w <0>setup</0>: rejestruje hook odmontowania, który anuluje oczekujące wywołanie",
+ "a9co8hnm": "Tylko na końcu: <0>fn</0> uruchamia się po przerwie, nigdy przy pierwszym wywołaniu",
+ "8prjeew5": "Jeśli chodzi o samo pole tekstowe, prop <0>debounce</0> i zdarzenie <1>@debounced</1> w MTextField robią to samo bez tego composable",
+ "quo907n8": "Czeka, aż wywołania ustaną na ms milisekund, a potem raz wywołuje fn z ostatnimi argumentami",
+ "iiq2rvgk": "Funkcja, której wywołania mają być opóźniane",
+ "liqgmd2v": "Czas bez wywołań w milisekundach, po którym uruchamia się fn",
+ "64729xvq": "Wywołuj to zamiast fn; każde wywołanie zaczyna odliczanie od nowa",
+ "yx8tex96": "Porzuca oczekujące wywołanie. Uruchamia się też samo, gdy komponent zostaje odmontowany"
+}

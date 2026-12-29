@@ -1,0 +1,23 @@
+{
+ "25wtnbf6": "Wzory, wykresy, macierze i statystyka opisowa do aplikacji edukacyjnych, kalkulatorów, notatników i raportów. Wyrażenia czyta własny parser biblioteki (<0>2x^2 - sin(x)/3</0>, <1>√(1-x²)</1>, <2>|x| + 3!</2>): bez <3>eval</3> i bez zależności; ten sam parser oblicza, rysuje wykresy, różniczkuje i zapisuje TeX (<4>useMathExpr</4>).",
+ "s0m5q7t0": "Ponadto <0>useUnits</0> przelicza i formatuje jednostki, a <1>MMarkdown</1> dzięki propowi <4>math</4> składa wzory <2>$…$</2> i <3>$$…$$</3>.",
+ "g8eggbjg": "Krzywe y = f(x), parametryczne i biegunowe na siatce, którą przesuwasz i powiększasz palcami: śledzenie, miejsca zerowe i ekstrema, pola z całką, styczne, punkty do przeciągania.",
+ "fzgdtps1": "Powierzchnia 3D z = f(x, y) lub parametryczna, cieniowana skalą kolorów M3 w prostopadłościanie z opisanymi osiami: obracanie, powiększanie palcami, klawisze, śledzenie. Bez WebGL.",
+ "efe5uabr": "F(x, y) jako strzałki w kolorze zależnym od siły, linie pola przez punkty startowe, które można przeciągać, i cząstki płynące wzdłuż pola.",
+ "4pdw14tc": "Liczby zespolone jako wektory do przeciągania, sumy i iloczyny rysowane razem z konstrukcją oraz kolorowanie dziedziny f(z).",
+ "fw6nsc4z": "Tablica w stylu GeoGebry: punkty, proste, okręgi, wielokąty, przecięcia i prostopadłe, które pozostają poprawne podczas przeciągania. v-model w formacie JSON.",
+ "is4c4fdu": "Wierzchołki i krawędzie z teorii grafów, skierowane i ważone, z układami siłowym, kołowym, warstwowym i drzewiastym oraz wyróżnionymi najkrótszymi ścieżkami.",
+ "7dc0ri06": "Edytor macierzy w nawiasach, z wyznacznikiem, macierzą odwrotną, rzędem i postacią schodkową oraz listą wszystkich operacji na wierszach w dokładnych ułamkach.",
+ "c6mkuc54": "Oś liczbowa z podziałką opisaną w twoim języku, przedziałami otwartymi i domkniętymi, półprostymi i punktami, które przeciągasz, a one przyciągają się do podziałki.",
+ "94bl8yqs": "Przeciągaj kąt po okręgu jednostkowym i obserwuj sinus, cosinus i tangens jako odcinki, z dokładnymi wartościami dla kątów szczególnych.",
+ "az7sgyq1": "Ułamki jako paski lub koła, których części zamalowujesz dotknięciem, do porównywania i szukania ułamków równych, także z całościami.",
+ "ioiwq5cz": "Kalkulator naukowy z podglądem na żywo, stopniami lub radianami, pamięcią, Ans, obsługą klawiatury i historią, na ekspresywnych przyciskach.",
+ "q3f5vf31": "Tabele prawdy z wyrażenia logicznego zapisanego słowami, symbolami lub kodem, z kolumnami kroków, wyróżnieniami i ćwiczeniami.",
+ "u30syn1o": "Automaty skończone (DFA i NFA) jako diagramy stanów, które edytujesz i uruchamiasz krok po kroku na danych wejściowych, z determinizacją i minimalizacją.",
+ "ap8wvcgm": "Próba w skrócie: liczebność, średnia, mediana, dominanta, odchylenie standardowe, kwartyle, minimum i maksimum, sformatowane w języku aplikacji.",
+ "59pcr16y": "Jak rozkłada się próba: przedziały według reguły, liczby lub granic, liczebności / procenty / gęstość, krzywa normalna, linie średniej i mediany, dymki.",
+ "usbv7kil": "Wykresy pudełkowe do porównywania grup: kwartyle, wąsy Tukeya, wartości odstające i średnia, w pionie lub w poziomie.",
+ "qos92beo": "Rozwiązanie lub dowód krok po kroku: wyrażenia z uzasadnieniem, zwijane kroki pośrednie, odsłaniane po jednym.",
+ "3kcsli5y": "Wzór złożony przez KaTeX, w tekście lub jako blok, z TeX-a albo zwykłego wyrażenia. Także jako dyrektywa v-math.",
+ "suvelv4d": "Pole do wpisywania wzoru, z podglądem po złożeniu, klawiaturą symboli i błędem składni pokazanym tam, gdzie wystąpił."
+}

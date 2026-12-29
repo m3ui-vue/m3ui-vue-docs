@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "O título acima do título principal",
+ "up6ar2td": "O seletor de intervalo de datas disposto na própria página, o <0>DateRangePicker</0> do Compose: um cabeçalho com o título, o intervalo como título principal e um botão para digitar as duas datas, acima dos meses: os dias da semana fixos no topo e todos os meses de yearRange um abaixo do outro, com rolagem (VerticalMonthsList do Compose; sem setas nem grade de anos). Enquanto se escolhe, ele tem 568dp de altura (ContainerHeight); dê a ele uma classe de altura para mudar isso. Um clique começa o intervalo, o seguinte o termina, e um dia anterior começa de novo. Para um campo que o abre, use o MDateRangePicker; para uma caixa de diálogo, o MDateRangePicker com mode=\"modal\" (o mesmo conteúdo).",
+ "brnx8arr": "Seletor de intervalo de datas",
+ "rubnermc": "Escolha um início e um término; a faixa os une. Escolher de novo começa outro intervalo.",
+ "ibf39j7b": "Entrada do intervalo de datas",
+ "kdluwpn0": "display-mode=\"input\" começa no DateRangeInput do Compose: campos de início e de término lado a lado. Um término anterior ao início mostra “Intervalo de datas inválido” e o intervalo não muda.",
+ "wsbeb0dk": "Intervalo selecionado (v-model); veja o tipo DateRange na página do MDateRangePicker. Muda a cada etapa: end é null enquanto o intervalo está pela metade",
+ "56wrz3kt": "A grade do mês ou as duas datas digitadas na ordem do locale (DisplayMode do Compose). v-model:display-mode guarda a escolha do botão",
+ "4egyrffe": "O título acima do título principal; false o oculta. Padrão: “Selecionar intervalo” do locale (“Inserir datas” ao digitar)",
+ "dxhkapx1": "Exibe o título principal com o intervalo (“Data de início - Data de término” enquanto não há um)",
+ "0vhxkx9t": "Quais dias podem ser escolhidos, além de min/max (SelectableDates.isSelectableDate do Compose); false o mostra desativado e o recusa quando digitado",
+ "htrcejmu": "Quais anos podem ser escolhidos (SelectableDates.isSelectableYear): um ano excluído fica desativado, com todos os seus dias",
+ "iktyyv1h": "Os meses que a lista percorre (todos os meses desses anos) e os anos em que uma data digitada pode cair",
+ "nwrxqz6t": "Locale dos nomes de meses e dias e da ordem das datas digitadas. Na falta dele, usa o locale configurado no app (createM3UI({ locale }))",
+ "fx3dmx9x": "O intervalo a cada etapa; é o que faz v-model funcionar",
+ "s1tolg5f": "O título principal: por padrão, “início - término”"
+}

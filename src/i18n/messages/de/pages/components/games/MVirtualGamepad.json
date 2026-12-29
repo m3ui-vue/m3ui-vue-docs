@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "Ein Touch-Gamepad auf dem Bildschirm für Webspiele auf Smartphones und Tablets: ein analoger Joystick mit Deadzone (oder ein D-Pad), Aktionstasten ABXY (oder A / B), Schultertasten, Select / Start und optional ein rechter Stick. Für mehrere Finger zugleich gemacht: Jede Gruppe verfolgt ihren eigenen Zeiger, ein Finger kann über die Aktionstasten oder das D-Pad gleiten (Diagonalen drücken zwei Richtungen), und der Stick federt beim Loslassen zurück. Lies es über Events aus (<0>stick</0>, <1>press</1>, <2>release</2>) oder frag <3>state()</3> in deiner Spielschleife ab. Haptisches Feedback beim Drücken. Jedes Bedienelement ist für Tastatur und Screenreader auch ein echter Button (Leertaste / Enter halten es, Pfeiltasten drücken einen fokussierten Stick). Bleibt auf RTL-Seiten von links nach rechts. Keine Komponente der M3-Spezifikation. Am besten auf einem Touchscreen auszuprobieren.",
+ "6cclaziy": "Das Schiff fliegen",
+ "gnq3zzt0": "Die Seite fragt state() in jedem Frame ab: Der Stick lenkt, B gehalten gibt Schub, A feuert. Die Anzeige zeigt die analogen Werte nach der Deadzone.",
+ "l6zml2m6": "Retro-D-Pad",
+ "0jafvget": "left=\"dpad\" und right=\"ab\", über press-Events ausgelesen: Jeder Druck bewegt die Figur um eine Kachel (lass den Daumen über das Pad gleiten).",
+ "cacp35js": "Zwei Sticks",
+ "o75f3c1j": "Beide Sticks, Schulter- und Menütasten, über Events ausgelesen (probier zwei Daumen gleichzeitig).",
+ "dpnpe6wm": "Über eine Template-Ref: <0>state()</0> liefert <1>{ left, right, buttons }</1> (die Sticks und ein Set der gehaltenen Tasten) für eine Spielschleife, dazu <2>isPressed(button)</2>.",
+ "6mlrhic2": "Die linke Gruppe",
+ "kku5bihb": "Aktionstasten",
+ "pc09zvpg": "Ein zweiter analoger Stick neben den Aktionstasten",
+ "1rh5ocib": "Schultertasten L und R",
+ "ndc4ejq0": "Select und Start in der Mitte",
+ "xvyqcw9e": "Anteil des Stick-Radius, der als 0 gilt (Werte außerhalb werden auf 0…1 umgerechnet)",
+ "6lmf4e5e": "Größe der Bedienelemente",
+ "vfat955v": "Kurzes haptisches Feedback bei jedem Druck (haptic() der Bibliothek, durch eine native Shell ersetzbar)",
+ "xkremrbb": "Barrierefreier Name (Standard: „Gamepad“ aus der Locale)",
+ "iya5nmao": "Ein Stick wurde bewegt: x nach rechts / y nach unten in -1…1 (wie bei der Gamepad API), angle in Grad",
+ "34e26n2x": "Eine Taste wurde gedrückt: 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "Eine Taste wurde losgelassen",
+ "b7yp75sj": "Inhalt einer Aktionstaste anstelle ihres Buchstabens"
+}

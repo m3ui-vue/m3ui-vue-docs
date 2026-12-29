@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "Eine leise Art, etwas Neues anzukündigen: ein pulsierender Punkt darauf. Nichts öffnet sich, bevor er angeklickt wird, und einmal gelesen ist er für immer weg.",
+ "apay524d": "Neuigkeiten",
+ "26zsh8mr": "Klicke auf einen Punkt. Er wird über seine id gemerkt, zusammen mit den Touren von useTour().",
+ "botz7oz1": "Worunter er nach dem Lesen gemerkt wird",
+ "68bcbsq4": "Titel der Karte und barrierefreier Name des Punkts",
+ "qnb11xvx": "Text der Karte",
+ "pu8atcdw": "Ein Bild über dem Text",
+ "5jjx2qan": "Startet diese Tour (eine ID von defineTour()), statt die Karte zu öffnen",
+ "vr7lg043": "Ändere den Wert, um den Punkt auch denen wieder zu zeigen, die ihn schon gelesen haben",
+ "vwg8vfbl": "Auf welcher Seite des Elements die Karte sitzt",
+ "ee7zswav": "Die Ecke, auf der der Punkt sitzt",
+ "8srqj6hy": "Farbrolle des Punkts",
+ "jcs2v47u": "Der Punkt wurde angeklickt",
+ "ydhk8m5j": "Die Karte wurde geschlossen oder die Tour gestartet: Der Punkt verschwindet",
+ "dbaq6opc": "Worum es geht; der Punkt sitzt auf seiner Ecke",
+ "k5s2p7me": "Ersetzt Titel und Text der Karte"
+}

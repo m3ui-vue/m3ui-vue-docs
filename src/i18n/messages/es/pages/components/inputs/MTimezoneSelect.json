@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "Un desplegable, o un diálogo con búsqueda (teléfonos).",
+ "v9ivt27w": "Como en MAutocomplete.",
+ "13gda9jb": "Validación, como en MTextField (ver MForm).",
+ "px59q9hy": "Un selector de zona horaria: todas las zonas IANA que conoce el navegador, con su diferencia UTC y su ciudad (\"UTC−03:00 · Buenos Aires\"), ordenadas por diferencia y con búsqueda por ciudad, región o diferencia (escribe −03 o Tokyo). El v-model es el nombre IANA, listo para Intl o para tu servidor. Las diferencias son las de hoy, así que cambian con el horario de verano. Construido sobre <0>MAutocomplete</0>.",
+ "nr391gx4": "Tu zona, y qué hora es allí",
+ "x37t7oep": "detect hace que el primero empiece en la zona de este navegador; la línea de abajo da formato a la hora actual en la zona elegida. El segundo es uno simple, con un texto de ayuda.",
+ "nal3rf92": "El nombre IANA de la zona horaria (v-model): 'America/Argentina/Buenos_Aires'.",
+ "bxfauyku": "Empieza en la zona del usuario cuando el v-model está vacío.",
+ "seiz0r8u": "Solo estas zonas, en lugar de todas las que conoce el navegador.",
+ "yyfrmjkh": "Por defecto, el del locale: \"Zona horaria\".",
+ "jvuhc3p8": "Se eligió una zona (su nombre IANA), o se borró."
+}

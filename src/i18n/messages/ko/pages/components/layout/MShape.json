@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "콘텐츠를 Material 3의 실제 \"expressive\" 도형 35가지 중 하나로 자르거나, 콘텐츠가 없으면 채워진 도형을 렌더링합니다. <0>shape</0>를 바꾸면 바로 바뀌지 않고 스프링으로 새 윤곽선에 모핑합니다.",
+ "wny2l3sg": "클릭하면 모핑",
+ "19ju72y1": "CSS 전환이 아니라 프레임마다 계산하는 실제 스프링 물리입니다. 도형을 클릭해 보세요.",
+ "5n6jcrz7": "콘텐츠 자르기",
+ "ew2kvezd": "기본 slot을 사용하면 MShape가 이미지든 그라데이션이든 안에 있는 것을 도형대로 자릅니다. 고정된 픽셀 상자에 묶이지 않고 완전히 반응형입니다.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "도형을 고르고, 모핑 속도를 조정하고, animate를 켜고 끄며 스프링을 직접 느껴 보세요.",
+ "p9l0ytao": "35가지 도형 모두",
+ "pqjchvhu": "MaterialShapes.kt의 전체 카탈로그입니다.",
+ "f76gut15": "M3의 Expressive 도형 35가지 중 하나. 예: 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "기본 slot에 콘텐츠가 없을 때(장식용 단색 도형)만 쓰이는 SVG fill. background-color가 아니므로 bg-*가 아니라 text-* 클래스나 fill prop으로 색을 지정할 것",
+ "17my2cdh": "shape가 바뀔 때 스프링으로 새 윤곽선에 모핑. false이면 즉시 바뀜",
+ "yrvmk96u": "모핑 스프링의 속도에 곱하는 배수. 강성과 감쇠를 함께 조정하므로 스프링의 성격은 그대로이고 빠르기만 달라짐"
+}

@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "在 min/max 的基础上决定哪些日期可选（Compose 的 SelectableDates.isSelectableDate）：每个日期都以 YYYY-MM-DD 的形式传入并调用一次；返回 false 则显示为禁用，键入时也会拒绝",
+ "tbyr53t8": "打开时的模式：月份网格，或按 locale 的顺序键入日期（Compose 的 initialDisplayMode = DisplayMode.Input）。v-model:display-mode 会为下次打开保留切换按钮的选择",
+ "f5enj0vo": "键入范围",
+ "iktyyv1h": "列表可滚动的月份（这些年份的每个月），以及键入的日期可落入的年份",
+ "h3uuxdi2": "MDateRangePickerModal 仍可使用，但会在之后的某个主版本中移除。请改用 <0>MDateRangePicker</0> 并设置 <1>mode=\"modal\"</1>，或在 <3>MDialog</3> 中使用 <2>MDateRangePickerInline</2>。",
+ "y018dchs": "居中显示的模态日期范围选择器，即放在对话框中的 Compose DateRangePicker：高亮所选范围的月份网格，或通过头部的切换按钮键入两个日期，最上面一行是关闭按钮和“保存”（与 Compose 的 DateRangePickerSample 排布相同）。其内容与 MDateRangePickerInline（直接放在页面中的选择器）和 MDateRangePicker 的 mode=\"modal\" 相同。",
+ "2c95b2i9": "模态日期范围选择器",
+ "5f3n2zo0": "模态日期范围选择器。在对话框中选择开始和结束日期，并高亮所选范围。星期固定在顶部，月份在其下方滚动。在手机上全屏，在更宽的窗口中为对话框：打开时调整窗口大小，可以看到它切换。",
+ "d57xgw3p": "display-mode=\"input\" 让它打开时显示 Compose 的 DateRangeInput：开始和结束两个输入框，按 locale 的顺序输入。结束早于开始（或开始晚于结束）时会显示“日期范围无效”，且不会采用。",
+ "qehj6tem": "选中的日期范围（v-model），参见 MDateRangePicker 页面上的 DateRange 类型",
+ "tinisged": "'auto'：在手机上全屏，在更宽的窗口中为对话框（窗口短边不超过 480px 时全屏，即 MDC-Android 的 MaterialDatePicker 对范围选择器的规则），调整窗口大小时实时切换，不会丢失选择。true 始终占满屏幕（Compose 的 DateRangePickerSample，fillMaxSize）；false 始终打开居中的 360px 对话框，最高 568dp",
+ "nqhtadl7": "确认按钮的文字，默认为当前 locale 中的“保存”",
+ "0vbokbrl": "确认结束日期时触发，用于支持 v-model"
+}

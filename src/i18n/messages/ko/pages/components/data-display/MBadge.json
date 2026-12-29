@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "아이콘 버튼이나 아바타 같은 다른 요소 위에 겹쳐 놓는 작은 숫자, 텍스트, 점 표시기입니다.",
+ "x1z7ty1e": "배지",
+ "ryyjbm7k": "숫자 배지, 점 표시기, 색상 변형.",
+ "4fr7rsak": "텍스트와 커스텀 콘텐츠",
+ "orrhxhjb": "Compose의 Badge(content)처럼 큰 배지에는 짧은 콘텐츠를 무엇이든 담을 수 있습니다. 텍스트를 넣거나 #content slot으로 아이콘을 넣어 보세요.",
+ "w9jlixlo": "위치",
+ "2vwktb4n": "position prop으로 배지를 원하는 모서리에 놓습니다.",
+ "ximz7f67": "겹침",
+ "ina0jw4e": "배지가 콘텐츠와 겹치는 정도를 outside, edge, inside로 조절합니다.",
+ "gl0rnipv": "숫자 배지의 값",
+ "nqim3w56": "큰 배지에 표시할 짧은 텍스트. 예: \"New\", \"!\"(Compose의 Badge(content)). count를 대신함",
+ "mpe7uapl": "숫자 대신 작은 점 표시",
+ "tjrsfha7": "배지 색상",
+ "3a190nh7": "\"N+\"로 표시하기 전의 최댓값. createM3UI({ defaults: { MBadge: { max } } })로 앱 전체에 설정할 수 있으며(설정 › 전역 기본값), 탭의 배지에도 적용됨",
+ "0q4pvhaf": "배지를 놓을 모서리. start/end는 읽기 방향을 따르고(top-end는 오른쪽 위, 오른쪽에서 왼쪽 방향이면 왼쪽 위), left/right는 항상 그 모서리",
+ "e8d90ygv": "배지가 콘텐츠와 겹치는 정도",
+ "t1wdckmx": "배지가 놓이는 요소",
+ "nl4ljuxg": "Compose의 Badge(content)처럼 큰 배지에 넣는 짧은 커스텀 콘텐츠(아이콘, 스타일을 적용한 텍스트). text/count 대신 배지만 단독으로 표시함"
+}

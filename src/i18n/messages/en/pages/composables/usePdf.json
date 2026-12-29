@@ -1,0 +1,19 @@
+{
+ "ph95mk01": "Loads a PDF with pdf.js and exposes what a viewer needs: its pages and their sizes, the outline, metadata, a text search over every page, thumbnails, download and print, and the password flow. MPdfViewer is built on it; use it for a thumbnail grid, a search, or a viewer of your own. Available from the <0>/pdf</0> entry point, with <1>pdfjs-dist</1> installed.",
+ "fqztn0fi": "Thumbnails and Search",
+ "qpmd3j1g": "Every page as a picture, and a search through the whole document with each match in context.",
+ "pbddao2d": "The PDF; a new one replaces the document",
+ "x4q6cbxj": "A password to try first (needsPassword handles the rest)",
+ "35s478kr": "Send cookies with a cross-origin URL",
+ "bmdalfka": "pdf.js's worker URL, or setPdfWorker() once for the app",
+ "qthio35j": "pdf.js's document proxy, and the pdfjs-dist module, once loaded",
+ "dcd0slv3": "Loading state, download progress (0 to 1), and the failure",
+ "wzn1dvve": "The password flow of an encrypted file",
+ "r0mnogoq": "Page count, and each page's size in points (filled in the background)",
+ "v4jih8ad": "The bookmarks, resolved to pages; title, author, dates…",
+ "204ujvw8": "Every match in every page, with its context (case and accent insensitive by default)",
+ "n0p83s61": "A picture of a page as an object URL, cached",
+ "w4mkvptf": "A page's indexed text, or pdf.js's page proxy",
+ "9ixdnqsu": "A link destination to a page",
+ "mog102oc": "The file's bytes; save it; print it"
+}

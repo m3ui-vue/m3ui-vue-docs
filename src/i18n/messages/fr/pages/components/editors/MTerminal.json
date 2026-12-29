@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "Un émulateur de terminal construit sur xterm.js : une sortie statique préremplie, ou une saisie au clavier entièrement interactive.",
+ "qzxd5i30": "MTerminal nécessite <0>@xterm/xterm</0> et <1>@xterm/addon-fit</1> comme peer dependencies. Installez-les avec : <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Émulateur de terminal avec des lignes de sortie préremplies.",
+ "kcbwcfjl": "Terminal interactif",
+ "cfcckmpo": "Un terminal qui accepte une vraie saisie au clavier : cliquez à l’intérieur et essayez de taper une commande. Il utilise une ref de template pour appeler les méthodes d’instance ci-dessous (write/writeln/clear) depuis le gestionnaire de l’événement line.",
+ "h5yf22zg": "variant=\"expressive\" : une tuile tonale avec un badge d’icône, et le terminal peint sur la même surface tonale (il suit la palette et le mode sombre). variant=\"expressive-contained\" le place sur une tuile de surface à l’intérieur d’un cadre tonal. Cette apparence ne vient pas de la spécification M3 (M3 n’a pas de composant d’édition) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut.",
+ "vl0qq7ex": "Méthodes d’instance (par ref de template)",
+ "9wqv1soa": "MTerminal expose quelques méthodes impératives pour piloter la sortie de l’extérieur ; elles servent ci-dessus à répondre aux commandes saisies.",
+ "2uixybwb": "Lignes affichées au départ",
+ "c5k5itc7": "Désactive la saisie",
+ "2hzc8oot": "Texte de la barre de titre",
+ "zy1acfpa": "Hauteur minimale",
+ "3bsh8pyp": "L’apparence : 'standard' est le terminal avec contour ; 'expressive', une tuile tonale avec des coins très grands, un badge d’icône et le terminal dessiné sur la même surface tonale ; 'expressive-contained' le dessine sur une tuile de surface à l’intérieur d’un cadre tonal. Cette apparence ne vient pas de la spécification M3 (M3 n’a pas de composant d’édition) : elle reprend le vocabulaire M3 Expressive des tableaux et du calendrier. createM3UI({ expressive: true }) en fait la valeur par défaut.",
+ "pytriwgd": "Émis pour chaque frappe ou bloc de données brut que xterm reçoit (hors readonly)",
+ "lr709kj8": "Émis avec le texte en mémoire tampon lorsque l’utilisateur appuie sur Entrée ; c’est l’événement habituel pour traiter une commande validée"
+}

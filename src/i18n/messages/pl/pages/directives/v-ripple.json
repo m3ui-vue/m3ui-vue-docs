@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "Efekt ripple z Material 3 przy naciśnięciu, ten sam, którego używają w bibliotece przyciski, chipy, karty, elementy list i menu, przyciski segmentowe i kontrolki wyboru, na dowolnym twoim elemencie: kafelkach, własnych przyciskach, wierszach. Rozchodzi się od miejsca naciśnięcia, w kolorze tekstu elementu, chyba że podasz inny. Naciśnięcie kontrolki wewnątrz elementu (przycisku w karcie) nie wywołuje efektu na samym elemencie. Aby wyłączyć ripple wszędzie, przekaż <0>ripple: false</0> do <1>createM3UI()</1> albo ustaw <2>data-m3-ripple=\"off\"</2> na <3><html></3>.",
+ "hh9hcrxu": "Dodaj v-ripple do dowolnego elementu. Efekt jest przycinany do jego zaokrąglonych narożników, bez potrzeby używania overflow-hidden.",
+ "gan0vhzb": "Przekaż kolor CSS albo token motywu, aby podążał za paletą i trybem ciemnym.",
+ "h7c3h4vj": "Wyłączanie",
+ "mxc1x5ri": "Powiąż false albo { disabled } ze stanem elementu.",
+ "e31gscb4": "Przyciski: rippleColor",
+ "tbtk517d": "Przyciski biblioteki używają tego samego efektu ripple, a jego kolor przyjmują przez prop rippleColor.",
+ "mawffni6": "Każdy ripple jest rysowany we własnej warstwie wewnątrz elementu, z <0>border-radius: inherit</0>, więc dopasowuje się do jego narożników, nawet gdy są animowane",
+ "xn97z7ua": "Element z <0>position: static</0> przy pierwszym naciśnięciu dostaje <1>relative</1>; element absolute, fixed lub sticky zachowuje swoje pozycjonowanie",
+ "ur5p0z0u": "Ripple uruchamia tylko główny przycisk (lewy przycisk myszy, dotyk, pióro); prawy – nie",
+ "7iseyv27": "Używaj go na elementach HTML. Na komponencie trafia na jego element główny, a Vue ignoruje go w komponentach, które mają więcej niż jeden taki element",
+ "k5w6t5ov": "Wygląd efektu ripple (450ms, krycie 15%) pochodzi z klasy <0>.m3-ripple</0> w arkuszu stylów motywu biblioteki",
+ "f0r0brkc": "Co przyjmuje v-ripple",
+ "9j398zbh": "Ripple włączony, w kolorze tekstu elementu",
+ "2vqeisqb": "Bez ripple (to samo co { disabled: true })",
+ "808pki9q": "Ripple włączony, w podanym kolorze CSS (to samo co { color })",
+ "1lyvyeg0": "Oba ustawienia naraz",
+ "h2bxtz54": "Bez ripple, gdy true; powiąż ze stanem wyłączenia elementu",
+ "vy02nzs4": "Dowolny kolor CSS lub token (var(--color-primary)); domyślnie currentColor",
+ "ae70i2sg": "Rysuje ripple w tym elemencie zamiast w tym, na którym jest dyrektywa, przycięty do jego kształtu (np. okrągła warstwa wokół pola wyboru). Funkcja otrzymuje element z dyrektywą, więc elementy z v-for mogą wskazać każdy swoją część: (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "Rozchodzi się od środka zamiast od wskaźnika, jak w kontrolce wyboru"
+}

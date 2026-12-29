@@ -1,0 +1,23 @@
+{
+ "25wtnbf6": "Formulas, plots, matrices and descriptive statistics for teaching apps, calculators, notebooks and reports. Expressions are read by a parser of the library's own (<0>2x^2 - sin(x)/3</0>, <1>√(1-x²)</1>, <2>|x| + 3!</2>): no <3>eval</3>, no dependency; the same parser evaluates, plots, differentiates and writes TeX (<4>useMathExpr</4>).",
+ "s0m5q7t0": "Also: <0>useUnits</0> converts and formats units, and <1>MMarkdown</1> typesets <2>$…$</2> and <3>$$…$$</3> with its <4>math</4> prop.",
+ "g8eggbjg": "Curves y = f(x), parametric and polar on a grid you pan and pinch: tracing, roots and extremes, areas with their integral, tangents, draggable points.",
+ "fzgdtps1": "A 3D surface z = f(x, y) or parametric, shaded with an M3 color ramp in a box with its numbers: orbit, pinch, keys, tracing. No WebGL.",
+ "efe5uabr": "F(x, y) as arrows colored by strength, streamlines through draggable seeds and particles flowing along the field.",
+ "4pdw14tc": "Complex numbers as draggable vectors, sums and products drawn with their construction, and domain coloring of f(z).",
+ "fw6nsc4z": "A GeoGebra-style board: points, lines, circles, polygons, intersections, perpendiculars that stay true while you drag. JSON v-model.",
+ "is4c4fdu": "Graph theory nodes and edges, directed and weighted, with force, circular, layered and tree layouts and highlighted shortest paths.",
+ "7dc0ri06": "A matrix editor between brackets with determinant, inverse, rank and echelon form, every row operation listed in exact fractions.",
+ "c6mkuc54": "A number line with ticks labeled in your language, open and closed intervals, rays, and points you drag that snap.",
+ "94bl8yqs": "Drag an angle round the unit circle and see sine, cosine and tangent as segments, with exact values at the special angles.",
+ "az7sgyq1": "Fractions as bars or pies you tap to shade, for comparing and finding equivalent fractions, wholes included.",
+ "ioiwq5cz": "A scientific calculator with live preview, degrees or radians, memory, Ans, keyboard input and a history, on expressive buttons.",
+ "q3f5vf31": "Truth tables from a boolean expression in words, symbols or code, with step columns, highlights and exercises.",
+ "u30syn1o": "Finite automata (DFA and NFA) as state diagrams you edit and run on an input step by step, with determinize and minimize.",
+ "ap8wvcgm": "A sample at a glance: count, mean, median, mode, standard deviation, quartiles, min and max, formatted in the app’s language.",
+ "59pcr16y": "How a sample spreads: bins by rule, count or edges, counts / percents / density, a normal curve, mean and median lines, tooltips.",
+ "usbv7kil": "Box-and-whisker plots to compare groups: quartiles, Tukey whiskers, outliers and the mean, vertical or horizontal.",
+ "qos92beo": "A step-by-step solution or proof: expressions with their justification, collapsible substeps, revealed one step at a time.",
+ "3kcsli5y": "A formula typeset by KaTeX, inline or as a block, from TeX or a plain expression. Also the v-math directive.",
+ "suvelv4d": "A field for typing a formula, with its typeset preview, a symbol keyboard and the parse error where it is."
+}

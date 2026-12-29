@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "Reakcja haptyczna, o którą proszą komponenty: długie naciśnięcie, które coś podnosi (v-long-press, MGantt, MResourceTimeline, MFlow, MFloorPlan), naciśnięcie klawisza (MPosKeypad), odrzucone upuszczenie. Domyślnie to krótki impuls <0>navigator.vibrate</0>, którego iOS nie ma, a niektóre WebView w Androidzie ignorują; w natywnej powłoce podłącz jej haptykę raz przez <1>setHapticHandler</1>, a użyją jej wszystkie komponenty.",
+ "1tp7uiau": "Każdy typ",
+ "hhzpug4h": "Na telefonie z Androidem każdy przycisk wibruje. Zapisuj wywołania w dzienniku, aby zobaczyć, co dostaje handler.",
+ "xie5kyrp": "Natywna haptyka (Capacitor)",
+ "nwhgt4hn": "Handler dla <0>@capacitor/haptics</0>, ustawiany raz przy starcie:",
+ "oz2fnafk": "Eksportowane też z <0>/kit</0>, dla wtyczek, których komponenty mają reagować tak samo",
+ "2dl97owf": "Handler jest globalny (jeden na stronę), a nie osobny dla każdego komponentu",
+ "hm5z2suk": "Komponenty proszą o haptykę tylko tam, gdzie robiły to wcześniej: opcja <0>haptic</0> dyrektywy v-long-press i prop <1>haptics</1> komponentu MPosKeypad nadal ją wyłączają",
+ "boyafpo2": "Odtwarza reakcję haptyczną dla type przez bieżący handler. Nigdy nie zgłasza wyjątku",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff' (nazwy z HapticFeedbackType z Compose)",
+ "9vq1a40c": "Zastępuje sposób odtwarzania reakcji haptycznej we wszystkich komponentach aplikacji",
+ "suc510xx": "Twój własny; null przywraca navigator.vibrate"
+}

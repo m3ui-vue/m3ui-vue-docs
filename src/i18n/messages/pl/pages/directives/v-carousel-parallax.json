@@ -1,0 +1,11 @@
+{
+ "mca86gst": "carouselParallaxScrollEffect z Compose: na elementach zwykłego przewijanego wiersza lub kolumny każdy element jest maskowany, gdy zbliża się do krawędzi, a jego treść przesuwa się przeciwnie do przewijania. Ta paralaksa daje karuzelę bez kontenera, z elementami o różnych proporcjach i rozmiarach. Siła efektu zależy od proporcji elementu, tak jak w Compose.",
+ "qqp918w3": "Wiersz o różnych proporcjach",
+ "pgmdkzxv": "Przewijany w poziomie wiersz obrazów o różnej szerokości, każdy z v-carousel-parallax=\"28\". Przewiń go: elementy wchodzące i wychodzące są maskowane, a obraz w nich się przesuwa.",
+ "bl4o9zdh": "Przeniesienie <0>Modifier.carouselParallaxScrollEffect</0> z Compose (wzory maski, przesunięcia i intensywności), rysowane przez <1>clip-path</1> i <2>translate</2>; w układzie od prawej do lewej odbite lustrzanie",
+ "5zv83ovo": "Stosuje się ją na elementach dowolnego kontenera przewijania, a nie w MCarousel, gdzie wszystkie elementy mają ten sam rozmiar i są maskowane przez linie kluczowe",
+ "691sr8ve": "Co przyjmuje v-carousel-parallax",
+ "gpgvgywi": "Promień narożników maski (px lub dowolna długość CSS), czyli shape z Compose",
+ "xmelzk4a": "Wyłączone",
+ "5w75wh04": "radius, scroller (element, selektor lub window; domyślnie: najbliższy przewijany przodek), disabled"
+}

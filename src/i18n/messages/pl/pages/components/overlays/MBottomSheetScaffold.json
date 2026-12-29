@@ -1,0 +1,16 @@
+{
+ "g8pr6v71": "Ekran ze standardowym arkuszem dolnym Material 3: arkusz leży nad dołem treści bez scrimu, częściowo rozwinięty wystaje znad krawędzi, a z treści pod nim nadal można korzystać. Przeciągaj arkusz w górę i w dół (gdy jest całkiem rozwinięty, przewija się jego treść) albo stuknij uchwyt. Jeśli arkusz ma zasłaniać ekran scrimem, użyj <0>MBottomSheet</0>.",
+ "xcvk8fdu": "Standardowy arkusz dolny",
+ "jkaix15u": "Ekran w stylu mapy z listą miejsc w arkuszu. Przeciągnij go w górę (o ponad 56px albo szybkim przesunięciem), po pełnym rozwinięciu przewiń listę, a potem przeciągnij go z powrotem w dół od początku listy. Nie można go odsunąć z ekranu: odpowiada za to skipHiddenState, domyślnie włączone. peek-height ma wartość 80, aby nagłówek arkusza był widoczny pod uchwytem 48px; domyślne 56 pokazuje tylko uchwyt i górny skraj treści, jak w Compose.",
+ "kt6b7ug5": "Z możliwością ukrycia (skipHiddenState false)",
+ "jku3nh7q": "Gdy skip-hidden-state ma wartość false, arkusz można też zsunąć w dół poza ekran, a v-model przywraca go z powrotem.",
+ "a656ymla": "Stan arkusza (v-model): partial pokazuje jego część o wysokości peekHeight, expanded całość, a hidden nic",
+ "gbt04ge8": "Wysokość w px widocznej części częściowo rozwiniętego arkusza",
+ "llneydak": "Pomija stan ukryty, więc arkusza nie można odsunąć z ekranu. Ustaw false dla arkusza, który da się schować i przywrócić",
+ "ji8bijmo": "Pozwala przeciągać arkusz; przy false poruszają nim tylko v-model i uchwyt",
+ "xhh29gqg": "Maksymalna szerokość w px; na szerszym ekranie arkusz jest wyśrodkowany",
+ "qecmsnpo": "Treść ekranu. Dostaje dolny odstęp wewnętrzny równy peekHeight, aby nic nie chowało się pod wystającym arkuszem",
+ "d4edwsli": "Treść arkusza, pod uchwytem. Przewija się, gdy arkusz jest całkiem rozwinięty",
+ "5yk8x7h6": "Pasek aplikacji nad treścią (arkusz może się na niego wysunąć)",
+ "zguryvdv": "Emitowane, gdy po przeciągnięciu lub stuknięciu uchwytu arkusz ustali się w innym stanie – obsługuje v-model"
+}

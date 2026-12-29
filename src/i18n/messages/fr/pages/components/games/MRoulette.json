@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "Une roulette, européenne ou américaine, avec les cases dans l’ordre réel. Le plateau tourne dans un sens et la bille dans l’autre ; la bille quitte la piste, rebondit sur les séparateurs, tombe dans sa case et l’accompagne pendant que le plateau ralentit. <0>spin(number)</0> la fait tomber où vous le dites (depuis votre serveur pour de vrais paris) ; <1>spin()</1> tire une case au sort avec <2>crypto.getRandomValues</2>. Associez-la à MRouletteTable et à <3>settleRoulette()</3>.",
+ "qbqtwejx": "Plateau et historique",
+ "6tzspa0n": "Changez de variante ; les dix derniers numéros s’affichent en dessous.",
+ "ht3a454s": "Un numéro de votre choix, les couleurs du thème",
+ "0zglxf6t": "spin(17) tombe toujours sur le 17. Des cases dans les couleurs error et tertiary de la palette.",
+ "gm6hosnm": "Sans numéro, <0>spin()</0> tire chaque case avec la même probabilité, comme un plateau équitable : l’avantage de la maison vient des gains (<1>settleRoulette()</1> paie 35 contre 1 sur 37 ou 38 cases), pas du plateau.",
+ "tggqt4y5": "<0>#center</0> : contenu par-dessus le centre du plateau",
+ "12hpgbq5": "<0>spin(number?)</0> : lance la bille et se résout avec le numéro où elle s’arrête",
+ "9nd3mmvg": "<0>reset()</0> : la bille revient sur la piste, sans numéro marqué",
+ "2ay9gru2": "Règles exportées pour le client comme pour le serveur : <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Un seul zéro (37 cases) ou double zéro (38), dans l’ordre réel des cases",
+ "x46958wc": "Diamètre en px ; à défaut, 320px ou la largeur que lui donne une classe",
+ "ux6b2u85": "Millisecondes entre le lancer et l’arrêt de la bille",
+ "cck7memu": "Couleurs des cases ; par défaut, le rouge, le noir et le vert des casinos",
+ "ayadkfwr": "Garde le dernier numéro entouré sur le plateau",
+ "9s4lq1k9": "Nom accessible (par défaut, celui de la locale)",
+ "ofgujsp8": "La bille est lancée, avec la case où elle tombera",
+ "iz4mqsno": "La bille est à l’arrêt"
+}

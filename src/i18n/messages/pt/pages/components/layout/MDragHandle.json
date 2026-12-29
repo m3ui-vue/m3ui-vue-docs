@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "A alça de arrastar do Material 3: a pequena cápsula que as pessoas arrastam para redimensionar ou mover algo, quase sempre o divisor entre dois painéis. Em repouso é uma pílula fina na cor outline; ao ser segurada ou arrastada, cresce e passa a on-surface. Ela só desenha a alça: o arraste fica por sua conta (o MSplitter a usa no divisor).",
+ "r0gu5k4j": "Orientações",
+ "8qycw5mp": "Mantenha uma alça pressionada para ver seu visual pressionado.",
+ "09d1t4ev": "Redimensionar um painel",
+ "1867l4gy": "Coloque a alça no espaço de 24px entre dois painéis e passe dragging enquanto o ponteiro está pressionado.",
+ "xdztmrbr": "vertical é uma cápsula alta, para arrastar para os lados (entre painéis lado a lado); horizontal é uma larga, para arrastar para cima e para baixo",
+ "9ndkx45e": "Exibe o visual de arraste enquanto o pai está arrastando"
+}

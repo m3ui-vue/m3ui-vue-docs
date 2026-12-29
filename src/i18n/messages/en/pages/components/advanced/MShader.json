@@ -1,0 +1,23 @@
+{
+ "ncbkzlty": "A canvas container for hand-written shaders. Give it a GLSL fragment shader (Shadertoy-style — it runs on WebGL2 and works everywhere) and, optionally, a WGSL fragment shader that runs on WebGPU when the browser supports it. <0>renderer=\"auto\"</0> picks WebGPU whenever both a <1>wgsl</1> source and browser support are present, otherwise it falls back to WebGL2 — so the same component works as a drop-in on old and new browsers alike.",
+ "naxmc89m": "Basic: animated plasma (GLSL / WebGL2)",
+ "fgwp6d3w": "The classic Shadertoy starter shader — iTime, iResolution and a mainImage() function are all MShader needs.",
+ "l7ft59pd": "Advanced: raymarched scene, WGSL + WebGL2, custom uniforms, camera control",
+ "nfkusiq7": "A full raymarched 3D scene — three orbiting metaballs over a reflective checkered floor, soft shadows, specular highlights and fresnel rim lighting — written twice, once in GLSL and once in WGSL, sharing two reactive custom uniforms. renderer='auto' runs the WGSL/WebGPU path when supported, otherwise the GLSL/WebGL2 path, with no change needed from the consumer.",
+ "adz38sy5": "paused prop",
+ "oodzu755": "paused freezes both the render loop and the shader clock from mount, as a declarative alternative to the exposed pause()/play() methods used above.",
+ "z7hhe35d": "Real-world: animated hero background",
+ "8qoy6q0g": "The pattern for using MShader inside an actual layout: an absolutely-positioned wrapper behind the content (not a class override on MShader itself), a scrim for text contrast, and ordinary M3 components on top — including a couple of controls wired straight into the shader's own uniforms.",
+ "tg2rqj5s": "<0>Exposed (via template ref):</0><1>pause()</1>, <2>play()</2>, <3>restart()</3> for imperative playback control, plus <4>canvas</4> / <5>renderer</5> / <6>status</6> / <7>context()</7> — the raw canvas element, active backend, current status, and the raw <8>WebGL2RenderingContext</8>/<9>GPUDevice</9> for advanced use.",
+ "s0c5d755": "GLSL fragment shader (Shadertoy-style: define `mainImage(out vec4 fragColor, in vec2 fragCoord)`). Runs on WebGL2, the always-available baseline. Required — there is no default. Don't write `#version`, the precision or uniforms: MShader adds them, with `iTime`, `iResolution`, `iMouse`, `iFrame` and one per `uniforms` key.",
+ "04xuuenh": "Optional WGSL fragment shader (define `fs_main`). Runs on WebGPU when available and selected.",
+ "e6xlwoe3": "'auto' uses WebGPU when `wgsl` is set and supported, else WebGL2",
+ "w4oznvfo": "Custom uniforms, declared for you in GLSL (`float` for a number, `vec2`–`vec4` for an array). Keys are locked in when the shader compiles; values update every frame, so they can drive the shader from your own clock instead of `iTime`.",
+ "ntdhtxl3": "Freezes the render loop and the shader clock",
+ "3qawbn1l": "Device pixels per CSS pixel to render at. Lower it to render fewer pixels (a quality setting); the canvas resizes as soon as it changes.",
+ "gdvxwq19": "Emitted once the backend has initialized — which backend ended up driving the canvas",
+ "paks52v6": "Emitted on a shader compile/link error, or a WebGPU runtime error",
+ "a8zbn7tt": "Shown while the backend initializes (default: MSpinner)",
+ "c5qar1o5": "Shown when neither WebGL2 nor WebGPU is available at all",
+ "baumnaic": "Shown on a shader compile/link/runtime error, with the message"
+}

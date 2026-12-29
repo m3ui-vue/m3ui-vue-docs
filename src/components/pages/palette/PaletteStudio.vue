@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 /**
  * The Palette Builder as a creative tool: a hero painted in the scheme being built (the page's <h1> + intro go in
  * the default slot), the controls beside a stage with a live app screen in that scheme, its role swatches, and the
@@ -30,15 +31,15 @@ type ThemeMode = 'light' | 'dark'
 
 const builderMode = ref<BuilderMode>('generated')
 const modeOptions: SegmentedOption<BuilderMode>[] = [
-  { value: 'generated', label: 'Generated', icon: 'auto_awesome' },
-  { value: 'manual', label: 'Manual', icon: 'tune' },
+  { value: 'generated', label: tr('Generated'), icon: 'auto_awesome' },
+  { value: 'manual', label: tr('Manual'), icon: 'tune' },
 ]
 const themeMode = ref<ThemeMode>(
   typeof document !== 'undefined' && document.documentElement.classList.contains('dark') ? 'dark' : 'light',
 )
 const themeOptions: ButtonGroupOption<ThemeMode>[] = [
-  { value: 'light', label: 'Light', icon: 'light_mode' },
-  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
+  { value: 'light', label: tr('Light'), icon: 'light_mode' },
+  { value: 'dark', label: tr('Dark'), icon: 'dark_mode' },
 ]
 const paletteName = ref('my-brand')
 
@@ -50,26 +51,26 @@ const tertiaryHex = ref('#6E5676')
 
 const useGoogle = ref(true)
 const algorithmOptions: ButtonGroupOption<boolean>[] = [
-  { value: true, label: 'Dynamic color', icon: 'auto_awesome' },
-  { value: false, label: 'Classic', icon: 'gradient' },
+  { value: true, label: tr('Dynamic color'), icon: 'auto_awesome' },
+  { value: false, label: tr('Classic'), icon: 'gradient' },
 ]
 
 const variants: { value: SchemeVariant; label: string }[] = [
-  { value: 'tonal-spot', label: 'Tonal spot' },
-  { value: 'expressive', label: 'Expressive' },
-  { value: 'vibrant', label: 'Vibrant' },
-  { value: 'fidelity', label: 'Fidelity' },
-  { value: 'content', label: 'Content' },
-  { value: 'neutral', label: 'Neutral' },
-  { value: 'monochrome', label: 'Monochrome' },
-  { value: 'rainbow', label: 'Rainbow' },
-  { value: 'fruit-salad', label: 'Fruit salad' },
+  { value: 'tonal-spot', label: tr('Tonal spot') },
+  { value: 'expressive', label: tr('Expressive') },
+  { value: 'vibrant', label: tr('Vibrant') },
+  { value: 'fidelity', label: tr('Fidelity') },
+  { value: 'content', label: tr('Content') },
+  { value: 'neutral', label: tr('Neutral') },
+  { value: 'monochrome', label: tr('Monochrome') },
+  { value: 'rainbow', label: tr('Rainbow') },
+  { value: 'fruit-salad', label: tr('Fruit salad') },
 ]
 const variant = ref<SchemeVariant>('tonal-spot')
 const contrastOptions: SegmentedOption<string>[] = [
-  { value: '0', label: 'Standard' },
-  { value: '0.5', label: 'Medium' },
-  { value: '1', label: 'High' },
+  { value: '0', label: tr('Standard') },
+  { value: '0.5', label: tr('Medium') },
+  { value: '1', label: tr('High') },
 ]
 const contrastValue = ref('0')
 const contrast = computed(() => Number(contrastValue.value))
@@ -242,10 +243,10 @@ const seedHsl = computed(() => hexToHsl(primaryHex.value))
 
 // ── Role cards ──
 const keyRoles = [
-  { key: 'primary', label: 'Primary' },
-  { key: 'secondary', label: 'Secondary' },
-  { key: 'tertiary', label: 'Tertiary' },
-  { key: 'error', label: 'Error' },
+  { key: 'primary', label: tr('Primary') },
+  { key: 'secondary', label: tr('Secondary') },
+  { key: 'tertiary', label: tr('Tertiary') },
+  { key: 'error', label: tr('Error') },
 ]
 const surfaceRamp = [
   'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest',
@@ -312,7 +313,7 @@ const surfaceRamp = [
                 <span class="h-14 w-14 shrink-0 rounded-full shadow-elevation-1" :style="{ backgroundColor: effectiveSecondaryHex }" aria-hidden="true" />
                 <MColorPicker
                   v-model="secondaryHex"
-                  :label="autoSecondary ? 'Secondary (auto)' : 'Secondary'"
+                  :label="autoSecondary ? 'Secondary (auto)' : tr('Secondary')"
                   :disabled="autoSecondary"
                   :mode="pickerMode"
                   class="min-w-0 flex-1"
@@ -326,7 +327,7 @@ const surfaceRamp = [
                 <span class="h-14 w-14 shrink-0 rounded-[10px] shadow-elevation-1" :style="{ backgroundColor: effectiveTertiaryHex }" aria-hidden="true" />
                 <MColorPicker
                   v-model="tertiaryHex"
-                  :label="autoTertiary ? 'Tertiary (auto)' : 'Tertiary'"
+                  :label="autoTertiary ? 'Tertiary (auto)' : tr('Tertiary')"
                   :disabled="autoTertiary"
                   :mode="pickerMode"
                   class="min-w-0 flex-1"
@@ -484,7 +485,7 @@ const surfaceRamp = [
               :title="`${s} · ${tokenOf(s)}`"
               @click="pick(s)"
             >
-              <span class="truncate text-label-small">{{ ['Lowest', 'Low', 'Container', 'High', 'Highest'][i] }}</span>
+              <span class="truncate text-label-small">{{ [tr('Lowest'), tr('Low'), tr('Container'), tr('High'), tr('Highest')][i] }}</span>
               <span class="hidden truncate font-mono text-label-small opacity-70 @2xl:block">{{ tokenOf(s) }}</span>
             </component>
           </div>

@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Flecha",
+ "78gjpx5k": "El tooltip simple de MTooltip en cualquier elemento, sin envolverlo en un componente: una etiqueta corta para un botón de icono, un nombre recortado, un control que necesita una pista. Tiene el mismo aspecto y el mismo comportamiento que MTooltip.",
+ "5ho1mvq6": "Pasa el mouse por encima, llega a ellos con Tab o mantenlos presionados en un teléfono (la pulsación no hace clic en el botón).",
+ "kbodvlrm": "Posición y retardo",
+ "17kkq3o0": "Un objeto de opciones define el lado y el retardo al pasar el puntero.",
+ "hc4e7l5d": "{ caret: true } agrega una flecha que apunta al elemento, como caretShape de Compose (TooltipDefaults.caretSize, 16×8dp). Se alinea con el centro del elemento si el tooltip está encima o debajo, y queda a media altura si está al lado; se mueve con el tooltip cuando no hay espacio de su lado.",
+ "grvwp0f8": "Texto reactivo, y cómo desactivarlo",
+ "np6sy7td": "El texto sigue a su binding (incluso mientras está visible), y { disabled } lo desactiva.",
+ "steo50u2": "Responde como los tooltips de Compose: el mouse lo muestra al pasar por encima; el teclado, al dar el foco (no el foco de un clic); el dedo y el lápiz, con una pulsación larga, que anula el clic en que termina; tras una pulsación larga se oculta 1.5s después de levantar el dedo",
+ "2j69q8e2": "Escape lo oculta sin cerrar el diálogo que lo contenga, y cualquier scroll lo oculta",
+ "j19688on": "Mientras está visible, describe al elemento (<0>aria-describedby</0>); se agrega al final de <body>, así que ningún padre lo recorta",
+ "87g4n01e": "Para un tooltip enriquecido (título, contenido, acciones), usa <0>MTooltip</0> con <1>rich</1>",
+ "5kcgb78s": "Qué acepta v-tooltip",
+ "v7v43zab": "El texto, con los valores por defecto",
+ "qk5ptpqt": "El texto y sus ajustes",
+ "lek8cpdj": "El texto del tooltip; si está vacío, no se muestra nada",
+ "wgmau3ri": "Lado del elemento en el que aparece (por defecto, 'top'; start/end siguen la dirección del texto); pasa al lado opuesto cuando en el suyo no hay espacio, y no se sale de la ventana",
+ "t424qxxp": "Retardo antes de mostrarse al pasar el puntero o recibir el foco del teclado, en ms (por defecto, 600)",
+ "9hiihd91": "No se muestra nunca mientras es true",
+ "rjre06zx": "Una flecha que apunta al elemento (caretShape de Compose): true para la de 16×8 por defecto, o un tamaño en px. Sigue al tooltip cuando pasa al otro lado. Desactivada por defecto"
+}

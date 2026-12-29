@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "En dehors d’un MMap (un panneau latéral), passez-lui la carte : sa ref de template ou un getter qui la renvoie (() => props.map). À l’intérieur, appelez-le sans argument",
+ "ytad84vz": "Le MMap (sa ref de template) ou son contexte ; jusqu’à son montage, le résultat est vide et onReady attend",
+ "m90terlz": "Des filtres pour les calques d’un MMap qui conservent ceux que leur style possède déjà : un calque qui ne dessine que les parcs continue de le faire, quel que soit le filtre ajouté. MMapFilter (des chips pour les valeurs d’une propriété) repose dessus ; utilisez-le pour tout autre filtre : une plage, une date, une recherche, plusieurs propriétés à la fois. Disponible depuis le point d’entrée <0>/map</0>.",
+ "nnig459a": "Votre propre filtre par plage",
+ "62b23asr": "Un MSlider en mode plage sur la population des quartiers d’exemple : seuls ceux compris dans la plage restent sur la carte (survolez-les pour voir leurs chiffres).",
+ "s3g0zboy": "À l’intérieur d’un <MMap>. MMapFilter repose dessus",
+ "vsmz3v8e": "Filtre un calque avec une expression de filtre MapLibre, en plus du filtre que son style possède déjà (les deux s’appliquent) ; null rétablit celui du style",
+ "9xt2zcb1": "Les valeurs distinctes d’une propriété parmi les entités du calque chargées dans la carte (pour des tuiles vectorielles, celles qui sont visibles), triées"
+}

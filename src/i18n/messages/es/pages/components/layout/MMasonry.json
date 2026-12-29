@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "Espacio entre elementos",
+ "cmqcm4x1": "Número de columnas por defecto",
+ "a6g7r7kb": "Layout en columnas al estilo de Pinterest que llena primero la columna más corta. Se recalcula cuando el contenedor cambia de tamaño, mediante <0>ResizeObserver</0>, y cuando cambia el contenido del slot.",
+ "padl1uoo": "Layout masonry",
+ "nlux81yd": "Layout al estilo de Pinterest que llena primero la columna más corta.",
+ "1h4qfb26": "Columnas adaptables",
+ "c6429nqz": "Distinta cantidad de columnas según el breakpoint.",
+ "z4c1akf8": "Columnas en el breakpoint sm (640px)",
+ "qepxb8j1": "Columnas en el breakpoint md (768px)",
+ "lkl62js3": "Columnas en el breakpoint lg (1024px)"
+}

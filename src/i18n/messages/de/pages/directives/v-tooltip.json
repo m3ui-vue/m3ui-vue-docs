@@ -1,0 +1,22 @@
+{
+ "e122cuwx": "Pfeil",
+ "78gjpx5k": "Der einfache Tooltip von MTooltip an jedem Element, ohne es in eine Komponente zu verpacken: eine kurze Beschriftung für einen Icon-Button, ein abgeschnittener Name, ein Bedienelement, das einen Hinweis braucht. Gleicher Look und gleiches Verhalten wie MTooltip.",
+ "5ho1mvq6": "Fahr mit der Maus darüber, spring mit Tab dorthin oder halte sie auf dem Smartphone lange gedrückt (das Drücken klickt den Button nicht an).",
+ "kbodvlrm": "Platzierung und Verzögerung",
+ "17kkq3o0": "Ein Optionsobjekt legt die Seite und die Hover-Verzögerung fest.",
+ "hc4e7l5d": "{ caret: true } fügt einen Pfeil hinzu, der auf das Element zeigt, wie caretShape in Compose (TooltipDefaults.caretSize, 16×8dp). Ober- oder unterhalb des Elements sitzt er an dessen Mitte, seitlich davon auf halber Höhe; er wandert mit dem Tooltip, wenn auf seiner Seite kein Platz ist.",
+ "grvwp0f8": "Reaktiver Text, und Abschalten",
+ "np6sy7td": "Der Text folgt seiner Bindung (auch während er zu sehen ist), und { disabled } schaltet ihn ab.",
+ "steo50u2": "Eingabe wie bei den Tooltips in Compose: Mit der Maus erscheint er bei Hover, mit der Tastatur bei Fokus (nicht beim Fokus durch einen Klick), mit Finger und Stift bei langem Drücken, das den abschließenden Klick schluckt; nach langem Drücken verschwindet er 1,5s, nachdem der Finger abhebt",
+ "2j69q8e2": "Escape blendet ihn aus, ohne einen umgebenden Dialog zu schließen, und jedes Scrollen blendet ihn aus",
+ "j19688on": "Solange er zu sehen ist, beschreibt er das Element (<0>aria-describedby</0>); er wird ans Ende von <body> angehängt, sodass kein Elternelement ihn abschneidet",
+ "87g4n01e": "Für einen Rich Tooltip (Titel, Inhalt, Aktionen) verwende <0>MTooltip</0> mit <1>rich</1>",
+ "5kcgb78s": "Was v-tooltip annimmt",
+ "v7v43zab": "Der Text, mit den Standardwerten",
+ "qk5ptpqt": "Der Text und seine Einstellungen",
+ "lek8cpdj": "Der Text des Tooltips; solange er leer ist, erscheint nichts",
+ "wgmau3ri": "Seite des Elements, auf der er erscheint (Standard 'top'; start/end folgen der Textrichtung); er wechselt auf die gegenüberliegende Seite, wenn auf seiner kein Platz ist, und bleibt im Fenster",
+ "t424qxxp": "Verzögerung, bis er bei Hover oder Tastaturfokus erscheint, in ms (Standard 600)",
+ "9hiihd91": "Erscheint nie, solange true",
+ "rjre06zx": "Ein Pfeil, der auf das Element zeigt (caretShape in Compose): true für die standardmäßigen 16×8 oder eine Größe in px. Er wandert mit, wenn der Tooltip auf die andere Seite wechselt. Standardmäßig aus"
+}

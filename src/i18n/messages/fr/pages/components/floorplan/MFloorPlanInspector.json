@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Modifie ce qui est choisi dans un MFloorPlan : une table (nom, places, forme, taille, angle ; séparer son groupe), plusieurs tables (les réunir), une zone (nom, couleur, taille), un mur (épaisseur, un coin à supprimer) ou un décor (nom, taille, angle, côté d’une porte). Un en-tête nomme ce qui est choisi et regroupe ses actions en boutons icônes : verrouiller (pour que l’élément reste en place pendant qu’on modifie le reste), dupliquer, supprimer et fermer. L’angle propose les angles droits en un toucher et tourne de 15° avec les boutons voisins ; les tailles sont dans la <0>measure</0> du plan (mètres, cases…). Un slot par type ajoute vos propres champs, avec un <1>update</1> qui s’inscrit dans l’historique d’annulation du plan. Chaque contrôle a une cible tactile de 48px.",
+ "p4q2e6iu": "Votre propre champ",
+ "878minah": "Choisissez une table : le slot #table ajoute un interrupteur Wheelchair access, conservé dans table.data. Faites Maj+clic sur deux tables pour les réunir.",
+ "uxdtthz1": "Par-dessus le plan, en cases",
+ "0faxxbul": "placement à overlay : une carte dans le coin du plan, affichée quand quelque chose est choisi, sans prendre de place au plan. La measure du plan est en cases de 60 unités, avec un pas d’une demi-case. Sur un téléphone, la carte occupe le bas sur toute la largeur et se replie sur son en-tête.",
+ "cgpm90qw": "Le plan, quand l’inspecteur n’est pas dans son slot #overlay",
+ "a2h4qiuj": "Couleurs proposées pour les zones : des rôles M3 ou des couleurs CSS",
+ "uvrlyu6r": "Boutons pour réunir (plusieurs tables) et séparer (une table réunie)",
+ "oio1068r": "Les champs tonals de M3 Expressive",
+ "caaggkvv": "inline : le contenu seul, dans votre propre conteneur. side : un panneau toujours présent (à côté du plan, ou en dessous sur un téléphone), qui indique quoi faire quand rien n’est choisi. overlay : une carte flottante affichée seulement quand quelque chose est choisi, à placer par-dessus le plan comme élément frère (pas dans son slot #overlay, qui se déplace avec la vue) ; sur un téléphone, elle a la largeur de son conteneur et se replie sur son en-tête",
+ "hh3w85ax": "Disposition pour téléphone : la carte flottante en pleine largeur, avec un bouton pour la replier à la place de celui pour la fermer",
+ "je6bfmhx": "Sous les champs d’une table : { table, update } (update(patch) est une étape annulable)",
+ "7fvsv406": "Sous plusieurs tables choisies : { ids }",
+ "pyt3ddm7": "Sous les champs d’une zone : { area, update }",
+ "v6lajo0f": "Sous les champs d’un mur : { wall, update }",
+ "f24s35up": "Sous les champs d’un élément de décor : { item, kind, update }",
+ "pbmnt3v0": "Quand rien n’est choisi (inline et side)"
+}

@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "由 KaTeX 排版的公式，可内联在句子中，也可作为独立的块。TeX 有误时，以错误颜色显示其源代码，并用工具提示显示消息。也可在服务端渲染。来自 <0>/math-tex</0>，需要 <1>katex</1>：",
+ "zp1oy3kd": "内联与独立显示",
+ "tqlvimyl": "内联时，它跟随文字的大小和颜色；display 以独立公式样式居中显示，可附带 tag。",
+ "ldns14at": "来自表达式",
+ "uuzwrova": "expr 接受人们在计算器中键入的内容，并生成 TeX（mathToTeX）。",
+ "1ured8m3": "实时 TeX",
+ "940vwowi": "键入 TeX：出错时，源代码会以错误颜色保持可见。",
+ "x1n5nn6z": "v-math 指令",
+ "xjzb9pbo": "排版元素自身的文字，或传给它的 TeX。.display 显示为独立的块。",
+ "rcc1aavq": "以 TeX 表示的公式",
+ "6jyznvm9": "或普通表达式（2x^2 - sqrt(x)/3），自动转换为 TeX；设置了 tex 时忽略",
+ "in6yxdvt": "以独立公式样式居中显示为单独的块，而不是内联",
+ "08y2xhds": "你自己的 TeX 宏：{ '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "KaTeX 输出的内容：排版后的 HTML 加上供屏幕阅读器使用的隐藏 MathML、仅 HTML，或仅 MathML（无需样式表，外观较朴素）",
+ "9i5ljkwu": "独立公式末尾的公式编号",
+ "7d50af9g": "TeX 无法解析时为 KaTeX 的消息，恢复正常后为 null"
+}

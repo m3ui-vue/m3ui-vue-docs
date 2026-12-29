@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "Snackbars de M3 sin <0>MScaffold</0> (<1>SnackbarHost</1> y <2>SnackbarHostState</2> de Compose). <3>useSnackbarHost()</3> crea una cola en la que cualquier código puede llamar a <4>showSnackbar()</4>; la llamada espera al snackbar anterior y se resuelve con la forma en que se cerró el suyo. <5>MSnackbarHost</5> los muestra de uno en uno, con fundido y escala al entrar y al salir, y cierra cada uno al cumplirse su duración. Como el de Compose, el host no se ubica solo: ponlo donde van los snackbars, p. ej. <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. Creada a nivel de módulo, una cola sirve para toda la app; creada en un componente, lo que quede se descarta cuando este se desmonta. <7>MScaffold</7> usa este mismo host y también acepta una cola (<8>snackbar-host-state</8>). Para los toasts de color (éxito, advertencia, error), mira <9>useToast()</9>.",
+ "j9ewyirn": "En cualquier lugar",
+ "29e8q5y3": "Presiona los botones: cada snackbar espera al anterior. Undo resuelve la promesa con 'action'.",
+ "f6za6ghw": "La cola que se muestra (hostState de Compose), de useSnackbarHost(). Sin ella, el host crea la suya, accesible con showSnackbar() en una ref de template",
+ "112t01fp": "Se cerró un snackbar, y cómo",
+ "da3vdnwm": "Dibuja el snackbar a tu manera (SnackbarHost(snackbar = ...) de Compose). data es el { message, actionLabel, withDismissAction, duration, actionOnNewLine } del que se muestra. Se siguen mostrando de uno en uno, animados y en el mismo lugar",
+ "orvf5kvn": "Muestra un snackbar después de los que ya estén visibles o en espera, y se resuelve con la forma en que se cerró: se presionó la acción o se descartó (tiempo agotado, botón de cerrar, dismiss())",
+ "pslc1jxd": "El snackbar en pantalla (currentSnackbarData de Compose), reactivo",
+ "bzq1a8l0": "Cierra el que está en pantalla como si se hubiera presionado su acción ('action')",
+ "z8j4u9du": "Cierra el que está en pantalla ('dismissed'); aparece el siguiente de la cola",
+ "5u5py2lg": "Cierra el que está en pantalla y descarta los que esperan",
+ "mutgpug4": "Un botón de texto; al presionarlo se resuelve con 'action'",
+ "fnn8maxa": "Un botón de cerrar (✕)",
+ "y5nzuw6g": "4s, 10s, hasta que se cierre, o ms. Por defecto, short, o indefinite si hay una acción (como en Compose). El tiempo no corre mientras el puntero está sobre el snackbar o el foco está dentro",
+ "23q65q7o": "Pone la acción (y el botón de cerrar) en su propia línea, para un mensaje o una etiqueta largos"
+}

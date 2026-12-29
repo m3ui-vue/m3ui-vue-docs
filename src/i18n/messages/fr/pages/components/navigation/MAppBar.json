@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "Couleur de fond",
+ "158xqzwv": "Une barre d’application simple et générique, à base de slots, avec des zones de début, par défaut et de fin : une solution plus légère que MTopAppBar quand vous n’avez pas besoin de ses variantes ni de sa ligne de titre. Pour la barre d’application inférieure de Material 3, utilisez <0>MBottomAppBar</0>.",
+ "okuiwvb7": "Barre d’application",
+ "d3fuos6p": "Barre d’application simple à base de slots, avec des zones de début, par défaut et de fin.",
+ "3r5lrdol": "Avec bordure",
+ "w8kdyfk6": "Utilisez la prop bordered pour ajouter une bordure inférieure à la place de l’élévation.",
+ "9qi678to": "Ajoute une ombre d’élévation",
+ "thybmyl8": "Hauteur compacte (48px au lieu de 64px)",
+ "tj0u2el6": "Ajoute une bordure inférieure (border-outline-variant)",
+ "8tzyowc1": "Zone de début (par exemple un bouton retour, une icône de menu)",
+ "czbyu8o7": "Contenu principal (texte du titre)",
+ "4lypi1fb": "Boutons d’action de fin"
+}

@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "The question",
+ "nwz7rpx2": "Explains why the app needs a permission before the system asks for it, as Android recommends: an M3 dialog with the permission's icon, what it's for, <0>Continue</0> (then the system's own prompt) and <1>Not now</1>. Once the user has denied it for good, the system stops asking, so <2>denied</2> turns it into the way out: what to change and <3>Open settings</3>. Built on MDialog; not an M3 spec component. In a Capacitor app, <4>usePermission()</4> drives it from a plugin's own permission calls.",
+ "6g6d94px": "Before asking",
+ "4hfju8ew": "Ask when the feature needs it, not at startup. Toggle denied for the permanently denied state.",
+ "jc21bs7w": "The permission's Material Symbol (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "What the app does with it, in one or two sentences",
+ "lvu0gs0z": "Denied for good: the system won't ask again, so it offers the settings instead of Continue",
+ "fneacwar": "The text once denied (default: text)",
+ "uzpkri3w": "Hide Open settings when the app can't open them (then the only button is Close)",
+ "v92ljj2a": "Replaces the text (a list of what the permission enables, an illustration)",
+ "35mf1322": "Every button closes it first, so the system prompt never opens over it",
+ "6i7jq4gv": "Continue: the moment to ask the system",
+ "ifb61ep3": "Not now, Escape, back or the scrim",
+ "7jrtumwi": "Open settings (only with denied)"
+}

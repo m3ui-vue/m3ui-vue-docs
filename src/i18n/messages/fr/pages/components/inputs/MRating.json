@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Icône Material Symbols",
+ "yqqtav5u": "Une saisie de note par étoiles, avec demi-valeurs et n’importe quelle icône Material Symbols. Elle ne fait pas partie de la spécification M3 officielle ; elle est donc construite à partir de primitives M3 : paires d’icônes remplies et avec contour, couche d’état au survol et à l’appui, et anneau de focus. Cliquez ou faites glisser pour noter (glissez avant la première icône pour effacer), ou utilisez les flèches, <0>Début</0> et <1>Fin</1> quand elle a le focus.",
+ "89uzwut2": "Note par étoiles avec demi-valeurs et icônes personnalisées.",
+ "aow3wnyj": "Couleur et taille personnalisées",
+ "4m7e2avw": "color accepte toute chaîne de couleur CSS, pas seulement les 4 rôles M3 — et size règle les dimensions de l’étoile en pixels.",
+ "8yyybpk9": "Icônes personnalisées",
+ "27l8f0ix": "icon accepte n’importe quel Material Symbol : la partie vide utilise son glyphe avec contour et la partie remplie son glyphe FILL 1, si bien que les demi-valeurs fonctionnent avec toutes les icônes. Chaque ligne ci-dessous est interactive, avec demi-valeurs.",
+ "yjr099td": "Affichage fractionnaire",
+ "3prsq6br": "Toute valeur fractionnaire s’affiche exactement, ce qui convient pour montrer une moyenne. Fonctionne avec n’importe quelle icône, pas seulement star.",
+ "cnmp3d1g": "Émis lorsque l’utilisateur note par clic, glissement ou clavier (v-model). Glisser avant la première icône émet 0",
+ "7qhmjz9l": "Note actuelle (v-model)",
+ "uqkcdwxr": "Nombre maximal d’étoiles",
+ "xau7719l": "Taille des étoiles en px",
+ "9kvbsi05": "Affichage seul : ne reçoit pas le focus, exposé en role=\"img\" avec la valeur comme libellé",
+ "0hrix7nj": "L’un des 4 rôles M3 ('primary' | 'secondary' | 'tertiary' | 'error'), ou toute autre chaîne de couleur CSS",
+ "ht5tgb7q": "Autorise les demi-étoiles (cliquez sur la moitié gauche d’une icône). Les valeurs fractionnaires s’affichent toujours exactement, avec ou sans cette prop",
+ "thi532g6": "Dans un MForm ou avec rules, 0 (sans note) n’est pas valide"
+}

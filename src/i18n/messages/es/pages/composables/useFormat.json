@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Números, dinero, porcentajes, tamaños, unidades, fechas, tiempos relativos, duraciones, listas y plurales, escritos como los escribe el idioma de la app. Un solo lugar en vez de un formateador de <0>Intl</0> por componente: cada uno se crea una vez y se reutiliza, el dinero sigue la misma regla que los componentes de precio de la librería (AR$, MX$, US$ en lugar de un simple $) y los templates siguen solos un cambio de idioma. <1>createFormatter(lang)</1> hace lo mismo fuera de Vue.",
+ "4pobm3lr": "Todos los formateadores, en cualquier idioma",
+ "igsi1ku8": "Elige un idioma y mueve el control deslizante: un mismo valor pasa por todos los formateadores.",
+ "bb21oxad": "En un componente",
+ "l9i5hal8": "Formateadores en el idioma de la app (useFormat, desde createM3UI({ locale })) o en el que indiques (createFormatter, sin necesidad de Vue). Construidos sobre Intl, con cada formateador en caché; un idioma que Intl no conoce recurre al inglés",
+ "ch0kaw2z": "El idioma en el que escribe",
+ "b8mja5z5": "Un número; acepta las opciones de Intl.NumberFormat",
+ "h9mys1bp": "Un importe: las monedas con signo de dólar indican su país (AR$, MX$, US$) salvo que se defina display (narrowSymbol: un simple $); sin currency, dos decimales. trimZeros quita los decimales de un importe entero. La misma regla que MPrice",
+ "wciurheb": "0.2 → 20 %, con digits decimales (0)",
+ "cwpfozce": "1.3M; con display long: 1.3 millones",
+ "po08wf3d": "En la unidad más grande que lo mantiene ≥ 1: 5.3 MB",
+ "6zbuyrat": "Una unidad de los helpers de unidades (km, °C, m²…) o un nombre de unidad de Intl (kilometer-per-hour, liter); display short, long o narrow",
+ "pb02w22l": "Un Date, ms desde epoch o un string ISO, según un preajuste (short, medium (por defecto), long, full, time, datetime) u opciones de Intl.DateTimeFormat. Una fecha no válida da un string vacío",
+ "oowpu824": "En la unidad que usaría una persona: hace 3 minutos, mañana, dentro de 2 semanas. Con numeric always: dentro de 1 día",
+ "j4f270zc": "short (por defecto), long, narrow o digital (1:30:00); se omiten las partes en cero",
+ "w0dz1g7e": "a, b y c; con type or: a, b o c; con type unit: a, b, c",
+ "1yvsnd0r": "La forma para la cantidad según las reglas de plural del idioma ({ one, few, many, other… }); # es la cantidad, escrita como la escribe el idioma; zero, si se indica, se usa exactamente para 0"
+}

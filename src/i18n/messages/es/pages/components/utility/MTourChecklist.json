@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "Una línea bajo el título",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "En lugar de un recorrido largo que nadie termina: lo que vale la pena aprender, cuánto ya está hecho y un recorrido o tutorial corto para cada cosa, en cualquier orden y en cualquier momento.",
+ "81ispafk": "Haz clic en un elemento para iniciar su recorrido. Al terminarlo queda marcado, y se recuerda.",
+ "awijqkdi": "Lo que hay para hacer; ver el tipo más abajo",
+ "6ldzxrn5": "Por defecto, el texto del locale: 'Primeros pasos'",
+ "2k90x5as": "Solo el encabezado y el progreso (v-model:collapsed); sin ella, la lista lleva su propio estado",
+ "uts0nlkz": "Una X para quitarla definitivamente (el evento dismiss)",
+ "3xg94ns6": "Se hizo clic en un elemento. También se inicia su recorrido, si hay uno registrado",
+ "jd9krfjz": "Se acaba de completar el último elemento",
+ "xm6vomdc": "Se hizo clic en la X: oculta la lista",
+ "smk4ww64": "Contraída o expandida (v-model:collapsed)",
+ "12hta71m": "Reemplaza el texto de un elemento",
+ "1ojslhuu": "Se muestra bajo el encabezado cuando todo está hecho",
+ "su41s7s3": "Su clave y, por defecto, el recorrido que inicia",
+ "hs151wy4": "Qué hay que hacer",
+ "m0n3rfl2": "Se muestra hasta que esté hecho",
+ "hntlxv1d": "El recorrido que inicia, cuando no es id",
+ "innucwc6": "Para cuando la app sabe más que el recorrido (el pedido ya existe). Por defecto: el recorrido se terminó"
+}

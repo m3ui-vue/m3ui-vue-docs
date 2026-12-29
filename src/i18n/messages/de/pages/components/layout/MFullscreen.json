@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Verwendung",
+ "sizczg36": "Füllt den gesamten Viewport (oder mit <0>fixed=false</0> das Elternelement). Praktisch für Ladebildschirme, Splash-Seiten oder modale Hintergründe.",
+ "2aocax6y": "Auf dieser Seite nicht live gerendert – ein wirklich fixiertes, bildschirmfüllendes Element würde den Rest der Dokumentation verdecken.",
+ "bp1j0o69": "Mit position: fixed den Viewport statt des Elternelements füllen"
+}

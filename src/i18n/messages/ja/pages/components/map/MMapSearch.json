@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "<0>MMap</0> の隅に置く場所検索のカードです。provider を通じて検索し、デフォルトは Nominatim（利用規約に従い、Enter を押したときに検索します）で、独自の関数も使えます。場所を選ぶと、そこへ移動するか範囲に合わせて表示し、印を付けます。",
+ "hqdf0ye1": "場所を検索",
+ "am4p8lbj": "アルゼンチンの場所を検索して Enter を押してください。結果を選ぶとそこへ移動します。",
+ "sk17hhnu": "検索先: 場所（{ label, lngLat, bbox?, type? }）を返す関数 (query, signal)。nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded })、または自作の関数（独自のサーバー、スタイルの検索サービス）",
+ "2gnpb34d": "配置する隅",
+ "wrt2qb7d": "フィールドのプレースホルダー（デフォルトは「場所を検索」）",
+ "frxm67tf": "範囲を持たない結果に使うズーム",
+ "icbclxmg": "選んだ場所に印を付ける",
+ "7ho8ho8q": "入力中に検索する（デバウンス付き）。対応する provider 向け",
+ "4neamjxj": "結果が選ばれたときに発行（地図はそこへ移動済み）"
+}

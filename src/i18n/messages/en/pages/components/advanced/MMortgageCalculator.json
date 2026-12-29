@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "A mortgage or loan calculator for a property listing or a bank: price, down payment, rate and term in; the monthly payment, the split between principal and interest, and the yearly amortization schedule out. It does the french system (the same payment every month) and the german one (the same principal every month, so payments fall). The math is exported on its own as <0>amortize()</0>.",
+ "lqk0tw1y": "Listing calculator",
+ "88wpps0z": "Type the price, drag the down payment, pick a term. Monthly extras are added to the payment. Switch the system to see the german schedule's falling payments.",
+ "1pwom25y": "Read-only quote and the bare math",
+ "31raua8w": "readonly shows only the results, e.g. on a pre-approved offer. amortize() returns the whole schedule for your own UI.",
+ "vprxw25t": "Required. { price, down, rate, years } (v-model); rate is yearly %",
+ "h9x457xj": "Fixed payment, or fixed principal with falling payments",
+ "5w1wc36j": "Terms offered, in years",
+ "o8ot37y2": "Monthly costs on top of the payment: tax, insurance, HOA",
+ "sekz2hxr": "ISO 4217 code to format amounts",
+ "16c1xmrh": "Only the results, no inputs (a read-only quote)",
+ "uz9osjyr": "Starts with the yearly schedule open",
+ "6gpu92qq": "Replaces the result panel",
+ "rt4xd37e": "An input changed"
+}

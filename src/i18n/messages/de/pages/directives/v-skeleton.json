@@ -1,0 +1,16 @@
+{
+ "ppe0dnvk": "Macht das echte Element zu seinem eigenen Ladeplatzhalter: Es behält Größe und Ecken, verbirgt seinen Inhalt und übernimmt Tönung und Animation von MSkeleton, sodass das Layout nicht springt, wenn die Daten eintreffen. Kein separates Skeleton-Markup, das mit dem echten synchron bleiben muss.",
+ "dl8dm1p8": "Profilkarte",
+ "uoy3qou7": "Jeder Teil der Karte ist sein eigener Platzhalter; die Karte drumherum bleibt.",
+ "oznkciay": "Platzhaltertext, während die Daten laden",
+ "c0lsway3": "Rendere die Zeilen mit Ersatztext, bevor die Daten da sind: Er gibt jedem Platzhalter seine Größe, sodass die Liste schon ihre spätere Höhe hat.",
+ "l7951vle": "Der Inhalt bleibt im Layout und wird nur unsichtbar: Er gibt dem Platzhalter seine Größe. Ein leeres Element hat keine, gib ihm also Ersatztext oder eine Größe",
+ "gq1lxi92": "Während des Ladens weichen Hintergrund, Textfarbe, Rahmen und Schatten des Elements dem Platzhalter, es ignoriert den Zeiger und ist <0>aria-busy</0>",
+ "qds4cjty": "Die Ecken stammen vom Element: <0>rounded-full</0> auf einer Textzeile ergibt die Pillenform der Variante text von MSkeleton. Inline-Text, der nur so breit wie er selbst sein soll, braucht ein Elternelement, das inline ist oder <1>items-start</1> hat",
+ "8fp10qqp": "Bei reduzierter Bewegung wird sie nicht animiert. Für Platzhalter ohne echtes Element dahinter verwende <0>MSkeleton</0>",
+ "wjpnrkad": "Was v-skeleton annimmt",
+ "rcfgsceg": "Zeigt den Platzhalter, solange true (Animation pulse)",
+ "rrv1c3g9": "Laden und die Animation",
+ "knz09sp6": "Zeigt den Platzhalter, solange true",
+ "8dy148wg": "Die Animationen von MSkeleton (Standard: 'pulse')"
+}

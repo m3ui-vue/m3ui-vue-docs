@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "字阶",
+ "bkaj81pk": "强调",
+ "20xtc8dz": "文字颜色",
+ "e8eqdl11": "文字对齐方式",
+ "rjdhqidj": "文字溢出时用省略号截断",
+ "q1awq1m6": "渲染 Material 3 的 15 种排版变体中的任意一种，并自动选择语义化的 HTML 标签。",
+ "aiha4eoc": "Material 3 的全部 15 种排版变体。",
+ "7gpeimhn": "M3 Expressive 为每种样式配了一个强调版本：字号、行高和字间距相同，字重更大。在任意变体后加上 -emphasized 即可，例如用于选中的项、关键数字或首屏大标题。",
+ "8ed49ks2": "颜色与字重",
+ "xo11xe4o": "不同的颜色和字重组合。",
+ "6p7tukad": "截断",
+ "xrbhylpw": "单行截断和多行截断。",
+ "7dic27c6": "Material 3 字阶中的排版变体；加上 -emphasized（headline-large-emphasized…）即为 M3 Expressive 更粗的强调版本",
+ "073pkw0n": "要渲染的 HTML 标签（根据 variant 自动选择：display/headline 用 h1/h2/h3，title/body 用 p，label 用 span）",
+ "27wal95f": "把文字限制在指定的行数内",
+ "gd4lui7c": "覆盖字重"
+}

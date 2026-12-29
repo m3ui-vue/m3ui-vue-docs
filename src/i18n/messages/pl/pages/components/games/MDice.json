@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Sześcienne kości w 3D, które po rzucie odbijają się dwa razy i zatrzymują na swoich ściankach; przeciwległe ścianki dają w sumie 7, jak w prawdziwych. <0>roll([3, 5])</0> kończy się na tych wartościach; <1>roll()</1> losuje je za pomocą <2>crypto.getRandomValues</2>. Ścianki to <3>v-model</3>, a czytniki ekranu odczytują wartości i ich sumę.",
+ "m1fcfpu4": "Para",
+ "jnkqxsi6": "Dotknij kości.",
+ "wbjwk18s": "Pięć kości, kolor roli, rzut z kodu",
+ "r55r0cy2": "roll() bez wartości lub roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0>: rzuca i zwraca wartości; gdy rzut już trwa, zwraca ten rzut",
+ "abkgzuzy": "Widoczne ścianki (v-model); długość tablicy to liczba kości",
+ "b1filkpp": "Liczba kości, gdy nie ma v-model",
+ "y8p2o0e2": "Długość krawędzi kości w px",
+ "hel84v8e": "Kolor kości: rola M3 lub dowolny kolor CSS (domyślnie kość słoniowa, z czerwonym pojedynczym oczkiem jak w prawdziwych kościach)",
+ "z1zkxhpv": "Kolor oczek; bez ustawienia kolor on- pasujący do koloru kości",
+ "rec0rxp0": "Czas trwania rzutu w milisekundach",
+ "umq3whyu": "Dotknięcie kości nimi rzuca (są wtedy przyciskiem)",
+ "xaj4q8o5": "Bez rzucania",
+ "yfgjcy0w": "Kości wylądowały",
+ "ewua59ez": "Zaczyna się rzut, wraz z wartościami, na których się zakończy",
+ "ajy4rj4z": "Wszystkie kości wylądowały"
+}

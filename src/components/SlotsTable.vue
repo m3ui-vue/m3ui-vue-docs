@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { msg } from '@/i18n'
 import { computed } from 'vue'
 import ApiTable from './ApiTable.vue'
 
@@ -10,7 +11,7 @@ export interface SlotDef {
 
 const p = defineProps<{ slots: SlotDef[] }>()
 
-const rows = computed(() => p.slots.map((s) => ({ name: s.name, type: s.scope, typeLabel: 'scope', description: s.description })))
+const rows = computed(() => p.slots.map((s) => ({ name: s.name, type: s.scope, typeLabel: msg('scope'), description: s.description })))
 </script>
 
 <template>

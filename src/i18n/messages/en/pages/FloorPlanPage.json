@@ -1,0 +1,7 @@
+{
+ "fzeqqubl": "Rooms of tables for restaurants, bars and events: arrange them with a toolbar and an inspector, draw walls and zones, place decor (built-in kinds or your own), then run service with each table colored by a status of yours, merged tables and anything else you lay over it. Undo and redo built in. From the main entry point, with no dependencies; useFloorPlan() builds controls of your own.",
+ "z6ed7or8": "Tables (with chairs, statuses, badges, merges), zones, walls and decor, scaled to its width; arrange it or run service on it.",
+ "dyfbxt9i": "Move, draw walls and zones, add tables and decor, align and distribute, duplicate, delete, undo and redo.",
+ "qvij6v2w": "Edits what is picked, with a slot per kind for fields of your own.",
+ "6qd65k7v": "The statuses with their colors and counts, and the seats taken; pick one to highlight its tables."
+}

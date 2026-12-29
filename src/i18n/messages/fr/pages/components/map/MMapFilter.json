@@ -1,0 +1,12 @@
+{
+ "1pjlsd0g": "Un filtre simple pour un calque : des chips pour les valeurs d’une propriété (fournies, ou lues dans les entités chargées), en plus du filtre que le style a déjà. Placez-le dans une carte, une feuille ou une barre d’outils. Il est construit sur <0>useMapFilter()</0>, à utiliser pour vos propres filtres (une plage, une date, une recherche).",
+ "w2uf9l78": "Filtrer par type",
+ "zvi0ucht": "Des lieux d’exemple dessinés avec MMapGeoJson (son calque de cercles est spots-circle), filtrés par type depuis une carte M3 dans un MMapControl nu. Sans sélection, tous s’affichent.",
+ "ysgikqe6": "L’id du calque. Obligatoire.",
+ "ljf1s16m": "La propriété sur laquelle filtrer. Obligatoire.",
+ "aem8xxi9": "Les valeurs à proposer ; par défaut, celles des entités chargées du calque.",
+ "1v5cgh3u": "Libellés des valeurs.",
+ "3ep9rsj0": "Les valeurs sélectionnées (v-model). Aucune sélection : pas de filtre.",
+ "mtxk3p0j": "La carte, quand les chips sont en dehors (un panneau latéral) : la ref de template du MMap. Inutile à l’intérieur du MMap.",
+ "r3m861zk": "Un chip a été activé ou désactivé."
+}

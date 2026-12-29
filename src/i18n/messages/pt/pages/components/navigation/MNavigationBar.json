@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "A barra de navegação inferior clássica do M3, de 80dp: de 3 a 5 destinos, cada um com um ícone em um indicador em forma de pílula sobre o rótulo, com selos, links e itens desativados. O indicador do item selecionado cresce e aparece com fade, em uma mola.",
+ "hrs3m976": "Navegação inferior",
+ "ktwekk8y": "Barra de navegação inferior para celular, com indicador em forma de pílula e selos. selectedIcon troca o ícone enquanto o item está selecionado (Alerts).",
+ "voynri1l": "Preenchido ao selecionar",
+ "yssh1sg9": "fill-selected desenha preenchido o próprio ícone do item selecionado, pelo eixo FILL do Material Symbols, então não é preciso indicar um segundo selectedIcon; o preenchimento entra aos poucos conforme a seleção muda. Um item pode ficar de fora com seu próprio fillSelected: false (Settings). Um extra, não existe no Compose.",
+ "87r0buaa": "Rótulo só no selecionado",
+ "w0tgvejl": ":always-show-label=\"false\" exibe só o rótulo do item selecionado: os ícones ficam centralizados e deslizam para cima enquanto o rótulo aparece com fade. disabled esmaece um item a 38% e impede sua seleção (Wallet).",
+ "uvrqghsn": "Valor do item ativo, v-model",
+ "ijt4wlb8": "Array de itens da barra de navegação (veja o tipo abaixo)",
+ "uelfoydf": "Exibe o rótulo de todos os itens. Com false, só o item selecionado exibe o seu, e o ícone desliza para cima para abrir espaço (alwaysShowLabel do Compose); os itens não selecionados continuam com rótulo para as tecnologias assistivas",
+ "k8nnd925": "Adiciona à barra o espaçamento das áreas seguras inferior e laterais (barra de gestos, notch) quando a página é desenhada por baixo delas. Desative para uma barra que não fica na parte inferior da tela",
+ "2yvyee6l": "Desenha preenchido o ícone do item selecionado (o eixo FILL do Material Symbols, com transição de 200ms) em vez de indicar um segundo selectedIcon. Um extra, não existe no Compose. O selectedIcon de um item tem prioridade; o fillSelected do próprio item substitui este",
+ "u42gupoc": "Cor do contêiner, como containerColor do Compose: um papel do M3 ('surface-container-high') ou qualquer cor CSS ('transparent' para nenhuma)",
+ "m33psn3l": "Cor do conteúdo (contentColor do Compose): cor do texto e --m3-content-color. O padrão é o papel que combina com containerColor (contentColorFor); os itens mantêm as próprias cores",
+ "drrczgx7": "Emitido quando um item é clicado; é o que faz v-model funcionar",
+ "g65yh8lf": "Ícone exibido enquanto o item está selecionado (o Compose troca para um ícone preenchido); o padrão é icon",
+ "4lxlz74d": "Substitui o fillSelected da barra para este item (um extra, não existe no Compose)",
+ "yy79yhj0": "Número do selo exibido no ícone",
+ "tbs1xuql": "Exibe um pequeno selo de ponto em vez de um número",
+ "rq8wxap4": "Não selecionável: ícone e rótulo esmaecidos a 38%, sem efeito ao passar o cursor"
+}

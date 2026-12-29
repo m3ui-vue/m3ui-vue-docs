@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "Renderuje kod kreskowy jako SVG w kodzie strony. Dostępny z punktu wejścia <0>/barcode</0>.",
+ "q9vlhdre": "Wymagana zależność peer",
+ "ey8pkbpb": "MBarcode wymaga jsbarcode jako zależności peer. Zainstaluj ją poleceniem: <0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "Generator kodów kreskowych",
+ "fmpbow4h": "Renderuje się jako SVG w kodzie strony przez jsbarcode (opcjonalna zależność peer), dostępny z punktu wejścia /barcode. Obsługuje CODE128, EAN13, EAN8, UPC, CODE39, ITF14, MSI, pharmacode, codabar i inne.",
+ "390urs5z": "Opcje wyświetlania",
+ "cce2kqog": "displayValue pokazuje lub ukrywa czytelny tekst; margin ustawia wielkość strefy ciszy w px, a fontSize skaluje tekst, gdy jest pokazany.",
+ "ol0qt5yi": "Dane do zakodowania. Wymagane – nie ma wartości domyślnej.",
+ "fgrl25rz": "Symbolika: 'CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF14', 'MSI', 'pharmacode', 'codabar' i inne obsługiwane przez jsbarcode",
+ "x5vt50hb": "Szerokość najwęższego paska, w px",
+ "ifvdob97": "Wysokość pasków w px",
+ "7mx3xtcm": "Pokazuje zakodowany tekst pod paskami",
+ "fvwhcgob": "Kolor pasków",
+ "9m8zki7f": "Kolor tła",
+ "axzhy9aw": "Strefa ciszy wokół kodu kreskowego, w px",
+ "n59d4dxy": "Rozmiar czcionki wyświetlanej wartości",
+ "zitrki2m": "aria-label elementu svg. Domyślnie value",
+ "ulgy97hq": "Wyświetlany zamiast SVG, gdy value jest niepoprawne dla danego formatu (np. nienumeryczny kod EAN13)"
+}

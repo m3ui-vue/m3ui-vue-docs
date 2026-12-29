@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Położenie nad płótnem",
+ "wte4q2vt": "Mały podgląd całego MFlow: każdy węzeł jako blok, z obrysem widocznej części. Kliknij lub przeciągnij w nim, aby przenieść tam widok; kółko nad nim powiększa. Umieść go w slocie domyślnym MFlow. Z <0>/flow</0>.",
+ "5e5y0q1c": "Kolory według statusu",
+ "2ttgbada": "Pipeline dłuższy niż płótno: minimapa koloruje każdy etap według statusu za pomocą nodeColor (ukończony, w toku, oczekujący).",
+ "9anurzbh": "Rozmiar w px",
+ "jsg93pee": "Wypełnienie węzła, dowolny kolor CSS; domyślnie outline-variant, a gdy jest zaznaczony, primary",
+ "pjbqn001": "Kliknięcie lub przeciąganie w minimapie przesuwa widok",
+ "79glc2yr": "Kółko nad minimapą powiększa"
+}

@@ -1,0 +1,15 @@
+{
+ "ggw604ru": "Une boîte de réception : des notifications groupées par jour avec l’heure relative, les non lues signalées, un filtre Toutes / Non lues, Tout marquer comme lu, et un balayage (ou un bouton, ou Suppr) pour les ignorer. La liste est le v-model. Placez-la où vous voulez : un menu sous une cloche, une feuille latérale, une page. Pour les toasts passagers, il y a <0>useNotification()</0>.",
+ "hf43281k": "Sous une cloche",
+ "b30w9ngk": "La cloche indique le nombre de notifications non lues. Ouvrez-en une, balayez-en une sur le côté (ou survolez-la pour voir ses boutons), filtrez les non lues ou simulez l’arrivée d’une nouvelle.",
+ "56a6ri3n": "{ id, title, body?, time (Date | ISO | ms), read?, icon?, avatar?, color? } (v-model) : lire et ignorer la modifient.",
+ "yal6zf75": "Le titre de l’en-tête ; par défaut, le « Notifications » de la locale ; vide, il masque l’en-tête.",
+ "6voo1uxl": "Le filtre Toutes / Non lues.",
+ "2wxy99nn": "Un balayage latéral, le bouton Ignorer ou Suppr en retire une.",
+ "twdn156v": "Limite la hauteur de la liste, qui défile à l’intérieur (les en-têtes de jour restent collés en haut).",
+ "diwzdpge": "Clic (ou Entrée) : elle est aussi marquée comme lue.",
+ "25v4trrv": "Ignorée.",
+ "fhyo93c5": "La liste a changé.",
+ "goj6wztj": "Le contenu d’une notification.",
+ "maf2npgg": "Ce qui s’affiche quand il n’y a rien à lister."
+}

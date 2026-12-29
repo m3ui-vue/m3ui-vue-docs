@@ -1,0 +1,17 @@
+{
+ "sx6tek55": "Jasny, ciemny lub systemowy schemat kolorów. Wybór jest zapisywany w localStorage i stosowany jako klasa <0>dark</0> na <1><html></1>, za którą podążają wszystkie komponenty i tokeny. Kilka aplikacji w jednej domenie, pod różnymi ścieżkami, może mieć osobne ustawienia dzięki <2>createM3UI({ storagePrefix })</2> (zobacz <3>useColorPalette</3>).",
+ "9vfb49nl": "Wybór schematu",
+ "0ckjg88j": "theme to ref: powiąż go z kontrolką albo przypisz mu wartość. 'system' podąża za systemem operacyjnym i aktualizuje się na żywo, gdy ten się zmienia.",
+ "2x3xkih2": "Jeden przycisk przełączany",
+ "yq4fcm9x": "cycle() przechodzi kolejno przez trzy schematy: w sam raz na mały przycisk w pasku aplikacji. isDark mówi, który jest widoczny, po uwzględnieniu ustawienia systemu.",
+ "1l6o5jfk": "Style dla własnego HTML",
+ "bj82z2o6": "Tokeny motywu przełączają się same. Do wszystkiego innego służy wariant dark: w Tailwindzie, powiązany z tą samą klasą.",
+ "j97enzjg": "Zapisany schemat (<0>localStorage['m3-theme']</0>, a gdy go nie ma – <1>'system'</1>) jest stosowany od razu po załadowaniu biblioteki, przed zamontowaniem jakiegokolwiek komponentu, więc po odświeżeniu nie mignie zły kolor",
+ "l4nhcg1m": "Przełączenie animuje kolory przez 250ms. Chrome i Safari płynnie zmieniają same tokeny kolorów na <0><html></0> (rejestrowane przez <1>@property</1> tylko na czas przełączenia, z wstrzymanymi przejściami komponentów, aby wszystko zmieniało się razem); Firefox i starsze przeglądarki zmieniają kolory każdego elementu przez klasę <2>theme-transitioning</2>. Przy ograniczonym ruchu i przy pierwszym wyświetleniu nic się nie animuje. Zmiana palety i kontrastu animuje się tak samo",
+ "i3t20hmd": "Schemat systemu operacyjnego jest obserwowany, dopóki zamontowany jest co najmniej jeden komponent używający <0>useTheme()</0>",
+ "uc2zh0mn": "Palety to osobne ustawienie, które łączy się ze schematem: zobacz <0>useColorPalette</0>",
+ "iysd2s8v": "Zwracany obiekt – stan na poziomie modułu, więc wszystkie miejsca wywołania mają wspólny motyw",
+ "5uhgk0hj": "Wybrany schemat. Przypisz wartość, aby go przełączyć: theme.value = 'dark'",
+ "b25khrb2": "Czy w tej chwili widoczny jest tryb ciemny: theme po uwzględnieniu ustawienia urządzenia, gdy ma wartość 'system' (może za tym podążać wykres lub styl mapy). Na serwerze znane jest tylko jawne 'dark', więc 'system' renderuje się jako jasny",
+ "9wjvdb87": "Przechodzi kolejno jasny → ciemny → systemowy → jasny, dla jednego przycisku przełączanego"
+}

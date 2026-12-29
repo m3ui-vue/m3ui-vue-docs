@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "Ein Roulettekessel, europäisch oder amerikanisch, mit den Fächern in der echten Reihenfolge. Der Kessel dreht sich in die eine Richtung, die Kugel in die andere; die Kugel fällt aus der Laufbahn, springt an den Stegen ab, landet in ihrem Fach und fährt darin mit, während der Kessel ausläuft. <0>spin(number)</0> lässt sie landen, wo du willst (bei echten Einsätzen vom Server vorgegeben); <1>spin()</1> zieht ein Fach mit <2>crypto.getRandomValues</2>. Kombiniere ihn mit MRouletteTable und <3>settleRoulette()</3>.",
+ "qbqtwejx": "Kessel und Verlauf",
+ "6tzspa0n": "Wechsle die Variante; die letzten zehn Zahlen stehen darunter.",
+ "ht3a454s": "Eine Zahl deiner Wahl, Theme-Farben",
+ "0zglxf6t": "spin(17) landet immer auf der 17. Fächer in error und tertiary der Palette.",
+ "gm6hosnm": "Ohne Zahl zieht <0>spin()</0> jedes Fach mit derselben Wahrscheinlichkeit, wie ein fairer Kessel: Der Hausvorteil kommt aus den Auszahlungen (<1>settleRoulette()</1> zahlt 35 zu 1 bei 37 oder 38 Fächern), nicht aus dem Kessel.",
+ "tggqt4y5": "<0>#center</0>: Inhalt über der Mitte des Kessels",
+ "12hpgbq5": "<0>spin(number?)</0>: wirft die Kugel und liefert die Zahl, sobald sie liegt",
+ "9nd3mmvg": "<0>reset()</0>: Kugel zurück auf die Laufbahn, keine Zahl markiert",
+ "2ay9gru2": "Regeln, exportiert für Client und Server: <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Einfache Null (37 Fächer) oder Doppelnull (38), in der echten Reihenfolge der Fächer",
+ "x46958wc": "Durchmesser in px; ohne Angabe 320px oder die Breite, die eine Klasse vorgibt",
+ "ux6b2u85": "Millisekunden vom Wurf, bis die Kugel liegt",
+ "cck7memu": "Farben der Fächer; standardmäßig Casino-Rot, -Schwarz und -Grün",
+ "ayadkfwr": "Lässt die letzte Zahl im Kessel umrandet",
+ "9s4lq1k9": "Barrierefreier Name (standardmäßig der Text der Locale)",
+ "ofgujsp8": "Die Kugel wird geworfen, mit dem Fach, in dem sie landen wird",
+ "iz4mqsno": "Die Kugel liegt still"
+}

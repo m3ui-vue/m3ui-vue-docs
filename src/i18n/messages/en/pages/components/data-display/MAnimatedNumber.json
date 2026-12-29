@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "A number, time or duration whose digits roll to their new value on a spring, like an odometer: each digit rolls on its own, up when the value grows and down when it shrinks, and digits that appear or go away open and close. Any <0>Intl</0> format in your app's language: currencies, percent, units, compact numbers, clocks and dates. Screen readers read the value, not the digits. Size and color it like text.",
+ "qhfqcr4y": "Counter",
+ "9ggn964h": "Cross 99 → 100 to see a new digit open up, and 100 → 99 to see it close.",
+ "jd58nxrl": "Roll In on Mount",
+ "1vxjmvg6": "A screen drawn once its data has arrived never changes the value, so nothing would roll: from gives the number a starting value to roll in from when it appears. Reduced motion shows the value at once.",
+ "vyt3hane": "Currency",
+ "jd3h87gc": "A cart total in euros: the separators and the symbol follow the locale.",
+ "xif9fs1k": "Live Value",
+ "yhzzoj8g": "A price that updates every two seconds: digits that didn't change stay still.",
+ "w2qpvbuc": "Any Format",
+ "1c040ti6": "Pick a format: currencies with their own symbol and separators per country, percent, compact numbers and units. Anything Intl.NumberFormat takes works.",
+ "uxfhnmcx": "Clock and Timer",
+ "co33uqnp": "A Date rolls as a time (Intl.DateTimeFormat, your locale's clock); type=\"duration\" shows seconds as m:ss, adding hours past an hour. Tens of minutes and seconds roll through 0-5 only, so 59 → 00 is one step.",
+ "639jki20": "The value: a number, a Date for times, or seconds for a duration",
+ "dw0md2q7": "number (Intl.NumberFormat), datetime (Intl.DateTimeFormat; a Date or a timestamp) or duration (seconds as h:mm:ss, hours only when there are some). Defaults to datetime for a Date, number otherwise",
+ "drc1hb45": "Intl options for the type: { style: 'currency', currency: 'EUR' }, { style: 'percent' }, { style: 'unit', unit: 'celsius' }, { notation: 'compact' } for numbers; { timeStyle: 'medium' } (the default), { hour: '2-digit', minute: '2-digit' }, { dateStyle: 'short' } for times. Unused for durations. Dollar-sign currencies show their country (AR$, MX$, US$) in any language; set currencyDisplay for Intl's own output ('symbol' gives the local peso as a plain $)",
+ "8thui66j": "BCP-47 language for the format (es-AR for Argentine pesos and separators); defaults to the app's locale (lang)",
+ "e7714gej": "The rolling spring; Standard SlowSpatial (an unhurried landing, no visible bounce) by default. motionSprings has the M3 ones",
+ "2h9hnz4y": "Roll to new values; false (or the system's reduced motion) jumps to them",
+ "6gouyyk4": "Roll in from this value when it first appears (e.g. 0), for a screen drawn once its data is already there; without it the first value shows as it is. A timestamp for times, seconds for durations"
+}

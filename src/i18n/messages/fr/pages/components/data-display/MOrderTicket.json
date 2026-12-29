@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "Un bon de commande pour un écran de cuisine ou une file de commandes : le numéro de commande, sa destination, son temps d’attente (l’en-tête vire à l’ambre, puis au rouge, à mesure qu’il vieillit) et ses lignes avec quantités, modificateurs et notes. Toucher une ligne la barre ; quand toutes les lignes sont faites, <0>complete</0> est émis. Tous les bons de la page partagent une seule horloge : un écran qui en est rempli ne coûte qu’un minuteur.",
+ "17kudo9q": "Écran de cuisine",
+ "7osq4jse": "Trois commandes d’âges différents : 2, 12 et 23 minutes. Touchez les lignes pour les barrer ; Bump s’active une fois toutes les lignes d’un bon terminées.",
+ "j0zgiycd": "Contenu d’en-tête et minuteur figé",
+ "kiv3uza2": "Le slot header ajoute des chips sous le titre. finishedAt arrête l’horloge (l’icône devient une coche) pour un bon dans une colonne « servi » ; readonly empêche de cocher ses lignes.",
+ "wdp9fx1g": "Obligatoire. Numéro de commande affiché en grand dans l’en-tête",
+ "3bsi60yz": "Destination, par exemple « Table 7 » ou « À emporter · Ana »",
+ "fnpfjfw6": "Material Symbol avant le titre",
+ "cgkjaal9": "Obligatoire. Heure d’arrivée de la commande ; pilote le minuteur",
+ "r8gv0tsa": "Heure à laquelle elle a été terminée : fige le minuteur",
+ "8zfd3twx": "Obligatoire. { id, name, quantity?, modifiers?, note? } ; un modificateur est une chaîne ou { label, kind: add | remove | info }",
+ "vuxobr22": "Identifiants des lignes faites (v-model:done)",
+ "me3g5kg9": "Une note pour toute la commande",
+ "pui4j7fp": "Minutes après lesquelles l’en-tête prend la couleur d’avertissement",
+ "55hlr6lr": "Minutes après lesquelles l’en-tête prend la couleur d’erreur",
+ "qj5c6a0g": "Les lignes ne peuvent pas être cochées",
+ "2txhye5w": "Contenu supplémentaire sous le titre (chips avec le serveur, le canal…)",
+ "5dfnxesh": "Remplace le contenu d’une ligne (la ligne reste cliquable)",
+ "etrtp4k7": "Contenu en bas, par exemple un bouton pour valider le bon",
+ "sca3ubis": "Identifiants des lignes marquées comme faites",
+ "656nuc1f": "La dernière ligne a été marquée comme faite"
+}

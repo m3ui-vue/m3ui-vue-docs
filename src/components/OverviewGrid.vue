@@ -9,6 +9,7 @@ import { computed, ref } from 'vue'
 import { MIcon, MShape } from '@m3ui-vue/m3ui-vue'
 import { useRoute } from 'vue-router'
 import { iconMap, deprecatedNames } from '@/nav/sections'
+import { tr } from '@/i18n'
 import { specMeta } from '@/nav/pageMeta'
 import { cardShapes, identityOf, toneVars, prefersReducedMotion } from './docsIdentity'
 
@@ -43,10 +44,10 @@ function shapeFor(i: number) {
 }
 
 function badge(name: string) {
-  if (deprecatedNames.has(name)) return 'Deprecated'
+  if (deprecatedNames.has(name)) return tr('Deprecated')
   const s = specMeta[name]
   if (!s) return ''
-  return s.kind === 'expressive' ? 'Expressive' : 'M3'
+  return s.kind === 'expressive' ? tr('Expressive') : 'M3'
 }
 </script>
 

@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "Un gráfico de velas (OHLC) para acciones, criptomonedas, materias primas o un tipo de cambio, en SVG puro y sin librería de gráficos: velas, volumen, medias móviles, el último precio y una retícula con los valores de la vela. Arrastra o desliza para retroceder en el tiempo, usa Ctrl + rueda o pellizca para hacer zoom; con el gráfico enfocado, las flechas mueven la retícula y <0>+</0>/<1>-</1> cambian el zoom. No forma parte del punto de entrada <2>/chart</2>, así que no necesita chart.js.",
+ "kar4johs": "Precios diarios de una acción",
+ "p0v5zyiu": "Un año de velas diarias con medias móviles de 20 y 50 días. reset() devuelve la vista a las velas más recientes.",
+ "kuqbbzrc": "Datos en vivo",
+ "y7wlr1pg": "Velas de un minuto que se actualizan dos veces por segundo: reemplazar la última vela la mueve; agregar una empieza el minuto siguiente. La vista queda fija en la más reciente mientras esté en pantalla.",
+ "tqknll1e": "Obligatorio. { time, open, high, low, close, volume? }, de la más antigua a la más reciente",
+ "q95mf4ts": "Altura en px (el ancho sigue al contenedor)",
+ "zwx0tbfs": "Barras de volumen bajo las velas, cuando los datos traen volumen",
+ "n4p9kwao": "Períodos de las medias móviles simples, p. ej., [20, 50]",
+ "tqy8ntzt": "Velas visibles al principio (las más recientes)",
+ "cd6kergd": "Color de las velas alcistas",
+ "8lu5oyiz": "Color de las velas bajistas",
+ "jxalj6du": "Decimales de los precios",
+ "jsqri187": "Código ISO 4217 para dar a los precios formato de moneda",
+ "ooonv92n": "Línea discontinua y etiqueta en el último cierre",
+ "x5zfr4ew": "Reemplaza la leyenda O/H/L/C",
+ "dcjvlax8": "La vela bajo la retícula"
+}

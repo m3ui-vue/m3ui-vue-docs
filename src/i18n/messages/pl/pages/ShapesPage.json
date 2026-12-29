@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Uniesienie",
+ "4ridqera": "Skala promieni rogów z Material 3 jako klasy Tailwind i zmienne CSS. Komponenty używają jej do własnych rogów; stosuj te same stopnie w swoim kodzie, aby twoje powierzchnie do nich pasowały.",
+ "dimv5agl": "Skala rogów",
+ "3x2pq07u": "Dziesięć stopni, od kwadratu do koła",
+ "u3ow7787": "Każdy stopień to klasa <0>rounded-*</0> (oraz <1>rounded-t-*</1>, <2>rounded-s-*</2> i pozostałe boki i rogi). Trzy oznaczone jako <3>Expressive</3> pochodzą z Material 3 Expressive, które mocniej zaokrągla kontenery. Największy to <4>xxl</4>, a nie <5>2xl</5>: <6>rounded-2xl</6> i <7>rounded-3xl</7> pozostają własnymi klasami Tailwind o wartości 16px i 24px.",
+ "fsri9reg": "Zdefiniowana w pliku <0>theme.css</0> biblioteki. Nadpisz dowolny stopień we własnym bloku <1>@theme</1>, po importach, aby zmienić każdy komponent i każdą klasę, które go używają.",
+ "2hjvp356": "Cienie dla tego, co się unosi",
+ "mcr7qnrb": "M3 wyraża uniesienie głównie kolorem: wyższa powierzchnia to wyższy ton <0>surface-container</0>, a nie większy cień. Cienie są dla tego, co unosi się nad resztą (FAB-y, menu, przeciągany element). Pięć poziomów to klasy od <1>shadow-elevation-1</1> do <2>shadow-elevation-5</2> i zmienne <3>--shadow-elevation-*</3>, takie same w trybie jasnym i ciemnym.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Ekspresywne kształty",
+ "5oxynh67": "35 kształtów MaterialShapes",
+ "m3dsry52": "Pozostałe kształty M3 Expressive (cookie, clover, flower, sunny i inne), z płynnym przechodzeniem jednego w drugi, znajdziesz w <0>MShape</0>. Wybierz jeden poniżej i zobacz, jak scena przekształca się w niego na sprężynie MShape.",
+ "sdvwbw9s": "Płasko: większość powierzchni, wypełnione karty",
+ "a6tj714y": "Uniesione karty i przyciski, arkusze",
+ "ofl3wayp": "Menu, pasek aplikacji po przewinięciu",
+ "z0ifb9vr": "FAB-y, okna dialogowe, wyszukiwanie",
+ "izr7gc9h": "FAB po najechaniu, podniesiony, przeciągany element",
+ "pd1cheom": "Najwyższy: rzadko potrzebny"
+}

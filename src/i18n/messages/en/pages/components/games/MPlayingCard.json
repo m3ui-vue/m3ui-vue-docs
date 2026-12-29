@@ -1,0 +1,22 @@
+{
+ "36cuia9v": "A button (also when it has a click listener)",
+ "yiu4sp8n": "Dimmed and not clickable",
+ "7hqmw42z": "A French-suited playing card: corner indices, pips laid out as on a real deck, a big suit on the ace, a framed letter on the court cards and a joker. <0>faceDown</0> turns it over with a 3D flip, the back is a pattern in a role color or anything through <1>#back</1>, and <2>selected</2> lifts it for picking cards from a hand. Screen readers hear “Queen of hearts” (“Reina de corazones”, “Herz-Dame”…).",
+ "s27gbai8": "The Whole Suit",
+ "wbyqo1fv": "Pip layouts for 2–10, the ace, the court cards and the joker.",
+ "0oa0sadi": "A Hand",
+ "epik9oyt": "Dealt face down, turned up one by one; tap cards to pick the ones to keep.",
+ "x6rm5d89": "Backs",
+ "mfwl2vy3": "Tap to flip. A role color, or your own design through #back.",
+ "hlbn3aow": "<0>click</0>: a clickable card was pressed",
+ "xoywoxv8": "<0>#back</0>: the card's back",
+ "t6n3dnin": "<0>#face</0>: replaces the whole face (<1>{ rank, suit }</1>), for decks of your own",
+ "obi57w41": "The rank",
+ "9r7j6pd7": "Ignored for the joker",
+ "gecru0ks": "Shows the back; changing it flips the card in 3D",
+ "05tcmcb4": "Width in px; the height follows the 2.5 × 3.5 poker ratio",
+ "we1xb7m0": "The back's color: an M3 role or any CSS color",
+ "2qyrc074": "Lifted, with a primary outline",
+ "35yjro1y": "Hearts and diamonds",
+ "11fwzonz": "Spades and clubs"
+}

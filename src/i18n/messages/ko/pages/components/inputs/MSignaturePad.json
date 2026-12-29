@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "노출 항목(템플릿 ref 사용)",
+ "vnd44ayr": "포인터의 획을 기록해 서명을 받는, 테두리가 있는 캔버스입니다. 서명은 단순한 값이 아니므로 v-model이 없습니다. 이벤트나 노출된 메서드로 읽으세요.",
+ "l37fnwne": "서명 받기",
+ "kuq828c9": "clear(), undo(), isEmpty(), toDataURL()을 템플릿 ref로 노출합니다. 2단계 인증이나 본인 확인, 동의 절차에 맞게 만들어졌습니다.",
+ "ydshlxix": "캔버스 너비(px)",
+ "1eb2o8jn": "캔버스 높이(px)",
+ "6lbuwrir": "획 두께",
+ "1727s7k5": "획 색상",
+ "r4qdzy66": "캔버스 배경색",
+ "o8ufdrtj": "컨테이너 테두리 스타일",
+ "ibc9algg": "그리기 비활성화",
+ "hvd2j31x": "MForm 안에 있거나 rules가 있을 때 서명 필수(양식에서의 값은 PNG data: URL)",
+ "d0ux6874": "새 획의 첫 pointerdown에서 발생",
+ "7u03uc2j": "획이 끝난 뒤 캔버스의 PNG data: URL과 함께 발생",
+ "915pyz5v": "end와 함께, 그리고 undo() 뒤에도 발생. 페이로드는 같은 data: URL"
+}

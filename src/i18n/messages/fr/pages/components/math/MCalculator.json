@@ -1,0 +1,19 @@
+{
+ "03amm2og": "Une calculatrice scientifique basée sur l’analyseur d’expressions de la bibliothèque (sans <0>eval</0>) : priorités et parenthèses, aperçu du résultat en direct, degrés ou radians, fonctions inverses derrière <1>2nd</1>, touches de mémoire, <2>Ans</2> et un historique à toucher pour réutiliser un résultat. Les touches sont des boutons M3 Expressive qui se transforment à l’appui. Avec le focus, le clavier fonctionne aussi : chiffres, opérateurs, <3>^</3>, parenthèses, <4>%</4>, Entrée, Retour arrière, Échap et collage d’une expression. Depuis <5>/math</5>.",
+ "zfwkb25a": "Scientifique, avec historique",
+ "bwhjo5i3": "Quand la largeur suffit, l’historique est à côté du pavé ; touchez une entrée pour réutiliser son résultat. L’unité d’angle et l’historique sont des v-model.",
+ "ogf1p9mi": "Taille téléphone",
+ "kpp8ms7h": "Sur une calculatrice étroite, l’historique se cache derrière le bouton en forme d’horloge, en haut.",
+ "wcwowmc6": "Sans les touches scientifiques et de mémoire, et sans l’historique.",
+ "ae59b36m": "Degrés ou radians pour la trigonométrie (v-model:angle)",
+ "18ays7n5": "Les calculs effectués, du plus récent au plus ancien : { expression, result } (v-model:history)",
+ "ejegor68": "Nombre maximal de calculs conservés",
+ "3btxqegd": "Les touches scientifiques au-dessus du pavé de base",
+ "h6wqpjw1": "Les touches de mémoire (MC, MR, M+, M−)",
+ "c4rik1kz": "L’historique : à côté du pavé quand il y a la place, derrière un bouton sinon",
+ "b5r8vvfm": "Langue BCP-47 pour les nombres ; par défaut, celle de l’application",
+ "n7j0f4ut": "Un calcul est terminé",
+ "jj3h0lca": "La touche DEG/RAD a été pressée",
+ "ehok4mmk": "Après chaque calcul et quand l’historique est effacé",
+ "se8g3zff": "Remplace la liste de l’historique ; use(entry) place son résultat dans l’expression"
+}

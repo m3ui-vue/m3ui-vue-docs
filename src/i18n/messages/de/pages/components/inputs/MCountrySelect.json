@@ -1,0 +1,14 @@
+{
+ "11bn6bgi": "Eine Länderauswahl: jedes Land, vom Browser in der Sprache der App benannt (Intl.DisplayNames), mit Flagge und beim Tippen durchsuchbar. Das v-model ist der ISO-Code. Auf Basis von <0>MAutocomplete</0>, mit derselben Länderliste wie <1>MPhoneInput</1>. Wechsle oben in der Leiste die Sprache der Komponenten, um zu sehen, wie sich die Namen ändern.",
+ "k1xmjaqb": "Alle Länder, einige zuerst",
+ "bo93lq2b": "Tippe, um zu suchen; die aus preferred stehen vorn. Darunter ein umrandetes Feld, beschränkt auf den Cono Sur, ohne Flaggen.",
+ "gb7yqr99": "Der ISO-3166-1-Alpha-2-Code des Landes (v-model): 'AR', 'DE'…",
+ "tk2xhhpy": "Diese Codes zuerst, über allen anderen (die Länder, die in deiner App am häufigsten gewählt werden).",
+ "rx6gssd0": "Nur diese Länder, in dieser Reihenfolge.",
+ "isikmwqb": "Das Flaggen-Emoji vor jedem Namen (Windows hat keine: Dort erscheinen die beiden Buchstaben).",
+ "iksaw72f": "Standardmäßig „Land“ aus der Locale.",
+ "7qa33y45": "Ein Dropdown oder ein Dialog mit Suche (Smartphones).",
+ "v9ivt27w": "Wie bei MAutocomplete.",
+ "13gda9jb": "Validierung, wie bei MTextField (siehe MForm).",
+ "7astxc1b": "Ein Land wurde gewählt (sein Code) oder die Auswahl geleert."
+}

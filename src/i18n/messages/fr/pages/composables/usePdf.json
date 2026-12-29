@@ -1,0 +1,19 @@
+{
+ "ph95mk01": "Charge un PDF avec pdf.js et expose ce dont une visionneuse a besoin : ses pages et leurs dimensions, le plan du document, les métadonnées, une recherche de texte dans toutes les pages, les miniatures, le téléchargement et l’impression, ainsi que la demande de mot de passe. MPdfViewer repose dessus ; utilisez-le pour une grille de miniatures, une recherche ou votre propre visionneuse. Disponible depuis le point d’entrée <0>/pdf</0>, avec <1>pdfjs-dist</1> installé.",
+ "fqztn0fi": "Miniatures et recherche",
+ "qpmd3j1g": "Chaque page sous forme d’image, et une recherche dans tout le document avec chaque résultat dans son contexte.",
+ "pbddao2d": "Le PDF ; un nouveau remplace le document",
+ "x4q6cbxj": "Un mot de passe à essayer d’abord (needsPassword s’occupe du reste)",
+ "35s478kr": "Envoie les cookies avec une URL d’une autre origine",
+ "bmdalfka": "L’URL du worker de pdf.js, ou setPdfWorker() une seule fois pour l’application",
+ "qthio35j": "Le proxy de document de pdf.js et le module pdfjs-dist, une fois chargés",
+ "dcd0slv3": "État de chargement, progression du téléchargement (0 à 1) et erreur éventuelle",
+ "wzn1dvve": "La demande de mot de passe d’un fichier chiffré",
+ "r0mnogoq": "Nombre de pages et dimensions de chacune en points (complétées en arrière-plan)",
+ "v4jih8ad": "Les signets, associés à leurs pages ; titre, auteur, dates…",
+ "204ujvw8": "Tous les résultats dans toutes les pages, avec leur contexte (sans tenir compte de la casse ni des accents par défaut)",
+ "n0p83s61": "L’image d’une page sous forme d’URL d’objet, mise en cache",
+ "w4mkvptf": "Le texte indexé d’une page, ou le proxy de page de pdf.js",
+ "9ixdnqsu": "Associe la destination d’un lien à une page",
+ "mog102oc": "Les octets du fichier ; l’enregistrer ; l’imprimer"
+}

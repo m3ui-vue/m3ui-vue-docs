@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "Ein Küchenbon für ein Küchendisplay oder eine Bestellwarteschlange: die Bestellnummer, wohin sie geht, wie lange sie schon wartet (der Header wird mit der Zeit gelb, dann rot) und ihre Positionen mit Mengen, Änderungen und Notizen. Tippen streicht eine Position durch; sind alle erledigt, wird <0>complete</0> ausgelöst. Alle Bons auf der Seite teilen sich eine Uhr, ein ganzer Bildschirm voll kostet also nur einen Timer.",
+ "17kudo9q": "Küchendisplay",
+ "7osq4jse": "Drei Bestellungen unterschiedlichen Alters: 2, 12 und 23 Minuten. Tippe auf Positionen, um sie durchzustreichen; Bump wird aktiv, sobald alle Positionen eines Bons erledigt sind.",
+ "j0zgiycd": "Header-Inhalt und angehaltener Timer",
+ "kiv3uza2": "Der Slot header fügt Chips unter dem Titel hinzu. finishedAt hält die Uhr an (das Icon wird zum Häkchen), für einen Bon in einer Spalte „Serviert“; readonly verhindert, dass seine Positionen abgehakt werden.",
+ "wdp9fx1g": "Erforderlich. Bestellnummer, groß im Header",
+ "3bsi60yz": "Wohin sie geht, z. B. „Tisch 7“ oder „Zum Mitnehmen · Ana“",
+ "fnpfjfw6": "Material Symbol vor dem Titel",
+ "cgkjaal9": "Erforderlich. Wann die Bestellung einging; steuert den Timer",
+ "r8gv0tsa": "Wann sie fertig war: hält den Timer an",
+ "8zfd3twx": "Erforderlich. { id, name, quantity?, modifiers?, note? }; ein Modifier ist ein String oder { label, kind: add | remove | info }",
+ "vuxobr22": "IDs der erledigten Positionen (v-model:done)",
+ "me3g5kg9": "Eine Notiz für die ganze Bestellung",
+ "pui4j7fp": "Minuten, nach denen der Header die Warnfarbe annimmt",
+ "55hlr6lr": "Minuten, nach denen der Header die Fehlerfarbe annimmt",
+ "qj5c6a0g": "Positionen lassen sich nicht abhaken",
+ "2txhye5w": "Zusätzlicher Inhalt unter dem Titel (Chips mit Bedienung, Bestellkanal…)",
+ "5dfnxesh": "Ersetzt den Inhalt einer Position (die antippbare Zeile bleibt)",
+ "etrtp4k7": "Inhalt am unteren Rand, z. B. ein Button zum Abschließen",
+ "sca3ubis": "IDs der als erledigt markierten Positionen",
+ "656nuc1f": "Die letzte Position wurde als erledigt markiert"
+}

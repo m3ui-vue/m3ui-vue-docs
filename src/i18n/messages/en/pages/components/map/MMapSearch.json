@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "A place search card in a corner of an <0>MMap</0>, through a provider: Nominatim by default (it searches on Enter, as Nominatim's usage policy requires) or any function of yours. Picking a place flies there, or fits its extent, and marks it.",
+ "hqdf0ye1": "Search places",
+ "am4p8lbj": "Search a place in Argentina and press Enter; pick a result to fly there.",
+ "sk17hhnu": "Where to search: a function (query, signal) returning places ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) or your own (your server, the style's search services).",
+ "2gnpb34d": "The corner.",
+ "wrt2qb7d": "The field's placeholder (\"Search places\" by default).",
+ "frxm67tf": "The zoom for a result without an extent.",
+ "icbclxmg": "Mark the picked place.",
+ "7ho8ho8q": "Search while typing (debounced), for providers that allow it.",
+ "4neamjxj": "A result was picked (the map has flown there)."
+}

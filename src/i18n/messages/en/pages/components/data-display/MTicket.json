@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Material Symbol before the title",
+ "vc0dz084": "A ticket with a tear-off stub: a boarding pass, a bus or train ticket, a concert or cinema entry, a coupon. A perforated line with two cut-out notches separates the stub, which usually holds the code to scan: put an <0>MQRCode</0> or <1>MBarcode</1> in its slot. The notches are real cut-outs (a mask), so the ticket works over any background.",
+ "w9u6g8uq": "Boarding pass",
+ "oa2901dc": "Vertical, the way a phone wallet shows it: route with times, fields with the seat emphasized, and a QR in the stub.",
+ "a8bzxdsg": "Event entry and a bus ticket",
+ "vywbpc5x": "Horizontal with the stub on the right. A custom header and color; the bus ticket uses transport=\"directions_bus\".",
+ "8cq4o1xw": "Title in the colored band: the airline, the event, the movie",
+ "imbqazrl": "A line under the title",
+ "uct7wd28": "Band color: a role (primary, secondary, tertiary, error, success) or any CSS color",
+ "l3o680yo": "{ code, name?, time? } where the trip starts",
+ "bhj31lha": "{ code, name?, time? } where it ends",
+ "89z8cakw": "Material Symbol between from and to (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } in a grid",
+ "g4nyvbmh": "Stub beside the main part, or under it like a phone boarding pass",
+ "y8ccpagh": "Width of the stub in horizontal orientation",
+ "4rff6mkr": "Radius of the notches at the perforation, in px",
+ "2l3x4sns": "Replaces the title row in the band (a logo, a status chip)",
+ "ihf5tyn2": "Content of the main part, under the route and fields",
+ "ydrkf2k3": "Content of the tear-off stub: a QR, a barcode, a number"
+}

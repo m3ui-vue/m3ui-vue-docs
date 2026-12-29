@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "La carte du MMap englobant, pour vos propres contrôles, calques et outils : l’objet Map et le module de MapLibre, des écouteurs qui se nettoient tout seuls, un moyen de rajouter vos calques après un changement de style et un indicateur partagé pour l’outil qui détient les clics de la carte. Les composants de carte reposent dessus. Disponible depuis le point d’entrée <0>/map</0>.",
+ "w1xcd39a": "Votre propre outil",
+ "hghn87y0": "Un outil pour poser des repères, dans les contrôles de la carte (il reçoit l’apparence M3 et des infobulles comme ceux qui sont intégrés). Tant qu’il est actif, il détient les clics grâce à activeTool, et l’identification des calques d’exemple attend ; désactivez-le et un clic sur un quartier affiche à nouveau ses données.",
+ "vcus7tkx": "Vos propres calques",
+ "q5bmetl2": "Un changement de style (mapStyle de MMap) supprime toutes les sources et tous les calques que le style n’a pas apportés : ajoutez les vôtres dans onReady, puis à nouveau lorsque styleVersion change, comme le fait MMapGeoJson.",
+ "09n9ob67": "Les couleurs du thème dans vos calques",
+ "s3hm3bx2": "Les contrôles, les popups et tout ce qui est en HTML reçoivent le thème par le CSS. Ce que MapLibre peint sur son canvas a besoin de valeurs de couleur simples : lisez-les dans les tokens du thème, puis relisez-les lorsque le thème, la palette ou le contraste change. C’est exactement ce que font les calques par défaut de MMapGeoJson et MMapMeasure.",
+ "b9xagkx9": "En dehors d’un MMap (un panneau latéral), passez-lui la carte : sa ref de template ou un getter qui la renvoie (() => props.map). À l’intérieur, appelez-le sans argument",
+ "ytad84vz": "Le MMap (sa ref de template) ou son contexte ; jusqu’à son montage, le résultat est vide et onReady attend",
+ "r61jyqas": "À l’intérieur de <MMap>, ou avec un MMap fourni (sinon il lève une erreur) ; ses écouteurs disparaissent au démontage du composant",
+ "nt6hmynd": "L’objet Map de MapLibre, une fois son style chargé (undefined avant, et sur le serveur)",
+ "xida9h7l": "Le module maplibre-gl chargé par MMap : ses classes (Marker, Popup, LngLatBounds…) sans l’importer vous-même",
+ "9nbhnauq": "Exécute fn une fois que la carte existe (tout de suite si c’est déjà le cas), jamais avant le montage du composant, pour que les refs de template soient disponibles",
+ "q7sn9pp8": "Un écouteur d’événement de la carte (click, moveend, style.load…)",
+ "x9rdj133": "Un écouteur pour les entités d’un seul calque (click, mouseenter, mousemove… ; e.features les contient). Associé à l’id du calque, il survit aux changements de style",
+ "1a4zp6ig": "Incrémenté à chaque chargement de style : observez-le pour rajouter vos sources et vos calques après un changement de style",
+ "wfqxp1uf": "L’outil qui détient les clics de la carte (MMapMeasure définit 'measure'). Définissez-le tant que c’est le vôtre, puis remettez-le à null : MMapIdentify attend pendant ce temps"
+}

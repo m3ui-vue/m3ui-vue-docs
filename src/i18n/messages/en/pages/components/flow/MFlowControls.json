@@ -1,0 +1,13 @@
+{
+ "o0gxroq7": "Zoom, fit, lock, optionally undo and redo, and a delete button while something is selected, as an M3 floating toolbar over an MFlow. Put it in MFlow's default slot. Add buttons of your own in its slot; <0>useFlow()</0> (or MFlow's template ref) gives them the same controls. From <1>/flow</1>.",
+ "8zrmjkhj": "Horizontal, With History and a Button of Your Own",
+ "sfodw7qo": "The lock switches off moving, connecting and deleting; the view still pans and zooms.",
+ "2ddgciub": "Where it sits over the canvas",
+ "dvk6n5r5": "Button direction",
+ "pn8jqnzw": "Zoom in and out buttons",
+ "srqeu70j": "Fit view button",
+ "qb6jusq0": "Lock button (MFlow's v-model:locked)",
+ "m2vypo4c": "Undo and redo buttons",
+ "wph339z7": "A delete button that grows in while something deletable is selected (touch has no Delete key); it respects deletable and beforeDelete",
+ "ahihihik": "More buttons at the end"
+}

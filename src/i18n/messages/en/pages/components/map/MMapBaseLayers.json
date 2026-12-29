@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "A switcher for the style's base layers (the ones its conventions mark as base maps, with a thumbnail each), one at a time or none, from <0>MMap</0>'s adapter: <1>genericAdapter</1> with <2>metadata: { base: true, image }</2> on any style, <3>orvianAdapter()</3> with <4>isbaselayer</4>, or your own. Where to get base maps from: <5>Base maps</5>. Its state is shared with <6>MMapLayers</6> and <7>useMapLayers()</7>.",
+ "lcwlh26s": "Base maps in a corner",
+ "1h8mm3ix": "The sample style's base maps as thumbnails in a card, in a bare MMapControl: pick one, or none.",
+ "cukgdbac": "Any style, with genericAdapter",
+ "fdean7ga": "A plain style with three raster base maps (OpenStreetMap, OpenTopoMap and Esri's satellite imagery): each layer's metadata says base: true, plus a title and a thumbnail image. Base layers stay out of MMapLayers' list; children (a list of layer ids) puts a vector base map's many layers under one entry.",
+ "291y4vlj": "Prefix for the thumbnails' paths (e.g. /images/); full URLs stay as they are.",
+ "k5mvf04e": "Offer \"no base layer\".",
+ "vdsbyixi": "Lay them out in a column.",
+ "ad6x7d9p": "The map, when the switcher is outside it (a side panel): the MMap's template ref. Not needed inside the MMap."
+}

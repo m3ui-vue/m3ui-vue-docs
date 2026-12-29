@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "L’échelle d’espacement de Material 3, sous forme d’utilitaires Tailwind et de variables CSS. Elle se mesure sur une échelle de 8dp, où <0>space-100</0> vaut 8px, avec quelques paliers intermédiaires (2, 4, 6, 10…) que les layouts et les composants utilisent. Appliquez-la aux marges internes, aux espacements et aux marges de vos propres surfaces pour qu’elles s’alignent sur les composants.",
+ "da3oal7c": "Échelle d’espacement",
+ "c8yop4vk": "18 paliers sur une grille de 8dp",
+ "kmyfjif4": "Chaque palier fonctionne avec tous les utilitaires d’espacement : <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> et les autres. L’échelle numérique de Tailwind (<9>p-4</9>, <10>gap-2</10>) reste telle quelle.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Marges internes, espacements et marges",
+ "0hv7vi0x": "Dedans, entre, dehors",
+ "anim6yt1": "La <0>marge interne</0> est l’espace à l’intérieur d’un élément, l’<1>espacement</1> celui entre les éléments d’un conteneur, et la <2>marge</2> celui à l’extérieur d’un élément. M3 préfère la marge interne et l’espacement sur le parent aux marges sur chaque enfant : ils répartissent tout le contenu uniformément et demandent moins de tokens. Les bords de début et de fin changent de côté de droite à gauche, utilisez donc les utilitaires logiques (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Rechercher",
+ "ty3k44nk": "OK",
+ "urs0msgk": "Au départ, <0>px-space-200 py-space-100 gap-space-100</0> sur le conteneur ; aucune marge sur les enfants. Les curseurs essaient d’autres paliers : les rayures sont la marge interne, les contours en pointillés les enfants.",
+ "4dqc5a2q": "Marge interne horizontale · {0}",
+ "tnn1fmxi": "Marge interne verticale · {0}",
+ "yfu8bvt4": "Espacement · {0}",
+ "awhsdh6i": "Définis dans le <0>theme.css</0> de la bibliothèque. Remplacez n’importe lequel dans votre propre bloc <1>@theme</1>, après les imports, pour modifier tous les utilitaires qui l’utilisent.",
+ "n7qrzoc0": "S’adapter au point de rupture",
+ "uro1iag3": "Du téléphone à l’ordinateur",
+ "v0axhemn": "L’espacement doit s’adapter au contexte, par exemple entre un téléphone et un ordinateur. Combinez les tokens avec les variantes de point de rupture, ou avec <0>useWindowSizeClass</0> pour suivre la largeur d’un élément."
+}

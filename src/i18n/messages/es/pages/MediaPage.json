@@ -1,0 +1,8 @@
+{
+ "95dindg8": "Reproductores de video y audio, portados de la interfaz Material 3 de Media3 para Compose, con los controles multimedia de la pantalla de bloqueo, y useMediaPlayer para crear tu propio reproductor. Todo desde el punto de entrada /media, sin dependencias (hls.js solo si transmites HLS donde el navegador no puede).",
+ "2gb0zfd5": "El reproductor de video Material 3 de Media3: subtítulos, capítulos, gestos, teclas, pantalla completa, imagen en imagen y HLS.",
+ "b39kvjzn": "Un reproductor de audio: el minicontrolador de Media3, o una barra completa con aleatorio, repetición, velocidad y volumen.",
+ "3je9ehxb": "Graba notas de voz con una forma de onda en vivo; las entrega como un Blob con duración y picos.",
+ "f2a6ljxc": "Toma una foto con la cámara del dispositivo: vista previa, disparador, frontal / trasera, repetir; la entrega como un Blob.",
+ "4wj3i3v0": "Lee códigos QR y de barras con la cámara a través de un visor M3 (BarcodeDetector, o tu propio lector)."
+}

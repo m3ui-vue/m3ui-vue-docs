@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "<0>MAppBarRow</0> ułożony z góry na dół (<1>AppBarColumn</1> z M3 Expressive), do pionowego paska narzędzi: co nie mieści się na wysokość, trafia do menu ⋯. Te same elementy, sloty i zdarzenia co w MAppBarRow.",
+ "qz96uqdh": "Pionowy pływający pasek narzędzi",
+ "8qvq6w95": "Pionowy pływający pasek narzędzi dopasowuje rozmiar do zawartości, więc nadaj kolumnie max-height: gdy ją zmniejszysz, ostatnie narzędzia przejdą do menu ⋯.",
+ "rf8eegqv": "Działania, od najważniejszego (te same elementy co w MAppBarRow)",
+ "ccu1ttm0": "Najwięcej widocznych elementów, zanim reszta trafi do menu (gdy jest ich więcej, widać najwyżej maxItemCount − 1)",
+ "4dfa9er8": "Nazwa dostępnościowa i dymek przycisku ⋯"
+}

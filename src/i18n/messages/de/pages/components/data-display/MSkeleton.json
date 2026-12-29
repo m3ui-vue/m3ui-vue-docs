@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "Eine Platzhalterform während des Ladens – Text, kreisförmig, rechteckig oder abgerundet – mit Puls- oder Wellenanimation.",
+ "1uakzubt": "Verschiedene Skeleton-Formen für unterschiedliche Inhalte.",
+ "w4h91rem": "Animation",
+ "4wt5h7ms": "Puls (Standard), Welle (ein wandernder Lichtschimmer) oder keine.",
+ "wbsnod18": "Form und Größe",
+ "szskj4v8": "radius passt die Ecken an das an, was gerade lädt, und Tailwind-Klassen bestimmen die Größe: Standardgröße und -ecken der Variante weichen w-*, aspect-*, rounded-* und Ähnlichem. Hier Video-Vorschaubilder (aspect-video, Radius xl) neben ihren Titeln und ein App-Icon (Radius md).",
+ "4rqvv4sx": "Karten-Skeleton",
+ "nzq0rvkb": "Kombiniere Skeletons zu Ladeplatzhaltern für echte Oberflächen.",
+ "5c4h6pbf": "Form des Skeletons",
+ "hhmeiz4x": "CSS-Breite (standardmäßig 100%, bei circular 40px)",
+ "d9yweh26": "CSS-Höhe (standardmäßig 14px bei text, 40px bei circular, sonst 100px)",
+ "ror03fu0": "Anzahl der Textzeilen (nur Variante text) – die letzte Zeile wird mit 60 % Breite gerendert",
+ "cj00g093": "Art der Animation",
+ "fcml2acj": "Eckenradius: eine M3-Formstufe (none, xs 4px, sm 8px, md 12px, lg 16px, xl 28px, full) oder eine beliebige CSS-Länge, passend zur Karte oder zum Vorschaubild, für das er steht. Standardmäßig der Radius der Variante (eine Tailwind-Klasse rounded-* funktioniert auch)"
+}

@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "Un campo con borde que abre un selector de color en un desplegable: área de saturación/brillo, control de matiz, cuentagotas, campos HEX/RGB/HSL, colores recientes y muestras predefinidas. El valor se actualiza en vivo mientras eliges; la vista previa muestra el color con el que se abrió el panel junto al nuevo (haz clic en él para volver). Las flechas mueven el área y los controles deslizantes (con Shift, en pasos de 10).",
+ "um1de0gr": "Selector de color",
+ "qitye20j": "Arrastra el área o el control de matiz, escribe un valor en HEX, RGB o HSL, o elige una muestra. Los colores que eliges aparecen en Recientes.",
+ "bv5uleeg": "Preajustes propios",
+ "9g8o9tf8": "Reemplaza las 21 muestras por defecto con la paleta de tu marca.",
+ "ttyn3rdj": "Opacidad",
+ "16xf94db": "alpha agrega un control de opacidad y un campo A; el valor pasa a ser #rrggbbaa cuando el color no es totalmente opaco. En el panel y en el diálogo de mode=\"modal\".",
+ "k7tubzlf": "Con mode=\"modal\", el campo abre el mismo selector como diálogo en lugar del panel que aparece debajo, con la etiqueta (o dialog-title) como título; el color solo cambia al presionar Confirmar, no en vivo como en el panel. Práctico en pantallas pequeñas.",
+ "fjbqzh3j": "Color seleccionado en formato hexadecimal (v-model): #rrggbb, o #rrggbbaa cuando alpha está activo y el color no es opaco. Se actualiza en vivo mientras se elige",
+ "pr6k1unk": "Cómo se abre: un panel bajo el campo, o el mismo selector como diálogo (su título es la etiqueta; el valor cambia con Confirmar); o auto: el diálogo en una ventana compacta (menos de 600px de ancho, un teléfono) y docked en las demás",
+ "4tbnkkea": "Título del diálogo (mode=\"modal\"); por defecto, la etiqueta y, si no hay, selectColor del locale",
+ "j7nedrwh": "Muestras de color predefinidas que aparecen en el panel",
+ "lkm6qguc": "Agrega al valor un control de opacidad y un canal alfa",
+ "j4xemh9s": "Recuerda los colores elegidos y los muestra sobre los predefinidos (localStorage, compartidos por todos los selectores)",
+ "6wzefr2w": "Cuántos colores recientes se conservan",
+ "38npodj0": "Muestra un botón para tomar un color de la pantalla, donde el navegador lo permite (Chrome, Edge)"
+}

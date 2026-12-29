@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Entoure une liste défilante et émet load lorsqu’une sentinelle placée en bas, suivie par un IntersectionObserver, devient visible ; à vous de fournir la logique qui charge la suite.",
+ "ghykmk2j": "Défilement infini",
+ "mdjidluu": "Charge automatiquement la suite quand le défilement approche du bas (faites défiler le cadre ci-dessous).",
+ "qr63wvom": "Avec disabled, aucun observateur n’est attaché et load n’est jamais émis : utile pour une liste déjà complète, sans afficher le message de fin.",
+ "9ppwpjll": "Chargement d’autres éléments en cours ; affiche le slot loading",
+ "1i5aye72": "Désactive complètement le déclenchement du chargement (aucun observateur attaché)",
+ "84o9wf7x": "Distance en px de la sentinelle à partir de laquelle load se déclenche",
+ "rvuiu07r": "Texte affiché pendant le chargement (par défaut, le texte de la locale, « Chargement... »)",
+ "0pw1u9m9": "Texte affiché à la fin (par défaut, le texte de la locale, « Plus d’éléments »)",
+ "bv8lorbd": "Plus aucun élément à charger ; affiche le slot end et arrête l’observation",
+ "3pesndmi": "Émis lorsque la sentinelle devient visible au défilement et qu’il faut charger d’autres éléments",
+ "jaiz97in": "La liste de contenu elle-même",
+ "wjctwyvk": "Indicateur de chargement personnalisé, affiché lorsque loading vaut true",
+ "0hgiedd9": "Contenu personnalisé de fin de liste, affiché lorsque ended vaut true",
+ "5f5v67i9": "Contenu affiché lorsque ni loading ni ended ne sont actifs (vide par défaut)"
+}

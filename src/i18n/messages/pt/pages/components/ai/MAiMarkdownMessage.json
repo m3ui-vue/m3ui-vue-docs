@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "O <0>MAiMessage</0> com o texto renderizado como markdown pelo <1>MMarkdown</1>: títulos, listas, tabelas, citações, links e blocos de código realçados, cada um com um botão de copiar. É renderizado de novo a cada trecho que chega, e o cursor segue o último parágrafo. Fica em <2>@m3ui-vue/m3ui-vue/markdown</2> para que o markdown-it (uma peer dependency opcional) fique fora da entrada principal. O HTML cru do texto nunca é renderizado.",
+ "ra6xkjtq": "Markdown em streaming",
+ "hy3lv078": "Pressione o botão para transmitir a resposta de novo: as tabelas, o bloco de código e a citação tomam forma conforme o texto chega.",
+ "ncldod4o": "Todas as props (role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error), eventos e slots do MAiMessage, exceto #content",
+ "2vrcg0gg": "Converte quebras de linha simples em <br>",
+ "ru514pke": "Transforma URLs soltas em links"
+}

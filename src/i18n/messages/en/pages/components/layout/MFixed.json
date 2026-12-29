@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Preset corner/edge placement",
+ "8mtcymgj": "Distance from edges when using placement (applies to both axes)",
+ "0jwi15vk": "Horizontal offset — overrides offset for the X axis",
+ "v8f3u6r4": "Vertical offset — overrides offset for the Y axis",
+ "mctq5pqu": "Right offset",
+ "xru168f6": "Bottom offset",
+ "ydcyhucv": "Set all sides to 0",
+ "wa41k6h4": "Same API as MAbsolute but uses <0>position: fixed</0>. Positions elements relative to the viewport, not a positioned ancestor.",
+ "qbtdr56n": "Fixed Positioning",
+ "quglx8jg": "Use MFixed to pin elements to the viewport. Supports the same placement, offset, offsetX, and offsetY props as MAbsolute.",
+ "r2z3b0l7": "Top offset (number = px)",
+ "zqechkmx": "Left offset"
+}

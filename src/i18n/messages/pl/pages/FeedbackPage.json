@@ -1,0 +1,20 @@
+{
+ "4sf804pr": "Komponenty do informowania użytkownika o stanie, postępie i potwierdzeniach.",
+ "hnf44lty": "Baner w treści strony do komunikatów o stanie – informacja, sukces, ostrzeżenie lub błąd.",
+ "vqx593o0": "Uniwersalna modalna powłoka M3 – wyśrodkowana karta lub pełny ekran, slot na ikonę, linia oddzielająca przy przewijaniu.",
+ "epy1uqi5": "Gotowe okno potwierdzenia ze stanem ładowania i trybem niebezpiecznego działania.",
+ "szoznamt": "Wyjaśnia uprawnienie, zanim zapyta o nie system; po trwałej odmowie proponuje przejście do ustawień.",
+ "44yg5v1f": "Ekran startowy na czas uruchamiania aplikacji: logo, nazwa, opóźniony wskaźnik ładowania i animacja wyjścia.",
+ "1iwrvg3l": "Etykieta pojawiająca się po najechaniu lub przy fokusie – zwykły tekst albo wersja rozbudowana z działaniami.",
+ "oxgoix2q": "Etykieta zakotwiczona przy swojej treści, widoczna podczas naciskania, przeciągania lub najechania albo zawsze.",
+ "8lol0vso": "Liniowy wskaźnik postępu – określony, nieokreślony lub falisty.",
+ "qk7fk7nc": "Cienki pasek ładowania trasy lub strony, automatycznie połączony z vue-router.",
+ "k2h3un9d": "Kołowy wskaźnik postępu – gładki łuk lub falisty pierścień Expressive.",
+ "ij8ow0q0": "Mały kołowy spinner ładowania, standardowy lub falisty.",
+ "uz3zfxxp": "Wskaźnik ładowania z M3 Expressive, który płynnie zmienia kształt.",
+ "gdyw3f5m": "Owija przewijany kontener i po przeciągnięciu emituje zdarzenie odświeżenia.",
+ "fqc7n4o2": "Zwijana sekcja z płynną animacją wysokości.",
+ "18oehic2": "Pokazuje i ukrywa swoją treść z animacją wysokości; po zamknięciu treść jest nieaktywna (inert).",
+ "50da28fs": "Skrzynka powiadomień: grupowanie według dni, oznaczenie nieprzeczytanych, filtr, oznaczanie wszystkich jako przeczytane, odrzucanie przesunięciem palca.",
+ "423ycnk3": "Snackbary M3 w dowolnym miejscu: kolejka, do której dodasz je z dowolnego kodu, pokazywane po jednym."
+}

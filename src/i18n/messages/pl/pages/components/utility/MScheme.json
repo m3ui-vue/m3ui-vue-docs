@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Maluje swoją treść własnym schematem kolorów, zbudowanym z koloru źródłowego lub dominującego koloru obrazu: to kolor treści z Material You, w którym album, danie lub zdjęcie profilowe barwi własną stronę. Każda klasa M3 i każdy komponent w środku używa tego schematu, jasnego lub ciemnego jak reszta aplikacji, a reszta aplikacji zachowuje swoją paletę. Może też przyjąć jedną z palet biblioteki. Ustawia kolor tekstu, ale nie tło.",
+ "ntanoa1g": "Z koloru źródłowego",
+ "i25ebiua": "Wybierz kolor źródłowy: dopasuje się do niego wszystko wewnątrz MScheme, łącznie z przyciskami, chipami, przełącznikami i suwakami. Strona dookoła zachowuje twoją paletę.",
+ "n31wtylu": "Z obrazu",
+ "u0dighbb": "Z image kolorem źródłowym staje się dominujący kolor zdjęcia, wybierany tak, jak Android wybiera kolor z tapety. Slot dostaje odczytany kolor.",
+ "0cnoj6ap": "Twoje własne zdjęcie",
+ "jfrk8141": "seedFromImage() odczytuje kolor źródłowy z adresu URL, elementu img, obiektu ImageBitmap lub pliku wybranego przez użytkownika. Nic nie jest wysyłane: zdjęcie jest odczytywane w przeglądarce.",
+ "z75v7i8a": "Z palette blok przyjmuje jedną z palet biblioteki zamiast wygenerowanego schematu: selektor motywów może pokazać wszystkie motywy naraz. Kliknij jeden, aby zastosować go w całej witrynie.",
+ "wxqk1e08": "Okna dialogowe, arkusze i menu też go używają",
+ "bbt06dhs": "Powierzchnie otwierane z wnętrza MScheme są teleportowane do body, a mimo to zachowują jego schemat: okna dialogowe, arkusze dolne i boczne, menu, dymki, popupy selektorów.",
+ "zbk3hfwn": "Ten sam kolor źródłowy rozwinięty na sześć sposobów. tonal-spot jest domyślny w Androidzie; content i fidelity zachowują sam kolor źródłowy w kontenerach.",
+ "s31wlz0z": "seedFromImage i seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> zwraca promise z kolorem źródłowym obrazu (<1>#rrggbb</1>): przekaż go do propa <2>seed</2> w MScheme, do <3>generateScheme()</3> albo do <4>useColorPalette().setSeed()</4>, aby pokolorować całą aplikację na podstawie tapety. Przyjmuje URL, <5><img></5>, <6>ImageBitmap</6> lub <7>Blob</7> i zmniejsza obraz przed odczytem, więc duże zdjęcia też działają szybko. <8>seedFromPixels(rgba)</8> robi to samo z surowych bajtów RGBA (<9>ImageData.data</9> z canvasu, klatka filmu).",
+ "osals9z2": "Kolor źródłowy (#rrggbb), z którego powstaje schemat",
+ "7oa0rtlc": "URL obrazu, którego dominujący kolor staje się kolorem źródłowym, wybieranym tak, jak Android wybiera kolor z tapety. Obrazy z innego źródła (origin) wymagają nagłówków CORS. Gdy ustawiono oba, pierwszeństwo ma seed",
+ "tgs4s0jh": "Jedna z palet (useColorPalette().palettes, także własne), zastosowana tylko do tego elementu, z własnym CSS i w standardowym kontraście. Ustawione seed i image mają pierwszeństwo",
+ "n5y8w9et": "Jak kolor źródłowy rozkłada się na schemat; content i fidelity najlepiej zachowują sam kolor źródłowy",
+ "jq2u2sw1": "Poziom kontrastu: 0 standardowy, 0.5 średni, 1 wysoki (-1 obniżony)",
+ "xcza3ax0": "Element do wyrenderowania",
+ "w1o1l5as": "Kolor źródłowy odczytany z image",
+ "izapuxyg": "Treść. Otrzymuje { seed, ready }: używany kolor źródłowy (z obrazu, gdy zostanie odczytany) i informację, czy schemat jest już zastosowany"
+}

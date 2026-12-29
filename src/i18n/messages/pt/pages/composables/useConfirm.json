@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Cor de erro no botão de confirmar, para ações destrutivas",
+ "61ww7sx0": "“Tem certeza?” em uma linha de código: <0>await confirm({ … })</0> abre um MConfirmDialog e é resolvido com <1>true</1> ou <2>false</2>. Nada para colocar no template e nenhum v-model para conectar: como no <3>useToast</3>, a caixa de diálogo se monta sozinha na primeira vez que é necessária, com o locale do seu app.",
+ "spq0a6iq": "Confirmar uma ação destrutiva",
+ "8ylgvkpa": "danger pinta o botão de confirmar com a cor de erro.",
+ "tq1too0m": "Fazer o trabalho dentro da caixa de diálogo",
+ "s2y070o9": "Com onConfirm, a caixa de diálogo continua aberta enquanto o trabalho é executado, com um spinner no botão; se houver um erro, ela permanece para outra tentativa. Experimente Publish acima: a primeira tentativa falha de propósito.",
+ "xpxxh4fy": "Pode ser chamado em qualquer lugar no navegador, inclusive fora de componentes (uma store, um guard do router)",
+ "h9im8chp": "Abre a caixa de diálogo; true se confirmada, false se cancelada (Cancelar, Escape, o botão de fechar ou o scrim). Uma chamada feita enquanto outra está aberta espera sua vez. No servidor, é resolvido com false na hora",
+ "94wli8q7": "A pergunta, ou o que vai acontecer",
+ "y8bq3of2": "Rótulo do botão de confirmar; quando omitido, o confirm do locale",
+ "03yw24wj": "Rótulo do botão de cancelar; quando omitido, o cancel do locale",
+ "ebrta6lg": "Trabalho a fazer com a caixa de diálogo ainda aberta: o botão mostra um spinner até ele terminar e então a promise é resolvida com true. Se houver um erro, a caixa de diálogo continua aberta para tentar de novo ou cancelar (informe o erro por conta própria, por exemplo com um toast)"
+}

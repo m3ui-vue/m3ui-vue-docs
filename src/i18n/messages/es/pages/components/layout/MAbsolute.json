@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Posicionamiento absoluto declarativo, sin clases de Tailwind. Admite desplazamientos manuales, atajos de ubicación y control por eje. Combínalo con <0>MRelative</0> como padre de posicionamiento.",
+ "57cp7sf0": "Desplazamientos manuales",
+ "bcjg9j4p": "Usa las props top, right, bottom y left para una posición exacta.",
+ "3hy17z7w": "Capa superpuesta completa",
+ "5zodrsar": "Usa inset para llenar todo el padre.",
+ "xpmxeqql": "Atajos de ubicación",
+ "asyrfqfg": "Usa placement para ubicar en esquinas, bordes o el centro sin desplazamientos manuales.",
+ "ryb9xxcq": "Desplazamientos X / Y por separado",
+ "uzgbo4tm": "Usa offsetX y offsetY para definir distancias distintas en cada eje. Reemplazan la prop general offset.",
+ "bt2xnmw2": "Ubicación predefinida en una esquina o un borde",
+ "8mtcymgj": "Distancia a los bordes al usar placement (se aplica a ambos ejes)",
+ "0jwi15vk": "Desplazamiento horizontal; reemplaza offset en el eje X",
+ "v8f3u6r4": "Desplazamiento vertical; reemplaza offset en el eje Y",
+ "drr2pv8l": "Desplazamiento superior (número = px). Por defecto, 8px si no se define placement ni ninguno de top/right/bottom/left",
+ "mctq5pqu": "Desplazamiento derecho",
+ "xru168f6": "Desplazamiento inferior",
+ "nensv0s6": "Desplazamiento izquierdo. Por defecto, 8px si no se define placement ni ninguno de top/right/bottom/left",
+ "ydcyhucv": "Pone todos los lados en 0"
+}

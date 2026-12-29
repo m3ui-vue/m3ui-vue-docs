@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Viele Punkte auf einer <0>MMap</0>, gruppiert in Blasen, die mit ihrer Anzahl wachsen und sich beim Hineinzoomen teilen; ein Klick (oder Enter, es sind Buttons) zoomt hinein, bis sich eine teilt. Die Blasen sind HTML in den Farben und der Typografie des Themes, funktionieren also auch mit einem Rasterstil ohne Schriften; einzeln verbliebene Punkte sind Kreise in derselben Farbe. Nach einem Stilwechsel wird alles wieder hinzugefügt.",
+ "4js6y000": "2.000 Orte",
+ "u79ouqxi": "Erfundene Cafés rund um Córdoba. Zoome mit dem Mausrad oder klicke auf eine Blase; wechsle die Farbe, die Palette oder den Dunkelmodus.",
+ "trq8hvip": "Deine eigenen Blasen und was darin steckt",
+ "m0tvy7so": "Ein Slot #cluster zeichnet jede Blase (eine Pille mit Anzahl und Zoom-Icon), und ohne zoomOnClick zeigt ein Klick die Liste der Orte im Cluster, aus leaves(). Das Icon auf der Pille zoomt weiterhin hinein, mit zoomIn().",
+ "hixy2p10": "Eine FeatureCollection mit Punkten oder ihre URL. Ersetze das Objekt, um sie zu aktualisieren. Erforderlich.",
+ "buxmm31m": "Die ID der Quelle (und das Präfix ihrer Ebenen: id-point-0…). Wird erzeugt, wenn du sie weglässt.",
+ "s93z5oob": "Die Themefarbe der Blasen und der einzelnen Punkte; folgt Palette und Dunkelmodus.",
+ "cettpq8b": "Wie nah Punkte beieinanderliegen müssen, um gruppiert zu werden, in Pixeln (clusterRadius von MapLibre).",
+ "5qqgmdyh": "Über dieser Zoomstufe wird nichts gruppiert (clusterMaxZoom).",
+ "pkjgka1r": "Zoomt bei einem Klick auf eine Blase hinein, bis sie sich teilt. Setz es auf false, um bei cluster-click etwas anderes zu tun.",
+ "g0e123rq": "Wie die einzelnen Punkte gezeichnet werden: MapLibre-Ebenen ohne source (filtere die Cluster heraus: ['!', ['has', 'point_count']]). Standardmäßig ein Kreis in color.",
+ "1u1cb25w": "Die Punktebenen unter dieser Ebene des Stils einfügen.",
+ "s6cz9tlm": "Zeigt über den einzelnen Punkten einen Handzeiger.",
+ "sz99ozss": "clusterProperties (Summen, Maxima… pro Cluster), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "Ein Klick auf einen einzelnen Punkt: Er steht in e.features.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: ein Klick auf eine Blase.",
+ "cuxnfnae": "Der Inhalt einer Blase anstelle des Standard-Buttons (label ist die Anzahl in Kurzform: 1.2K). Rufe zoomIn() aus deinem eigenen Button auf."
+}

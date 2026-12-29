@@ -1,0 +1,14 @@
+{
+ "dfnw2rpw": "Lässt deine eigene <0><textarea></0> mit ihrem Text wachsen: ein Chat-Eingabefeld, ein Kommentarfeld, ein Beitragseditor. Die Zeilen werden an Zeilenhöhe, Innenabstand und Rahmen der textarea gemessen, es funktioniert also mit jedem Stil. Für ein beschriftetes Formularfeld macht <1>autoGrow</1> von MTextField dasselbe.",
+ "1ad4e4rx": "Chat-Eingabefeld",
+ "t6v338ff": "Eine Zeile zu Beginn, bis zu fünf, danach scrollt es. Enter sendet (Umschalt+Enter bricht die Zeile um), und das Feld schrumpft wieder, sobald es geleert ist.",
+ "6sfelewn": "Es setzt height und overflow der textarea inline; überlass ihm die Höhe (keine Klassen h-* oder max-h-*)",
+ "qhnk54r1": "Eine andere Breite bricht den Text neu um, daher misst es erneut, wenn die textarea breiter oder schmaler wird",
+ "tj3ap698": "Rufe es in <0>setup</0> auf: Es gibt die textarea frei, wenn die Komponente entfernt wird",
+ "pu41rahk": "Lässt eine <textarea> mit ihrem Text wachsen, zwischen minRows und maxRows Zeilen, und scrollt darüber hinaus",
+ "kycwjdpx": "Die textarea: Eine Template-Ref funktioniert, auch eine, die erst später erscheint (in einem Dialog)",
+ "duhmvbjj": "Mindestzahl der Zeilen, auf die sie schrumpft (Standard: 1)",
+ "lm9kc0va": "Höchstzahl der Zeilen, auf die sie wächst; darüber hinaus scrollt sie. Ohne Angabe wächst sie unbegrenzt",
+ "i940icjf": "Der Text, wenn er sich ohne Tippen ändert (nach dem Senden geleert, ein Emoji eingefügt): Die Höhe folgt ihm. Dem Tippen folgt sie von selbst",
+ "q1gniihs": "Misst erneut, für alles andere, was den Text oder seinen Stil ändert"
+}

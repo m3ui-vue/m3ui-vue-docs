@@ -1,0 +1,14 @@
+{
+ "od1rls7o": "Le retour haptique que demandent les composants : un appui prolongé qui saisit quelque chose (v-long-press, MGantt, MResourceTimeline, MFlow, MFloorPlan), l’appui sur une touche (MPosKeypad), un dépôt refusé. Par défaut, c’est une courte impulsion <0>navigator.vibrate</0>, qu’iOS n’a pas et que certaines WebView Android ignorent ; dans une application native, branchez une seule fois son retour haptique avec <1>setHapticHandler</1> et tous les composants l’utilisent.",
+ "1tp7uiau": "Chaque type",
+ "hhzpug4h": "Sur un téléphone Android, chaque bouton vibre. Journalisez les appels pour voir ce que reçoit un gestionnaire.",
+ "xie5kyrp": "Retour haptique natif (Capacitor)",
+ "nwhgt4hn": "Un gestionnaire pour <0>@capacitor/haptics</0>, défini une seule fois au démarrage :",
+ "oz2fnafk": "Exporté aussi depuis <0>/kit</0>, pour les plugins dont les composants doivent donner la même sensation",
+ "2dl97owf": "Le gestionnaire est global (un par page), pas propre à chaque composant",
+ "hm5z2suk": "Les composants ne le demandent que là où ils le faisaient déjà : l’option <0>haptic</0> de v-long-press et la prop <1>haptics</1> de MPosKeypad le désactivent toujours",
+ "boyafpo2": "Joue le retour haptique de type avec le gestionnaire actuel. Ne lève jamais d’erreur",
+ "jauhqqro": "'longPress' | 'keyboardTap' | 'reject' | 'confirm' | 'segmentTick' | 'toggleOn' | 'toggleOff' (les noms de HapticFeedbackType dans Compose)",
+ "9vq1a40c": "Remplace la façon de jouer le retour haptique, pour tous les composants de l’application",
+ "suc510xx": "Le vôtre ; null revient à navigator.vibrate"
+}

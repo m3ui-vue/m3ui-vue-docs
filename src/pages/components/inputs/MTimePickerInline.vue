@@ -39,7 +39,7 @@ const events: EventDef[] = [
       <p class="mb-8 text-body-large text-on-surface-variant">
         M3's time picker inline, on the page: Compose's <code>TimePicker</code> (clock dial), <code>TimeInput</code>
         (typed hour and minute) and <code>TimeScroll</code> (wheels) without a dialog, a headline or OK / Cancel. The
-        value follows every change. For a dialog use <code>MTimePickerModal</code>; for a field with a dropdown,
+        value follows every change. For a dialog use <code>MTimePicker mode="modal"</code>; for a field with a dropdown,
         <code>MTimePicker</code>.
       </p>
     </PageHeader>

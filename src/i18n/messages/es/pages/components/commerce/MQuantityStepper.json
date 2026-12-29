@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "Un selector de cantidad compacto, \"− 2 +\" en una píldora, para líneas de carrito y tarjetas de producto. El número se puede escribir: es un spinbutton, así que las flechas avanzan un paso, Page Up y Page Down avanzan diez, y Home y End van a los límites. Con <0>removable</0>, el − se convierte en un botón de eliminar al llegar al mínimo. No es un componente de la especificación de M3: son botones de icono en una píldora tonal, con borde o rellena.",
+ "b9dp50dm": "Variantes y tamaños",
+ "2466sl8o": "Tonal (contenedor secundario) por defecto, con borde para una línea más discreta, relleno para dar énfasis; 40 o 32px de alto. max detiene el + en el stock.",
+ "0smquks9": "Quitar al llegar al mínimo",
+ "ualnhqeh": "removable convierte el − en un botón de eliminar al llegar al mínimo, que emite remove: la cantidad de una línea de carrito nunca llega a cero por sí sola.",
+ "in8ex2oy": "Por peso",
+ "ctgew2ff": "Un step decimal (queso al peso, tela por metro) conserva sus propios decimales: aquí 0.1 + 0.2 es 0.3.",
+ "0rcjbx2h": "Obligatorio. La cantidad (v-model)",
+ "zt7loedw": "La cantidad mínima",
+ "oeu4mvcv": "La máxima (el stock)",
+ "j2jptm19": "Lo que suma cada paso; un número escrito a mano se redondea a él",
+ "e2asj4db": "Al llegar al mínimo, el − pasa a ser un botón de eliminar que emite remove",
+ "neph3fha": "La píldora: contenedor secundario, un contorno o primario",
+ "6v7he91c": "32 o 40px de alto",
+ "fj8jmqwm": "De qué es la cantidad, para la tecnología de asistencia (el nombre del producto)",
+ "zlu4tsr8": "La nueva cantidad, limitada a min…max y redondeada a step",
+ "wj7mrhmp": "Se presionó el botón de eliminar en el mínimo (removable)"
+}

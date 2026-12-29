@@ -1,0 +1,23 @@
+{
+ "xlrorhtj": "Una comanda para una pantalla de cocina o una cola de pedidos: el número de pedido, adónde va, cuánto lleva esperando (el encabezado se pone ámbar y luego rojo a medida que pasa el tiempo) y sus líneas con cantidades, modificadores y notas. Al tocar una línea se tacha; cuando todas están listas, se emite <0>complete</0>. Todas las comandas de la página comparten un reloj, así que una pantalla llena de ellas cuesta un solo temporizador.",
+ "17kudo9q": "Pantalla de cocina",
+ "7osq4jse": "Tres pedidos con distinta espera: 2, 12 y 23 minutos. Toca las líneas para tacharlas; Bump se habilita cuando todas las líneas de una comanda están listas.",
+ "j0zgiycd": "Contenido del encabezado y temporizador detenido",
+ "kiv3uza2": "El slot header agrega chips debajo del título. finishedAt detiene el reloj (el icono pasa a ser una marca) para una comanda en una columna de \"servidos\"; readonly evita que se marquen sus líneas.",
+ "wdp9fx1g": "Obligatorio. Número de pedido, en grande en el encabezado",
+ "3bsi60yz": "Adónde va, p. ej. \"Mesa 7\" o \"Para llevar · Ana\"",
+ "fnpfjfw6": "Icono de Material Symbols antes del título",
+ "cgkjaal9": "Obligatorio. Cuándo entró el pedido; determina el temporizador",
+ "r8gv0tsa": "Cuándo se terminó: detiene el temporizador",
+ "8zfd3twx": "Obligatorio. { id, name, quantity?, modifiers?, note? }; un modificador es un string o { label, kind: add | remove | info }",
+ "vuxobr22": "Ids de las líneas listas (v-model:done)",
+ "me3g5kg9": "Una nota para todo el pedido",
+ "pui4j7fp": "Minutos tras los cuales el encabezado pasa al color de advertencia",
+ "55hlr6lr": "Minutos tras los cuales el encabezado pasa al color de error",
+ "qj5c6a0g": "Las líneas no se pueden marcar",
+ "2txhye5w": "Contenido adicional debajo del título (chips con el mesero, el canal…)",
+ "5dfnxesh": "Reemplaza el contenido de una línea (se conserva la fila que se toca)",
+ "etrtp4k7": "Contenido en la parte inferior, p. ej. un botón para despachar",
+ "sca3ubis": "Ids de las líneas marcadas como listas",
+ "656nuc1f": "Se marcó como lista la última línea"
+}

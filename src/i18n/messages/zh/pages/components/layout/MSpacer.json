@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "没有 prop",
+ "qv19tje1": "把 flex 中的相邻元素推开，渲染一个简单的 <0>flex: 1</0> div。放在 MFlex/MStack（或任意 flex 容器）中，可将一组项推到最远的一侧。",
+ "2sltqh9d": "弹性留白",
+ "z6kugha0": "在 flex 容器中把各项推开（flex: 1）。",
+ "5y5bdznj": "MSpacer 渲染一个简单的 flex-1 div，没有可配置的 prop。"
+}

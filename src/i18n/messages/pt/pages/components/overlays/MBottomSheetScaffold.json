@@ -1,0 +1,16 @@
+{
+ "g8pr6v71": "Uma tela com a página inferior padrão do Material 3: ela fica sobre a parte de baixo do conteúdo, sem scrim, com só uma parte à mostra quando parcialmente expandida, e o conteúdo atrás continua utilizável. Arraste-a para cima e para baixo (quando está toda aberta, seu conteúdo rola) ou toque na alça. Para uma página que bloqueia a tela com um scrim, use o <0>MBottomSheet</0>.",
+ "xcvk8fdu": "Página inferior padrão",
+ "jkaix15u": "Uma tela estilo mapa com uma lista de lugares na página inferior. Arraste-a para cima (mais de 56px ou com um gesto rápido), role a lista quando ela estiver toda aberta e arraste-a de volta para baixo a partir do topo da lista. Não é possível deslizá-la para fora: é o que faz skipHiddenState, ativado por padrão. peek-height está em 80 para que o título da página apareça abaixo da alça de 48px; o padrão, 56, mostra só a alça e o começo do conteúdo, como no Compose.",
+ "kt6b7ug5": "Dispensável (skipHiddenState false)",
+ "jku3nh7q": "Com skip-hidden-state em false, a página também pode ser deslizada para baixo até sair de vista, e o v-model a traz de volta.",
+ "a656ymla": "O estado da página (v-model): partial exibe peekHeight dela; expanded, toda ela; hidden, nada",
+ "gbt04ge8": "Altura em px que a página parcialmente expandida exibe",
+ "llneydak": "Deixa de fora o estado oculto, para que a página não possa ser deslizada para fora. Use false para uma página que se possa dispensar e trazer de volta",
+ "ji8bijmo": "Permite arrastar a página; com false, ela só se move pelo v-model e pela alça",
+ "xhh29gqg": "Largura máxima em px; a página fica centralizada quando a tela é mais larga",
+ "qecmsnpo": "O conteúdo da tela. Recebe um espaçamento inferior igual a peekHeight para que nada fique escondido embaixo da parte à mostra da página",
+ "d4edwsli": "O conteúdo da página, abaixo da alça de arrastar. Rola quando ela está totalmente expandida",
+ "5yk8x7h6": "Uma barra de apps acima do conteúdo (a página pode subir por cima dela)",
+ "zguryvdv": "Emitido quando a página se acomoda em outro estado depois de um arraste ou de um toque na alça; é o que faz v-model funcionar"
+}

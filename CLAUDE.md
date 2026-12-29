@@ -72,6 +72,15 @@ These are JS template literals inside an HTML attribute:
 - Point URLs in examples at real destinations (QR codes encode `https://m3ui.dev`), not `example.com`.
 - Don't describe behavior a demo doesn't have (e.g. claiming new items animate in when only reorders do); check the component first.
 
+## Translations (`src/i18n/`)
+
+The site's own text has other languages at `/<lang>/…` (languages in `src/i18n/languages.json`; the rest of the language menu only changes the components' locale). The prefix is the router's base, so **`route.path`, links and `router.push` never carry it**: write them as in English. Switching language is a page load.
+
+- **Pages stay plain English.** `scripts/i18n/vite-plugin.mjs` compiles their prose into lookups (`transform.mjs` documents what counts as prose); demo previews, code, the changelog and the example apps are not translated. After editing text run `pnpm i18n sync` and commit `src/i18n/messages/` (`pnpm build` starts with `pnpm i18n check` and fails otherwise). A changed sentence loses its translations until someone redoes them: `pnpm i18n missing <lang>` prints what to translate, `src/i18n/TRANSLATING.md` has the rules and glossary.
+- **By hand** only for strings in a script that aren't in data the template shows: `tr('Text')`, `tr('{n} pages', { n })`, or `msg('Text')` to translate later. Don't compare against a translated string or use one as a key (`sections.ts` keeps its titles in English for that).
+- A page's messages load before its module runs (`translated()` in `router.ts`), the shell's before anything (top-level await in `src/i18n/index.ts`).
+- The build writes every route per language with its own title, description, canonical and `hreflang`; a page under 80% translated points its canonical at the English one and stays out of the sitemap.
+
 ## Example apps (`src/examples/`)
 
 Full-screen apps built only with the library, outside the docs chrome. `src/examples/registry.ts` lists them; each entry becomes a `/examples/<id>` route with `meta: { fullscreen: true }` (App.vue then renders the RouterView without `AppShell`), a sidebar item and a card in `ExamplesPage.vue`. Each example is one self-contained folder (`src/examples/<id>/`, with its own `README.md`) because the gallery and the example itself link to it on GitHub (`exampleSource(id)` → `github.com/m3ui-vue/m3ui-vue-docs/tree/main/src/examples/<id>`). Every example needs a subtle way back to the docs and to its source, as *visible* icon buttons in its top bar (`menu_book` "Back to the docs" → `router.push('/examples')`, `code` "View source on GitHub" → `exampleSource(id)`), reachable on phones too, never only inside a ⋮ menu. The Desktop example's apps keep their state at module level because a hidden `MWindow` unmounts its content.

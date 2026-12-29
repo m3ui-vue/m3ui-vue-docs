@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "El tirador de arrastre de Material 3: la pequeña cápsula que se arrastra para cambiar el tamaño de algo o moverlo, casi siempre el divisor entre dos paneles. En reposo es una píldora fina del color outline; mientras se presiona o se arrastra, crece y pasa a on-surface. Solo dibuja el tirador: el arrastre lo implementas tú (MSplitter lo usa en su divisor).",
+ "r0gu5k4j": "Orientaciones",
+ "8qycw5mp": "Mantén presionado un tirador para ver su aspecto presionado.",
+ "09d1t4ev": "Cambiar el tamaño de un panel",
+ "1867l4gy": "Pon el tirador en el espacio de 24px entre dos paneles y pasa dragging mientras el puntero está presionado.",
+ "xdztmrbr": "vertical es una cápsula alta, para arrastrar hacia los lados (entre paneles contiguos); horizontal es una ancha, para arrastrar hacia arriba y hacia abajo",
+ "9ndkx45e": "Muestra el aspecto de arrastre mientras el padre arrastra"
+}

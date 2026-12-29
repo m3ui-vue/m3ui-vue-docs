@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "Controls of yours at the start",
+ "k6x7bjv9": "Controls of yours at the end",
+ "8dla3d1q": "A toolbar for an MGantt or an MResourceTimeline: show / hide the task list (MGantt), the zoom as named scales, zoom in and out, fit everything, today, fold and unfold, undo and redo. Put it in their default slot. With a finger its buttons are 48 px. From <0>/gantt</0>.",
+ "lztmulbg": "With Controls of Your Own",
+ "o5bnf9m2": "The end slot holds an Add button calling the chart's addTasks().",
+ "upsim7ge": "The scales offered as a segmented button; [] hides it",
+ "vde3qz2c": "Show / hide MGantt's task list (v-model:grid-collapsed)",
+ "2o98p89c": "Zoom out and in buttons",
+ "604p7kho": "Fit: zooms and scrolls so every task fits the width",
+ "yhgvsra0": "Scroll to today",
+ "ho0ymdgk": "Expand all / collapse all, when anything folds",
+ "9ic914mv": "Undo and redo (not when readonly)"
+}

@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "Uma expressão que as pessoas digitam, analisada à medida que muda: a árvore, o erro com a posição enquanto está incompleta, o TeX, as variáveis e funções para avaliá-la, compilá-la e derivá-la. Nada lança exceções. O mesmo analisador é exportado como funções comuns. Vem de <0>/math</0>, sem dependências.",
+ "2zrdi428": "Analisar, avaliar, derivar",
+ "fukqxz6v": "Digite uma expressão de x.",
+ "k6fp77no": "Funções",
+ "y0w5j0ba": "A árvore (null enquanto a expressão não é válida) e o MathExprError, com o índice dele no texto",
+ "0a35j5pv": "TeX para o MMath",
+ "gqxoc7gq": "Os nomes usados que não são constantes nem funções",
+ "kv01468b": "O valor com estas variáveis; NaN quando a expressão não é válida ou falta um nome",
+ "64yhms7b": "Uma função JS comum de params (padrão: ['x']), para avaliá-la muitas vezes",
+ "s0rud36b": "A árvore da derivada, simplificada (null quando não há)",
+ "rwo7av2m": "Analisa ou lança MathExprError (message + index). Produtos implícitos (2x, xy, 2(x+1)), sin x sem parênteses, sin^2 x, |x|, n!, √, π, sobrescritos (x²)",
+ "yyk3k9es": "Avalia; scope fornece as variáveis (números) e suas próprias funções",
+ "yllqfj88": "Uma closure rápida, criada sem eval (segura com CSP)",
+ "rvnlv6r1": "De volta para TeX ou para texto, só com os parênteses necessários",
+ "kc3lmxm4": "Derivada simbólica; com constantes já calculadas e termos triviais removidos",
+ "u59l8sj3": "Helpers numéricos (Simpson adaptativo, bissecção, diferença central)",
+ "lt72orgl": "O que toda expressão conhece: sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr…; pi, e, tau, phi, inf"
+}

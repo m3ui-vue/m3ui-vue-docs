@@ -1,0 +1,12 @@
+{
+ "c6bu8vhv": "Kolory motywu jako zwykłe teksty, dla wszystkiego, co nie potrafi odczytać zmiennych CSS: własnego canvasu, właściwości paint warstwy mapy, kolorów wykresu obliczanych w kodzie. Pozostają aktualne po zmianie trybu jasnego i ciemnego, palety, kontrastu i palety wygenerowanej (z koloru źródłowego), a odczyt następuje, gdy zakończy się przejście kolorów.",
+ "q7yc2ayi": "Wykres na canvasie",
+ "md4v6g04": "Słupki i siatka są rysowane na canvasie z wartości tokenów i rysowane ponownie, gdy te się zmienią: przełącz motyw lub paletę w górnym pasku. Z włączonym live canvas zmienia kolory płynnie razem ze stroną; bez niego przeskakuje na nowe, gdy przejście się skończy.",
+ "f8dbve7c": "Wszystko, co przyjmuje zmienną CSS (powiązanie stylu, wypełnienie SVG), powinno używać <0>var(--color-primary)</0>: podąża za motywem bez JavaScriptu",
+ "14c3fl4f": "Obserwuje klasę <0>dark</0> oraz atrybuty palety i kontrastu na <html>, a także arkusz stylów zapisywany przez wygenerowaną paletę; zmiana jest odczytywana od razu i jeszcze raz po zakończeniu przejścia kolorów, które trwa 250ms. Z <1>live</1> odczyt następuje w każdej klatce pomiędzy (Chromium i Safari animują same tokeny; w Firefoksie, który zmienia kolory każdego elementu osobno, to samo przejście jest odtwarzane od starych kolorów)",
+ "b8a4iea0": "MChart już z tego korzysta: jego osie, legenda, dymki i wszystkie zbiory danych bez kolorów same podążają za motywem (role wybierzesz propem <0>colors</0>). Sięgnij po ten composable, gdy masz własny canvas, warstwę mapy albo kolory wykresu obliczane w kodzie",
+ "tdizp80f": "Bieżące wartości wybranych tokenów kolorów, aktualizowane przy zmianach motywu",
+ "j2vinpua": "Nazwy tokenów bez prefiksu: ['primary', 'outline-variant'] odczytuje --color-primary i --color-outline-variant. Przekaż je z as const, aby wynik był typowany",
+ "leq2z201": "Aktualizuje wartości w każdej klatce, gdy kolory płynnie się zmieniają (w trakcie jako rgba()), więc canvas rysowany przy każdej zmianie przechodzi razem ze stroną, zamiast przeskakiwać na nowe kolory. Domyślnie wyłączone: Chart.js, MChart i mapy same animują zmiany kolorów i potrzebują tylko wartości końcowych",
+ "o78ghhka": "Bieżąca wartość każdego tokenu (np. '#6750a4'). Nowy obiekt, gdy zmieni się którakolwiek z nich, więc obserwuj go przez watch lub odczytuj w computed. Na serwerze puste teksty"
+}

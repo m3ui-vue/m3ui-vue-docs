@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "Die Abstandsskala von Material 3, als Tailwind-Utilities und CSS-Variablen. Gemessen wird in Schritten von 8dp, wobei <0>space-100</0> 8px entspricht, dazu ein paar Zwischenstufen (2, 4, 6, 10…), die Layouts und Komponenten verwenden. Wende sie auf Innen-, Zwischen- und Außenabstände deiner eigenen Flächen an, damit sie mit den Komponenten fluchten.",
+ "da3oal7c": "Abstandsskala",
+ "c8yop4vk": "18 Stufen im 8dp-Raster",
+ "kmyfjif4": "Jede Stufe funktioniert mit allen Abstands-Utilities: <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> und so weiter. Tailwinds eigene Zahlenskala (<9>p-4</9>, <10>gap-2</10>) bleibt, wie sie ist.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Innen-, Zwischen- und Außenabstand",
+ "0hv7vi0x": "Innen, dazwischen, außen",
+ "anim6yt1": "<0>Innenabstand</0> ist der Raum innerhalb eines Elements, <1>Zwischenabstand</1> der Raum zwischen den Elementen eines Containers und <2>Außenabstand</2> der Raum um ein Element herum. M3 zieht Innen- und Zwischenabstand am Elternelement einem Außenabstand an jedem Kindelement vor: Sie verteilen alles im Inneren gleichmäßig und brauchen weniger Tokens. Von rechts nach links tauschen Start- und Endkante die Seiten, verwende also die logischen Utilities (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Suche",
+ "ty3k44nk": "Los",
+ "urs0msgk": "Anfangs <0>px-space-200 py-space-100 gap-space-100</0> am Container, keine Außenabstände an den Kindelementen. Mit den Schiebereglern probierst du andere Stufen aus: Die Streifen sind der Innenabstand, die gestrichelten Umrisse die Kindelemente.",
+ "4dqc5a2q": "Innenabstand horizontal · {0}",
+ "tnn1fmxi": "Innenabstand vertikal · {0}",
+ "yfu8bvt4": "Zwischenabstand · {0}",
+ "awhsdh6i": "Definiert in der <0>theme.css</0> der Bibliothek. Überschreibe beliebige davon in deinem eigenen <1>@theme</1>-Block nach den Importen, und jede Utility, die sie verwendet, ändert sich mit.",
+ "n7qrzoc0": "An den Breakpoint anpassen",
+ "uro1iag3": "Vom Smartphone zum Desktop",
+ "v0axhemn": "Abstände sollten sich dem Kontext anpassen, etwa Smartphone oder Desktop. Kombiniere die Tokens mit Breakpoint-Varianten oder mit <0>useWindowSizeClass</0>, um der Breite eines Elements selbst zu folgen."
+}

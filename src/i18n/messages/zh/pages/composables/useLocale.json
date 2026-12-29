@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "以应用语言提供库的内置文字，与库中组件显示的完全相同。在你自己的组件中使用它，你写的“取消”就会与 MConfirmDialog 中的一致，应用支持的每种语言都是如此。",
+ "au4uy3fx": "在你自己的组件中",
+ "e300496k": "切换语言：文字来自传给 createM3UI() 的 locale；如果它是 ref，会实时变化。",
+ "mvhkv5gh": "提供 locale",
+ "vgfhad46": "把内置语言包（或你自己的部分对象）传给 createM3UI。未提供的键保持英语。",
+ "flz3wgdr": "在 <0>setup</0> 中调用：它读取 <1>createM3UI()</1> 提供给应用的 locale",
+ "iwrbsss2": "未使用插件或未设置 <0>locale</0> 选项时，所有文字均为英语",
+ "c95rqa1n": "有些文字含有在调用处填入的占位符，例如 <0>paginationPage</0> 是 <1>'Page {page} of {pages}'</1>：使用 <2>.replace('{page}', …)</2>",
+ "oghv0bai": "会渲染内置文字的组件也可以通过 prop 接收这些文字；prop 始终优先于 locale",
+ "sxqx2r1t": "返回响应式的 M3Locale：在英语默认值之上合并应用的 locale。应用 locale 变化时随之更新",
+ "zwbrher6": "BCP-47 语言标签（'en'、'es'…），用于你自己的 Intl 格式化",
+ "2qunhnhr": "所有内置文字：cancel、confirm、close、search、noResults、previous、next、today、selectDate…（完整列表见国际化页面）",
+ "icme8q72": "M3Locale：英语文字，导出后供你构建自己的 locale"
+}

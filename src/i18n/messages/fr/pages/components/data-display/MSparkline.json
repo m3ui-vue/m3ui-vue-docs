@@ -1,0 +1,23 @@
+{
+ "yip4cq59": "Interactif",
+ "b38tdxge": "Un petit graphique de tendance, dessiné en SVG sans bibliothèque de graphiques : une ligne, une aire ou des barres, à côté d’un nombre dans une carte de statistique, un tableau ou une liste. Il remplit sa boîte (dimensionnez-le avec des classes) et, quand les données changent, un ressort amène la forme aux nouvelles valeurs. Les lecteurs d’écran entendent un résumé des données au lieu du dessin.",
+ "0tgwpb8n": "La même semaine en ligne, en aire et en barres.",
+ "jiv58prb": "Cartes de statistiques en direct",
+ "akibrset": "Avec MAnimatedNumber : un nouveau point toutes les deux secondes, la ligne suit avec ressort et le nombre défile.",
+ "p83k37mc": "Dans une liste",
+ "lxbsoymo": "Une liste de suivi : chaque ligne en vert ou en rouge par rapport à la clôture de la veille, dessinée en ligne de base pointillée.",
+ "1sahvjtc": "Survolez le graphique : hover donne l’index sous le pointeur, affiché ici avec MAnimatedNumber.",
+ "bh86cb6n": "Les valeurs, de la plus ancienne à la plus récente",
+ "dmjp9hjy": "Ligne, ligne avec un remplissage léger en dessous, ou barres",
+ "6zavlwd6": "Un rôle de couleur M3 (primary, tertiary, error, success...) ou toute couleur CSS",
+ "y4201t75": "Courbe lisse passant par les points (monotone : elle ne les dépasse jamais) au lieu de segments droits",
+ "euxl2pfy": "Un point sur la dernière valeur (ligne et aire)",
+ "hvix06p8": "Épaisseur de la ligne en px",
+ "qk4mxzig": "Fixe le bas de l’échelle (sinon la valeur la plus basse, ou 0 pour les barres)",
+ "lvrvpm9u": "Fixe le haut de l’échelle (sinon la valeur la plus haute)",
+ "nt0gfrgs": "Une ligne de référence pointillée à cette valeur : un objectif, la clôture de la veille",
+ "zrd3t9do": "Suit le pointeur avec un point et émet hover avec l’index qui se trouve dessous",
+ "hyjax014": "Nom accessible ; par défaut, un résumé des données (première, dernière, minimum, maximum) dans la langue de l’application",
+ "erkyzl7y": "Rejoint les nouvelles données avec un ressort ; false (ou les animations réduites) y passe d’un coup",
+ "b3akewfl": "Avec interactive : l’index du point sous le pointeur, ou null quand il sort"
+}

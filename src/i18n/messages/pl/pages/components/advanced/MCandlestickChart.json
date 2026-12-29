@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "Wykres świecowy (OHLC) dla akcji, kryptowalut, surowców lub kursu walutowego, w czystym SVG, bez biblioteki wykresów: świece, wolumen, średnie kroczące, ostatnia cena i celownik z wartościami świecy. Przeciągnij lub przesuń palcem, aby cofnąć się w czasie, powiększaj przez Ctrl + kółko lub gest szczypania; gdy wykres ma fokus, klawisze strzałek przesuwają celownik, a <0>+</0>/<1>-</1> zmieniają powiększenie. Nie należy do punktu wejścia <2>/chart</2>, więc nie wymaga chart.js.",
+ "kar4johs": "Dzienne ceny akcji",
+ "p0v5zyiu": "Rok dziennych świec ze średnimi kroczącymi z 20 i 50 dni. reset() przywraca widok najnowszych świec.",
+ "kuqbbzrc": "Dane na żywo",
+ "y7wlr1pg": "Świece jednominutowe aktualizowane dwa razy na sekundę: zastąpienie ostatniej świecy ją przesuwa, a dodanie nowej zaczyna następną minutę. Widok trzyma się najnowszej świecy, dopóki jest widoczna.",
+ "tqknll1e": "Wymagane. { time, open, high, low, close, volume? }, od najstarszych",
+ "q95mf4ts": "Wysokość w px (szerokość dopasowuje się do kontenera)",
+ "zwx0tbfs": "Słupki wolumenu pod świecami, gdy dane zawierają wolumen",
+ "n4p9kwao": "Okresy prostych średnich kroczących, np. [20, 50]",
+ "tqy8ntzt": "Liczba świec widocznych na początku (najnowsze)",
+ "cd6kergd": "Kolor świec wzrostowych",
+ "8lu5oyiz": "Kolor świec spadkowych",
+ "jxalj6du": "Miejsca po przecinku w cenach",
+ "jsqri187": "Kod ISO 4217 do formatowania cen jako kwot",
+ "ooonv92n": "Przerywana linia i etykieta przy ostatnim zamknięciu",
+ "x5zfr4ew": "Zastępuje legendę O/H/L/C",
+ "dcjvlax8": "Świeca pod celownikiem"
+}

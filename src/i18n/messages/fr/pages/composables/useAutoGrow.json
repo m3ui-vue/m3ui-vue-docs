@@ -1,0 +1,14 @@
+{
+ "dfnw2rpw": "Fait grandir votre propre <0><textarea></0> avec son texte : un champ de messagerie, une zone de commentaire, un éditeur de publication. Les lignes sont mesurées à partir de la hauteur de ligne, de la marge interne et de la bordure du textarea : cela fonctionne donc quel que soit votre style. Pour un champ de formulaire avec libellé, l’<1>autoGrow</1> de MTextField fait la même chose.",
+ "1ad4e4rx": "Champ de messagerie",
+ "t6v338ff": "Une ligne au départ, jusqu’à cinq, puis il défile. Entrée envoie (Maj+Entrée va à la ligne) et le champ rétrécit de nouveau une fois vidé.",
+ "6sfelewn": "Il définit en ligne la hauteur et l’overflow du textarea ; laissez-lui la hauteur (pas de classes h-* ni max-h-*)",
+ "qhnk54r1": "Un changement de largeur modifie les retours à la ligne : il mesure donc de nouveau quand le textarea s’élargit ou rétrécit",
+ "tj3ap698": "Appelez-le dans <0>setup</0> : il libère le textarea au démontage du composant",
+ "pu41rahk": "Fait grandir un <textarea> avec son texte, entre minRows et maxRows lignes, puis le fait défiler au-delà de la dernière",
+ "kycwjdpx": "Le textarea : une ref de template convient, même si l’élément apparaît plus tard (dans une boîte de dialogue)",
+ "duhmvbjj": "Nombre minimal de lignes (1 par défaut)",
+ "lm9kc0va": "Nombre maximal de lignes ; au-delà, il défile. Sans valeur, il grandit sans limite",
+ "i940icjf": "Le texte, lorsqu’il change sans saisie (vidé après l’envoi, un emoji inséré) : la hauteur le suit. La saisie est suivie automatiquement",
+ "q1gniihs": "Mesure de nouveau, pour tout autre changement du texte ou de son style"
+}

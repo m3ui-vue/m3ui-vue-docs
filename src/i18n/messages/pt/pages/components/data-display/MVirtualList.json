@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "Quantas linhas antes do fim end-reached é emitido",
+ "aupimdof": "As últimas linhas ficaram visíveis (uma vez por tamanho de items): carregue mais",
+ "nmuyraci": "Um <0>MList</0> que renderiza só as linhas visíveis, para que dez mil itens rolem como dez. As linhas podem ter alturas diferentes (cada uma é medida depois de renderizada), ele aceita a seleção e o modo de seleção do MList, e <1>end-reached</1> avisa quando carregar mais. Dê a ele uma altura: ele rola por conta própria.",
+ "pk5rstxz": "10.000 linhas",
+ "cfgxs7v3": "Uma em cada cinco linhas tem três linhas de texto. Faça um toque longo em uma linha para começar a selecionar (multi-select) e salte com scrollToIndex.",
+ "5kzggbda": "Feed infinito",
+ "5ikezu7o": "end-reached carrega mais 30 a cada vez (até 300), com um indicador de carregamento em #footer.",
+ "opfa8n0i": "Todos os itens; só os visíveis (mais o overscan) são renderizados",
+ "95jy6tye": "A chave de cada item",
+ "qxyktkv7": "Altura estimada da linha antes de ser medida (as linhas podem variar: cada uma é medida depois de renderizada)",
+ "xmqzyzxf": "Como no MList",
+ "snevjwcc": "Como no MList (v-model:selected)",
+ "6hjezk53": "Como no MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "Uma linha: um MListItem (um único elemento)",
+ "oae2g6gr": "Depois das linhas, por exemplo um indicador de carregamento",
+ "0m5ecd8e": "Rola até uma linha ficar visível"
+}

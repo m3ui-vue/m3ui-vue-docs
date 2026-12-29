@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Peint son contenu avec son propre jeu de couleurs, construit à partir d’une couleur source ou de la couleur dominante d’une image : c’est la couleur de contenu de Material You, où un album, un plat ou une photo de profil colore sa propre page. Toutes les classes et tous les composants M3 à l’intérieur utilisent ce jeu, en clair ou en sombre comme le reste de l’application, qui garde sa palette. Il peut aussi porter l’une des palettes de la bibliothèque. Il définit la couleur du texte, mais aucun fond.",
+ "ntanoa1g": "À partir d’une couleur source",
+ "i25ebiua": "Choisissez une couleur source : tout ce que contient MScheme la suit, boutons, chips, interrupteurs et curseurs compris. La page autour garde votre palette.",
+ "n31wtylu": "À partir d’une image",
+ "u0dighbb": "Avec image, la couleur dominante de la photo devient la couleur source, choisie comme Android choisit celle d’un fond d’écran. Le slot reçoit la couleur source obtenue.",
+ "0cnoj6ap": "Votre propre photo",
+ "jfrk8141": "seedFromImage() lit une couleur source depuis une URL, un img, un ImageBitmap ou un fichier choisi par l’utilisateur. Rien n’est envoyé : la photo est lue dans le navigateur.",
+ "z75v7i8a": "Avec palette, un bloc porte l’une des palettes de la bibliothèque au lieu d’un jeu de couleurs généré : un sélecteur de thème peut ainsi montrer tous les thèmes à la fois. Cliquez sur l’une d’elles pour l’appliquer à tout le site.",
+ "wxqk1e08": "Boîtes de dialogue, feuilles et menus le suivent",
+ "bbt06dhs": "Les surfaces ouvertes depuis un MScheme sont téléportées dans le body et portent tout de même son jeu de couleurs : boîtes de dialogue, feuilles inférieures et latérales, menus, infobulles, popups des sélecteurs.",
+ "zbk3hfwn": "La même couleur source déclinée de six façons. tonal-spot est le style par défaut d’Android ; content et fidelity gardent la couleur source elle-même dans les conteneurs.",
+ "s31wlz0z": "seedFromImage et seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> renvoie une promesse avec la couleur source de l’image (<1>#rrggbb</1>) : passez-la à la prop <2>seed</2> de MScheme, à <3>generateScheme()</3>, ou à <4>useColorPalette().setSeed()</4> pour colorer toute l’application à partir d’un fond d’écran. Elle accepte une URL, un <5><img></5>, un <6>ImageBitmap</6> ou un <7>Blob</7>, et réduit l’image avant de la lire : les grandes photos restent rapides. <8>seedFromPixels(rgba)</8> fait la même chose à partir d’octets RGBA bruts (le <9>ImageData.data</9> d’un canvas, une image de vidéo).",
+ "osals9z2": "Couleur source (#rrggbb) à partir de laquelle le jeu est construit",
+ "7oa0rtlc": "URL d’une image dont la couleur dominante devient la couleur source, choisie comme Android choisit celle d’un fond d’écran. Les images d’une autre origine ont besoin d’en-têtes CORS. seed l’emporte si les deux sont définies",
+ "tgs4s0jh": "L’une des palettes (useColorPalette().palettes, personnalisées comprises), appliquée à ce seul élément avec son propre CSS, dans son contraste standard. seed et image l’emportent si elles sont définies",
+ "n5y8w9et": "Façon dont la couleur source se répartit dans le jeu ; content et fidelity sont ceux qui la laissent le plus visible",
+ "jq2u2sw1": "Niveau de contraste : 0 standard, 0.5 moyen, 1 élevé (-1 réduit)",
+ "xcza3ax0": "Élément à rendre",
+ "w1o1l5as": "La couleur source lue dans image",
+ "izapuxyg": "Le contenu. Reçoit { seed, ready } : la couleur source utilisée (celle de l’image une fois lue) et si le jeu de couleurs est déjà appliqué"
+}

@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "Die Frage",
+ "nwz7rpx2": "Erklärt, warum die App eine Berechtigung braucht, bevor das System danach fragt, wie Android es empfiehlt: ein M3-Dialog mit dem Icon der Berechtigung, ihrem Zweck, <0>Weiter</0> (danach die Abfrage des Systems) und <1>Nicht jetzt</1>. Wurde sie endgültig abgelehnt, fragt das System nicht mehr. Dann macht <2>denied</2> den Dialog zum Ausweg: was zu ändern ist und <3>Einstellungen öffnen</3>. Auf MDialog aufgebaut; keine Komponente aus der M3-Spezifikation. In einer Capacitor-App steuert <4>usePermission()</4> ihn über die Berechtigungsaufrufe eines Plugins.",
+ "6g6d94px": "Vor der Abfrage",
+ "4hfju8ew": "Frag, wenn die Funktion sie braucht, nicht beim Start. Schalte denied um, um den dauerhaft abgelehnten Zustand zu sehen.",
+ "jc21bs7w": "Das Material Symbol der Berechtigung (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "Was die App damit macht, in ein oder zwei Sätzen",
+ "lvu0gs0z": "Endgültig abgelehnt: Das System fragt nicht mehr, der Dialog bietet also die Einstellungen statt „Weiter“ an",
+ "fneacwar": "Der Text nach der Ablehnung (Standard: text)",
+ "uzpkri3w": "Blendet „Einstellungen öffnen“ aus, wenn die App sie nicht öffnen kann (dann bleibt nur der Button zum Schließen)",
+ "v92ljj2a": "Ersetzt den Text (eine Liste dessen, was die Berechtigung ermöglicht, eine Illustration)",
+ "35mf1322": "Jeder Button schließt den Dialog zuerst, die Systemabfrage öffnet sich also nie darüber",
+ "6i7jq4gv": "Weiter: der Moment, das System zu fragen",
+ "ifb61ep3": "Nicht jetzt, Escape, Zurück oder der Scrim",
+ "7jrtumwi": "Einstellungen öffnen (nur mit denied)"
+}

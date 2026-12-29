@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Deshacer y rehacer",
+ "k8orawlp": "Controles tuyos al inicio",
+ "k6x7bjv9": "Controles tuyos al final",
+ "cx7e73qi": "La barra de herramientas para organizar un MFloorPlan: mover, dibujar una pared, trazar una zona, agregar una mesa de tus preajustes o decoración de cualquier tipo, duplicar, eliminar, deshacer y rehacer. Pásale la ref de template del plano, o ponla en el slot <0>#overlay</0> del plano. Hacer tu propia barra son unas pocas líneas con <1>useFloorPlan()</1>.",
+ "8zarm176": "Tus propios preajustes",
+ "nxu0fi81": "Un taburete y un reservado junto a las mesas habituales, solo parte de la decoración, y un botón Fit propio en el slot end.",
+ "q6mam9ug": "El plano, cuando la barra no está dentro de su slot #overlay",
+ "dmq1pek4": "Lo que ofrece Agregar mesa: { name?, shape, seats, width, height… }; [] lo oculta (mesas creadas mediante tu API)",
+ "sg96yovm": "Tipos de decoración que se ofrecen (incluidos los tuyos de decorKinds)",
+ "9e09qjf2": "Mover / pared / zona",
+ "9bjiya8b": "El menú Organizar: alinea las mesas seleccionadas por un borde o por sus centros, o distribuye tres o más de forma pareja"
+}

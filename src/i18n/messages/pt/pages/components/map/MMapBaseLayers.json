@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "Um seletor das camadas base do estilo (as que suas convenções marcam como mapas base, cada uma com uma miniatura), uma por vez ou nenhuma, a partir do adaptador do <0>MMap</0>: <1>genericAdapter</1> com <2>metadata: { base: true, image }</2> em qualquer estilo, <3>orvianAdapter()</3> com <4>isbaselayer</4>, ou o seu. De onde tirar mapas base: <5>Mapas base</5>. O estado é compartilhado com <6>MMapLayers</6> e <7>useMapLayers()</7>.",
+ "lcwlh26s": "Mapas base em um canto",
+ "1h8mm3ix": "Os mapas base do estilo de exemplo como miniaturas em um card, em um MMapControl sem moldura: escolha um, ou nenhum.",
+ "cukgdbac": "Qualquer estilo, com genericAdapter",
+ "fdean7ga": "Um estilo comum com três mapas base raster (OpenStreetMap, OpenTopoMap e as imagens de satélite da Esri): o metadata de cada camada diz base: true, mais um title e uma image de miniatura. As camadas base ficam fora da lista do MMapLayers; children (uma lista de ids de camadas) reúne as muitas camadas de um mapa base vetorial em uma única entrada.",
+ "291y4vlj": "Prefixo dos caminhos das miniaturas (por exemplo, /images/); URLs completas ficam como estão.",
+ "k5mvf04e": "Oferece “sem camada base”.",
+ "vdsbyixi": "Dispõe as camadas em uma coluna.",
+ "ad6x7d9p": "O mapa, quando o seletor está fora dele (um painel lateral): a ref de template do MMap. Desnecessário dentro do MMap."
+}

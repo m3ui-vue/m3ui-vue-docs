@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "Com um mapa",
+ "ebv3ajxh": "Em um formulário",
+ "he0g7mcl": "Como no MTextField.",
+ "mc61njpg": "Um campo de endereço para qualquer formulário: ele pesquisa lugares e os lista abaixo do campo para você escolher um, e o lugar escolhido, com suas coordenadas, é o v-model. Não precisa de mapa. Por padrão, consulta o Nominatim do OpenStreetMap, cujo servidor público não permite pesquisar durante a digitação, então é o Enter que pesquisa (o campo avisa); com seu próprio geocodificador, <0>instant</0> pesquisa enquanto se digita. Compartilha o <1>provider</1> com o <2>MMapSearch</2>.",
+ "jkz9u8i1": "Um formulário de entrega: digite uma rua, pressione Enter e escolha o lugar com as setas e Enter ou com um clique. O que o formulário recebe é o lugar abaixo, com as coordenadas. Editar o endereço depois o limpa.",
+ "pmsepnzs": "O mesmo campo sobre um MMap: escolher um lugar leva o mapa até lá e o marca. O provider pesquisa na Argentina e prefere a região de Córdoba (countryCodes e viewbox). Desta vez, com contorno.",
+ "z8jjsrlb": "Uma ref de template expõe <0>search()</0>, <1>clear()</1> e <2>focus()</2>. Respeite a <3>política de uso do Nominatim</3> (uma pesquisa por segundo, sem autocompletar, um referrer que identifique o site) ou aponte <4>url</4> para o seu próprio servidor.",
+ "h1e9xvks": "O lugar escolhido (v-model): { label, lngLat, bbox?, type? }. Editar o texto depois da escolha o devolve a null.",
+ "9j6gv8sf": "Onde pesquisar: nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) ou uma função sua (query, signal) => Promise<MapSearchResult[]>, a mesma do MMapSearch.",
+ "hrzwmjgu": "Pesquisa durante a digitação, com debounce, para providers que permitem. O servidor público do Nominatim não permite: por padrão, é o Enter que pesquisa.",
+ "dj0d9f3z": "O tempo de espera antes de uma pesquisa instantânea, em ms.",
+ "8wyj0vz1": "Caracteres necessários para pesquisar.",
+ "nmewsusy": "O rótulo do campo; padrão: o texto do locale (“Endereço” em português).",
+ "assh5ct0": "Estilo do campo.",
+ "kr2qp554": "Material Symbol à esquerda (ou qualquer conteúdo no slot #leading)",
+ "9dpv96k0": "Validação, como no MTextField (veja MForm). No MAddressField, as regras verificam o lugar escolhido, então required exige que um lugar tenha sido escolhido.",
+ "wcsk7jqv": "Um lugar foi escolhido, ou o texto mudou depois da escolha (null).",
+ "xvi1t8re": "Um lugar foi escolhido."
+}

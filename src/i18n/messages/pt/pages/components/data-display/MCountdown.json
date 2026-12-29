@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "Uma contagem regressiva até uma data para lançamentos, promoções, reservas e eventos: dias, horas, minutos e segundos com dígitos que rolam, em caixas ou como uma linha de texto. Os nomes das unidades vêm do <0>Intl</0> no idioma do seu app, então não há nada para traduzir. Avança exatamente na virada de cada segundo com um único temporizador, emite <1>finished</1> uma vez ao chegar a zero, e os leitores de tela recebem todo o tempo restante como um rótulo de <2>role=\"timer\"</2>.",
+ "3s320pv6": "Lançamento",
+ "kx8k80o9": "O padrão: uma caixa por unidade com o nome abaixo.",
+ "he6ckzzn": "Na linha",
+ "p2630em9": "Uma linha de texto que cabe em uma frase ou em um banner, em qualquer tamanho.",
+ "3tgbmf3e": "Unidades",
+ "188brcm9": "O prazo de uma reserva só em horas e minutos: os dias se somam às horas, e os segundos arredondam os minutos para cima.",
+ "e8a6bv47": "Fim e slots personalizados",
+ "dq0j448o": "#finished a substitui quando chega a zero, e o evento finished é emitido uma vez. O slot padrão desenha a sua: recebe days, hours, minutes, seconds, total e finished.",
+ "nsmsfhyb": "<0>finished</0>: uma vez ao chegar a zero (não ao montar se <1>to</1> já passou)",
+ "0cdgfvax": "<0>tick</0>: a cada segundo, com as partes",
+ "gdy1qqah": "<0>#default</0>: substitui a renderização; recebe <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0>: é exibido no lugar da contagem regressiva quando ela chega a zero",
+ "zuzoampz": "O momento até o qual conta: uma Date, um timestamp em ms ou uma string de data",
+ "6w2389wf": "Unidades exibidas. Uma omitida se soma à maior seguinte exibida (sem dias → 52 horas), e a menor exibida é arredondada para cima (30s restantes aparecem como 1 min sem segundos)",
+ "86mtybml": "boxes: cada unidade no seu próprio contêiner com o nome abaixo; inline: uma linha de texto (3d 7h 42m 10s)",
+ "gvxaao4b": "Tamanho dos dígitos: title-large, display-small ou display-medium",
+ "1tum2i3c": "Nomes das unidades, do Intl no idioma do app e com o plural correto (1 dia, 3 dias). Inline sem rótulos, são separadas por dois-pontos",
+ "osyn2bfp": "Oculta as unidades iniciais enquanto são zero (sem “0 dias” poucas horas antes); a menor unidade sempre permanece",
+ "mxwln13s": "Rola os dígitos (MAnimatedNumber); false, ou o movimento reduzido do sistema, os troca de uma vez",
+ "ofjh3e6f": "Idioma BCP-47 para os nomes das unidades; o padrão é o locale do app (lang)"
+}

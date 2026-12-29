@@ -1,0 +1,15 @@
+{
+ "hnf44lty": "Baner w treści strony do komunikatów o stanie – informacja, sukces, ostrzeżenie lub błąd.",
+ "h0pp6899": "Cztery warianty alertu na różne sytuacje.",
+ "snocfb9x": "Z zamykaniem",
+ "djtyyoqw": "Alerty z przyciskiem zamykania. Użyj v-if do przełączania widoczności i @close do obsługi zamknięcia.",
+ "7mm43sx9": "Z działaniami",
+ "wmskyjrd": "Użyj slotu #actions, aby dodać przyciski pod treścią alertu.",
+ "0neswjvi": "Wariant i kolor alertu",
+ "hum5rwk7": "Pogrubiony tekst tytułu",
+ "lre0jee5": "Pokazuje przycisk zamykania",
+ "ccq14dwl": "aria-label przycisku zamykania (w razie braku używany jest tekst z locale)",
+ "xexwgt3w": "Emitowane po kliknięciu przycisku zamykania. Widocznością zarządza element nadrzędny – aby faktycznie ukryć alert, połącz z v-if/v-else.",
+ "rjryvc6z": "Treść alertu",
+ "qv227kwf": "Opcjonalny rząd przycisków działań pod treścią"
+}

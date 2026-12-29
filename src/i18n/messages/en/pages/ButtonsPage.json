@@ -1,0 +1,13 @@
+{
+ "p8wxj9ao": "Buttons let users take actions and make choices with a single tap.",
+ "30kdudrp": "The standard M3 button — five variants, five expressive size tiers.",
+ "o14ynw9b": "A button that shows only an icon, same sizing system as MButton.",
+ "3xg15d56": "Floating Action Button — extended, speed-dial, or a fully custom panel.",
+ "88dqqggd": "A FAB that expands into a labeled action list.",
+ "47q4z3st": "A main action plus a dropdown of alternatives.",
+ "ltj88ocn": "A set of buttons sharing selection state, standard or connected.",
+ "s2ms6z6b": "Joined segments for choosing between a small set of options.",
+ "db6zb95h": "A standalone toggle button that morphs shape and color on check.",
+ "yqkg3to6": "Copies a value to the clipboard, swaps to a checkmark on success.",
+ "hiz3r9a4": "Serializes data and triggers a real CSV/JSON download."
+}

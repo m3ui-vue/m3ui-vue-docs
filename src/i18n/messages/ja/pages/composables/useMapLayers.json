@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "MMap の外（サイドパネル）では、地図のテンプレート参照か、それを返す getter（() => props.map）を渡します。中では引数なしで呼び出します",
+ "ytad84vz": "MMap（そのテンプレート参照）またはその context。マウントされるまで結果は空で、onReady は待機する",
+ "kwbgybkb": "MMap のスタイルのレイヤーを、アダプターの記述どおりに、表示状態と不透明度とともに扱います。独自のレイヤーパネルや、ベースマップの切り替えに使えます。MMapLayers と MMapBaseLayers が使うものと同じ共有の状態なので、すべてが同期します。エントリーポイント <0>/map</0> から使えます。",
+ "aou0evxo": "自作のレイヤーパネル",
+ "an3kr90f": "サンプルスタイルのレイヤー用のフィルター chip、不透明度のスライダー、セグメントボタンによるベースマップの切り替えを、useMapLayers とライブラリのコンポーネントで作りました。「Districts」を非表示にすると、その輪郭も消えます。子はレイヤーに従います。",
+ "zwba4kp4": "独自の UI で識別する",
+ "8km4114g": "identifyFeatures() は、MMapIdentify がクリック時に行うことを実行し、結果を返します。好きな場所に表示してください（MMapFeatureInfo はカードとして表示します）。",
+ "nq2g8aoc": "アダプターを指定した <MMap> の中で使う。状態は共有され、MMapLayers、MMapBaseLayers、独自の UI が同期する",
+ "u7wm55wn": "アダプターによるスタイルのモデル: タイトル、グループ、レイヤー",
+ "uo6n748n": "そのレイヤー（id、title、description、group、listed、base、children、identify、hover、legend、download）",
+ "sgqaj57s": "レイヤーの表示状態。子レイヤーも従う",
+ "hrvr2b9o": "レイヤーの不透明度。種類に応じた paint プロパティに設定される。子レイヤーも従う",
+ "6zauwpp0": "グループ内の一覧に載るレイヤー。null ならグループに属さないもの",
+ "qlspoil0": "グループ全体を一度に切り替える",
+ "yrbg22gj": "ベースマップ、表示中のもの、その切り替え（null: なし）",
+ "r126yrbi": "MMapIdentify がクリック時に一覧にするものを、独自の UI のために返す。ある点にある識別対象レイヤーの地物で、上にあるものが先",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }。値はレイヤーの fields に従って書式設定済み",
+ "97ipguej": "コンポーネントが使う書式設定。マスク（#,###.00: 桁区切りと小数、ページの <html lang> に従う）、続いて prefix と suffix を適用する",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

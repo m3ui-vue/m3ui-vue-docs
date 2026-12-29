@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Zastępuje widok argumentów",
+ "t5kcescb": "Czas trwania w ms. Bez wartości jest mierzony, gdy status to running",
+ "1lbcl0cv": "Rozwinięta lub zwinięta",
+ "dtkv5kbd": "Rozwinięto lub zwinięto",
+ "vnpgtw7v": "Wywołanie narzędzia przez agenta AI na zwijanej karcie: nazwa, spinner podczas działania, potem znacznik wyboru lub ikona błędu oraz czas trwania. Rozwiń ją, aby zobaczyć argumenty i wynik jako drzewa <0>MJsonViewer</0> (ciągi jako zwykły tekst) albo własne widoki przez sloty. To nie jest komponent M3, ale składa się z elementów M3.",
+ "676oc1n4": "W toku, gotowe, niepowodzenie",
+ "jm66xbr1": "Uruchom wywołanie (trwa około dwóch sekund) albo spraw, by się nie powiodło. Rozwiń kartę, aby zobaczyć argumenty i wynik.",
+ "o9waskbk": "Nazwa narzędzia (search_web)",
+ "u0c44qyt": "Czytelny tytuł zamiast „Uruchamianie {name}” / „Uruchomiono {name}” / „{name} nie powiodło się”",
+ "adajphss": "Spinner, znacznik wyboru lub ikona błędu",
+ "jnhhprel": "Argumenty: obiekt lub tablica jako drzewo JSON, ciąg jako tekst",
+ "fw7wh5pv": "Zwrócony wynik, pokazywany tak samo",
+ "dhod3wux": "Przyczyna niepowodzenia, pokazywana w treści karty",
+ "jpqrxd01": "Liczba poziomów drzew JSON rozwiniętych na początku",
+ "3fx9oiqt": "Zastępuje widok wyniku (tabela, podgląd…)",
+ "bd6l5v6n": "Dodatkowa zawartość na końcu treści karty",
+ "63m4yy9r": "Zastępuje ikonę statusu"
+}

@@ -1,0 +1,12 @@
+{
+ "c6bu8vhv": "The theme's colors as plain strings, for what can't read CSS variables: your own canvas, a map layer's paint, chart colors you compute in code. They stay current across light/dark, palette, contrast and generated (seed) palette changes, read once the theme switch's color transition settles.",
+ "q7yc2ayi": "Canvas chart",
+ "md4v6g04": "The bars and grid are drawn on a canvas with the token values, and redrawn when they change: switch the theme or the palette in the top bar. With live on, the canvas fades along with the page; off, it jumps to the new colors once the fade ends.",
+ "f8dbve7c": "Anything that can take a CSS variable (a style binding, an SVG fill) should use <0>var(--color-primary)</0> instead: it follows the theme with no JavaScript",
+ "14c3fl4f": "It watches the <0>dark</0> class and the palette and contrast attributes on <html>, and the stylesheet a generated palette writes; a change is read right away and again once the 250ms color transition ends. With <1>live</1> it's read every frame in between (Chromium and Safari animate the tokens themselves; in Firefox, which fades each element instead, the same fade is replayed from the old colors)",
+ "b8a4iea0": "MChart already uses it: its axes, legend, tooltips and any dataset without colors follow the theme on their own (pick roles with its <0>colors</0> prop). Reach for this for your own canvas, a map layer, or chart colors you compute in code",
+ "tdizp80f": "The current values of some color tokens, kept up to date across theme changes",
+ "j2vinpua": "Token names without the prefix: ['primary', 'outline-variant'] reads --color-primary and --color-outline-variant. Pass them as const to get a typed result",
+ "leq2z201": "Updates every frame while the theme switch's colors fade (as rgba() midway), so a canvas redrawn on change fades with the page instead of jumping to the new colors. Off by default: Chart.js, MChart and maps animate color changes themselves and only need the final values",
+ "o78ghhka": "Each token's current value (e.g. '#6750a4'). A new object whenever any of them changes, so watch it or read it in a computed. Empty strings on the server"
+}

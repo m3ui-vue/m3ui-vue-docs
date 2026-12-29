@@ -1,0 +1,8 @@
+{
+ "bpc8gngq": "Gestalte ein Formular ohne Code: Füge Felder aus der Palette hinzu, zieh sie in die richtige Reihenfolge, lege für jedes Beschriftung, Name, Regeln, Breite, Auswahlmöglichkeiten und die Bedingung fest, unter der es erscheint, und probiere es dann in der Vorschau aus. Das Ergebnis ist ein JSON-Schema, das <0>MFormRenderer</0> überall zeichnet: Umfragen, Anmelde- und Bestellformulare, die deine Nutzer selbst anlegen. Keine Komponente der M3-Spezifikation.",
+ "3g7vbm3p": "Ein Formular bauen",
+ "yrmafjz9": "Wähle ein Feld, um es rechts zu bearbeiten; zieh die Karten, um sie umzuordnen. In der Vorschau probierst du das Formular aus; JSON zeigt, was v-model enthält.",
+ "0ho2bvee": "Das Formular, das gerade entsteht (v-model): reines JSON, das MFormRenderer zeichnet",
+ "grskedxz": "Die Feldtypen der Palette, der Reihe nach. Standardmäßig alle",
+ "83oz57bj": "Das Schema hat sich geändert"
+}

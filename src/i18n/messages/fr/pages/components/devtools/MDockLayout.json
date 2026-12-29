@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "Un espace de travail façon IDE : la zone se divise côte à côte ou l’un au-dessus de l’autre, à n’importe quelle profondeur (chaque séparateur est un MSplitter), et chaque partie est un groupe de panneaux à onglets (MEditorTabs). Faites glisser un onglet hors de sa rangée pour l’ancrer : sur la moitié gauche, droite, supérieure ou inférieure d’un autre groupe pour le diviser, en son milieu pour rejoindre ses onglets, ou le long d’un bord de tout le layout, avec un aperçu à ressort qui rejoint l’endroit où il va se poser. Le layout est un simple arbre JSON dans <0>v-model</0> : un espace de travail peut donc être enregistré et restauré, et les fonctions exportées <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> et consorts le modifient depuis le code. Ce n’est pas un composant M3.",
+ "nlgxkrh2": "Un espace de travail",
+ "i7299x43": "Faites glisser un onglet (Terminal, par exemple) hors de sa rangée vers la moitié droite des éditeurs, ou tout au bord de l’espace de travail. Faites glisser les séparateurs. Double-cliquez sur une partie vide d’une rangée d’onglets, ou utilisez son bouton ⤢, pour agrandir un groupe (Échap le restaure). Un clic droit sur un onglet propose Scinder à droite / Scinder en bas, sans glissement. Le panneau Layout JSON montre le v-model à mesure qu’il change ; Save layout et Restore le conservent dans localStorage. Échap annule un glissement.",
+ "v1haiqlv": "En étroit : une seule rangée d’onglets",
+ "pgycgv53": "En dessous de compactWidth (600px par défaut), les divisions laissent place à une seule rangée avec tous les panneaux : l’espace de travail reste donc utilisable sur un téléphone. Le layout lui-même est conservé pour quand la place revient.",
+ "4ziepudy": "Fonctions de layout",
+ "o9ptofm4": "Des fonctions pures sur l’arbre, qui en renvoient chacune un nouveau : <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, ainsi que <6>dockGroups()</6>, <7>dockPanelIds()</7> et <8>dockFindPanel()</8> pour le lire. Les panneaux déplacés vers un autre groupe y sont remontés ; changer d’onglet au sein d’un groupe conserve leur état.",
+ "vw90jc7m": "Le layout : un arbre de divisions { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } et de groupes { type: group, id, panels: string[], active? }. Du simple JSON : enregistrez-le, puis redonnez-le pour restaurer",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? } : ce qu’affiche l’onglet de chaque panneau",
+ "9uam8kcw": "Les onglets se réordonnent dans une rangée et s’ancrent ailleurs lorsqu’on les en fait sortir",
+ "disdpboc": "Renvoyez false pour garder un panneau ouvert (et proposer d’abord d’enregistrer)",
+ "9xoc21zi": "L’identifiant du groupe agrandi",
+ "5s13ia1q": "En dessous de cette largeur (px), tous les panneaux passent dans une seule rangée d’onglets",
+ "6tq2vj9g": "Part minimale d’une division, en pourcentage",
+ "5ribmqej": "Le contenu d’un panneau, d’après son identifiant",
+ "cfbdipz1": "Tout panneau qui n’a pas son propre slot",
+ "t242tvya": "Affiché quand aucun panneau n’est ouvert",
+ "5kkrcyxp": "Le layout a changé : un dépôt, un séparateur, un onglet réordonné, ouvert ou fermé",
+ "4cgo0h3a": "Un groupe a été agrandi ou restauré",
+ "kcule8h1": "Un panneau a été fermé (avec l’accord de beforeClose)",
+ "38fqyayx": "Un panneau a été ancré par glissement ou depuis un menu (target null : le bord du layout)"
+}

@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "Vos propres contrôles au début",
+ "k6x7bjv9": "Vos propres contrôles à la fin",
+ "8dla3d1q": "Une barre d’outils pour un MGantt ou un MResourceTimeline : afficher / masquer la liste des tâches (MGantt), le zoom par échelles nommées, zoom avant et arrière, tout afficher, aujourd’hui, replier et déplier, annuler et rétablir. Placez-la dans leur slot par défaut. Au doigt, ses boutons font 48 px. Depuis <0>/gantt</0>.",
+ "lztmulbg": "Avec vos propres contrôles",
+ "o5bnf9m2": "Le slot end contient un bouton Add qui appelle le addTasks() du diagramme.",
+ "upsim7ge": "Les échelles proposées sous forme de bouton segmenté ; [] le masque",
+ "vde3qz2c": "Affiche / masque la liste des tâches de MGantt (v-model:grid-collapsed)",
+ "2o98p89c": "Boutons de zoom arrière et avant",
+ "604p7kho": "Tout afficher : ajuste le zoom et le défilement pour que toutes les tâches tiennent en largeur",
+ "yhgvsra0": "Fait défiler jusqu’à aujourd’hui",
+ "ho0ymdgk": "Tout développer / tout réduire, si quelque chose se replie",
+ "9ic914mv": "Annuler et rétablir (pas en lecture seule)"
+}

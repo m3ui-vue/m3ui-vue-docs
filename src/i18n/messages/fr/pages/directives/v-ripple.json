@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "Le ripple d’appui de Material 3, celui-là même qu’utilisent les boutons, les chips, les cartes, les éléments de liste et de menu, les boutons segmentés et les contrôles de sélection de la bibliothèque, sur n’importe lequel de vos éléments : tuiles, boutons sur mesure, lignes. Il se propage depuis le point d’appui du pointeur, dans la couleur du texte de l’élément sauf si vous lui en donnez une. Appuyer sur un contrôle à l’intérieur de l’élément (un bouton dans une carte) ne déclenche pas le ripple de l’élément. Pour désactiver le ripple partout, passez <0>ripple: false</0> à <1>createM3UI()</1> ou définissez <2>data-m3-ripple=\"off\"</2> sur <3><html></3>.",
+ "hh9hcrxu": "Ajoutez v-ripple à n’importe quel élément. Il est rogné selon les coins arrondis de l’élément, sans besoin d’overflow-hidden.",
+ "gan0vhzb": "Passez une couleur CSS, ou un token du thème pour qu’il suive la palette et le mode sombre.",
+ "h7c3h4vj": "Le désactiver",
+ "mxc1x5ri": "Liez false, ou { disabled }, à l’état de l’élément.",
+ "e31gscb4": "Boutons : rippleColor",
+ "tbtk517d": "Les boutons de la bibliothèque utilisent le même ripple et reçoivent sa couleur par une prop rippleColor.",
+ "mawffni6": "Chaque ripple est dessiné dans son propre calque à l’intérieur de l’élément, avec <0>border-radius: inherit</0> : il épouse donc les coins de l’élément, même pendant leur animation",
+ "xn97z7ua": "Un élément en <0>position: static</0> passe en <1>relative</1> au premier appui ; un élément absolute, fixed ou sticky garde sa position",
+ "ur5p0z0u": "Seul le bouton principal déclenche un ripple (clic gauche, toucher, stylet) ; les clics droits, non",
+ "7iseyv27": "Utilisez-la sur des éléments HTML. Sur un composant, elle s’applique à son élément racine, et Vue l’ignore sur les composants qui ont plusieurs racines",
+ "k5w6t5ov": "L’apparence du ripple (450ms, 15% d’opacité) vient de la classe <0>.m3-ripple</0> dans la feuille de style du thème de la bibliothèque",
+ "f0r0brkc": "Ce qu’accepte v-ripple",
+ "9j398zbh": "Ripple activé, dans la couleur du texte de l’élément",
+ "2vqeisqb": "Pas de ripple (équivaut à { disabled: true })",
+ "808pki9q": "Ripple activé, dans cette couleur CSS (équivaut à { color })",
+ "1lyvyeg0": "Les deux réglages à la fois",
+ "h2bxtz54": "Pas de ripple tant que la valeur est true ; à lier à l’état désactivé de l’élément",
+ "vy02nzs4": "N’importe quelle couleur CSS ou token (var(--color-primary)) ; currentColor par défaut",
+ "ae70i2sg": "Dessine le ripple dans cet élément plutôt que dans l’hôte, rogné selon sa forme (la couche ronde autour d’une case à cocher, par exemple). Reçoit l’hôte, si bien que les éléments d’un v-for peuvent chacun désigner une de leurs parties : (el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "S’étend depuis le centre plutôt que depuis le pointeur, comme un contrôle de sélection"
+}

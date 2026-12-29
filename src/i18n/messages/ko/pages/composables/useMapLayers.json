@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "MMap 밖(측면 패널)에서는 지도를 전달하세요. 지도의 템플릿 ref나 getter(() => props.map)를 사용합니다. 안에서는 인수 없이 호출하세요",
+ "ytad84vz": "MMap(의 템플릿 ref) 또는 그 컨텍스트. 마운트될 때까지 결과는 비어 있고 onReady는 대기",
+ "kwbgybkb": "어댑터가 설명하는 MMap 스타일의 레이어를 표시 여부 및 불투명도와 함께 제공하며, 직접 만든 레이어 패널이나 기본 지도 전환 컨트롤에 사용합니다. MMapLayers와 MMapBaseLayers가 사용하는 상태를 공유하므로 모두 동기화됩니다. <0>/map</0> 진입점에서 사용할 수 있습니다.",
+ "aou0evxo": "직접 만든 레이어 패널",
+ "an3kr90f": "샘플 스타일의 레이어를 위한 필터 chip, 불투명도 슬라이더, 세그먼트 버튼으로 된 기본 지도 선택을 useMapLayers 위에 라이브러리 컴포넌트로 구성했습니다. Districts를 숨기면 윤곽선도 함께 숨겨집니다. 자식 레이어는 상위 레이어를 따릅니다.",
+ "zwba4kp4": "직접 만든 UI로 정보 조회",
+ "8km4114g": "identifyFeatures()는 MMapIdentify가 클릭 시 수행하는 작업을 실행하고 결과를 반환합니다. 결과는 원하는 곳에 표시하세요(MMapFeatureInfo는 카드로 그립니다).",
+ "nq2g8aoc": "어댑터가 있는 <MMap> 안에서 사용. 상태를 공유하므로 MMapLayers, MMapBaseLayers와 직접 만든 UI가 동기화됨",
+ "u7wm55wn": "어댑터의 스타일 모델: 제목, 그룹, 레이어",
+ "uo6n748n": "모델의 레이어(id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "레이어의 표시 여부. 자식 레이어도 따름",
+ "hrvr2b9o": "레이어의 불투명도로, 해당 유형의 paint 속성에 적용. 자식 레이어도 따름",
+ "6zauwpp0": "그룹에 나열된 레이어, null이면 그룹에 속하지 않은 레이어",
+ "qlspoil0": "그룹 전체를 한 번에",
+ "yrbg22gj": "기본 지도 목록, 현재 표시 중인 지도, 전환(null: 없음)",
+ "r126yrbi": "직접 만든 UI를 위해 MMapIdentify가 클릭 시 나열하는 내용을 제공: 한 지점에 있는 identify 레이어의 지형지물, 맨 위부터",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, 값은 레이어의 fields에 따라 형식 지정됨",
+ "97ipguej": "컴포넌트가 사용하는 형식: 마스크(#,###.00: 페이지의 <html lang>에 따른 자릿수 구분과 소수점), 그다음 접두사와 접미사",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

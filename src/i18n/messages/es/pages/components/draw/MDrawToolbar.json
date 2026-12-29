@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Deshacer y rehacer",
+ "vj2vkeui": "Una barra de herramientas flotante para un MDrawCanvas: seleccionar y desplazar, lápices, borradores, formas (con un botón de relleno), texto, colores (muestras y un selector para cualquier otro), tamaños, deshacer y rehacer, y eliminar mientras haya algo seleccionado. Ponla en el slot por defecto del lienzo; se ubica abajo en el centro (dale estilos a su raíz para moverla). Desde <0>/draw</0>.",
+ "b4ehesuj": "Tus propias herramientas y colores",
+ "4ktzdd2c": "Menos herramientas, una paleta tuya y un botón Fit en el slot end que llama al fitView() del lienzo.",
+ "u17r9pe6": "Las herramientas que se ofrecen. Los lápices, los borradores y las formas comparten un botón por grupo (recuerda la última elegida) con un menú para el resto",
+ "9ignod4b": "Muestras de color",
+ "gr3n9n7s": "Tamaños que se ofrecen",
+ "pth43lw3": "Un botón que abre MColorPickerModal para elegir cualquier color; muestra el color mientras no sea una de las muestras",
+ "k8orawlp": "Controles tuyos al inicio",
+ "k6x7bjv9": "Controles tuyos al final"
+}

@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "包裹可滚动的列表，当底部的 IntersectionObserver 哨兵元素变为可见时触发 load，加载更多的逻辑由你提供。",
+ "ghykmk2j": "无限滚动",
+ "mdjidluu": "滚动到接近底部时自动加载更多内容（滚动下方的框）。",
+ "qr63wvom": "设置 disabled 后不会附加 observer，load 也不会触发。适合已经完整、又不想显示“已到末尾”提示的列表。",
+ "9ppwpjll": "正在加载更多项，会显示 loading slot",
+ "1i5aye72": "完全禁用加载触发（不附加 observer）",
+ "84o9wf7x": "距离哨兵元素多少 px 时触发 load",
+ "rvuiu07r": "加载时显示的文字（默认为 locale 中的文字，“加载中...”）",
+ "0pw1u9m9": "ended 时显示的文字（默认为 locale 中的文字，“没有更多项目”）",
+ "bv8lorbd": "没有更多项可加载，会显示 end slot 并停止监听",
+ "3pesndmi": "哨兵元素滚动到可见区域、需要获取更多项时触发",
+ "jaiz97in": "内容列表本身",
+ "wjctwyvk": "自定义加载指示器，loading 为 true 时显示",
+ "0hgiedd9": "自定义的列表末尾内容，ended 为 true 时显示",
+ "5f5v67i9": "既未 loading 也未 ended 时显示的内容（默认为空）"
+}

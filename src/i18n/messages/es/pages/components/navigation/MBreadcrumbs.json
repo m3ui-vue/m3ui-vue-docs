@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "Un rastro de navegación que muestra dónde está la página actual dentro de una jerarquía, con iconos y separadores propios.",
+ "3qyn5zdf": "Ruta de navegación",
+ "ylu38bcp": "Rastro de navegación con iconos y separadores propios. El último elemento se muestra como texto común en negrita (no interactivo).",
+ "6lxt1mfh": "Elemento deshabilitado",
+ "hz7z4hov": "Un elemento con disabled: true se muestra como texto atenuado y no interactivo, aunque no sea el último.",
+ "0co0psoy": "Elementos de la ruta de navegación (ver el tipo más abajo)",
+ "b79mefwf": "Icono separador, de Material Symbols",
+ "40nltrce": "Se emite al hacer clic en un elemento que no es el último ni está deshabilitado",
+ "6u2zbi2s": "Texto del elemento",
+ "9jalmxnr": "Ruta (por ahora no se usa para renderizar un RouterLink: los clics emiten select)",
+ "4gx9n4ve": "Se muestra como texto común, no interactivo"
+}

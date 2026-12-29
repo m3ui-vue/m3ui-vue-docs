@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "항목 사이의 간격",
+ "cmqcm4x1": "기본 열 수",
+ "a6g7r7kb": "가장 짧은 열부터 채우는 Pinterest 스타일의 열 layout입니다. 컨테이너 크기가 바뀌거나(<0>ResizeObserver</0>) slot의 콘텐츠가 바뀌면 다시 배치합니다.",
+ "padl1uoo": "메이슨리 layout",
+ "nlux81yd": "가장 짧은 열부터 채우는 Pinterest 스타일의 layout입니다.",
+ "1h4qfb26": "반응형 열",
+ "c6429nqz": "브레이크포인트마다 열 수가 다릅니다.",
+ "z4c1akf8": "sm 브레이크포인트(640px)의 열 수",
+ "qepxb8j1": "md 브레이크포인트(768px)의 열 수",
+ "lkl62js3": "lg 브레이크포인트(1024px)의 열 수"
+}

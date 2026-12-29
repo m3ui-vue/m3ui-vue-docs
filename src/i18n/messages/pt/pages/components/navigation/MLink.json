@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "Um link de texto que sabe para onde vai. Com <0>to</0>, é um RouterLink do vue-router (um <1><a href></1> comum em um app sem vue-router); com <2>href</2>, sempre um <3><a></3>. Os links para outro site são identificados pela URL e resolvidos para você: <4>rel=\"noopener noreferrer\"</4>, nova guia, o ícone <5>open_in_new</5> e um aviso para leitores de tela de que abre uma nova guia. Ele continua inline, então um link longo quebra de linha junto com o texto ao redor.",
+ "z2gjokrm": "Em texto corrido",
+ "bm0ns37w": "Os links internos ficam na mesma guia; o externo é detectado pela URL. Sublinhado por padrão, para que um link em um parágrafo não se distinga só pela cor.",
+ "gkt7v0jh": "Downloads, ícones e cores",
+ "blk3icel": "download adiciona o atributo e seu ícone (uma string dá nome ao arquivo salvo); newTab abre uma página do mesmo site em uma nova guia; color aceita um papel ou inherit.",
+ "kgf9ni8d": "Sem sublinhado",
+ "2a4gt1cs": "underline=\"none\" para links que já são claramente links, como um rodapé ou uma lista de navegação; \"hover\" exibe a linha só ao passar o cursor. Mantenha o padrão em texto corrido.",
+ "2usoavos": "O texto continua legível, mas o link está desativado: sem href, com aria-disabled e fora da ordem de tabulação.",
+ "3wweuycx": "Uma localização do vue-router: um RouterLink com vue-router, um <a href> (só string) sem ele",
+ "mfp3utry": "Uma URL comum, sempre renderizada como <a href>",
+ "r0t4dlhi": "Se leva a outro site. Detectado pela URL (uma URL http(s) absoluta em outro host); defina-a para substituir a detecção",
+ "6d813ui0": "Abre em uma nova guia (target=\"_blank\" com noopener). O padrão é true para links externos",
+ "j89ilt8b": "Um arquivo para baixar: true, ou o nome com que salvá-lo. Exibe o ícone de download",
+ "epm07vgy": "Ícone inicial do Material Symbols",
+ "24zl6bvf": "Ícone final do Material Symbols; false oculta o automático (open_in_new / download)",
+ "5410re61": "Cor do texto: um papel de cor, ou inherit para usar a cor do texto ao redor",
+ "jls5jr0f": "Links em texto corrido devem se distinguir por algo além da cor; hover ou none para links que já são claramente links (uma lista de navegação, um rodapé)",
+ "wtjeo0j3": "Exibe o texto esmaecido e desativa o link: sem navegação e fora da ordem de tabulação",
+ "wvpz8l5q": "Com to e vue-router: substitui a entrada atual do histórico",
+ "uc5kdvif": "O clique nativo (não é emitido enquanto está desativado)",
+ "8mbw5fgb": "O texto do link"
+}

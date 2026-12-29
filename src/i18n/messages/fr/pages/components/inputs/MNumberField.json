@@ -1,0 +1,21 @@
+{
+ "n02jg0k9": "Marque le champ comme obligatoire — ajoute un astérisque rouge après le libellé.",
+ "zn7iimdn": "Texte d’aide",
+ "dwpewhpj": "Icône Material Symbols (ou tout contenu dans le slot #leading)",
+ "cbjjxjjv": "Délai (ms) avant l’émission de l’événement @debounced",
+ "0hc49tjm": "Un champ de texte numérique avec des boutons +/-, des bornes min/max et la prise en charge des flèches du clavier.",
+ "x2c8wdm4": "Champ numérique",
+ "v1yt902k": "Saisie numérique avec des boutons +/-, des bornes min/max et les flèches du clavier.",
+ "b71ty3iz": "Sans boutons +/-",
+ "qj861kjr": "Désactivez les boutons +/- pour une simple saisie numérique.",
+ "3pa9bejv": "Émet @debounced quand l’utilisateur cesse de taper. Les boutons +/- émettent immédiatement.",
+ "s471gspm": "Valeur numérique liée (v-model)",
+ "uakhs07t": "Valeur minimale autorisée",
+ "zhsgpvc4": "Valeur maximale autorisée",
+ "lyjigtou": "Pas d’incrémentation/décrémentation",
+ "osyoxdrn": "name natif ; aussi la clé de ce champ dans son MForm",
+ "08chtrad": "Affiche les boutons +/-",
+ "m0wqbw4a": "Affiche et accepte le nombre avec le séparateur décimal de la langue de l’application (6,4 en espagnol, comme partout où la bibliothèque formate des nombres), au lieu du champ number du navigateur, qui suit la langue de celui-ci. La saisie accepte , et . ; les téléphones affichent le clavier décimal. Peut se définir pour toute l’application (Configuration › Valeurs par défaut globales)",
+ "5p224pax": "Émis à chaque changement — saisie, clics sur les boutons +/- ou flèches — alimente v-model",
+ "vlto3ahv": "Émis debounce ms après que l’utilisateur a cessé de taper (seulement si debounce > 0). Les boutons +/- et les flèches émettent toujours immédiatement"
+}

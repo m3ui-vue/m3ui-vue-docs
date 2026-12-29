@@ -1,0 +1,14 @@
+{
+ "6f140in8": "Du GeoJSON sur un <0>MMap</0>, depuis un objet ou une URL. Sans calques de votre part, il est dessiné dans le primary du thème (remplissages, contours, lignes et points) et redessiné quand la palette ou le mode sombre change ; il est rajouté après un changement de style, et ses entités sont cliquables.",
+ "wd2l4r81": "Des points aux couleurs du thème",
+ "59i0vlkn": "Une FeatureCollection de points, sans rien d’autre : les calques par défaut la dessinent dans le primary du thème. Changez la palette ou le mode sombre pour la voir suivre.",
+ "2vt1av7u": "Zones de livraison, aux couleurs du thème",
+ "xtbempg4": "Trois anneaux de livraison avec vos propres calques en primary, secondary et tertiary du thème, sur un fond de carte qui suit les modes clair et sombre. Cliquez sur une zone pour voir ses frais. Les boutons à gauche sont un MMapControl, et la vue est mémorisée d’une visite à l’autre avec persist.",
+ "9cwvjl01": "Un objet GeoJSON ou une URL. Remplacez l’objet pour le mettre à jour. Obligatoire.",
+ "n2lavm2f": "L’id de la source (et le préfixe de ses calques : id-fill, id-line, id-circle…). Généré s’il est omis.",
+ "i27lqvee": "Des calques MapLibre sans source. Par défaut : des calques de remplissage, de contour, de lignes et de cercles dans le primary du thème, qui suivent la palette et le mode sombre.",
+ "kjs5bxkv": "Insère ses calques sous ce calque du style (p. ex. ses étiquettes).",
+ "afrusrlp": "Affiche un pointeur sur ses entités.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "Un clic sur l’une de ses entités : e.features les contient, e.lngLat indique où."
+}

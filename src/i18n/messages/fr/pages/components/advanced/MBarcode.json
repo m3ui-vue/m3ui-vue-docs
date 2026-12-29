@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "Affiche un code-barres en SVG intégré. Disponible depuis le point d’entrée <0>/barcode</0>.",
+ "q9vlhdre": "Peer dependency requise",
+ "ey8pkbpb": "MBarcode nécessite jsbarcode comme peer dependency. Installez-la avec : <0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "Générateur de codes-barres",
+ "fmpbow4h": "Rendu en SVG intégré avec jsbarcode (peer dependency facultative), disponible depuis le point d’entrée /barcode. Prend en charge CODE128, EAN13, EAN8, UPC, CODE39, ITF14, MSI, pharmacode, codabar et d’autres.",
+ "390urs5z": "Options d’affichage",
+ "cce2kqog": "displayValue affiche ou masque le texte lisible ; margin règle la zone de silence en px, et fontSize la taille du texte lorsqu’il est affiché.",
+ "ol0qt5yi": "Données à encoder. Obligatoire — il n’y a pas de valeur par défaut.",
+ "fgrl25rz": "Symbologie : 'CODE128', 'EAN13', 'EAN8', 'UPC', 'CODE39', 'ITF14', 'MSI', 'pharmacode', 'codabar' et les autres prises en charge par jsbarcode",
+ "x5vt50hb": "Largeur de la barre la plus étroite, en px",
+ "ifvdob97": "Hauteur des barres en px",
+ "7mx3xtcm": "Affiche le texte encodé sous les barres",
+ "fvwhcgob": "Couleur des barres",
+ "9m8zki7f": "Couleur de fond",
+ "axzhy9aw": "Zone de silence autour du code-barres, en px",
+ "n59d4dxy": "Taille de police de la valeur affichée",
+ "zitrki2m": "aria-label du svg. value par défaut",
+ "ulgy97hq": "Affiché à la place du SVG lorsque value n’est pas valide pour le format donné (par exemple un EAN13 non numérique)"
+}

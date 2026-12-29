@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Color de error en el botón de confirmar, para acciones destructivas",
+ "61ww7sx0": "“¿Estás seguro?” en una línea de código: <0>await confirm({ … })</0> abre un MConfirmDialog y resuelve <1>true</1> o <2>false</2>. No hay nada que colocar en el template ni un v-model que conectar: como en <3>useToast</3>, el diálogo se monta solo la primera vez que hace falta, con el locale de tu app.",
+ "spq0a6iq": "Confirmar una acción destructiva",
+ "8ylgvkpa": "danger pinta el botón de confirmar con el color de error.",
+ "tq1too0m": "Hacer el trabajo dentro del diálogo",
+ "s2y070o9": "Con onConfirm el diálogo sigue abierto mientras se hace el trabajo, con el spinner en su botón; si lanza un error, el diálogo queda abierto para otro intento. Prueba Publish arriba: el primer intento falla a propósito.",
+ "xpxxh4fy": "Se puede llamar en cualquier parte del navegador, incluso fuera de los componentes (un store, un guard del router)",
+ "h9im8chp": "Abre el diálogo; true si se confirma, false si se cancela (Cancelar, Escape, el botón de cerrar o el scrim). Una llamada mientras hay otro abierto espera su turno. En el servidor resuelve false de inmediato",
+ "94wli8q7": "La pregunta, o lo que va a pasar",
+ "y8bq3of2": "Etiqueta del botón de confirmar; si se omite, confirm del locale",
+ "03yw24wj": "Etiqueta del botón de cancelar; si se omite, cancel del locale",
+ "ebrta6lg": "Trabajo que se hace con el diálogo todavía abierto: el botón muestra el spinner hasta que termina y entonces la promesa resuelve true. Si lanza un error, el diálogo sigue abierto para reintentar o cancelar (informa el error tú mismo, p. ej. con un toast)"
+}

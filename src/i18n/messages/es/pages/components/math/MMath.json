@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "Una fórmula compuesta por KaTeX, dentro de una oración o como bloque. Un TeX con errores muestra su código en el color de error, con el mensaje como tooltip. También se renderiza en el servidor. Se importa de <0>/math-tex</0>, que necesita <1>katex</1>:",
+ "zp1oy3kd": "En línea y en bloque",
+ "tqlvimyl": "En línea sigue el tamaño y el color del texto; display la centra en estilo de bloque, con una etiqueta opcional.",
+ "ldns14at": "A partir de una expresión",
+ "uuzwrova": "expr acepta lo que se escribe en una calculadora y genera el TeX (mathToTeX).",
+ "1ured8m3": "TeX en vivo",
+ "940vwowi": "Escribe TeX: si hay un error, el código queda visible en el color de error.",
+ "x1n5nn6z": "La directiva v-math",
+ "xjzb9pbo": "Compone el propio texto de un elemento, o el TeX que se le dé. .display para un bloque.",
+ "rcc1aavq": "La fórmula en TeX",
+ "6jyznvm9": "O una expresión común (2x^2 - sqrt(x)/3), que se convierte a TeX por ti; se ignora si se define tex",
+ "in6yxdvt": "Un bloque propio y centrado, en estilo de bloque, en lugar de en línea",
+ "08y2xhds": "Tus propias macros de TeX: { '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "Lo que escribe KaTeX: HTML compuesto más MathML oculto para lectores de pantalla, solo HTML, o solo MathML (sin hoja de estilos, con un aspecto más simple)",
+ "9i5ljkwu": "Número de ecuación al final de una fórmula en bloque",
+ "7d50af9g": "El mensaje de KaTeX cuando el TeX no se puede analizar; null cuando vuelve a ser válido"
+}

@@ -17,6 +17,7 @@ import { MIcon, MShape, type ShapeName } from '@m3ui-vue/m3ui-vue'
 import { componentPageOrder, groupPageOrders, sections, iconMap, composableNames, directiveNames } from '@/nav/sections'
 import { pageMeta, specMeta, LIB_REPO } from '@/nav/pageMeta'
 import { identityOf, toneVars, prefersReducedMotion } from './docsIdentity'
+import { tr } from '@/i18n'
 import OnThisPage from './OnThisPage.vue'
 import InlineCode from './InlineCode.vue'
 
@@ -41,9 +42,9 @@ const entry = computed(() => {
 // A section overview: /components/<section>, /composables, /directives
 const overview = computed(() => {
   const item = sections.find((s) => s.title === 'Components')?.items.find((i) => i.to === path.value)
-  if (item) return { label: item.label, count: item.children?.length ?? 0, noun: 'components', icon: item.icon ?? 'widgets' }
-  if (path.value === '/composables') return { label: 'Composables', count: composableNames.length, noun: 'composables', icon: 'function' }
-  if (path.value === '/directives') return { label: 'Directives', count: directiveNames.length, noun: 'directives', icon: 'bolt' }
+  if (item) return { label: item.label, count: item.children?.length ?? 0, noun: tr('components'), icon: item.icon ?? 'widgets' }
+  if (path.value === '/composables') return { label: tr('Composables'), count: composableNames.length, noun: tr('composables'), icon: 'function' }
+  if (path.value === '/directives') return { label: tr('Directives'), count: directiveNames.length, noun: tr('directives'), icon: 'bolt' }
   return null
 })
 
@@ -69,26 +70,26 @@ const icon = computed(() =>
 
 // The way up: the section overview this page belongs to
 const crumb = computed(() => {
-  if (overview.value) return { label: path.value.startsWith('/components') ? 'Components' : 'Library', to: null as string | null }
+  if (overview.value) return { label: path.value.startsWith('/components') ? tr('Components') : tr('Library'), to: null as string | null }
   const parts = path.value.split('/').filter(Boolean)
   if (parts[0] === 'components' && parts[1]) return { label: entry.value?.section ?? parts[1], to: `/components/${parts[1]}` }
-  if (parts[0] === 'composables') return { label: 'Composables', to: '/composables' }
-  if (parts[0] === 'directives') return { label: 'Directives', to: '/directives' }
+  if (parts[0] === 'composables') return { label: tr('Composables'), to: '/composables' }
+  if (parts[0] === 'directives') return { label: tr('Directives'), to: '/directives' }
   return entry.value ? { label: entry.value.section, to: null } : null
 })
 
 const kindChip = computed(() => {
   if (overview.value) return { icon: 'apps', label: `${overview.value.count} ${overview.value.noun}` }
   if (platform.value) {
-    const what = name.value.startsWith('use') ? 'Composable' : /^M[A-Z]/.test(name.value) ? 'Component' : 'Guide'
+    const what = name.value.startsWith('use') ? tr('Composable') : /^M[A-Z]/.test(name.value) ? tr('Component') : tr('Guide')
     return { icon: platform.value.icon, label: `${platform.value.label} · ${what}` }
   }
   if (!entry.value) return null
-  if (kind.value === 'composable') return { icon: 'function', label: 'Composable' }
-  if (kind.value === 'directive') return { icon: 'bolt', label: 'Directive' }
-  if (spec.value?.kind === 'expressive') return { icon: 'auto_awesome', label: 'M3 Expressive' }
-  if (spec.value) return { icon: 'verified', label: 'Material 3 spec' }
-  return { icon: 'add_circle', label: 'Beyond M3' }
+  if (kind.value === 'composable') return { icon: 'function', label: tr('Composable') }
+  if (kind.value === 'directive') return { icon: 'bolt', label: tr('Directive') }
+  if (spec.value?.kind === 'expressive') return { icon: 'auto_awesome', label: tr('M3 Expressive') }
+  if (spec.value) return { icon: 'verified', label: tr('Material 3 spec') }
+  return { icon: 'add_circle', label: tr('Beyond M3') }
 })
 
 const importLine = computed(() => {
@@ -103,8 +104,8 @@ const importLine = computed(() => {
 
 const links = computed(() => {
   const out: { label: string; icon: string; href: string }[] = []
-  if (spec.value) out.push({ label: 'M3 guidelines', icon: 'open_in_new', href: spec.value.url })
-  if (meta.value?.source) out.push({ label: 'Source', icon: 'code', href: `${LIB_REPO}/blob/main/${meta.value.source}` })
+  if (spec.value) out.push({ label: tr('M3 guidelines'), icon: 'open_in_new', href: spec.value.url })
+  if (meta.value?.source) out.push({ label: tr('Source'), icon: 'code', href: `${LIB_REPO}/blob/main/${meta.value.source}` })
   // Every documented entry has a Markdown twin for LLMs (scripts/generate-llms.mjs)
   if (entry.value && meta.value) out.push({ label: 'Markdown', icon: 'description', href: `${path.value}.md` })
   return out

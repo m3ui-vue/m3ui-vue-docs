@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Exponiert (über die Template-Ref)",
+ "vnd44ayr": "Ein umrandeter Canvas, der Zeigerstriche für eine Unterschrift aufzeichnet. Es gibt kein v-model, da eine Unterschrift kein einfacher Wert ist – lies sie über Events oder die exponierten Methoden aus.",
+ "l37fnwne": "Unterschrift erfassen",
+ "kuq828c9": "clear(), undo(), isEmpty() und toDataURL() werden über eine Template-Ref bereitgestellt – gedacht für 2FA, Verifizierung und Einwilligungen.",
+ "ydshlxix": "Breite des Canvas in px",
+ "1eb2o8jn": "Höhe des Canvas in px",
+ "6lbuwrir": "Strichstärke",
+ "1727s7k5": "Strichfarbe",
+ "r4qdzy66": "Hintergrundfarbe des Canvas",
+ "o8ufdrtj": "Rahmenstil des Containers",
+ "ibc9algg": "Deaktiviert das Zeichnen",
+ "hvd2j31x": "In einem MForm oder mit rules muss eine Unterschrift gezeichnet werden (ihr Wert im Formular ist die data:-URL des PNG)",
+ "d0ux6874": "Wird beim ersten pointerdown eines neuen Strichs ausgelöst",
+ "7u03uc2j": "Wird nach dem Ende eines Strichs ausgelöst, mit einer PNG-data:-URL des Canvas",
+ "915pyz5v": "Wird zusammen mit end und auch nach undo() ausgelöst – mit derselben data:-URL als Payload"
+}

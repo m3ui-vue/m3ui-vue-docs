@@ -1,0 +1,23 @@
+{
+ "bnpd7b2t": "Nazwa węzła",
+ "imbqazrl": "Wiersz pod tytułem",
+ "wbetgmrn": "Postęp zamówienia dla dostaw, przejazdów i przesyłek: na górze etap i godzina dotarcia, pasek z ikonami etapów, w którym bieżący odcinek wypełnia się w miarę postępu, stany opóźnienia i anulowania, a pod spodem etapy z godzinami. To nie jest komponent ze specyfikacji M3: powstał z <0>MTimeline</0>, MCollapse i ról kolorów M3.",
+ "p27xylye": "Paczka",
+ "0mybo26p": "Zmień etap i bieżący odcinek; otwórz szczegóły, aby zobaczyć godziny.",
+ "eosgrgtn": "Z mapą",
+ "3ip2u17e": "progress z MMapRoute steruje bieżącym odcinkiem; kurier trafia do #extra.",
+ "ajrii5au": "Etapy, po kolei",
+ "3q70mu78": "Bieżący etap (od 0); wcześniejsze są ukończone. steps.length − 1 na ostatnim oznacza doręczenie",
+ "5ipm7ltw": "Jaka część odcinka bieżącego etapu jest już za nim, 0–1 (np. progress z MMapRoute)",
+ "0ff1nprw": "Przewidywane dotarcie: pozostałe minuty i godzina, aktualizowane samoczynnie",
+ "gzjuv5ps": "Na czas, opóźnione (tertiary, chip) lub odwołane (error; nic się nie porusza)",
+ "uf3j5pdq": "Tytuł zamiast nazwy bieżącego etapu",
+ "w9otria8": "Udostępnia etapy z godzinami na liście otwieranej poniżej",
+ "klv0lvx7": "Czy szczegóły są otwarte (v-model:expanded)",
+ "gid3qdt1": "Szczegóły otwarto lub zamknięto",
+ "qcigt8a8": "Zastępuje tytuł. Zakres: { step, index }",
+ "7higazf3": "Zawartość między paskiem a szczegółami: kurier, przycisk połączenia, mapa",
+ "irg3b80z": "Wiersz pod nim w szczegółach",
+ "r0escfgq": "Material Symbol dla jego kropki",
+ "c91h9o6y": "Kiedy to nastąpiło (lub jest spodziewane), pokazywane w szczegółach"
+}

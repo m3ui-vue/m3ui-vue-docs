@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Úsala en elementos HTML. En un componente se aplica a su elemento raíz, y Vue la ignora en componentes con más de una raíz",
+ "vy02nzs4": "Cualquier color CSS o token (var(--color-primary)); por defecto, currentColor",
+ "rc23b943": "La capa de estado de Material 3 en cualquier elemento tuyo: un tinte en su color de texto que muestra cómo se puede interactuar con él, al 8% al pasar el puntero, al 10% con el foco del teclado y al presionar, y al 16% al arrastrarlo. La misma respuesta que dan los botones, chips y elementos de lista de la librería. Combínala con v-ripple para tener la respuesta completa de M3 al presionar.",
+ "vnhls6nw": "Pasa el puntero sobre las filas, presiónalas o recórrelas con Tab. Junto con v-ripple, es la respuesta de un elemento de lista de M3.",
+ "w04xxkwl": "Pasa un color CSS, o un token del tema para que siga la paleta y el modo oscuro. Sigue las esquinas del elemento.",
+ "vrxh2yga": "Deshabilitado y arrastrado",
+ "nb77kiu6": "Enlaza { disabled } al estado del propio elemento (un botón deshabilitado ya no la recibe) y { dragged } mientras lo arrastras.",
+ "ulgspmih": "La capa es un span dentro del elemento con <0>border-radius: inherit</0> y sin eventos de puntero; un elemento con <1>position: static</1> pasa a <2>relative</2>",
+ "dqidpogy": "El estado de puntero encima solo aparece en dispositivos que de verdad lo tienen, así que un toque en un teléfono no deja la capa puesta; el de foco solo aparece con el foco del teclado (<0>:focus-visible</0>), así que dales un <1>tabindex</1> a los elementos no interactivos",
+ "qpbkp7rr": "Las opacidades vienen de las reglas <0>.m3-state-layer</0> de la hoja de estilos del tema de la librería",
+ "kxrvu1to": "Qué acepta v-state-layer",
+ "8ucj1myf": "Capa de estado activada, con el color de texto del elemento",
+ "is1t9nez": "Sin capa de estado (igual que { disabled: true })",
+ "tpf5r2uy": "Capa de estado activada, en ese color CSS (igual que { color })",
+ "abasazfj": "Sin capa de estado mientras sea true; enlázalo al estado deshabilitado del elemento. Los elementos con disabled o aria-disabled=\"true\" no la reciben en ningún caso",
+ "7vgyawxi": "Mantiene el estado de arrastre (16%) mientras sea true, p. ej. mientras arrastras el elemento"
+}

@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Show more",
+ "h3uzm37f": "Shows and hides its content with a height animation to the content's exact size, nothing to measure. While closed the content is inert: no Tab stop inside it, hidden from screen readers. It's what <0>MExpansionPanel</0> opens with; use it for any \"show more\" of your own.",
+ "zocol0k4": "A button of your own toggles it; the log shows after-open and after-close as each animation ends.",
+ "w53oia9f": "Shown or not. Required.",
+ "yzsa0ou3": "Unmount the content once closed (and mount it again on open); by default it stays, keeping its state.",
+ "j5sez800": "The animation's length in ms (M3's emphasized curve). With reduced motion it switches at once.",
+ "hj18xqa5": "The open animation finished.",
+ "c3szf1qn": "The close animation finished (after it the content unmounts with unmountOnClose)."
+}

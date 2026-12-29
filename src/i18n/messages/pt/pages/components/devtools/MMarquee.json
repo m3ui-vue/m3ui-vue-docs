@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "Um letreiro sem fim para murais de logotipos, cotações de ações, avisos de status ou cards de avaliações. O conteúdo se repete só o necessário para preencher a caixa, e a faixa se move exatamente uma cópia por ciclo, então não há emendas nem saltos. Roda como uma Web Animation executada pelo compositor (sem JavaScript a cada quadro), pausa ao passar o cursor ou receber o foco, se esmaece nas bordas e para por completo, virando uma simples faixa rolável, quando o usuário pede movimento reduzido. Não é um componente da especificação do M3.",
+ "r38e33mz": "Mural de logotipos",
+ "vc1x4p5a": "Passe o cursor para pausar. O controle deslizante de velocidade ajusta o ciclo sem saltos.",
+ "263e5vuo": "Letreiro de cotações",
+ "v090bab7": "Uma faixa densa que corre em direção à borda final, com um botão de pausa para quem a prefere parada.",
+ "m9bfg0zd": "Cards de avaliações, duas linhas",
+ "qmo5jla0": "Cards com conteúdo real; a segunda linha corre no sentido contrário, mais devagar. Entre nela com Tab: o foco pausa a linha.",
+ "fh4h1f8u": "Feed de status vertical",
+ "bruoelr3": "direction=\"up\" em uma caixa com altura: um painel de status que não para de rolar.",
+ "wcw87m3d": "Para onde o conteúdo se move: para o início do sentido de leitura (esquerda em LTR, direita em RTL), para o fim, para cima ou para baixo. Na vertical, o marquee precisa de uma altura",
+ "kcxzxcjc": "Velocidade em px por segundo",
+ "q3hqghlb": "Espaço entre os itens e entre uma cópia e a seguinte (px)",
+ "orz9x1j7": "Para enquanto o mouse está sobre ele",
+ "lhbq9v0r": "Para enquanto algo dentro dele tem o foco do teclado",
+ "unjgfu1z": "Parado (v-model:paused, também alternado pelo botão de pausa)",
+ "99y96ota": "Esmaece o conteúdo em direção às duas bordas; uma medida CSS define até onde (padrão: 48px)",
+ "mrqylfki": "Exibe um pequeno botão de pausar / reproduzir no fim, para que qualquer pessoa possa parar o movimento (WCAG 2.2.2)",
+ "1ibvvxvp": "Nome acessível da região",
+ "hpzbrb8b": "Os itens, repetidos em sequência. Todas as cópias depois da primeira ficam ocultas para tecnologias assistivas e inertes, então links e botões são alcançados uma única vez",
+ "a6mbk3d8": "O botão de pausa foi pressionado (ou pause() / play() foi chamado)"
+}

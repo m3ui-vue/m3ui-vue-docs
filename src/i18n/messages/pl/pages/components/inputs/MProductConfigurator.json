@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "Kod ISO 4217 do formatowania cen",
+ "qa4jv2b2": "Wyłącza wszystko",
+ "uw1cbyv4": "Wybór się zmienił",
+ "ayhq71du": "Wybiera wariant i dodatki produktu, z ceną aktualizowaną na żywo: stopień wysmażenia, przystawkę i dodatki do dania, rozmiar i kolor koszulki, napoje w zestawie. Grupa to jednokrotny wybór, wielokrotny wybór z min/max albo liczba sztuk każdej opcji, rysowana jako lista, chipy lub próbki kolorów. <0>isAvailable</0> przekreśla nieistniejące połączenia, a przycisk dodawania pozostaje wyłączony, dopóki reguły wszystkich grup nie są spełnione.",
+ "o7ats6o6": "Danie w restauracji",
+ "vtyxj6u5": "Wymagane jednokrotne wybory, przystawka jako chipy z dopłatą, do 3 dodatków (jeden wyprzedany) i do 3 sosów liczonych dla każdej opcji.",
+ "w23qwlh9": "Warianty w sklepie ze stanem magazynowym",
+ "zc4a2q5l": "Próbki dla koloru i chipy dla rozmiaru. isAvailable sprawdza tabelę stanów: wybranie Forest zostawia tylko M i L, a wybranie XS przekreśla kolory, w których go nie ma.",
+ "0fuk962n": "Wymagane. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "Wybór według klucza grupy: string (single), string[] (multiple) lub { option: count } (quantity)",
+ "ixrybrbc": "Cena bez opcji",
+ "3gh9bpa1": "Liczba sztuk (v-model:quantity); null ukrywa licznik ilości",
+ "nxaa9fst": "Największa liczba sztuk",
+ "fijkargv": "Etykieta przycisku dodawania, który pokazuje sumę; bez niej nie ma przycisku",
+ "jd16aw96": "Przekreśla opcje, które nie istnieją w połączeniu z resztą wyboru",
+ "n8jxsjqb": "Nad grupami: zdjęcie, nazwa i opis produktu",
+ "jrq09yvx": "Zastępuje etykietę opcji przy display list",
+ "r2bkwrot": "Zastępuje przycisk dodawania",
+ "8l6uc2bf": "Zmieniła się liczba sztuk",
+ "eri3jyrs": "Naciśnięto przycisk dodawania przy prawidłowym wyborze"
+}

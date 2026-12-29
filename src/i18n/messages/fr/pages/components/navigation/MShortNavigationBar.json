@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "Valeur de l’élément actif, v-model",
+ "ijt4wlb8": "Tableau des éléments de la barre de navigation (voir le type ci-dessous)",
+ "k8nnd925": "Ajoute à la barre une marge interne égale aux zones sûres du bas et des côtés (barre de gestes, encoche) lorsque la page s’affiche dessous. À désactiver pour une barre qui n’est pas en bas de l’écran",
+ "2yvyee6l": "Remplit l’icône de l’élément sélectionné (l’axe FILL de Material Symbols, en douceur sur 200ms) au lieu d’indiquer une deuxième icône avec selectedIcon. Un plus, absent de Compose. Le selectedIcon d’un élément l’emporte ; le fillSelected propre à un élément remplace cette valeur",
+ "u42gupoc": "Couleur de conteneur, comme le containerColor de Compose : un rôle M3 ('surface-container-high') ou n’importe quelle couleur CSS ('transparent' pour aucune)",
+ "m33psn3l": "Couleur du contenu (le contentColor de Compose) : couleur du texte et --m3-content-color. Par défaut, le rôle qui va sur containerColor (contentColorFor) ; les éléments gardent leurs propres couleurs",
+ "drrczgx7": "Émis au clic sur un élément — alimente v-model",
+ "g65yh8lf": "Icône affichée tant que l’élément est sélectionné (Compose passe à une icône remplie) ; par défaut, icon",
+ "4lxlz74d": "Remplace le fillSelected de la barre pour cet élément (un plus, absent de Compose)",
+ "yy79yhj0": "Nombre affiché dans un badge sur l’icône",
+ "tbs1xuql": "Affiche un petit point au lieu d’un nombre",
+ "rq8wxap4": "Non sélectionnable : icône et libellé estompés à 38%, sans survol",
+ "ip8jg1b7": "La barre de navigation plus courte de M3 Expressive (64dp, contre 80dp pour le MNavigationBar classique) : un composant vraiment distinct, pas une simple variante de taille.",
+ "5jzkhjy8": "Largeurs égales — petits écrans",
+ "7ltm3lu9": "La disposition par défaut : les éléments remplissent la barre d’un bord à l’autre, icône en haut, exactement comme sur un téléphone en portrait. selectedIcon change l’icône tant que l’élément est sélectionné (Alerts).",
+ "2hnsy79z": "Centré + icône au début — écrans moyens",
+ "v2a9nqev": "arrangement='centered' regroupe les éléments vers le milieu au lieu de les étirer, et iconPosition='start' place l’icône à côté du libellé dans une même pilule : à utiliser ensemble sur un téléphone en paysage, un appareil pliable ou une tablette.",
+ "9vnxnj5t": "Élément désactivé",
+ "cpntda7u": "disabled rend un élément non sélectionnable : son icône et son libellé sont estompés à 38% et il ne réagit plus au survol, par exemple pour une section pas encore disponible pour ce compte.",
+ "6psyudlr": "'equal' remplit la barre d’un bord à l’autre (petits écrans) ; 'centered' regroupe les éléments vers le milieu, recommandé pour les écrans moyens ou en paysage",
+ "9nagnb11": "'top' place l’icône au-dessus du libellé ; 'start' la place à côté, dans une pilule plus large, généralement avec arrangement='centered'"
+}

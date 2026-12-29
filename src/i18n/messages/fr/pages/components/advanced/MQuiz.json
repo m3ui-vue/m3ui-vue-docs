@@ -1,0 +1,18 @@
+{
+ "d77iy455": "Un quiz pour un cours, un parcours d’intégration ou une formation, une question à la fois : choix unique et multiple, vrai/faux, éléments à remettre dans l’ordre, et réponses à saisir sans tenir compte de la casse, des accents ni des espaces en trop. Les questions peuvent rapporter plus de points et porter une explication. Les résultats affichent le score, la réussite ou l’échec, et une revue de chaque réponse.",
+ "qwp0rekl": "Quiz de cours avec retour immédiat",
+ "ji13gevz": "Tous les types de questions, une question à 2 points et un seuil de réussite de 70 %.",
+ "q3zur2oj": "Examen chronométré, réponses à la fin",
+ "b18jbd5a": "feedback=\"end\" avance sans rien révéler ; une limite de 60 secondes termine le quiz toute seule. Le chronomètre démarre au montage du quiz : montez-le quand l’examen commence.",
+ "g3uq4mgx": "Obligatoire. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Corrige chaque réponse sur-le-champ, ou révèle tout dans les résultats",
+ "7fikb6m1": "Mélange les questions à chaque tentative",
+ "07rpxp8g": "Mélange les options des questions à choix",
+ "net9mu99": "Pourcentage nécessaire pour réussir ; sans lui, il n’y a ni réussite ni échec",
+ "k3nzypsm": "Secondes pour tout le quiz ; il se termine quand elles sont écoulées",
+ "d0d3zn5c": "Liste dans les résultats chaque question avec la réponse donnée et la bonne",
+ "1zjimkce": "Propose de réessayer",
+ "i07z8lz7": "Remplace l’écran de résultats",
+ "yloy4nxb": "Une réponse a été donnée à une question",
+ "k0naqd0b": "{ score, total, percent, passed, answers } à la fin du quiz"
+}

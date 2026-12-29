@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "Vorangestelltes Material-Symbols-Icon",
+ "l0ce555x": "Kompakte Elemente für Filter, Eingaben oder Aktionen – mit benannten semantischen Farbtönen oder beliebiger CSS-Farbe, optional mit Icon, anklickbar, auswählbar und entfernbar. Mit <0>type</0> wird daraus stattdessen einer der vier Chips von Material 3: assist, filter, input oder suggestion.",
+ "ib7ahg52": "Material-3-Chips",
+ "bgey6t7s": "Mit type ist MChip einer der vier Chips von Material 3. Assist-Chips starten eine Aktion; Suggestion-Chips schlagen eine vor; Filter-Chips schalten um (v-model:selected), mit einem Häkchen, das hereingleitet; Input-Chips enthalten etwas, das jemand eingegeben hat, mit Avatar und Button zum Entfernen. Assist-, Filter- und Suggestion-Chips gibt es auch erhöht.",
+ "0u8o6wxi": "Farbtöne",
+ "ur0t7j90": "Benannte semantische Farbtöne und eigene CSS-Farben.",
+ "oqo4ip37": "Mit Icons und Interaktion",
+ "wsza0eap": "Anklickbare, auswählbare und deaktivierte Chips. Die Form eines ausgewählten Chips morpht zur vollen Pille.",
+ "wjvr8076": "Entfernbare Chips",
+ "65uajpw8": "Chips, die sich über das Event remove entfernen lassen.",
+ "1i1h8qsp": "Farbton oder beliebige CSS-Farbe als String",
+ "ac8t0ja4": "Ausgewählter/aktiver Zustand – die Form des Chips morpht bei der Auswahl vom abgerundeten Rechteck zur vollen Pille",
+ "bvi2fe8e": "Zeigt einen Button zum Entfernen (X)",
+ "qprx6ioa": "Macht den Chip zu einem interaktiven <button> mit Rückmeldung bei Hover, Druck und Fokus (sonst wird er als einfaches <span> gerendert)",
+ "ri1q926u": "Einer der vier Chips von Material 3, nach der Spezifikation gestaltet und immer interaktiv (tone gilt nicht): assist (eine Aktion), filter (an/aus mit v-model:selected; im ausgewählten Zustand gleitet ein Häkchen herein), input (eine einzelne Eingabe, mit Slot #avatar und removable), suggestion. Für den allgemeinen Chip in einem Farbton nicht setzen",
+ "pexqrnuy": "Chips mit type assist, filter und suggestion: surface-container-low mit Elevation 1 statt einer Kontur",
+ "40fghv50": "Chips mit type: ein nachgestelltes Material-Symbols-Icon (z. B. arrow_drop_down an einem Filter-Chip, der ein Menü öffnet)",
+ "mfsnzir5": "Wird ausgelöst, wenn ein anklickbarer, nicht deaktivierter Chip angeklickt wird",
+ "rmmur78v": "Wird ausgelöst, wenn der Button zum Entfernen (X) angeklickt wird (nur mit removable)",
+ "1y4e9ord": "Filter- und Input-Chips: wird beim Klick mit dem neuen Auswahlzustand ausgelöst – Grundlage für v-model:selected"
+}

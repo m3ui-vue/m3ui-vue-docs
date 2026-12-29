@@ -1,0 +1,6 @@
+{
+ "3je26j6n": "Croquis et écriture manuscrite : des stylos qui suivent la pression d’un stylet (et son côté gomme), des formes, du texte, des calques et un lasso, sur un canvas infini ou sur des pages. Le dessin est une simple donnée que vous gardez avec v-model et exportez en SVG ou en PNG. Depuis le point d’entrée /draw, sans dépendances.",
+ "n0w7n4n2": "Une surface de dessin : des stylos sensibles à la pression du stylet, une gomme qui coupe les traits, des formes, du texte, la sélection au lasso, des calques, l’annulation ; infinie ou en pages.",
+ "3cjsmwxh": "La barre d’outils flottante : outils, couleurs, tailles, annuler et rétablir.",
+ "41p2sz7s": "Le panneau des calques : choisir, afficher, verrouiller, renommer, réorganiser, ajouter et supprimer."
+}

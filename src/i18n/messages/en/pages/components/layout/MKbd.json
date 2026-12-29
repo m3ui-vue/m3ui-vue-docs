@@ -1,0 +1,8 @@
+{
+ "a2fklest": "Displays a keyboard shortcut as styled key chips. Purely presentational — pairs well with MHotkeys or MCommandPalette to show the shortcut that triggers an action.",
+ "5g31d6q3": "Keyboard shortcut hint",
+ "mold1gny": "Pass a '+'-delimited string or an array of keys.",
+ "euj5m2yh": "Required. A '+'-delimited string (\"Ctrl+Shift+K\") or an array of keys",
+ "gvm7stve": "Key chip size",
+ "eubsf1fe": "Separator rendered between keys"
+}

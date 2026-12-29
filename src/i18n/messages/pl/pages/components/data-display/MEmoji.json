@@ -1,0 +1,8 @@
+{
+ "xwp8pvid": "Renderuje pojedynczy znak emoji w stałym rozmiarze w pikselach, z opcjonalną etykietą dostępnościową.",
+ "3ys1o927": "Wyświetlanie emoji",
+ "pz19jkc7": "Renderuje emoji w dowolnym rozmiarze z etykietą dostępnościową.",
+ "fe2z1kj9": "Znak emoji do wyświetlenia – wymagany",
+ "ar03qioe": "Rozmiar w pikselach (ustawia font-size, width i height)",
+ "4znsjibe": "Etykieta dostępnościowa – po ustawieniu dodaje role=\"img\" i aria-label"
+}

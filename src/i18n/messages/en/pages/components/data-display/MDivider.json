@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "A thin separator line, horizontal or vertical, with an optional centered label.",
+ "001kgyda": "Divider",
+ "4kwlgfuw": "Horizontal and vertical dividers with optional labels.",
+ "g0eh3xed": "Thickness and color",
+ "dpegbw55": "Compose's HorizontalDivider / VerticalDivider parameters: thickness in px and any M3 role or CSS color.",
+ "kyp3w4b5": "Wavy",
+ "ev07dwr6": "Not in M3 (a plus): the line drawn as the wave of the wavy progress indicators. Works with a label, vertically, and can travel with animated.",
+ "53nib79m": "Render as a vertical divider (fills the height of a flex container)",
+ "wodf1jjm": "Text label in the middle of the divider (horizontal only)",
+ "w294pcmw": "Add left margin (ml-16) to align with content that has a leading icon",
+ "6nr16cot": "Line thickness in px (M3 DividerTokens.Thickness: 1dp)",
+ "al3wameg": "Line color: an M3 role (outline-variant, primary, …) or any CSS color",
+ "c85dtpr0": "Draw the line as a wave, the one of the wavy progress indicators (a plus: M3 dividers are straight)",
+ "8zpte8yw": "wavy: length of one wave in px",
+ "lwwmyt1l": "wavy: wave height from the middle of the line, in px",
+ "8dwv44ml": "wavy: the wave travels toward the start, one wavelength per second (stops under reduced motion)"
+}

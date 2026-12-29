@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "搭配地图",
+ "ebv3ajxh": "在表单中",
+ "he0g7mcl": "与 MTextField 相同。",
+ "mc61njpg": "适合任何表单的地址输入框：它会查找地点并列在输入框下方供选取，选中的地点连同坐标就是 v-model 的值。它不需要地图。默认查询 OpenStreetMap 的 Nominatim，其公共服务器不允许边输入边搜索，因此按 Enter 才会搜索（输入框会有提示）；使用你自己的地理编码服务时，<0>instant</0> 可在输入时搜索。它与 <2>MMapSearch</2> 使用相同的 <1>provider</1>。",
+ "jkz9u8i1": "配送表单：输入街道名并按 Enter，再用方向键和 Enter 或点击选取。表单得到的就是下方的地点，包含坐标。之后再编辑地址会将其清除。",
+ "pmsepnzs": "同一个输入框，放在 MMap 上方：选取地点后，地图会飞到那里并加上标记。它的 provider 在阿根廷范围内搜索，并优先考虑科尔多瓦地区（countryCodes 和 viewbox）。这次使用轮廓样式。",
+ "z8jjsrlb": "模板引用暴露 <0>search()</0>、<1>clear()</1> 和 <2>focus()</2>。请留意 <3>Nominatim 的使用政策</3>（每秒一次搜索、不得用于自动补全、需要可识别的 referrer），或将 <4>url</4> 指向你自己的服务器。",
+ "h1e9xvks": "选中的地点（v-model）：{ label, lngLat, bbox?, type? }。选取后再编辑文字会将其重置为 null。",
+ "9j6gv8sf": "在哪里搜索：nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded })，或你自己的函数 (query, signal) => Promise<MapSearchResult[]>，与 MMapSearch 的相同。",
+ "hrzwmjgu": "输入时即搜索（带防抖），适用于允许这样做的 provider。Nominatim 的公共服务器不允许，因此默认按 Enter 搜索。",
+ "dj0d9f3z": "即时搜索前的延迟，单位 ms。",
+ "8wyj0vz1": "开始搜索所需的字符数。",
+ "nmewsusy": "输入框的标签；默认为 locale 中的“地址”。",
+ "assh5ct0": "输入框样式。",
+ "kr2qp554": "左侧的 Material Symbol（也可在 #leading slot 中放入任意内容）",
+ "9dpv96k0": "校验，与 MTextField 相同（参见 MForm）。在 MAddressField 上检查的是选中的地点，因此 required 要求必须选取一个地点。",
+ "wcsk7jqv": "选取地点时触发，选取后文字发生变化时也会触发（null）。",
+ "xvi1t8re": "选取地点时触发。"
+}

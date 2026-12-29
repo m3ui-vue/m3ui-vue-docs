@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Componentes interativos complexos para calendários, quadros kanban, agendas, pesquisa, gráficos, shaders e códigos.",
+ "w9ly3bq5": "Uma grade de calendário mensal com eventos clicáveis e coloridos por categoria.",
+ "s80oh4ko": "Uma agenda em grade de horários, por semana ou dia, para eventos com início e fim.",
+ "ar759zl8": "Um quadro kanban de arrastar e soltar com renderização personalizável dos cards.",
+ "hssfscoq": "Uma paleta de comandos com pesquisa, operada pelo teclado, com um atalho global.",
+ "45r3b499": "Uma sobreposição de pesquisa no estilo spotlight, para resultados assíncronos fornecidos pelo seu app.",
+ "n9kwf74s": "Um wrapper do Chart.js que acompanha o tema: linhas, barras, pizza, rosca e radar.",
+ "sznev1rj": "Um contêiner de canvas para shaders GLSL/WGSL escritos à mão.",
+ "hzfid6ei": "Partículas animadas (ligações, neve, bolhas, estrelas) nas cores do tema, sobre o tsParticles.",
+ "l3zqtfhg": "Gera um QR code legível como SVG inline.",
+ "8jball7d": "Gera um código de barras como SVG inline em várias simbologias.",
+ "0wlbjjsx": "Seletor de assentos para cinemas, teatros, ônibus e aviões, desenhado a partir de linhas de caracteres.",
+ "i3nrbwfq": "Gráfico de preços OHLC em SVG puro com volume, médias móveis, deslocamento e zoom.",
+ "nt60p0zq": "Profundidade de mercado ao vivo: ofertas de compra e venda com totais, barras de profundidade, spread e destaques a cada mudança.",
+ "kiicu0pa": "Calculadora de empréstimo com parcela mensal, divisão dos juros e tabela de amortização.",
+ "rw43xyp8": "Silhueta do corpo, de frente e de costas, com regiões para marcar e níveis de gravidade.",
+ "2dqdw8z6": "Odontograma: 32 ou 20 dentes, cinco faces cada, numeração FDI ou Universal.",
+ "vtok7rks": "Ficha de sinais vitais: uma linha por sinal, com faixas normais e uma mira compartilhada.",
+ "9mkm0gu5": "Quiz com perguntas de escolha, verdadeiro ou falso, ordenação e resposta digitada, pontuação e revisão."
+}

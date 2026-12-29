@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "Uma ficha de sinais vitais: uma linha por sinal sobre um eixo de tempo compartilhado. Cada linha tem sua faixa normal como uma banda verde, as leituras fora dela em vermelho e o último valor com uma etiqueta Alto / Baixo. A pressão arterial, ou qualquer leitura em par, é desenhada como uma barra do valor menor ao maior, com uma faixa para cada valor. Passe o cursor (ou coloque o foco nela e use as setas) para mover uma única mira por todas as linhas; os valores ao lado a acompanham. SVG puro, sem biblioteca de gráficos.",
+ "yo7li6ks": "24 horas na enfermaria",
+ "t5xk2w1l": "Uma febre à tarde tira da faixa normal a frequência cardíaca, a temperatura, a pressão arterial e a respiração, e faz a SpO₂ cair.",
+ "s6djsu4v": "Obrigatório. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] }; um par como [120, 80] em value é uma leitura de intervalo",
+ "z58jl0vx": "Altura do gráfico de cada linha, em px",
+ "vo5faq9w": "Início do eixo de tempo (padrão: a primeira leitura)",
+ "5clh0hme": "Fim do eixo de tempo (padrão: a última leitura)",
+ "f24f6fw7": "Substitui a coluna de rótulo de uma linha",
+ "9b622nc6": "Hora sob a mira (ms desde a época Unix)"
+}

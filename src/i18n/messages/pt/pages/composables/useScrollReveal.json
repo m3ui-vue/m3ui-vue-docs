@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "O motor por trás de v-reveal, para elementos que você guarda em refs: um v-for de blocos, uma seção montada em código. Eles aparecem com fade nas molas do Material 3 ao entrar na área visível, em cascata quando vários entram juntos. Desligado com movimento reduzido.",
+ "uipu18kw": "Uma grade a partir de uma ref de v-for",
+ "aklqlpd4": "Role até a grade aparecer, ou reproduza de novo: os blocos crescem um após o outro.",
+ "jp0t5534": "Revela elementos quando a rolagem os traz à área visível; para quando o componente é desmontado",
+ "ehxkgrv3": "Um elemento, uma ref de template, um array deles (uma ref de v-for) ou um getter. Os elementos adicionados depois também entram",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: veja v-reveal",
+ "5d62a635": "Para de observar; o que já foi revelado permanece"
+}

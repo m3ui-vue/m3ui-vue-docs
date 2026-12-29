@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "Una silueta del cuerpo, de frente y de espalda, con regiones para marcar: dónde duele, una lesión, una erupción, un sitio de inyección. Cada toque sube un nivel la región y después la deja otra vez sin marcar; con el teclado, Enter recorre los niveles, un dígito fija el nivel y Delete borra. Los lados son los del paciente: en la vista frontal, su hombro derecho queda a tu izquierda. Los nombres de las regiones vienen del locale (<0>shoulder-right</0> se lee \"Hombro, derecha\").",
+ "wxg3yjqd": "Evaluación del dolor",
+ "hs3ad5x1": "Tres niveles con nombre. La lista junto al mapa usa las etiquetas traducidas del evento select.",
+ "xgs6rn9q": "Sitios de inyección, solo de frente",
+ "sk34j0xk": "levels 1 es una selección simple; levelColors elige el color y disabledRegions deja fuera la cabeza y el cuello.",
+ "bkal408x": "Regiones marcadas: id → nivel (v-model)",
+ "xepa25qp": "Niveles que recorre un toque; 1 es una selección simple de sí o no",
+ "gubk40c4": "Color por nivel. Por defecto, el color de error, más intenso en los niveles más altos",
+ "8pzfrzdd": "Nombres de los niveles para la leyenda y los lectores de pantalla",
+ "e18d1uqd": "Qué lado o lados se dibujan",
+ "4ucfod7d": "Ids de las regiones que no se pueden marcar",
+ "3pl6fdq2": "Muestra las marcas sin poder cambiarlas",
+ "lgf7p2xa": "Reemplaza la leyenda de niveles",
+ "s3lev6kl": "Las regiones marcadas",
+ "c771dpos": "Una región cambió (nivel 0 = borrada)"
+}

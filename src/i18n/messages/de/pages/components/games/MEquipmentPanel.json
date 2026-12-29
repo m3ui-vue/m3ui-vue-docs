@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "Eine Ausrüstungspuppe: Ausrüstungsplätze rund um eine Figur. Zieh angelegte Gegenstände zwischen Plätzen, die sie annehmen (auf einen belegten, um zu tauschen). Gib ihr dieselbe <0>dragGroup</0> wie einem MInventoryGrid, und Gegenstände wandern in beide Richtungen: aus der Tasche auf einen Platz zum Anlegen (was dort war, geht dorthin zurück, wo der neue herkam), von einem Platz in die Tasche zum Ablegen. Während etwas getragen wird, leuchten die Plätze, die es annehmen, und der Platz darunter zeigt, ob es passt. Sie verwendet das Ziehmuster der Bibliothek (bei Touch langes Drücken, damit die Seite weiter scrollt); Entf oder Rücktaste legt per Tastatur ab. Keine Komponente der M3-Spezifikation.",
+ "xigqei6m": "Ausrüsten",
+ "n8phz4sw": "Tasche und Ausrüstungspuppe teilen sich dragGroup=\"hero\". Leg das Moonblade anstelle des Shortsword an, und das Schwert landet in der alten Zelle der Klinge; die Attribute folgen der Ausrüstung.",
+ "6019kxe7": "Fahrzeugausstattung",
+ "y4yeusrq": "Jede Figur funktioniert: ein Auto, gezeichnet im Slot silhouette, Plätze ohne accept-Regeln, eine Seltenheit als CSS-Farbe. Fokussiere einen Platz und drück Entf, um ein Teil zu entfernen.",
+ "b1qnmz8m": "{ id, label, icon? (Platzhalter), accept? (Gegenstandstypen oder ein Test), side?: start | end | bottom }",
+ "xfgaanfy": "Angelegte Gegenstände nach Platz-ID (v-model); es sind Inventargegenstände, ihr type entscheidet, wohin sie gehören",
+ "o8eibwfd": "Gegenstände mit einem MInventoryGrid (oder einem anderen Panel) derselben dragGroup austauschen",
+ "2px2x5nm": "Größe der Plätze in px",
+ "xvmqt5vh": "Keine Änderungen",
+ "6haeekg4": "Barrierefreier Name (Standard: „Ausrüstung“ aus der Locale)",
+ "uxxjz97l": "Die Ausrüstung nach einer Änderung",
+ "ohxxe28d": "Ein Gegenstand ist auf einem Platz gelandet (previous: was dort war)",
+ "otn60zpk": "Ein Gegenstand hat das Panel verlassen (ins Inventar oder per Entf / Rücktaste)",
+ "jd36jwrb": "Auf einem Platz abgelegt, der ihn nicht annimmt",
+ "hi8rk7dm": "Ein angelegter Gegenstand wurde angeklickt",
+ "an8gbxsb": "Die Figur in der Mitte",
+ "3kg1zlop": "Der Inhalt eines angelegten Gegenstands",
+ "43q3h2n5": "Rich Tooltip für einen angelegten Gegenstand"
+}

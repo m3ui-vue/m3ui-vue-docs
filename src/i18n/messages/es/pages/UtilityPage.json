@@ -1,0 +1,22 @@
+{
+ "47nxfyjq": "Utilidades interactivas para manejar archivos, arrastrar y soltar, atajos de teclado y más.",
+ "0v01e98q": "Pinta su contenido con un esquema de color propio, a partir de un color semilla o del color dominante de una imagen.",
+ "rpuptnok": "Zona para subir archivos arrastrándolos, con vistas previas y seguimiento del progreso.",
+ "jfip72p9": "Recorta una imagen con un marco que arrastras y redimensionas, con proporción fija o libre, cuadrado o redondo; rota, voltea y exporta.",
+ "7sveojjp": "Reordena una lista arrastrando, con el mouse, el dedo o el teclado.",
+ "v6h6vlbt": "Desliza el contenido a la izquierda o a la derecha para descartarlo y descubrir las acciones de atrás.",
+ "vhzi344f": "Una fila que muestra acciones al deslizarla hacia un lado, también accesibles con el teclado.",
+ "pbqe4bhk": "Selección con recuadro elástico sobre cualquier elemento, con Shift para agregar y Ctrl / ⌘ para alternar.",
+ "nel8ah45": "Un contenedor con zoom y desplazamiento: pellizco, rueda, arrastre con inercia, teclado, límites y ajuste.",
+ "1a5810su": "Una superficie sin fin para desplazarse y hacer zoom: elementos posicionados, cuadrícula, ajuste magnético, selección por recuadro y minimapa.",
+ "kuq764qi": "Cables entre puertos de cualquier elemento: arrastra, toca o usa el teclado para conectar, con reglas y v-model.",
+ "7m0k1ss5": "Transiciones de navegación de Material 3: eje compartido y fade through.",
+ "n74etnzv": "Cambios de página animados para vue-router: 23 preajustes intercambiables en tiempo de ejecución, que se reproducen hacia atrás si vuelves a mitad de camino.",
+ "8u7m5p4s": "Lo que toques (una tarjeta, un elemento de lista, un FAB) crece hasta convertirse en la vista que abre, y vuelve a encogerse.",
+ "f07x5jvp": "Mueve elementos entre dos paneles, con búsqueda opcional en cada uno.",
+ "rgrdic8g": "Registra atajos de teclado globales, con una capa superpuesta opcional que los muestra en pantalla.",
+ "3s078tsi": "Emite un evento para cargar más contenido cuando el usuario se acerca al final del scroll.",
+ "if7awwog": "Recorridos guiados y tutoriales prácticos: entre rutas, con ramas y esperando lo que cada paso necesita.",
+ "3ohidwra": "Un punto que late sobre algo nuevo, lo explica a quien pregunta y desaparece una vez leído.",
+ "8vcd58mu": "Primeros pasos: qué hay para aprender, cuánto llevas hecho y un recorrido corto para cada cosa."
+}

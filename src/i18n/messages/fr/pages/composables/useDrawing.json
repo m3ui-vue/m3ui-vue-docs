@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "L’état et les actions du MDrawCanvas englobant, depuis un composant placé dans son slot par défaut : la barre d’outils et le panneau des calques reposent dessus, et les vôtres le peuvent aussi. En dehors, la ref de template du canvas expose les actions. Depuis <0>/draw</0>.",
+ "7vhmk742": "Votre propre rail latéral",
+ "0zzhz6k1": "Un rail vertical avec quelques outils, un curseur de taille et un compteur de pages, à la place de MDrawToolbar.",
+ "8suj6h32": "Modifiables : le canvas suit (et ses v-models se mettent à jour)",
+ "81r0hnkm": "Le dessin et les ids sélectionnés",
+ "xdcesnv9": "Les calques, en partant du bas, et celui qui reçoit les nouveaux éléments",
+ "v5vono2e": "Mode pages",
+ "8a86bqos": "Édition",
+ "dfmwt6k6": "Le dessin ou une page sous forme de texte SVG ou de blob PNG"
+}

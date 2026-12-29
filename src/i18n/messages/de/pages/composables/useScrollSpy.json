@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "Die Engine hinter MScrollSpy, für dein eigenes Markup: welcher Abschnitt einer Seite oder eines scrollenden Bereichs gerade gelesen wird. Aktiv ist der letzte Abschnitt, dessen Oberkante die Offset-Linie passiert hat, und ganz am Ende des Scrollwegs gewinnt der letzte Abschnitt, auch wenn er zu kurz ist, um sie zu erreichen. Ein IntersectionObserver, der diese Linie beobachtet, findet die Übergänge, den Rest übernimmt ein passiver Scroll-Listener. Keine M3-API (ein Extra).",
+ "4ocoomfd": "Eine Kapitelleiste",
+ "1kmq4czu": "Eine fixierte Leiste im Bereich zeigt das Kapitel, das gerade gelesen wird; ihre Buttons springen mit scrollTo. Der Offset ist die Höhe der Leiste.",
+ "elskoshc": "Verfolgt, welcher Abschnitt gelesen wird; endet, wenn die Komponente entfernt wird. Tut auf dem Server nichts",
+ "r4ptfsf4": "Ein CSS-Selektor (in root gesucht, wenn es ein Element ist) oder ein Array aus Elementen und/oder IDs, in Dokumentreihenfolge",
+ "hf1ber7c": "Der Scroll-Container (Standard: der nächste scrollende Vorfahre des ersten Abschnitts oder das Fenster)",
+ "m4atbbqm": "Abstand in px vom oberen Rand des Scrollbereichs bis zu der Linie, die ein Abschnitt passieren muss, z. B. für einen fixierten Header; auch scrollTo hält Abschnitte dort an (Standard: 0)",
+ "0wbb5664": "Hält den Hash der URL synchron; 'push' legt pro scrollTo einen Verlaufseintrag an, Scrollen von Hand ersetzt ihn. Nennt der Hash beim Start einen Abschnitt, wird dorthin gescrollt (Standard: false)",
+ "c358radn": "ID des aktiven Abschnitts, null oberhalb des ersten",
+ "w4r4bodm": "Sein Index in targets, -1 oberhalb des ersten",
+ "o5cwvgfj": "IDs der gefundenen Abschnitte",
+ "itdna7rc": "Scrollt einen Abschnitt an die Offset-Linie (standardmäßig sanft, bei reduzierter Bewegung sofort). Er bleibt aktiv, bis das Scrollen endet oder jemand selbst scrollt, ohne durch die passierten Abschnitte zu flackern",
+ "kqkkp994": "Sucht die Abschnitte erneut, nachdem sich der Inhalt geändert hat"
+}

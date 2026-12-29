@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Keine Props",
+ "qv19tje1": "Schiebt benachbarte Flex-Elemente auseinander – rendert ein einfaches div mit <0>flex: 1</0>. Verwende es in MFlex/MStack (oder einem beliebigen Flex-Container), um eine Gruppe von Elementen an den äußersten Rand zu schieben.",
+ "2sltqh9d": "Spacer",
+ "z6kugha0": "Schiebt Elemente in einem Flex-Container auseinander (flex: 1).",
+ "5y5bdznj": "MSpacer rendert ein einfaches div mit flex-1, ohne konfigurierbare Props."
+}

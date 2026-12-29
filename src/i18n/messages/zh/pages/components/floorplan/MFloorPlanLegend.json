@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "MFloorPlan 各种状态的图例：每种状态的颜色、图标和名称、有多少张桌子处于该状态，以及已占用的座位。设为可交互时，它可以筛选平面图：选择一个状态会高亮对应的桌子，其余变暗。它读取平面图的统计数据，你也可以用这些数据制作自己的摘要（<0>plan.stats</0> 或 <1>useFloorPlan().stats</1>）。",
+ "vj36v33r": "状态、数量与座位",
+ "rt8ikizr": "选择一个状态：对应的桌子保持原样，其余变暗。再次选择可恢复显示全部。",
+ "u5o5n8es": "平面图旁的一列",
+ "7y5dyktl": "orientation=\"vertical\"，只显示需要的状态，不带数量，并通过 ref 读取上方的平面图：图例可以放在任何地方。",
+ "ndi2evih": "平面图，在图例不位于其 #overlay slot 内时使用",
+ "co49blty": "每种状态有多少张桌子",
+ "pt2f130x": "已占用座位数与座位总数（来自桌子的 activeSeats）",
+ "5ad7cmu9": "选择一个状态会在平面图上高亮对应的桌子（平面图的 v-model:highlight；其余变暗）；再次选择则清除高亮",
+ "0xxrfnrf": "只显示这些状态键，按此顺序",
+ "6jkuop9r": "可换行的一行，或一列",
+ "hsv9n80d": "选择了某个状态（interactive）；再次选择以清除高亮时为 null",
+ "ciuhtdah": "一个状态：{ statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "位于各状态和座位摘要之后"
+}

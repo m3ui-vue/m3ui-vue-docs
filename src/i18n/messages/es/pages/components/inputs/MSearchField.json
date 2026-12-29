@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "Un campo de búsqueda con forma de píldora que filtra en el lugar: una lista, una tabla, una cuadrícula de productos. A diferencia de MSearchBar, nunca se expande en una vista de resultados; es solo el campo, con los colores y la forma de la barra de búsqueda de M3.",
+ "bvit50gs": "Filtrar una lista",
+ "2xbadm45": "Enlaza el texto con v-model y filtra lo que haya debajo. El botón de borrar aparece mientras hay texto; Escape también lo borra y, una vez vacío, sale del campo y sigue su curso (así se cierra el diálogo o el menú que lo contiene).",
+ "pu8ub65u": "lg es la barra de búsqueda de 56px de M3; md (48px) y sm (40px, texto body-medium) sirven para barras de herramientas y encabezados densos.",
+ "apyrq5lw": "Slots, colores y Enter",
+ "6d3w0ka2": "#leading y #trailing contienen botones o un avatar, como la barra de búsqueda de una app de teléfono. Tus clases tienen prioridad sobre las predeterminadas (aquí, un contenedor más oscuro), y @search se emite con Enter.",
+ "agi2i51l": "Tus <0>class</0> y <1>style</1> van en la píldora; todos los demás atributos (<2>name</2>, <3>autocomplete</3>, aria-*, listeners como @focus) van en el input. Una ref de template expone <4>focus()</4>, <5>blur()</5> y <6>inputEl</6>.",
+ "4in7g1wg": "El texto (v-model)",
+ "203slnyg": "Placeholder. Por defecto, el search del locale",
+ "i7qvyg0r": "Nombre accesible cuando no hay una etiqueta visible. Por defecto, el placeholder",
+ "m0qpvcov": "Icono inicial, de Material Symbols. Usa '' para no mostrar ninguno",
+ "ygpwmp6y": "Altura: sm 40px (texto body-medium), md 48px, lg 56px (la barra de búsqueda de M3)",
+ "e9vwcern": "Muestra un botón de borrar mientras hay texto",
+ "t77n1czb": "Escape vacía el campo (sin que la tecla cierre el diálogo o el menú que lo contiene); en un campo vacío, sale de él y deja pasar la tecla",
+ "njdqm14l": "El texto, con cada pulsación de tecla — hace funcionar v-model",
+ "bxn8khd9": "Se presionó Enter, con el texto",
+ "ynsrv5oo": "El botón de borrar (o Escape) vació el campo",
+ "ta07vglt": "Reemplaza el icono de búsqueda (un avatar, un botón de menú o de volver…)",
+ "o3fomos4": "Contenido adicional después del botón de borrar (un botón de micrófono, un avatar, un menú de filtros…)"
+}

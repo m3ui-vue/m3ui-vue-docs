@@ -1,0 +1,16 @@
+{
+ "odfrhd9i": "El estado detrás de <0>MPageProgress</0>, la barra de carga fina en la parte superior de la página. MPageProgress sigue solo las navegaciones de vue-router; llama a esto para mostrarla con cualquier otra cosa: una petición, un guardado, una subida.",
+ "dsexcwse": "Alrededor de trabajo asíncrono",
+ "tuw7kwtn": "start() cuando empieza el trabajo y done() cuando termina. Mira la parte superior de esta página.",
+ "xkwizv4n": "Progreso real",
+ "5953inhp": "Cuando el trabajo informa cuánto lleva, asigna el porcentaje con set() en lugar de dejar que avance poco a poco. progress e isActive son refs, así que puedes mostrar el mismo valor en otro sitio.",
+ "p9cns1h5": "Hay una sola barra para toda la app: las llamadas a <0>start()</0> que se superponen la reinician, y el primer <1>done()</1> la completa",
+ "p214hfcj": "Funciona sin ningún componente montado, pero no se ve nada a menos que haya un <0>MPageProgress</0> (o tu propia barra que lea <1>progress</1>) en la página",
+ "080r1snk": "Para manejar MPageProgress solo a mano, desactiva su conexión con el router mediante <0>:auto=\"false\"</0>",
+ "i1g6pnjx": "Objeto devuelto — estado a nivel de módulo, así MPageProgress y todos los sitios donde se llama se mantienen sincronizados",
+ "cqwmm71m": "Porcentaje actual, 0–100",
+ "jqo0zxum": "Si la barra se está mostrando",
+ "5hpbbu9v": "Muestra la barra al 5% y la hace avanzar poco a poco hacia el 90% mientras dura el trabajo",
+ "sekhcolq": "Asigna un porcentaje real (limitado a 0–100), para trabajo que informa su progreso",
+ "3cowlt9p": "Llena la barra y la oculta 200ms después"
+}

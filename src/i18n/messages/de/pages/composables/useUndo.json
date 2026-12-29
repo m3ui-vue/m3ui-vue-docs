@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Rückgängig und Wiederholen für die Aktionen deiner App, mit der „Rückgängig“-Snackbar von Material nach jeder Aktion, so wie Gmail „Konversation archiviert · Rückgängig“ meldet. <0>run()</0> führt eine Aktion aus und merkt sich, wie sie zurückgenommen wird; <1>undo()</1> und <2>redo()</2> gehen durch den Verlauf, auch mit Strg/Cmd+Z. Eine Aktion mit <3>commit</3> wird erst endgültig, wenn Rückgängig nicht mehr angeboten wird; so kann ein Löschen warten, bevor dein Server davon erfährt.",
+ "3d7laqpa": "Aufgaben",
+ "8nw7umle": "Lösche eine Aufgabe: Sie verschwindet sofort, und die Anfrage darunter geht erst raus, wenn die Snackbar schließt (oder wenn du eine weitere löschst). Rückgängig machst du es über die Snackbar, die Buttons oder Strg+Z; auch das Abhaken einer Aufgabe lässt sich rückgängig machen, ohne Snackbar.",
+ "fkh1gk57": "Gibt die Funktionen unten zurück. Rufe es im setup einer Komponente auf",
+ "tft9odyv": "Führt die Aktion aus und merkt sie sich. Mit label erscheint eine Snackbar mit Rückgängig",
+ "4bglbe9g": "Nimmt die letzte Aktion zurück",
+ "azqsuwfh": "Führt die zuletzt rückgängig gemachte Aktion erneut aus",
+ "l8ih6aqr": "Vergisst den Verlauf und schließt ab, was noch wartet",
+ "4ar77n3k": "Zum Aktivieren der Buttons für Rückgängig und Wiederholen",
+ "3vnntt6p": "Führt sie aus (beim Wiederholen erneut)",
+ "bf62is95": "Nimmt sie zurück",
+ "d8575qtt": "Was passiert ist („Nachricht archiviert“), angezeigt in einer Snackbar mit Rückgängig. Ohne Angabe keine Snackbar",
+ "d83qpz9h": "Macht sie endgültig, sobald Rückgängig nicht mehr angeboten wird (die Snackbar ist geschlossen oder die nächste Aktion kam): die Anfrage an deinen Server, während do das Element nur ausgeblendet hat. Wird nie aufgerufen, wenn die Aktion rückgängig gemacht wurde",
+ "h9sczdr0": "Höchstzahl gemerkter Aktionen (50)",
+ "o78znm6k": "Strg/Cmd+Z macht rückgängig, Strg/Cmd+Umschalt+Z oder Strg+Y wiederholt, außer in Textfeldern. true (Standard) lauscht am Fenster, ein Element nur innerhalb davon, false gar nicht",
+ "z3lfoiw8": "Wie lange die Snackbar bleibt, in ms (6000)",
+ "pbvag28e": "Zeigt die Snackbar selbst, z. B. mit showSnackbar() von MScaffold; löse mit true auf, wenn Rückgängig gedrückt wurde. Standard: useToast()"
+}

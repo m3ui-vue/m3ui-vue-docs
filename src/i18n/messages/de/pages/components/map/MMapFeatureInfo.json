@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Ergebnisse der Abfrage per Klick als Karten (ein Header mit dem Namen der Ebene, darunter die formatierten Felder), an beliebiger Stelle: standardmäßig im Popup von <0>MMapIdentify</0> oder in einem eigenen Panel, gespeist von dessen identify-Event (oder von useMapLayers().identifyFeatures()).",
+ "vbhqmly4": "Ergebnisse in einem eigenen Panel",
+ "r852m03p": "MMapIdentify ohne sein Popup: Sein identify-Event füllt eine Karte oben rechts. Klicke auf einen Bezirk, einen Radweg oder einen Ort.",
+ "xypxxp9b": "Was das identify-Event von MMapIdentify (oder identifyFeatures()) gefunden hat. Erforderlich.",
+ "b7o6ek9l": "Zeichnet den Wert einer Eigenschaft auf deine Weise, z. B. eine URL als Link. Scope: field, result."
+}

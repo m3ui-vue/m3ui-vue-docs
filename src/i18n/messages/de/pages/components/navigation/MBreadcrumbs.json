@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "Ein Navigationspfad, der zeigt, wo die aktuelle Seite in einer Hierarchie steht, mit Icons und eigenen Trennzeichen.",
+ "3qyn5zdf": "Breadcrumbs",
+ "ylu38bcp": "Navigationspfad mit Icons und eigenen Trennzeichen. Der letzte Eintrag wird als einfacher (nicht interaktiver) fetter Text gerendert.",
+ "6lxt1mfh": "Deaktivierter Eintrag",
+ "hz7z4hov": "Ein Eintrag mit disabled: true wird als nicht interaktiver, abgeblendeter Text gerendert, auch wenn er nicht der letzte ist.",
+ "0co0psoy": "Einträge der Breadcrumbs (siehe Typ weiter unten)",
+ "b79mefwf": "Material Symbol als Trennzeichen",
+ "40nltrce": "Wird ausgelöst, wenn ein Eintrag angeklickt wird, der weder der letzte noch deaktiviert ist",
+ "6u2zbi2s": "Text des Eintrags",
+ "9jalmxnr": "Pfad der Route (rendert derzeit keinen RouterLink – Klicks lösen stattdessen select aus)",
+ "4gx9n4ve": "Wird als einfacher, nicht interaktiver Text gerendert"
+}

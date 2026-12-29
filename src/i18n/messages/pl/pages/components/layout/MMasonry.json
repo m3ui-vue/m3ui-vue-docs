@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "Odstęp między elementami",
+ "cmqcm4x1": "Domyślna liczba kolumn",
+ "a6g7r7kb": "Układ kolumnowy w stylu Pinteresta, który najpierw wypełnia najkrótszą kolumnę. Przelicza się przy zmianie rozmiaru kontenera (<0>ResizeObserver</0>) i przy zmianie treści slotu.",
+ "padl1uoo": "Układ masonry",
+ "nlux81yd": "Układ w stylu Pinteresta, który wypełnia kolumny, zaczynając od najkrótszej.",
+ "1h4qfb26": "Responsywne kolumny",
+ "c6429nqz": "Inna liczba kolumn dla każdego breakpointu.",
+ "z4c1akf8": "Liczba kolumn przy breakpoincie sm (640px)",
+ "qepxb8j1": "Liczba kolumn przy breakpoincie md (768px)",
+ "lkl62js3": "Liczba kolumn przy breakpoincie lg (1024px)"
+}

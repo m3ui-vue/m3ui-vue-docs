@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Anima também a primeira visualização",
+ "is7w3boe": "As transições do Material 3 entre visualizações. O eixo compartilhado (shared axis) desliza a nova visualização a partir do lado enquanto a antiga sai deslizando, as duas com fade, para avançar e voltar (passe reverse ao voltar). O fade through esmaece a antiga e faz a nova aparecer com um leve zoom, para destinos sem relação entre si, como as abas de uma barra de navegação. Envolva a visualização e mude sua key; também funciona em torno do componente de um RouterView.",
+ "0tf1ohjm": "Eixo compartilhado",
+ "68ucqzyf": "Entre mais fundo e volte: ao avançar, desliza a partir do final; ao voltar, a partir do início.",
+ "a7h4biff": "Fade through",
+ "4dlw41ix": "Troque de aba: o conteúdo antigo se esmaece, e o novo aparece com fade e zoom.",
+ "bamillvb": "shared-axis desliza entre visualizações que têm uma relação de avançar/voltar; fade-through muda com fade entre destinos sem relação",
+ "m6rovobl": "Eixo compartilhado: reproduz a versão de voltar (a nova visualização vem do lado inicial, por baixo da antiga)",
+ "3u30rynk": "A visualização atual. Dê a ela uma key que mude com ela (ou use v-if / v-else); as duas visualizações se sobrepõem enquanto são animadas"
+}

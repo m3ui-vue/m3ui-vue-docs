@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Des fusées qui montent du bas de l’écran et éclatent : à la manière classique, avec des étincelles projetées du centre dans toutes les directions, qui laissent des traînées et retombent en s’éteignant, ou disposées selon les formes expressives de Material 3 : anneaux, cœurs, fleurs, étoiles. Aux couleurs de votre thème, pour les grands moments : une étape franchie, un lancement, une nouvelle année. Il partage le canvas de useConfetti au-dessus de la page, qui laisse passer les clics, reste ignoré des lecteurs d’écran et disparaît quand la dernière étincelle s’éteint. Il ne fait rien lorsque le système demande des animations réduites.",
+ "tfegieqv": "Une poignée de fusées, lancées l’une après l’autre : surtout des explosions classiques, avec une forme de temps en temps.",
+ "ix2k70qy": "Combien",
+ "t74exyrg": "count définit le nombre de fusées, lancées l’une après l’autre.",
+ "emqmq2sy": "Formes et couleurs",
+ "caegfzkn": "Choisissez l’aspect des explosions, classique ou en forme, et leurs couleurs.",
+ "3wceu2f6": "Un spectacle qui dure",
+ "fy27dyy9": "Avec duration, les lancements continuent pendant cette durée, count étant le nombre de fusées par seconde. Infinity dure jusqu’à l’appel de la fonction renvoyée par launch().",
+ "44pfty7j": "Ils ressortent mieux sur une surface sombre : en mode clair, les couleurs pâles des conteneurs se fondent dans la page. Passez vos propres couleurs (ou utilisez-les en mode sombre) pour un spectacle plus intense.",
+ "5fmoetcn": "Renvoie launch(). launchFireworks(options?) est l’équivalent sous forme de simple fonction, en dehors des composants",
+ "9k9r9bkx": "Lance depuis le bas de l’écran des fusées qui éclatent en hauteur. Renvoie une fonction qui arrête avant la fin un spectacle avec duration ; ce qui est en l’air se termine",
+ "2dhqkn8v": "Nombre de fusées (6, lancées en une seconde et demie environ) ; avec duration, fusées par seconde",
+ "f6kyr3zm": "L’aspect des explosions, choisi pour chacune : 'classic' (étincelles projetées du centre avec des traînées, qui retombent en s’éteignant) ou une forme de MShape selon laquelle les étincelles sont disposées : Circle (un anneau, avec un plus petit à l’intérieur), Heart, Flower, Sunny, Clover4Leaf… Par défaut : surtout classic, avec une forme de temps en temps",
+ "l5iaaqt4": "N’importe quelles couleurs CSS, une par explosion (parfois deux). Par défaut : primary, secondary, tertiary et leurs conteneurs",
+ "mb6diur6": "Rayon de l’explosion en px. Par défaut : un sixième du plus petit côté de l’écran, entre 70 et 180",
+ "w8jwts7z": "Poursuit les lancements pendant cette durée, en ms, count étant alors le nombre de fusées par seconde. Infinity dure jusqu’à l’appel du stop() renvoyé"
+}

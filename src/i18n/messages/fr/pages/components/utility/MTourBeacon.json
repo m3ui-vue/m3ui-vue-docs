@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "Une façon discrète d’annoncer une nouveauté : un point qui pulse dessus. Rien ne s’ouvre avant un clic et, une fois lu, il disparaît pour de bon.",
+ "apay524d": "Nouveautés",
+ "26zsh8mr": "Cliquez sur un point. Il est mémorisé par son id, avec les visites guidées de useTour().",
+ "botz7oz1": "Ce qui sert à le mémoriser une fois lu",
+ "68bcbsq4": "Le titre de la carte, et le nom accessible du point",
+ "qnb11xvx": "Le texte de la carte",
+ "pu8atcdw": "Une image au-dessus du texte",
+ "5jjx2qan": "Lance cette visite (un id de defineTour()) au lieu d’ouvrir la carte",
+ "vr7lg043": "Modifiez-la pour montrer de nouveau le point à ceux qui l’ont déjà lu",
+ "vwg8vfbl": "Le côté de l’élément où se place la carte",
+ "ee7zswav": "Le coin où se place le point",
+ "8srqj6hy": "Le rôle de couleur du point",
+ "jcs2v47u": "Le point a reçu un clic",
+ "ydhk8m5j": "La carte a été fermée, ou la visite a commencé : le point disparaît",
+ "dbaq6opc": "L’élément concerné ; le point se place sur son coin",
+ "k5s2p7me": "Remplace le titre et le texte de la carte"
+}

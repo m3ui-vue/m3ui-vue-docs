@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "버튼 비활성화",
+ "uwoxqikl": "data prop을 직렬화해 실제 브라우저 다운로드를 시작합니다. 의존성이 없습니다.",
+ "vdc730w6": "CSV / JSON으로 내보내기",
+ "javk43fg": "CSV 필드는 이스케이프 처리됩니다(쉼표, 따옴표, 줄바꿈).",
+ "faqv8yoh": "내보낼 객체 배열",
+ "mxvdtwyd": "내보내기 형식",
+ "t2qngu43": "확장자를 뺀 파일 이름. 확장자는 자동으로 추가됨",
+ "hu20pu00": "버튼 레이블(기본 slot으로 재정의 가능). 기본값은 locale의 export 문자열",
+ "wl1eu9ag": "앞쪽 Material Symbol 아이콘",
+ "mvsgpycv": "시각적 스타일(MButton과 동일)",
+ "hv03b541": "label 텍스트 prop을 대체",
+ "38tn6jva": "다운로드가 정상적으로 시작된 뒤 발생",
+ "pok6yvin": "직렬화나 다운로드 시작에 실패하면 발생"
+}

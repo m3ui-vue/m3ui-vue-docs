@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Animate the first view too",
+ "is7w3boe": "Material 3's transitions between views. Shared axis slides the new view in from the side while the old one slides out, both fading, for forward and back navigation (pass reverse when going back). Fade through fades the old view out and the new one in with a slight zoom, for destinations that aren't related, like the tabs of a navigation bar. Wrap the view and change its key; it works around a RouterView's component too.",
+ "0tf1ohjm": "Shared Axis",
+ "68ucqzyf": "Go deeper and back: forward slides in from the end, back from the start.",
+ "a7h4biff": "Fade Through",
+ "4dlw41ix": "Switch tabs: the old content fades out, the new one fades and zooms in.",
+ "bamillvb": "shared-axis slides between views that have a forward/back relationship; fade-through fades between unrelated destinations",
+ "m6rovobl": "Shared axis: play the backward version (the new view comes from the start side, under the old one)",
+ "3u30rynk": "The current view. Give it a key that changes with it (or use v-if / v-else); both views overlap while they animate"
+}

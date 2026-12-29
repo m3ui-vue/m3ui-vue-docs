@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "M3 Expressive의 독립형 토글 버튼입니다. 선택하면 알약 모양과 각진 모서리 사이에서 자체 모양이 모핑되고 누르는 동안에는 더 조여지며, 모두 실제 스프링으로 움직입니다. 옵션 그룹인 MSegmentedButton/MButtonGroup과 달리 단일 버튼입니다.",
+ "bhs9tfoy": "기본 토글",
+ "tmbxiwfv": "클릭해 모양 모핑을 느껴 보세요. 선택 해제 상태에서는 알약 모양, 선택되면 각진 모양이고, 누르는 동안에는 잠시 더 좁아집니다.",
+ "vto03r7u": "filled, tonal, elevated, outlined입니다. 그중 outlined만 다릅니다. 선택되면 primary/secondary 톤 대신 반전된 표면 색상으로 가득 채워집니다.",
+ "lrcjgt9l": "MButton과 같은 다섯 단계의 Expressive 크기(xs부터 xl까지).",
+ "ii69nw92": "버튼의 선택 여부. v-model",
+ "cmgcxatf": "시각적 스타일. 이름은 MButton과 같음",
+ "8u6n5xlz": "MButton과 같은 다섯 단계의 Expressive 크기",
+ "v0i9l4ei": "레이블 앞에 표시되는 Material Symbol 아이콘 이름",
+ "m2po064q": "클릭할 때 발생. v-model:checked에 사용"
+}

@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Enregistre des raccourcis clavier globaux tant que le composant est monté, avec une superposition facultative qui les liste par catégorie.",
+ "6cwzlzxk": "Certains raccourcis appartiennent au navigateur",
+ "ubtzaitf": "Le navigateur gère lui-même quelques combinaisons et ne les transmet jamais à la page : un raccourci associé à l’une d’elles ne se déclenchera pas. Ctrl/Cmd+N, T, W, Q et Tab, ainsi que Ctrl+Shift+N et Ctrl+Shift+P (nouvelle fenêtre privée dans Firefox), ne peuvent pas du tout être repris. D’autres ouvrent d’abord des outils du navigateur dans au moins l’un d’eux : Ctrl+Shift+A, C, I, J, K, O, D, Suppr. Préférez les combinaisons que le navigateur laisse libres, comme Ctrl/Cmd+K, Ctrl/Cmd+/, Maj+lettre ou des touches seules, et testez-les dans Firefox et Chrome.",
+ "eaamvzil": "Raccourcis clavier",
+ "9absz9uz": "Enregistrez des raccourcis clavier globaux, avec une superposition qui les regroupe selon le champ group. Essayez Ctrl/Cmd+S, Ctrl/Cmd+/ ou Ctrl/Cmd+K n’importe où sur cette page.",
+ "cs14a4a1": "Séquences",
+ "ict4nfa3": "Séparez les étapes par des espaces pour des raccourcis à la Gmail : 'g i' se déclenche quand i suit g en moins d’une seconde. Une touche qui prolonge une séquence lui appartient : le raccourci n seul, plus bas, ne se déclenche donc pas pour le n d’une séquence. Comme les touches seules, les séquences sans touche de modification sont ignorées pendant la saisie dans un champ.",
+ "0y8bk02b": "Raccourci désactivé",
+ "0zpc8lm5": "disabled sur un raccourci le garde dans la superposition (estompé), mais il ne se déclenche plus : utile pour activer ou désactiver des raccourcis selon le contexte sans reconstruire le tableau.",
+ "r6wdl8mu": "Tableau des combinaisons de touches à enregistrer globalement (voir le type ci-dessous)",
+ "keemxqfl": "Affiche une liste visible des raccourcis enregistrés (sinon, le composant est invisible et se contente d’écouter)",
+ "p35k8er1": "Combinaison de touches, p. ex. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' est Cmd sur Mac, Ctrl ailleurs), ou une séquence de combinaisons séparées par des espaces : 'g i' est g, puis i en moins d’une seconde",
+ "xkzoght1": "Nom affiché dans la superposition",
+ "7b3774b6": "Callback appelé quand la combinaison est pressée",
+ "d3kgj4ww": "Regroupe les raccourcis apparentés dans la superposition",
+ "e4bsjvbe": "Désactive temporairement ce raccourci sans le retirer du tableau"
+}

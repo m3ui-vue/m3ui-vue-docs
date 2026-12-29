@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "Um marcador de citação inline para uma resposta de IA: uma pequena pílula numerada (ou um chip com o nome do site) que abre uma prévia da fonte, com o site, o título, um trecho e o endereço, ao passar o cursor, com o foco do teclado ou com um toque. <0>MCitedText</0> transforma nestes os marcadores <1>[1]</1> de uma resposta, e <2>MSourceList</2> lista as fontes abaixo dela. Não é um componente do M3; o card é um <3>MTooltip</3> rico.",
+ "u29gaizf": "Em uma resposta do assistente",
+ "hl7c2h5n": "MCitedText no slot #content do MAiMessage, as fontes no #footer. Passe o cursor sobre um número (ou toque nele em um celular): a fonte correspondente se destaca na lista.",
+ "km8rsr2e": "Por si só",
+ "wyoufhdm": "Coloque marcadores em qualquer texto. variant=\"chip\" dá o nome do site, como fazem os buscadores com respostas de IA.",
+ "qgpak6ti": "A fonte (veja o tipo abaixo)",
+ "uzk53b6w": "Seu número, a partir de 1",
+ "mguq6nm7": "Uma pílula com o número, ou um chip com o ícone e o nome do site",
+ "75azf13v": "Atraso ao passar o cursor antes de o card abrir, em ms",
+ "tdngur9o": "O link do card foi aberto",
+ "tk89yl9a": "Substitui o conteúdo do card de prévia",
+ "zr7tlezz": "O título da página",
+ "l736bq9r": "Seu endereço",
+ "xlk2zrgy": "Um trecho dela",
+ "0vz9w2ne": "O nome do site (padrão: o host da URL)",
+ "dt7shd6t": "A URL do ícone do site (senão, sua inicial)",
+ "pw4c6uuq": "Quando foi publicada, já formatado"
+}

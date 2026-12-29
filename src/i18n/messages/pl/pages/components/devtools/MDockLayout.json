@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "Obszar roboczy w stylu IDE: dzieli się na części obok siebie lub jedna nad drugą, na dowolną głębokość (każda linia podziału to MSplitter), a każda część to grupa paneli z zakładkami (MEditorTabs). Wyciągnij zakładkę z jej wiersza, aby ją zadokować: na lewej, prawej, górnej lub dolnej połowie innej grupy, aby ją podzielić, na środku, aby dołączyć do jej zakładek, albo wzdłuż krawędzi całego layoutu; podgląd na sprężynie pokazuje, gdzie wyląduje. Layout to zwykłe drzewo JSON w <0>v-model</0>, więc obszar roboczy można zapisać i przywrócić, a eksportowane <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> i pokrewne funkcje zmieniają go z kodu. To nie jest komponent M3.",
+ "nlgxkrh2": "Obszar roboczy",
+ "i7299x43": "Wyciągnij zakładkę (na przykład Terminal) z jej wiersza na prawą połowę edytorów albo na samą krawędź obszaru roboczego. Przeciągaj linie podziału. Kliknij dwukrotnie pusty fragment wiersza zakładek lub użyj jego przycisku ⤢, aby zmaksymalizować grupę (Escape ją przywraca). Kliknij zakładkę prawym przyciskiem, aby wybrać „Podziel w prawo” lub „Podziel w dół” bez przeciągania. Panel Layout JSON pokazuje v-model na bieżąco; Save layout i Restore przechowują go w localStorage. Escape anuluje przeciąganie.",
+ "v1haiqlv": "Wąsko: jeden wiersz zakładek",
+ "pgycgv53": "Poniżej compactWidth (domyślnie 600px) podziały ustępują jednemu wierszowi ze wszystkimi panelami, więc obszar roboczy działa także w telefonie. Sam layout zostaje zachowany na czas, gdy znów będzie miejsce.",
+ "4ziepudy": "Funkcje layoutu",
+ "o9ptofm4": "Czyste funkcje działające na drzewie, z których każda zwraca nowe: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, a do odczytu <6>dockGroups()</6>, <7>dockPanelIds()</7> i <8>dockFindPanel()</8>. Panele przeniesione do innej grupy są w niej montowane od nowa; przełączanie zakładek w obrębie grupy zachowuje ich stan.",
+ "vw90jc7m": "Layout: drzewo podziałów { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } i grup { type: group, id, panels: string[], active? }. Zwykły JSON: zapisz go i przekaż ponownie, aby przywrócić",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: co pokazuje zakładka każdego panelu",
+ "9uam8kcw": "Zakładki zmieniają kolejność w wierszu, a po wyciągnięciu dokują się w innym miejscu",
+ "disdpboc": "Zwróć false, aby panel pozostał otwarty (np. aby najpierw zapytać o zapis)",
+ "9xoc21zi": "Identyfikator zmaksymalizowanej grupy",
+ "5s13ia1q": "Przy szerokości mniejszej niż ta (px) wszystkie panele trafiają do jednego wiersza zakładek",
+ "6tq2vj9g": "Najmniejszy udział części podziału, w procentach",
+ "5ribmqej": "Treść panelu, według jego identyfikatora",
+ "cfbdipz1": "Każdy panel bez własnego slotu",
+ "t242tvya": "Wyświetlany, gdy żaden panel nie jest otwarty",
+ "5kkrcyxp": "Layout się zmienił: upuszczenie, linia podziału, zakładka przestawiona, otwarta lub zamknięta",
+ "4cgo0h3a": "Grupa została zmaksymalizowana lub przywrócona",
+ "kcule8h1": "Panel został zamknięty (za zgodą beforeClose)",
+ "38fqyayx": "Panel został zadokowany przez przeciągnięcie lub z menu (target null: krawędź layoutu)"
+}

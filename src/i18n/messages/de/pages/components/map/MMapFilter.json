@@ -1,0 +1,12 @@
+{
+ "1pjlsd0g": "Ein einfacher Filter für eine Ebene: Chips für die Werte einer Eigenschaft (angegeben oder aus den geladenen Objekten gelesen), zusätzlich zu dem Filter, den der Stil schon hat. Setz ihn in eine Karte, ein Sheet oder eine Toolbar. Er baut auf <0>useMapFilter()</0> auf, das du auch für eigene Filter verwenden kannst (ein Bereich, ein Datum, eine Suche).",
+ "w2uf9l78": "Nach Art filtern",
+ "zvi0ucht": "Beispielorte, gezeichnet mit MMapGeoJson (die Kreisebene ist spots-circle) und nach Art gefiltert, über eine Karte in einem schlichten MMapControl. Ist nichts ausgewählt, sind alle zu sehen.",
+ "ysgikqe6": "Die ID der Ebene. Erforderlich.",
+ "ljf1s16m": "Die Eigenschaft, nach der gefiltert wird. Erforderlich.",
+ "aem8xxi9": "Die angebotenen Werte; standardmäßig die aus den geladenen Objekten der Ebene.",
+ "1v5cgh3u": "Beschriftungen für die Werte.",
+ "3ep9rsj0": "Die ausgewählten Werte (v-model). Nichts ausgewählt: kein Filter.",
+ "mtxk3p0j": "Die Karte, wenn die Chips außerhalb stehen (ein seitliches Panel): die Template-Ref der MMap. Innerhalb der MMap nicht nötig.",
+ "r3m861zk": "Ein Chip wurde umgeschaltet."
+}

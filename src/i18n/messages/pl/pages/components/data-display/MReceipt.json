@@ -1,0 +1,19 @@
+{
+ "431f48tl": "Paragon wyglądający jak wydruk z drukarki termicznej, o szerokości 58 lub 80 mm: pozycje z ilościami, suma częściowa, rabaty i podatki, suma, płatności i reszta. Wszystkie obliczenia są prowadzone w groszach, więc <0>3 × 0.10</0> to <1>0.30</1>, a nie <2>0.30000000000000004</2>. Udostępniana metoda <3>print()</3> drukuje tylko paragon, w rozmiarze papieru, a <4>totals</4> zwraca obliczone kwoty.",
+ "q89fbukk": "Paragon z kawiarni",
+ "82msa1m2": "Rabat procentowy, napiwek, VAT wliczony już w ceny i gotówka z resztą. Print otwiera okno drukowania przeglądarki z samym paragonem.",
+ "gl1qurp6": "58 mm, proste krawędzie, płatność kartą",
+ "quqv9ana": "paper=\"58mm\" to wąska rolka z małych terminali płatniczych. Płatność równa sumie nie pokazuje reszty.",
+ "1is2cea0": "Wymagany. { name, price, quantity?, note? }; price to cena jednostkowa",
+ "izq3w7dr": "{ label, amount? | percent?, included? } po sumie częściowej, w podanej kolejności: wartości ujemne to rabaty; percent liczy się od bieżącej sumy; included oznacza podatek zawarty już w cenach (pokazuje jego kwotę, niczego nie dolicza)",
+ "8savfhy5": "{ method, amount }; wpłata wyższa niż suma pokazuje resztę",
+ "qw360jd5": "Kod ISO 4217; bez niego zwykłe liczby z 2 miejscami po przecinku",
+ "g962y8c9": "Numer paragonu pod nagłówkiem",
+ "w4mhbuy2": "Data sprzedaży",
+ "1euuyipx": "Szerokość papieru, używana też przez print()",
+ "5rnx07cd": "Postrzępione krawędzie na górze i na dole",
+ "a0wpv4og": "Tekst na dole, gdy slot footer nie jest używany",
+ "fk3jplh3": "Logo, nazwa, adres i NIP sklepu",
+ "qnso7tto": "Podziękowanie, kod QR, zasady zwrotów",
+ "ejvl4uut": "Zastępuje pozycję"
+}

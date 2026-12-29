@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "禁用按钮",
+ "uwoxqikl": "将 data prop 序列化，并触发真正的浏览器下载，无需任何依赖。",
+ "vdc730w6": "导出为 CSV / JSON",
+ "javk43fg": "CSV 字段会进行转义（逗号、引号、换行符）。",
+ "faqv8yoh": "要导出的对象数组",
+ "mxvdtwyd": "导出格式",
+ "t2qngu43": "不带扩展名的文件名，扩展名会自动添加",
+ "hu20pu00": "按钮标签（可用默认 slot 覆盖）；默认为 locale 的 export 文字",
+ "wl1eu9ag": "前置的 Material Symbol 图标",
+ "mvsgpycv": "视觉样式（与 MButton 相同）",
+ "hv03b541": "替换 label prop 的文字",
+ "38tn6jva": "成功触发下载后触发",
+ "pok6yvin": "序列化或触发下载失败时触发"
+}

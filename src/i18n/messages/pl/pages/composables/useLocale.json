@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "Wbudowane teksty biblioteki w języku aplikacji, te same, które wyświetlają jej komponenty. Użyj ich we własnych komponentach, aby twoje „Anuluj” było takie samo jak w MConfirmDialog, w każdym języku obsługiwanym przez aplikację.",
+ "au4uy3fx": "We własnym komponencie",
+ "e300496k": "Przełącz język: teksty pochodzą z locale przekazanego do createM3UI() i zmieniają się na żywo, gdy jest ono refem.",
+ "mvhkv5gh": "Dostarczanie locale",
+ "vgfhad46": "Przekaż do createM3UI wbudowane locale (albo własny, częściowy obiekt). Pominięte klucze pozostają po angielsku.",
+ "flz3wgdr": "Wywołaj go w <0>setup</0>: odczytuje locale, które <1>createM3UI()</1> dostarcza aplikacji",
+ "iwrbsss2": "Bez wtyczki lub bez opcji <0>locale</0> wszystkie teksty są po angielsku",
+ "c95rqa1n": "Niektóre teksty mają symbole zastępcze wypełniane w miejscu wywołania, np. <0>paginationPage</0> to <1>'Page {page} of {pages}'</1>: użyj <2>.replace('{page}', …)</2>",
+ "oghv0bai": "Komponenty z wbudowanym tekstem przyjmują go też jako prop; prop zawsze ma pierwszeństwo przed locale",
+ "sxqx2r1t": "Zwraca reaktywny obiekt M3Locale: domyślne teksty angielskie z nałożonym na nie locale aplikacji. Aktualizuje się, gdy zmienia się locale aplikacji",
+ "zwbrher6": "Znacznik języka BCP-47 ('en', 'es', …) do własnego formatowania przez Intl",
+ "2qunhnhr": "Wszystkie wbudowane teksty: cancel, confirm, close, search, noResults, previous, next, today, selectDate, … (pełna lista jest na stronie o i18n)",
+ "icme8q72": "M3Locale: teksty angielskie, eksportowane, aby można było zbudować na nich własne locale"
+}

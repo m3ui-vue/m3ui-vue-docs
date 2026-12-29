@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "自定义标签",
+ "0h6um51t": "所有字段均为可选，未设置的回退到当前 locale",
+ "tm9hmpu7": "只读的树形视图，可逐级展开，用于查看兼容 JSON 的数据。",
+ "md1l5b1w": "JSON 查看器",
+ "w1ky9iw4": "用于查看 JSON 数据的只读树形视图，支持展开/折叠。",
+ "shjvonat": "通过 labels prop 覆盖已折叠节点的单位文字，独立于应用全局的 locale。",
+ "vxqwuqst": "variant=\"expressive\"：胶囊形切换按钮，箭头以弹簧动效转动；已折叠的节点显示计数胶囊；布尔值和 null 采用色调样式。展开和折叠几个节点试试。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。",
+ "yl06zpxp": "要显示的数据（任意兼容 JSON 的值）",
+ "k5jh2r9g": "根节点的名称",
+ "b3dnbxnp": "默认展开的层数",
+ "o8bmppih": "覆盖已折叠节点的摘要文字（参见下方的类型），默认值来自 useLocale()",
+ "3psk78wn": "外观：'standard' 是带轮廓的方框；'expressive' 是色调磁贴，带胶囊形切换按钮（箭头以弹簧动效转动）、已折叠节点上的计数胶囊，以及色调样式的布尔值和 null；'expressive-contained' 把树放进色调外框内的表面磁贴。这不是 M3 规范中的外观（M3 没有编辑器组件），而是沿用表格和日历所用的 M3 Expressive 设计语言。createM3UI({ expressive: true }) 会让它成为默认外观。",
+ "253g0sov": "已折叠数组节点的大小：带 {count} 的模板（可使用复数块，参见 formatMessage），或显示在数字后面的单个词",
+ "ok8fh5tv": "已折叠对象节点的大小，格式与 elements 相同"
+}

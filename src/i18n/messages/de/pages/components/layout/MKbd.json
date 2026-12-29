@@ -1,0 +1,8 @@
+{
+ "a2fklest": "Zeigt ein Tastenkürzel als gestaltete Tasten-Chips. Rein zur Darstellung – passt gut zu MHotkeys oder MCommandPalette, um das Kürzel einer Aktion zu zeigen.",
+ "5g31d6q3": "Hinweis auf ein Tastenkürzel",
+ "mold1gny": "Übergib einen durch '+' getrennten String oder ein Array mit Tasten.",
+ "euj5m2yh": "Erforderlich. Ein durch '+' getrennter String (\"Ctrl+Shift+K\") oder ein Array mit Tasten",
+ "gvm7stve": "Größe der Tasten-Chips",
+ "eubsf1fe": "Trennzeichen zwischen den Tasten"
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { computed, onUnmounted, ref } from 'vue'
 import {
   MChip,

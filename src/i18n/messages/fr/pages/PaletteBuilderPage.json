@@ -1,0 +1,6 @@
+{
+ "xq4xbfvo": "Choisissez vos couleurs sources, prévisualisez chaque token généré et appliquez la palette à cette page en temps réel. Le jeu de couleurs vient de l’algorithme de couleur dynamique de Google, celui que la bibliothèque utilise pour <0>son option seed</0>, ou de l’algorithme classique du générateur, qui garde les couleurs très saturées plus proches de celles que vous choisissez. Copiez le CSS quand le résultat vous plaît et collez-le dans votre projet, ou ajustez d’abord n’importe quel token à la main.",
+ "q0a5fdvi": "Aperçu des composants",
+ "m42wdrd3": "Chaque composant, dans votre palette.",
+ "svqxp4in": "Tous les composants ci-dessous réagissent en temps réel à la palette active — y compris à un aperçu personnalisé du générateur ci-dessus (Preview on page)."
+}

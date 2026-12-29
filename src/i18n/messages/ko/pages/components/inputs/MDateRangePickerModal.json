@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "min/max에 더해 고를 수 있는 날짜(Compose의 SelectableDates.isSelectableDate). 각 날짜를 YYYY-MM-DD로 받아 호출되며, false이면 비활성화된 상태로 표시하고 직접 입력해도 거부",
+ "tbyr53t8": "처음 열리는 모드: 월 그리드, 또는 locale 순서에 따른 날짜 직접 입력(Compose의 initialDisplayMode = DisplayMode.Input). v-model:display-mode로 토글의 선택을 다음번까지 유지",
+ "f5enj0vo": "범위 직접 입력",
+ "iktyyv1h": "목록이 스크롤하는 달(이 연도들의 모든 달)이자 직접 입력한 날짜가 속할 수 있는 연도",
+ "h3uuxdi2": "MDateRangePickerModal은 계속 작동하지만 이후 메이저 버전에서 제거될 예정입니다. 대신 <1>mode=\"modal\"</1>을 지정한 <0>MDateRangePicker</0>를 사용하거나, <3>MDialog</3> 안에 <2>MDateRangePickerInline</2>을 넣어 사용하세요.",
+ "y018dchs": "가운데에 열리는 모달 날짜 범위 선택기로, Compose의 DateRangePicker를 대화상자에 담은 형태입니다. 닫기 버튼과 저장이 있는 줄 아래에(Compose의 DateRangePickerSample과 같은 배치), 범위를 강조한 월 그리드 또는 헤더의 토글로 전환하는 두 날짜 직접 입력이 놓입니다. 내부 구성은 MDateRangePickerInline(페이지에 바로 배치하는 선택기)과 MDateRangePicker의 mode=\"modal\"과 같습니다.",
+ "2c95b2i9": "모달 날짜 범위 선택기",
+ "5f3n2zo0": "모달 날짜 범위 선택기입니다. 대화상자 안에서 시작일과 종료일을 고르면 범위가 강조됩니다. 요일은 위에 고정되고 그 아래로 여러 달이 스크롤됩니다. 휴대전화에서는 전체 화면, 더 넓은 창에서는 대화상자입니다. 열어 둔 채 창 크기를 조절해 전환되는 모습을 확인해 보세요.",
+ "d57xgw3p": "display-mode=\"input\"은 Compose의 DateRangeInput으로 엽니다. locale 순서를 따르는 시작 필드와 종료 필드가 있습니다. 종료일이 시작일보다 앞서거나 시작일이 종료일보다 뒤이면 \"잘못된 기간입니다\"를 표시하고 값을 받지 않습니다.",
+ "qehj6tem": "선택한 날짜 범위(v-model). MDateRangePicker 페이지의 DateRange 타입 참조",
+ "tinisged": "'auto': 휴대전화에서는 전체 화면, 더 넓은 창에서는 대화상자(창의 짧은 쪽이 480px 이하이면 전체 화면. MDC-Android MaterialDatePicker의 범위 선택기 규칙)이며, 크기를 조절하면 선택을 잃지 않고 실시간으로 전환. true는 항상 화면을 가득 채움(Compose의 DateRangePickerSample, fillMaxSize). false는 항상 가운데에 놓인 너비 360px, 최대 높이 568dp의 대화상자로 열림",
+ "nqhtadl7": "확인 버튼의 텍스트. 기본값은 현재 locale의 '저장'",
+ "0vbokbrl": "종료일을 확인하면 발생. v-model에 사용"
+}

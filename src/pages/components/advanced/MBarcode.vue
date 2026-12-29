@@ -67,7 +67,7 @@ const barcodeSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Display Options"
-      description="displayValue hides the human-readable text entirely; margin controls the quiet zone in px, and fontSize scales the displayed text when it is shown."
+      description="displayValue shows or hides the human-readable text; margin controls the quiet zone in px, and fontSize scales the displayed text when it is shown."
       :code="`<MBarcode value=&quot;987654321098&quot; format=&quot;CODE128&quot; :display-value=&quot;false&quot; :height=&quot;50&quot; />
 <MBarcode value=&quot;987654321098&quot; format=&quot;CODE128&quot; :margin=&quot;24&quot; :font-size=&quot;28&quot; />`"
       :script="`import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'`"

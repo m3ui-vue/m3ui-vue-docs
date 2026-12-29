@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "分の刻み幅",
+ "mdwegmtt": "Material 3 Expressive のスクロール式タイムピッカーです。時と分のホイールが横に並び、12 時間表記では AM/PM の切り替えが付きます。ドラッグ、フリック、マウスホイール、矢印キーで操作します。ホイールが回るのに合わせて値が更新されるので、確定の手順が必要ならダイアログやフォームの中に置いてください。OK / キャンセルとキーボード入力が付いた既製のダイアログには、<1>mode=\"modal\" picker=\"scroll\"</1> を指定した <0>MTimePicker</0> を使います。",
+ "wxne7j0o": "ホイールの表示にかかわらず、値は常に 24 時間表記の HH:MM です。AM と PM はアプリの言語で表示されます。",
+ "k1l06dau": "use24h は 00〜23 を表示し、AM/PM の切り替えをなくします。",
+ "6kb2gyko": "minuteStep は分のホイールをその倍数だけにします。例: 予約のための 15 分単位。",
+ "mzqlfuff": "コンテナなし、切り替え付き",
+ "3apl64hz": "toggle slot を使うと、Compose のコンテナなしの TimeScroll になります。ホイールが高くなり、横の列に AM/PM のピルと、その下に slot のコントロールが並びます。mode=\"scroll\" と toggle を指定した MTimePickerInline は、これをキーボード入力につなぎます。",
+ "qm7fxf5j": "vibrant は M3 Expressive のシェイプを使います。区切りが狭くなり、AM/PM の縦並びがホイールと同じ高さになります。",
+ "fdjdeam2": "HH:MM の 24 時間表記での選択中の時刻（v-model）。null は 12:00 AM（24 時間表記では 00:00）を表示する",
+ "m7l5q3fb": "1〜12 と AM/PM の代わりに 24 時間のホイール（00〜23）を使う",
+ "fsoxup61": "分の刻み。分のホイールにはその倍数だけが表示される",
+ "s3j5f628": "ホイールと AM/PM の切り替えを無効にする",
+ "lzan685t": "M3 Expressive のビビッドなシェイプ（Compose の TimeScroll(shapes = …)）: 16dp の区切りと、8dp 離れた 56 × 120dp の AM/PM の縦並び（標準: 24dp、52 × 72dp、4dp）",
+ "sriixl7x": "Compose のコンテナなしの TimeScroll(toggle = …): 高いホイール（136dp、項目の間隔は 60dp）の横の列で、AM/PM の下に置くコントロール。例: キーボード入力に切り替えるアイコンボタン。MTimePickerInline の toggle prop が使用",
+ "y6hy3okt": "ホイールまたは AM/PM が変わるたびに渡される、HH:MM（24 時間表記）の時刻"
+}

@@ -1,0 +1,19 @@
+{
+ "agtz9pxv": "Animuje liczby prawdziwą sprężyną, tak jak poruszają się komponenty biblioteki: podaj wartości docelowe i funkcję, która je zapisuje. W przeciwieństwie do przejścia CSS sprężyna zmieniona w połowie ruchu zachowuje prędkość i po prostu zmierza do nowego celu. Użyj specyfikacji z <0>motionSprings</0>.",
+ "d0cjds3h": "Powiększanie na sprężynie",
+ "ot5ke3ym": "Klikaj raz za razem, nawet gdy karta się porusza: zmienia cel bez szarpnięcia. Szerokość, wysokość i promień narożników to trzy wartości na jednej sprężynie Expressive.",
+ "ccufsfeh": "Podążanie za wskaźnikiem",
+ "yyvhztxp": "Przesuwaj wskaźnik nad polem: cel zmienia się przy każdym ruchu, a sprężyna goni go z zachowaną prędkością, więc zostaje trochę w tyle i lekko przeskakuje cel, zamiast zatrzymać się w miejscu.",
+ "d7j3swcc": "Licznik",
+ "41v5jxhp": "Liczba, która dochodzi do nowej wartości na sprężynie efektów (bez przekraczania celu) i zapisuje zaokrągloną wartość jako tekst. Reset używa snap(), aby przeskoczyć do zera, zamiast odliczać w dół.",
+ "wbq1kcx7": "Korektor",
+ "n2x7d4zm": "Dwanaście wartości w jednym wywołaniu useSpring, z nowym losowym celem co 180ms. Każda zachowuje własną prędkość między celami, a szybka sprężyna Expressive sprawia, że odbijają.",
+ "o6yj1288": "Zapisuj style w <0>apply</0>, a nie przez reaktywne <1>:style</1> na tej samej właściwości: Vue nakładałby powiązaną wartość przy każdym ponownym renderowaniu",
+ "x5qwijc3": "Sztywne sprężyny pozostają stabilne: obliczenia idą w krokach po 4ms, więc zgubiona klatka ich nie rozsadzi",
+ "3ub81tax": "Pętla zatrzymuje się, gdy wszystkie wartości się ustabilizują, oraz przy odmontowaniu",
+ "z42uxyn0": "Prowadzi na sprężynie listę liczb do target() przy każdej jej zmianie i raz na klatkę wywołuje apply. Wywołuj w setup",
+ "x3n68m85": "Wartości docelowe, odczytywane reaktywnie: gdy się zmienią, sprężyna rusza od nowa (z zachowaną prędkością)",
+ "on4l0591": "Zapisuje bieżące wartości, np. w stylu elementu. Uruchamia się przy montowaniu z wartościami początkowymi, a potem w każdej klatce ruchu",
+ "hb90xu2p": "dampingRatio i stiffness; domyślnie szybka sprężyna przestrzenna Standard. Weź jedną z motionSprings",
+ "u1tpfv0n": "Przeskakuje do celu bez animacji (np. po zmianie układu)"
+}

@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Material Symbol przed tytułem",
+ "vc0dz084": "Bilet z odrywanym odcinkiem: karta pokładowa, bilet autobusowy lub kolejowy, wejściówka na koncert lub do kina, kupon. Perforowana linia z dwoma wycięciami oddziela odcinek, na którym zwykle jest kod do zeskanowania: umieść w jego slocie <0>MQRCode</0> lub <1>MBarcode</1>. Wycięcia są prawdziwe (to maska), więc bilet wygląda dobrze na każdym tle.",
+ "w9u6g8uq": "Karta pokładowa",
+ "oa2901dc": "Pionowa, jak w portfelu w telefonie: trasa z godzinami, pola z wyróżnionym miejscem i kod QR na odcinku.",
+ "a8bzxdsg": "Wejściówka na wydarzenie i bilet autobusowy",
+ "vywbpc5x": "Poziomo, z odcinkiem po prawej. Własny nagłówek i kolor; bilet autobusowy używa transport=\"directions_bus\".",
+ "8cq4o1xw": "Tytuł na kolorowym pasku: linia lotnicza, wydarzenie, film",
+ "imbqazrl": "Wiersz pod tytułem",
+ "uct7wd28": "Kolor paska: rola (primary, secondary, tertiary, error, success) lub dowolny kolor CSS",
+ "l3o680yo": "{ code, name?, time? }, gdzie zaczyna się podróż",
+ "bhj31lha": "{ code, name?, time? }, gdzie się kończy",
+ "89z8cakw": "Material Symbol między from i to (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } w siatce",
+ "g4nyvbmh": "Odcinek obok części głównej albo pod nią, jak w karcie pokładowej w telefonie",
+ "y8ccpagh": "Szerokość odcinka w orientacji poziomej",
+ "4rff6mkr": "Promień wycięć przy perforacji, w px",
+ "2l3x4sns": "Zastępuje wiersz tytułu na pasku (logo, chip ze statusem)",
+ "ihf5tyn2": "Treść części głównej, pod trasą i polami",
+ "ydrkf2k3": "Treść odrywanego odcinka: kod QR, kod kreskowy, numer"
+}

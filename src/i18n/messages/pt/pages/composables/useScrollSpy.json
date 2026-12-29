@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "O motor por trás do MScrollSpy, para sua própria marcação: qual seção de uma página ou de uma caixa com rolagem está sendo lida. A ativa é a última seção cujo topo passou da linha de deslocamento e, no fim da rolagem, a última seção tem prioridade mesmo que seja curta demais para chegar lá. Um IntersectionObserver nessa linha detecta as passagens, e um listener de rolagem passivo cobre o resto. Não é uma API do M3 (um extra).",
+ "4ocoomfd": "Uma barra de capítulos",
+ "1kmq4czu": "Uma barra fixa dentro da caixa mostra o capítulo sendo lido; os botões dela saltam com scrollTo. O deslocamento é a altura da barra.",
+ "elskoshc": "Acompanha qual seção está sendo lida; para quando o componente é desmontado. Não faz nada no servidor",
+ "r4ptfsf4": "Um seletor CSS (buscado dentro de root quando este é um elemento) ou um array de elementos e/ou ids, na ordem do documento",
+ "hf1ber7c": "O contêiner de rolagem (padrão: o ancestral com rolagem mais próximo da primeira seção, ou a janela)",
+ "m4atbbqm": "Px do topo da área de rolagem até a linha que uma seção precisa passar, p. ex., um cabeçalho fixo; scrollTo também para as seções ali (padrão: 0)",
+ "0wbb5664": "Mantém o hash da URL em dia; 'push' adiciona uma entrada no histórico a cada scrollTo, e rolar à mão substitui a atual. Um hash que indica uma seção no início rola até ela (padrão: false)",
+ "c358radn": "Id da seção ativa, null acima da primeira",
+ "w4r4bodm": "O índice dela em targets, -1 acima da primeira",
+ "o5cwvgfj": "Ids das seções encontradas",
+ "itdna7rc": "Rola uma seção até a linha de deslocamento (suave por padrão, instantâneo com movimento reduzido). Ela fica ativa até a rolagem terminar ou o usuário rolar, sem piscar pelas seções do caminho",
+ "kqkkp994": "Busca as seções de novo depois que o conteúdo muda"
+}

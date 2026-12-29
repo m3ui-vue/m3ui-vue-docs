@@ -1,0 +1,16 @@
+{
+ "jr4irlks": "Idioma BCP-47 dos números; padrão: o locale do app",
+ "c8i0n0ar": "A amostra; valores não finitos são ignorados",
+ "bfds4c0k": "As estatísticas resumidas de uma amostra em um relance: contagem, média, mediana, moda, desvio padrão, quartis, mínimo e máximo, formatados com <0>Intl.NumberFormat</0> no idioma do app. Os quartis são calculados como nas planilhas (<1>QUARTILE.INC</1>), e o desvio padrão é o amostral (n − 1). De <2>/math</2>; o motor também é exportado (<3>statsSummary</3>, <4>quantile</4>, <5>median</5>, <6>mode</6>…).",
+ "amsqx12z": "Blocos de resumo",
+ "ftbe5ap6": "Minutos que uma mesa esperou pelo pedido. Os blocos preenchem a largura; uma amostra sem valores repetidos informa que não tem moda.",
+ "hnvf1rjz": "Moeda, em lista",
+ "p08khk3b": "format vale para todos os valores, menos a contagem; stats escolhe quais e em que ordem.",
+ "etjq9ssx": "Rótulos e slot personalizados",
+ "zacfjb9o": "labels renomeia estatísticas; #stat desenha um valor do seu jeito.",
+ "0wspmmzt": "Quais estatísticas exibir, em ordem. Também sum, variance, range e iqr",
+ "qyeyq7o0": "Blocos em uma grade que se ajusta à largura, ou linhas de rótulo e valor",
+ "jk5ur7va": "Opções de Intl.NumberFormat para os valores (a contagem aparece sempre como número inteiro)",
+ "690f8ta0": "Seus próprios rótulos para algumas estatísticas ({ sd: 'σ' })",
+ "0msdps9t": "Uma estatística desenhada do seu jeito: stat é a chave (mean, sd…), value o número (ou o array das modas), text ele formatado"
+}

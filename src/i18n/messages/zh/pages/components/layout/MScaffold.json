@@ -1,0 +1,20 @@
+{
+ "112t01fp": "某个 snackbar 已关闭，以及关闭方式",
+ "mutgpug4": "文本按钮；按下后以 'action' resolve",
+ "fnn8maxa": "关闭（✕）按钮",
+ "y5nzuw6g": "4s、10s、直到手动关闭，或指定 ms。默认为 short，有操作时默认为 indefinite（与 Compose 相同）。指针位于 snackbar 上方或焦点在其中时，不会计时",
+ "pbjblq6a": "Material 3 的应用框架，移植自 Compose 的 <0>Scaffold</0>：顶部应用栏、在上下栏之间滚动的内容、底部栏、位于底部栏上方 16dp 的悬浮操作按钮，以及一个 snackbar host。它按 Compose 的位置在 FAB 上方逐个显示 snackbar（设置 <1>snackbar-placement=\"above-bar\"</1> 时，则紧贴底部栏上方显示，FAB 会上移让位，与 Gmail 相同），并告诉你用户是否按下了操作。没有底部栏时，FAB 和 snackbar 会避开手机的手势条。滚动元素会传给顶部栏 slot，因此 <2>MTopAppBar</2> 可以随内容滚动而隐藏或变色。它自身没有尺寸：请为它设置（整个应用用 <3>h-dvh</3>）。<4>MAppLayout</4> 是另一种应用外壳，带有抽屉式导航栏；本组件则遵循 Compose 的位置和 snackbar 行为。",
+ "o9fckmoz": "滚动列表：顶部栏会隐藏，再回来（enter-always）。按下某一行的归档按钮：snackbar 显示在 FAB 上方，FAB 保持不动（Above bar：紧贴底部栏上方，FAB 上移让位）；Undo 会恢复该行。也试试 FAB 的各个位置。",
+ "v37iv49r": "FAB 的位置：start、center 或 end，位于底部栏上方 16dp；或 end-overlay，叠在底部栏上（距底部 16dp）",
+ "yjnts3lh": "snackbar 显示的位置。above-fab（Compose 的 Scaffold）：在 FAB 上方，没有 FAB 时在底部栏上方，不会遮住底部栏，FAB 保持不动。above-bar（Gmail）：紧贴底部栏上方，FAB 上移让位",
+ "sgw2cn47": "让内容、FAB 和 snackbar 避开设备的安全区域（刘海、手势条、圆角），与 Compose 的 contentWindowInsets 相同：内容两侧都会留出内边距，顶部 / 底部则仅在没有顶部 / 底部栏自行处理时才留出",
+ "jf1o7feg": "来自 useSnackbarHost() 的 snackbar 队列（Compose 的 Scaffold(snackbarHost = { SnackbarHost(hostState) })）：任何代码都可以调用它的 showSnackbar()，由 scaffold 在自己的位置显示。不设置时，scaffold 使用自己的队列，可通过模板引用上的 showSnackbar() 使用。不用 scaffold 显示 snackbar 请参见 MSnackbarHost",
+ "3n3w4uar": "顶部应用栏。把 scrollTarget 传给 MTopAppBar 的 scroll-target，它的 scroll-behavior 就会跟随内容",
+ "jow0xjuq": "内容。在上下栏之间自行滚动",
+ "54kl4lbe": "导航栏、底部应用栏或工具栏",
+ "wnh0ytg3": "悬浮操作按钮",
+ "qjyz1e7u": "自行绘制 snackbar（Compose 的 SnackbarHost(snackbar = ...)）。data 是当前所显示的 { message, actionLabel, withDismissAction, duration, actionOnNewLine }；调用 performAction() 或 dismiss() 可关闭它。仍然在同一位置逐个显示，并带动画",
+ "3i07s11u": "在 FAB 上方显示一个 snackbar（排在已显示的之后），设置 snackbar-placement=\"above-bar\" 时则在底部栏上方，并以关闭方式 resolve",
+ "cevj76jx": "关闭屏幕上的 snackbar",
+ "4ve5qn1n": "把操作（和关闭按钮）单独放在消息下方的一行，适合较长的消息或操作标签"
+}

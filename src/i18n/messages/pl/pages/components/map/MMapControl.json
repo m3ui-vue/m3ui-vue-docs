@@ -1,0 +1,16 @@
+{
+ "89ogzfuw": "Twoja własna kontrolka w rogu <0>MMap</0>, ułożona razem z kontrolkami MapLibre. Jako grupa kontrolek (domyślnie) nadaje przyciskom z ikoną wygląd M3 przycisków powiększenia; bez tego możesz umieścić w niej cokolwiek. Dodaj #panel, a przycisk w kontrolce rozwinie ją w miejscu w twoją własną treść, z rozmiarem otwieranym i zamykanym na sprężynie.",
+ "7708875v": "Grupa kontrolek",
+ "ya8fc1ps": "Przyciski z ikoną, każdy z własnym handlerem kliknięcia, w wyglądzie przycisków powiększenia: aria-pressed oznacza aktywny, a title staje się dymkiem z biblioteki. Tutaj przechylenie 3D i powrót na północ, przez v-model widoku w komponencie MMap.",
+ "50dpxiqc": "Rozwijanie w panel",
+ "by6lapx5": "Przycisk, który rozwija się w swoim rogu w twój własny panel: tutaj wybór stylu mapy. Rozmiar otwiera się i zamyka na sprężynie, a przycisk pod spodem przesuwa się razem z nim. Zamyka go ✕, Escape lub naciśnięcie poza nim; podąża za nim v-model:expanded.",
+ "7j0yjs1y": "Cokolwiek w rogu",
+ "66cxnwp8": "Z :group=\"false\" kontrolka nie ma ramki: tutaj karta M3 z suwakami obrotu i przechylenia mapy, złożona z komponentów biblioteki i podłączona przez useMap(). Działa w obie strony: obróć lub przechyl mapę prawym przyciskiem myszy, przeciąganiem z Ctrl lub dwoma palcami, a suwaki też się przesuną.",
+ "c1qby15y": "Róg, w którym układa się razem z kontrolkami MapLibre.",
+ "a11rvld4": "Grupa kontrolek jak przyciski powiększenia: przyciski w środku dostają ten sam wygląd M3 (aria-pressed dla aktywnego, title dla dymku). false dla czegokolwiek innego, bez ramki: karty, paska wyszukiwania, legendy, MFab…",
+ "l7yo40sx": "Rozwinięta w swój #panel (v-model:expanded).",
+ "gogj427j": "Animuje rozmiar na sprężynie, gdy zmienia go treść (rozwinięcie lub cokolwiek innego), więc kontrolki poniżej przesuwają się razem z nim.",
+ "s9fntj9q": "Panel się otworzył lub zamknął (przez toggle, close, Escape lub naciśnięcie poza nim): obsługuje v-model:expanded.",
+ "4fb0psuh": "Treść kontrolki. Gdy jest #panel, w zakresie slotu są expanded i toggle: wywołaj toggle ze swojego przycisku.",
+ "oprnyjuh": "W co kontrolka rozwija się w miejscu, na własnej powierzchni (twoje przyciski w środku zachowują swój wygląd). Zakres: close."
+}

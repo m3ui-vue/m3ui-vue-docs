@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Brak propsów",
+ "qv19tje1": "Rozsuwa sąsiednie elementy flex – renderuje prosty div z <0>flex: 1</0>. Użyj go wewnątrz MFlex/MStack (lub dowolnego kontenera flex), aby przesunąć grupę elementów na przeciwległą krawędź.",
+ "2sltqh9d": "Odstęp elastyczny",
+ "z6kugha0": "Rozsuwa elementy w kontenerze flex (flex: 1).",
+ "5y5bdznj": "MSpacer renderuje prosty div z flex-1, bez konfigurowalnych propsów."
+}

@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "Une carte MapLibre et les composants qui s’y placent : marqueurs, popups, GeoJSON, contrôles, listes de calques d’après les conventions du style, identification, survol, mesures, filtres et recherche. Le tout depuis le point d’entrée /map, avec maplibre-gl comme dépendance peer facultative.",
+ "ort5bt19": "Une carte MapLibre pour n’importe quel style, sa vue en v-model, avec des contrôles M3 qui suivent le thème.",
+ "3whvx19n": "Une épingle de la couleur du thème ou votre propre contenu en un point, déplaçable, avec un popup.",
+ "v1xkdxh9": "Un popup avec votre propre contenu en un point de la carte.",
+ "3rrc28g5": "Du GeoJSON dessiné aux couleurs du thème, ou avec vos propres calques, cliquable.",
+ "ketp00zs": "De nombreux points regroupés en bulles chiffrées qui se divisent quand vous zoomez.",
+ "318vvg6s": "Un trajet de livraison ou de voyage : le parcouru et le restant, les arrêts, et un véhicule qui avance sur la route.",
+ "juk4vsby": "Votre propre contrôle dans un coin : des boutons icônes, tout autre contenu, ou un bouton qui se déplie en panneau.",
+ "ru0m2iz2": "Une liste de calques d’après les conventions du style : groupes, visibilité, opacité et légendes.",
+ "hnilfweh": "Un sélecteur à vignettes pour les fonds de carte du style.",
+ "qtumtykk": "Cliquez sur une entité pour voir ses données mises en forme, dans un popup ou votre propre panneau.",
+ "1ohpu281": "Les résultats d’identification sous forme de cartes d’information, où vous voulez.",
+ "vkzhv3qt": "Un résumé des entités sous le pointeur, avec son propre bouton bascule.",
+ "dbyh7tpf": "Mesurez des distances et des surfaces, modifiables, avec des étiquettes M3.",
+ "fu38wa2v": "Dessinez et modifiez des points, des lignes et des polygones, en GeoJSON dans un v-model.",
+ "ztseod2b": "Filtrez un calque selon les valeurs d’une propriété, sous forme de chips.",
+ "fzd6iu46": "Une carte de recherche de lieux, avec Nominatim ou votre propre géocodeur.",
+ "6iywed4n": "Un champ d’adresse avec recherche de lieux pour tout formulaire ; le lieu choisi, avec ses coordonnées, est le v-model."
+}

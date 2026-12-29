@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Fonctions utilitaires",
+ "wap8eqte": "Un éditeur d’expressions cron qui n’oblige personne à se souvenir de cron : des contrôles pour les planifications courantes, l’expression elle-même pour tout le reste, une phrase qui dit ce qu’elle signifie dans la langue de l’application et ses prochaines exécutions. Les noms des jours et des mois viennent du navigateur, dans la langue de la locale. Quand les deux champs de jour sont définis, un jour qui correspond à l’un ou à l’autre déclenche l’exécution, comme avec crontab.",
+ "5pgobzn1": "Une tâche planifiée",
+ "vtsn2r0g": "Une sauvegarde nocturne, tous les jours à 2:00. Passez à Hebdomadaire et choisissez des jours, ou à Personnalisé et saisissez n’importe quelle expression ; la phrase et les prochaines exécutions suivent.",
+ "cf41clzu": "Sans les contrôles, et les fonctions utilitaires",
+ "e9fr8qdq": "Avec builder désactivé, il reste l’expression et sa phrase. En dessous, describeCron() sur quelques expressions, dans la langue de ce site : changez-la dans la barre supérieure.",
+ "ydyp2sa7": "L’expression (v-model) : minute heure jour-du-mois mois jour-de-la-semaine, avec *, des plages a-b, des pas */n, des listes, des noms (JAN, MON) et des macros (@daily, @weekly, @monthly, @yearly, @hourly). Seules les expressions valides sont émises.",
+ "8vrbv8ib": "Des contrôles pour les planifications courantes au-dessus de l’expression : toutes les quelques minutes, toutes les heures, chaque jour, certains jours de la semaine, un jour du mois ; tout le reste est Personnalisé.",
+ "uo2ttagx": "Nombre de prochaines exécutions à lister en dessous (0 : aucune).",
+ "jdkb8my5": "Le libellé du champ ; par défaut, « Expression cron » dans la locale.",
+ "fav0l1hl": "Style de champ, pour tous ses champs (le sélecteur d’heure aussi).",
+ "kvn7py8o": "Le désactive.",
+ "t26998f6": "Dans un MForm ou avec rules, une expression doit être définie",
+ "r2aa2t3x": "L’expression a changé (valides uniquement ; tant que le texte ne l’est pas, le champ affiche une erreur à la place).",
+ "z8z9f6gj": "Une phrase dans la langue de la locale : describeCron('0 9 * * 1-5', useLocale()) → « À 09:00, lundi à vendredi ». null si l’expression n’est pas valide.",
+ "nhk45556": "Ses prochaines exécutions, sous forme de Date en heure locale (dans les quatre ans).",
+ "s3q3v8bb": "Les valeurs que chaque champ autorise, ou null ; si elle est valide."
+}

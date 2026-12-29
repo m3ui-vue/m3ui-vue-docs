@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "Un panel de datos que cada persona reordena: arrastra un widget para moverlo (los demás le hacen lugar y suben) o arrastra su esquina para cambiarle el tamaño, todo con resortes. Con el dedo, un widget se levanta con una pulsación larga, así la página se sigue desplazando; el teclado también lo hace todo (Space, flechas, Shift y flechas, Escape). La disposición es el v-model, en celdas de la cuadrícula, lista para guardar; el contenido es tuyo. En espacios angostos se apila en una columna. Las funciones de disposición (moveItem, compactLayout, normalizeLayout) también se exportan.",
+ "fk8irvrh": "Un panel de analítica",
+ "h2whgubb": "Mueve una tarjeta por su barra de título (handle), cambia su tamaño desde la esquina, o llega a una con Tab y presiona Space. El aviso fijado es static: los demás fluyen a su alrededor. Desactiva la edición para bloquearlo.",
+ "oysh6zsr": "Tu propia pantalla de inicio",
+ "boo8ttw1": "Widgets de distintos tipos que se adaptan a su tamaño: ensancha el del clima para ver el pronóstico, el reloj para los segundos y el equipo para los nombres (container queries). Las casillas y la nota funcionan sin iniciar un arrastre. Agrega widgets desde el catálogo y quítalos con su ✕ (data-dashboard-action); la disposición se guarda en este navegador.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } en celdas (v-model); tus otros campos se conservan. Los datos superpuestos o fuera de rango se corrigen.",
+ "71dohmmv": "Columnas.",
+ "i2nvi53d": "La altura de una fila y la separación entre celdas, en px.",
+ "uzyj6i94": "Permite mover los widgets y cambiarles el tamaño (con el mouse, una pulsación larga con el dedo o el teclado).",
+ "neq8mw7g": "Un tirador para cambiar el tamaño en la esquina de cada widget.",
+ "0nf3ga7z": "Inicia el arrastre solo desde un elemento que coincida con este selector (una barra de título), en lugar de cualquier parte del widget.",
+ "uq6dqo89": "Por debajo de este ancho (el de la propia cuadrícula), los widgets se apilan en una columna, en orden de lectura.",
+ "jxetseu4": "La disposición cambió: guárdala.",
+ "pfgh8ewi": "El contenido de un widget. Los controles que contiene (botones, enlaces, inputs, [data-dashboard-action]) no inician un arrastre."
+}

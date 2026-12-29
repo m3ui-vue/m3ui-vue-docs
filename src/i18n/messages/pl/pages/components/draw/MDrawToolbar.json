@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Cofanie i ponawianie",
+ "vj2vkeui": "Pływający pasek narzędzi do MDrawCanvas: zaznaczanie i przesuwanie, pióra, gumki, kształty (z przełącznikiem wypełnienia), tekst, kolory (próbki i selektor koloru dla każdego innego), rozmiary, cofanie i ponawianie oraz usuwanie, gdy coś jest zaznaczone. Umieść go w slocie domyślnym płótna; znajduje się na dole pośrodku (przenieś go, stylując jego element główny). Z <0>/draw</0>.",
+ "b4ehesuj": "Własne narzędzia i kolory",
+ "4ktzdd2c": "Mniej narzędzi, własna paleta i przycisk Fit w slocie end, który wywołuje fitView() płótna.",
+ "u17r9pe6": "Dostępne narzędzia. Pióra, gumki i kształty mają po jednym wspólnym przycisku (pamięta ostatni wybór) z menu dla pozostałych",
+ "9ignod4b": "Próbki kolorów",
+ "gr3n9n7s": "Dostępne rozmiary",
+ "pth43lw3": "Przycisk, który otwiera MColorPickerModal dla dowolnego koloru; pokazuje bieżący kolor, gdy nie ma go wśród próbek",
+ "k8orawlp": "Twoje własne kontrolki na początku",
+ "k6x7bjv9": "Twoje własne kontrolki na końcu"
+}

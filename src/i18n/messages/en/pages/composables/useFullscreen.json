@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Puts the page in fullscreen and follows the user leaving it. The whole page goes fullscreen, not one element, so the part of your layout that should grow does it with CSS while the menus, dialogs and tooltips around it keep working. Without the Fullscreen API (iPhone) <0>isFullscreen</0> still flips and Escape turns it off, so a layout that grows by CSS works there too; the same when the browser refuses it (an iframe without allowfullscreen). An Escape that closes a dialog or a menu first doesn't leave fullscreen.",
+ "7qn06ua8": "A panel that takes the screen",
+ "wz62epdg": "The panel covers the screen while isFullscreen is on. Open the menu while in fullscreen: it shows above it.",
+ "1egu035k": "Browsers only grant fullscreen from a user gesture: call <0>enter</0> or <1>toggle</1> from a click or a key. Refused, it keeps the state alone, as without the API",
+ "mjijm2i3": "With your own element as <0>target</0>, the library's menus, tooltips, dialogs and effects move into it while it's fullscreen (only it is drawn then)",
+ "wwnf5nfd": "Leaving the component that called it leaves fullscreen",
+ "sxvakkrl": "Fullscreen for the page or an element of it, following the user leaving it (Esc, the back gesture)",
+ "dpl5os6o": "What goes fullscreen. Default the whole page (<html>): your layout decides what grows, and dialogs and menus teleported to <body> keep showing",
+ "xwdtjfki": "On while fullscreen. Writable: setting it enters or leaves, so MFloorPlan's v-model:fullscreen can take it as is. Or grow your layout with it",
+ "sekei9xs": "Whether the browser has the Fullscreen API (false on iPhone Safari)",
+ "6xq7whlb": "Asks the browser (from a click or a key: browsers refuse it otherwise), with its navigation UI hidden on phones"
+}

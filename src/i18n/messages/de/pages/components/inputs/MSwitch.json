@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "Mit Beschreibung",
+ "yqn07u3f": "Zusatztext unter der Beschriftung; Screenreader lesen ihn als Beschreibung vor",
+ "xki7p51u": "Ein Schalter mit optionaler Beschriftung, 4 semantischen Farben und beiden Icon-Varianten von M3. Klicke ihn an oder zieh den Griff hinüber: Beim Loslassen rastet er auf der näheren Seite ein oder auf der, zu der du ihn geschnippt hast. Mit der Tastatur schaltet ihn Leertaste oder Enter um.",
+ "2gya75pj": "Schalter mit Beschriftungen.",
+ "4d6js38a": "Farben des Schalters",
+ "zn4ti6ac": "Dieselben 4 benannten Farben wie bei MCheckbox/MRadio, angewendet auf Spur, Griff und das Icon im eingeschalteten Zustand.",
+ "78kpukzd": "Ohne Icon",
+ "wc602rsj": "M3 hat offiziell zwei Varianten des Schalters – mit einem Haken-Icon im Griff (hier der Standard, aus Gründen der Abwärtskompatibilität) und ohne (in Compose der eigentliche Standard – übergib icon=false, um ihm zu entsprechen).",
+ "khkmu5yd": "Icons im Griff",
+ "o0is3q4m": "thumbContent aus Compose: checkedIcon und uncheckedIcon setzen ein beliebiges Material Symbol in den Griff (16dp, SwitchDefaults.IconSize). Mit einem Icon für den ausgeschalteten Zustand bleibt der Griff auch dann 24dp groß. Für alles andere bekommt der Slot #thumb { checked } und behält die Icon-Farben (on-primary-container an, surface-container-highest aus).",
+ "8x9phnuh": "description ergänzt Zusatztext unter der Beschriftung, den Screenreader als Beschreibung des Schalters vorlesen.",
+ "vaff30w4": "Schaltzustand (v-model)",
+ "y5bru1xx": "Deaktiviert den Schalter",
+ "0rg51ecq": "Text der Beschriftung",
+ "vnsuq69p": "Farbe von Spur/Griff im eingeschalteten Zustand",
+ "mp3otnt9": "M3 hat offiziell zwei Varianten des Schalters – mit einem Haken-Icon im Griff und ohne (in Compose der eigentliche Standard). Für die schlichte Variante ohne Icon auf false setzen.",
+ "cvkd0c3l": "Material Symbol im Griff im eingeschalteten Zustand (thumbContent in Compose), anstelle des Hakens. Erscheint auch bei icon false",
+ "b09inp0p": "Material Symbol im Griff im ausgeschalteten Zustand (z. B. close). Der Griff bleibt dann ausgeschaltet 24dp groß, statt auf 16dp zu schrumpfen, wie in Compose mit Inhalt im Griff",
+ "yhfmidw6": "In einem MForm oder mit rules muss er eingeschaltet sein",
+ "pc62vc9f": "Inhalt im Griff anstelle der Icons (thumbContent in Compose; Scope { checked }). Bemessen für ein 16px-Icon (SwitchDefaults.IconSize); damit ist der Griff in beiden Zuständen 24dp groß"
+}

@@ -1,0 +1,18 @@
+{
+ "cjaskwy2": "Wzór składany przez KaTeX, w tekście zdania lub jako blok. Błędny TeX pokazuje swoje źródło w kolorze błędu, z komunikatem w dymku. Renderuje się też na serwerze. Z <0>/math-tex</0>, który wymaga <1>katex</1>:",
+ "zp1oy3kd": "W tekście i jako blok",
+ "tqlvimyl": "W tekście przyjmuje rozmiar i kolor tekstu; display wyśrodkowuje wzór w stylu blokowym, z opcjonalnym tag.",
+ "ldns14at": "Z wyrażenia",
+ "uuzwrova": "expr przyjmuje to, co wpisuje się w kalkulatorze, i zapisuje TeX (mathToTeX).",
+ "1ured8m3": "TeX na żywo",
+ "940vwowi": "Wpisz TeX: przy błędzie źródło pozostaje widoczne w kolorze błędu.",
+ "x1n5nn6z": "Dyrektywa v-math",
+ "xjzb9pbo": "Składa tekst samego elementu albo podany TeX. .display tworzy blok.",
+ "rcc1aavq": "Wzór w zapisie TeX",
+ "6jyznvm9": "Albo zwykłe wyrażenie (2x^2 - sqrt(x)/3), zapisywane za ciebie jako TeX; ignorowane, gdy ustawiono tex",
+ "in6yxdvt": "Osobny, wyśrodkowany blok w stylu blokowym zamiast wzoru w tekście",
+ "08y2xhds": "Twoje własne makra TeX: { '\\\\R': '\\\\mathbb{R}' }",
+ "3fldw9m0": "Co zapisuje KaTeX: złożony HTML i ukryty MathML dla czytników ekranu, sam HTML albo sam MathML (arkusz stylów niepotrzebny, prostszy wygląd)",
+ "9i5ljkwu": "Numer równania na końcu wzoru blokowego",
+ "7d50af9g": "Komunikat z KaTeX, gdy TeX nie daje się sparsować, a null, gdy znów się daje"
+}

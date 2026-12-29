@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Mostrar más",
+ "h3uzm37f": "Muestra y oculta su contenido animando la altura hasta el tamaño exacto del contenido, sin que tengas que medir nada. Mientras está cerrado, el contenido es inerte: el tabulador no se detiene en él y los lectores de pantalla no lo ven. Es lo que usa <0>MExpansionPanel</0> para abrirse; úsalo para cualquier \"mostrar más\" propio.",
+ "zocol0k4": "Lo alterna un botón tuyo; el registro muestra after-open y after-close cuando termina cada animación.",
+ "w53oia9f": "Si se muestra o no. Obligatoria.",
+ "yzsa0ou3": "Desmonta el contenido una vez cerrado (y lo vuelve a montar al abrir); por defecto permanece y conserva su estado.",
+ "j5sez800": "Duración de la animación en ms (la curva enfatizada de M3). Con movimiento reducido, el cambio es inmediato.",
+ "hj18xqa5": "Terminó la animación de apertura.",
+ "c3szf1qn": "Terminó la animación de cierre (después, el contenido se desmonta si usas unmountOnClose)."
+}

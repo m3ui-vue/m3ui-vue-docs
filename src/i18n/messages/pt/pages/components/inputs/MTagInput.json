@@ -1,0 +1,19 @@
+{
+ "ka3mev0g": "Texto do rótulo flutuante",
+ "dsj5vteo": "Placeholder da entrada",
+ "ooteiocx": "Texto de ajuda abaixo do campo",
+ "nyixjxak": "Nome do ícone do Material Symbols (ou qualquer conteúdo no slot #leading)",
+ "cbjjxjjv": "Atraso (ms) antes de emitir o evento @debounced",
+ "vi9dgix5": "Mostra um botão para limpar tudo",
+ "sx0u7ikw": "Digite e pressione Enter ou vírgula para adicionar uma etiqueta livre. Backspace com o campo vazio remove a última etiqueta.",
+ "ro1la7uk": "Entrada de etiquetas",
+ "awr911mr": "Digite e pressione Enter ou vírgula para adicionar etiquetas. Backspace remove a última.",
+ "tp2jvn0a": "Máximo de etiquetas e obrigatório",
+ "ewe668z5": "maxTags limita quantas etiquetas podem ser adicionadas; required acrescenta um asterisco ao rótulo.",
+ "9027g0l0": "Aplica debounce às mudanças de etiquetas. As etiquetas aparecem na hora, mas @debounced é emitido quando o usuário para de adicionar/remover.",
+ "wkh5klaf": "Array de etiquetas (v-model)",
+ "7z2p708q": "Número máximo de etiquetas permitido",
+ "p3sbn7fe": "Permite etiquetas repetidas",
+ "nxdpopq0": "Emitido sempre que uma etiqueta é adicionada ou removida; é o que faz v-model funcionar",
+ "m31ek8q0": "Emitido debounce ms depois que a lista de etiquetas para de mudar (só quando debounce > 0)"
+}

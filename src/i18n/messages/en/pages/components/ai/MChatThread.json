@@ -1,0 +1,16 @@
+{
+ "npyanksi": "The scrolling column of a chat. It keeps to the bottom while messages and streamed text come in, stops following the moment the user scrolls up to read, and shows a jump-to-latest FAB that takes them back down (and follows again). Give it a height (<0>flex-1</0> in a column, or a fixed one) and call <1>scrollToBottom()</1> after the user sends, so their own message is always in view. Not an M3 component.",
+ "fw48dgyp": "Following and jumping back",
+ "d3xg2s1c": "Ask: the long reply streams and the thread follows it. Scroll up while it streams: following stops and the FAB appears; press it to jump back.",
+ "jq9vycmu": "Follow new content while the user is at the bottom",
+ "dznph0p7": "How close to the bottom (px) still counts as at the bottom",
+ "da79lr7b": "Show the jump-to-latest FAB while scrolled up",
+ "s766egsp": "Classes for the box around the messages (padding, max width, gap)",
+ "saqejvmw": "A reply is streaming: marks the log busy so screen readers read it once complete",
+ "cpysj8sn": "The user reached or left the bottom",
+ "xa2hmi2m": "The messages",
+ "tolk7ahs": "Replaces the jump-to-latest FAB",
+ "wmyk4ml7": "Scrolls to the newest message and follows again; call it after the user sends",
+ "tj3979ue": "Whether the user is at the bottom (following)",
+ "lqpc63fi": "Follows to the bottom after a change it couldn't see, if the user is there"
+}

@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Page navigation: previous/next with an automatically computed range label, or the page numbers themselves (variant=\"pages\"). Its texts (“1–10 of 25”, “Page 1 of 3” and the buttons’ labels) come from the app’s locale.",
+ "b8o7pr7t": "Pagination",
+ "jxhirajg": "Page navigation with automatic page range calculation.",
+ "j61plxem": "Page numbers",
+ "pwv3vlyw": "variant=\"pages\" shows the first and last page, the current one with siblings on each side, and a gap (…) only where it hides two or more pages, so the bar keeps its width while you page through. showFirstLast adds jump-to-end buttons (in either variant); showRange adds the range label.",
+ "a42orl9h": "Small Total",
+ "3k6amkr8": "With a total smaller than perPage, there's only one page and both buttons stay disabled.",
+ "zktx2lhe": "Current page (1-based)",
+ "riyf444f": "Items per page",
+ "sxw8nbfc": "Total number of items",
+ "p94hobmr": "simple: range label + previous/next. pages: the page numbers between previous and next",
+ "0k20je2y": "With pages: how many pages show on each side of the current one before a gap (…)",
+ "dcpzqdib": "Adds first-page and last-page buttons at the ends",
+ "gd4pmw54": "With pages: also show the range label (“1–10 of 25”)",
+ "68u1k6za": "For narrow places (a phone): 'simple' drops the “Page 1 of 3” text (the range already says where you are), 'pages' shows no siblings around the current page and no range label. MTable and MDataTable set it once they're narrower than their mobileBreakpoint",
+ "awayqm3b": "Emitted when a page button is clicked — drive page with it for v-model-style two-way binding"
+}

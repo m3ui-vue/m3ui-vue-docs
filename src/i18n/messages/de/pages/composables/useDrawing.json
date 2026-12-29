@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "Zustand und Aktionen des umgebenden MDrawCanvas, aus einer Komponente in seinem Standard-Slot: Die Toolbar und das Ebenen-Panel bauen darauf auf, und deine eigenen können es auch. Außerhalb davon stellt die Template-Ref des Canvas die Aktionen bereit. Aus <0>/draw</0>.",
+ "7vhmk742": "Eine eigene Seitenleiste",
+ "0zzhz6k1": "Eine vertikale Leiste mit ein paar Werkzeugen, einem Regler für die Größe und einem Seitenzähler, anstelle von MDrawToolbar.",
+ "8suj6h32": "Beschreibbar: Der Canvas zieht mit (und seine v-models werden aktualisiert)",
+ "81r0hnkm": "Die Zeichnung und die ausgewählten IDs",
+ "xdcesnv9": "Die Ebenen, unterste zuerst, und die, auf der neue Elemente landen",
+ "v5vono2e": "Seitenmodus",
+ "8a86bqos": "Bearbeitung",
+ "dfmwt6k6": "Die Zeichnung oder eine Seite als SVG-Text oder als PNG-Blob"
+}

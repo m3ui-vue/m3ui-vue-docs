@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0> 的一个版本，由 <1>MMarkdown</1> 把文字渲染为 markdown：标题、列表、表格、引用、链接，以及带高亮的代码块，每个代码块都有复制按钮。每收到一段流式内容就重新渲染，光标跟随最后一段。它位于 <2>@m3ui-vue/m3ui-vue/markdown</2>，这样 markdown-it（可选的对等依赖）就不会进入主入口。文字中的原始 HTML 绝不会被渲染。",
+ "ra6xkjtq": "流式 markdown",
+ "hy3lv078": "按下按钮重新以流式方式播放回复：表格、代码块和引用会随着文字到达逐渐成形。",
+ "ncldod4o": "MAiMessage 的所有 prop（role、content、streaming、smooth、name、avatar、avatarSrc、avatarIcon、actions、feedback、error）、事件和 slot，#content 除外",
+ "2vrcg0gg": "把单个换行转换为 <br>",
+ "ru514pke": "把纯文本 URL 变成链接"
+}

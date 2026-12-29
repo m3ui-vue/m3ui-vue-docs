@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "下拉列表，或带搜索的对话框（手机）。",
+ "v9ivt27w": "与 MAutocomplete 相同。",
+ "13gda9jb": "校验，与 MTextField 相同（参见 MForm）。",
+ "px59q9hy": "时区选择器：列出浏览器已知的所有 IANA 时区，标注 UTC 偏移和城市（\"UTC−03:00 · Buenos Aires\"），按偏移排序，可按城市、地区或偏移搜索（键入 −03 或 Tokyo）。v-model 是 IANA 名称，可直接用于 Intl 或你的服务器。偏移以当天为准，因此会随夏令时变化。基于 <0>MAutocomplete</0> 构建。",
+ "nr391gx4": "你的时区，以及那里的当前时间",
+ "x37t7oep": "detect 让第一个选择器初始为此浏览器的时区；下面一行按所选时区显示当前时间。第二个是普通的，带提示文字。",
+ "nal3rf92": "IANA 时区名称（v-model）：'America/Argentina/Buenos_Aires'。",
+ "bxfauyku": "v-model 为空时，初始使用用户自己的时区。",
+ "seiz0r8u": "只显示这些时区，而不是浏览器已知的全部时区。",
+ "yyfrmjkh": "默认为 locale 中的“时区”。",
+ "jvuhc3p8": "选择了时区（附带 IANA 名称），或已清除。"
+}

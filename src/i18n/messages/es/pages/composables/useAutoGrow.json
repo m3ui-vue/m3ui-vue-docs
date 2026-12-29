@@ -1,0 +1,14 @@
+{
+ "dfnw2rpw": "Hace que tu propio <0><textarea></0> crezca con su texto: un campo para escribir en un chat, una caja de comentarios, un editor de publicaciones. Las filas se miden a partir del interlineado, el padding y el borde del propio textarea, así que funciona con cualquier estilo. Para un campo de formulario con etiqueta, el <1>autoGrow</1> de MTextField hace lo mismo.",
+ "1ad4e4rx": "Campo de mensaje de un chat",
+ "t6v338ff": "Una línea para empezar, hasta cinco, y después hace scroll. Enter envía (Shift+Enter agrega un salto de línea) y el campo se encoge de nuevo al vaciarse.",
+ "6sfelewn": "Define el alto y el overflow del textarea con estilos en línea; deja el alto en sus manos (sin clases h-* ni max-h-*)",
+ "qhnk54r1": "Al cambiar el ancho, el texto se reacomoda, así que vuelve a medir cuando el textarea se ensancha o se angosta",
+ "tj3ap698": "Llámalo dentro de <0>setup</0>: suelta el textarea cuando el componente se desmonta",
+ "pu41rahk": "Hace crecer un <textarea> con su texto, entre minRows y maxRows filas, con scroll a partir de la última",
+ "kycwjdpx": "El textarea: sirve una ref de template, también el de uno que aparece más tarde (en un diálogo)",
+ "duhmvbjj": "Mínimo de filas al que se encoge (1 por defecto)",
+ "lm9kc0va": "Máximo de filas al que crece; a partir de ahí hace scroll. Sin definir, crece sin límite",
+ "i940icjf": "El texto, para cuando cambia sin que nadie escriba (se vacía al enviar, se inserta un emoji): el alto lo sigue. Lo que se escribe se sigue solo",
+ "q1gniihs": "Vuelve a medir, para cualquier otra cosa que cambie el texto o su estilo"
+}

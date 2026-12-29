@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "Type Scale",
+ "bkaj81pk": "Emphasized",
+ "20xtc8dz": "Text color",
+ "e8eqdl11": "Text alignment",
+ "rjdhqidj": "Truncate text with ellipsis on overflow",
+ "q1awq1m6": "Renders any of the 15 Material 3 typography variants, with an auto-selected semantic HTML tag.",
+ "aiha4eoc": "All 15 Material 3 typography variants.",
+ "7gpeimhn": "M3 Expressive pairs every style with an emphasized twin: the same size, line height and tracking, a heavier weight. Add -emphasized to any variant, e.g. for the selected item, a key number or a hero headline.",
+ "8ed49ks2": "Colors & Weight",
+ "xo11xe4o": "Different color and weight combinations.",
+ "6p7tukad": "Truncation",
+ "xrbhylpw": "Single-line truncation and multi-line clamping.",
+ "7dic27c6": "Typography variant from the Material 3 type scale; add -emphasized (headline-large-emphasized…) for the M3 Expressive heavier twin",
+ "073pkw0n": "HTML tag to render (auto-selected based on variant — h1/h2/h3 for display/headline, p for title/body, span for label)",
+ "27wal95f": "Clamp text to a specific number of lines",
+ "gd4lui7c": "Font weight override"
+}

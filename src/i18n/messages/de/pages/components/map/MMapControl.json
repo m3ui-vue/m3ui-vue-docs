@@ -1,0 +1,16 @@
+{
+ "89ogzfuw": "Dein eigenes Bedienelement in einer Ecke einer <0>MMap</0>, gestapelt mit denen von MapLibre. Als Gruppe (Standard) bekommen Icon-Buttons den M3-Look der Zoom-Buttons; ohne Gruppe ist alles erlaubt. Gib ihm ein #panel, und ein Button darin klappt das Bedienelement an Ort und Stelle zu deinem eigenen Inhalt auf, wobei seine Größe federnd wächst und schrumpft.",
+ "7708875v": "Eine Gruppe von Bedienelementen",
+ "ya8fc1ps": "Icon-Buttons mit je einem Klick-Handler, im Look der Zoom-Buttons: aria-pressed kennzeichnet den aktiven, und ein title wird zum Tooltip der Bibliothek. Hier 3D-Neigung und zurück nach Norden, über die v-models der Ansicht von MMap.",
+ "50dpxiqc": "Zu einem Panel aufklappen",
+ "by6lapx5": "Ein Button, der in seiner Ecke zu einem eigenen Panel aufklappt: hier eine Auswahl für den Kartenstil. Seine Größe öffnet und schließt sich federnd, und der Button darunter wandert mit. Es schließt sich über sein ✕, mit Escape oder durch Drücken außerhalb; v-model:expanded folgt ihm.",
+ "7j0yjs1y": "Alles Mögliche in einer Ecke",
+ "66cxnwp8": "Mit :group=\"false\" ist das Bedienelement schlicht: hier eine M3-Karte mit Schiebereglern für Drehung und Neigung der Karte, aus Komponenten der Bibliothek gebaut und über useMap() verbunden. Sie folgt der Karte in beide Richtungen: Dreh oder neige sie mit der rechten Maustaste, mit Strg + Ziehen oder mit zwei Fingern, und die Schieberegler bewegen sich mit.",
+ "c1qby15y": "Die Ecke, gestapelt mit den Bedienelementen von MapLibre.",
+ "a11rvld4": "Eine Gruppe von Bedienelementen wie die Zoom-Buttons: Buttons darin bekommen denselben M3-Look (aria-pressed für den aktiven, title für den Tooltip). false für alles andere, schlicht: eine Karte, eine Suchleiste, eine Legende, ein MFab…",
+ "l7yo40sx": "Zu seinem #panel aufgeklappt (v-model:expanded).",
+ "gogj427j": "Die Größe federn lassen, wenn sich die Größe des Inhalts ändert (beim Aufklappen oder sonst), sodass die Bedienelemente darunter mitwandern.",
+ "s9fntj9q": "Das Panel wurde geöffnet oder geschlossen (über toggle, close, Escape oder Drücken außerhalb): Grundlage für v-model:expanded.",
+ "4fb0psuh": "Der Inhalt des Bedienelements. Mit einem #panel hat sein Scope expanded und toggle: Rufe toggle aus deinem Button auf.",
+ "oprnyjuh": "Wozu das Bedienelement an Ort und Stelle aufklappt, auf einer eigenen Oberfläche (deine Buttons darin behalten ihren Look). Scope: close."
+}

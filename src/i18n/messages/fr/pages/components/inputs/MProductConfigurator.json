@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "Code ISO 4217 pour mettre en forme les prix",
+ "qa4jv2b2": "Désactive tout",
+ "uw1cbyv4": "La sélection a changé",
+ "ayhq71du": "Choisit la variante et les suppléments d’un produit, avec le prix mis à jour en direct : la cuisson, l’accompagnement et les suppléments d’un plat, la taille et la couleur d’une chemise, les boissons d’un menu. Un groupe est à choix unique, à choix multiple avec un min/max, ou avec une quantité par option, affiché sous forme de liste, de chips ou d’échantillons de couleur. <0>isAvailable</0> barre les combinaisons qui n’existent pas, et le bouton d’ajout reste désactivé tant que la règle de chaque groupe n’est pas respectée.",
+ "o7ats6o6": "Plat de restaurant",
+ "vtyxj6u5": "Des choix uniques obligatoires, un accompagnement en chips avec supplément de prix, jusqu’à 3 suppléments (dont un épuisé) et jusqu’à 3 sauces comptées par option.",
+ "w23qwlh9": "Variantes de boutique avec stock",
+ "zc4a2q5l": "Des échantillons pour la couleur et des chips pour la taille. isAvailable consulte un tableau de stock : choisir Forest ne laisse que M et L, et choisir XS barre les couleurs qui n’existent pas dans cette taille.",
+ "0fuk962n": "Obligatoire. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "Sélection par clé de groupe : une chaîne (single), string[] (multiple) ou { option: count } (quantity)",
+ "ixrybrbc": "Prix avant les options",
+ "3gh9bpa1": "Unités (v-model:quantity) ; null masque le sélecteur de quantité",
+ "nxaa9fst": "Nombre maximal d’unités",
+ "fijkargv": "Libellé du bouton d’ajout, qui affiche le total ; sans lui, il n’y a pas de bouton",
+ "jd16aw96": "Barre les options qui n’existent pas avec le reste de la sélection",
+ "n8jxsjqb": "Au-dessus des groupes : la photo, le nom et la description du produit",
+ "jrq09yvx": "Remplace le libellé d’une option dans l’affichage list",
+ "r2bkwrot": "Remplace le bouton d’ajout",
+ "8l6uc2bf": "Le nombre d’unités a changé",
+ "eri3jyrs": "Appui sur le bouton d’ajout avec une sélection valide"
+}

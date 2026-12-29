@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Dirección del layout",
+ "a5nn1jky": "Un asistente de varios pasos, horizontal o vertical, con iconos, descripciones y estados opcional y de error.",
+ "afeykq0r": "Stepper horizontal",
+ "rmxckrrp": "Asistente de varios pasos con iconos y descripciones.",
+ "vsu1jcyv": "Pasos con error y opcionales",
+ "pcdakbow": "Un paso con error: true se muestra en el color de error con un icono de advertencia; optional: true agrega un texto 'Opcional' debajo de la etiqueta.",
+ "e1pavl34": "Stepper vertical",
+ "djfe7bpu": "Disposición vertical para descripciones de pasos más largas.",
+ "29bcw233": "Vertical con contenido por paso",
+ "g02r1te2": "Usa el slot dinámico #step-{i} para renderizar contenido propio (p. ej., un formulario) solo debajo del paso activo, en dirección vertical.",
+ "5fv0tnfc": "Índice del paso activo (desde 0), v-model",
+ "4hdbza27": "Definición de los pasos (ver el tipo más abajo)",
+ "25xa4vqx": "Con true, no se puede hacer clic en los pasos: el paso activo solo cambia desde fuera mediante v-model. Con false, se puede hacer clic en cualquier paso no activo para saltar a él.",
+ "kslt8fdp": "Solo en dirección vertical: contenido debajo de la etiqueta y la descripción de un paso mientras ese paso (índice i) es el activo, p. ej. #step-0, #step-1.",
+ "cphpjerf": "Título del paso",
+ "rle07z9q": "Texto secundario debajo de la etiqueta",
+ "1wca6i9x": "Icono de Material Symbols dentro del círculo (solo en los estados inactivo y activo)",
+ "z5jzvwq5": "Muestra un texto \"Opcional\" debajo de la etiqueta",
+ "3szuprv6": "Renderiza el círculo y la etiqueta en el color de error con un icono de advertencia"
+}

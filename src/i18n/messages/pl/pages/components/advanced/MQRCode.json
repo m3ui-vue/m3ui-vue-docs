@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Wymagana zależność peer",
+ "ol0qt5yi": "Dane do zakodowania. Wymagane – nie ma wartości domyślnej.",
+ "zitrki2m": "aria-label elementu svg. Domyślnie value",
+ "yy1hx8fq": "Renderuje kod QR jako SVG w kodzie strony – ostry w każdym rozmiarze, bez canvasu i plików graficznych. Dostępny z punktu wejścia <0>/qrcode</0>, więc nigdy nie obciąża głównego bundle'a.",
+ "h4mjzunu": "MQRCode wymaga qrcode-generator jako zależności peer. Zainstaluj ją poleceniem: <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "Generator kodów QR",
+ "1zqdm1eg": "Podstawowe użycie: wartość, rozmiar i etykieta dostępnościowa; w razie jej braku jako aria-label używana jest sama wartość.",
+ "jdwi6cef": "Styl modułów",
+ "j4ei8j1k": "moduleStyle steruje samymi modułami, niezależnie od rounded (które wpływa tylko na kontener). 'square' (domyślnie) to klasyczna siatka do skanowania; 'dots' zaokrągla każdy moduł – rogi zaokrąglają się tylko tam, gdzie moduł nie styka się z sąsiadem, więc połączone bloki, takie jak kwadraty wzorców pozycjonujących, pozostają pełne. Oba skanują się tak samo.",
+ "qet4hn6h": "size ustawia szerokość i wysokość w pikselach – kod jest rysowany od nowa (nie skalowany), więc moduły pozostają ostre w każdym rozmiarze i w obu stylach.",
+ "f40270ky": "Kolory, margines i zaokrąglenie",
+ "56o49ekb": "color/background zmieniają kolor modułów i tła, margin ustawia strefę ciszy (w modułach), a rounded włącza zaokrąglenie rogów samego kontenera.",
+ "19hlv7ty": "Szerokość/wysokość w pikselach (kwadrat)",
+ "t7vwqmkg": "Strefa ciszy wokół kodu, w modułach",
+ "0m6xqo86": "Wyższe poziomy tolerują większe uszkodzenie lub zasłonięcie kosztem gęstszego kodu",
+ "szfpw8z0": "Kolor ciemnych modułów",
+ "6ygzxlc1": "Kolor jasnych modułów / tła",
+ "ag4c52bh": "Zaokrągla zewnętrzne rogi kontenera",
+ "yqyuidya": "Klasyczna siatka pikseli do skanowania albo zaokrąglone moduły („dots”), które wyglądają łagodniej – nadal w pełni czytelne dla skanera",
+ "u8855o73": "Wyświetlany zamiast SVG, gdy value jest zbyt długie, aby zakodować je przy danym errorCorrectionLevel"
+}

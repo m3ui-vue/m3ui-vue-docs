@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "Un diálogo de confirmación ya armado sobre MDialog: título, mensaje, botones de cancelar y confirmar, un modo danger con color y un estado de carga, para que no tengas que hacer uno a mano por cada \"¿estás seguro?\". Para preguntar desde el código sin colocar ninguno, <0>useConfirm()</0> lo abre por ti y devuelve una promesa.",
+ "u9vc4yen": "Diálogo de confirmación",
+ "jlq9xups": "Diálogo de confirmación ya armado, con estado de carga y modo danger.",
+ "xhergexa": "Con un icono",
+ "9frcwcjb": "icon pone el icono principal de M3 encima del título, que entonces se centra, como un AlertDialog con icono. iconContentColor cambia su color (secondary por defecto).",
+ "8ujx4fso": "Sin el botón de cerrar",
+ "fgakuzdh": "Pon closable en false para ocultar la X del encabezado y obligar al usuario a pasar por Cancelar o Confirmar.",
+ "lwg32fse": "Cuerpo del mensaje de confirmación",
+ "lhplmwoq": "Etiqueta del botón de confirmar; si se omite, usa el texto del locale",
+ "lunpg77x": "Etiqueta del botón de cancelar; si se omite, usa el texto del locale",
+ "3h2vs7ty": "Color de error en el botón de confirmar, para acciones destructivas",
+ "qwaawple": "Muestra un spinner en el botón de confirmar y deshabilita cancelar",
+ "lt4ktstf": "Se pasa directamente al closable de MDialog: muestra u oculta el botón de cerrar (X) del encabezado",
+ "ungz7yh2": "Material Symbol que se muestra encima del título, como el icon del AlertDialog de M3 (24dp, color secondary); centra el título. El slot #icon acepta contenido propio en su lugar",
+ "dt3jhpxo": "Color del icono, como el iconContentColor de AlertDialog (por defecto, secondary): un rol de M3 o cualquier color CSS",
+ "myz3z8ou": "El icono principal, en lugar de la prop icon (el #icon de MDialog): centra el título",
+ "pvba9rpu": "Se emite cuando el diálogo debe abrirse o cerrarse — hace funcionar v-model",
+ "4jojutsh": "Se emite cuando se hace clic en el botón de confirmar; el diálogo sigue abierto hasta que quien lo usa pone modelValue en false (o quita loading)"
+}

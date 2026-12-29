@@ -1,0 +1,23 @@
+{
+ "7oiabrkw": "Pinta su contenido con un esquema de color propio, creado a partir de un color semilla o del color dominante de una imagen: el color de contenido de Material You, donde un álbum, un plato o una foto de perfil le dan color a su propia página. Todas las clases y componentes de M3 que hay dentro usan ese esquema, en claro u oscuro como el resto de la app, mientras el resto de la app conserva su paleta. También puede usar una de las paletas de la librería. Define el color del texto, pero ningún fondo.",
+ "ntanoa1g": "A partir de una semilla",
+ "i25ebiua": "Elige una semilla: todo lo que hay dentro de MScheme la sigue, incluidos los botones, chips, interruptores y controles deslizantes. La página que lo rodea conserva tu paleta.",
+ "n31wtylu": "A partir de una imagen",
+ "u0dighbb": "Con image, el color dominante de la foto se convierte en la semilla, elegido como Android elige el de un fondo de pantalla. El slot recibe la semilla que leyó.",
+ "0cnoj6ap": "Tu propia foto",
+ "jfrk8141": "seedFromImage() lee una semilla de una URL, un img, un ImageBitmap o un archivo que eligió el usuario. No se sube nada: la foto se lee en el navegador.",
+ "z75v7i8a": "Con palette, un bloque usa una de las paletas de la librería en lugar de un esquema generado: un selector de temas puede mostrarlos todos a la vez. Haz clic en uno para aplicarlo a todo el sitio.",
+ "wxqk1e08": "Los diálogos, hojas y menús lo siguen",
+ "bbt06dhs": "Las superficies que se abren desde dentro de un MScheme se teletransportan al body y aun así usan su esquema: diálogos, hojas inferiores y laterales, menús, tooltips y los popups de los selectores.",
+ "zbk3hfwn": "La misma semilla aplicada de seis maneras. tonal-spot es la que usa Android por defecto; content y fidelity conservan la propia semilla en los contenedores.",
+ "s31wlz0z": "seedFromImage y seedFromPixels",
+ "ygjktjbb": "<0>seedFromImage(source)</0> devuelve una promesa con el color semilla de la imagen (<1>#rrggbb</1>): pásalo a la prop <2>seed</2> de MScheme, a <3>generateScheme()</3> o a <4>useColorPalette().setSeed()</4> para dar color a toda la app a partir de un fondo de pantalla. Acepta una URL, un <5><img></5>, un <6>ImageBitmap</6> o un <7>Blob</7>, y reduce la imagen antes de leerla, así que las fotos grandes también son rápidas. <8>seedFromPixels(rgba)</8> hace lo mismo a partir de bytes RGBA (el <9>ImageData.data</9> de un canvas, un fotograma de video).",
+ "osals9z2": "Color semilla (#rrggbb) a partir del cual se crea el esquema",
+ "7oa0rtlc": "URL de una imagen cuyo color dominante se convierte en la semilla, elegido como Android elige el de un fondo de pantalla. Las imágenes de otro origen necesitan cabeceras CORS. seed tiene prioridad si se definen ambas",
+ "tgs4s0jh": "Una de las paletas (useColorPalette().palettes, incluidas las personalizadas), aplicada solo a este elemento con su propio CSS, en su contraste estándar. seed e image tienen prioridad si están definidas",
+ "n5y8w9et": "Cómo se reparte la semilla en el esquema; content y fidelity son las que más dejan ver el color de la propia semilla",
+ "jq2u2sw1": "Nivel de contraste: 0 estándar, 0.5 medio, 1 alto (-1 reducido)",
+ "xcza3ax0": "Elemento que se renderiza",
+ "w1o1l5as": "El color semilla leído de image",
+ "izapuxyg": "El contenido. Recibe { seed, ready }: la semilla en uso (la de la imagen, una vez leída) y si el esquema ya está aplicado"
+}

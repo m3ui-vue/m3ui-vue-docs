@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "Pływająca etykieta pola z obramowaniem leży na krawędzi, a pod nią znajduje się fragment tła, który musi pasować do tego, na czym umieszczono pole. Ten composable znajduje to tło, dzięki czemu etykieta czysto przecina obramowanie na każdej powierzchni. Korzystają z niego pola z obramowaniem w bibliotece; sięgnij po niego, gdy budujesz własne pole.",
+ "q5hglm1c": "Wbudowane pola",
+ "e9aekdgv": "MTextField, MSelect, selektory i pozostałe pola z obramowaniem wykrywają tło same. Ustaw fokus na każdym z nich: tło etykiety pasuje do karty pod spodem.",
+ "y4oacyr0": "Własne pole",
+ "tdmgabj7": "Przekaż kontener pola, a jako tła etykiety użyj var(--field-bg).",
+ "bq8zp4i6": "Przeszukuje elementy w górę, począwszy od elementu nadrzędnego kontenera. Klasa narzędziowa motywu (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) jest odczytywana jako jej zmienna CSS, więc tło etykiety zmienia kolor razem z motywem",
+ "o01yq7xj": "Dla każdego innego elementu z nieprzezroczystym tłem używany jest jego kolor obliczony; jeśli przed <0><body></0> nic nie zostanie znalezione, jest to <1>var(--color-surface)</1>",
+ "vdq2e941": "Sprawdza ponownie, gdy zmieni się <0>class</0> lub <1>style</1> elementu <2><html></2> (tryb ciemny, paleta); zmiana tła głębiej w drzewie nie zostanie zauważona, więc w takim przypadku podaj kolor jawnie",
+ "v34ly7ub": "Przy montowaniu znajduje tło za containerEl i ustawia je na tym elemencie jako --field-bg",
+ "esfmw2ox": "Zewnętrzny element pola; to on otrzymuje styl inline --field-bg",
+ "k23xb5qu": "Getter jawnie podanego koloru (np. twojego własnego propa fieldBg); gdy zwraca wartość, wykrywanie jest pomijane",
+ "zr6kudp2": "Używany kolor: podany jawnie, a jeśli go brak – wykryty (var(--color-surface) do czasu zamontowania)"
+}

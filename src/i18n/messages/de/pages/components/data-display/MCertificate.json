@@ -1,0 +1,22 @@
+{
+ "pexwfn6k": "Ein druckbares Zertifikat oder eine Urkunde für einen Kurs, eine Auszeichnung oder eine Schulung. Es behält bei jeder Breite das A4-Format und skaliert die Schrift mit (Container-Query-Einheiten), sodass dieselbe Komponente als Vorschaubild, am Bildschirm und auf Papier funktioniert. <0>print()</0> druckt nur das Zertifikat auf eine A4-Seite. Unterschriften können ein Bild tragen, zum Beispiel eines aus einem <1>MSignaturePad</1>.",
+ "ag80a535": "Baue deine eigenen",
+ "jc9gi03o": "Alle Texte, der Look, die Farbe, das Siegel und die Ausrichtung lassen sich hier ändern. Unterschreib im Feld, um die Unterschrift über die erste Linie zu setzen, und druck es dann aus.",
+ "8u3e9w4t": "Auszeichnung im Hochformat mit eigener Siegelfarbe",
+ "wf1egd2a": "orientation=\"portrait\" und color=\"tertiary\"; ein Vorschaubild behält dieselben Proportionen.",
+ "khsmjyw1": "Erforderlich. Wer es erhält",
+ "8fwh3xnx": "Großer Titel",
+ "aavv494k": "Zeile vor dem Namen",
+ "1l1z22mv": "Wofür es verliehen wird",
+ "u3uma9pn": "Ausstellende Organisation, oben",
+ "eaxrjtfm": "Datum der Verleihung, über einer Linie",
+ "9n927iaz": "Zertifikatsnummer oder Prüfcode",
+ "217gi2kn": "{ name, role?, image? }; image ist eine URL oder Data-URL, z. B. aus MSignaturePad",
+ "84dcy4vx": "Doppelrahmen und Serifen, ein farbiges Band oder eine Haarlinie",
+ "wd6h9xri": "Akzent: eine Rolle oder eine beliebige CSS-Farbe",
+ "1oksec7y": "Icon im Siegel; false blendet es aus",
+ "y1q0kms3": "A4-Format",
+ "hw4g49lx": "Das Logo der ausstellenden Organisation",
+ "592cavy2": "Ersetzt das Siegel",
+ "9wl8qni3": "Zusatzinhalt unter der Beschreibung (Note, Stunden, ein QR-Code zur Prüfung)"
+}

@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "The open tab (v-model:tab)",
+ "zlz1vpf7": "The response side of an API client: a status chip colored by its class, the time and size, and tabs for the body, headers and cookies (parsed from Set-Cookie). JSON is pretty-printed as an MJsonViewer tree, with a raw view next to it; HTML previews in a sandboxed frame (no scripts) and images show as images. Copy and download sit in the header. Pair it with <0>MApiRequest</0>. Not an M3 spec component.",
+ "4c7bspbn": "Kinds of responses",
+ "jgosumos": "JSON (with cookies), an HTML page to preview, an image, a 4xx, a 5xx and a network error.",
+ "4ugzhzrp": "With MApiRequest",
+ "kc7kd90o": "The whole client, against a fake API that answers in the page.",
+ "hpq2nisp": "HTTP status; the chip is success for 2xx, info for 1xx and 3xx, warning for 4xx, error for 5xx and 0 (network error)",
+ "iiw9x3ob": "Text after the code (OK, Not Found…)",
+ "9t81aifn": "How long it took (ms)",
+ "oel5d256": "Response size in bytes",
+ "e6fug6m8": "Response headers; pairs (or a Record value with line breaks) keep several Set-Cookie",
+ "alnidt3e": "Text, a parsed value (shown as JSON), a data: / http URL of an image, or a Blob",
+ "j2petqla": "Decides pretty JSON, HTML preview or image preview",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "Waiting for the response (MLoadingIndicator)",
+ "cfcv305n": "A network error shown instead of a body",
+ "fjknqjyy": "Name of the downloaded file",
+ "zr45nv6n": "Height of the body area",
+ "5b4ez87c": "Shown before there's a response",
+ "bnur3ad1": "Extra buttons in the header, before copy and download",
+ "ap5nq7j1": "The tab changed"
+}

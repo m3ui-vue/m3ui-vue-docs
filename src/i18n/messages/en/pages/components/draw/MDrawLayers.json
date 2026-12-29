@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "The layers of an MDrawCanvas, top first: tap one to draw on it, show or hide it, lock it (what's on it can't be erased, selected or moved), double-click to rename, reorder with the arrows, add or delete (deleting takes what's on it). It edits the canvas' <0>v-model:layers</0>. Sits at the top right by default. From <1>/draw</1>.",
+ "r5jtsss0": "A Locked Background",
+ "r2rlnq5b": "The background layer is locked: draw on Ink over it, erase freely, and the sky stays. Hide Tree to see behind it."
+}

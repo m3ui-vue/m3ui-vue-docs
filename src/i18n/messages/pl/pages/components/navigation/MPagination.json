@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Nawigacja po stronach: poprzednia/następna z automatycznie wyliczaną etykietą zakresu albo same numery stron (variant=\"pages\"). Teksty („1–10 z 25”, „Strona 1 z 3” i etykiety przycisków) pochodzą z locale aplikacji.",
+ "b8o7pr7t": "Paginacja",
+ "jxhirajg": "Nawigacja po stronach z automatycznym wyliczaniem zakresu.",
+ "j61plxem": "Numery stron",
+ "pwv3vlyw": "variant=\"pages\" pokazuje pierwszą i ostatnią stronę, bieżącą z sąsiednimi po obu stronach (siblings) i przerwę (…) tylko tam, gdzie ukrywa ona co najmniej dwie strony, więc pasek zachowuje szerokość podczas przechodzenia między stronami. showFirstLast dodaje przyciski skoku na początek i koniec (w obu wariantach); showRange dodaje etykietę zakresu.",
+ "a42orl9h": "Mała liczba elementów",
+ "3k6amkr8": "Gdy total jest mniejsze niż perPage, jest tylko jedna strona i oba przyciski pozostają wyłączone.",
+ "zktx2lhe": "Bieżąca strona (liczona od 1)",
+ "riyf444f": "Liczba elementów na stronie",
+ "sxw8nbfc": "Łączna liczba elementów",
+ "p94hobmr": "simple: etykieta zakresu + poprzednia/następna. pages: numery stron między poprzednią a następną",
+ "0k20je2y": "Z pages: ile stron widać po każdej stronie bieżącej przed przerwą (…)",
+ "dcpzqdib": "Dodaje na końcach przyciski pierwszej i ostatniej strony",
+ "gd4pmw54": "Z pages: pokazuje też etykietę zakresu („1–10 z 25”)",
+ "68u1k6za": "Na wąskie miejsca (telefon): 'simple' pomija tekst „Strona 1 z 3” (zakres i tak mówi, gdzie jesteś), a 'pages' nie pokazuje stron sąsiadujących z bieżącą ani etykiety zakresu. MTable i MDataTable ustawiają go, gdy są węższe niż ich mobileBreakpoint",
+ "awayqm3b": "Emitowane po kliknięciu przycisku strony – ustawiaj na jego podstawie page, aby uzyskać dwukierunkowe powiązanie jak w v-model"
+}

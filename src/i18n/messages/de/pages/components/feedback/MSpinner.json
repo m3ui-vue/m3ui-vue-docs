@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "Ein kleiner runder Lade-Spinner – ein normaler Ring oder die wellenförmige Variante von M3 Expressive. Für einen größeren Ladeindikator mit morphenden Formen siehe MLoadingIndicator.",
+ "1tpdqkp8": "Spinner",
+ "defikkze": "Normale und wellenförmige Lade-Spinner in verschiedenen Größen.",
+ "cjgcxpr7": "In einem Button",
+ "uxamobr6": "Ein gängiges Muster – während eine Aktion läuft, tritt ein Spinner in der Größe des umgebenden Texts an die Stelle des Inhalts. (Die Prop loading von MButton erledigt das bereits für dich – hier siehst du nur den Grundbaustein.)",
+ "lwcy35ro": "Größe in px",
+ "lbmc7efr": "Wellenförmiger Animationsstil von M3 Expressive – der Ring dreht sich, während eine Welle an seinem Strich entlangläuft, statt sich nur zu drehen",
+ "5yfj4d1b": "Aria-Label für die Rolle status des Spinners – ohne Angabe der Text der Locale („Laden“)"
+}

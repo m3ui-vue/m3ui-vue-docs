@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "Lista rozwijana lub okno dialogowe z wyszukiwaniem (na telefonach).",
+ "v9ivt27w": "Tak jak w MAutocomplete.",
+ "13gda9jb": "Walidacja, jak w MTextField (zobacz MForm).",
+ "px59q9hy": "Selektor strefy czasowej: wszystkie strefy IANA znane przeglądarce, opisane przesunięciem UTC i miastem (\"UTC−03:00 · Buenos Aires\"), posortowane według przesunięcia, z wyszukiwaniem po mieście, regionie lub przesunięciu (wpisz −03 lub Tokyo). v-model to nazwa IANA, gotowa dla Intl lub twojego serwera. Przesunięcia są dzisiejsze, więc zmieniają się wraz z czasem letnim. Zbudowany na <0>MAutocomplete</0>.",
+ "nr391gx4": "Twoja strefa i godzina, która tam jest",
+ "x37t7oep": "Dzięki detect pierwszy zaczyna od strefy tej przeglądarki; wiersz poniżej pokazuje bieżącą godzinę w wybranej strefie. Drugi to zwykły selektor, z podpowiedzią.",
+ "nal3rf92": "Nazwa strefy czasowej IANA (v-model): 'America/Argentina/Buenos_Aires'.",
+ "bxfauyku": "Zaczyna od strefy użytkownika, gdy v-model jest pusty.",
+ "seiz0r8u": "Tylko te strefy zamiast wszystkich znanych przeglądarce.",
+ "yyfrmjkh": "Domyślnie „Strefa czasowa” z locale.",
+ "jvuhc3p8": "Wybrano strefę (jej nazwa IANA) lub wyczyszczono pole."
+}

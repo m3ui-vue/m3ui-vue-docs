@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "Jahresauswahl",
+ "huss0rt8": "Das Datum eintippen",
+ "0bpxe19f": "Auswählbare Daten",
+ "3emxhsa4": "Welche Tage wählbar sind, zusätzlich zu min/max (SelectableDates.isSelectableDate in Compose): wird mit jedem Tag als YYYY-MM-DD aufgerufen; bei false ist er deaktiviert und wird beim Eintippen abgelehnt",
+ "s9umuugt": "MDatePickerModal funktioniert weiterhin, wird aber in einer späteren Hauptversion entfernt. Verwende stattdessen <0>MDatePicker</0> mit <1>mode=\"modal\"</1> (ein Feld, das denselben Dialog öffnet) oder <2>MDatePickerInline</2> in einem <3>MDialog</3>.",
+ "615cs1n6": "Eine modale, zentrierte Datumsauswahl, DatePickerDialog mit einem DatePicker aus Compose: das Monatsraster oder, über den Umschalter im Kopfbereich, das Datum zum Eintippen in der Reihenfolge der Locale, darunter Abbrechen / OK. Das Innenleben ist dasselbe wie bei MDatePickerInline (der Picker direkt auf der Seite) und bei MDatePicker mit mode=\"modal\".",
+ "neqdldoz": "Modale Datumsauswahl",
+ "dsshfq4u": "Modale Datumsauswahl mit Kalender und Tastatureingabe. Über das Bearbeiten-Icon wechselst du zwischen Kalenderansicht und Texteingabe. Tippe auf den Monatstitel, um zu einem anderen Jahr zu springen.",
+ "0zr9fjut": "Der Monatstitel (mit ▾) öffnet wie in M3 ein Raster mit Jahren: Wähle eines, um dorthin zu springen und den Monat beizubehalten, und dann den Tag. Die Pfeiltasten führen durch das Raster. Hier ein Geburtsdatum: yearRange listet 1920 bis 2100 auf, und max (heute) deaktiviert die Jahre nach dem aktuellen, wie Compose es mit seinen auswählbaren Daten macht.",
+ "0cgq6chl": "display-mode=\"input\" öffnet sie mit DateInput aus Compose: ein umrandetes Feld, das nur Ziffern annimmt und die Trennzeichen der Locale zeichnet (DD/MM/YYYY in Spanien, MM/DD/YYYY in den USA). Ist das Datum keines, liegt es außerhalb von yearRange oder ist es nicht erlaubt, erscheint der Fehler aus Compose, und OK bleibt deaktiviert. Das Kalender-Icon im Kopfbereich führt zurück zum Raster.",
+ "mwti69si": "selectableDates entscheidet Tag für Tag, welche wählbar sind, zusätzlich zu min/max (SelectableDates in Compose): hier nur Werktage. Eingetippte Wochenenden werden mit „Datum nicht zulässig“ abgelehnt. selectableYears macht dasselbe für ganze Jahre.",
+ "smqpgey4": "Ausgewähltes Datum im Format YYYY-MM-DD (v-model)",
+ "5vboexvk": "Erstes und letztes Jahr, die das Jahresraster (geöffnet über den Monatstitel) anbietet und in denen ein eingetipptes Datum liegen darf; Jahre ohne Tag innerhalb von min/max sind deaktiviert",
+ "jahi5svu": "Teilt den Monatstitel in einen Monats-Button (ein Raster der zwölf Monate, um mit einem Tippen zu einem zu springen) und einen Jahres-Button (das Jahresraster). Nicht in M3, dessen Picker nur jahrweise springen; app-weit einstellbar mit createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } })",
+ "tbyr53t8": "Der Modus, in dem sie sich öffnet: das Monatsraster oder das Datum zum Eintippen in der Reihenfolge der Locale (initialDisplayMode = DisplayMode.Input in Compose). v-model:display-mode merkt sich die Wahl des Umschalters für das nächste Mal",
+ "mm2wv1or": "Wird ausgelöst, wenn ein Datum bestätigt wird – Grundlage für v-model"
+}

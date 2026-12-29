@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "Ein runder Avatar: ein Foto, ein Icon oder die Initialen eines Namens. Lädt ein Foto nicht, erscheinen stattdessen das Icon oder die Initialen.",
+ "ug5ifs3x": "Avatare",
+ "yjvxw0k9": "Initialen, abgeleitet aus der Prop name. Unterstützt verschiedene Größen.",
+ "glvs8s0u": "Foto und Icon",
+ "a3rmjaow": "src zeigt ein Foto (alt ist standardmäßig der Name). Ist die URL defekt, fällt der Avatar auf das Icon oder die Initialen zurück, statt ein kaputtes Bild zu zeigen. icon zeigt ein Material Symbol; der Standard-Slot nimmt alles andere auf, auf den Kreis zugeschnitten. MListItem und MChatBubble nehmen avatarSrc an.",
+ "59kjf227": "Ersatzwert",
+ "93pj1irz": "Verwende die Prop fallback für eigene Initialen, wenn es keinen Namen gibt.",
+ "jid2zu1b": "Avatar-Stapel",
+ "7c1iva5v": "Überlappe Avatare mit negativem Abstand, um Gruppen darzustellen.",
+ "ee1pz8d5": "Vollständiger Name – die Initialen werden automatisch gebildet (erster + letzter). Hat Vorrang vor fallback",
+ "3cbm0nbv": "Eigener Text, wenn name fehlt (z. B. 'AJ'). Ersatzweise '?', wenn beides fehlt",
+ "en5dbwam": "Größe des Avatars in px – skaliert auch die Schriftgröße proportional (40 %)",
+ "lyxpg3ij": "Foto-URL. Wird anstelle der Initialen angezeigt; lädt das Foto nicht, erscheinen Icon oder Initialen",
+ "fvqlhssl": "Alternativtext für das Foto. Standard ist name; ein Avatar ohne beides gilt als Dekoration",
+ "nymlhqwy": "Material Symbol anstelle der Initialen (person, group…), wenn es kein Foto gibt"
+}

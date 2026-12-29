@@ -1,0 +1,23 @@
+{
+ "yip4cq59": "Interativo",
+ "b38tdxge": "Um pequeno gráfico de tendência, desenhado como SVG sem biblioteca de gráficos: uma linha, uma área ou barras, para acompanhar um número em um card de métrica, uma tabela ou uma lista. Ele preenche sua caixa (defina o tamanho com classes) e, quando os dados mudam, a forma vai até os novos valores com uma mola. Os leitores de tela ouvem um resumo dos dados em vez do desenho.",
+ "0tgwpb8n": "A mesma semana como linha, área e barras.",
+ "jiv58prb": "Cards de métrica ao vivo",
+ "akibrset": "Com MAnimatedNumber: um ponto novo a cada dois segundos, a linha acompanha com uma mola e o número rola.",
+ "p83k37mc": "Em uma lista",
+ "lxbsoymo": "Uma lista de ações: cada linha em verde ou vermelho em relação ao fechamento de ontem, desenhado como uma linha de base tracejada.",
+ "1sahvjtc": "Passe o cursor pelo gráfico: hover informa o índice sob o cursor, aqui exibido com MAnimatedNumber.",
+ "bh86cb6n": "Os valores, do mais antigo ao mais recente",
+ "dmjp9hjy": "Linha, linha com um preenchimento suave embaixo, ou barras",
+ "6zavlwd6": "Um papel de cor do M3 (primary, tertiary, error, success...) ou qualquer cor CSS",
+ "y4201t75": "Curva suave pelos pontos (monótona: nunca passa além deles) em vez de segmentos retos",
+ "euxl2pfy": "Um ponto no último valor (linha e área)",
+ "hvix06p8": "Espessura da linha em px",
+ "qk4mxzig": "Fixa a base da escala (senão, o menor valor, ou 0 nas barras)",
+ "lvrvpm9u": "Fixa o topo da escala (senão, o maior valor)",
+ "nt0gfrgs": "Uma linha de referência tracejada neste valor: uma meta, o fechamento de ontem",
+ "zrd3t9do": "Segue o cursor com um ponto e emite hover com o índice sob ele",
+ "hyjax014": "Nome acessível; padrão: um resumo dos dados (primeiro, último, mínimo, máximo) no idioma do app",
+ "erkyzl7y": "Vai até os novos dados com uma mola; false (ou movimento reduzido) salta direto",
+ "b3akewfl": "Com interactive: o índice do ponto sob o cursor, ou null quando ele sai"
+}

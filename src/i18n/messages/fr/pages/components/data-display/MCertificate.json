@@ -1,0 +1,22 @@
+{
+ "pexwfn6k": "Un certificat ou un diplôme imprimable pour un cours, un prix ou une formation. Il garde la forme d’une A4 à toute largeur et adapte sa typographie (unités de container query) : le même composant convient donc en miniature, à l’écran et sur papier. <0>print()</0> imprime uniquement le certificat sur une page A4. Les signatures peuvent porter une image, par exemple dessinée dans un <1>MSignaturePad</1>.",
+ "ag80a535": "Créez les vôtres",
+ "jc9gi03o": "Tous les textes, l’apparence, la couleur, le sceau et l’orientation peuvent être modifiés ici. Signez dans la zone pour placer la signature sur la première ligne, puis imprimez.",
+ "8u3e9w4t": "Prix, en portrait, avec une couleur de sceau personnalisée",
+ "wf1egd2a": "orientation=\"portrait\" et color=\"tertiary\" ; une miniature garde les mêmes proportions.",
+ "khsmjyw1": "Obligatoire. La personne qui le reçoit",
+ "8fwh3xnx": "Grand titre",
+ "aavv494k": "Ligne avant le nom",
+ "1l1z22mv": "Ce qu’il récompense",
+ "u3uma9pn": "Organisme émetteur, en haut",
+ "eaxrjtfm": "Date de remise, affichée au-dessus d’une ligne",
+ "9n927iaz": "Numéro du certificat ou code de vérification",
+ "217gi2kn": "{ name, role?, image? } ; image est une URL ou une URL de données, p. ex. issue de MSignaturePad",
+ "84dcy4vx": "Double cadre et police à empattements, bande colorée ou filet",
+ "wd6h9xri": "Accentuation : un rôle ou toute couleur CSS",
+ "1oksec7y": "Icône du sceau ; false le masque",
+ "y1q0kms3": "Forme A4",
+ "hw4g49lx": "Le logo de l’émetteur",
+ "592cavy2": "Remplace le sceau",
+ "9wl8qni3": "Contenu supplémentaire sous la description (mention, heures, QR code de vérification)"
+}

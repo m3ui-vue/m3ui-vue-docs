@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "Mapa nadrzędnego komponentu MMap, do własnych kontrolek, warstw i narzędzi: Map i moduł MapLibre, listenery, które same po sobie sprzątają, sposób na ponowne dodanie warstw po zmianie stylu oraz wspólna flaga narzędzia, do którego należą kliknięcia na mapie. Na nim zbudowano komponenty mapy. Dostępny z punktu wejścia <0>/map</0>.",
+ "w1xcd39a": "Własne narzędzie",
+ "hghn87y0": "Narzędzie do wstawiania pinezek w kontrolkach mapy (dostaje wygląd M3 i dymki, tak jak wbudowane). Gdy jest włączone, przejmuje kliknięcia przez activeTool, więc identyfikacja przykładowych warstw czeka; wyłącz je, a kliknięcie dzielnicy znów pokaże jej dane.",
+ "vcus7tkx": "Własne warstwy",
+ "q5bmetl2": "Zmiana stylu (mapStyle w MMap) usuwa wszystkie źródła i warstwy, które nie pochodzą ze stylu: dodaj własne w onReady i ponownie, gdy zmieni się styleVersion, tak jak robi to MMapGeoJson.",
+ "09n9ob67": "Kolory motywu w twoich warstwach",
+ "s3hm3bx2": "Kontrolki, popupy i wszystko, co jest w HTML, bierze motyw z CSS. To, co MapLibre rysuje na swoim canvasie, wymaga zwykłych wartości kolorów: odczytaj je z tokenów motywu, i ponownie, gdy zmieni się motyw, paleta lub kontrast. Dokładnie tak działają domyślne warstwy MMapGeoJson i MMapMeasure.",
+ "b9xagkx9": "Poza MMap (np. w panelu bocznym) przekaż mu mapę: jej ref szablonu albo getter, który go zwraca (() => props.map). Wewnątrz wywołaj go bez argumentów",
+ "ytad84vz": "MMap (jego ref szablonu) lub jego kontekst; do czasu zamontowania wynik jest pusty, a onReady czeka",
+ "r61jyqas": "Wewnątrz <MMap> albo z przekazaną mapą (w przeciwnym razie zgłasza błąd); listenery znikają, gdy ten komponent zostaje odmontowany",
+ "nt6hmynd": "Map z MapLibre, gdy jego styl się załaduje (wcześniej i na serwerze undefined)",
+ "xida9h7l": "Moduł maplibre-gl załadowany przez MMap: jego klasy (Marker, Popup, LngLatBounds…) bez samodzielnego importowania",
+ "9nbhnauq": "Uruchamia fn, gdy mapa już istnieje (od razu, jeśli tak jest), ale nie przed zamontowaniem komponentu, więc refy szablonu są dostępne",
+ "q7sn9pp8": "Listener zdarzeń mapy (click, moveend, style.load…)",
+ "x9rdj133": "Listener obiektów jednej warstwy (click, mouseenter, mousemove…; obiekty są w e.features). Powiązany z id warstwy, więc zmiany stylu mu nie szkodzą",
+ "1a4zp6ig": "Zwiększa się przy każdym załadowaniu stylu: obserwuj ją, aby po zmianie stylu ponownie dodać swoje źródła i warstwy",
+ "wfqxp1uf": "Narzędzie, do którego należą kliknięcia na mapie (MMapMeasure ustawia 'measure'). Ustaw je, gdy działa twoje, a potem przywróć null: w tym czasie MMapIdentify czeka"
+}

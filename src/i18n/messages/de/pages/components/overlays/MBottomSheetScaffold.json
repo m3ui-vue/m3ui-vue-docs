@@ -1,0 +1,16 @@
+{
+ "g8pr6v71": "Ein Bildschirm mit dem Standard-Bottom-Sheet von Material 3: Das Sheet liegt ohne Scrim über dem unteren Teil des Inhalts, schaut teilweise ausgeklappt hervor, und der Inhalt dahinter bleibt bedienbar. Zieh das Sheet nach oben und unten (ganz oben scrollt sein Inhalt) oder tippe auf seinen Griff. Für ein Sheet, das den Bildschirm hinter einem Scrim blockiert, verwende <0>MBottomSheet</0>.",
+ "xcvk8fdu": "Standard-Bottom-Sheet",
+ "jkaix15u": "Ein kartenähnlicher Bildschirm mit einer Liste von Orten im Sheet. Zieh es nach oben (mehr als 56px oder mit einem schnellen Wischen), scrolle die Liste, sobald es ganz oben ist, und zieh es vom Anfang der Liste aus wieder herunter. Wegwischen lässt es sich nicht: Das macht skipHiddenState, standardmäßig an. peek-height steht auf 80, damit die Überschrift des Sheets unter dem 48px hohen Griff zu sehen ist; der Standard 56 zeigt nur den Griff und den oberen Rand des Inhalts, wie in Compose.",
+ "kt6b7ug5": "Schließbar (skipHiddenState false)",
+ "jku3nh7q": "Mit skip-hidden-state auf false lässt sich das Sheet auch nach unten aus dem Bild wischen, und v-model holt es zurück.",
+ "a656ymla": "Der Zustand des Sheets (v-model): partial zeigt peekHeight davon, expanded alles, hidden nichts",
+ "gbt04ge8": "Höhe in px, die das teilweise ausgeklappte Sheet zeigt",
+ "llneydak": "Lässt den verborgenen Zustand weg, sodass sich das Sheet nicht wegwischen lässt. Setze false für ein Sheet, das sich schließen und zurückholen lässt",
+ "ji8bijmo": "Erlaubt das Ziehen des Sheets; bei false bewegt es sich nur über v-model und den Griff",
+ "xhh29gqg": "Maximale Breite in px; auf breiteren Bildschirmen ist das Sheet zentriert",
+ "qecmsnpo": "Der Inhalt des Bildschirms. Er bekommt unten einen Innenabstand in Höhe von peekHeight, damit nichts unter dem hervorschauenden Sheet verschwindet",
+ "d4edwsli": "Der Inhalt des Sheets, unter dem Ziehgriff. Er scrollt, sobald das Sheet ganz ausgeklappt ist",
+ "5yk8x7h6": "Eine App-Leiste über dem Inhalt (das Sheet kann sich darüberschieben)",
+ "zguryvdv": "Wird ausgelöst, wenn das Sheet nach dem Ziehen oder Tippen auf den Griff in einem anderen Zustand zur Ruhe kommt – Grundlage für v-model"
+}

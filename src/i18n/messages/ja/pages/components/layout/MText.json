@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "タイプスケール",
+ "bkaj81pk": "強調",
+ "20xtc8dz": "テキストの色",
+ "e8eqdl11": "テキストの配置",
+ "rjdhqidj": "はみ出したテキストを省略記号で切り詰める",
+ "q1awq1m6": "Material 3 の 15 種類のタイポグラフィバリアントを描画し、セマンティックな HTML タグを自動で選びます。",
+ "aiha4eoc": "Material 3 の 15 種類のタイポグラフィバリアントすべて。",
+ "7gpeimhn": "M3 Expressive では、どのスタイルにも強調版の対があります。サイズ、行の高さ、字間は同じで、より太くなります。任意のバリアントに -emphasized を付けて、選択中の項目、重要な数値、ヒーローの見出しなどに使います。",
+ "8ed49ks2": "色と太さ",
+ "xo11xe4o": "色と太さのさまざまな組み合わせ。",
+ "6p7tukad": "切り詰め",
+ "xrbhylpw": "1 行での切り詰めと、複数行での行数制限。",
+ "7dic27c6": "Material 3 のタイプスケールのタイポグラフィバリアント。-emphasized を付けると（headline-large-emphasized など）、M3 Expressive のより太い対になる",
+ "073pkw0n": "描画する HTML タグ（バリアントに応じて自動で選択。display / headline は h1/h2/h3、title / body は p、label は span）",
+ "27wal95f": "テキストを指定した行数に制限する",
+ "gd4lui7c": "フォントの太さの上書き"
+}

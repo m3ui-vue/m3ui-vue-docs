@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Envolve uma lista com rolagem e emite load quando uma sentinela de IntersectionObserver no final fica visível; a lógica para buscar mais itens fica por sua conta.",
+ "ghykmk2j": "Rolagem infinita",
+ "mdjidluu": "Carrega mais conteúdo automaticamente ao rolar até perto do fim (role a caixa abaixo).",
+ "qr63wvom": "Com disabled, nenhum observer é conectado e load nunca é emitido: útil para uma lista que já está completa, sem exibir a mensagem de fim ('ended').",
+ "9ppwpjll": "Carregando mais itens no momento; exibe o slot loading",
+ "1i5aye72": "Desativa por completo o disparo do carregamento (nenhum observer conectado)",
+ "84o9wf7x": "Distância em px até a sentinela em que load é disparado",
+ "rvuiu07r": "Texto exibido durante o carregamento (padrão: o texto do locale, 'Carregando...')",
+ "0pw1u9m9": "Texto exibido no fim (padrão: o texto do locale, 'Não há mais itens')",
+ "bv8lorbd": "Não há mais itens para carregar; exibe o slot end e deixa de observar",
+ "3pesndmi": "Emitido quando a sentinela entra na área visível e é preciso buscar mais itens",
+ "jaiz97in": "A própria lista de conteúdo",
+ "wjctwyvk": "Indicador de carregamento próprio, exibido quando loading é true",
+ "0hgiedd9": "Conteúdo próprio para o fim da lista, exibido quando ended é true",
+ "5f5v67i9": "Conteúdo exibido quando não está carregando nem chegou ao fim (vazio por padrão)"
+}

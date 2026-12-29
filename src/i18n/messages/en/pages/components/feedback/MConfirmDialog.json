@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger color mode, and a loading state, so you don't have to hand-roll one for every \"are you sure?\" prompt. To ask from code without placing one, <0>useConfirm()</0> opens it for you and returns a promise.",
+ "u9vc4yen": "Confirm Dialog",
+ "jlq9xups": "Pre-built confirmation dialog with loading state and danger mode.",
+ "xhergexa": "With an icon",
+ "9frcwcjb": "icon puts M3's hero icon above the title, which then centers, as an AlertDialog with an icon. iconContentColor recolors it (secondary by default).",
+ "8ujx4fso": "Without the close button",
+ "fgakuzdh": "Set closable to false to hide the header X and force the user through Cancel/Confirm.",
+ "lwg32fse": "Confirmation message body",
+ "lhplmwoq": "Confirm button label — falls back to the locale string when omitted",
+ "lunpg77x": "Cancel button label — falls back to the locale string when omitted",
+ "3h2vs7ty": "Error color on the confirm button, for destructive actions",
+ "qwaawple": "Shows a spinner on the confirm button and disables cancel",
+ "lt4ktstf": "Passed straight through to MDialog's closable — show/hide the header close (X) button",
+ "ungz7yh2": "Material Symbol shown above the title, as M3 AlertDialog's icon (24dp, secondary color); it centers the title. The #icon slot takes custom content instead",
+ "dt3jhpxo": "Color of the icon, as AlertDialog's iconContentColor (default secondary): an M3 role or any CSS color",
+ "myz3z8ou": "The hero icon, in place of the icon prop (MDialog's #icon): centers the title",
+ "pvba9rpu": "Emitted when the dialog should open/close — powers v-model",
+ "4jojutsh": "Emitted when the confirm button is clicked — the dialog stays open until the caller sets modelValue to false (or clears loading)"
+}

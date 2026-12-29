@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "Pas des minutes",
+ "mdwegmtt": "Le sélecteur d’heure à défilement de Material 3 Expressive : une molette d’heures et une de minutes côte à côte, plus un bouton bascule AM/PM en mode 12 heures. Faites glisser, lancez d’un geste rapide, utilisez la molette de la souris ou les flèches. Il se met à jour pendant que les molettes tournent : placez-le donc dans une boîte de dialogue ou un formulaire pour l’étape de confirmation. Pour une boîte de dialogue toute prête avec OK/Cancel et saisie au clavier, utilisez <0>MTimePicker</0> avec <1>mode=\"modal\" picker=\"scroll\"</1>.",
+ "wxne7j0o": "La valeur est toujours HH:MM sur 24 heures, quoi que montrent les molettes. AM et PM s’affichent dans la langue de l’application.",
+ "k1l06dau": "use24h affiche 00–23 et retire le bouton bascule AM/PM.",
+ "6kb2gyko": "minuteStep limite la molette des minutes à ses multiples, p. ex. les quarts d’heure pour une réservation.",
+ "mzqlfuff": "Sans conteneur, avec un bouton bascule",
+ "3apl64hz": "Remplir le slot toggle donne le TimeScroll sans conteneur de Compose : des molettes plus hautes et une colonne latérale avec les pilules AM/PM et, dessous, le contrôle du slot. MTimePickerInline avec mode=\"scroll\" et toggle le relie à la saisie au clavier.",
+ "qm7fxf5j": "vibrant utilise les formes de M3 Expressive : un séparateur plus étroit et une pile AM/PM plus haute, de la hauteur des molettes.",
+ "fdjdeam2": "Heure sélectionnée en HH:MM, sur 24 heures (v-model) ; null affiche 12:00 AM (00:00 en mode 24 heures)",
+ "m7l5q3fb": "Molette de 24 heures (00–23) au lieu de 1–12 avec AM/PM",
+ "fsoxup61": "Pas des minutes ; la molette des minutes n’affiche que ses multiples",
+ "s3j5f628": "Désactive les molettes et le bouton bascule AM/PM",
+ "lzan685t": "Les formes vibrantes de M3 Expressive (TimeScroll(shapes = …) de Compose) : un séparateur de 16dp et une pile AM/PM de 56 × 120dp à 8dp de distance (standard : 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "Le TimeScroll(toggle = …) sans conteneur de Compose : un contrôle sous AM/PM, dans une colonne latérale à côté de molettes plus hautes (136dp, éléments espacés de 60dp), p. ex. un bouton icône qui passe à la saisie au clavier. La prop toggle de MTimePickerInline l’utilise",
+ "y6hy3okt": "L’heure en HH:MM (24 heures), chaque fois qu’une molette ou AM/PM change"
+}

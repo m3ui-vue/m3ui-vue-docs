@@ -1,0 +1,9 @@
+{
+ "g19ld7tw": "Des composants pour afficher des données tabulaires, avec tri, recherche et pagination.",
+ "wtlqfd5f": "Un tableau simple : colonnes triables, recherche, pagination, sélection facultative.",
+ "wqlq6x2n": "Un tableau très complet : colonnes à redimensionner, épingler ou masquer, regroupement, densité, lignes dépliables, export CSV.",
+ "1mvovfag": "Un tableau hiérarchique à lignes dépliables pour des données imbriquées, comme un système de fichiers.",
+ "liougnld": "Rendu virtualisé pour faire défiler des milliers de lignes avec fluidité.",
+ "7whzl2de": "Des cellules modifiables, comme un petit Excel : formules, poignée de recopie, copier-coller avec Excel, lignes figées.",
+ "lqwf7577": "Des filtres visuels (champ · opérateur · valeur, tous / au moins un, groupes) et filterRows() pour les appliquer à n’importe quel tableau."
+}

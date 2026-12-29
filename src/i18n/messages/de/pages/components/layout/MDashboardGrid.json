@@ -1,0 +1,16 @@
+{
+ "n4tj5ep7": "Ein Dashboard zum Umordnen: Zieh ein Widget, um es zu verschieben (die übrigen machen Platz und rücken nach oben), zieh an seiner Ecke, um die Größe zu ändern, alles mit Federn. Mit dem Finger hebst du ein Widget durch langes Drücken an, die Seite scrollt also weiterhin; auch die Tastatur kann alles (Leertaste, Pfeiltasten, Umschalt und Pfeiltasten, Escape). Das Layout ist das v-model, in Rasterzellen, bereit zum Speichern; der Inhalt gehört dir. Ist es schmal, stapelt es sich in einer Spalte. Die Layoutfunktionen (moveItem, compactLayout, normalizeLayout) werden ebenfalls exportiert.",
+ "fk8irvrh": "Ein Analyse-Dashboard",
+ "h2whgubb": "Verschiebe eine Karte an ihrer Titelleiste (handle), ändere ihre Größe an der Ecke oder geh mit Tab zu einer und drücke die Leertaste. Der angeheftete Hinweis ist static: Die anderen fließen um ihn herum. Schalte die Bearbeitung aus, um alles zu sperren.",
+ "oysh6zsr": "Ein eigener Startbildschirm",
+ "boo8ttw1": "Widgets verschiedener Art, die sich an ihre Größe anpassen: Verbreitere das Wetter für die Vorhersage, die Uhr für die Sekunden, das Team für die Namen (Container Queries). Die Kontrollkästchen und die Notiz funktionieren, ohne ein Ziehen auszulösen. Füge Widgets aus dem Katalog hinzu, entferne sie mit ihrem ✕ (data-dashboard-action), und das Layout wird in diesem Browser gespeichert.",
+ "p1s2n3x9": "{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? } in Zellen (v-model); weitere eigene Felder bleiben erhalten. Überlappende Angaben oder solche außerhalb des Bereichs werden korrigiert.",
+ "71dohmmv": "Spalten.",
+ "i2nvi53d": "Höhe einer Zeile und Abstand zwischen den Zellen, in px.",
+ "uzyj6i94": "Erlaubt das Verschieben und Ändern der Größe von Widgets (Maus, langes Drücken mit dem Finger oder Tastatur).",
+ "neq8mw7g": "Ein Griff zum Ändern der Größe an der Ecke jedes Widgets.",
+ "0nf3ga7z": "Startet das Ziehen nur an einem Element, das zu diesem Selektor passt (eine Titelleiste), statt überall auf dem Widget.",
+ "uq6dqo89": "Unter dieser Breite (der des Rasters selbst) stapeln sich die Widgets in einer Spalte, in Lesereihenfolge.",
+ "jxetseu4": "Das Layout hat sich geändert: Speichere es.",
+ "pfgh8ewi": "Der Inhalt eines Widgets. Bedienelemente darin (Buttons, Links, Eingaben, [data-dashboard-action]) lösen kein Ziehen aus."
+}

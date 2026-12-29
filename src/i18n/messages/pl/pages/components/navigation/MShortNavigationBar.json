@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "Wartość aktywnego elementu, v-model",
+ "ijt4wlb8": "Tablica elementów paska nawigacji (zobacz typ poniżej)",
+ "k8nnd925": "Dodaje odstępy na dolny i boczne bezpieczne obszary (pasek gestów, wycięcie), gdy strona rysuje się pod nimi. Wyłącz to, jeśli pasek nie znajduje się na dole ekranu",
+ "2yvyee6l": "Rysuje ikonę wybranego elementu jako wypełnioną (oś FILL w Material Symbols, płynnie w ciągu 200ms), więc nie trzeba podawać drugiej ikony w selectedIcon. To dodatek, którego nie ma w Compose. selectedIcon elementu ma pierwszeństwo; własne fillSelected elementu nadpisuje to ustawienie",
+ "u42gupoc": "Kolor kontenera, jak containerColor z Compose: rola M3 ('surface-container-high') lub dowolny kolor CSS ('transparent' – brak)",
+ "m33psn3l": "Kolor treści (contentColor z Compose): kolor tekstu i --m3-content-color. Domyślnie rola przeznaczona na containerColor (contentColorFor); elementy zachowują własne kolory",
+ "drrczgx7": "Emitowane po kliknięciu elementu – obsługuje v-model",
+ "g65yh8lf": "Ikona wyświetlana, gdy element jest wybrany (Compose podmienia ją na wypełnioną); domyślnie icon",
+ "4lxlz74d": "Nadpisuje fillSelected paska dla tego elementu (dodatek, którego nie ma w Compose)",
+ "yy79yhj0": "Liczba w plakietce na ikonie",
+ "tbs1xuql": "Pokazuje plakietkę w postaci małej kropki zamiast liczby",
+ "rq8wxap4": "Nie można go wybrać: ikona i etykieta przygaszone do 38%, bez reakcji na najechanie",
+ "ip8jg1b7": "Niższy pasek nawigacji z M3 Expressive (64dp zamiast klasycznych 80dp w MNavigationBar) – naprawdę osobny komponent, a nie tylko wariant rozmiaru.",
+ "5jzkhjy8": "Równe szerokości – małe ekrany",
+ "7ltm3lu9": "Układ domyślny: elementy wypełniają pasek od krawędzi do krawędzi, z ikoną na górze, dokładnie jak na telefonie w orientacji pionowej. selectedIcon podmienia ikonę, gdy element jest wybrany (Alerts).",
+ "2hnsy79z": "Wyśrodkowanie i ikona na początku – średnie ekrany",
+ "v2a9nqev": "arrangement='centered' skupia elementy na środku, zamiast je rozciągać, a iconPosition='start' umieszcza ikonę obok etykiety w jednej pigułce – razem zalecane na telefonie w orientacji poziomej, urządzeniu składanym lub tablecie.",
+ "9vnxnj5t": "Wyłączony element",
+ "cpntda7u": "disabled na elemencie nie pozwala go wybrać: ikona i etykieta są przygaszone do 38%, bez reakcji na najechanie. Przykład: sekcja jeszcze niedostępna dla tego konta.",
+ "6psyudlr": "'equal' wypełnia pasek od krawędzi do krawędzi (małe ekrany); 'centered' skupia elementy na środku, co jest zalecane na średnich ekranach i w orientacji poziomej",
+ "9nagnb11": "'top' umieszcza ikonę nad etykietą; 'start' obok niej, w jednej szerszej pigułce – zwykle razem z arrangement='centered'"
+}

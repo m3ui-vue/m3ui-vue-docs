@@ -1,0 +1,16 @@
+{
+ "z4gph9og": "A proporção da prévia.",
+ "2nvvvi7k": "A câmera falhou; o próprio componente já avisa.",
+ "ijmpp3fr": "Lê QR codes e códigos de barras com a câmera, em um visor M3 que pisca a cada leitura. Usa o BarcodeDetector do navegador (Chrome e Edge, no Android e no desktop); nos navegadores sem ele (Firefox, Safari no desktop), passe um detector seu, como o jsQR, ou o componente avisa que o navegador não consegue. Precisa de https (ou localhost): experimente no celular com qualquer QR code.",
+ "mn3hv31i": "Ler e listar o que foi lido",
+ "ajkg8kok": "Ligue a câmera e aponte-a para um QR code: cada leitura entra na lista (os links abrem). O mesmo código não se repete durante dois segundos.",
+ "lhmqg5pd": "O último código lido (v-model).",
+ "fa916iak": "O que o BarcodeDetector procura: 'qr_code', 'ean_13', 'code_128', 'data_matrix'…",
+ "4ztwr1nh": "Seu leitor para navegadores sem BarcodeDetector (Firefox, Safari no desktop): (frame: ImageData) => { rawValue, format } | null, por exemplo jsQR(frame.data, frame.width, frame.height).",
+ "wlg9ydle": "Desliga a câmera depois do primeiro código.",
+ "ceyu6l67": "Intervalo entre as leituras, em ms.",
+ "txz3gwa0": "Qual câmera usar.",
+ "s86w3gzt": "Liga ao montar, e não ao pressionar um botão.",
+ "8m55jw4w": "{ rawValue, format }: um código foi lido (o mesmo não se repete durante 2 s).",
+ "8t3iwo15": "Um código foi lido (o texto dele)."
+}

@@ -1,0 +1,11 @@
+{
+ "mca86gst": "Compose の carouselParallaxScrollEffect です。通常のスクロールする行や列の項目に付けると、端に近づいた項目がマスクされ、内容がスクロールと逆向きにずれます。この視差効果によって、サイズの異なる項目が並ぶ、枠に収めないカルーセルになります。強さは Compose と同じく、項目の縦横比に従います。",
+ "qqp918w3": "縦横比が混在する行",
+ "pgmdkzxv": "幅の異なる画像が並ぶ、横にスクロールする行です。それぞれに v-carousel-parallax=\"28\" を付けています。スクロールすると、出入りする項目がマスクされ、画像がずれて動きます。",
+ "bl4o9zdh": "Compose の <0>Modifier.carouselParallaxScrollEffect</0>（マスク、移動、強さの計算式）の移植で、<1>clip-path</1> と <2>translate</2> で描画します。右から左への表示では左右が反転します",
+ "5zv83ovo": "任意のスクロールコンテナの項目に付けます。MCarousel には使いません。その項目はすべて同じサイズで、keyline に従ってマスクされるためです",
+ "691sr8ve": "v-carousel-parallax が受け付ける値",
+ "gpgvgywi": "マスクの角の半径（px または任意の CSS の長さ）。Compose の shape に相当",
+ "xmelzk4a": "オフ",
+ "5w75wh04": "radius、scroller（要素、セレクター、window のいずれか。デフォルト: 最も近い、スクロールする祖先）、disabled"
+}

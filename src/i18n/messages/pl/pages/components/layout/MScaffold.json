@@ -1,0 +1,20 @@
+{
+ "112t01fp": "Snackbar został zamknięty, wraz z informacją, w jaki sposób",
+ "mutgpug4": "Przycisk tekstowy; naciśnięcie zwraca 'action'",
+ "fnn8maxa": "Przycisk zamykania (✕)",
+ "y5nzuw6g": "4s, 10s, do zamknięcia albo liczba ms. Domyślnie short, a z działaniem indefinite (tak jak w Compose). Czas nie płynie, gdy wskaźnik jest nad snackbarem lub fokus znajduje się w jego wnętrzu",
+ "pbjblq6a": "Rama aplikacji Material 3, port komponentu <0>Scaffold</0> z Compose: górny pasek aplikacji, treść przewijana między paskami, dolny pasek, FAB 16dp nad nim oraz host, który pokazuje snackbary po jednym nad FAB-em, tak jak umieszcza je Compose (albo, z <1>snackbar-placement=\"above-bar\"</1>, tuż nad dolnym paskiem, a FAB ustępuje im miejsca, przesuwając się w górę, tak jak w Gmailu), i informuje, czy użytkownik nacisnął działanie. Gdy nie ma dolnego paska, FAB i snackbar omijają pasek gestów telefonu. Przewijany element trafia do slotu górnego paska, więc <2>MTopAppBar</2> może się chować lub zmieniać kolor podczas przewijania. Komponent nie ma własnego rozmiaru: nadaj mu go (<3>h-dvh</3> dla całej aplikacji). <4>MAppLayout</4> to druga rama aplikacji, z panelem nawigacji; ta trzyma się rozmieszczenia i snackbarów z Compose.",
+ "o9fckmoz": "Przewiń listę: górny pasek chowa się i wraca (enter-always). Naciśnij przycisk archiwizacji w wierszu: snackbar pojawi się nad FAB-em, który zostaje na miejscu (Above bar: tuż nad dolnym paskiem, a FAB przesuwa się w górę, aby zrobić mu miejsce); Undo przywraca wiersz. Wypróbuj położenia FAB-u.",
+ "v37iv49r": "Położenie FAB-u: na początku, na środku lub na końcu, 16dp nad dolnym paskiem, albo end-overlay, na dolnym pasku (16dp od dołu)",
+ "yjnts3lh": "Gdzie pojawiają się snackbary. above-fab (Scaffold z Compose): nad FAB-em albo, gdy go nie ma, nad dolnym paskiem, nigdy go nie zasłaniając, a FAB zostaje na miejscu. above-bar (Gmail): tuż nad dolnym paskiem, a FAB przesuwa się w górę, aby zrobić im miejsce",
+ "sgw2cn47": "Odsuwa treść, FAB i snackbar od obszarów bezpiecznych urządzenia (wycięcie, pasek gestów, zaokrąglone rogi), tak jak contentWindowInsets w Compose: treść otrzymuje odstęp po obu bokach, a u góry i u dołu tylko tam, gdzie żaden pasek nie obsługuje go samodzielnie",
+ "jf1o7feg": "Kolejka snackbarów z useSnackbarHost() (Scaffold(snackbarHost = { SnackbarHost(hostState) }) z Compose): dowolny kod może wywołać jej showSnackbar(), a MScaffold pokaże je w swoim miejscu. Bez niej MScaffold ma własną kolejkę, dostępną przez showSnackbar() na refie szablonu. Snackbary bez MScaffold opisuje MSnackbarHost",
+ "3n3w4uar": "Górny pasek aplikacji. Przekaż scrollTarget do scroll-target w MTopAppBar, aby jego scroll-behavior podążało za treścią",
+ "jow0xjuq": "Treść. Przewija się samodzielnie między paskami",
+ "54kl4lbe": "Pasek nawigacji, dolny pasek aplikacji lub pasek narzędzi",
+ "wnh0ytg3": "FAB, czyli pływający przycisk działania",
+ "qjyz1e7u": "Pozwala samodzielnie narysować snackbar (SnackbarHost(snackbar = ...) z Compose). data to dane widocznego: { message, actionLabel, withDismissAction, duration, actionOnNewLine }; aby go zamknąć, wywołaj performAction() lub dismiss(). Snackbary nadal pojawiają się po jednym, z animacją, w tym samym miejscu",
+ "3i07s11u": "Pokazuje snackbar (po wszystkich już widocznych) nad FAB-em albo, z snackbar-placement=\"above-bar\", nad dolnym paskiem i zwraca sposób jego zamknięcia",
+ "cevj76jx": "Zamyka snackbar widoczny na ekranie",
+ "4ve5qn1n": "Umieszcza działanie (i przycisk zamykania) w osobnej linii pod komunikatem, dla długiego komunikatu lub długiej etykiety działania"
+}

@@ -1,0 +1,12 @@
+{
+ "c6bu8vhv": "Die Farben des Themes als einfache Strings, für alles, was keine CSS-Variablen lesen kann: dein eigener Canvas, die Farben einer Kartenebene, im Code berechnete Diagrammfarben. Sie bleiben beim Wechsel von Hell/Dunkel, Palette, Kontrast und erzeugten (Seed-)Paletten aktuell und werden gelesen, sobald der Farbübergang des Theme-Wechsels abgeschlossen ist.",
+ "q7yc2ayi": "Diagramm auf dem Canvas",
+ "md4v6g04": "Balken und Gitter werden mit den Werten der Tokens auf einen Canvas gezeichnet und neu gezeichnet, wenn diese sich ändern: Wechsle oben in der Leiste das Theme oder die Palette. Mit live blendet der Canvas zusammen mit der Seite über; ohne springt er nach der Überblendung zu den neuen Farben.",
+ "f8dbve7c": "Alles, was eine CSS-Variable annimmt (eine Style-Bindung, eine SVG-Füllung), sollte stattdessen <0>var(--color-primary)</0> verwenden: Das folgt dem Theme ganz ohne JavaScript",
+ "14c3fl4f": "Beobachtet werden die Klasse <0>dark</0>, die Attribute für Palette und Kontrast auf <html> sowie das Stylesheet, das eine erzeugte Palette schreibt; eine Änderung wird sofort gelesen und noch einmal, wenn der Farbübergang von 250ms endet. Mit <1>live</1> wird dazwischen in jedem Frame gelesen (Chromium und Safari animieren die Tokens selbst; in Firefox, das stattdessen jedes Element überblendet, wird dieselbe Überblendung aus den alten Farben nachgespielt)",
+ "b8a4iea0": "MChart verwendet es bereits: Achsen, Legende, Tooltips und alle Datensätze ohne eigene Farben folgen dem Theme von selbst (wähle die Rollen mit der Prop <0>colors</0>). Greif hierauf für deinen eigenen Canvas, eine Kartenebene oder im Code berechnete Diagrammfarben zurück",
+ "tdizp80f": "Die aktuellen Werte einiger Farb-Tokens, auch nach Theme-Wechseln aktuell",
+ "j2vinpua": "Token-Namen ohne Präfix: ['primary', 'outline-variant'] liest --color-primary und --color-outline-variant. Übergib sie mit as const für ein typisiertes Ergebnis",
+ "leq2z201": "Aktualisiert in jedem Frame, während die Farben beim Theme-Wechsel überblenden (zwischendurch als rgba()), sodass ein bei Änderungen neu gezeichneter Canvas mit der Seite überblendet, statt zu den neuen Farben zu springen. Standardmäßig aus: Chart.js, MChart und Karten animieren Farbwechsel selbst und brauchen nur die Endwerte",
+ "o78ghhka": "Der aktuelle Wert jedes Tokens (z. B. '#6750a4'). Bei jeder Änderung ein neues Objekt, du kannst es also beobachten oder in einem computed lesen. Auf dem Server leere Strings"
+}

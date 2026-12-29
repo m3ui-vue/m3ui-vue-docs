@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Decimals of prices",
+ "3cmlge65": "A live order book for an exchange or trading screen: asks and bids with their sizes, running totals and depth bars, and the last price and spread between them. Levels whose size changes flash, <0>step</0> groups levels into coarser buckets, and clicking a level emits it, e.g. to fill the price of an order form.",
+ "jzv3chxn": "Live book with grouping",
+ "qlo9mf93": "A simulated feed updating every second. Change the grouping; click a level to use its price in the order form.",
+ "ivs4qi01": "Split layout",
+ "d4pxhjha": "layout=\"split\" puts bids and asks side by side, with the depth bars growing from the middle. Fewer levels for a compact widget.",
+ "jvihgffr": "Required. Buy orders as [price, size], any order",
+ "esqkjqe8": "Required. Sell orders as [price, size], any order",
+ "7u3jpkp6": "Levels shown per side",
+ "60zlweoz": "Groups prices into buckets of this size (bids round down, asks up)",
+ "jih5c1o7": "Decimals of sizes",
+ "6uxe2a4j": "Last traded price in the middle; its arrow follows the previous value",
+ "cttjyegs": "Asks above bids, or side by side",
+ "ggcrahun": "Flashes levels whose size changed",
+ "3hmoihsl": "Color of bids",
+ "yicficpc": "Color of asks",
+ "wdcvmoir": "Replaces the last price / spread row",
+ "rmbkhnua": "A level was clicked"
+}

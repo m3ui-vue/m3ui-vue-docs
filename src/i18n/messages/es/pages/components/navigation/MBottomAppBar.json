@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Desbordamiento",
+ "09maka7c": "La barra inferior de la app de Material 3: navegación y acciones clave al pie de las pantallas pequeñas, con un FAB opcional al final. Con <0>flexible</0> es la barra inferior flexible de Material 3 Expressive, más baja y con las acciones repartidas a lo ancho. Puede ocultarse mientras el contenido se desplaza hacia abajo.",
+ "t3do71sh": "Barra inferior de la app con FAB",
+ "n4zgpva7": "80px de alto sobre surface-container, con las acciones al inicio y un FAB al final. El FAB toma el color secundario de la barra y se apoya plano sobre ella.",
+ "ibg065ok": "Un MAppBarRow como contenido de la barra (BottomAppBarWithOverflow de Compose): las acciones que no caben junto al FAB pasan a un menú ⋮. Arrastra la esquina del marco.",
+ "t0vqnfsj": "Barra inferior flexible",
+ "5bko7xdu": "La barra flexible de M3 Expressive: 64px, con las acciones repartidas a lo ancho. Elige cómo se espacian; la segunda barra es una vibrante, sobre primary-container.",
+ "l4q7qt80": "Ocultar al hacer scroll (exit-always)",
+ "ryx4aprv": "Haz scroll en la lista: la barra se contrae cuando el contenido baja y regresa cuando sube, y le cede su espacio a la lista. Si te detienes a mitad de camino, se ajusta al extremo más cercano. Sin scroll-target sigue a la ventana.",
+ "tcrvom0g": "La FlexibleBottomAppBar de M3 Expressive: 64px en lugar de 80px, padding lateral de 16px, acciones repartidas a lo ancho de la barra y sin slot de FAB",
+ "y95ly3dm": "Cómo se reparten las acciones; fixed las centra con 32px entre sus cajas de 48px (40px entre botones de icono), el FlexibleFixedHorizontalArrangement de Compose",
+ "7nhprogz": "Color de contenedor: surface-container, o el contenedor de un color para una barra vibrante",
+ "ra5u2y9a": "exit-always contrae la barra mientras el contenido se desplaza hacia abajo y la trae de vuelta cuando sube; si queda a mitad de camino, se ajusta al extremo más cercano",
+ "kmj8fgjw": "Lo que sigue exit-always: un elemento o un selector CSS que lo identifique",
+ "lzzvbef5": "Con exit-always, arrastrar la propia barra hacia abajo la contrae y hacia arriba la trae de vuelta, y después continúa con inercia y se ajusta como con el scroll (appBarDragModifier de Compose). La barra se queda con el gesto: un arrastre que empieza en ella no desplaza la página. false lo desactiva",
+ "a04jro0i": "Las acciones, normalmente varios MIconButton",
+ "8dgqyr3q": "Un FAB al final de la barra estándar. Un MFab aquí pasa a secondary y pierde su sombra, como el FAB de la barra inferior de M3"
+}

@@ -1,0 +1,23 @@
+{
+ "yip4cq59": "Interaktiv",
+ "b38tdxge": "Ein kleines Trenddiagramm, als SVG ohne Diagrammbibliothek gezeichnet: Linie, Fläche oder Balken, für den Platz neben einer Zahl in einer Kennzahlkarte, einer Tabelle oder einer Liste. Es füllt seine Box aus (die Größe legst du mit Klassen fest), und wenn sich die Daten ändern, federt die Form zu den neuen Werten. Screenreader lesen statt der Zeichnung eine Zusammenfassung der Daten vor.",
+ "0tgwpb8n": "Dieselbe Woche als Linie, Fläche und Balken.",
+ "jiv58prb": "Kennzahlkarten live",
+ "akibrset": "Mit MAnimatedNumber: Alle zwei Sekunden kommt ein neuer Punkt, die Linie federt mit und die Zahl rollt.",
+ "p83k37mc": "In einer Liste",
+ "lxbsoymo": "Eine Beobachtungsliste: jede Linie in Grün oder Rot im Vergleich zum gestrigen Schlusskurs, der als gestrichelte Grundlinie eingezeichnet ist.",
+ "1sahvjtc": "Fahre über das Diagramm: hover liefert den Index unter dem Zeiger, hier mit MAnimatedNumber angezeigt.",
+ "bh86cb6n": "Die Werte, älteste zuerst",
+ "dmjp9hjy": "Linie, Linie mit sanfter Füllung darunter oder Balken",
+ "6zavlwd6": "Eine M3-Farbrolle (primary, tertiary, error, success...) oder eine beliebige CSS-Farbe",
+ "y4201t75": "Geglättete Kurve durch die Punkte (monoton: sie schießt nie darüber hinaus) statt gerader Abschnitte",
+ "euxl2pfy": "Ein Punkt auf dem letzten Wert (Linie und Fläche)",
+ "hvix06p8": "Linienstärke in px",
+ "qk4mxzig": "Legt das untere Ende der Skala fest (sonst der niedrigste Wert, bei Balken 0)",
+ "lvrvpm9u": "Legt das obere Ende der Skala fest (sonst der höchste Wert)",
+ "nt0gfrgs": "Eine gestrichelte Referenzlinie bei diesem Wert: ein Ziel, der gestrige Schlusskurs",
+ "zrd3t9do": "Folgt dem Zeiger mit einem Punkt und löst hover mit dem Index darunter aus",
+ "hyjax014": "Barrierefreier Name; standardmäßig eine Zusammenfassung der Daten (erster, letzter, niedrigster, höchster Wert) in der Sprache der App",
+ "erkyzl7y": "Federt zu neuen Daten; mit false (oder bei reduzierter Bewegung) springt es",
+ "b3akewfl": "Mit interactive: der Index des Punkts unter dem Zeiger oder null, wenn er das Diagramm verlässt"
+}

@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "Avec une carte",
+ "ebv3ajxh": "Dans un formulaire",
+ "he0g7mcl": "Comme dans MTextField.",
+ "mc61njpg": "Un champ d’adresse pour n’importe quel formulaire : il recherche des lieux et les liste sous le champ pour en choisir un ; le lieu choisi, avec ses coordonnées, est le v-model. Il n’a pas besoin de carte. Par défaut, il interroge Nominatim d’OpenStreetMap, dont le serveur public n’autorise pas la recherche pendant la saisie : c’est donc Entrée qui lance la recherche (le champ l’indique) ; avec votre propre géocodeur, <0>instant</0> recherche au fil de la saisie. Il partage son <1>provider</1> avec <2>MMapSearch</2>.",
+ "jkz9u8i1": "Un formulaire de livraison : saisissez une rue et appuyez sur Entrée, puis choisissez-la avec les flèches et Entrée ou d’un clic. Le formulaire reçoit le lieu ci-dessous, coordonnées comprises. Modifier l’adresse ensuite l’efface.",
+ "pmsepnzs": "Le même champ au-dessus d’une MMap : choisir un lieu y déplace la carte et le marque. Son provider cherche en Argentine et privilégie la région de Córdoba (countryCodes et viewbox). Avec contour, cette fois.",
+ "z8jjsrlb": "Une ref de template expose <0>search()</0>, <1>clear()</1> et <2>focus()</2>. Respectez les <3>conditions d’utilisation de Nominatim</3> (une recherche par seconde, pas d’autocomplétion, un referrer qui vous identifie) ou faites pointer <4>url</4> vers votre propre serveur.",
+ "h1e9xvks": "Le lieu choisi (v-model) : { label, lngLat, bbox?, type? }. Modifier le texte après le choix le remet à null.",
+ "9j6gv8sf": "Où chercher : nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) ou votre propre fonction (query, signal) => Promise<MapSearchResult[]>, la même que pour MMapSearch.",
+ "hrzwmjgu": "Recherche pendant la saisie, avec un debounce, pour les fournisseurs qui l’autorisent. Le serveur public de Nominatim ne l’autorise pas : par défaut, c’est Entrée qui lance la recherche.",
+ "dj0d9f3z": "Le délai avant une recherche instantanée, en ms.",
+ "8wyj0vz1": "Nombre de caractères nécessaires avant de rechercher.",
+ "nmewsusy": "Le libellé du champ ; par défaut, le mot « Adresse » de la locale.",
+ "assh5ct0": "Style du champ.",
+ "kr2qp554": "Material Symbol à gauche (ou n’importe quel contenu dans le slot #leading)",
+ "9dpv96k0": "Validation, comme dans MTextField (voir MForm). Dans MAddressField, les règles vérifient le lieu choisi : required exige donc qu’un lieu ait été choisi.",
+ "wcsk7jqv": "Un lieu a été choisi, ou le texte a changé après un choix (null).",
+ "xvi1t8re": "Un lieu a été choisi."
+}

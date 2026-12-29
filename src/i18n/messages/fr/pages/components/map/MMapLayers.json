@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "Une liste de calques construite d’après les conventions du style, lues par l’adaptateur de <0>MMap</0> : des groupes repliables avec visibilité partielle et décompte, la visibilité, l’opacité, la description, la légende et le téléchargement de chaque calque, et une recherche. Placez-la où vous voulez : dans un <1>MMapControl</1> qui se déploie comme ici, une feuille latérale, un panneau latéral, ou un panneau à côté de la carte avec <2>map</2>. <3>useMapLayers()</3> donne le même état pour votre propre liste.",
+ "snykzaat": "Une liste de calques dans un contrôle",
+ "ssxg9gjg": "Un style d’exemple avec les conventions Orvian : le bouton des calques se déploie pour montrer la liste. Affichez, masquez et estompez des calques et des groupes, ouvrez-en un pour voir sa légende et son opacité. Essayez en plein écran.",
+ "juutnc0z": "À côté de la carte",
+ "0mla2vyw": "En dehors du MMap, donnez la carte à la liste (et à MMapBaseLayers) par sa ref de template. Tant que la carte n’est pas montée, elles n’affichent rien.",
+ "z5h255ee": "Affiche le champ de recherche.",
+ "g7mob4r0": "Les groupes sont réduits au départ.",
+ "kayp7yic": "La carte, quand la liste est en dehors (un panneau latéral) : la ref de template du MMap. Inutile à l’intérieur du MMap.",
+ "ff9jvet1": "Boutons supplémentaires dans un calque développé. Scope : layer, visible."
+}

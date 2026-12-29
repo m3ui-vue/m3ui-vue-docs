@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "Übergib ihm außerhalb eines MMap (in einem Seitenbereich) die Karte: ihre Template-Ref oder einen Getter dafür (() => props.map). Innerhalb rufst du es ohne Argumente auf",
+ "ytad84vz": "Der MMap (seine Template-Ref) oder sein Kontext; bis er gemountet ist, bleibt das Ergebnis leer und onReady wartet",
+ "m90terlz": "Filter für die Ebenen eines MMap, die die vorhandenen Filter ihres Stils beibehalten: Eine Ebene, die nur Parks zeichnet, tut das weiterhin, egal was du zusätzlich filterst. MMapFilter (Chips für die Werte einer Eigenschaft) baut darauf auf; verwende es für jeden anderen Filter: einen Bereich, ein Datum, eine Suche, mehrere Eigenschaften zugleich. Verfügbar über den Einstiegspunkt <0>/map</0>.",
+ "nnig459a": "Ein eigener Bereichsfilter",
+ "62b23asr": "Ein MSlider im Bereichsmodus für die Einwohnerzahl der Beispielbezirke: Nur die innerhalb des Bereichs bleiben auf der Karte (fahre darüber, um ihre Zahlen zu sehen).",
+ "s3g0zboy": "Innerhalb eines <MMap>. MMapFilter baut darauf auf",
+ "vsmz3v8e": "Filtert eine Ebene mit einem Filterausdruck von MapLibre, zusätzlich zum vorhandenen Filter ihres Stils (beide gelten); null stellt den des Stils wieder her",
+ "9xt2zcb1": "Die unterschiedlichen Werte einer Eigenschaft unter den in der Karte geladenen Objekten der Ebene (bei Vektorkacheln die sichtbaren), sortiert"
+}

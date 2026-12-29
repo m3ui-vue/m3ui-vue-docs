@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "请用于 HTML 元素。用在组件上时，它会作用于组件的根元素；组件有多个根节点时，Vue 会忽略它",
+ "vy02nzs4": "任意 CSS 颜色或 token（var(--color-primary)）；默认为 currentColor",
+ "rc23b943": "把 Material 3 状态层用到你自己的任意元素上：以元素的文字颜色叠加一层色调，表明当前的交互状态：悬停时 8%，键盘聚焦和按下时 10%，拖动时 16%。与库中按钮、chip 和列表项的反馈相同。搭配 v-ripple 即可获得完整的 M3 按下效果。",
+ "vnhls6nw": "悬停或按下这些行，或用键盘 Tab 键移到行上。与 v-ripple 搭配，就是 M3 列表项的反馈。",
+ "w04xxkwl": "传入 CSS 颜色，或传入主题 token，让它跟随调色板和深色模式。它会贴合元素的圆角。",
+ "vrxh2yga": "禁用与拖动",
+ "nb77kiu6": "用 { disabled } 绑定元素自身的状态（禁用的按钮本来就没有状态层），拖动时用 { dragged }。",
+ "ulgspmih": "状态层是元素内部的一个 span，使用 <0>border-radius: inherit</0>，不响应指针事件；<1>position: static</1> 的元素会改为 <2>relative</2>",
+ "dqidpogy": "悬停效果只在真正支持悬停的设备上显示，因此在手机上轻触后不会残留；聚焦效果只在键盘聚焦时显示（<0>:focus-visible</0>），因此请为非交互元素添加 <1>tabindex</1>",
+ "qpbkp7rr": "不透明度来自库主题样式表中的 <0>.m3-state-layer</0> 规则",
+ "kxrvu1to": "v-state-layer 接受的值",
+ "8ucj1myf": "开启状态层，使用元素的文字颜色",
+ "is1t9nez": "无状态层（等同于 { disabled: true }）",
+ "tpf5r2uy": "开启状态层，使用该 CSS 颜色（等同于 { color }）",
+ "abasazfj": "为 true 时没有状态层；可绑定到元素的禁用状态。带有 disabled 或 aria-disabled=\"true\" 的元素无论如何都没有状态层",
+ "7vgyawxi": "为 true 时保持拖动状态（16%），例如在拖动元素期间"
+}

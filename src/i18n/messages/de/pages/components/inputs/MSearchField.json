@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "Eine pillenförmige Sucheingabe, die an Ort und Stelle filtert: eine Liste, eine Tabelle, ein Raster mit Produkten. Anders als MSearchBar klappt sie nie zu einer Ergebnisansicht auf; sie ist nur das Feld, in den Farben und der Form der Suchleiste von M3.",
+ "bvit50gs": "Eine Liste filtern",
+ "2xbadm45": "Binde den Text mit v-model und filtere, was auch immer darunter steht. Der Button zum Leeren erscheint, solange Text da ist; auch Escape leert das Feld, und ist es schon leer, verlässt Escape es und wird weitergereicht (sodass ein umgebender Dialog oder ein Menü schließt).",
+ "pu8ub65u": "lg ist die 56px hohe Suchleiste von M3; md (48px) und sm (40px, Text in body-medium) passen in Toolbars und kompakte Header.",
+ "apyrq5lw": "Slots, Farben und Enter",
+ "6d3w0ka2": "#leading und #trailing nehmen Buttons oder einen Avatar auf, wie die Suchleiste einer Smartphone-App. Deine Klassen haben Vorrang vor den Standards (hier ein dunklerer Container), und @search wird bei Enter ausgelöst.",
+ "agi2i51l": "Deine <0>class</0> und dein <1>style</1> landen auf der Pille; jedes andere Attribut (<2>name</2>, <3>autocomplete</3>, aria-*, Listener wie @focus) landet auf dem input. Eine Template-Ref stellt <4>focus()</4>, <5>blur()</5> und <6>inputEl</6> bereit.",
+ "4in7g1wg": "Der Text (v-model)",
+ "203slnyg": "Platzhalter. Standardmäßig search aus der Locale",
+ "i7qvyg0r": "Barrierefreier Name, wenn es keine sichtbare Beschriftung gibt. Standardmäßig der Platzhalter",
+ "m0qpvcov": "Vorangestelltes Icon, ein Material Symbol. Mit '' keines",
+ "ygpwmp6y": "Höhe: sm 40px (Text in body-medium), md 48px, lg 56px (die Suchleiste von M3)",
+ "e9vwcern": "Zeigt einen Button zum Leeren, solange Text da ist",
+ "t77n1czb": "Escape leert das Feld (und verhindert, dass die Taste einen umgebenden Dialog oder ein Menü schließt); in einem leeren Feld verlässt es das Feld und reicht die Taste weiter",
+ "njdqm14l": "Der Text, bei jedem Tastendruck – Grundlage für v-model",
+ "bxn8khd9": "Enter wurde gedrückt, mit dem Text",
+ "ynsrv5oo": "Der Button zum Leeren (oder Escape) hat das Feld geleert",
+ "ta07vglt": "Ersetzt das Suchsymbol (ein Avatar, ein Menü- oder Zurück-Button…)",
+ "o3fomos4": "Zusätzlicher Inhalt nach dem Button zum Leeren (ein Mikrofon-Button, ein Avatar, ein Filtermenü…)"
+}

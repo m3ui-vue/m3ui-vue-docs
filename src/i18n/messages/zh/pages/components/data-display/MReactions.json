@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "帖子、评论或消息下方的 emoji 回应：每个 emoji 一个带计数的 chip，你也回应过的会显示为填充样式；另有一个按钮，打开快捷回应和完整的 emoji 选择器。按下 chip 或选取 emoji 可切换你的回应。（视频通话中向上飘起的回应请参见 <0>useReactions</0>。）",
+ "yenl5ai9": "用于帖子",
+ "yloiw7ga": "按下 chip 可添加或收回你的回应；添加按钮会打开选择器。",
+ "jjl45npa": "用于聊天",
+ "9fyxk62l": "size=\"small\" 适合聊天气泡。",
+ "6hmn0vsy": "回应数据（v-model）。使用 v-model 时会自动计数",
+ "vittldfq": "显示一个按钮，打开快捷回应和 emoji 选择器",
+ "5kqpeh2q": "选择器顶部的快捷回应，轻触一次即可添加",
+ "uwj3n5fv": "只显示计数",
+ "kdr3zphz": "small chip（24px）适合聊天气泡；medium 为 32px",
+ "lp2gfhao": "切换某个回应之后的回应数据",
+ "swg6nj1r": "切换某个 emoji 时触发：可在此发送到你的服务器",
+ "lkr9rmxt": "该 emoji",
+ "yq97b9ds": "用它回应的人数",
+ "ed03c6p3": "当前用户是其中之一（chip 显示为填充样式）",
+ "j8aji1y5": "有谁回应，显示在 chip 的工具提示中"
+}

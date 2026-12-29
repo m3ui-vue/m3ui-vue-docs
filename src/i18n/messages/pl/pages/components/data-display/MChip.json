@@ -1,0 +1,22 @@
+{
+ "wl1eu9ag": "Początkowa ikona Material Symbol",
+ "l0ce555x": "Kompaktowe elementy do filtrów, wprowadzania danych i działań – w nazwanych tonach semantycznych lub dowolnym kolorze CSS, z opcjonalną ikoną, klikaniem, zaznaczaniem i usuwaniem. Z <0>type</0> to jeden z czterech chipów Material 3: assist, filter, input lub suggestion.",
+ "ib7ahg52": "Chipy Material 3",
+ "bgey6t7s": "Z type MChip to jeden z czterech chipów Material 3. Chipy assist uruchamiają działanie, suggestion je proponują, filter przełączają się (v-model:selected) i wsuwają znacznik, a input przechowują coś, co wpisał użytkownik, z awatarem i przyciskiem usuwania. Chipy assist, filter i suggestion mają też wersję uniesioną.",
+ "0u8o6wxi": "Tony",
+ "ur0t7j90": "Nazwane tony semantyczne i własne kolory CSS.",
+ "oqo4ip37": "Z ikonami i interakcją",
+ "wsza0eap": "Chipy klikalne, zaznaczalne i wyłączone. Kształt zaznaczonego chipa przekształca się w pełną pigułkę.",
+ "wjvr8076": "Usuwalne chipy",
+ "65uajpw8": "Chipy, które można usunąć przez zdarzenie remove.",
+ "1i1h8qsp": "Ton koloru lub dowolny ciąg znaków z kolorem CSS",
+ "ac8t0ja4": "Stan zaznaczenia (aktywny) – kształt chipa przekształca się wtedy z zaokrąglonego prostokąta w pełną pigułkę",
+ "bvi2fe8e": "Pokazuje przycisk usuwania (X)",
+ "qprx6ioa": "Robi z chipa interaktywny <button>, który reaguje na najechanie, naciśnięcie i fokus (bez tego renderuje się jako zwykły <span>)",
+ "ri1q926u": "Jeden z czterech chipów Material 3, w stylu ze specyfikacji i zawsze interaktywny (tone nie ma zastosowania): assist (działanie), filter (włącza się i wyłącza przez v-model:selected; po zaznaczeniu wsuwa się znacznik), input (coś, co wpisał użytkownik, ze slotem #avatar i removable), suggestion. Nie ustawiaj, aby dostać ogólny chip w kolorze tonu",
+ "pexqrnuy": "Chipy z type assist, filter i suggestion: surface-container-low z uniesieniem 1 zamiast obramowania",
+ "40fghv50": "Chipy z type: końcowa ikona Material Symbol (np. arrow_drop_down na chipie filter, który otwiera menu)",
+ "mfsnzir5": "Emitowane po kliknięciu klikalnego, niewyłączonego chipa",
+ "rmmur78v": "Emitowane po kliknięciu przycisku usuwania (X) (tylko z removable)",
+ "1y4e9ord": "Chipy filter i input: emitowane po kliknięciu z nowym stanem zaznaczenia – obsługuje v-model:selected"
+}

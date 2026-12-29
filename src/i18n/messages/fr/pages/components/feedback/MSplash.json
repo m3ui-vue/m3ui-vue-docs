@@ -1,0 +1,21 @@
+{
+ "ufogh6j7": "Un écran de lancement par-dessus toute l’application pendant son démarrage : le logo (une image ou un Material Symbol) centré sur la couleur de surface, le nom de l’application, un indicateur de chargement si cela dure, et une sortie où le logo grandit un peu pendant que tout s’efface en fondu. M3 laisse l’écran de lancement à la plateforme : ce n’est donc pas un composant de la spécification, mais la pièce qui prolonge le splash d’une application native (Android, iOS) pendant que la vôtre charge ses données.",
+ "xx3vs8su": "Au démarrage",
+ "gtxvszmk": "Affichez-le dès le départ, puis masquez-le quand l’application est prête. Passé loadingDelay, un indicateur de chargement apparaît.",
+ "g2s1kxd9": "Dans une application native",
+ "1hjlfnnx": "Le système affiche son propre splash pendant le démarrage de la WebView. Gardez-le jusqu’à ce que MSplash soit à l’écran, puis masquez-le sur <0>@shown</0> (qui attend l’image et les polices du logo, pour que rien ne clignote entre les deux) :",
+ "ees7iwfh": "Donnez au splash natif le même fond et le même logo que MSplash : sur Android, Capacitor affiche sa propre image de splash (<0>res/drawable/splash</0>) entre l’icône du système et votre page. Voir <1>Capacitor</1>.",
+ "6q0rug2r": "Tant qu’il est à l’écran (jusqu’à la fin de sa sortie), <0><html></0> porte <1>data-m3-splash</1>, pour les éléments d’interface qu’aucun élément de la page ne peut couvrir : dans Electron avec les contrôles natifs, MTitleBar peint les boutons du système dans la couleur du splash, pour qu’ils s’y fondent.",
+ "z8h0rvtz": "Affiché tant que la valeur est true (commencez par true) ; false joue la sortie, après minDuration",
+ "wwbjkpm5": "URL de l’image du logo",
+ "o9yjgjbf": "Un Material Symbol à la place d’une image",
+ "c2qiv5pj": "La taille du logo en px",
+ "jd4bq3d0": "Le nom de l’application, sous le logo (c’est aussi son nom accessible)",
+ "51m5mh2b": "Affiche un indicateur de chargement si le splash est encore là après loadingDelay",
+ "9swdx4ed": "ms avant l’apparition de l’indicateur de chargement",
+ "qgtaf8r1": "Reste au moins ce temps (ms) une fois affiché, pour qu’un démarrage rapide ne provoque pas de clignotement",
+ "q695e3b7": "Remplace le logo",
+ "9ajezef3": "Sous tout le reste, en bas, hors de la zone réservée par le système (une signature de marque, une version)",
+ "jsarp43c": "À l’écran avec son logo chargé (image décodée, polices prêtes) : le moment de masquer un splash natif en dessous",
+ "wxwy8quj": "Sa sortie est terminée et il a disparu"
+}

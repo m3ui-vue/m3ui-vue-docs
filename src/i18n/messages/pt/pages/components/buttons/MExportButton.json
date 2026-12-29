@@ -1,0 +1,15 @@
+{
+ "5r1a4puo": "Desativa o botão",
+ "uwoxqikl": "Serializa a prop data e inicia um download de verdade no navegador, sem dependências.",
+ "vdc730w6": "Exportar para CSV / JSON",
+ "javk43fg": "Os campos do CSV são escapados (vírgulas, aspas, quebras de linha).",
+ "faqv8yoh": "Array de objetos a exportar",
+ "mxvdtwyd": "Formato de exportação",
+ "t2qngu43": "Nome do arquivo sem extensão; ela é adicionada automaticamente",
+ "hu20pu00": "Rótulo do botão (o slot padrão o substitui); padrão: o texto export do locale",
+ "wl1eu9ag": "Ícone inicial do Material Symbols",
+ "mvsgpycv": "Estilo visual (o mesmo do MButton)",
+ "hv03b541": "Substitui o texto da prop label",
+ "38tn6jva": "Emitido depois que o download é iniciado com sucesso",
+ "pok6yvin": "Emitido se a serialização ou o início do download falhar"
+}

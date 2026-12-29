@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "ライブラリの組み込みの文字列をアプリの言語で取得します。コンポーネントが表示するものと同じです。独自のコンポーネントで使えば、そこに書く「キャンセル」が、アプリの対応するどの言語でも MConfirmDialog のものと一致します。",
+ "au4uy3fx": "独自のコンポーネントで",
+ "e300496k": "言語を切り替えてみてください。文字列は createM3UI() に渡した locale から取得され、ref であればその場で変わります。",
+ "mvhkv5gh": "locale を渡す",
+ "vgfhad46": "createM3UI にプリセット（または独自の部分的なオブジェクト）を渡します。省略したキーは英語のままです。",
+ "flz3wgdr": "<0>setup</0> の中で呼び出してください。<1>createM3UI()</1> がアプリに provide する locale を読み取ります",
+ "iwrbsss2": "プラグインがない場合や、<0>locale</0> オプションがない場合、文字列はすべて英語です",
+ "c95rqa1n": "一部の文字列には、呼び出し側で埋めるプレースホルダーがあります。たとえば <0>paginationPage</0> は <1>'Page {page} of {pages}'</1> なので、<2>.replace('{page}', …)</2> を使います",
+ "oghv0bai": "組み込みのテキストを表示するコンポーネントは、それを prop でも受け取ります。prop は常に locale より優先されます",
+ "sxqx2r1t": "リアクティブな M3Locale を返す。英語のデフォルトに、アプリの locale を重ねてマージしたもの。アプリの locale が変わると更新される",
+ "zwbrher6": "BCP-47 の言語タグ（'en'、'es' など）。独自の Intl の書式設定に使う",
+ "2qunhnhr": "すべての組み込みの文字列: cancel、confirm、close、search、noResults、previous、next、today、selectDate、…（全一覧は i18n ページにある）",
+ "icme8q72": "M3Locale: 英語の文字列。独自の locale を作るために export されている"
+}

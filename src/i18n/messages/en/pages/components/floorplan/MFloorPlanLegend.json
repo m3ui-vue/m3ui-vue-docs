@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "The legend of an MFloorPlan's statuses: each one's color, icon and name, how many tables have it, and the seats taken. Interactive, it filters the plan: picking a status highlights its tables and dims the rest. It reads the plan's stats, which you can also use for a summary of your own (<0>plan.stats</0> or <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Statuses, Counts and Seats",
+ "rt8ikizr": "Pick a status: its tables stay, the rest dim. Pick it again to see them all.",
+ "u5o5n8es": "A Column Beside the Plan",
+ "7y5dyktl": "orientation=\"vertical\", only the statuses you want, without counts, reading the plan above through its ref: a legend can sit anywhere.",
+ "ndi2evih": "The plan, when the legend isn't inside its #overlay slot",
+ "co49blty": "How many tables have each status",
+ "pt2f130x": "The seats taken out of all of them (from the tables' activeSeats)",
+ "5ad7cmu9": "Picking a status highlights its tables on the plan (the plan's v-model:highlight; the rest dim); picking it again clears it",
+ "0xxrfnrf": "Only these status keys, in this order",
+ "6jkuop9r": "A wrapping row, or a column",
+ "hsv9n80d": "A status was picked (interactive), or null when picked again to clear the highlight",
+ "ciuhtdah": "One status: { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "After the statuses and the seats summary"
+}

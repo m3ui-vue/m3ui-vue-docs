@@ -1,0 +1,20 @@
+{
+ "w1e79qth": "縦、横、または両方向の、範囲を制限したスクロール領域です。ブラウザーのスクロールバーを Material 3 のものに置き換えられます。現在位置だけを示す細いスクロールインジケーターか、ドラッグできるインタラクティブなスクロールバーです。どちらもスクロール中に現れ、少し経つとフェードアウトします。",
+ "lr5bhy04": "スクロールの方向",
+ "xkxmpipw": "縦、横、または両方向に範囲を制限したスクロール領域です。",
+ "c1stjy4a": "スクロールインジケーター",
+ "0rnfmjpk": "scrollbar=\"indicator\" は、ブラウザーのスクロールバーの代わりに Material 3 の 4px のスクロールインジケーターを描きます。スクロールすると現れ、止めてから 400ms 後にフェードアウトします。2 つ目は表示されたままです。",
+ "i5carebg": "インタラクティブなスクロールバー",
+ "e3ytw6st": "scrollbar=\"interactive\" は Material 3 の 8px のインタラクティブなスクロールバーを描きます。つまみをドラッグするか、トラックを押してそこへ移動し、そのままドラッグを続けられます。ホバーしている間は表示されたままで、つまみが濃くなります。",
+ "aa9iv5bf": "スクロールバーの色とつまみの状態",
+ "4m8mr8dt": "scrollbar-colors には、1 つの色（Material 3 の不透明度が適用されます）か、Compose の状態ごとの色（指定したとおりに使われます）を渡します。v-model:thumb-state と thumbInteraction イベントは、Compose の thumbInteractionSource と同じように、つまみのホバー、押下、ドラッグを伝えます。つまみをホバー、押下、ドラッグしてみてください。",
+ "3gx1tser": "スクロールの方向",
+ "q1c25vhr": "固定の高さ（CSS の値）",
+ "861g1nx6": "最大の高さ（CSS の値）",
+ "3v24c1ny": "ブラウザーのスクロールバー、Material 3 の表示専用の細いインジケーター、Material 3 のインタラクティブなスクロールバー（つまみをドラッグ、トラックを押して移動）、またはなし",
+ "uzrjr0o7": "インジケーターまたはインタラクティブなスクロールバーを、スクロール中だけ表示する（false では表示したまま）。インタラクティブなものはホバー中も表示される",
+ "g0vmi4pb": "スクロールバーの色。CSS カラーを渡すと簡略指定になり、つまみをその色と Material 3 の不透明度 70%（ホバー時 80%、押下とドラッグ時 95%）で描く。オブジェクトは Compose の InteractiveScrollbarColors で、各色を指定どおりに使う: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }。省略した色はデフォルト（同じ不透明度の outline、透明なトラック）のまま。インジケーターは thumbColor と trackColor を使う",
+ "znuy8m7e": "インタラクティブなつまみの軸ごとの状態。{ vertical?: { hovered, pressed, dragged }, horizontal?: … }（v-model:thumb-state、Compose の hoist された thumbInteractionSource）。バインドするとつまみの見た目も制御するので、外から設定した状態をプレビューできる（見た目のみ。確認するには scrollbarFade をオフにする）",
+ "rlev32q8": "インタラクティブなスクロールバーのつまみに対する各操作。Compose が thumbInteractionSource に発行するものと同じ: { axis, type, state }。type は hover-enter、hover-exit、press、release、press-cancel、drag-start、drag-stop、drag-cancel のいずれか。トラックを押した場合は含まれない（つまみがポインターの下に来て動き始めるとドラッグになる）",
+ "nsnyddnt": "各操作の後のつまみの状態（v-model:thumb-state）"
+}

@@ -1,0 +1,17 @@
+{
+ "kuqbbzrc": "Live-Feed",
+ "slftyvsz": "Rendert einen Zeitstempel als lesbaren relativen Text („vor 5 Minuten“, „in 2 Stunden“), der sich selbst aktuell hält, formatiert mit dem nativen Intl.RelativeTimeFormat. Gerendert wird ein semantisches <0><time></0>-Element, und bei Hover erscheint das vollständige absolute Datum.",
+ "nhx69mej": "Relative Zeit, die sich selbst aktualisiert",
+ "hshuhku4": "Die Formatierung kommt vom nativen Intl.RelativeTimeFormat, jede Sprache funktioniert also ohne Locale-Dateien. Neu gerendert wird in einem Takt, der zum Alter des Werts passt: jede Sekunde rund um „jetzt“ und nur noch stündlich, sobald er Tage alt ist.",
+ "y6k9iigx": "Sende ein paar Nachrichten und lass sie stehen: Jeder Zeitstempel beginnt bei „jetzt“ und zählt von selbst weiter, ohne Timer in deinem Code. Fahr über eine Zeitangabe, um das genaue Datum zu sehen.",
+ "qwywnl1q": "Countdown über „jetzt“ hinaus",
+ "i9ml1bey": "Ein zukünftiger Wert zählt Sekunde für Sekunde herunter („in 15 Sekunden“), passiert „jetzt“ und läuft dann als vergangener Wert weiter („vor 5 Sekunden“), ganz von allein.",
+ "nnjcnhvf": "Jede Einheit",
+ "zl69g5en": "Die Einheit richtet sich nach dem Abstand zu jetzt, von Sekunden bis zu Jahren. Nahe Werte verwenden natürliche Wörter, wo die Sprache welche hat: „gestern“, „morgen“, „letzte Woche“, „nächsten Monat“.",
+ "18uq1pej": "Jede Sprache",
+ "3jto9kv0": "Übergib locale pro Instanz oder lass die Komponente der Locale der App aus createM3UI folgen. Sprachen von rechts nach links wie Arabisch funktionieren auch.",
+ "75ip05gk": "Eingabeformate",
+ "8gu5bbkc": "value akzeptiert einen ISO-String direkt aus einer API, Epochen-Millisekunden oder ein Date.",
+ "5d7xei43": "Erforderlich. Der zu formatierende Zeitstempel: ein ISO-String, Epochen-Millisekunden oder ein Date",
+ "l9jbwx1b": "BCP-47-Sprach-Tag (z. B. 'es-ES'). Standardmäßig die Locale der App (aus createM3UI/useLocale), dann die des Browsers"
+}

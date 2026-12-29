@@ -1,0 +1,11 @@
+{
+ "aaa8rf68": "Anima también la primera vista",
+ "is7w3boe": "Las transiciones de Material 3 entre vistas. El eje compartido hace entrar la vista nueva desde un lado mientras la anterior sale, ambas con un fundido, para avanzar y volver (pasa reverse al volver). El fundido a través desvanece la vista anterior y hace aparecer la nueva con un ligero zoom, para destinos que no están relacionados, como las pestañas de una barra de navegación. Envuelve la vista y cambia su key; también funciona alrededor del componente de un RouterView.",
+ "0tf1ohjm": "Eje compartido",
+ "68ucqzyf": "Entra y vuelve: al avanzar, entra desde el final; al volver, desde el inicio.",
+ "a7h4biff": "Fundido a través",
+ "4dlw41ix": "Cambia de pestaña: el contenido anterior se desvanece y el nuevo aparece con un fundido y zoom.",
+ "bamillvb": "shared-axis desliza entre vistas con una relación de avance y retroceso; fade-through funde entre destinos no relacionados",
+ "m6rovobl": "Eje compartido: reproduce la versión de retroceso (la vista nueva entra desde el inicio, por debajo de la anterior)",
+ "3u30rynk": "La vista actual. Dale una key que cambie con ella (o usa v-if / v-else); ambas vistas se superponen mientras se animan"
+}

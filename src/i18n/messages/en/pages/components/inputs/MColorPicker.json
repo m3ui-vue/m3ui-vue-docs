@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "An outlined field that opens a color picker in a dropdown: saturation/brightness area, hue slider, eyedropper, HEX/RGB/HSL fields, recent colors and preset swatches. The value updates live while picking; the preview shows the color the panel opened with next to the new one (click it to go back). Arrow keys move the area and the sliders (Shift for steps of 10).",
+ "um1de0gr": "Color Picker",
+ "qitye20j": "Drag the area or the hue slider, type a value in HEX, RGB or HSL, or pick a swatch. Colors you pick show up under Recent.",
+ "bv5uleeg": "Custom presets",
+ "9g8o9tf8": "Override the default 21 swatches with your own brand palette.",
+ "ttyn3rdj": "Opacity",
+ "16xf94db": "alpha adds an opacity slider and an A field; the value becomes #rrggbbaa when the color isn't fully opaque. In the panel and in the dialog of mode=\"modal\".",
+ "k7tubzlf": "With mode=\"modal\" the field opens the same picker as a dialog instead of the panel under it, titled by the label (or dialog-title); the color only changes on Confirm, instead of live as in the panel. Handy on small screens.",
+ "fjbqzh3j": "Selected color in hex format (v-model): #rrggbb, or #rrggbbaa when alpha is on and the color isn't opaque. Updates live while picking",
+ "pr6k1unk": "How it opens: a panel under the field, or the same picker as a dialog (its title is the label; the value changes on Confirm); or auto: the dialog in a compact window (under 600px wide, a phone), docked otherwise",
+ "4tbnkkea": "The dialog's title (mode=\"modal\"); defaults to the label, then the locale's selectColor",
+ "j7nedrwh": "Preset color swatches shown in the panel",
+ "lkm6qguc": "Adds an opacity slider and an alpha channel to the value",
+ "j4xemh9s": "Remember picked colors and show them above the presets (localStorage, shared by every picker)",
+ "6wzefr2w": "How many recent colors to keep",
+ "38npodj0": "Show a button to pick a color from the screen, where the browser supports it (Chrome, Edge)"
+}

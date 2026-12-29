@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "小型圆形旋转加载指示器：标准圆环，或 M3 Expressive 波浪变体。需要更大、会变换形状的加载提示，请参见 MLoadingIndicator。",
+ "1tpdqkp8": "旋转加载指示器",
+ "defikkze": "不同尺寸的标准和波浪旋转加载指示器。",
+ "cjgcxpr7": "按钮内",
+ "uxamobr6": "常见用法：操作进行时，换成与周围文字大小相配的旋转加载指示器。（MButton 自带的 loading prop 已经会这样做，这里展示的是底层用法。）",
+ "lwcy35ro": "尺寸，单位 px",
+ "lbmc7efr": "M3 Expressive 波浪动画样式：圆环旋转的同时，波浪沿笔画移动，而不是单纯旋转",
+ "5yfj4d1b": "旋转加载指示器 status 角色的 aria 标签，省略时回退到 locale 中的文字（“加载中”）"
+}

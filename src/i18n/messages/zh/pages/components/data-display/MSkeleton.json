@@ -1,0 +1,16 @@
+{
+ "ufksa8aw": "加载占位形状：文本、圆形、矩形或圆角矩形，带脉冲或波浪动画。",
+ "1uakzubt": "适合不同内容类型的骨架屏形状。",
+ "w4h91rem": "动画",
+ "4wt5h7ms": "pulse（默认）、wave（移动的微光）或 none。",
+ "wbsnod18": "形状与尺寸",
+ "szskj4v8": "radius 与正在加载的内容的圆角一致，尺寸由 Tailwind 类设置：遇到 w-*、aspect-*、rounded-* 等类时，变体默认的尺寸和圆角会让位。这里展示的是标题旁的视频缩略图（aspect-video，radius 为 xl）和一个应用图标（radius 为 md）。",
+ "4rqvv4sx": "卡片骨架屏",
+ "nzq0rvkb": "组合多个骨架屏，为真实界面搭建加载占位。",
+ "5c4h6pbf": "骨架屏形状",
+ "hhmeiz4x": "CSS 宽度（默认为 100%，circular 为 40px）",
+ "d9yweh26": "CSS 高度（text 默认为 14px，circular 为 40px，其他为 100px）",
+ "ror03fu0": "文本行数（仅限 text 变体），最后一行以 60% 宽度渲染",
+ "cj00g093": "动画样式",
+ "fcml2acj": "圆角半径：M3 圆角阶梯中的一级（none、xs 4px、sm 8px、md 12px、lg 16px、xl 28px、full）或任意 CSS 长度，与它所代替的卡片或缩略图一致。默认使用变体的圆角（Tailwind 的 rounded-* 类也有效）"
+}

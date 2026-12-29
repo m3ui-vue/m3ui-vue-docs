@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "ISO 4217 代码，用于格式化价格",
+ "qa4jv2b2": "全部禁用",
+ "uw1cbyv4": "选择发生变化",
+ "ayhq71du": "选择商品的规格和附加项，价格实时更新：菜品的熟度、配菜和加料，衬衫的尺码和颜色，套餐的饮料。分组可以是单选、带 min/max 的多选，或按选项计数，并以列表、chip 或色块形式显示。<0>isAvailable</0> 会划掉不存在的组合；在所有分组的规则都满足之前，添加按钮保持禁用。",
+ "o7ats6o6": "餐厅菜品",
+ "vtyxj6u5": "必选的单选项、以 chip 显示并可加价的配菜、最多 3 份加料（其中一种已售罄），以及按选项计数、最多 3 份的蘸酱。",
+ "w23qwlh9": "带库存的商店规格",
+ "zc4a2q5l": "颜色用色块，尺码用 chip。isAvailable 会查询库存表：选择 Forest 后只剩 M 和 L，选择 XS 则划掉没有该尺码的颜色。",
+ "0fuk962n": "必填。{ key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "按分组键记录的选择：字符串（single）、string[]（multiple）或 { option: count }（quantity）",
+ "ixrybrbc": "未计入选项的价格",
+ "3gh9bpa1": "件数（v-model:quantity）；null 会隐藏步进器",
+ "nxaa9fst": "最多件数",
+ "fijkargv": "添加按钮的标签，按钮上会显示总价；不设置则没有按钮",
+ "jd16aw96": "划掉与其余选择无法组合的选项",
+ "n8jxsjqb": "分组上方：商品的图片、名称、描述",
+ "jrq09yvx": "列表显示时，替换选项的标签",
+ "r2bkwrot": "替换添加按钮",
+ "8l6uc2bf": "件数发生变化",
+ "eri3jyrs": "在选择有效时按下了添加按钮"
+}

@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Desfazer e refazer",
+ "k8orawlp": "Controles seus no início",
+ "k6x7bjv9": "Controles seus no fim",
+ "cx7e73qi": "A barra de ferramentas para organizar um MFloorPlan: mover, desenhar uma parede, traçar uma zona, adicionar uma mesa das suas predefinições ou decoração de qualquer tipo, duplicar, excluir, desfazer e refazer. Passe a ela a ref de template da planta ou coloque-a no slot <0>#overlay</0> da planta. Uma barra de ferramentas própria são poucas linhas com <1>useFloorPlan()</1>.",
+ "8zarm176": "Suas próprias predefinições",
+ "nxu0fi81": "Uma banqueta e uma mesa com sofá ao lado das mesas de sempre, só parte da decoração e um botão Fit próprio no slot end.",
+ "q6mam9ug": "A planta, quando a barra não está dentro do slot #overlay dela",
+ "dmq1pek4": "O que Adicionar mesa oferece: { name?, shape, seats, width, height… }; [] o oculta (mesas criadas pela sua API)",
+ "sg96yovm": "Tipos de decoração oferecidos (incluindo os seus de decorKinds)",
+ "9e09qjf2": "Mover / parede / zona",
+ "9bjiya8b": "O menu Organizar: alinha as mesas selecionadas por uma borda ou pelos centros, ou distribui três ou mais a distâncias iguais"
+}

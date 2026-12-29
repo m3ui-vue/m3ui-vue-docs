@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "タイトルの前の Material Symbol",
+ "vc0dz084": "切り取れる半券の付いたチケットです。搭乗券、バスや電車の切符、コンサートや映画の入場券、クーポンに使えます。2 つの切り欠きのあるミシン目が半券を区切り、半券には通常、読み取り用のコードを入れます。slot に <0>MQRCode</0> か <1>MBarcode</1> を置いてください。切り欠きは本当にくり抜かれている（mask）ため、どんな背景の上でも使えます。",
+ "w9u6g8uq": "搭乗券",
+ "oa2901dc": "スマートフォンのウォレットと同じ縦型です。時刻付きの経路、座席を強調したフィールド、半券の QR コードを表示します。",
+ "a8bzxdsg": "イベントの入場券とバスの切符",
+ "vywbpc5x": "半券が右側にある横型です。独自のヘッダーと色を使っています。バスの切符は transport=\"directions_bus\" を使います。",
+ "8cq4o1xw": "色付きの帯に表示するタイトル: 航空会社、イベント、映画など",
+ "imbqazrl": "タイトルの下の 1 行",
+ "uct7wd28": "帯の色: ロール（primary、secondary、tertiary、error、success）または任意の CSS の色",
+ "l3o680yo": "出発地。{ code, name?, time? }",
+ "bhj31lha": "到着地。{ code, name?, time? }",
+ "89z8cakw": "from と to の間の Material Symbol（directions_bus、train、directions_boat など）",
+ "zm6q5try": "グリッドに並べる { label, value, strong? }",
+ "g4nyvbmh": "半券の位置。本体の横、またはスマートフォンの搭乗券のように本体の下",
+ "y8ccpagh": "横型での半券の幅",
+ "4rff6mkr": "ミシン目の切り欠きの半径（px）",
+ "2l3x4sns": "帯のタイトルの行を置き換える（ロゴ、ステータスの chip）",
+ "ihf5tyn2": "本体のコンテンツ。経路とフィールドの下に入る",
+ "ydrkf2k3": "切り取れる半券のコンテンツ: QR コード、バーコード、番号"
+}

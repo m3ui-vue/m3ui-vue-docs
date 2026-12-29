@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "Twoje własne kontrolki na początku",
+ "k6x7bjv9": "Twoje własne kontrolki na końcu",
+ "8dla3d1q": "Pasek narzędzi do MGantt lub MResourceTimeline: pokazywanie i ukrywanie listy zadań (MGantt), powiększenie jako nazwane skale, przybliżanie i oddalanie, dopasowanie wszystkiego, dzisiaj, zwijanie i rozwijanie, cofanie i ponawianie. Umieść go w ich slocie domyślnym. Przy obsłudze palcem jego przyciski mają 48 px. Z <0>/gantt</0>.",
+ "lztmulbg": "Z własnymi kontrolkami",
+ "o5bnf9m2": "Slot end zawiera przycisk Add, który wywołuje addTasks() wykresu.",
+ "upsim7ge": "Skale dostępne jako przycisk segmentowy; [] go ukrywa",
+ "vde3qz2c": "Pokazuje / ukrywa listę zadań MGantt (v-model:grid-collapsed)",
+ "2o98p89c": "Przyciski pomniejszania i powiększania",
+ "604p7kho": "Dopasowanie: powiększa i przewija tak, aby wszystkie zadania zmieściły się w szerokości",
+ "yhgvsra0": "Przewijanie do dzisiejszego dnia",
+ "ho0ymdgk": "Rozwijanie / zwijanie wszystkiego, gdy jest co zwijać",
+ "9ic914mv": "Cofanie i ponawianie (nie przy readonly)"
+}

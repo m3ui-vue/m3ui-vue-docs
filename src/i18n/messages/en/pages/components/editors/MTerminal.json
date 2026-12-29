@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "A terminal emulator built on xterm.js — pre-filled static output, or fully interactive keyboard input.",
+ "qzxd5i30": "MTerminal requires <0>@xterm/xterm</0> and <1>@xterm/addon-fit</1> as peer dependencies. Install them with: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Terminal emulator with pre-filled output lines.",
+ "kcbwcfjl": "Interactive Terminal",
+ "cfcckmpo": "Terminal that accepts real keyboard input — click inside and try typing a command. Uses a template ref to call the instance methods below (write/writeln/clear) from the line event handler.",
+ "h5yf22zg": "variant=\"expressive\": a tonal tile with an icon badge, the terminal painted on the same tonal surface (it follows palette and dark mode). variant=\"expressive-contained\" puts it on a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "vl0qq7ex": "Instance methods (via template ref)",
+ "9wqv1soa": "MTerminal exposes a handful of imperative methods for driving output from the outside — used above to answer typed commands.",
+ "2uixybwb": "Initial lines to display",
+ "c5k5itc7": "Disable input",
+ "2hzc8oot": "Title bar text",
+ "zy1acfpa": "Minimum height",
+ "3bsh8pyp": "The look: 'standard' is the outlined terminal; 'expressive' a tonal tile with extra-large corners, an icon badge and the terminal drawn on the same tonal surface; 'expressive-contained' draws it on a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "pytriwgd": "Emitted for every raw keystroke/data chunk xterm receives (not readonly)",
+ "lr709kj8": "Emitted with the buffered text once the user presses Enter — the usual event to handle a submitted command"
+}

@@ -1,0 +1,20 @@
+{
+ "ihtynova": "Plein écran",
+ "wvwlpiwm": "Une superposition avec un spinner et un texte, posée sur un contenu grâce au slot <0>#content</0>, ou couvrant toute la fenêtre d’affichage avec <1>fullscreen</1>.",
+ "2y0wiu16": "Superposition sur une carte",
+ "xk0dcx5u": "Placez du contenu dans le slot #content pour lui superposer un état de chargement.",
+ "g0ellch2": "Tailles du spinner",
+ "xwsxmj25": "Utilisez spinnerSize pour régler la taille de l’indicateur de chargement.",
+ "jsz085ql": "Avec texte",
+ "0o71mg6h": "Affichez un message sous le spinner pour informer l’utilisateur.",
+ "gbhn88qr": "Fond opaque",
+ "fhj25839": "Par défaut, la superposition est une surface translucide et floutée. Ajoutez opaque pour un fond plein.",
+ "r9cpgcl4": "Avec fullscreen, la superposition est téléportée dans <body> et couvre toute la fenêtre d’affichage au lieu du seul slot #content : utile pour un état de chargement global de l’application.",
+ "7ysbagvy": "Affiche ou masque la superposition",
+ "03uiman4": "Message de chargement affiché sous le spinner",
+ "4q0j61ic": "Couvre toute la fenêtre d’affichage par téléportation, au lieu du seul slot #content",
+ "4azh6rz5": "Fond de surface plein au lieu d’un fond translucide et flouté",
+ "ekch5trp": "Taille du spinner en px",
+ "2zvjlkgi": "Le contenu sur lequel la superposition est posée (utilisé seulement lorsque fullscreen vaut false)",
+ "7nm3r3hj": "Contenu supplémentaire affiché sous le spinner et le texte, dans les deux modes"
+}

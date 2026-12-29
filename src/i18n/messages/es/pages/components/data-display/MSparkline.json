@@ -1,0 +1,23 @@
+{
+ "yip4cq59": "Interactivo",
+ "b38tdxge": "Un pequeño gráfico de tendencia, dibujado como SVG sin librería de gráficos: una línea, un área o barras, para acompañar a un número en una tarjeta de estadística, una tabla o una lista. Llena su caja (dale tamaño con clases) y, cuando cambian los datos, la forma pasa a los nuevos valores con un resorte. Los lectores de pantalla leen un resumen de los datos en vez del dibujo.",
+ "0tgwpb8n": "La misma semana como línea, área y barras.",
+ "jiv58prb": "Tarjetas de estadística en vivo",
+ "akibrset": "Con MAnimatedNumber: un punto nuevo cada dos segundos, la línea avanza con un resorte y el número rueda.",
+ "p83k37mc": "En una lista",
+ "lxbsoymo": "Una lista de seguimiento: cada línea en verde o rojo frente al cierre de ayer, dibujado como una línea base punteada.",
+ "1sahvjtc": "Pasa el puntero por el gráfico: hover da el índice que está debajo, aquí mostrado con MAnimatedNumber.",
+ "bh86cb6n": "Los valores, del más antiguo al más reciente",
+ "dmjp9hjy": "Línea, línea con un relleno suave debajo, o barras",
+ "6zavlwd6": "Un rol de color de M3 (primary, tertiary, error, success...) o cualquier color CSS",
+ "y4201t75": "Curva suave por los puntos (monótona: nunca se pasa de ellos) en vez de segmentos rectos",
+ "euxl2pfy": "Un punto en el último valor (línea y área)",
+ "hvix06p8": "Grosor de la línea en px",
+ "qk4mxzig": "Fija la base de la escala (si no, el valor más bajo, o 0 en las barras)",
+ "lvrvpm9u": "Fija el tope de la escala (si no, el valor más alto)",
+ "nt0gfrgs": "Una línea de referencia punteada en este valor: un objetivo, el cierre de ayer",
+ "zrd3t9do": "Sigue el puntero con un punto y emite hover con el índice que está debajo",
+ "hyjax014": "Nombre accesible; por defecto, un resumen de los datos (primero, último, mínimo, máximo) en el idioma de la app",
+ "erkyzl7y": "Pasa a los datos nuevos con un resorte; con false (o movimiento reducido), de golpe",
+ "b3akewfl": "Con interactive: el índice del punto bajo el puntero, o null cuando sale"
+}

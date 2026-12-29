@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Tu propio encabezado o barra de herramientas reacciona al contenido que pasa por debajo al hacer scroll, como la barra superior de la app de M3: cuando el contenido se aleja del inicio, toma el color de contenedor con scroll (surface-container), y lo devuelve cuando el contenido regresa. También recibe un atributo <0>data-scrolled</0> para cualquier otra cosa que quieras cambiar. Para una barra de la app completa, <1>scrollBehavior</1> de MTopAppBar ya hace esto.",
+ "lzin2crb": "Encabezado sobre una lista",
+ "40eritzh": "Haz scroll en la lista: el encabezado toma el color de scroll, con un fundido gracias a transition-colors.",
+ "xzfl3tvp": "Tu propio aspecto con scroll",
+ "fc5y4826": "Con color: false solo pone data-scrolled, así que se le da estilo con la variante data-scrolled: de Tailwind: aquí, una sombra y un divisor, a partir de 40px.",
+ "bp90gyyl": "El color se pone en línea mientras hay scroll, así que gana sobre la clase <0>bg-*</0> del propio elemento y se la devuelve al volver al inicio",
+ "unpxcz39": "M3 solo cambia el color con el scroll (sin sombra); agrega una con <0>data-scrolled:</0> si tu diseño la necesita",
+ "t4rd8wtl": "Una ref de template o un selector que todavía no existe cuando se monta el elemento se detecta en el siguiente renderizado",
+ "bra5uxxh": "Qué acepta v-scroll-elevation",
+ "6lrzwf34": "Sigue a la ventana",
+ "gaz8vj88": "Desactivada (igual que { disabled: true })",
+ "q6rpa7fh": "Sigue al elemento que encuentra ese selector (igual que { target })",
+ "hzg625g1": "Lo que hace scroll: un elemento (sirve una ref de template), un selector CSS o la ventana (por defecto)",
+ "mh9zlk5i": "Cuánto scroll (px) tiene que haber para que cuente (0 por defecto: cualquier scroll)",
+ "7yjjs7cu": "El fondo mientras hay scroll (por defecto var(--color-surface-container), el color de la barra de la app con scroll en M3); con false no cambia ningún color, así que le das estilo a [data-scrolled] por tu cuenta",
+ "hehokssz": "Se llama cuando cambia el estado de scroll",
+ "s78ldnyr": "Deja de seguir el scroll mientras sea true"
+}

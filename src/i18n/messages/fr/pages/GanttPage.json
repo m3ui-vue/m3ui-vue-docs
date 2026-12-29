@@ -1,0 +1,6 @@
+{
+ "ugivunih": "La planification sur une chronologie qui zoome des heures aux années : un diagramme de Gantt pour les tâches et l’ordre dont elles dépendent, et une chronologie des ressources pour savoir qui ou quoi est occupé, et quand. Avec la planification automatique, le chemin critique, et l’import et l’export en CSV, JSON et Microsoft Project. Depuis le point d’entrée /gantt, sans dépendances.",
+ "qslwdgg3": "Un diagramme de Gantt : des tâches en arbre à côté de barres à faire glisser, redimensionner et lier, avec planification automatique, chemin critique et plans de référence.",
+ "bafm7ps1": "Des personnes, des tables ou des salles en lignes, avec leurs réservations au fil du temps : horaires, réservations, chevauchements et conflits.",
+ "9hn8fgxz": "La barre d’outils commune aux deux : échelle, zoom, aujourd’hui, replier, annuler et rétablir."
+}

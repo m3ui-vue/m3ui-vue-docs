@@ -1,0 +1,16 @@
+{
+ "285w5id2": "M3 Expressive의 로딩 표시기입니다. 천천히 회전하면서 감쇠가 약한 스프링으로 둥근 도형(부드러운 버스트, 쿠키, 오각형, 알약, 태양, 타원) 사이를 계속 모핑합니다. 일반 변형과 원형 배경이 있는 contained 변형이 있습니다. 도형은 Compose가 그리는 것과 같은 실제 MaterialShapes 다각형입니다.",
+ "aaja9z38": "로딩 표시기",
+ "w0upuqqb": "색상별 일반 도형, 그리고 원형 배경이 있는 contained 변형.",
+ "bzc4rf14": "size prop은 전체 크기를 조절합니다(contained이면 활성 도형이 컨테이너 안에서 비례해 작아짐).",
+ "vx0jsrjm": "progress(0에서 1)를 쓰면 Compose의 진행률 확정 LoadingIndicator처럼 작업이 얼마나 진행되었는지 보여 줍니다. 원이 시계 반대 방향으로 반 바퀴 돌면서 부드러운 버스트로 커집니다. 일반과 contained 모두 가능합니다.",
+ "q1e8wl1l": "커스텀 도형",
+ "m9rd7cy3": "shapes는 Compose의 LoadingIndicator(polygons)처럼 MaterialShapes 이름을 원하는 순서로 받습니다. 진행률 미확정이면 도형을 반복하고(마지막이 첫 번째로 다시 모핑), 진행률 확정이면 progress가 커질수록 첫 번째에서 마지막으로 바뀝니다.",
+ "cnspph1a": "전체 크기(px). 활성 도형은 그 안쪽에 놓이고(38/48 비율), contained이면 size의 55%로 조절됨.",
+ "h5eu88tt": "도형을 채워진 원형 컨테이너로 감싸고, 도형 색상을 X 역할 대신 OnXContainer 역할로 변경",
+ "y2txxgjj": "활성 도형(contained이면 컨테이너도)의 색상",
+ "8dyw1rks": "표시기의 status 역할에 쓰이는 aria 레이블. 생략하면 locale 문자열('로딩 중') 사용",
+ "heykyy33": "진행률 확정으로 만듦(Compose의 LoadingIndicator(progress)): 0에서 1, 범위를 벗어나면 제한. 값이 커질수록 원이 부드러운 버스트로 모핑하며 시계 반대 방향으로 최대 180° 회전. 변화는 ProgressIndicatorDefaults.ProgressAnimationSpec으로 부드럽게 적용. 보조 기술에는 progressbar로 제공. 생략하면 진행률 미확정 반복",
+ "gmz6j7o4": "progress 변화를 부드럽게 적용할지, 바로 그릴지 여부(손가락처럼 이미 실시간 대상을 따라가는 값은 바로 그리기)",
+ "k8udyvzz": "기본 일곱 가지 대신 쓸 M3 도형 순서(MShape가 받는 MaterialShapes 이름, 두 개 이상). Compose의 LoadingIndicator(polygons)와 같음: 반복하거나, progress가 있으면 범위에 걸쳐 첫 번째에서 마지막으로 바뀜. 기본 도형처럼 실제 다각형으로 그려짐"
+}

@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Rockets that rise from the bottom of the screen and burst: the classic way, sparks thrown out from the center in every direction trailing streaks, falling as they fade, or laid out along Material 3's expressive shapes: rings, hearts, flowers, stars. In your theme's colors, for the big moments: a milestone, a launch, a new year. It shares useConfetti's canvas over the page, which ignores clicks and screen readers and goes away when the last spark fades, and it does nothing when the system asks for reduced motion.",
+ "tfegieqv": "A handful of rockets, launched one after another: mostly classic bursts, with a shape now and then.",
+ "ix2k70qy": "How Many",
+ "t74exyrg": "count sets how many rockets go up, launched one after another.",
+ "emqmq2sy": "Shapes and Colors",
+ "caegfzkn": "Pick how the bursts look, classic or a shape, and their colors.",
+ "3wceu2f6": "A Show That Lasts",
+ "fy27dyy9": "With duration it keeps launching for that long, count being rockets per second. Infinity runs until you call the function launch() returns.",
+ "44pfty7j": "They show best over a dark surface: in light mode, the containers' pale colors fade into the page. Pass your own colors (or use them in dark mode) for a stronger show.",
+ "5fmoetcn": "Returns launch(). launchFireworks(options?) is the same as a plain function, outside components",
+ "9k9r9bkx": "Launches rockets from the bottom of the screen that burst high up. Returns a function that stops a show with a duration early; what is in the air finishes",
+ "2dhqkn8v": "How many rockets (6, launched over about a second and a half); with duration, rockets per second",
+ "f6kyr3zm": "What the bursts look like, one picked per burst: 'classic' (sparks thrown out from the center, trailing streaks, that fall as they fade) or an MShape's shape the sparks are laid out along: Circle (a ring, with a smaller one inside), Heart, Flower, Sunny, Clover4Leaf… Default: mostly classic, with a shape now and then",
+ "l5iaaqt4": "Any CSS colors, one per burst (sometimes two). Default: primary, secondary, tertiary and their containers",
+ "mb6diur6": "Burst radius in px. Default: a sixth of the screen's smaller side, between 70 and 180",
+ "w8jwts7z": "Keep launching for this long, in ms, count then being rockets per second. Infinity runs until the returned stop()"
+}

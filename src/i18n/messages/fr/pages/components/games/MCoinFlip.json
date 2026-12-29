@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Diamètre en px",
+ "ecg30q7v": "Une pièce lancée en 3D : elle monte en parabole, tournoie, grandit en s’approchant de l’œil, puis retombe. <0>flip('tails')</0> la fait tomber sur ce côté ; <1>flip()</1> tire un côté au sort avec <2>crypto.getRandomValues</2>. Les mots suivent la langue de l’application (Cara/Cruz, Pile/Face, Kopf/Zahl…), et <3>#heads</3>/<4>#tails</4> acceptent n’importe quelle face.",
+ "9i5pe845": "Pile ou face",
+ "rmyn0f5q": "Touchez la pièce ; le compteur additionne les résultats.",
+ "ffsix2qg": "Vos propres faces",
+ "fgxt7wl5": "Un tirage au sort de coup d’envoi, avec un slot pour chaque côté, dans la couleur primaire.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1> : les deux faces",
+ "3ncdtrxs": "<0>flip(side?)</0> : lance la pièce et se résout avec le côté obtenu",
+ "jo1u9m1u": "Le côté visible (v-model)",
+ "tz3uuc05": "Couleur de la pièce : un rôle M3 ou toute couleur CSS (dorée par défaut)",
+ "edha6o6l": "Icône du côté face",
+ "i41w0wjh": "Icône du côté pile",
+ "kns4gu4x": "Millisecondes en l’air",
+ "uyj87zy6": "Toucher la pièce la lance (elle devient alors un bouton)",
+ "i1aellhp": "Empêche le lancer",
+ "4mdu22un": "La pièce est retombée",
+ "jm7vqmbb": "Un lancer commence, avec le côté sur lequel elle tombera"
+}

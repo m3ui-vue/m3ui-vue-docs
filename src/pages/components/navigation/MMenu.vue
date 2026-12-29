@@ -73,7 +73,7 @@ const menuProps: PropDef[] = [
 ]
 
 const menuDividerProps: PropDef[] = [
-  { name: 'gap', type: 'boolean', default: 'false', description: "Only meaningful inside an expressive-variant menu: instead of rendering a plain line, splits the panel here into two independently-rounded group boxes with a small gap between them. Renders as a normal divider anywhere else (standard variant, or no effect)." },
+  { name: 'gap', type: 'boolean', default: 'false', description: "Only meaningful inside an expressive-variant menu: instead of rendering a plain line, splits the panel here into two independently-rounded group boxes with a small gap between them. Renders as a normal divider anywhere else (standard variant)." },
 ]
 
 const menuItemProps: PropDef[] = [

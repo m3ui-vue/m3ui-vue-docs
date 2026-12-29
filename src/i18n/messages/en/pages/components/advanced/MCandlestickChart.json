@@ -1,0 +1,19 @@
+{
+ "7rgq47iu": "A candlestick (OHLC) chart for stocks, crypto, commodities or an exchange rate, in plain SVG with no chart library: candles, volume, moving averages, the last price and a crosshair with the candle's values. Drag or swipe to go back in time, Ctrl + wheel or pinch to zoom; with the chart focused, the arrow keys move the crosshair and <0>+</0>/<1>-</1> zoom. It isn't part of the <2>/chart</2> entry, so it needs no chart.js.",
+ "kar4johs": "Daily stock prices",
+ "p0v5zyiu": "A year of daily candles with 20 and 50 day moving averages. reset() brings the view back to the latest candles.",
+ "kuqbbzrc": "Live feed",
+ "y7wlr1pg": "One-minute candles updated twice a second: replacing the last candle moves it, appending one starts the next minute. The view stays pinned to the latest while it's in view.",
+ "tqknll1e": "Required. { time, open, high, low, close, volume? }, oldest first",
+ "q95mf4ts": "Height in px (the width follows the container)",
+ "zwx0tbfs": "Volume bars under the candles, when the data has volume",
+ "n4p9kwao": "Periods of simple moving averages, e.g. [20, 50]",
+ "tqy8ntzt": "Candles visible at first (the latest)",
+ "cd6kergd": "Color of rising candles",
+ "8lu5oyiz": "Color of falling candles",
+ "jxalj6du": "Decimals of prices",
+ "jsqri187": "ISO 4217 code to format prices as money",
+ "ooonv92n": "Dashed line and label at the last close",
+ "x5zfr4ew": "Replaces the O/H/L/C legend",
+ "dcjvlax8": "The candle under the crosshair"
+}

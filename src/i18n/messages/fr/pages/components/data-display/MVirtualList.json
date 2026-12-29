@@ -1,0 +1,18 @@
+{
+ "ciwcql7b": "Combien de lignes avant la fin end-reached est émis",
+ "aupimdof": "Les dernières lignes sont devenues visibles (une fois par longueur de items) : chargez la suite",
+ "nmuyraci": "Une <0>MList</0> qui ne rend que les lignes à l’écran : dix mille éléments défilent comme dix. Les lignes peuvent avoir des hauteurs différentes (chacune est mesurée une fois rendue), elle reprend la sélection et le mode de sélection de MList, et <1>end-reached</1> vous indique quand charger la suite. Donnez-lui une hauteur : elle gère son propre défilement.",
+ "pk5rstxz": "10 000 lignes",
+ "cfgxs7v3": "Une ligne sur cinq a trois lignes de texte. Un appui prolongé sur une ligne lance la sélection (multi-select), et scrollToIndex permet de sauter à une ligne.",
+ "5kzggbda": "Fil infini",
+ "5ikezu7o": "end-reached en charge 30 de plus à chaque fois (jusqu’à 300), avec un indicateur de chargement dans #footer.",
+ "opfa8n0i": "Tous les éléments ; seuls ceux à l’écran (plus overscan) sont rendus",
+ "95jy6tye": "La clé de chaque élément",
+ "qxyktkv7": "Hauteur estimée d’une ligne avant sa mesure (les lignes peuvent différer : chacune est mesurée une fois rendue)",
+ "xmqzyzxf": "Comme dans MList",
+ "snevjwcc": "Comme dans MList (v-model:selected)",
+ "6hjezk53": "Comme dans MList (v-model:checked, v-model:selection-mode)",
+ "z7gcszrc": "Une ligne : un MListItem (un seul élément)",
+ "oae2g6gr": "Après les lignes, par exemple un indicateur de chargement",
+ "0m5ecd8e": "Fait défiler jusqu’à une ligne"
+}

@@ -1,0 +1,12 @@
+{
+ "g8mlxbtp": "Des composants pour modifier et afficher du code, du JSON, du markdown et des sorties de terminal.",
+ "ue31afkt": "Un éditeur de code avec coloration syntaxique, basé sur CodeMirror 6.",
+ "zk29zamn": "Ce qui a changé entre deux textes : côte à côte ou unifié, mots surlignés, contexte replié.",
+ "mysrta7s": "Modifiez un objet à travers un schéma, ou un schéma déduit de l’objet : groupé, avec recherche, compact pour les outils de design.",
+ "t0dhiwgb": "Un éditeur pensé pour le JSON, avec validation en direct et raccourcis pour formater ou minifier.",
+ "uuklkhxi": "Une vue arborescente dépliable, en lecture seule, pour inspecter des données JSON.",
+ "pd8pomsb": "Une visionneuse de journaux virtualisée : niveaux, recherche par regex, couleurs ANSI, suivi de la fin, données dépliables.",
+ "q4083z0j": "Affiche une source markdown en HTML stylé, avec des blocs de code à coloration syntaxique.",
+ "3maxhc60": "Un émulateur de terminal basé sur xterm.js, statique ou entièrement interactif.",
+ "axqjdkpk": "Un éditeur WYSIWYG basé sur tiptap, avec une barre d’outils de mise en forme."
+}

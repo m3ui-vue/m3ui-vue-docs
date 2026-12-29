@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Los resultados de identificar, como tarjetas (un encabezado con el nombre de la capa y luego sus campos formateados), donde quieras: por defecto, dentro del popup de <0>MMapIdentify</0>, o en un panel tuyo alimentado por su evento identify (o por useMapLayers().identifyFeatures()).",
+ "vbhqmly4": "Resultados en un panel propio",
+ "r852m03p": "MMapIdentify sin su popup: su evento identify llena una tarjeta en la esquina superior derecha. Haz clic en un barrio, una ciclovía o un lugar.",
+ "xypxxp9b": "Lo que encontró el evento identify de MMapIdentify (o identifyFeatures()). Obligatorio.",
+ "b7o6ek9l": "Dibuja a tu manera el valor de una propiedad, p. ej. una URL como enlace. Scope: field, result."
+}

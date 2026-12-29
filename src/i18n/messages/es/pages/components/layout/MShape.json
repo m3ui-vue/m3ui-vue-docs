@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Recorta su contenido (o renderiza una forma rellena, sin contenido) con una de las 35 formas \"expresivas\" reales de Material 3. Al cambiar <0>shape</0>, se transforma en el nuevo contorno con un resorte en lugar de saltar de golpe.",
+ "wny2l3sg": "Transformar al hacer clic",
+ "19ju72y1": "Física de resortes real en cada fotograma, no una transición CSS: haz clic en la forma.",
+ "5n6jcrz7": "Recortar contenido",
+ "ew2kvezd": "Con el slot por defecto, MShape recorta lo que haya dentro (una imagen, un degradado, cualquier cosa) y se adapta al tamaño disponible, sin quedar atado a una caja fija en píxeles.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Elige una forma, ajusta la velocidad de transformación y alterna animate para sentir el resorte por tu cuenta.",
+ "p9l0ytao": "Las 35 formas",
+ "pqjchvhu": "El catálogo completo de MaterialShapes.kt.",
+ "f76gut15": "Una de las 35 formas expresivas de M3, p. ej. 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "fill del SVG que se usa solo cuando el slot por defecto no tiene contenido (una forma sólida decorativa); no es un background-color, así que dale color con una clase text-* o con la prop fill, no con bg-*",
+ "17my2cdh": "Se transforma en el nuevo contorno con un resorte cuando cambia shape; con false cambia de golpe",
+ "yrvmk96u": "Multiplicador de la velocidad del resorte de transformación. Escala stiffness y damping juntos, así el resorte conserva su carácter, solo que más rápido o más lento"
+}

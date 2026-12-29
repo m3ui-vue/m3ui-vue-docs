@@ -1,0 +1,17 @@
+{
+ "35kmqjwy": "Executa uma função quando se pressiona fora de um elemento: feche seu próprio painel, popover ou editor inline. Os menus, os campos de seleção e as caixas de diálogo da biblioteca já fazem isso por conta própria.",
+ "n3hgrrqn": "Fechar um painel",
+ "8bshtuwm": "Abra o painel e clique em qualquer outro lugar. O botão de alternância está excluído, então clicar nele alterna o painel em vez de fechá-lo e abri-lo de novo.",
+ "afn2rvrq": "Edição inline",
+ "e8wdg75d": "Clique no título para editá-lo; clicar em qualquer outro lugar encerra a edição. Com event: 'click', selecionar texto e soltar do lado de fora não a encerra.",
+ "0s2ltwd5": "Começa a escutar depois do evento que montou o elemento, então o clique que abriu um painel não o fecha em seguida",
+ "jp2ngwhj": "Só conta o botão principal (clique esquerdo, toque, caneta): um clique direito do lado de fora não fecha nada",
+ "t41ciovd": "O conteúdo que o elemento teleporta para outro lugar (um menu aberto dentro do painel) não está dentro dele no DOM: adicione seu seletor a <0>exclude</0>",
+ "b9shziiq": "O que v-click-outside aceita",
+ "41nirvgb": "O handler, com os padrões",
+ "ixokdh3l": "O handler e suas configurações",
+ "m6cq781e": "Chamado com o evento que ocorreu do lado de fora",
+ "ree37ctp": "Elementos ou seletores CSS que também contam como dentro: o botão que alterna o painel, um popup que o painel teleporta para <body>",
+ "3nlk4448": "'pointerdown' (padrão) reage assim que se pressiona, como os menus; 'click', quando termina, então arrastar para fora ao selecionar texto não conta",
+ "vt3ywa6p": "Desligado enquanto for true"
+}

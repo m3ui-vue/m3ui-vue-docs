@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Muitos pontos em um <0>MMap</0>, agrupados em bolhas com contagem que crescem conforme o número e se dividem ao aproximar o zoom; um clique (ou Enter, são botões) aproxima até que uma se divida. As bolhas são HTML com as cores e a escala tipográfica do tema, então um estilo raster sem fontes também funciona; os pontos que ficam sozinhos são círculos na mesma cor. É adicionado de novo depois de uma mudança de estilo.",
+ "4js6y000": "2.000 lugares",
+ "u79ouqxi": "Cafés inventados nos arredores de Córdoba. Dê zoom com a roda ou clique em uma bolha; mude a cor, a paleta ou o modo escuro.",
+ "trq8hvip": "Suas próprias bolhas e o que há dentro",
+ "m0tvy7so": "Um slot #cluster desenha cada bolha (uma pílula com a contagem e um ícone de zoom), e zoomOnClick desativado transforma um clique em uma lista dos lugares do grupo, obtida com leaves(). O ícone da pílula continua aproximando, com zoomIn().",
+ "hixy2p10": "Uma FeatureCollection de pontos, ou sua URL. Substitua o objeto para atualizá-la. Obrigatório.",
+ "buxmm31m": "O id da fonte (e o prefixo de suas camadas: id-point-0…). Gerado quando omitido.",
+ "s93z5oob": "A cor do tema para as bolhas e os pontos avulsos; acompanha a paleta e o modo escuro.",
+ "cettpq8b": "A que distância os pontos precisam estar para serem agrupados, em pixels (clusterRadius do MapLibre).",
+ "5qqgmdyh": "Acima deste zoom nada é agrupado (clusterMaxZoom).",
+ "pkjgka1r": "Aproxima uma bolha clicada até que ela se divida. Defina como false para fazer outra coisa em cluster-click.",
+ "g0e123rq": "Como desenhar os pontos avulsos: camadas do MapLibre sem source (exclua os grupos com um filtro: ['!', ['has', 'point_count']]). Por padrão, um círculo em color.",
+ "1u1cb25w": "Insere as camadas de pontos abaixo desta camada do estilo.",
+ "s6cz9tlm": "Mostra o cursor de mão sobre os pontos avulsos.",
+ "sz99ozss": "clusterProperties (somas, máximos… por grupo), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "Um clique em um ponto avulso: e.features o contém.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: um clique em uma bolha.",
+ "cuxnfnae": "O conteúdo de uma bolha em vez do botão padrão (label é a contagem, compacta: 1.2K). Chame zoomIn() do seu próprio botão."
+}

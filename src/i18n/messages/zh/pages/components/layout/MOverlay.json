@@ -1,0 +1,13 @@
+{
+ "q4su7114": "全屏浮层，带 scrim，并 teleport 到 body。",
+ "l21xk63w": "全屏浮层，带 scrim，并 teleport 到 body。这是一个通用的底层构建块，内容完全由你通过默认 slot 决定。",
+ "m1nsfpvx": "浮层",
+ "egb9mhd6": "全屏查看器",
+ "9qftcsv7": "不使用 scrim 时，内容层的绘制和排布由你的 class 决定（它们加在内容层上，位于 scrim 之上，而不是加在 teleport 出去的包裹元素上），于是它就成了照片或快拍查看器。closeOnEscape 和 lockScroll 提供模态界面所需的行为；Escape 会交给最后打开的那一层，因此对话框打开时会先关闭对话框。transition 用来播放你自己的进入/离开动画。",
+ "o2l8xeuu": "控制是否可见（v-model）",
+ "zavupfqi": "显示深色背景遮罩",
+ "8bcpibyb": "按 Escape 时关闭。它与 MDialog 和各种动作条共用库的 Escape 栈，因此在它之上打开的对话框或菜单会先响应 Escape",
+ "1zx4wowi": "打开时锁定页面滚动（与库中其他模态界面共用，因此可以放心叠加）",
+ "rpznxlao": "要播放的 <Transition> 的名称（使用你的 CSS class），代替默认的淡入淡出。浮层会被 teleport，因此请全局定义这些 class（不带 scoped 的 <style>，或在 scoped 样式中使用 :global()）",
+ "s4jzyyfg": "点击 scrim 时（或启用 closeOnEscape 并按下 Escape 时）触发，值为 false，用于支持 v-model"
+}

@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "日期选择器",
+ "0bpxe19f": "可选日期",
+ "g4e7wru1": "直接放在页面中的日期选择器，即 Compose 的 <0>DatePicker</0>：头部包含标题、作为大标题的所选日期和改为键入的切换按钮，下方是月份网格。值会立即改变，没有“确定”按钮。需要由输入框打开时，使用 MDatePicker；需要带“取消”/“确定”的对话框时，使用 MDatePicker mode=\"modal\"（内容相同）。",
+ "frzvyush": "选择一天，它就是当前值。月份标题会打开年份网格；铅笔图标切换为键入日期。",
+ "3uncps05": "日期输入",
+ "81f0v677": "display-mode=\"input\" 让它从 Compose 的 DateInput 开始：只接受数字，键入时自动加上 locale 的分隔符；如果日期不存在、超出 yearRange 或不允许选择，输入框下方会显示错误。",
+ "82h1hfeh": "Compose 的 SelectableDates 示例：selectableDates 排除周六和周日，selectableYears 只允许 2023 年及以后（更早的年份在年份网格中禁用）。",
+ "6isjp7uc": "不带头部",
+ "m1m1zio1": "title 为 false、show-headline 为 false 且 show-mode-toggle 为 false 时，只剩下日历，相当于 Compose 中的 title = null、headline = null、showModeToggle = false。",
+ "n43ydts2": "选中的日期，格式为 YYYY-MM-DD（v-model）。选择某一天或键入完整的有效日期后立即改变；键入的日期不完整或不允许时为 null",
+ "yvjf6up8": "月份网格，或按 locale 的顺序键入日期（Compose 的 DisplayMode）。v-model:display-mode 会保留切换按钮的选择",
+ "okp1kj9q": "大标题上方的标题；设为 false 则隐藏（Compose 的 title = null）。默认为 locale 中的“选择日期”",
+ "hplmifkv": "显示带有所选日期的大标题（没有日期时为“所选日期”/“输入的日期”）",
+ "3emxhsa4": "在 min/max 的基础上决定哪些日期可选（Compose 的 SelectableDates.isSelectableDate）：每个日期都以 YYYY-MM-DD 的形式传入并调用一次；返回 false 则显示为禁用，键入时也会拒绝",
+ "z3ewe4vl": "年份网格提供的、键入的日期可落入的第一年和最后一年",
+ "i5et8s96": "把月份标题拆成月份按钮（打开十二个月的网格，一次轻触即可跳到某个月）和年份按钮（打开年份网格）。M3 中没有此功能，其选择器只能按年跳转；可通过 createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } }) 为整个应用设置",
+ "kj7uytim": "月份和星期名称以及键入日期的顺序所用的 locale。未设置时回退到应用配置的 locale（createM3UI({ locale })）",
+ "ax5u4eiz": "所选日期，用于支持 v-model",
+ "qub1y2aa": "大标题上方的标题",
+ "6rsu1m3g": "大标题：默认为所选日期"
+}

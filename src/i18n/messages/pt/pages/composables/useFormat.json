@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Números, dinheiro, porcentagens, tamanhos, unidades, datas, tempos relativos, durações, listas e plurais, escritos como se escreve no idioma do app. Um só lugar em vez de um formatador <0>Intl</0> por componente: cada um é criado uma vez e reutilizado, o dinheiro segue a mesma regra dos componentes de preço da biblioteca (AR$, MX$, US$ em vez de só $), e os templates acompanham uma troca de idioma por conta própria. <1>createFormatter(lang)</1> faz o mesmo fora do Vue.",
+ "4pobm3lr": "Todos os formatadores, em qualquer idioma",
+ "igsi1ku8": "Escolha um idioma e mova o controle deslizante: um só valor passa por todos os formatadores.",
+ "bb21oxad": "Em um componente",
+ "l9i5hal8": "Formatadores no idioma do app (useFormat, a partir de createM3UI({ locale })) ou em um que você indica (createFormatter, sem precisar do Vue). Construídos sobre o Intl, com cada formatador em cache; um idioma que o Intl não conhece usa o inglês",
+ "ch0kaw2z": "O idioma em que escreve",
+ "b8mja5z5": "Um número; aceita as opções de Intl.NumberFormat",
+ "h9mys1bp": "Um valor em dinheiro: as moedas com cifrão indicam o país (AR$, MX$, US$), a menos que display esteja definido (narrowSymbol: só $); sem moeda, duas casas decimais. trimZeros remove as casas decimais de um valor inteiro. A mesma regra do MPrice",
+ "wciurheb": "0.2 → 20 %, com digits casas decimais (0)",
+ "cwpfozce": "1.3M; com display long: 1.3 million",
+ "po08wf3d": "Na maior unidade que o mantém ≥ 1: 5.3 MB",
+ "6zbuyrat": "Uma unidade dos helpers de unidades (km, °C, m²…) ou o nome de uma unidade do Intl (kilometer-per-hour, liter); display short, long ou narrow",
+ "pb02w22l": "Um Date, ms desde a época Unix ou string ISO, por predefinição (short, medium (padrão), long, full, time, datetime) ou opções de Intl.DateTimeFormat. Uma data inválida resulta em uma string vazia",
+ "oowpu824": "Na unidade que uma pessoa usaria: 3 minutes ago, tomorrow, in 2 weeks. Com numeric always: in 1 day",
+ "j4f270zc": "short (padrão), long, narrow ou digital (1:30:00); as partes zeradas são omitidas",
+ "w0dz1g7e": "a, b and c; com type or: a, b or c; com type unit: a, b, c",
+ "1yvsnd0r": "A forma correspondente à contagem, pelas regras de plural do idioma ({ one, few, many, other… }); # é a contagem, escrita como no idioma; zero, quando informado, é usado para exatamente 0"
+}

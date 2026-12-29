@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Verwende sie auf HTML-Elementen. Auf einer Komponente landet sie auf deren Wurzelelement, und bei Komponenten mit mehr als einer Wurzel ignoriert Vue sie",
+ "vy02nzs4": "Beliebige CSS-Farbe oder Token (var(--color-primary)); Standard: currentColor",
+ "rc23b943": "Die Zustandsebene von Material 3 auf jedem deiner eigenen Elemente: eine Tönung in seiner Textfarbe, die zeigt, wie du mit ihm interagieren kannst, mit 8 % bei Hover, 10 % bei Tastaturfokus und beim Drücken und 16 % beim Ziehen. Dasselbe Feedback wie bei den Buttons, Chips und Listeneinträgen der Bibliothek. Kombiniere sie mit v-ripple, dann ist das Drücken nach M3 komplett.",
+ "vnhls6nw": "Fahre über die Zeilen, drücke sie oder steuere sie mit Tab an. Zusammen mit v-ripple ist das das Feedback eines Listeneintrags in M3.",
+ "w04xxkwl": "Übergib eine CSS-Farbe oder ein Token des Themes, damit sie der Palette und dem Dunkelmodus folgt. Sie passt sich den Ecken des Elements an.",
+ "vrxh2yga": "Deaktiviert und gezogen",
+ "nb77kiu6": "Binde { disabled } an den Zustand des Elements (ein deaktivierter Button bekommt von selbst keine) und { dragged }, während du es ziehst.",
+ "ulgspmih": "Die Ebene ist ein span im Element mit <0>border-radius: inherit</0> und ohne Zeiger-Events; ein Element mit <1>position: static</1> wird auf <2>relative</2> gesetzt",
+ "dqidpogy": "Hover erscheint nur auf Geräten, die ihn wirklich haben, sodass die Ebene nach einem Tippen auf dem Smartphone nicht stehen bleibt; Fokus erscheint nur bei Tastaturfokus (<0>:focus-visible</0>), gib nicht interaktiven Elementen also einen <1>tabindex</1>",
+ "qpbkp7rr": "Die Deckkraftwerte stammen aus den Regeln für <0>.m3-state-layer</0> im Theme-Stylesheet der Bibliothek",
+ "kxrvu1to": "Was v-state-layer annimmt",
+ "8ucj1myf": "Zustandsebene an, in der Textfarbe des Elements",
+ "is1t9nez": "Keine Zustandsebene (dasselbe wie { disabled: true })",
+ "tpf5r2uy": "Zustandsebene an, in dieser CSS-Farbe (dasselbe wie { color })",
+ "abasazfj": "Keine Zustandsebene, solange true; binde es an den deaktivierten Zustand des Elements. Elemente mit disabled oder aria-disabled=\"true\" bekommen so oder so keine",
+ "7vgyawxi": "Hält den Zustand „gezogen“ (16 %), solange true, z. B. während du das Element ziehst"
+}

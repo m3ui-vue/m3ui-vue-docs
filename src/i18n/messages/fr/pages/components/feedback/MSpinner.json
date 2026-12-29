@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "Un petit indicateur de chargement circulaire : un anneau standard, ou la variante ondulée de M3 Expressive. Pour un indicateur plus grand, qui change de forme, voir MLoadingIndicator.",
+ "1tpdqkp8": "Spinners",
+ "defikkze": "Des spinners standard et ondulés, en différentes tailles.",
+ "cjgcxpr7": "Dans un bouton",
+ "uxamobr6": "Un motif courant : afficher un spinner à la taille du texte voisin tant qu’une action est en cours. (La prop loading de MButton le fait déjà pour vous ; ici, vous voyez la brique de base.)",
+ "lwcy35ro": "Taille en px",
+ "lbmc7efr": "Style d’animation ondulé de M3 Expressive : l’anneau tourne pendant qu’une onde parcourt son trait, au lieu d’une simple rotation",
+ "5yfj4d1b": "aria-label du rôle status du spinner — à défaut, le texte de la locale ('Loading')"
+}

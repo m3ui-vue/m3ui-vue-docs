@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "Une carte de recherche de lieux dans un coin d’un <0>MMap</0>, avec un fournisseur : Nominatim par défaut (il cherche avec Entrée, comme l’exige sa politique d’utilisation) ou n’importe quelle fonction à vous. Choisir un lieu y déplace la vue, ou cadre son étendue, et le marque.",
+ "hqdf0ye1": "Rechercher des lieux",
+ "am4p8lbj": "Cherchez un lieu en Argentine et appuyez sur Entrée ; choisissez un résultat pour y aller.",
+ "sk17hhnu": "Où chercher : une fonction (query, signal) qui renvoie des lieux ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) ou la vôtre (votre serveur, les services de recherche du style).",
+ "2gnpb34d": "Le coin.",
+ "wrt2qb7d": "Le texte indicatif du champ (« Rechercher un lieu » par défaut).",
+ "frxm67tf": "Le zoom pour un résultat sans étendue.",
+ "icbclxmg": "Marque le lieu choisi.",
+ "7ho8ho8q": "Cherche pendant la saisie (avec debounce), pour les fournisseurs qui le permettent.",
+ "4neamjxj": "Un résultat a été choisi (la carte s’y est déplacée)."
+}

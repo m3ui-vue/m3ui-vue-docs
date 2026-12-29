@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "Une feuille de surveillance des constantes vitales : une ligne par constante sur un axe de temps commun. Chaque ligne montre sa plage normale sous forme de bande verte, les mesures hors plage en rouge et la dernière valeur avec une étiquette Élevé / Bas. La pression artérielle, ou toute mesure double, est dessinée comme une barre de la valeur basse à la valeur haute, avec une plage pour chacune. Survolez-la (ou donnez-lui le focus et utilisez les flèches) pour déplacer un même réticule sur toutes les lignes ; les valeurs à côté le suivent. En simple SVG, sans bibliothèque de graphiques.",
+ "yo7li6ks": "24 heures dans le service",
+ "t5xk2w1l": "Une fièvre dans l’après-midi fait sortir de leur plage la fréquence cardiaque, la température, la pression artérielle et la respiration, et fait baisser la SpO₂.",
+ "s6djsu4v": "Obligatoire. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] } ; une paire de valeurs comme [120, 80] est une mesure double",
+ "z58jl0vx": "Hauteur du tracé de chaque ligne, en px",
+ "vo5faq9w": "Début de l’axe de temps (par défaut, la première mesure)",
+ "5clh0hme": "Fin de l’axe de temps (par défaut, la dernière mesure)",
+ "f24f6fw7": "Remplace la colonne de libellé d’une ligne",
+ "9b622nc6": "Instant sous le réticule (epoch en ms)"
+}

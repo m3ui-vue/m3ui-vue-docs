@@ -332,8 +332,8 @@ const options: PropDef[] = [
           components' built-in text (pagination, pickers, dialogs…) follows the language
           <code>@nuxtjs/i18n</code> has active, on
           the server and whenever the user switches it. A language tag picks its language's preset (es-AR is Spanish), and
-          a language without one falls back to English. All seven presets are bundled then (about 11 kB gzipped), since
-          the language can change at any time. See <RouterLink to="/getting-started/i18n">i18n</RouterLink>
+          a language without one falls back to English. Only the language in use is downloaded
+          (about 20 kB gzipped), and another one when the user switches to it (module 0.12.0). See <RouterLink to="/getting-started/i18n">i18n</RouterLink>
           for the presets and your own strings.
         </p>
       </GuideSection>

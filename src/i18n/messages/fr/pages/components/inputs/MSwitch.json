@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "Avec description",
+ "yqn07u3f": "Texte d’accompagnement sous le libellé ; les lecteurs d’écran le lisent comme description",
+ "xki7p51u": "Un interrupteur avec un libellé facultatif, 4 couleurs sémantiques et les deux variantes d’icône de M3. Cliquez dessus ou faites glisser la poignée : au relâchement, elle se cale du côté le plus proche, ou de celui vers lequel vous l’avez lancée. Au clavier, Espace ou Entrée le bascule.",
+ "2gya75pj": "Des interrupteurs avec libellés.",
+ "4d6js38a": "Couleurs d’interrupteur",
+ "zn4ti6ac": "Les mêmes 4 couleurs nommées que MCheckbox/MRadio, appliquées à la piste, à la poignée et à l’icône de l’état activé.",
+ "78kpukzd": "Sans icône",
+ "wc602rsj": "M3 définit officiellement deux variantes de Switch : avec une coche dans la poignée (par défaut ici, pour la rétrocompatibilité) et sans (en fait la valeur par défaut de Compose : passez icon=false pour faire de même).",
+ "khkmu5yd": "Icônes de la poignée",
+ "o0is3q4m": "thumbContent de Compose : checkedIcon et uncheckedIcon placent n’importe quel Material Symbol dans la poignée (16dp, SwitchDefaults.IconSize). Avec une icône pour l’état désactivé, la poignée reste à 24dp dans cet état. Pour tout le reste, le slot #thumb reçoit { checked } et garde les couleurs de l’icône (on-primary-container à l’état activé, surface-container-highest à l’état désactivé).",
+ "8x9phnuh": "description ajoute un texte d’accompagnement sous le libellé, que les lecteurs d’écran lisent comme description de l’interrupteur.",
+ "vaff30w4": "État de l’interrupteur (v-model)",
+ "y5bru1xx": "Désactive l’interrupteur",
+ "0rg51ecq": "Texte du libellé",
+ "vnsuq69p": "Couleur de la piste et de la poignée à l’état activé",
+ "mp3otnt9": "M3 définit officiellement deux variantes de Switch : avec une coche dans la poignée, et sans (la vraie valeur par défaut de Compose). Passez false pour la variante simple, sans icône.",
+ "cvkd0c3l": "Material Symbol dans la poignée à l’état activé (thumbContent de Compose), à la place de la coche. Affiché même si icon est à false",
+ "b09inp0p": "Material Symbol dans la poignée à l’état désactivé (p. ex. close). La poignée reste alors à 24dp dans cet état au lieu de se réduire à 16dp, comme celle de Compose quand elle a un contenu",
+ "yhfmidw6": "Dans un MForm ou avec rules, doit être activé",
+ "pc62vc9f": "Contenu dessiné dans la poignée, à la place des icônes (thumbContent de Compose ; portée { checked }). Dimensionné pour une icône de 16px (SwitchDefaults.IconSize) ; avec lui, la poignée fait 24dp dans les deux états"
+}

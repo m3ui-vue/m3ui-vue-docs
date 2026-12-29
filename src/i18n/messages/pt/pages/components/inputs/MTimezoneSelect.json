@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "Uma lista suspensa ou uma caixa de diálogo com pesquisa (celulares).",
+ "v9ivt27w": "Como no MAutocomplete.",
+ "13gda9jb": "Validação, como no MTextField (veja MForm).",
+ "px59q9hy": "Um seletor de fuso horário: todos os fusos IANA que o navegador conhece, identificados pelo deslocamento UTC e pela cidade (\"UTC−03:00 · Buenos Aires\"), ordenados por deslocamento e com pesquisa por cidade, região ou deslocamento (digite −03 ou Tokyo). O v-model é o nome IANA, pronto para Intl ou seu servidor. Os deslocamentos são os de hoje, então mudam com o horário de verão. Feito com <0>MAutocomplete</0>.",
+ "nr391gx4": "Seu fuso e que horas são lá",
+ "x37t7oep": "detect inicia o primeiro no fuso deste navegador; a linha abaixo formata o momento atual no fuso escolhido. O segundo é simples, com uma dica.",
+ "nal3rf92": "O nome IANA do fuso horário (v-model): 'America/Argentina/Buenos_Aires'.",
+ "bxfauyku": "Começa no fuso do próprio usuário quando o v-model está vazio.",
+ "seiz0r8u": "Só estes fusos, em vez de todos os que o navegador conhece.",
+ "yyfrmjkh": "Por padrão, o “Fuso horário” do locale.",
+ "jvuhc3p8": "Um fuso foi escolhido (seu nome IANA) ou a seleção foi limpa."
+}

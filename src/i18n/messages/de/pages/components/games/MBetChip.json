@@ -1,0 +1,15 @@
+{
+ "wbxotbza": "Ein Casino-Chip mit seinem Wert, wie in den meisten Casinos nach Nennwert gefärbt oder in einer Rolle oder Farbe deiner Wahl. Mit <0>stack</0> stapelst du sie; als Buttons mit <1>selected</1> bilden sie das Rack, in dem gewählt wird, was ein Tippen auf MRouletteTable setzt.",
+ "m2xzamtq": "Chip-Rack",
+ "pywrn22q": "Wähle den Wert, den du setzen willst.",
+ "9x0tbqhe": "Stapel, Farben und Text",
+ "2oodfdmh": "<0>click</0>: ein anklickbarer Chip wurde gedrückt",
+ "n0duvz2s": "Der Wert des Chips (sein barrierefreier Name und seine Farbe, sofern color nicht gesetzt ist)",
+ "8uv3ybfj": "Eine M3-Rolle oder eine beliebige CSS-Farbe; ohne Angabe nach Nennwert: 1 weiß, 5 rot, 25 grün, 100 schwarz, 500 violett, 1000 orange, 5000 graublau",
+ "wsakbfck": "Durchmesser in px",
+ "szrnrpz3": "Gestapelte Chips (bis zu 12 werden gezeichnet)",
+ "bgwjl7op": "Angehoben, mit einem Ring in primary",
+ "36cuia9v": "Ein Button (auch wenn er einen click-Listener hat)",
+ "yiu4sp8n": "Abgedunkelt und nicht anklickbar",
+ "wmx84uj8": "Text auf dem Chip; ohne Angabe der Wert in der Kurzform der Locale (1K, 2,5 mil…)"
+}

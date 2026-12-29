@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "Nakładka, która ustawia na kontenerze <0>position: relative</0>. Użyj jej jako elementu nadrzędnego do pozycjonowania komponentów MAbsolute.",
+ "btpqbdpn": "Brak propsów",
+ "kncmvuii": "MRelative nie ma propsów – renderuje <0><div class=\"relative\"><slot /></div></0>, czyli po prostu tworzy kontekst pozycjonowania względnego. Pełny przykład łączący oba komponenty znajdziesz na stronie MAbsolute."
+}

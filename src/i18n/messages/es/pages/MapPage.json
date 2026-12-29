@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "Un mapa de MapLibre y los componentes que van dentro: marcadores, popups, GeoJSON, controles, listas de capas a partir de las convenciones del estilo, identificar, información al pasar el puntero, medición, filtros y búsqueda. Todo desde el punto de entrada /map, con maplibre-gl como peer dependency opcional.",
+ "ort5bt19": "Un mapa de MapLibre para cualquier estilo, con su vista como v-model y controles M3 que siguen el tema.",
+ "3whvx19n": "Un pin en el color del tema o con tu propio contenido en un punto, arrastrable y con popup.",
+ "v1xkdxh9": "Un popup con tu propio contenido en un punto del mapa.",
+ "3rrc28g5": "GeoJSON dibujado en los colores del tema, o con tus propias capas, con soporte de clics.",
+ "ketp00zs": "Muchos puntos agrupados en burbujas con su cantidad, que se dividen al acercar el zoom.",
+ "318vvg6s": "La ruta de una entrega o un viaje: lo recorrido y lo que falta, paradas y un vehículo que avanza por el camino.",
+ "juk4vsby": "Tu propio control en una esquina: botones de icono, cualquier otra cosa, o un botón que se expande en un panel.",
+ "ru0m2iz2": "Una lista de capas a partir de las convenciones del estilo: grupos, visibilidad, opacidad y leyendas.",
+ "hnilfweh": "Un selector con miniaturas para las capas base del estilo.",
+ "qtumtykk": "Haz clic en un elemento del mapa para ver sus datos con formato, en un popup o en tu propio panel.",
+ "1ohpu281": "Los resultados de identificar como tarjetas, en cualquier lugar.",
+ "vkzhv3qt": "Un resumen de los elementos bajo el puntero, con su propio interruptor.",
+ "dbyh7tpf": "Mide distancias y áreas, editables, con etiquetas M3.",
+ "fu38wa2v": "Dibuja y edita puntos, líneas y polígonos, como GeoJSON en un v-model.",
+ "ztseod2b": "Filtra una capa por los valores de una propiedad, como chips.",
+ "fzd6iu46": "Una tarjeta de búsqueda de lugares, con Nominatim o tu propio geocodificador.",
+ "6iywed4n": "Un campo de dirección con búsqueda de lugares para cualquier formulario; el lugar elegido, con sus coordenadas, es el v-model."
+}

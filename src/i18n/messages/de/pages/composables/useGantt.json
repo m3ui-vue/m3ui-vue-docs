@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "Verlauf",
+ "60aotie3": "Eine eigene Statusleiste",
+ "8c5fui95": "Zustand und Steuerung des umgebenden MGantt, aus einer Komponente in seinem Standard-Slot. Außerhalb davon stellt die Template-Ref von MGantt dasselbe bereit (mit entpackten Refs). <0>useResourceTimeline()</0> leistet dasselbe für eine MResourceTimeline. Aus <1>/gantt</1>.",
+ "8465bp4y": "Liest das Ende des kritischen Pfads und den Puffer der ausgewählten Aufgabe; „Pull in“ plant alles so früh wie möglich ein.",
+ "cvf0b1u1": "Die Aufgaben, wie sie gezeichnet werden (Sammelvorgänge zusammengefasst), die Auswahl, die eingeklappten Sammelvorgänge",
+ "9iwuv91j": "Die nächstliegende benannte Skala und der Zoom",
+ "t4adpw3t": "Zoomt mit Feder um die Mitte der Ansicht",
+ "h4hkudze": "Scrollt zu einem Datum (standardmäßig jetzt) oder zu einer Aufgabe (und klappt auf, was sie verdeckt)",
+ "i7zzbtr6": "Klappt Sammelvorgänge ein",
+ "r08lrjex": "Bearbeiten, in Schritten, die sich rückgängig machen lassen (beim Entfernen verschwinden auch Unteraufgaben und Abhängigkeiten davon)",
+ "oagg99d6": "Abhängigkeiten (link lehnt Zyklen und Duplikate ab)",
+ "94g4x5ds": "scheduleTasks über die Aufgaben mit dem Kalender von MGantt, rückgängig zu machen",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, ob das Diagramm ihn hervorhebt oder nicht",
+ "ms4ml104": "Der Tag an einer x-Position der Seite (um dort etwas abzulegen)",
+ "5mzhjsp9": "Ob die Aufgabenliste ausgeblendet ist, und Methoden zum Aus- und Einblenden",
+ "o0pmo3na": "Zoomt und scrollt so, dass alle Aufgaben in die Breite passen",
+ "z654rz1d": "Buchungen, die Auswahl und die IDs, die sich über ihre Kapazität hinaus überschneiden",
+ "cr59b8v4": "Bearbeiten, rückgängig zu machen",
+ "b3om7bda": "Die Zeit und die Ressource unter einem Punkt der Seite"
+}

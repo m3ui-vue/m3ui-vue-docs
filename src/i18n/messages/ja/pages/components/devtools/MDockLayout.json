@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "IDE 風のワークスペースです。領域は左右または上下に何段階でも分割でき（区切りはそれぞれ MSplitter）、各部分はタブ付きパネルのグループ（MEditorTabs）になります。タブを行の外へドラッグするとドッキングできます。別のグループの左右上下の半分に落とすと分割、中央に落とすとタブに合流、layout 全体の端に落とすとその端に沿って配置され、落ちる場所へスプリングで動くプレビューが表示されます。layout は <0>v-model</0> の単純な JSON ツリーなので、ワークスペースを保存して復元できます。export された <1>dockMovePanel()</1>、<2>dockRemovePanel()</2> などを使えば、コードからも変更できます。M3 のコンポーネントではありません。",
+ "nlgxkrh2": "ワークスペース",
+ "i7299x43": "タブ（「Terminal」など）を行の外へドラッグして、エディターの右半分やワークスペースのいちばん端に落としてみてください。区切り線もドラッグできます。タブの行の空いている部分をダブルクリックするか、⤢ ボタンを押すと、グループが最大化されます（Escape で元に戻ります）。タブを右クリックすると、ドラッグせずに「右に分割」/「下に分割」を選べます。「Layout JSON」パネルには、変化する v-model が表示されます。「Save layout」と「Restore」は localStorage に保存・復元します。Escape でドラッグをキャンセルできます。",
+ "v1haiqlv": "狭い幅: タブは 1 行",
+ "pgycgv53": "compactWidth（デフォルトは 600px）を下回ると、分割の代わりにすべてのパネルを含む 1 行のタブになるため、スマートフォンでもワークスペースを使えます。layout 自体は保持され、幅が戻ると元どおりになります。",
+ "4ziepudy": "Layout の関数",
+ "o9ptofm4": "ツリーを扱う純粋関数で、それぞれ新しいツリーを返します: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>、<1>dockRemovePanel(layout, panel)</1>、<2>dockAddPanel(layout, panel, group?)</2>、<3>dockSetActive(layout, group, panel)</3>、<4>dockSetPanels(layout, group, panels)</4>、<5>dockSetRatio(layout, path, ratio)</5>。読み取りには <6>dockGroups()</6>、<7>dockPanelIds()</7>、<8>dockFindPanel()</8> を使います。別のグループへ移したパネルはそこで再びマウントされます。グループ内でのタブの切り替えでは状態が保たれます。",
+ "vw90jc7m": "layout: 分割 { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } とグループ { type: group, id, panels: string[], active? } のツリー。単純な JSON なので、保存して渡し直せば復元できる",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: 各パネルのタブに表示する内容",
+ "9uam8kcw": "タブを行内で並べ替え、外へドラッグすると別の場所にドッキングできる",
+ "disdpboc": "false を返すとパネルを開いたままにする（先に保存を確認するなど）",
+ "9xoc21zi": "最大化されたグループの id",
+ "5s13ia1q": "この幅（px）より狭いと、すべてのパネルが 1 行のタブに入る",
+ "6tq2vj9g": "分割の最小の割合（パーセント）",
+ "5ribmqej": "パネルのコンテンツ。パネルの id で指定",
+ "cfbdipz1": "専用の slot がないパネル",
+ "t242tvya": "開いているパネルがないときに表示",
+ "5kkrcyxp": "layout が変わったときに発行: ドロップ、区切り線の移動、タブの並べ替え、開閉",
+ "4cgo0h3a": "グループが最大化された、または元に戻ったときに発行",
+ "kcule8h1": "パネルが閉じられたときに発行（beforeClose が許可した後）",
+ "38fqyayx": "ドラッグまたはメニューでパネルがドッキングされたときに発行（target が null: layout の端）"
+}

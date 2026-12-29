@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Sechsseitige Würfel in 3D, die geworfen werden, zweimal aufspringen und auf ihren Seiten zur Ruhe kommen; gegenüberliegende Seiten ergeben zusammen 7, wie bei echten. <0>roll([3, 5])</0> landet auf diesen Werten; <1>roll()</1> zieht sie mit <2>crypto.getRandomValues</2>. Die Augenzahlen sind ein <3>v-model</3>, und Screenreader hören die Werte und ihre Summe.",
+ "m1fcfpu4": "Ein Paar",
+ "jnkqxsi6": "Tippe auf die Würfel.",
+ "wbjwk18s": "Fünf Würfel, eine Rollenfarbe, per Code geworfen",
+ "r55r0cy2": "roll() ohne Werte oder roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0>: würfelt und liefert die Werte; während ein Wurf läuft, wird dieser Wurf zurückgegeben",
+ "abkgzuzy": "Die sichtbaren Augenzahlen (v-model); die Länge gibt an, wie viele Würfel es sind",
+ "b1filkpp": "Wie viele Würfel es ohne v-model sind",
+ "y8p2o0e2": "Kantenlänge eines Würfels in px",
+ "hel84v8e": "Farbe des Würfels: eine M3-Rolle oder eine beliebige CSS-Farbe (standardmäßig Elfenbein, mit rotem Einzelauge wie bei echten Würfeln)",
+ "z1zkxhpv": "Farbe der Augen; ohne Angabe die on-Farbe des Würfels",
+ "rec0rxp0": "Dauer eines Wurfs in Millisekunden",
+ "umq3whyu": "Tippen auf die Würfel wirft sie (sie sind dann ein Button)",
+ "xaj4q8o5": "Kein Würfeln",
+ "yfgjcy0w": "Die Würfel sind gelandet",
+ "ewua59ez": "Ein Wurf beginnt, mit den Werten, auf denen er landen wird",
+ "ajy4rj4z": "Alle Würfel sind gelandet"
+}

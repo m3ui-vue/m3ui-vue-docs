@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Diameter in px",
+ "ecg30q7v": "A coin tossed in 3D: it rises on a parabola, spins, grows as it nears the eye and lands. <0>flip('tails')</0> lands on that side; <1>flip()</1> draws one with <2>crypto.getRandomValues</2>. The words follow the app's language (Cara/Cruz, Pile/Face, Kopf/Zahl…), and <3>#heads</3>/<4>#tails</4> take any face.",
+ "9i5pe845": "Heads or Tails",
+ "rmyn0f5q": "Tap the coin; the tally counts the results.",
+ "ffsix2qg": "Faces of Your Own",
+ "fgxt7wl5": "A kick-off toss with slots for each side, in the primary color.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1>: the two faces",
+ "3ncdtrxs": "<0>flip(side?)</0>: tosses and resolves with the side it landed on",
+ "jo1u9m1u": "The side showing (v-model)",
+ "tz3uuc05": "Coin color: an M3 role or any CSS color (gold by default)",
+ "edha6o6l": "Icon on heads",
+ "i41w0wjh": "Icon on tails",
+ "kns4gu4x": "Milliseconds in the air",
+ "uyj87zy6": "Tapping the coin tosses it (it is then a button)",
+ "i1aellhp": "No flipping",
+ "4mdu22un": "The coin landed",
+ "jm7vqmbb": "A toss starts, with the side it will land on"
+}

@@ -1,0 +1,23 @@
+{
+ "bnpd7b2t": "Son nom",
+ "imbqazrl": "Une ligne sous le titre",
+ "wbetgmrn": "La progression d’une commande pour les livraisons, les courses et les expéditions : l’étape et l’heure d’arrivée en haut, une barre d’icônes d’étapes dont le tronçon actuel se remplit à mesure, des états retardé et annulé, et les étapes avec leurs heures en dessous. Ce composant ne vient pas de la spécification M3 : il est construit avec <0>MTimeline</0>, MCollapse et les rôles de couleur de M3.",
+ "p27xylye": "Un colis",
+ "0mybo26p": "Déplacez l’étape et le tronçon actuel ; ouvrez les détails pour voir les heures.",
+ "eosgrgtn": "Avec une carte",
+ "3ip2u17e": "La progression de MMapRoute pilote le tronçon actuel ; le livreur va dans #extra.",
+ "ajrii5au": "Les étapes, dans l’ordre",
+ "3q70mu78": "L’étape en cours (à partir de 0) ; les précédentes sont terminées. steps.length − 1, à la dernière, signifie livré",
+ "5ipm7ltw": "Avancement dans le tronçon de l’étape actuelle, 0–1 (par exemple la progression de MMapRoute)",
+ "0ff1nprw": "L’arrivée prévue : les minutes restantes et l’heure, mises à jour toutes seules",
+ "gzjuv5ps": "À l’heure, en retard (tertiary, un chip) ou annulé (error ; plus rien ne bouge)",
+ "uf3j5pdq": "Le titre, à la place du nom de l’étape actuelle",
+ "w9otria8": "Propose les étapes avec leurs heures dans une liste qui s’ouvre en dessous",
+ "klv0lvx7": "Indique si les détails sont ouverts (v-model:expanded)",
+ "gid3qdt1": "Les détails se sont ouverts ou fermés",
+ "qcigt8a8": "Remplace le titre. Portée : { step, index }",
+ "7higazf3": "Contenu entre la barre et les détails : le livreur, un bouton d’appel, une carte",
+ "irg3b80z": "Une ligne en dessous, dans les détails",
+ "r0escfgq": "Un Material Symbol pour son point",
+ "c91h9o6y": "Quand l’étape a eu lieu (ou est prévue), affiché dans les détails"
+}

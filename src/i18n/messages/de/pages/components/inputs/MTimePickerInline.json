@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "Wird ausgelöst, wenn der Umschalter zwischen Picker und Tastatureingabe wechselt – Grundlage für v-model:display-mode",
+ "l3c7vkge": "Die Uhrzeitauswahl von M3 direkt auf der Seite: <0>TimePicker</0> (Zifferblatt), <1>TimeInput</1> (Eingabe von Stunde und Minute) und <2>TimeScroll</2> (Räder) aus Compose, ohne Dialog, Überschrift oder OK / Abbrechen. Der Wert folgt jeder Änderung. Für einen Dialog verwende <3>MTimePicker mode=\"modal\"</3>, für ein Feld mit Dropdown <4>MTimePicker</4>.",
+ "c4l4eey3": "Zifferblatt",
+ "pqkrbgfv": "Wähle die Stunde, dann die Minuten; v-model aktualisiert sich dabei laufend. Tastatur: Tab führt zum Zifferblatt, Pfeiltasten rundherum, Enter wählt aus.",
+ "gyvhqxl6": "Tastatureingabe",
+ "eofusd3m": "display-mode=\"input\" ist TimeInput aus Compose: Stunde und Minute zum Eintippen, beide beschriftet, übernommen, sobald sie gültig sind.",
+ "bw0f9opm": "Containerlose Räder mit Umschalter",
+ "9bj3h5xi": "UncontainedTimePickerSample aus Compose: die Räder mit AM/PM und einem Tastatur-Umschalter in einer Seitenspalte; der Umschalter wechselt zu den Eingabefeldern und zurück.",
+ "no7eudi2": "Lebhaft, im Querformat",
+ "ju7bla3k": "vibrant ergibt den Look von M3 Expressive; layout=\"horizontal\" setzt das Zifferblatt neben die Zeitfelder (TimePickerLayoutType.Horizontal in Compose).",
+ "t4unen2j": "Die Uhrzeit (HH:MM, 24-Stunden-Format; v-model), bei jeder Änderung aktualisiert. Null zeigt 12:00",
+ "2odkjlzd": "24-Stunden-Format (ein innerer Ring 13–23 auf dem Zifferblatt, ein Rad 00–23) statt 1–12 mit AM/PM",
+ "kb3eghet": "Schrittweite der Minuten beim Ziehen auf dem Zifferblatt, an den Rädern und beim Eintippen",
+ "hobgwn8b": "Der Picker: ein Zifferblatt (TimePicker in Compose) oder Scrollräder (TimeScroll)",
+ "d2u5um9k": "Zeigt den Picker oder die Tastatureingabe (TimeInput in Compose); v-model:display-mode",
+ "0fu13uvb": "Das Layout des Zifferblatts (TimePickerLayoutType in Compose): Felder über dem Zifferblatt, daneben oder auto je nach Ausrichtung des Viewports",
+ "m59ogxip": "Der lebhafte Look von M3 Expressive (TimePicker(shapes) / vibrantColors() in Compose)",
+ "ydtn0blc": "Ein Button, der zwischen Picker und Tastatureingabe wechselt. Mit mode scroll ist es die containerlose Form aus Compose (höhere Felder, eine Seitenspalte mit AM/PM und dem Umschalter); beim Zifferblatt sitzt er darunter",
+ "269btl9s": "Die Uhrzeit (HH:MM, 24-Stunden-Format) bei jeder Änderung – Grundlage für v-model"
+}

@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "当前打开的标签页（v-model:tab）",
+ "zlz1vpf7": "API 客户端的响应端：按状态类别着色的状态 chip、耗时与大小，以及响应体、响应头和 cookie（解析自 Set-Cookie）各个标签页。JSON 以 MJsonViewer 树的形式美化显示，旁边是原始视图；HTML 在沙盒化的框架中预览（不运行脚本），图片直接显示为图片。复制和下载位于头部。可与 <0>MApiRequest</0> 搭配使用。不属于 M3 规范的组件。",
+ "4c7bspbn": "响应的种类",
+ "jgosumos": "JSON（带 cookie）、可预览的 HTML 页面、图片、4xx、5xx 和网络错误。",
+ "4ugzhzrp": "与 MApiRequest 搭配",
+ "kc7kd90o": "完整的客户端，由页面内的模拟 API 应答。",
+ "hpq2nisp": "HTTP 状态；chip 的颜色：2xx 为成功色，1xx 和 3xx 为信息色，4xx 为警告色，5xx 和 0（网络错误）为错误色",
+ "iiw9x3ob": "状态码后的文字（OK、Not Found…）",
+ "9t81aifn": "耗时（ms）",
+ "oel5d256": "响应大小，单位字节",
+ "e6fug6m8": "响应头；用键值对数组（或值中带换行的 Record）可保留多个 Set-Cookie",
+ "alnidt3e": "文本、已解析的值（显示为 JSON）、图片的 data: / http URL，或 Blob",
+ "j2petqla": "决定显示美化的 JSON、HTML 预览还是图片预览",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "正在等待响应（MLoadingIndicator）",
+ "cfcv305n": "网络错误，代替响应体显示",
+ "fjknqjyy": "下载文件的名称",
+ "zr45nv6n": "响应体区域的高度",
+ "5b4ez87c": "收到响应之前显示",
+ "bnur3ad1": "头部的额外按钮，位于复制和下载之前",
+ "ap5nq7j1": "标签页变化时触发"
+}

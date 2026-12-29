@@ -1,0 +1,8 @@
+{
+ "xwp8pvid": "Rendert ein einzelnes Emoji in fester Pixelgröße, optional mit barrierefreier Beschriftung.",
+ "3ys1o927": "Emoji-Anzeige",
+ "pz19jkc7": "Rendert ein Emoji in beliebiger Größe mit barrierefreier Beschriftung.",
+ "fe2z1kj9": "Das anzuzeigende Emoji – erforderlich",
+ "ar03qioe": "Größe in Pixeln (setzt font-size, width und height)",
+ "4znsjibe": "Barrierefreie Beschriftung – wenn gesetzt, kommen role=\"img\" und aria-label hinzu"
+}

@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "MDialog をもとにした、すぐに使える確認ダイアログです。タイトル、メッセージ、キャンセル / 確認ボタン、危険な操作向けの色、読み込み状態を備えているため、「本当によろしいですか？」のたびに自作する必要はありません。コンポーネントを置かずにコードから確認するには、<0>useConfirm()</0> がダイアログを開いて promise を返します。",
+ "u9vc4yen": "確認ダイアログ",
+ "jlq9xups": "読み込み状態と危険な操作向けのモードを備えた、すぐに使える確認ダイアログです。",
+ "xhergexa": "アイコン付き",
+ "9frcwcjb": "icon を付けると、M3 のヒーローアイコンがタイトルの上に入り、アイコン付きの AlertDialog と同じくタイトルが中央揃えになります。iconContentColor で色を変えられます（デフォルトは secondary）。",
+ "8ujx4fso": "閉じるボタンなし",
+ "fgakuzdh": "closable を false にするとヘッダーの × が消え、ユーザーは「キャンセル」か「確認」を選ぶことになります。",
+ "lwg32fse": "確認メッセージの本文",
+ "lhplmwoq": "確認ボタンのラベル。省略すると locale の文字列を使う",
+ "lunpg77x": "キャンセルボタンのラベル。省略すると locale の文字列を使う",
+ "3h2vs7ty": "確認ボタンをエラーの色にする。取り消せない操作向け",
+ "qwaawple": "確認ボタンにスピナーを表示し、キャンセルを無効にする",
+ "lt4ktstf": "MDialog の closable にそのまま渡される。ヘッダーの閉じる（×）ボタンの表示・非表示",
+ "ungz7yh2": "タイトルの上に表示する Material Symbol。M3 の AlertDialog の icon と同じ（24dp、secondary の色）。タイトルは中央揃えになる。独自のコンテンツには #icon slot を使う",
+ "dt3jhpxo": "アイコンの色。AlertDialog の iconContentColor と同じ（デフォルトは secondary）: M3 のロールまたは任意の CSS の色",
+ "myz3z8ou": "icon prop の代わりになるヒーローアイコン（MDialog の #icon）: タイトルは中央揃えになる",
+ "pvba9rpu": "ダイアログを開閉すべきときに発行。v-model を支える",
+ "4jojutsh": "確認ボタンがクリックされたときに発行。呼び出し側が modelValue を false にする（または loading を解除する）まで、ダイアログは開いたまま"
+}

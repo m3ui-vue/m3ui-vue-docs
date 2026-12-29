@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "暴露的成员（通过模板引用）",
+ "vnd44ayr": "带边框的画布，捕获指针笔迹以采集签名。没有 v-model，因为签名不是一个简单的值：请通过事件或暴露的方法读取。",
+ "l37fnwne": "采集签名",
+ "kuq828c9": "通过模板引用暴露 clear()、undo()、isEmpty() 和 toDataURL()，适用于双重验证、身份核验和授权同意流程。",
+ "ydshlxix": "画布宽度，单位 px",
+ "1eb2o8jn": "画布高度，单位 px",
+ "6lbuwrir": "笔画粗细",
+ "1727s7k5": "笔画颜色",
+ "r4qdzy66": "画布背景色",
+ "o8ufdrtj": "容器边框样式",
+ "ibc9algg": "禁用绘制",
+ "hvd2j31x": "在 MForm 内或设置了 rules 时，必须签名（它在表单中的值是 PNG 的 data: URL）",
+ "d0ux6874": "新笔画的第一次 pointerdown 时触发",
+ "7u03uc2j": "一笔结束后触发，附带画布的 PNG data: URL",
+ "915pyz5v": "与 end 同时触发，undo() 之后也会触发，载荷同样是 data: URL"
+}

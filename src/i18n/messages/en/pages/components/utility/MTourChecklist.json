@@ -1,0 +1,21 @@
+{
+ "imbqazrl": "A line under the title",
+ "igear3xx": "Material Symbol",
+ "3nji4vxs": "Instead of one long tour nobody finishes: the things worth learning, how many are done, and a short tour or tutorial for each, taken in any order and at any time.",
+ "81ispafk": "Click an item to start its tour. Finishing it ticks it, and it's remembered.",
+ "awijqkdi": "What there is to do — see the type below",
+ "6ldzxrn5": "Default the locale string, 'Getting started'",
+ "2k90x5as": "Only the header and the progress (v-model:collapsed); without it the checklist keeps its own",
+ "uts0nlkz": "An X to put it away for good (the dismiss event)",
+ "3xg94ns6": "An item was clicked. Its tour starts too, if there's one registered",
+ "jd9krfjz": "The last item was just done",
+ "xm6vomdc": "The X was clicked: hide the checklist",
+ "smk4ww64": "Collapsed or expanded (v-model:collapsed)",
+ "12hta71m": "Replaces an item's text",
+ "1ojslhuu": "Shown under the header once everything is done",
+ "su41s7s3": "Its key, and by default the tour it starts",
+ "hs151wy4": "What to do",
+ "m0n3rfl2": "Shown until it's done",
+ "hntlxv1d": "The tour it starts, when it isn't id",
+ "innucwc6": "When the app knows better than the tour (the order already exists). Default: the tour was finished"
+}

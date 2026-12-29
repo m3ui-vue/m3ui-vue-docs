@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "Fehlerfarbe auf dem Bestätigen-Button, für destruktive Aktionen",
+ "61ww7sx0": "„Bist du sicher?“ in einer Zeile Code: <0>await confirm({ … })</0> öffnet einen MConfirmDialog und liefert <1>true</1> oder <2>false</2>. Du musst nichts in deinem Template platzieren und kein v-model verdrahten: Wie bei <3>useToast</3> bindet sich der Dialog beim ersten Bedarf selbst ein, mit der Locale deiner App.",
+ "spq0a6iq": "Eine destruktive Aktion bestätigen",
+ "8ylgvkpa": "danger färbt den Bestätigen-Button in der Fehlerfarbe.",
+ "tq1too0m": "Die Arbeit im Dialog erledigen",
+ "s2y070o9": "Mit onConfirm bleibt der Dialog offen, solange die Arbeit läuft, mit einem Spinner auf dem Button; wirft sie einen Fehler, bleibt der Dialog für einen weiteren Versuch. Probiere oben Publish: Der erste Versuch schlägt absichtlich fehl.",
+ "xpxxh4fy": "Überall im Browser aufrufbar, auch außerhalb von Komponenten (in einem Store, einem Router-Guard)",
+ "h9im8chp": "Öffnet den Dialog; true bei Bestätigung, false bei Abbruch (Abbrechen, Escape, der Schließen-Button oder der Scrim). Ein Aufruf, während einer offen ist, wartet, bis er an der Reihe ist. Auf dem Server ist das Ergebnis sofort false",
+ "94wli8q7": "Die Frage oder was passieren wird",
+ "y8bq3of2": "Beschriftung des Bestätigen-Buttons; ohne Angabe confirm aus der Locale",
+ "03yw24wj": "Beschriftung des Abbrechen-Buttons; ohne Angabe cancel aus der Locale",
+ "ebrta6lg": "Arbeit, die bei noch offenem Dialog läuft: Der Button zeigt einen Spinner, bis sie abgeschlossen ist, dann liefert das Promise true. Wirft sie einen Fehler, bleibt der Dialog zum Wiederholen oder Abbrechen offen (melde den Fehler selbst, z. B. mit einem Toast)"
+}

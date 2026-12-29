@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "Um emoji ou ícone que surge e sai flutuando com um balanço, do jeito que as reações sobem em uma transmissão ao vivo ou videochamada. Toque várias vezes para soltar um fluxo delas. Cada uma é animada pelo compositor do navegador, em uma camada sobre a página que ignora cliques e leitores de tela; com movimento reduzido, elas só aparecem e somem com fade no ponto de partida.",
+ "i2r4d5x1": "Reações com emoji",
+ "8pszj1gm": "Passe o evento de clique e ele sobe flutuando a partir do ponteiro.",
+ "57xzav3l": "Um botão de curtir",
+ "a8bebxpl": "A cada toque, um ícone sobe flutuando do centro do botão, preenchido e na cor dele.",
+ "npt7ubin": "Várias, e maiores",
+ "5jdpn39m": "count envia várias de uma vez, um pouco separadas; size, distance, duration e sway definem como elas flutuam. Um ícone recebe a cor primária do esquema em que parte.",
+ "7pepm5uf": "Retorna react(). fireReaction(origin, content, options?) é a mesma coisa como função comum, fora de componentes",
+ "s97e2qte": "Faz o conteúdo subir flutuando a partir do ponteiro de um clique (do elemento, em um clique pelo teclado), do centro de um elemento ou de um ponto em pixels da área visível; undefined parte do meio da parte de baixo da tela",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "Qualquer texto: um emoji, '+1', uma palavra curta",
+ "262w842b": "Um Material Symbol, preenchido a menos que filled: false, em color ou na cor primária do tema no ponto de partida (a do MScheme, dentro de um)",
+ "2def9vob": "Quantas sobem flutuando juntas, um pouco separadas (1)",
+ "mx2g88px": "Tamanho em px (32)",
+ "xjntpjel": "Quanto sobe, em px (260)",
+ "je3k4hdl": "Quanto tempo flutua, em ms (2200)",
+ "xy18wc3e": "Quanto balança para cada lado, em px (20)"
+}

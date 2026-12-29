@@ -1,0 +1,16 @@
+{
+ "um29n58l": "Dodaje etykietę do swojej treści, na wzór eksperymentalnego komponentu <0>Label</0> z Compose. Etykieta jest umieszczana jak zwykły dymek (powyżej albo poniżej, gdy brakuje miejsca) i widoczna, gdy treść jest naciskana, przeciągana lub wskazywana kursorem, a z <1>persistent</1> – zawsze.",
+ "rqojdcog": "W odróżnieniu od MTooltip nie ma opóźnienia, nie pojawia się przy fokusie z klawiatury, nie jest interaktywna (kliknięcia przechodzą przez nią) i nie jest animowana. Przykłady Compose używają jej na uchwycie suwaka, aby pokazać wartość podczas przeciągania.",
+ "4ouvqb9q": "Przy naciśnięciu, przeciąganiu lub najechaniu",
+ "0lpflwra": "Naciśnij i przytrzymaj przycisk (albo najedź na niego myszą): etykieta pojawia się od razu i zostaje do końca naciśnięcia.",
+ "d2g6581x": "Podążanie za przeciąganym uchwytem",
+ "xhclivdm": "Przeciąganie rozpoczęte na treści utrzymuje etykietę, nawet gdy wskaźnik ją opuści; dopóki trwa naciśnięcie, etykieta podąża za treścią.",
+ "d8h324mk": "Stale widoczna, z własną treścią",
+ "mwja8thw": "persistent utrzymuje etykietę na ekranie; #label rysuje w jej miejscu cokolwiek zechcesz.",
+ "k7wiwrpw": "Tekst etykiety w zwykłym dymku (inverse surface, bodySmall), tak jak rysują go przykłady Compose",
+ "z2jgza4q": "isPersistent z Compose: etykieta jest zawsze widoczna, zakotwiczona przy treści. Bez tego propa pojawia się tylko wtedy, gdy treść jest naciskana (albo przeciągana po naciśnięciu) lub wskazywana myszą",
+ "u3x30y6n": "Ponownie ustawia etykietę względem treści, gdy ta przesunęła się bez przewijania lub zmiany rozmiaru (podczas naciśnięcia etykieta sama podąża za nią w każdej klatce)",
+ "mlelhn5h": "Czy etykieta jest widoczna",
+ "m6m16rdq": "Treść, przy której zakotwiczona jest etykieta",
+ "dfk4p11x": "Sama etykieta, rysowana bez zmian (label z Compose); bez tego slotu: tekst w zwykłym dymku"
+}

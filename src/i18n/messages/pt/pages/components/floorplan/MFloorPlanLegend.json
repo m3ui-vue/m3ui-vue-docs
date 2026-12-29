@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "A legenda dos status de um MFloorPlan: a cor, o ícone e o nome de cada um, quantas mesas o têm e os lugares ocupados. Interativa, ela filtra a planta: escolher um status destaca suas mesas e esmaece as demais. Ela lê as estatísticas da planta, que você também pode usar em um resumo próprio (<0>plan.stats</0> ou <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Status, contagens e lugares",
+ "rt8ikizr": "Escolha um status: suas mesas ficam, as demais se esmaecem. Escolha-o de novo para ver todas.",
+ "u5o5n8es": "Uma coluna ao lado da planta",
+ "7y5dyktl": "orientation=\"vertical\", só os status que você quiser, sem contagens, lendo a planta acima por seu ref: a legenda pode ficar em qualquer lugar.",
+ "ndi2evih": "A planta, quando a legenda não está dentro do slot #overlay dela",
+ "co49blty": "Quantas mesas têm cada status",
+ "pt2f130x": "Os lugares ocupados em relação ao total (a partir de activeSeats das mesas)",
+ "5ad7cmu9": "Escolher um status destaca suas mesas na planta (o v-model:highlight da planta; as demais se esmaecem); escolhê-lo de novo limpa o destaque",
+ "0xxrfnrf": "Só estas chaves de status, nesta ordem",
+ "6jkuop9r": "Uma linha que quebra ou uma coluna",
+ "hsv9n80d": "Um status foi escolhido (interactive), ou null quando escolhido de novo para limpar o destaque",
+ "ciuhtdah": "Um status: { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "Depois dos status e do resumo de lugares"
+}

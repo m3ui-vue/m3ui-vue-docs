@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Navigation entre les pages : précédent/suivant avec une plage calculée automatiquement, ou les numéros de page eux-mêmes (variant=\"pages\"). Ses textes (« 1–10 sur 25 », « Page 1 sur 3 » et les libellés des boutons) viennent de la locale de l’application.",
+ "b8o7pr7t": "Pagination",
+ "jxhirajg": "Navigation entre les pages avec calcul automatique de la plage.",
+ "j61plxem": "Numéros de page",
+ "pwv3vlyw": "variant=\"pages\" affiche la première et la dernière page, la page actuelle avec siblings pages de chaque côté, et une ellipse (…) seulement là où elle cache au moins deux pages : la barre garde ainsi sa largeur d’une page à l’autre. showFirstLast ajoute des boutons pour aller aux extrémités (dans les deux variantes) ; showRange ajoute le texte de la plage.",
+ "a42orl9h": "Petit total",
+ "3k6amkr8": "Avec un total inférieur à perPage, il n’y a qu’une page et les deux boutons restent désactivés.",
+ "zktx2lhe": "Page actuelle (à partir de 1)",
+ "riyf444f": "Éléments par page",
+ "sxw8nbfc": "Nombre total d’éléments",
+ "p94hobmr": "simple : texte de la plage + précédent/suivant. pages : les numéros de page entre précédent et suivant",
+ "0k20je2y": "Avec pages : nombre de pages affichées de chaque côté de la page actuelle avant une ellipse (…)",
+ "dcpzqdib": "Ajoute aux extrémités des boutons vers la première et la dernière page",
+ "gd4pmw54": "Avec pages : affiche aussi le texte de la plage (« 1–10 sur 25 »)",
+ "68u1k6za": "Pour les espaces étroits (un téléphone) : 'simple' retire le texte « Page 1 sur 3 » (la plage dit déjà où vous êtes), 'pages' n’affiche ni pages voisines autour de la page actuelle ni texte de la plage. MTable et MDataTable l’activent dès qu’ils sont plus étroits que leur mobileBreakpoint",
+ "awayqm3b": "Émis au clic sur un bouton de page ; mettez page à jour avec cette valeur pour une liaison bidirectionnelle comme v-model"
+}

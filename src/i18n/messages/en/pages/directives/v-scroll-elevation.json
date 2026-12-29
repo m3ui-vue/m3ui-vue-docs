@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "Your own header or toolbar reacts to the content scrolling under it, as M3's top app bar does: once the content leaves the top, it takes the scrolled container color (surface-container), and goes back when the content returns. It also gets a <0>data-scrolled</0> attribute for anything else you want to change. For a full app bar, MTopAppBar's <1>scrollBehavior</1> already does this.",
+ "lzin2crb": "Header over a list",
+ "40eritzh": "Scroll the list: the header takes the scrolled color, and fades thanks to transition-colors.",
+ "xzfl3tvp": "Your own scrolled look",
+ "fc5y4826": "With color: false it only sets data-scrolled, so Tailwind's data-scrolled: variant styles it: here a shadow and a divider, after 40px.",
+ "bp90gyyl": "The color goes inline while scrolled, so it wins over the element's own <0>bg-*</0> class and gives it back at the top",
+ "unpxcz39": "M3 only changes the color on scroll (no shadow); add one through <0>data-scrolled:</0> if your design wants it",
+ "t4rd8wtl": "A template ref or a selector that isn't there yet when the element mounts is picked up on the next render",
+ "bra5uxxh": "What v-scroll-elevation accepts",
+ "6lrzwf34": "Follows the window",
+ "gaz8vj88": "Off (same as { disabled: true })",
+ "q6rpa7fh": "Follows the element that selector finds (same as { target })",
+ "hzg625g1": "What scrolls: an element (a template ref works), a CSS selector, or the window (default)",
+ "mh9zlk5i": "How far (px) it has to scroll before the element counts as scrolled (default 0: any scroll)",
+ "7yjjs7cu": "The background while scrolled (default var(--color-surface-container), M3's scrolled app bar color); false changes no color, so you style [data-scrolled] yourself",
+ "hehokssz": "Called when the scrolled state changes",
+ "s78ldnyr": "Stops following the scroll while true"
+}

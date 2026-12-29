@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Beaucoup de points sur un <0>MMap</0>, regroupés en bulles qui affichent leur nombre, grandissent avec lui et se divisent quand vous zoomez ; un clic (ou Entrée, ce sont des boutons) zoome jusqu’à ce que l’une d’elles se divise. Les bulles sont en HTML, avec les couleurs et l’échelle typographique du thème : un style raster sans polices fonctionne donc aussi ; les points restés seuls sont des cercles de la même couleur. Le tout est rajouté après un changement de style.",
+ "4js6y000": "2 000 lieux",
+ "u79ouqxi": "Des cafés imaginaires autour de Córdoba. Zoomez avec la molette ou cliquez sur une bulle ; changez la couleur, la palette ou le mode sombre.",
+ "trq8hvip": "Vos propres bulles, et leur contenu",
+ "m0tvy7so": "Un slot #cluster dessine chaque bulle (une pilule avec son nombre et une icône de zoom), et zoomOnClick désactivé fait d’un clic une liste des lieux du groupe, avec leaves(). L’icône de la pilule zoome toujours, avec zoomIn().",
+ "hixy2p10": "Une FeatureCollection de points, ou son URL. Remplacez l’objet pour la mettre à jour. Obligatoire.",
+ "buxmm31m": "L’id de la source (et le préfixe de ses calques : id-point-0…). Généré s’il est omis.",
+ "s93z5oob": "La couleur du thème pour les bulles et les points isolés ; suit la palette et le mode sombre.",
+ "cettpq8b": "La distance à laquelle les points sont regroupés, en pixels (clusterRadius de MapLibre).",
+ "5qqgmdyh": "Au-delà de ce zoom, rien n’est regroupé (clusterMaxZoom).",
+ "pkjgka1r": "Zoome sur une bulle au clic, jusqu’à ce qu’elle se divise. Mettez false pour faire autre chose dans cluster-click.",
+ "g0e123rq": "La façon de dessiner les points isolés : des calques MapLibre sans source (excluez les groupes : ['!', ['has', 'point_count']]). Par défaut, un cercle dans color.",
+ "1u1cb25w": "Insère les calques de points sous ce calque du style.",
+ "s6cz9tlm": "Affiche un pointeur sur les points isolés.",
+ "sz99ozss": "clusterProperties (sommes, maximums… par groupe), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "Un clic sur un point isolé : e.features le contient.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) } : un clic sur une bulle.",
+ "cuxnfnae": "Le contenu d’une bulle à la place du bouton par défaut (label est le nombre, abrégé : 1.2K). Appelez zoomIn() depuis votre propre bouton."
+}

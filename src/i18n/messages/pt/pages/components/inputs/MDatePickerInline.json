@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Seletor de data",
+ "0bpxe19f": "Datas selecionáveis",
+ "g4e7wru1": "O seletor de data disposto na própria página, o <0>DatePicker</0> do Compose: um cabeçalho com o título, a data escolhida como título principal e um botão para digitá-la, acima da grade do mês. O valor muda na hora, sem botão OK. Para um campo que o abre, use o MDatePicker; para uma caixa de diálogo com Cancelar / OK, o MDatePicker mode=\"modal\" (o mesmo conteúdo).",
+ "frzvyush": "Escolha um dia e ele já é o valor. O título do mês abre a grade de anos; o lápis muda para digitar a data.",
+ "3uncps05": "Entrada de data",
+ "81f0v677": "display-mode=\"input\" começa no DateInput do Compose: só dígitos, os separadores do locale desenhados enquanto você digita e um erro abaixo do campo quando a data não existe, fica fora de yearRange ou não é permitida.",
+ "82h1hfeh": "O exemplo SelectableDates do Compose: selectableDates bloqueia sábados e domingos, selectableYears permite de 2023 em diante (os anos anteriores ficam desativados na grade de anos).",
+ "6isjp7uc": "Sem cabeçalho",
+ "m1m1zio1": "title false, show-headline false e show-mode-toggle false deixam só o calendário, como o Compose com title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Data selecionada no formato YYYY-MM-DD (v-model). Muda assim que um dia é escolhido ou uma data válida completa é digitada; null enquanto a data digitada está incompleta ou não é permitida",
+ "yvjf6up8": "A grade do mês ou a data digitada na ordem do locale (DisplayMode do Compose). v-model:display-mode guarda a escolha do botão",
+ "okp1kj9q": "O título acima do título principal; false o oculta (title = null do Compose). Padrão: “Selecionar data” do locale",
+ "hplmifkv": "Exibe o título principal com a data escolhida (“Data selecionada” / “Data inserida” enquanto não há nenhuma)",
+ "3emxhsa4": "Quais dias podem ser escolhidos, além de min/max (SelectableDates.isSelectableDate do Compose): chamada com cada dia como YYYY-MM-DD; false o mostra desativado e o recusa quando digitado",
+ "z3ewe4vl": "Primeiro e último ano que a grade de anos oferece e em que uma data digitada pode cair",
+ "i5et8s96": "Divide o título do mês em um botão de mês (uma grade com os doze meses, para ir a um deles com um toque) e um botão de ano (a grade de anos). Não existe no M3, cujos seletores só saltam por ano; pode ser definido no app inteiro com createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale dos nomes de meses e dias e da ordem da data digitada. Na falta dele, usa o locale configurado no app (createM3UI({ locale }))",
+ "ax5u4eiz": "A data escolhida; é o que faz v-model funcionar",
+ "qub1y2aa": "O título acima do título principal",
+ "6rsu1m3g": "O título principal: por padrão, a data escolhida"
+}

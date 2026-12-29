@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "Koło ruletki, europejskie lub amerykańskie, z kieszeniami w prawdziwej kolejności. Koło obraca się w jedną stronę, a kulka w drugą; kulka spada z toru, odbija się od przegródek, ląduje w swojej kieszeni i jedzie z nią, gdy koło zwalnia. <0>spin(number)</0> kończy na wskazanym numerze (przy prawdziwych zakładach podaj go z serwera); <1>spin()</1> losuje kieszeń za pomocą <2>crypto.getRandomValues</2>. Połącz z MRouletteTable i <3>settleRoulette()</3>.",
+ "qbqtwejx": "Koło i historia",
+ "6tzspa0n": "Przełączaj warianty; poniżej widać dziesięć ostatnich numerów.",
+ "ht3a454s": "Wybrany numer, kolory motywu",
+ "0zglxf6t": "spin(17) zawsze kończy na 17. Kieszenie w kolorach error i tertiary z palety.",
+ "gm6hosnm": "Bez numeru <0>spin()</0> losuje każdą kieszeń z tą samą szansą, jak uczciwe koło: przewaga kasyna wynika z wypłat (<1>settleRoulette()</1> płaci 35 do 1 przy 37 lub 38 kieszeniach), a nie z koła.",
+ "tggqt4y5": "<0>#center</0>: treść nad środkiem koła",
+ "12hpgbq5": "<0>spin(number?)</0>: rzuca kulkę i zwraca numer, na którym się zatrzymała",
+ "9nd3mmvg": "<0>reset()</0>: kulka wraca na tor, bez zaznaczonego numeru",
+ "2ay9gru2": "Zasady eksportowane zarówno dla klienta, jak i serwera: <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Pojedyncze zero (37 kieszeni) lub podwójne (38), w prawdziwej kolejności kieszeni",
+ "x46958wc": "Średnica w px; bez ustawienia 320px lub szerokość nadana klasą",
+ "ux6b2u85": "Czas w milisekundach od rzutu do zatrzymania kulki",
+ "cck7memu": "Kolory kieszeni; domyślnie kasynowe: czerwony, czarny i zielony",
+ "ayadkfwr": "Pozostawia na kole obrys ostatniego numeru",
+ "9s4lq1k9": "Nazwa dostępnościowa (domyślnie z locale)",
+ "ofgujsp8": "Kulka została rzucona, wraz z kieszenią, w której wyląduje",
+ "iz4mqsno": "Kulka się zatrzymała"
+}

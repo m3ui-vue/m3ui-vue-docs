@@ -1,0 +1,23 @@
+{
+ "25wtnbf6": "Formules, tracés, matrices et statistiques descriptives pour les applications pédagogiques, les calculatrices, les carnets et les rapports. Les expressions sont lues par un analyseur propre à la bibliothèque (<0>2x^2 - sin(x)/3</0>, <1>√(1-x²)</1>, <2>|x| + 3!</2>) : pas d’<3>eval</3>, aucune dépendance ; le même analyseur évalue, trace, dérive et écrit du TeX (<4>useMathExpr</4>).",
+ "s0m5q7t0": "Et aussi : <0>useUnits</0> convertit et formate les unités, et <1>MMarkdown</1> compose <2>$…$</2> et <3>$$…$$</3> avec sa prop <4>math</4>.",
+ "g8eggbjg": "Des courbes y = f(x), paramétriques et polaires sur une grille à déplacer et à pincer : suivi de la courbe, racines et extremums, aires avec leur intégrale, tangentes, points déplaçables.",
+ "fzgdtps1": "Une surface 3D z = f(x, y) ou paramétrique, ombrée avec un dégradé de couleurs M3 dans une boîte graduée : rotation, pincement, clavier, suivi. Sans WebGL.",
+ "efe5uabr": "F(x, y) en flèches colorées selon l’intensité, lignes de courant passant par des points de départ déplaçables et particules emportées par le champ.",
+ "4pdw14tc": "Des nombres complexes en vecteurs déplaçables, sommes et produits dessinés avec leur construction, et coloration de domaine de f(z).",
+ "fw6nsc4z": "Un tableau à la GeoGebra : points, droites, cercles, polygones, intersections et perpendiculaires qui restent justes pendant que vous déplacez. v-model en JSON.",
+ "is4c4fdu": "Les sommets et arêtes de la théorie des graphes, orientés et pondérés, avec dispositions par forces, circulaire, en couches et en arbre, et plus courts chemins mis en évidence.",
+ "7dc0ri06": "Un éditeur de matrice entre crochets, avec déterminant, inverse, rang et forme échelonnée, chaque opération sur les lignes étant détaillée en fractions exactes.",
+ "c6mkuc54": "Une droite graduée étiquetée dans votre langue, avec intervalles ouverts et fermés, demi-droites, et points aimantés à faire glisser.",
+ "94bl8yqs": "Faites glisser un angle sur le cercle trigonométrique et voyez le sinus, le cosinus et la tangente en segments, avec les valeurs exactes aux angles remarquables.",
+ "az7sgyq1": "Des fractions en barres ou en disques à colorier d’un toucher, pour comparer et trouver des fractions équivalentes, entiers compris.",
+ "ioiwq5cz": "Une calculatrice scientifique avec aperçu en direct, degrés ou radians, mémoire, Ans, saisie au clavier et historique, sur des boutons expressifs.",
+ "q3f5vf31": "Des tables de vérité à partir d’une expression booléenne en mots, en symboles ou en code, avec colonnes intermédiaires, mises en évidence et exercices.",
+ "u30syn1o": "Des automates finis (AFD et AFN) en diagrammes d’états que vous modifiez et exécutez pas à pas sur une entrée, avec déterminisation et minimisation.",
+ "ap8wvcgm": "Un échantillon en un coup d’œil : effectif, moyenne, médiane, mode, écart type, quartiles, minimum et maximum, formatés dans la langue de l’application.",
+ "59pcr16y": "La répartition d’un échantillon : classes par règle, nombre ou bornes, effectifs / pourcentages / densité, courbe normale, lignes de moyenne et de médiane, infobulles.",
+ "usbv7kil": "Des boîtes à moustaches pour comparer des groupes : quartiles, moustaches de Tukey, valeurs aberrantes et moyenne, à la verticale ou à l’horizontale.",
+ "qos92beo": "Une résolution ou une démonstration étape par étape : des expressions avec leur justification, des sous-étapes repliables, révélées une à une.",
+ "3kcsli5y": "Une formule composée par KaTeX, dans le texte ou en bloc, à partir de TeX ou d’une expression simple. Existe aussi en directive v-math.",
+ "suvelv4d": "Un champ pour saisir une formule, avec son aperçu composé, un clavier de symboles et l’erreur d’analyse là où elle se trouve."
+}

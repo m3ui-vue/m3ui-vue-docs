@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "在 MMap 之外（侧边面板）使用时，把地图传给它：地图的模板引用，或返回它的 getter（() => props.map）。在 MMap 内部则无需传参",
+ "ytad84vz": "MMap（其模板引用）或它的 context；在它挂载之前，结果为空，onReady 会等待",
+ "kwbgybkb": "MMap 样式中的图层（由其适配器描述），以及它们的可见性和不透明度：用于自制图层面板或底图切换器。MMapLayers 和 MMapBaseLayers 使用的就是这份共享状态，因此一切保持同步。可从 <0>/map</0> 入口导入。",
+ "aou0evxo": "自制图层面板",
+ "an3kr90f": "用库组件在 useMapLayers 之上构建：以筛选 chip 控制示例样式的图层，一个不透明度滑块，以及用分段按钮切换的底图。隐藏 Districts 时，其轮廓也会隐藏：子图层跟随所属图层。",
+ "zwba4kp4": "用自己的界面做要素识别",
+ "8km4114g": "identifyFeatures() 执行 MMapIdentify 在点击时所做的操作，并返回结果：可以在任意位置显示（MMapFeatureInfo 会把它们绘制成卡片）。",
+ "nq2g8aoc": "在带适配器的 <MMap> 内使用。状态是共享的：MMapLayers、MMapBaseLayers 和你的界面保持同步",
+ "u7wm55wn": "适配器对样式的描述模型：标题、分组、图层",
+ "uo6n748n": "其图层（id、title、description、group、listed、base、children、identify、hover、legend、download）",
+ "sgqaj57s": "图层的可见性；子图层随之变化",
+ "hrvr2b9o": "图层的不透明度，作用于其类型对应的 paint 属性；子图层随之变化",
+ "6zauwpp0": "某个分组中列出的图层；传入 null 则为未分组的图层",
+ "qlspoil0": "一次处理整个分组",
+ "yrbg22gj": "所有底图、当前显示的底图，以及切换方法（null：不显示）",
+ "r126yrbi": "MMapIdentify 在点击时列出的内容，用于你自己的界面：某点处可识别图层的要素，最上层的在前",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }，值按图层的字段设置格式化",
+ "97ipguej": "组件所用的格式化方式：先应用 mask（#,###.00：分组和小数，按页面的 <html lang>），再加上 prefix 和 suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

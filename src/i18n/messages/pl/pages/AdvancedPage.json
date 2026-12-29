@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Złożone, interaktywne komponenty: kalendarze, tablice kanban, terminarze, wyszukiwanie, wykresy, shadery i kody.",
+ "w9ly3bq5": "Miesięczna siatka kalendarza z klikalnymi wydarzeniami oznaczonymi kolorami.",
+ "s80oh4ko": "Terminarz z siatką godzin dla tygodnia lub dnia i wydarzeniami o określonym początku i końcu.",
+ "ar759zl8": "Tablica kanban z przeciąganiem i upuszczaniem oraz własnym wyglądem kart.",
+ "hssfscoq": "Paleta poleceń z wyszukiwaniem, obsługą klawiatury i globalnym skrótem.",
+ "45r3b499": "Nakładka wyszukiwania w stylu Spotlight dla asynchronicznych wyników, które dostarcza aplikacja.",
+ "n9kwf74s": "Nakładka na Chart.js zgodna z motywem – wykres liniowy, słupkowy, kołowy, pierścieniowy i radarowy.",
+ "sznev1rj": "Kontener canvas na własnoręcznie napisane shadery GLSL/WGSL.",
+ "hzfid6ei": "Animowane cząsteczki (połączenia, śnieg, bąbelki, gwiazdy) w kolorach motywu, na tsParticles.",
+ "l3zqtfhg": "Generuje gotowy do zeskanowania kod QR jako SVG w kodzie strony.",
+ "8jball7d": "Generuje kod kreskowy jako SVG w kodzie strony, w kilku symbolikach.",
+ "0wlbjjsx": "Wybór miejsc dla kin, teatrów, autobusów i samolotów, rysowany z wierszy znaków.",
+ "i3nrbwfq": "Wykres cen OHLC w czystym SVG z wolumenem, średnimi kroczącymi, przesuwaniem i powiększaniem.",
+ "nt60p0zq": "Głębokość rynku na żywo: oferty kupna i sprzedaży z sumami, paskami głębokości, spreadem i błyskami zmian.",
+ "kiicu0pa": "Kalkulator kredytowy z miesięczną ratą, podziałem na odsetki i harmonogramem spłat.",
+ "rw43xyp8": "Sylwetka ciała z przodu i z tyłu z obszarami do zaznaczania i poziomami nasilenia.",
+ "2dqdw8z6": "Diagram zębowy: 32 lub 20 zębów, po pięć powierzchni każdy, numeracja FDI lub Universal.",
+ "vtok7rks": "Karta parametrów życiowych: wiersz na każdy parametr, z zakresami normy i wspólnym celownikiem.",
+ "9mkm0gu5": "Quiz z pytaniami wyboru, prawda/fałsz, porządkowaniem i odpowiedzią pisemną, z wynikiem i omówieniem."
+}

@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "Sylwetka ciała z przodu i z tyłu z obszarami do zaznaczania: gdzie boli, uraz, wysypka, miejsce wstrzyknięcia. Każde dotknięcie podnosi obszar o jeden poziom, a po ostatnim go odznacza; z klawiatury Enter przechodzi przez poziomy, cyfra ustawia poziom, a Delete czyści. Strony są stronami pacjenta, więc w widoku z przodu jego prawy bark jest po twojej lewej. Nazwy obszarów pochodzą z locale (<0>shoulder-right</0> to „Bark, prawa strona”).",
+ "wxg3yjqd": "Ocena bólu",
+ "hs3ad5x1": "Trzy poziomy z nazwami. Lista obok mapy korzysta z przetłumaczonych etykiet ze zdarzenia select.",
+ "xgs6rn9q": "Miejsca wstrzyknięcia, tylko przód",
+ "sk34j0xk": "levels 1 to zwykłe zaznaczenie; levelColors wybiera kolor, a disabledRegions wyłącza głowę i szyję.",
+ "bkal408x": "Zaznaczone obszary: id → poziom (v-model)",
+ "xepa25qp": "Liczba poziomów, przez które przechodzi dotknięcie; 1 to zwykłe włączanie i wyłączanie",
+ "gubk40c4": "Kolor każdego poziomu. Domyślnie kolor error, mocniejszy dla wyższych poziomów",
+ "8pzfrzdd": "Nazwy poziomów dla legendy i czytników ekranu",
+ "e18d1uqd": "Które strony narysować",
+ "4ucfod7d": "Identyfikatory obszarów, których nie można zaznaczyć",
+ "3pl6fdq2": "Pokazuje zaznaczenia bez możliwości zmiany",
+ "lgf7p2xa": "Zastępuje legendę poziomów",
+ "s3lev6kl": "Zaznaczone obszary",
+ "c771dpos": "Obszar się zmienił (poziom 0 = wyczyszczony)"
+}

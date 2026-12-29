@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Exposed (via template ref)",
+ "vnd44ayr": "A bordered canvas that captures pointer strokes for signature capture. There's no v-model, since a signature isn't a simple value — read it out via events or the exposed methods.",
+ "l37fnwne": "Signature capture",
+ "kuq828c9": "clear(), undo(), isEmpty() and toDataURL() are exposed via a template ref — built for 2FA/verification and consent flows.",
+ "ydshlxix": "Canvas width in px",
+ "1eb2o8jn": "Canvas height in px",
+ "6lbuwrir": "Stroke width",
+ "1727s7k5": "Stroke color",
+ "r4qdzy66": "Canvas background color",
+ "o8ufdrtj": "Container border style",
+ "ibc9algg": "Disables drawing",
+ "hvd2j31x": "Inside an MForm or with rules, a signature must be drawn (its value in the form is the PNG data: URL)",
+ "d0ux6874": "Fires on the first pointerdown of a new stroke",
+ "7u03uc2j": "Fires after a stroke ends, with a PNG data: URL of the canvas",
+ "915pyz5v": "Fires alongside end, and also after undo() — same data: URL payload"
+}

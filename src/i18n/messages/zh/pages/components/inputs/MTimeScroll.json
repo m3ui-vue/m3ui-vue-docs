@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "分钟步长",
+ "mdwegmtt": "Material 3 Expressive 的滚动时间选择器：并排的小时滚轮和分钟滚轮，12 小时制下还有 AM/PM 切换。可以拖动、轻扫、使用鼠标滚轮或方向键。值会随滚轮转动而更新，因此需要确认步骤时，请放进对话框或表单。如需带“确定”/“取消”和键盘输入的现成对话框，请使用 <0>MTimePicker</0> 并设置 <1>mode=\"modal\" picker=\"scroll\"</1>。",
+ "wxne7j0o": "无论滚轮显示什么，值始终是 24 小时制的 HH:MM。AM 和 PM 以应用语言显示。",
+ "k1l06dau": "use24h 显示 00–23，并去掉 AM/PM 切换。",
+ "6kb2gyko": "minuteStep 让分钟滚轮只显示它的倍数，例如预约时以一刻钟为单位。",
+ "mzqlfuff": "无容器，带切换按钮",
+ "3apl64hz": "填入 toggle slot 后，就得到 Compose 的无容器 TimeScroll：更高的滚轮，以及一个侧栏，其中是 AM/PM 胶囊按钮，下方是该 slot 的控件。设置了 mode=\"scroll\" 和 toggle 的 MTimePickerInline 会将它与键盘输入连接起来。",
+ "qm7fxf5j": "vibrant 使用 M3 Expressive 的形状：更窄的分隔符，以及与滚轮等高的 AM/PM 堆叠按钮。",
+ "fdjdeam2": "选中的时间，格式为 HH:MM，24 小时制（v-model）；为 null 时显示 12:00 AM（24 小时制下为 00:00）",
+ "m7l5q3fb": "使用 24 小时制滚轮（00–23），而不是 1–12 加 AM/PM",
+ "fsoxup61": "分钟的递增步长；分钟滚轮只显示它的倍数",
+ "s3j5f628": "禁用滚轮和 AM/PM 切换",
+ "lzan685t": "M3 Expressive 的鲜艳形状（Compose 的 TimeScroll(shapes = …)）：16dp 的分隔符，以及相距 8dp 的 56 × 120dp AM/PM 堆叠按钮（标准样式：24dp、52 × 72dp、4dp）",
+ "sriixl7x": "Compose 的无容器 TimeScroll(toggle = …)：侧栏中 AM/PM 下方的控件，旁边是更高的滚轮（136dp，各项相距 60dp），例如用于切换到键盘输入的图标按钮。MTimePickerInline 的 toggle prop 使用了它",
+ "y6hy3okt": "任一滚轮或 AM/PM 变化时触发，值为 HH:MM 格式的时间（24 小时制）"
+}

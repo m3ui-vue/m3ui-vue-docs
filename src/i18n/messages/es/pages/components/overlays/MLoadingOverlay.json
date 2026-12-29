@@ -1,0 +1,20 @@
+{
+ "ihtynova": "A pantalla completa",
+ "wvwlpiwm": "Una capa superpuesta con spinner y texto, ya sea sobre un contenido mediante el slot <0>#content</0> o cubriendo todo el viewport con <1>fullscreen</1>.",
+ "2y0wiu16": "Capa en línea sobre una tarjeta",
+ "xk0dcx5u": "Pon el contenido en el slot #content para superponerle un estado de carga.",
+ "g0ellch2": "Tamaños del indicador",
+ "xwsxmj25": "Usa spinnerSize para controlar el tamaño del indicador de carga.",
+ "jsz085ql": "Con texto",
+ "0o71mg6h": "Muestra un mensaje debajo del indicador para informar al usuario.",
+ "gbhn88qr": "Fondo opaco",
+ "fhj25839": "Por defecto, la capa es una superficie translúcida y desenfocada. Usa opaque para tener un fondo sólido.",
+ "r9cpgcl4": "Con fullscreen, la capa se teletransporta a <body> y cubre todo el viewport en lugar de solo el slot #content: útil para un estado de carga global de la app.",
+ "7ysbagvy": "Muestra u oculta la capa",
+ "03uiman4": "Mensaje de carga que se muestra debajo del indicador",
+ "4q0j61ic": "Cubre todo el viewport mediante Teleport, en lugar de solo el slot #content",
+ "4azh6rz5": "Fondo de superficie sólido en lugar de uno translúcido y desenfocado",
+ "ekch5trp": "Tamaño del indicador en px",
+ "2zvjlkgi": "El contenido sobre el que se superpone la capa (solo se usa cuando fullscreen es false)",
+ "7nm3r3hj": "Contenido adicional debajo del indicador y el texto, en ambos modos"
+}

@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Kierunek układu",
+ "a5nn1jky": "Kreator wieloetapowy, poziomy lub pionowy, z ikonami, opisami oraz stanami opcjonalnym i błędu.",
+ "afeykq0r": "Poziomy kreator",
+ "rmxckrrp": "Kreator wieloetapowy z ikonami i opisami.",
+ "vsu1jcyv": "Kroki z błędem i opcjonalne",
+ "pcdakbow": "Krok z error: true jest wyświetlany w kolorze błędu z ikoną ostrzeżenia; optional: true dodaje pod etykietą dopisek „Opcjonalnie”.",
+ "e1pavl34": "Pionowy kreator",
+ "djfe7bpu": "Układ pionowy dla dłuższych opisów kroków.",
+ "29bcw233": "Pionowy z treścią kroków",
+ "g02r1te2": "Użyj dynamicznego slotu #step-{i}, aby w układzie pionowym wyświetlić własną treść (np. formularz) tylko pod aktywnym krokiem.",
+ "5fv0tnfc": "Indeks aktywnego kroku (od 0), v-model",
+ "4hdbza27": "Definicje kroków (zobacz typ poniżej)",
+ "25xa4vqx": "Gdy true, kroków nie można klikać – aktywny krok zmienia się tylko z zewnątrz przez v-model. Gdy false, kliknięcie dowolnego nieaktywnego kroku do niego przechodzi.",
+ "kslt8fdp": "Tylko w układzie pionowym: treść pod etykietą i opisem kroku, gdy ten krok (indeks i) jest aktywny, np. #step-0, #step-1.",
+ "cphpjerf": "Tytuł kroku",
+ "rle07z9q": "Tekst dodatkowy pod etykietą",
+ "1wca6i9x": "Ikona Material Symbol w kole (tylko w stanie nieaktywnym i aktywnym)",
+ "z5jzvwq5": "Pokazuje pod etykietą dopisek „Opcjonalnie”",
+ "3szuprv6": "Wyświetla koło i etykietę w kolorze błędu z ikoną ostrzeżenia"
+}

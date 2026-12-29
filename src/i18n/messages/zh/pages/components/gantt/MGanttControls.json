@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "开头处你自己的控件",
+ "k6x7bjv9": "末尾处你自己的控件",
+ "8dla3d1q": "用于 MGantt 或 MResourceTimeline 的工具栏：显示/隐藏任务列表（MGantt）、以命名刻度表示的缩放、放大和缩小、适应全部内容、今天、折叠和展开、撤销和重做。放在它们的默认 slot 中即可。用手指操作时按钮为 48 px。来自 <0>/gantt</0>。",
+ "lztmulbg": "加入你自己的控件",
+ "o5bnf9m2": "end slot 中有一个 Add 按钮，点击时调用图表的 addTasks()。",
+ "upsim7ge": "以分段按钮提供的刻度；[] 则隐藏",
+ "vde3qz2c": "显示/隐藏 MGantt 的任务列表（v-model:grid-collapsed）",
+ "2o98p89c": "缩小和放大按钮",
+ "604p7kho": "显示全部：缩放并滚动，使所有任务适配宽度",
+ "yhgvsra0": "滚动到今天",
+ "ho0ymdgk": "全部展开/全部折叠，仅在有可折叠内容时显示",
+ "9ic914mv": "撤销和重做（readonly 时不显示）"
+}

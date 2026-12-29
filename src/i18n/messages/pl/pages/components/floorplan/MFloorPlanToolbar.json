@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Cofanie i ponawianie",
+ "k8orawlp": "Twoje własne kontrolki na początku",
+ "k6x7bjv9": "Twoje własne kontrolki na końcu",
+ "cx7e73qi": "Pasek narzędzi do aranżowania MFloorPlan: przesuwanie, rysowanie ściany, wyznaczanie strefy, dodawanie stolika z twoich presetów lub dowolnej dekoracji, duplikowanie, usuwanie, cofanie i ponawianie. Przekaż mu ref szablonu planu albo umieść go w slocie <0>#overlay</0> planu. Własny pasek narzędzi to kilka wierszy z <1>useFloorPlan()</1>.",
+ "8zarm176": "Własne presety",
+ "nxu0fi81": "Stołek i boks obok zwykłych stolików, tylko część dekoracji i własny przycisk Fit w slocie end.",
+ "q6mam9ug": "Plan, gdy pasek narzędzi nie jest w jego slocie #overlay",
+ "dmq1pek4": "Co oferuje „Dodaj stolik”: { name?, shape, seats, width, height… }; [] go ukrywa (stoliki tworzone przez twoje API)",
+ "sg96yovm": "Dostępne rodzaje dekoracji (razem z twoimi z decorKinds)",
+ "9e09qjf2": "Przesuwanie / ściana / strefa",
+ "9bjiya8b": "Menu „Rozmieść”: wyrównuje zaznaczone stoliki do krawędzi lub środków albo równomiernie rozkłada trzy lub więcej"
+}

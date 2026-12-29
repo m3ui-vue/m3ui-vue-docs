@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Props なし",
+ "qv19tje1": "flex の隣り合う要素を押し離します。単純な <0>flex: 1</0> の div を描画します。MFlex / MStack（または任意の flex コンテナ）の中で、項目のまとまりを反対側の端へ寄せるのに使います。",
+ "2sltqh9d": "スペーサー",
+ "z6kugha0": "flex コンテナの中で項目を押し離します（flex: 1）。",
+ "5y5bdznj": "MSpacer は、設定できる prop のない単純な flex-1 の div を描画します。"
+}

@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Które dni można wybrać, dodatkowo względem min/max (SelectableDates.isSelectableDate z Compose): wywoływane z każdym dniem jako YYYY-MM-DD; false pokazuje dzień jako wyłączony i odrzuca go przy wpisywaniu",
+ "tbyr53t8": "Tryb, w którym się otwiera: siatka miesiąca albo data wpisywana w kolejności z locale (initialDisplayMode = DisplayMode.Input z Compose). v-model:display-mode zachowuje wybór z przełącznika na następny raz",
+ "f5enj0vo": "Wpisywanie zakresu",
+ "iktyyv1h": "Miesiące, przez które przewija się lista (wszystkie miesiące tych lat), i lata dozwolone dla wpisywanej daty",
+ "h3uuxdi2": "MDateRangePickerModal nadal działa, ale zostanie usunięty w jednej z kolejnych głównych wersji. Użyj zamiast niego <0>MDateRangePicker</0> z <1>mode=\"modal\"</1> albo <2>MDateRangePickerInline</2> wewnątrz <3>MDialog</3>.",
+ "y018dchs": "Modalny, wyśrodkowany selektor zakresu dat, DateRangePicker z Compose w oknie dialogowym: siatka miesiąca z wyróżnionym zakresem albo, po użyciu przełącznika w nagłówku, dwie wpisywane daty, pod wierszem z przyciskiem zamykania i Zapisz (tak układa to DateRangePickerSample z Compose). Wnętrze ma takie samo jak MDateRangePickerInline (selektor w układzie strony) i MDateRangePicker z mode=\"modal\".",
+ "2c95b2i9": "Modalny selektor zakresu dat",
+ "5f3n2zo0": "Modalny selektor zakresu dat. Wybierz datę początkową i końcową w oknie dialogowym z wyróżnieniem zakresu. Dni tygodnia pozostają u góry, a miesiące przewijają się pod nimi. Na telefonach pełny ekran, w szerszych oknach okno dialogowe: zmień rozmiar okna, gdy selektor jest otwarty, aby zobaczyć przełączenie.",
+ "d57xgw3p": "display-mode=\"input\" otwiera go na DateRangeInput z Compose: polach początku i końca w kolejności z locale. Koniec przed początkiem (lub początek po końcu) pokazuje „Nieprawidłowy zakres dat” i nie jest przyjmowany.",
+ "qehj6tem": "Wybrany zakres dat (v-model) – zobacz typ DateRange na stronie MDateRangePicker",
+ "tinisged": "'auto': pełny ekran na telefonach, okno dialogowe w szerszych oknach (pełny ekran, gdy krótszy bok okna ma najwyżej 480px – reguła MaterialDatePicker z MDC-Android dla selektorów zakresu), z przełączaniem na żywo przy zmianie rozmiaru, bez utraty wyboru. true zawsze wypełnia ekran (DateRangePickerSample z Compose, fillMaxSize); false zawsze otwiera wyśrodkowane okno dialogowe 360px o wysokości najwyżej 568dp",
+ "nqhtadl7": "Tekst przycisku potwierdzenia – domyślnie „Zapisz” z bieżącego locale",
+ "0vbokbrl": "Emitowane, gdy data końcowa zostanie potwierdzona – obsługuje v-model"
+}

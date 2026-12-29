@@ -1,0 +1,12 @@
+{
+ "g8mlxbtp": "Componentes para editar y mostrar código, JSON, markdown y salida de terminal.",
+ "ue31afkt": "Un editor de código con resaltado de sintaxis, construido sobre CodeMirror 6.",
+ "zk29zamn": "Qué cambió entre dos textos: lado a lado o unificado, palabras resaltadas, contexto plegado.",
+ "mysrta7s": "Edita un objeto mediante un esquema, o uno inferido de él: agrupado, con búsqueda, compacto para herramientas de diseño.",
+ "t0dhiwgb": "Un editor que entiende JSON, con validación en vivo y atajos para dar formato y minificar.",
+ "uuklkhxi": "Una vista de árbol expandible y de solo lectura para inspeccionar datos JSON.",
+ "pd8pomsb": "Un visor de registros virtualizado: niveles, búsqueda con regex, colores ANSI, seguir el final, datos expandibles.",
+ "q4083z0j": "Renderiza markdown como HTML con estilos, con bloques de código con resaltado de sintaxis.",
+ "3maxhc60": "Un emulador de terminal construido sobre xterm.js, estático o totalmente interactivo.",
+ "axqjdkpk": "Un editor WYSIWYG construido sobre tiptap, con una barra de herramientas de formato."
+}

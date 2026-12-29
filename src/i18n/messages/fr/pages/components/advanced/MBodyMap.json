@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "Une silhouette du corps, de face et de dos, avec des régions à marquer : là où ça fait mal, une blessure, une éruption, un site d’injection. Chaque toucher fait monter une région d’un niveau, puis la ramène à non marquée ; au clavier, Entrée parcourt les niveaux, un chiffre fixe le niveau et Suppr l’efface. Les côtés sont ceux du patient : de face, son épaule droite est donc à votre gauche. Les noms des régions viennent de la locale (<0>shoulder-right</0> s’affiche « Épaule, droite »).",
+ "wxg3yjqd": "Évaluation de la douleur",
+ "hs3ad5x1": "Trois niveaux avec des noms. La liste à côté de la silhouette utilise les libellés traduits de l’événement select.",
+ "xgs6rn9q": "Sites d’injection, de face uniquement",
+ "sk34j0xk": "levels 1 est une simple sélection ; levelColors choisit la couleur, et disabledRegions exclut la tête et le cou.",
+ "bkal408x": "Régions marquées : id → niveau (v-model)",
+ "xepa25qp": "Niveaux que parcourt un toucher ; 1 est une simple sélection oui/non",
+ "gubk40c4": "Couleur par niveau. Par défaut, la couleur d’erreur, plus soutenue aux niveaux élevés",
+ "8pzfrzdd": "Noms des niveaux pour la légende et les lecteurs d’écran",
+ "e18d1uqd": "Face(s) à dessiner",
+ "4ucfod7d": "Ids des régions qui ne peuvent pas être marquées",
+ "3pl6fdq2": "Affiche les marques sans permettre de les modifier",
+ "lgf7p2xa": "Remplace la légende des niveaux",
+ "s3lev6kl": "Les régions marquées",
+ "c771dpos": "Une région a changé (niveau 0 = effacée)"
+}

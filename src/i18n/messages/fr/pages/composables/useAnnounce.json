@@ -1,0 +1,9 @@
+{
+ "jiqgj3kj": "Dites aux utilisateurs de lecteurs d’écran ce qui a changé lorsque rien dans la page ne prend leur focus : un brouillon enregistré, un filtre qui laisse 3 résultats, une connexion perdue. Une seule paire de régions live partagée par toute l’application au lieu d’une par composant, créée à l’avance pour que le premier message soit lu, déplacée dans une boîte de dialogue ouverte pour que VoiceOver l’y entende, et posée face aux changements rapides : faire glisser un curseur lit l’endroit où il s’arrête, pas chaque pas. Les composants de la bibliothèque font leurs annonces avec lui.",
+ "tg47qcv6": "Ce qu’entend un lecteur d’écran",
+ "q8ufx8cn": "Chaque contrôle annonce quelque chose ; le journal à droite montre ce qu’ont dit les régions partagées (activez un lecteur d’écran pour l’entendre). Faites glisser le curseur : seul l’endroit où il s’arrête est lu. Copiez deux fois : lu deux fois. Le message de la boîte de dialogue est lu depuis l’intérieur de celle-ci.",
+ "s7z95ddn": "Dans votre code",
+ "73d0cqbx": "Fait lire message par les lecteurs d’écran, grâce à deux régions live partagées par toute l’application (une polite, une assertive), créées à la première utilisation pour être déjà dans la page quand le texte arrive. Tant qu’une boîte de dialogue est ouverte, elles s’y déplacent : VoiceOver ignore tout ce qui est hors d’un élément aria-modal. Le même message deux fois est lu deux fois ; pour des messages espacés de moins de 100 ms, seul le dernier l’est. useAnnounce() renvoie { announce }",
+ "p04d0oo8": "polite (par défaut) attend que le lecteur d’écran ait fini ; assertive l’interrompt, pour les erreurs et les connexions perdues",
+ "1by5wyb2": "Vide la région après ce nombre de ms, pour que le message ne soit pas retrouvé en lisant la page"
+}

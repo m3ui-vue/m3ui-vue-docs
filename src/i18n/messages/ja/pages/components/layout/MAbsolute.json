@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Tailwind のクラスを使わずに、宣言的に絶対配置を行います。手動のオフセット、配置のショートカット、軸ごとの制御に対応しています。配置の基準となる親要素には <0>MRelative</0> を組み合わせてください。",
+ "57cp7sf0": "手動のオフセット",
+ "bcjg9j4p": "top、right、bottom、left の prop で正確に配置します。",
+ "3hy17z7w": "全面のオーバーレイ",
+ "5zodrsar": "inset を使うと親要素全体に広がります。",
+ "xpmxeqql": "配置のショートカット",
+ "asyrfqfg": "placement を使うと、オフセットを手で指定せずに角、辺、中央に配置できます。",
+ "ryb9xxcq": "X / Y のオフセットを個別に指定",
+ "uzgbo4tm": "offsetX と offsetY で軸ごとに異なる距離を設定できます。共通の offset prop を上書きします。",
+ "bt2xnmw2": "角や辺へのプリセット配置",
+ "8mtcymgj": "placement を使うときの端からの距離（両方の軸に適用）",
+ "0jwi15vk": "水平方向のオフセット。X 軸で offset を上書きする",
+ "v8f3u6r4": "垂直方向のオフセット。Y 軸で offset を上書きする",
+ "drr2pv8l": "上のオフセット（数値 = px）。placement も top / right / bottom / left もすべて未指定ならデフォルトは 8px",
+ "mctq5pqu": "右のオフセット",
+ "xru168f6": "下のオフセット",
+ "nensv0s6": "左のオフセット。placement も top / right / bottom / left もすべて未指定ならデフォルトは 8px",
+ "ydcyhucv": "すべての辺を 0 にする"
+}

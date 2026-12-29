@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "La escala de espaciado de Material 3, como utilidades de Tailwind y variables CSS. Se mide en una escala de 8dp, donde <0>space-100</0> son 8px, con algunos pasos intermedios (2, 4, 6, 10…) que usan los layouts y los componentes. Aplícala al padding, los espacios y los márgenes de tus propias superficies para que queden alineadas con los componentes.",
+ "da3oal7c": "Escala de espaciado",
+ "c8yop4vk": "18 pasos en una cuadrícula de 8dp",
+ "kmyfjif4": "Cada paso funciona con todas las utilidades de espaciado: <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> y las demás. La escala numérica propia de Tailwind (<9>p-4</9>, <10>gap-2</10>) queda como está.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Padding, espacios y márgenes",
+ "0hv7vi0x": "Dentro, entre, fuera",
+ "anim6yt1": "El <0>padding</0> es el espacio dentro de un elemento, los <1>espacios (gap)</1> son lo que separa a los elementos de un contenedor, y los <2>márgenes</2>, el espacio fuera de un elemento. M3 prefiere el padding y los espacios en el padre antes que márgenes en cada hijo: separan todo el interior de manera uniforme y necesitan menos tokens. Los bordes inicial y final cambian de lado de derecha a izquierda, así que usa las utilidades lógicas (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Buscar",
+ "ty3k44nk": "Ir",
+ "urs0msgk": "Al principio, <0>px-space-200 py-space-100 gap-space-100</0> en el contenedor; sin márgenes en los hijos. Los controles deslizantes prueban otros pasos: las rayas son el padding; los contornos punteados, los hijos.",
+ "4dqc5a2q": "Padding inline · {0}",
+ "tnn1fmxi": "Padding block · {0}",
+ "yfu8bvt4": "Espacio (gap) · {0}",
+ "awhsdh6i": "Se definen en el <0>theme.css</0> de la librería. Reemplaza cualquiera en tu propio bloque <1>@theme</1>, después de los imports, para cambiar todas las utilidades que lo usan.",
+ "n7qrzoc0": "Adaptarse al breakpoint",
+ "uro1iag3": "Del teléfono al escritorio",
+ "v0axhemn": "El espaciado debería adaptarse al contexto, por ejemplo un teléfono frente a un escritorio. Combina los tokens con variantes de breakpoint, o con <0>useWindowSizeClass</0> para seguir el ancho propio de un elemento."
+}

@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "Un marqueur de citation dans le texte d’une réponse d’IA : une petite pilule numérotée (ou un chip avec le nom du site) qui ouvre un aperçu de la source, avec son site, son titre, un extrait et l’adresse, au survol, au focus clavier ou au toucher. <0>MCitedText</0> transforme en citations les marqueurs <1>[1]</1> d’une réponse, et <2>MSourceList</2> liste les sources en dessous. Ce n’est pas un composant M3 ; la carte est un <3>MTooltip</3> enrichi.",
+ "u29gaizf": "Dans une réponse de l’assistant",
+ "hl7c2h5n": "MCitedText dans le slot #content de MAiMessage, les sources dans son #footer. Survolez un numéro (ou touchez-le sur un téléphone) : la source correspondante s’éclaire dans la liste.",
+ "km8rsr2e": "Seul",
+ "wyoufhdm": "Placez des marqueurs dans n’importe quel texte. variant=\"chip\" nomme le site, comme le font les moteurs de réponse.",
+ "qgpak6ti": "La source (voir le type ci-dessous)",
+ "uzk53b6w": "Son numéro, à partir de 1",
+ "mguq6nm7": "Une pilule numérotée, ou un chip avec l’icône et le nom du site",
+ "75azf13v": "Délai de survol avant l’ouverture de la carte, en ms",
+ "tdngur9o": "Le lien de la carte a été suivi",
+ "tk89yl9a": "Remplace le contenu de la carte d’aperçu",
+ "zr7tlezz": "Le titre de la page",
+ "l736bq9r": "Son adresse",
+ "xlk2zrgy": "Un passage de la page",
+ "0vz9w2ne": "Le nom du site (par défaut : l’hôte de l’URL)",
+ "dt7shd6t": "L’URL de l’icône du site (sinon son initiale)",
+ "pw4c6uuq": "Date de publication, déjà mise en forme"
+}

@@ -1,0 +1,23 @@
+{
+ "ncbkzlty": "用于手写着色器的画布容器。给它一个 GLSL 片段着色器（Shadertoy 风格，在 WebGL2 上运行，到处可用），还可以再提供一个 WGSL 片段着色器，在浏览器支持时用 WebGPU 运行。<0>renderer=\"auto\"</0> 会在提供了 <1>wgsl</1> 源码且浏览器支持时选择 WebGPU，否则回退到 WebGL2，因此同一个组件在新旧浏览器上都能直接使用。",
+ "naxmc89m": "基础：动态等离子效果（GLSL / WebGL2）",
+ "fgwp6d3w": "经典的 Shadertoy 入门着色器：MShader 只需要 iTime、iResolution 和 mainImage() 函数。",
+ "l7ft59pd": "进阶：光线步进场景、WGSL + WebGL2、自定义 uniform、相机控制",
+ "nfkusiq7": "完整的光线步进 3D 场景：三个元球环绕在会反光的棋盘格地面上，带柔和阴影、镜面高光和菲涅耳边缘光。它写了两遍，一遍 GLSL，一遍 WGSL，共用两个响应式的自定义 uniform。renderer='auto' 会在支持时走 WGSL/WebGPU 路径，否则走 GLSL/WebGL2 路径，使用方无需任何改动。",
+ "adz38sy5": "paused prop",
+ "oodzu755": "paused 从挂载起就冻结渲染循环和着色器时钟，是上文所用的 pause()/play() 暴露方法的声明式替代方案。",
+ "z7hhe35d": "实际应用：首屏动态背景",
+ "8qoy6q0g": "在真实 layout 中使用 MShader 的模式：在内容后面放一个绝对定位的包裹元素（而不是在 MShader 本身上覆盖类），加一层 scrim 保证文字对比度，上面再放普通的 M3 组件，其中几个控件直接连接到着色器自己的 uniform。",
+ "tg2rqj5s": "<0>暴露的成员（通过模板引用）：</0><1>pause()</1>、<2>play()</2>、<3>restart()</3> 用于命令式地控制播放，另有 <4>canvas</4> / <5>renderer</5> / <6>status</6> / <7>context()</7>：原始的 canvas 元素、当前后端、当前状态，以及供高级用途使用的原始 <8>WebGL2RenderingContext</8>/<9>GPUDevice</9>。",
+ "s0c5d755": "GLSL 片段着色器（Shadertoy 风格：定义 `mainImage(out vec4 fragColor, in vec2 fragCoord)`）。在始终可用的基准后端 WebGL2 上运行。必填，没有默认值。不要写 `#version`、精度或 uniform：MShader 会自动添加它们，包括 `iTime`、`iResolution`、`iMouse`、`iFrame`，以及 `uniforms` 中每个键对应的一个。",
+ "04xuuenh": "可选的 WGSL 片段着色器（定义 `fs_main`）。WebGPU 可用且被选中时在其上运行。",
+ "e6xlwoe3": "'auto' 在设置了 `wgsl` 且受支持时使用 WebGPU，否则使用 WebGL2",
+ "w4oznvfo": "自定义 uniform，会自动在 GLSL 中声明（数字为 `float`，数组为 `vec2`–`vec4`）。键在着色器编译时固定；值每帧更新，因此可以用你自己的时钟代替 `iTime` 来驱动着色器。",
+ "ntdhtxl3": "冻结渲染循环和着色器时钟",
+ "3qawbn1l": "渲染时每个 CSS 像素对应的设备像素数。调低可减少渲染的像素（作为画质设置）；更改后画布会立即调整大小。",
+ "gdvxwq19": "后端初始化完成时触发，说明最终由哪个后端驱动画布",
+ "paks52v6": "着色器编译/链接出错，或 WebGPU 运行时出错时触发",
+ "a8zbn7tt": "后端初始化期间显示（默认：MSpinner）",
+ "c5qar1o5": "WebGL2 和 WebGPU 都不可用时显示",
+ "baumnaic": "着色器编译/链接/运行时出错时显示，并附带错误消息"
+}

@@ -1,0 +1,23 @@
+{
+ "86f7rc3s": "The pieces of an AI assistant's chat, built from Material 3 parts (none of them is an M3 spec component). They don't talk to any model: you stream the reply from your backend and append each chunk to a message's <0>content</0>; the components take care of the cursor, the auto-scroll, the stop button and the rest. Everything is in the main entry except <1>MAiMarkdownMessage</1>, which lives in <2>@m3ui-vue/m3ui-vue/markdown</2> so markdown-it stays optional, and <3>MAgentGraph</3>, which is drawn on MFlow and lives in <4>@m3ui-vue/m3ui-vue/flow</4>.",
+ "pni3smzn": "A whole assistant",
+ "c8fpye52": "Pick a suggestion or type a message. Replies stream in, with Lumen Reasoning's thinking first; the weather calls a tool and cites its sources, and cleaning up branches asks for your approval first. Regenerate a reply and step between its versions, watch the context ring fill (Pocket Nano's 8K fills fast), try the stop button mid-reply, type / or @, switch the model, and drop or paste an image.",
+ "abmyatyv": "The scrolling column: follows streamed text while you are at the bottom, stops when you scroll up, and offers a jump-to-latest FAB.",
+ "6j9dy2j4": "An assistant reply or a user bubble, with a streaming cursor, code blocks with copy, and copy, regenerate and thumbs actions.",
+ "wkut1giv": "MAiMessage rendered as markdown (tables, lists, highlighted code), from the /markdown entry.",
+ "k9815d7g": "The composer: grows with the text, send and stop, attachments by picker, drop or paste, a model picker, slash commands and mentions.",
+ "77b355h6": "A row of prompt suggestions that scrolls sideways or wraps.",
+ "3n7r0baj": "The model's reasoning collapsed to one line: \"Thinking…\" while it runs, \"Thought for 12s\" after.",
+ "w94z317t": "A tool call with its status, duration, arguments and result as JSON trees.",
+ "py85lm0y": "A model picker grouped by provider, with search, capability chips, context size and speed / cost hints.",
+ "lwd2blbl": "How full the context window is, by system, history, attachments and output, as a bar or a compact ring.",
+ "u66cdrnv": "An inline [1] marker that previews its source (site, title, snippet) on hover or tap.",
+ "zdwpfl6s": "Text whose [n] markers become citations, also while it streams.",
+ "52uqg2yl": "The sources under an answer, as rows or a sideways row of cards.",
+ "osdvfty4": "An agent asking to run a tool: risk level, editable JSON arguments, approve, deny or always allow.",
+ "jogwa8xw": "An agent's plan as a live checklist with substeps, elapsed times, logs and a progress header.",
+ "fw8cgy5m": "A multi-agent run on MFlow: live node status, animated messages in flight, details on click.",
+ "357vyk8q": "Responses side by side to pick the better one, with a word diff and ratings.",
+ "s3b9t2vh": "A map of a branching conversation; click a dot to jump to that branch.",
+ "zxrd8h35": "The ‹ 2/3 › switch between a message's edited or regenerated versions."
+}

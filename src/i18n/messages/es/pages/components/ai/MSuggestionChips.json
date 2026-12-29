@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Sugerencias de prompts como chips de sugerencia de M3: una línea con scroll horizontal (bajo un editor de mensajes) o repartidas en las líneas que hagan falta (en un chat vacío). Elegir una emite su prompt, que puede ser distinto de la etiqueta corta.",
+ "ua498jin": "Con scroll y en varias líneas",
+ "haf19cvv": "Desliza la primera fila o haz scroll hacia un lado; la segunda pasa a varias líneas. El prompt elegido se muestra debajo.",
+ "zmgyg5on": "Strings, o { label, value?, icon? }, donde value es el prompt que se envía (por defecto, la etiqueta)",
+ "ogt5ouu5": "Una línea con scroll horizontal, o varias líneas",
+ "5qpzzexf": "Chips elevados en lugar de con borde, para fondos recargados",
+ "wf5uzzlq": "Deshabilita todos los chips",
+ "3sb855pb": "El nombre accesible del grupo (por defecto, 'Sugerencias', el del locale)",
+ "206vglhi": "Se eligió una sugerencia",
+ "xuwhmn3g": "Reemplaza el contenido de un chip"
+}

@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "A navigation trail showing the current page's location within a hierarchy, with icons and custom separators.",
+ "3qyn5zdf": "Breadcrumbs",
+ "ylu38bcp": "Navigation trail with icons and custom separators. The last item renders as plain (non-interactive) bold text.",
+ "6lxt1mfh": "Disabled Item",
+ "hz7z4hov": "An item with disabled: true renders as non-interactive dimmed text, even if it isn't the last item.",
+ "0co0psoy": "Breadcrumb items (see the type below)",
+ "b79mefwf": "Material Symbol separator icon",
+ "40nltrce": "Emitted when a non-last, non-disabled item is clicked",
+ "6u2zbi2s": "Item text",
+ "9jalmxnr": "Route path (not currently used to render a RouterLink — clicks emit select instead)",
+ "4gx9n4ve": "Renders as plain, non-interactive text"
+}

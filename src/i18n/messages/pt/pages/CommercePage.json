@@ -1,0 +1,8 @@
+{
+ "okquhfmn": "As peças de uma loja: preços, cards de produto, um carrinho e seus totais, que combinam com MProductConfigurator (as opções de um produto), MCreditCardInput, MTrackingTimeline e MReceipt. Todo preço é desenhado pelo MPrice, então um único padrão no app, <0>createM3UI({ defaults: { MPrice: { currency: 'EUR' } } })</0>, define a moeda da loja inteira. Do ponto de entrada principal, sem dependências; o estado do carrinho continua sendo seu.",
+ "ix7rfzvc": "Um preço no idioma e na moeda do app, com o anterior tachado, o desconto, uma unidade, centavos elevados, Grátis e um total que rola.",
+ "xc2gbq1b": "Uma pílula compacta − 2 + em que também dá para digitar, e que troca o − por excluir no mínimo.",
+ "olt6f1iq": "Um produto com fotos, selos, avaliação e preço, um botão de favorito e um botão de adicionar que vira controle de quantidade.",
+ "b7u5s4ws": "Uma linha do carrinho: miniatura, opções, controle de quantidade e um total que rola; somente leitura para revisar um pedido.",
+ "a7leeosy": "Subtotal, desconto, frete, impostos e total, um campo de cupom e o botão de finalizar compra."
+}

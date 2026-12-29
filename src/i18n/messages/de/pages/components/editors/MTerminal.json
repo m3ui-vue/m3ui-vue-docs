@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "Ein Terminal-Emulator auf Basis von xterm.js – mit vorgegebener statischer Ausgabe oder vollständig interaktiver Tastatureingabe.",
+ "qzxd5i30": "MTerminal benötigt <0>@xterm/xterm</0> und <1>@xterm/addon-fit</1> als Peer-Dependencies. Installiere sie mit: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Terminal-Emulator mit vorgegebenen Ausgabezeilen.",
+ "kcbwcfjl": "Interaktives Terminal",
+ "cfcckmpo": "Ein Terminal mit echter Tastatureingabe – klicke hinein und tippe einen Befehl. Der Handler des Events line ruft über eine Template-Ref die Instanzmethoden unten auf (write/writeln/clear).",
+ "h5yf22zg": "variant=\"expressive\": eine tonale Kachel mit einem Icon-Badge, das Terminal auf derselben tonalen Oberfläche (es folgt Palette und Dunkelmodus). variant=\"expressive-contained\" setzt es auf eine Oberflächenkachel in einem tonalen Rahmen. Kein Look aus der M3-Spezifikation (M3 hat keine Editor-Komponente): Er nutzt das M3-Expressive-Vokabular der Tabellen und des Kalenders. createM3UI({ expressive: true }) macht ihn zum Standard.",
+ "vl0qq7ex": "Instanzmethoden (über Template-Ref)",
+ "9wqv1soa": "MTerminal stellt eine Handvoll imperativer Methoden bereit, um die Ausgabe von außen zu steuern – oben beantworten sie die eingegebenen Befehle.",
+ "2uixybwb": "Anfangs angezeigte Zeilen",
+ "c5k5itc7": "Deaktiviert die Eingabe",
+ "2hzc8oot": "Text der Titelleiste",
+ "zy1acfpa": "Mindesthöhe",
+ "3bsh8pyp": "Der Look: 'standard' ist das umrandete Terminal; 'expressive' eine tonale Kachel mit extragroßen Ecken, einem Icon-Badge und dem Terminal auf derselben tonalen Oberfläche; 'expressive-contained' zeichnet es auf einer Oberflächenkachel in einem tonalen Rahmen. Kein Look aus der M3-Spezifikation (M3 hat keine Editor-Komponente): Er nutzt das M3-Expressive-Vokabular der Tabellen und des Kalenders. createM3UI({ expressive: true }) macht ihn zum Standard.",
+ "pytriwgd": "Wird für jeden rohen Tastendruck/Datenblock ausgelöst, den xterm empfängt (nicht bei readonly)",
+ "lr709kj8": "Wird mit dem gepufferten Text ausgelöst, sobald Enter gedrückt wird – das übliche Event, um einen abgeschickten Befehl zu verarbeiten"
+}

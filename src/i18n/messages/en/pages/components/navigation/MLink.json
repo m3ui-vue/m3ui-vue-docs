@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "A text link that knows where it goes. With <0>to</0> it's a vue-router RouterLink (a plain <1><a href></1> in an app without vue-router); with <2>href</2>, always an <3><a></3>. Links to another site are spotted from the URL and handled for you: <4>rel=\"noopener noreferrer\"</4>, a new tab, the <5>open_in_new</5> icon, and a note for screen readers that it opens a new tab. It stays inline, so a long link wraps with the text around it.",
+ "z2gjokrm": "In running text",
+ "bm0ns37w": "Internal links stay in the tab; the external one is detected from its URL. Underlined by default, so a link in a paragraph isn't told apart by color alone.",
+ "gkt7v0jh": "Downloads, icons and colors",
+ "blk3icel": "download adds the attribute and its icon (a string names the saved file); newTab opens a same-site page in a new tab; color takes a role or inherit.",
+ "kgf9ni8d": "Without underline",
+ "2a4gt1cs": "underline=\"none\" for links that are clearly links already, like a footer or a nav list; \"hover\" shows the line only under the pointer. Keep the default inside running text.",
+ "2usoavos": "The text stays readable but the link is off: no href, aria-disabled, and out of the tab order.",
+ "3wweuycx": "A vue-router location: a RouterLink with vue-router, an <a href> (string only) without it",
+ "mfp3utry": "A plain URL, always rendered as <a href>",
+ "r0t4dlhi": "Whether it leads to another site. Detected from the URL (an absolute http(s) URL on another host); set it to override",
+ "6d813ui0": "Open in a new tab (target=\"_blank\" with noopener). Defaults to true for external links",
+ "j89ilt8b": "A file to download: true, or the file name to save it as. Shows the download icon",
+ "epm07vgy": "Leading Material Symbol",
+ "24zl6bvf": "Trailing Material Symbol; false hides the automatic open_in_new / download one",
+ "5410re61": "Text color: a color role, or inherit to take the surrounding text color",
+ "jls5jr0f": "Links inside running text should be told apart by more than color; hover or none for links that are clearly links already (a nav list, a footer)",
+ "wtjeo0j3": "Shows the text dimmed and turns the link off: no navigation, out of the tab order",
+ "wvpz8l5q": "With to and vue-router: replace the current history entry",
+ "uc5kdvif": "The native click (not emitted while disabled)",
+ "8mbw5fgb": "The link text"
+}

@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "Émis lorsque le bouton bascule passe du sélecteur à la saisie au clavier ou inversement — alimente v-model:display-mode",
+ "l3c7vkge": "Le sélecteur d’heure de M3 intégré à la page : <0>TimePicker</0> (cadran), <1>TimeInput</1> (heure et minutes saisies au clavier) et <2>TimeScroll</2> (molettes) de Compose, sans boîte de dialogue, titre ni OK / Cancel. La valeur suit chaque changement. Pour une boîte de dialogue, utilisez <3>MTimePicker mode=\"modal\"</3> ; pour un champ avec un panneau déroulant, <4>MTimePicker</4>.",
+ "c4l4eey3": "Cadran",
+ "pqkrbgfv": "Choisissez l’heure, puis les minutes ; v-model se met à jour au fur et à mesure. Au clavier : Tab va au cadran, les flèches en font le tour, Entrée choisit.",
+ "gyvhqxl6": "Saisie au clavier",
+ "eofusd3m": "display-mode=\"input\" est le TimeInput de Compose : l’heure et les minutes saisies au clavier, chacune avec son libellé, appliquées dès qu’elles sont valides.",
+ "bw0f9opm": "Molettes sans conteneur, avec un bouton bascule",
+ "9bj3h5xi": "Le UncontainedTimePickerSample de Compose : les molettes avec AM/PM et un bouton de clavier dans une colonne latérale ; ce bouton passe aux champs de saisie et en revient.",
+ "no7eudi2": "Vibrant, en paysage",
+ "ju7bla3k": "vibrant donne l’apparence de M3 Expressive ; layout=\"horizontal\" place le cadran à côté des champs d’heure (TimePickerLayoutType.Horizontal de Compose).",
+ "t4unen2j": "L’heure (HH:MM, 24 heures ; v-model), mise à jour à chaque changement. null affiche 12:00",
+ "2odkjlzd": "Format 24 heures (un anneau intérieur 13–23 sur le cadran, une molette 00–23) au lieu de 1–12 avec AM/PM",
+ "kb3eghet": "Pas des minutes pour le glissement sur le cadran, les molettes et les minutes saisies",
+ "hobgwn8b": "Le sélecteur : un cadran (TimePicker de Compose) ou des molettes (TimeScroll)",
+ "d2u5um9k": "Affiche le sélecteur ou la saisie au clavier (TimeInput de Compose) ; v-model:display-mode",
+ "0fu13uvb": "La disposition du cadran (TimePickerLayoutType de Compose) : les champs au-dessus, à côté, ou auto selon l’orientation de la fenêtre d’affichage",
+ "m59ogxip": "L’apparence vibrante de M3 Expressive (TimePicker(shapes) / vibrantColors() de Compose)",
+ "ydtn0blc": "Un bouton qui passe du sélecteur à la saisie au clavier et inversement. Avec le mode scroll, c’est la forme sans conteneur de Compose (champs plus hauts, colonne latérale avec AM/PM et le bouton) ; avec le cadran, il se place en dessous",
+ "269btl9s": "L’heure (HH:MM, 24 heures) à chaque changement — alimente v-model"
+}

@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "Un petit indicateur (nombre, texte ou point) superposé à un autre élément, comme un bouton icône ou un avatar.",
+ "x1z7ty1e": "Badge",
+ "ryyjbm7k": "Badges numériques, points indicateurs et variantes de couleur.",
+ "4fr7rsak": "Texte et contenu personnalisé",
+ "orrhxhjb": "Comme Badge(content) de Compose, un grand badge peut contenir n’importe quel contenu court : du texte, ou une icône via le slot #content.",
+ "w9jlixlo": "Position",
+ "2vwktb4n": "Placez le badge dans n’importe quel coin avec la prop position.",
+ "ximz7f67": "Chevauchement",
+ "ina0jw4e": "Réglez à quel point le badge chevauche le contenu : outside, edge ou inside.",
+ "gl0rnipv": "Valeur numérique du badge",
+ "nqim3w56": "Texte court pour un grand badge, comme \"New\" ou \"!\" (Badge(content) de Compose) ; prend la place de count",
+ "mpe7uapl": "Affiche un petit point au lieu d’un nombre",
+ "tjrsfha7": "Couleur du badge",
+ "3a190nh7": "Valeur maximale avant d’afficher « N+ ». Réglable pour toute l’application avec createM3UI({ defaults: { MBadge: { max } } }) (Configuration › Valeurs par défaut globales), que les badges des onglets suivent aussi",
+ "0q4pvhaf": "Coin où se place le badge. start/end suivent le sens de lecture (top-end est en haut à droite, ou en haut à gauche de droite à gauche) ; left/right désignent toujours ce côté-là",
+ "e8d90ygv": "À quel point le badge chevauche le contenu",
+ "t1wdckmx": "L’élément sur lequel repose le badge",
+ "nl4ljuxg": "Contenu court personnalisé pour un grand badge (une icône, du texte stylé), comme Badge(content) de Compose ; suffit à afficher le badge, à la place de text/count"
+}

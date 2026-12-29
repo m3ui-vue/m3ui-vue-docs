@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Schneidet seinen Inhalt in eine der 35 echten „expressiven“ Formen von Material 3 zu – oder rendert ohne Inhalt eine gefüllte Form. Änderst du <0>shape</0>, morpht es federnd in den neuen Umriss, statt umzuspringen.",
+ "wny2l3sg": "Morphen per Klick",
+ "19ju72y1": "Echte Federphysik in jedem Frame, keine CSS-Transition – klicke auf die Form.",
+ "5n6jcrz7": "Inhalt zuschneiden",
+ "ew2kvezd": "Mit einem Standard-Slot schneidet MShape zu, was auch immer darin steckt – ein Bild, ein Verlauf, alles –, voll responsiv und nicht auf eine feste Box in Pixeln beschränkt.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Wähle eine Form, stell das Morphing-Tempo ein und schalte animate um, um die Feder selbst zu spüren.",
+ "p9l0ytao": "Alle 35 Formen",
+ "pqjchvhu": "Der vollständige Katalog aus MaterialShapes.kt.",
+ "f76gut15": "Eine der 35 expressiven Formen von M3 – z. B. 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "SVG-Füllung, nur verwendet, wenn der Standard-Slot leer ist (eine dekorative Vollform) – keine background-color, färbe sie also mit einer text-*-Klasse oder direkt über die fill-Prop, nicht mit bg-*",
+ "17my2cdh": "Morpht federnd in den neuen Umriss, wenn sich shape ändert – mit false springt er stattdessen sofort um",
+ "yrvmk96u": "Multiplikator für das Tempo der Morphing-Feder. Skaliert Steifigkeit und Dämpfung gemeinsam, sodass die Feder ihren Charakter behält, nur schneller oder langsamer"
+}

@@ -1,0 +1,17 @@
+{
+ "kuqbbzrc": "Dane na żywo",
+ "slftyvsz": "Renderuje znacznik czasu jako czytelny tekst względny („5 minut temu”, „za 2 godziny”), który sam się aktualizuje, sformatowany natywnym Intl.RelativeTimeFormat. Renderuje semantyczny element <0><time></0>, a po najechaniu pokazuje pełną datę.",
+ "nhx69mej": "Samoaktualizujący się czas względny",
+ "hshuhku4": "Formatowanie zapewnia natywny Intl.RelativeTimeFormat, więc działa każdy język, bez plików locale. Komponent odświeża się w tempie dopasowanym do wieku wartości: co sekundę blisko „teraz”, a stopniowo coraz rzadziej, aż do raz na godzinę, gdy wartość ma kilka dni.",
+ "y6k9iigx": "Wyślij kilka wiadomości i zostaw je: każdy znacznik czasu zaczyna od „teraz” i sam liczy dalej, bez timera w twoim kodzie. Najedź na czas, aby zobaczyć dokładną datę.",
+ "qwywnl1q": "Odliczanie przez „teraz”",
+ "i9ml1bey": "Wartość z przyszłości odlicza sekunda po sekundzie („za 15 sekund”), mija „teraz” i liczy dalej jako wartość z przeszłości („5 sekund temu”), zupełnie sama.",
+ "nnjcnhvf": "Każda jednostka",
+ "zl69g5en": "Jednostka jest dobierana według odległości od teraz, od sekund po lata. Bliskie wartości używają naturalnych słów, jeśli język je ma: „wczoraj”, „jutro”, „w zeszłym tygodniu”, „w przyszłym miesiącu”.",
+ "18uq1pej": "Dowolny język",
+ "3jto9kv0": "Przekaż locale w konkretnym miejscu albo pozwól, aby komponent używał locale aplikacji z createM3UI. Języki pisane od prawej do lewej, takie jak arabski, też działają.",
+ "75ip05gk": "Formaty wejściowe",
+ "8gu5bbkc": "value przyjmuje ciąg ISO prosto z API, milisekundy epoch lub Date.",
+ "5d7xei43": "Wymagane. Znacznik czasu do sformatowania: ciąg ISO, milisekundy epoch lub Date",
+ "l9jbwx1b": "Znacznik języka BCP-47 (np. 'es-ES'). Domyślnie locale aplikacji (z createM3UI/useLocale), a potem locale przeglądarki"
+}

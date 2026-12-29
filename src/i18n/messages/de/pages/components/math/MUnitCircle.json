@@ -1,0 +1,22 @@
+{
+ "eslg50ra": "Während des Ziehens und bei jedem Tastendruck",
+ "fpintf54": "Sobald ein Ziehen oder ein Tastendruck endet",
+ "1yipkon0": "Der Einheitskreis für den Trigonometrieunterricht: Zieh den Punkt, um einen Winkel einzustellen, und sieh Sinus, Kosinus und Tangens als Strecken, mit markierten besonderen Winkeln und deren exakten Werten in der Anzeige. Für die Tastatur ist der Punkt ein Schieberegler: Die Pfeiltasten gehen ein Grad weiter (mit Umschalt 15°), Bild auf/ab springen zwischen besonderen Winkeln, Pos1 führt zurück zu 0. Aus <0>/math</0>, ohne Abhängigkeiten.",
+ "lsms7qvc": "Sinus, Kosinus und Tangens",
+ "0kbe4yy9": "Zieh irgendwo auf der Figur: In der Nähe eines besonderen Winkels landet der Punkt genau darauf, und die Anzeige nennt die exakten Werte.",
+ "tnxmtkez": "Im Bogenmaß",
+ "r3hxhzx1": "unit rad stellt Model und Anzeige auf Bogenmaß um; labels rad schreibt die besonderen Winkel als Vielfache von π.",
+ "viyizg0w": "Deine eigene Anzeige",
+ "qi8nz6tq": "Der Slot readout bekommt die Werte; hier eine einzelne Zeile unter einem kleineren Kreis ohne Beschriftungen.",
+ "h2n63w4s": "Der Winkel (v-model), in unit",
+ "uormensg": "Grad oder Bogenmaß, für das Model und die Anzeige",
+ "wxqoq0p0": "Welche Strecken gezeichnet werden: Kosinus auf der x-Achse, Sinus hinauf zum Punkt, Tangens auf der Geraden x = 1",
+ "tvy5ktno": "Markiert die Vielfachen von 30° und 45°",
+ "w954vied": "Wie die besonderen Winkel beschriftet sind (Bogenmaß als Vielfache von π)",
+ "mcbmjue4": "Grad pro Pfeiltaste und worauf beim Ziehen gerundet wird (0 für gar nicht)",
+ "ogc1qir3": "Ziehst du bis auf so viele Grad an einen besonderen Winkel heran, landet der Punkt darauf (0 schaltet das aus)",
+ "1yu9olsg": "Der Winkel mit sin, cos und tan unter der Figur, bei besonderen Winkeln exakt (√3/2)",
+ "foejxc30": "Größte Breite in px; schrumpft mit dem Container",
+ "n2i0a7yr": "Weder Ziehen noch Tasten",
+ "3d1x3u5z": "Ersetzt die Werte unter der Figur (tan ist bei 90° und 270° null)"
+}

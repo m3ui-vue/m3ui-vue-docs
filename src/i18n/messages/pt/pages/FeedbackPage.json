@@ -1,0 +1,20 @@
+{
+ "4sf804pr": "Componentes para comunicar status, progresso e confirmações a quem usa o app.",
+ "hnf44lty": "Um banner no próprio conteúdo para mensagens de status contextuais: informação, sucesso, aviso ou erro.",
+ "vqx593o0": "A estrutura modal genérica do M3: card centralizado ou tela cheia, slot de ícone, divisor ao rolar.",
+ "epy1uqi5": "Uma caixa de diálogo de confirmação pronta, com estado de carregamento e modo de perigo.",
+ "szoznamt": "Explica uma permissão antes de o sistema pedi-la; oferece as configurações quando ela já foi negada de vez.",
+ "44yg5v1f": "Uma tela de abertura enquanto o app inicia: logotipo, nome, um indicador de carregamento tardio e uma animação de saída.",
+ "1iwrvg3l": "Um rótulo que aparece ao passar o cursor ou focar: texto simples ou uma variante rica com ações.",
+ "oxgoix2q": "Um rótulo ancorado ao seu conteúdo, exibido enquanto ele é pressionado, arrastado ou está sob o cursor, ou sempre.",
+ "8lol0vso": "Um indicador de progresso linear: determinado, indeterminado ou ondulado.",
+ "qk7fk7nc": "Uma barra de carregamento fina para rotas ou páginas, ligada automaticamente ao vue-router.",
+ "k2h3un9d": "Um indicador de progresso circular: arco liso ou o anel ondulado Expressive.",
+ "ij8ow0q0": "Um pequeno spinner circular de carregamento, padrão ou ondulado.",
+ "uz3zfxxp": "O indicador de carregamento do M3 Expressive que transforma sua forma.",
+ "gdyw3f5m": "Envolve um contêiner com rolagem e emite um evento de atualização ao puxar.",
+ "fqc7n4o2": "Uma seção recolhível com animação de altura suave.",
+ "18oehic2": "Mostra e oculta seu conteúdo com uma animação de altura; inerte enquanto fechado.",
+ "50da28fs": "Uma caixa de entrada: agrupada por dia, não lidas marcadas, filtro, marcar tudo como lido, deslizar para dispensar.",
+ "423ycnk3": "Snackbars do M3 em qualquer lugar: uma fila que você chama de qualquer código, exibidos um de cada vez."
+}

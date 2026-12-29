@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "Uma lista de missões, cada uma com seus objetivos (caixas de seleção, ou contadores como 4 / 6 com barra própria), seu progresso geral (só os objetivos obrigatórios, os contadores por sua fração), chips de recompensa e um cabeçalho que a recolhe (MCollapse). Quando o último objetivo obrigatório é concluído, a missão comemora uma vez: seu selo se transforma em um sol e estoura com a mola do esquema expressivo, o card passa para a cor de sucesso, <0>complete</0> é emitido e anunciado, e há confete com <1>celebrate</1>. Com <2>editable</2>, os objetivos podem ser marcados e contados. Não é um componente da especificação do M3.",
+ "izw8qxvb": "Registro de missões",
+ "7sebr7kc": "Objetivos editáveis com v-model:quests, missões abertas com v-model:expanded e confete ao concluir. Termine as ervas (mais três raízes, um musgo) para ver.",
+ "usdvofcv": "Lista de primeiros passos",
+ "4cxqo200": "As mesmas peças para a integração de usuários em um produto, com um botão de resgate no slot actions quando tudo está concluído.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests com editable)",
+ "gtn0wp45": "Ids das missões abertas (v-model:expanded). Sem definir: todas abertas, com o estado mantido internamente",
+ "6y4nsd2b": "Os objetivos com caixa de seleção alternam, e os contadores ganham botões − / +",
+ "r3jqezhr": "Confete a partir de uma missão quando ela é concluída (useConfetti)",
+ "pmgowg3x": "Destaque para as missões sem uma cor própria: um papel do M3 ou qualquer cor CSS",
+ "s8ls1f4n": "Nome acessível (padrão: “Missões”, do locale)",
+ "wb0xal4b": "Um objetivo mudou (editable)",
+ "oznwd4ji": "Uma missão foi aberta ou fechada",
+ "z3lmdh54": "Todos os objetivos obrigatórios da missão foram concluídos (uma vez por conclusão)",
+ "fruzq2dx": "Conteúdo da linha de um objetivo em vez do rótulo",
+ "3n3jjiyp": "No fim de uma missão aberta: um botão de acompanhar, abandonar ou resgatar"
+}

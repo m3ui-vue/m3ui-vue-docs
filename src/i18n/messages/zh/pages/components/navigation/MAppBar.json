@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "背景颜色",
+ "158xqzwv": "基于 slot 的简单通用应用栏，带前置、默认和后置区域。如果不需要 MTopAppBar 的变体和标题行 layout，它是更轻量的选择。Material 3 的底部应用栏请使用 <0>MBottomAppBar</0>。",
+ "okuiwvb7": "应用栏",
+ "d3fuos6p": "基于 slot 的简单应用栏，带前置、默认和后置区域。",
+ "3r5lrdol": "带边框",
+ "w8kdyfk6": "使用 bordered prop 添加底部边框来代替高度阴影。",
+ "9qi678to": "添加高度阴影",
+ "thybmyl8": "紧凑高度（48px，默认 64px）",
+ "tj0u2el6": "添加底部边框（border-outline-variant）",
+ "8tzyowc1": "前置区域（例如返回按钮、菜单图标）",
+ "czbyu8o7": "主要内容（标题文字）",
+ "4lypi1fb": "后置操作按钮"
+}

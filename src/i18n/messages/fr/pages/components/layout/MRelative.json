@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "Wrapper qui applique <0>position: relative</0> à un conteneur. Utilisez-le comme parent de positionnement pour des enfants MAbsolute.",
+ "btpqbdpn": "Pas de props",
+ "kncmvuii": "MRelative n’a pas de props — il rend <0><div class=\"relative\"><slot /></div></0> et crée simplement un contexte de positionnement relatif. Voyez la page de MAbsolute pour un exemple complet qui combine les deux."
+}

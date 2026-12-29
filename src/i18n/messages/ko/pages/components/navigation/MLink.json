@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "어디로 이동하는지 아는 텍스트 링크입니다. <0>to</0>를 사용하면 vue-router의 RouterLink가 되고(vue-router가 없는 앱에서는 일반 <1><a href></1>), <2>href</2>를 사용하면 항상 <3><a></3>가 됩니다. 다른 사이트로 가는 링크는 URL에서 감지해 알아서 처리합니다. <4>rel=\"noopener noreferrer\"</4>, 새 탭, <5>open_in_new</5> 아이콘, 새 탭에서 열린다는 스크린 리더용 안내가 추가됩니다. 인라인으로 유지되므로 긴 링크도 주변 텍스트와 함께 줄바꿈됩니다.",
+ "z2gjokrm": "본문 안에서",
+ "bm0ns37w": "내부 링크는 같은 탭에서 열리고, 외부 링크는 URL로 감지됩니다. 기본으로 밑줄이 있으므로 단락 안의 링크가 색상만으로 구분되지 않습니다.",
+ "gkt7v0jh": "다운로드, 아이콘, 색상",
+ "blk3icel": "download는 속성과 아이콘을 추가합니다(문자열이면 저장할 파일의 이름). newTab은 같은 사이트의 페이지를 새 탭에서 엽니다. color에는 역할 또는 inherit을 지정합니다.",
+ "kgf9ni8d": "밑줄 없이",
+ "2a4gt1cs": "underline=\"none\"은 푸터나 탐색 목록처럼 이미 링크임이 분명한 곳에 사용합니다. \"hover\"는 포인터를 올렸을 때만 밑줄을 표시합니다. 본문 안에서는 기본값을 유지하세요.",
+ "2usoavos": "텍스트는 계속 읽을 수 있지만 링크는 꺼집니다. href가 없고, aria-disabled가 설정되며, 탭 순서에서 제외됩니다.",
+ "3wweuycx": "vue-router 위치: vue-router가 있으면 RouterLink, 없으면 <a href>(문자열만)",
+ "mfp3utry": "일반 URL. 항상 <a href>로 렌더링",
+ "r0t4dlhi": "다른 사이트로 이동하는지 여부. URL에서 감지하며(다른 호스트의 절대 http(s) URL), 재정의하려면 설정하세요",
+ "6d813ui0": "새 탭에서 열기(noopener가 있는 target=\"_blank\"). 외부 링크의 기본값은 true",
+ "j89ilt8b": "다운로드할 파일: true 또는 저장할 파일 이름. 다운로드 아이콘 표시",
+ "epm07vgy": "앞쪽 Material Symbol",
+ "24zl6bvf": "뒤쪽 Material Symbol. false면 자동으로 표시되는 open_in_new / download 아이콘을 숨김",
+ "5410re61": "텍스트 색상: 색상 역할, 또는 주변 텍스트 색상을 따르는 inherit",
+ "jls5jr0f": "본문 안의 링크는 색상 외의 방법으로도 구분되어야 함. hover나 none은 이미 링크임이 분명한 곳(탐색 목록, 푸터)에 사용",
+ "wtjeo0j3": "텍스트를 흐리게 표시하고 링크를 끔: 이동하지 않으며 탭 순서에서 제외됨",
+ "wvpz8l5q": "to와 vue-router를 사용할 때: 현재 방문 기록 항목을 대체",
+ "uc5kdvif": "네이티브 click(비활성화된 동안에는 발생하지 않음)",
+ "8mbw5fgb": "링크 텍스트"
+}

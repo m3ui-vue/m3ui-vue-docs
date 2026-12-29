@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "Una cinta sin fin para muros de logos, precios de acciones, titulares de estado o tarjetas de reseñas. El contenido se repite lo justo para llenar la caja y la tira avanza exactamente una copia por vuelta, así que no hay costura ni salto. Se reproduce como una Web Animation que ejecuta el compositor (sin JavaScript por fotograma), se pausa con el puntero o el foco encima, se desvanece en los bordes y, cuando el usuario pide movimiento reducido, se detiene del todo y pasa a ser una tira común con scroll. No es un componente de la especificación de M3.",
+ "r38e33mz": "Muro de logos",
+ "vc1x4p5a": "Pasa el puntero para pausar. El control de velocidad ajusta el bucle sin saltos.",
+ "263e5vuo": "Cotizaciones de la bolsa",
+ "v090bab7": "Una tira densa que corre hacia el borde final, con un botón de pausa para quien la prefiera quieta.",
+ "m9bfg0zd": "Tarjetas de reseñas, dos filas",
+ "qmo5jla0": "Tarjetas con contenido real; la segunda fila va en sentido contrario, más lento. Entra con Tab: el foco pausa la fila.",
+ "fh4h1f8u": "Feed de estado vertical",
+ "bruoelr3": "direction=\"up\" en una caja con altura: un tablero de estado que no deja de avanzar.",
+ "wcw87m3d": "Hacia dónde se mueve el contenido: hacia el inicio de la dirección de lectura (izquierda en LTR, derecha en RTL), hacia su final, hacia arriba o hacia abajo. En vertical, la marquesina necesita una altura",
+ "kcxzxcjc": "Velocidad en px por segundo",
+ "q3hqghlb": "Espacio entre elementos, y entre una copia y la siguiente (px)",
+ "orz9x1j7": "Se detiene mientras el mouse está encima",
+ "lhbq9v0r": "Se detiene mientras algo de adentro tiene el foco del teclado",
+ "unjgfu1z": "Detenida (v-model:paused, también la alterna el botón de pausa)",
+ "99y96ota": "Desvanece el contenido hacia ambos bordes; una longitud CSS indica hasta dónde (por defecto, 48px)",
+ "mrqylfki": "Muestra un pequeño botón de pausa / reproducir al final, para que cualquiera pueda detener el movimiento (WCAG 2.2.2)",
+ "1ibvvxvp": "Nombre accesible de la región",
+ "hpzbrb8b": "Los elementos, repetidos uno tras otro. Todas las copias menos la primera son inertes y están ocultas para la tecnología de asistencia, así que a los enlaces y botones se llega una sola vez",
+ "a6mbk3d8": "Se presionó el botón de pausa (o se llamó a pause() / play())"
+}

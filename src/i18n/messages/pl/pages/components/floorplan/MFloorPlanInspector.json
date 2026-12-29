@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Edytuje to, co zaznaczone na MFloorPlan: stolik (nazwa, miejsca, kształt, rozmiar, kąt; rozdzielenie grupy), kilka stolików (łączenie), strefę (nazwa, kolor, rozmiar), ścianę (grubość, narożnik do usunięcia) lub element wystroju (nazwa, rozmiar, kąt, strona drzwi). Nagłówek podaje, co jest zaznaczone, i zawiera działania jako przyciski z ikonami: zablokuj (element zostaje na miejscu podczas edycji reszty), duplikuj, usuń i zamknij. Kąty proste ustawia się jednym dotknięciem, a przyciski obok obracają o 15°; rozmiary są w <0>measure</0> planu (metry, komórki…). Slot dla każdego rodzaju dodaje własne pola, z funkcją <1>update</1>, która trafia do historii cofania planu. Każda kontrolka ma obszar dotykowy 48px.",
+ "p4q2e6iu": "Własne pole",
+ "878minah": "Zaznacz stolik: slot #table dodaje przełącznik Wheelchair access, przechowywany w table.data. Kliknij dwa stoliki z Shift, aby je połączyć.",
+ "uxdtthz1": "Nad planem, w komórkach",
+ "0faxxbul": "placement overlay: karta nad rogiem planu, widoczna, gdy coś jest zaznaczone, która nie zabiera planowi miejsca. Miara planu to komórki po 60 jednostek, z krokiem pół komórki. Na telefonie karta zajmuje całą szerokość u dołu i zwija się do nagłówka.",
+ "cgpm90qw": "Plan, gdy inspektor nie znajduje się w jego slocie #overlay",
+ "a2h4qiuj": "Kolory proponowane dla stref: role M3 lub kolory CSS",
+ "uvrlyu6r": "Przyciski łączenia (kilka stolików) i rozdzielania (połączony stolik)",
+ "oio1068r": "Tonalne pola M3 Expressive",
+ "caaggkvv": "inline: sama treść, w twoim kontenerze. side: panel, który jest zawsze na miejscu (obok planu albo pod nim na telefonie) i podpowiada, co zrobić, gdy nic nie jest zaznaczone. overlay: pływająca karta widoczna tylko wtedy, gdy coś jest zaznaczone, do umieszczenia nad planem jako element równorzędny (nie w jego slocie #overlay, który porusza się z przesuwaniem widoku); na telefonie ma szerokość swojego kontenera i zwija się do nagłówka",
+ "hh3w85ax": "Układ na telefon: pływająca karta na całą szerokość, ze zwijaniem zamiast zamykania",
+ "je6bfmhx": "Pod polami stolika: { table, update } (update(patch) to jeden krok cofania)",
+ "7fvsv406": "Pod kilkoma zaznaczonymi stolikami: { ids }",
+ "pyt3ddm7": "Pod polami strefy: { area, update }",
+ "v6lajo0f": "Pod polami ściany: { wall, update }",
+ "f24s35up": "Pod polami elementu wystroju: { item, kind, update }",
+ "pbmnt3v0": "Gdy nic nie jest zaznaczone (inline i side)"
+}

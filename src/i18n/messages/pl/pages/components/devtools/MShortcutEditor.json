@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "Ekran ustawień skrótów klawiszowych, jak w edytorze kodu: każde polecenie ze skrótem w postaci chipów klawiszy (⌘ ⇧ ⌥ na Macu, Ctrl / Shift / Alt gdzie indziej), z podziałem na grupy i wyszukiwaniem. Kliknij skrót albo ustaw na nim fokus i naciśnij Enter, a potem naciśnij nową kombinację; Escape anuluje. Dwa polecenia na tych samych klawiszach są oznaczane, a kropka wskazuje te zmienione względem domyślnych, z przyciskiem przywracania. Skróty mają składnię MHotkeys, więc v-model może je bezpośrednio rejestrować. To nie jest komponent ze specyfikacji M3.",
+ "f2dk5pgz": "Skróty edytora",
+ "0c4lfvj0": "Kliknij skrót i naciśnij nowe klawisze. Przypisz poleceniu Replace klawisze polecenia Find, aby zobaczyć konflikt, wyszukaj „shift” albo nagraj sekwencję, na przykład g, a potem x (sekwencje są włączone).",
+ "fh9ahjy9": "Połączony z MHotkeys",
+ "c5i43k1y": "Zmień przypisanie klawisza, a zadziała od razu: ten sam v-model zasila MHotkeys. Z conflict=\"replace\" przejęcie klawisza innego polecenia usuwa jego przypisanie.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }: wyświetlane polecenia. defaultKeys używa składni MHotkeys (mod+k, shift+/, g i) i do tej wartości wraca przywracanie",
+ "y03be1hm": "Skróty według identyfikatora polecenia (v-model); brakujący identyfikator używa swojego defaultKeys. Emitowane w całości: klawisze wszystkich poleceń, '' gdy nie są przypisane",
+ "y8k7s1wi": "Pokazuje pole wyszukiwania (dopasowuje nazwy, grupy i klawisze: \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Zapisuje ⌘ w systemach Apple / Ctrl gdzie indziej jako mod, aby skrót znaczył to samo na każdej platformie",
+ "eydakb52": "Druga kombinacja w ciągu sekundy tworzy sekwencję (g i)",
+ "fq7ihr1q": "Nagranie klawiszy, które ma inne polecenie: oznacza oba wiersze albo odbiera klawisze tamtemu poleceniu",
+ "923d6lb9": "Opisuje klawisze jak na platformach Apple (⌘ ⇧ ⌥) lub jak na pozostałych (Ctrl Shift Alt)",
+ "uq37wx48": "Pokazuje nagłówki grup",
+ "0loh2fo8": "Obszar nazwy polecenia",
+ "zo15fjqf": "Skróty wszystkich poleceń po zmianie",
+ "j4d4stoy": "Zmienił się jeden skrót (nagrany, usunięty lub przywrócony)",
+ "q5hq6gmt": "Nagrany skrót jest już używany przez inne polecenia"
+}

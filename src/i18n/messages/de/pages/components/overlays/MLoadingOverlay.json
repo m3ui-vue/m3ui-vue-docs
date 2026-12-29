@@ -1,0 +1,20 @@
+{
+ "ihtynova": "Vollbild",
+ "wvwlpiwm": "Ein Overlay aus Spinner und Text, entweder über einem Stück Inhalt im Slot <0>#content</0> oder mit <1>fullscreen</1> über dem ganzen Viewport.",
+ "2y0wiu16": "Inline-Overlay auf einer Karte",
+ "xk0dcx5u": "Setze Inhalt in den Slot #content, um einen Ladezustand darüberzulegen.",
+ "g0ellch2": "Spinner-Größen",
+ "xwsxmj25": "Mit spinnerSize bestimmst du die Größe des Ladeindikators.",
+ "jsz085ql": "Mit Text",
+ "0o71mg6h": "Zeig unter dem Spinner eine Nachricht, damit klar ist, was gerade passiert.",
+ "gbhn88qr": "Deckender Hintergrund",
+ "fhj25839": "Standardmäßig ist das Overlay eine durchscheinende, weichgezeichnete Oberfläche. Mit opaque bekommt es stattdessen einen deckenden Hintergrund.",
+ "r9cpgcl4": "Mit fullscreen wandert das Overlay per Teleport nach <body> und bedeckt den ganzen Viewport statt nur den Slot #content – praktisch für einen globalen Ladezustand der App.",
+ "7ysbagvy": "Blendet das Overlay ein oder aus",
+ "03uiman4": "Ladetext unter dem Spinner",
+ "4q0j61ic": "Bedeckt per Teleport den ganzen Viewport statt nur den Slot #content",
+ "4azh6rz5": "Deckender Hintergrund in surface statt eines durchscheinenden, weichgezeichneten",
+ "ekch5trp": "Größe des Spinners in px",
+ "2zvjlkgi": "Der Inhalt, über dem das Overlay liegt (nur verwendet, wenn fullscreen false ist)",
+ "7nm3r3hj": "Zusätzlicher Inhalt unter Spinner und Text, in beiden Modi"
+}

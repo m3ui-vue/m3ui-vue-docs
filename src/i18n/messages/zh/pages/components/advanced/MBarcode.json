@@ -1,0 +1,20 @@
+{
+ "z3ts805p": "以内联 SVG 渲染条形码。来自 <0>/barcode</0> 入口。",
+ "q9vlhdre": "需要对等依赖",
+ "ey8pkbpb": "MBarcode 需要 jsbarcode 作为对等依赖。安装命令：<0>pnpm add jsbarcode</0>",
+ "8f3u1acn": "条形码生成器",
+ "fmpbow4h": "通过 jsbarcode（可选的对等依赖）渲染为内联 SVG，来自 /barcode 入口。支持 CODE128、EAN13、EAN8、UPC、CODE39、ITF14、MSI、pharmacode、codabar 等。",
+ "390urs5z": "显示选项",
+ "cce2kqog": "displayValue 显示或隐藏供人阅读的文字；margin 控制静区大小（px）；显示文字时，fontSize 调整文字大小。",
+ "ol0qt5yi": "要编码的数据。必填，没有默认值。",
+ "fgrl25rz": "码制：'CODE128'、'EAN13'、'EAN8'、'UPC'、'CODE39'、'ITF14'、'MSI'、'pharmacode'、'codabar'，以及 jsbarcode 支持的其他码制",
+ "x5vt50hb": "最窄条的宽度，单位 px",
+ "ifvdob97": "条的高度，单位 px",
+ "7mx3xtcm": "在条形码下方显示编码的文字",
+ "fvwhcgob": "条的颜色",
+ "9m8zki7f": "背景颜色",
+ "axzhy9aw": "条形码四周的静区，单位 px",
+ "n59d4dxy": "所显示值的字号",
+ "zitrki2m": "svg 的 aria-label。默认为 value",
+ "ulgy97hq": "value 对指定的 format 无效时，代替 SVG 显示的内容（例如 EAN13 含有非数字字符）"
+}

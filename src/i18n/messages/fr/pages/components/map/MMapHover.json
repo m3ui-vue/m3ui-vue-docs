@@ -1,0 +1,8 @@
+{
+ "2ff8hhif": "Allumé (v-model).",
+ "me82h4ae": "Un résumé des entités sous le pointeur (les champs que les conventions du style marquent pour le survol) dans un petit popup qui le suit, avec un bouton d’activation parmi les contrôles de la carte. C’est fait pour la souris : les écrans tactiles n’ont pas de survol, associez-le donc à <0>MMapIdentify</0>.",
+ "jmncmgol": "Un résumé sous le pointeur",
+ "kqbtino6": "Passez le pointeur sur un quartier, une piste cyclable ou un lieu du style d’exemple ; son bouton (en haut à droite) le désactive.",
+ "qgm7ehd3": "Son bouton d’activation parmi les contrôles de la carte, ou false.",
+ "sko01ii9": "Activé ou désactivé avec son bouton."
+}

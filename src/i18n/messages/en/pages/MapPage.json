@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "A MapLibre map and the components that go inside it: markers, popups, GeoJSON, controls, layer lists from the style's conventions, identify, hover, measuring, filters and search. All from the /map entry point, with maplibre-gl as an optional peer dependency.",
+ "ort5bt19": "A MapLibre map for any style, its view as a v-model, with M3 controls that follow the theme.",
+ "3whvx19n": "A pin in the theme's color or your own content at a point, draggable, with a popup.",
+ "v1xkdxh9": "A popup with your own content at a point of the map.",
+ "3rrc28g5": "GeoJSON drawn in the theme's colors, or with your own layers, clickable.",
+ "ketp00zs": "Many points grouped into count bubbles that split as you zoom in.",
+ "318vvg6s": "A delivery or trip route: travelled and ahead, stops, and a vehicle that moves along the road.",
+ "juk4vsby": "Your own control in a corner: icon buttons, anything else, or a button that expands into a panel.",
+ "ru0m2iz2": "A layer list from the style's conventions: groups, visibility, opacity and legends.",
+ "hnilfweh": "A thumbnail switcher for the style's base layers.",
+ "qtumtykk": "Click a feature for its formatted data, in a popup or your own panel.",
+ "1ohpu281": "Identify results as cards, anywhere.",
+ "vkzhv3qt": "A summary of the features under the pointer, with its own toggle.",
+ "dbyh7tpf": "Measure distances and areas, editable, with M3 labels.",
+ "fu38wa2v": "Draw and edit points, lines and polygons, as GeoJSON in a v-model.",
+ "ztseod2b": "Filter a layer by the values of one property, as chips.",
+ "fzd6iu46": "A place search card, with Nominatim or your own geocoder.",
+ "6iywed4n": "An address field with place search for any form; the picked place, with coordinates, is the v-model."
+}

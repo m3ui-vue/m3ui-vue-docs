@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "Un fil d’Ariane qui situe la page actuelle dans une hiérarchie, avec des icônes et des séparateurs personnalisés.",
+ "3qyn5zdf": "Fil d’Ariane",
+ "ylu38bcp": "Fil d’Ariane avec icônes et séparateurs personnalisés. Le dernier élément est un simple texte en gras, non interactif.",
+ "6lxt1mfh": "Élément désactivé",
+ "hz7z4hov": "Un élément avec disabled: true s’affiche en texte estompé et non interactif, même s’il n’est pas le dernier.",
+ "0co0psoy": "Éléments du fil d’Ariane (voir le type ci-dessous)",
+ "b79mefwf": "Icône Material Symbols utilisée comme séparateur",
+ "40nltrce": "Émis au clic sur un élément qui n’est ni le dernier ni désactivé",
+ "6u2zbi2s": "Texte de l’élément",
+ "9jalmxnr": "Chemin de la route (pour l’instant, il ne sert pas à créer un RouterLink : les clics émettent select)",
+ "4gx9n4ve": "S’affiche en simple texte, non interactif"
+}

@@ -10,6 +10,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { MNavigationDrawer, MNavigationRail, MIcon, MIconButton, MMenu, MMenuGroup, MMenuItem, MShape, vFocusRing, vStateLayer } from '@m3ui-vue/m3ui-vue'
 import type { DrawerSection, DrawerItem, NavRailItem } from '@m3ui-vue/m3ui-vue'
 import { sections, navGroups, type NavGroup } from '@/nav/sections'
+import { tr } from '@/i18n'
 import { logoClicked } from '@/composables/useBambo'
 
 const props = defineProps<{
@@ -33,7 +34,7 @@ const groupCount = new Map<string, number>()
 for (const g of navGroups) {
   const own = sections.filter((s) => s.title && g.titles.includes(s.title))
   // A single-section group shows no section title: the panel header already names it
-  groupSections.set(g.id, own.map((s) => ({ title: own.length > 1 ? s.title : undefined, items: s.items })))
+  groupSections.set(g.id, own.map((s) => ({ title: own.length > 1 ? tr(s.title ?? '') : undefined, items: s.items })))
   let count = 0
   const visit = (items: DrawerItem[]) => {
     for (const item of items) {

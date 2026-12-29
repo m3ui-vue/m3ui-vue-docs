@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Umschließt eine scrollbare Liste und löst load aus, wenn am unteren Ende ein Wächterelement für IntersectionObserver sichtbar wird – die Logik zum Nachladen kommt von dir.",
+ "ghykmk2j": "Endloses Scrollen",
+ "mdjidluu": "Lädt automatisch weiteren Inhalt, wenn du dich beim Scrollen dem Ende näherst (scrolle in der Box unten).",
+ "qr63wvom": "Mit disabled wird kein Observer angehängt, und load wird nie ausgelöst – praktisch für eine Liste, die schon vollständig ist, ohne den Hinweis zu ended zu zeigen.",
+ "9ppwpjll": "Lädt gerade weitere Elemente – zeigt den Slot loading",
+ "1i5aye72": "Schaltet das Nachladen ganz ab (kein Observer)",
+ "84o9wf7x": "Abstand in px zum Wächterelement, ab dem load ausgelöst wird",
+ "rvuiu07r": "Text während des Ladens (standardmäßig der Text der Locale, „Laden...“)",
+ "0pw1u9m9": "Text am Ende der Liste (standardmäßig der Text der Locale, „Keine weiteren Elemente“)",
+ "bv8lorbd": "Es gibt nichts mehr zu laden – zeigt den Slot end und beendet das Beobachten",
+ "3pesndmi": "Wird ausgelöst, wenn das Wächterelement ins Bild scrollt und weitere Elemente geladen werden sollen",
+ "jaiz97in": "Die Inhaltsliste selbst",
+ "wjctwyvk": "Eigener Ladeindikator, zu sehen, wenn loading true ist",
+ "0hgiedd9": "Eigener Inhalt für das Ende der Liste, zu sehen, wenn ended true ist",
+ "5f5v67i9": "Inhalt, der zu sehen ist, wenn weder loading noch ended gilt (standardmäßig leer)"
+}

@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "The engine behind v-reveal, for elements you hold in refs: a v-for of tiles, a section built in code. They fade in on Material 3's springs as they scroll into view, cascading when several enter together. Off with reduced motion.",
+ "uipu18kw": "A grid from a v-for ref",
+ "aklqlpd4": "Scroll the grid into view, or replay it: the tiles grow in one after another.",
+ "jp0t5534": "Reveals elements as they scroll into view; stops when the component unmounts",
+ "ehxkgrv3": "An element, a template ref, an array of them (a v-for ref), or a getter. Elements added later are picked up",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: see v-reveal",
+ "5d62a635": "Stops watching; what was revealed stays"
+}

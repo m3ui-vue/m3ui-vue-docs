@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Ersetzt die Ansicht der Argumente",
+ "t5kcescb": "Wie lange es gedauert hat, in ms. Ohne Angabe: gemessen, solange status auf running steht",
+ "1lbcl0cv": "Offen oder eingeklappt",
+ "dtkv5kbd": "Geöffnet oder eingeklappt",
+ "vnpgtw7v": "Ein Tool-Aufruf eines KI-Agenten auf einer einklappbaren Karte: sein Name, ein Spinner, solange er läuft, danach ein Häkchen oder Fehler-Icon und wie lange er gedauert hat. Öffne sie, um Argumente und Ergebnis zu sehen, als <0>MJsonViewer</0>-Bäume (Strings als einfacher Text) oder über Slots in deiner eigenen Darstellung. Keine M3-Komponente, sondern aus M3-Teilen gebaut.",
+ "676oc1n4": "Laufend, fertig, fehlgeschlagen",
+ "jm66xbr1": "Führe den Aufruf aus (er dauert etwa zwei Sekunden) oder lass ihn fehlschlagen. Öffne die Karte, um Argumente und Ergebnis zu sehen.",
+ "o9waskbk": "Der Name des Tools (search_web)",
+ "u0c44qyt": "Ein lesbarer Titel anstelle von „{name} läuft“ / „{name} ausgeführt“ / „{name} fehlgeschlagen“",
+ "adajphss": "Ein Spinner, ein Häkchen oder ein Fehler-Icon",
+ "jnhhprel": "Die Argumente: Ein Objekt oder Array erscheint als JSON-Baum, ein String als Text",
+ "fw7wh5pv": "Was er zurückgegeben hat, genauso dargestellt",
+ "dhod3wux": "Warum er fehlgeschlagen ist, im Hauptteil angezeigt",
+ "jpqrxd01": "Anfangs ausgeklappte Ebenen der JSON-Bäume",
+ "3fx9oiqt": "Ersetzt die Ergebnisansicht (eine Tabelle, eine Vorschau…)",
+ "bd6l5v6n": "Zusätzlicher Inhalt am Ende des Hauptteils",
+ "63m4yy9r": "Ersetzt das Status-Icon"
+}

@@ -1,0 +1,17 @@
+{
+ "ow9bn88c": "O estado e as ações do MFloorPlan que envolve o componente, a partir do slot <0>#overlay</0> dele. Fora da planta, a ref de template dela oferece o mesmo em <1>plan.context</1> (é assim que MFloorPlanToolbar e MFloorPlanInspector funcionam em qualquer lugar). Cada mudança feita por ele é uma etapa do histórico de desfazer da planta.",
+ "iu5zo8i7": "Para um controle que pode ficar dentro da planta ou em qualquer outro lugar, <0>useFloorPlanContext(plan?)</0> recebe a ref de template da planta (ou seu contexto, um getter ou nada) e devolve um contexto computed: o da planta informada, senão o da que o envolve, senão <1>null</1>. MFloorPlanToolbar, MFloorPlanInspector e MFloorPlanLegend o usam na prop <2>plan</2>.",
+ "5kdzvc49": "Sua própria faixa",
+ "fp6su6iz": "Conta mesas e lugares e adiciona uma mesa para dois pela planta (depois, desfazer a remove).",
+ "rabnqdgg": "Os v-models da planta (escrever neles não é uma etapa de desfazer; use update)",
+ "wvjasy62": "As mesas selecionadas; a zona, parede ou decoração escolhida; a ferramenta de edição",
+ "pghocs4x": "Se está em edição, os tipos de decoração (incluídos + os seus), os status, o tamanho em unidades da planta",
+ "tq2rt0j0": "Adiciona um elemento (no meio da planta, se não tiver posição), já selecionado ou escolhido",
+ "lrzgtqpk": "Muda uma mesa, área, parede ou item de decoração: uma etapa de desfazer (mudanças rápidas e seguidas na mesma coisa contam como uma)",
+ "mjxrubu6": "Delete e Ctrl+D",
+ "qztbi9qj": "Junta mesas (canMerge pode recusar) e as separa",
+ "i4adg3sl": "Histórico",
+ "qr5zuwg9": "Alinha mesas, distribui três ou mais com espaços iguais",
+ "6d4ckq36": "O nível de zoom (1: a planta inteira) e o que os botões de zoom podem fazer",
+ "vmlgb3z5": "O que os botões de zoom fazem, com uma mola: para seus próprios controles de zoom"
+}

@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Attribute, die deinen eigenen Elementen Verhalten der Bibliothek geben, wenn eine ganze Komponente zu viel wäre. <0>createM3UI()</0> registriert sie global; ohne das Plugin importierst du sie namentlich und verwendest sie in <1><script setup></1> (aus <2>vRipple</2> wird <3>v-ripple</3>).",
+ "i31xpsfb": "Der Ripple von Material 3 beim Drücken, auf jedem Element: Karten, Zeilen, Kacheln, deine eigenen Buttons.",
+ "te45i1fn": "Die Tönung von Material 3 für Hover, Fokus, Drücken und Ziehen, auf jedem Element.",
+ "eaexs8nd": "Ein einfacher Tooltip aus einem String für jedes Element, ohne es zu umhüllen.",
+ "5lu3x66q": "Der Fokusring von Material 3 bei Tastaturfokus, für deine eigenen fokussierbaren Elemente.",
+ "fa3ern8z": "Dein eigener Header nimmt die Scroll-Farbe an, sobald der Inhalt darunter scrollt.",
+ "77vmv1az": "Die Scrollleiste von Material 3, als schmaler Indikator oder zum Ziehen, auf jedem scrollenden Element.",
+ "yvvk6p1p": "Die Karussell-Parallaxe aus Compose: maskiert und verschiebt die Elemente einer scrollenden Reihe, wenn sie die Ränder erreichen.",
+ "50cugtkh": "Führt eine Funktion aus, wenn ein Element gedrückt gehalten wird, ohne es zugleich anzuklicken.",
+ "u9qezs02": "Führt eine Funktion aus, wenn über ein Element nach links, rechts, oben oder unten gewischt wird.",
+ "8rayyhqs": "Führt eine Funktion aus, wenn außerhalb eines Elements gedrückt wird, um eigene Panels zu schließen.",
+ "4z795rmd": "Das echte Element wird zu seinem eigenen Ladeplatzhalter und behält seine Größe.",
+ "af6abynu": "Gibt einem Element einen Namen, damit Touren ohne CSS-Selektor darauf zeigen können.",
+ "dunbz898": "Kleine Sterne funkeln über einem Element und lenken den Blick auf etwas Neues oder Besonderes.",
+ "wo4aznsg": "Elemente blenden oder gleiten ein, sobald sie ins Bild scrollen, in einer Liste nacheinander."
+}

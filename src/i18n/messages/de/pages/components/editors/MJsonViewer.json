@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Eigene Beschriftungen",
+ "0h6um51t": "Alle Felder optional – nicht gesetzte fallen auf die aktive Locale zurück",
+ "tm9hmpu7": "Eine schreibgeschützte, rekursiv ausklappbare Baumansicht zum Untersuchen JSON-kompatibler Daten.",
+ "md1l5b1w": "JSON-Viewer",
+ "w1ky9iw4": "Schreibgeschützte Baumansicht zum Untersuchen von JSON-Daten, mit Aus- und Einklappen.",
+ "shjvonat": "Überschreibe die Einheit bei eingeklappten Knoten mit der Prop labels, unabhängig von der Locale der App.",
+ "vxqwuqst": "variant=\"expressive\": pillenförmige Umschalter, deren Chevron sich mit einer Feder dreht, Pillen mit der Anzahl an eingeklappten Knoten und tonale Booleans und Nulls. Öffne und schließe ein paar Knoten. Kein Look aus der M3-Spezifikation (M3 kennt keine Editor-Komponente), sondern aus dem Vokabular von M3 Expressive gebaut, das auch Tabellen und Kalender verwenden. createM3UI({ expressive: true }) macht ihn zum Standard.",
+ "yl06zpxp": "Anzuzeigende Daten (jeder JSON-kompatible Wert)",
+ "k5jh2r9g": "Name des Wurzelknotens",
+ "b3dnbxnp": "Anzahl der standardmäßig ausgeklappten Ebenen",
+ "o8bmppih": "Überschreibt den Zusammenfassungstext eingeklappter Knoten (siehe den Typ unten) – Standardwerte kommen aus useLocale()",
+ "3psk78wn": "Der Look: 'standard' ist die umrandete Box; 'expressive' eine tonale Kachel mit pillenförmigen Umschaltern, deren Chevron sich mit einer Feder dreht, Pillen mit der Anzahl an eingeklappten Knoten und tonalen Booleans / Nulls; 'expressive-contained' setzt den Baum in eine Oberflächenkachel in einem tonalen Rahmen. Kein Look aus der M3-Spezifikation (M3 kennt keine Editor-Komponente), sondern aus dem Vokabular von M3 Expressive gebaut, das auch Tabellen und Kalender verwenden. createM3UI({ expressive: true }) macht ihn zum Standard.",
+ "253g0sov": "Größe eines eingeklappten Array-Knotens: eine Vorlage mit {count} (Plural-Blöcke erlaubt, siehe formatMessage) oder ein einzelnes Wort, das hinter der Zahl steht",
+ "ok8fh5tv": "Größe eines eingeklappten Objekt-Knotens, im selben Format wie elements"
+}

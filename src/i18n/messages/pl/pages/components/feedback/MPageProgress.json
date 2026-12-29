@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "Wysokość pasków w px",
+ "fvwhcgob": "Kolor pasków",
+ "4jtzx3mh": "Cienki pasek przypięty do górnej lub dolnej krawędzi okna przeglądarki, który pokazuje wczytywanie strony lub trasy – domyślnie automatycznie połączony z vue-router albo sterowany w całości ręcznie przez usePageProgress().",
+ "ga8vz55q": "Automatycznie połączony z routerem tej strony",
+ "w537ab99": "Zamontowany raz w App.vue z domyślnym propem auto. Przejdź na dowolną stronę tej dokumentacji – także przyciskiem poniżej – a pasek sam się animuje dzięki hookom beforeEach/afterEach z vue-router. Wystarczy umieścić komponent w głównym układzie, niczego więcej nie trzeba podłączać. Przełącz position poniżej, aby przenieść prawdziwy pasek między górną a dolną krawędzią strony.",
+ "46jtmtk0": "Ręczne sterowanie przez usePageProgress()",
+ "aii7nkgt": "Ten sam współdzielony stan, który odczytuje MPageProgress – wywołaj start(), gdy praca się zaczyna, done(), gdy się kończy, albo set(pct), jeśli znasz rzeczywisty postęp (np. przesyłania). Przydatne bez vue-router albo obok niego, przy wczytywaniu niezwiązanym z nawigacją (żądanie, zadanie w tle).",
+ "1i77jddu": "Krawędź okna przeglądarki, do której przypięty jest pasek",
+ "kd4k9g95": "Automatycznie łączy się z beforeEach/afterEach/onError z vue-router, gdy instancja aplikacji ma router. Ustaw false, aby sterować nim wyłącznie przez usePageProgress().",
+ "swyqzop1": "Zwracany obiekt – stan współdzielony na poziomie modułu, więc MPageProgress i każde miejsce wywołania pozostają zsynchronizowane",
+ "812wwl3n": "Bieżący procent (0–100), w praktyce tylko do odczytu",
+ "rh3ltlur": "Czy pasek jest teraz widoczny lub animowany",
+ "3fwz7nzg": "Uruchamia (lub restartuje) pasek od 5% i powoli przesuwa go w stronę 90%, gdy trwa właściwa praca",
+ "us7ni2ix": "Ustawia konkretny procent, gdy znany jest rzeczywisty postęp (np. przesyłania)",
+ "drugs9qj": "Doprowadza pasek do 100% i płynnie go ukrywa"
+}

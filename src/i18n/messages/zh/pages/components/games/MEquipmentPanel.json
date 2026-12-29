@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "纸娃娃式装备面板：人物周围环绕着装备槽。可以在能接受该物品的槽之间拖动已装备的物品（拖到已有装备上则交换）。设置与 MInventoryGrid 相同的 <0>dragGroup</0> 后，物品可以双向移动：从背包拖到槽上即装备（原有的物品回到新物品原来的位置），从槽拖到背包即卸下。拖动物品时，可接受它的槽会发光，指针下的槽会显示是否合适。它使用库的拖动模式（触摸时需长按，因此页面仍可滚动）；用键盘时，按 Delete 或 Backspace 卸下。不属于 M3 规范的组件。",
+ "xigqei6m": "穿戴装备",
+ "n8phz4sw": "背包和装备面板共用 dragGroup=\"hero\"。把 Moonblade 装备到 Shortsword 上，短剑会落到 Moonblade 原来的格子；属性随装备变化。",
+ "6019kxe7": "赛车配置",
+ "y4yeusrq": "任何图形都可以：在 silhouette slot 中绘制的汽车，没有 accept 规则的槽，用 CSS 颜色指定的稀有度。聚焦一个槽并按 Delete 可移除部件。",
+ "b1qnmz8m": "{ id, label, icon? (占位图标), accept? (物品类型或判断函数), side?: start | end | bottom }",
+ "xfgaanfy": "按槽 id 记录的已装备物品（v-model）；物品与背包物品相同，由 type 决定能放在哪里",
+ "o8eibwfd": "与 dragGroup 相同的 MInventoryGrid（或另一个面板）交换物品",
+ "2px2x5nm": "槽的尺寸，单位 px",
+ "xvmqt5vh": "不可更改",
+ "6haeekg4": "无障碍名称（默认为 locale 中的“装备”）",
+ "uxxjz97l": "变化后的装备",
+ "ohxxe28d": "物品放到了某个槽上（previous：原来的物品）",
+ "otn60zpk": "物品离开了面板（移到背包，或按 Delete / Backspace）",
+ "jd36jwrb": "放到了不接受它的槽上",
+ "hi8rk7dm": "点击了已装备的物品",
+ "an8gbxsb": "中间的人物图形",
+ "3kg1zlop": "已装备物品的内容",
+ "43q3h2n5": "已装备物品的富文本工具提示"
+}

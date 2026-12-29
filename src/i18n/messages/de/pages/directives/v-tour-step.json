@@ -1,0 +1,4 @@
+{
+ "xnnwawth": "Gibt einem Element einen Namen für Touren, sodass deren Schritte mit <0>'@name'</0> darauf zeigen. Es ist dasselbe wie <1>data-tour=\"name\"</1>. Mehrere Elemente können sich einen Namen teilen, etwa eine Aktion, die am Computer in der Rail und auf dem Smartphone in der unteren Leiste sitzt: Die Tour nimmt das sichtbare. Vue führt Direktiven nur auf Komponenten mit einem einzigen Wurzelknoten aus: Bei solchen mit mehreren (MFab, MMenu, MRating, MSearchBar…) schreibe <2>data-tour=\"name\"</2>, das jede Komponente annimmt.",
+ "7phql4gs": "Gib dem Element einen Namen und sprich es dann darüber an."
+}

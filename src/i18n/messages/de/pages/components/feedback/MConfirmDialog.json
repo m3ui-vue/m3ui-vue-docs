@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "Ein fertiger Bestätigungsdialog auf Basis von MDialog – Titel, Nachricht, Buttons zum Abbrechen und Bestätigen, ein Modus in Gefahrenfarbe und ein Ladezustand, damit du nicht für jede „Bist du sicher?“-Frage einen eigenen bauen musst. Um aus dem Code heraus zu fragen, ohne einen zu platzieren, öffnet <0>useConfirm()</0> ihn für dich und gibt ein Promise zurück.",
+ "u9vc4yen": "Bestätigungsdialog",
+ "jlq9xups": "Fertiger Bestätigungsdialog mit Ladezustand und Gefahrenmodus.",
+ "xhergexa": "Mit einem Icon",
+ "9frcwcjb": "icon setzt das Hero-Icon von M3 über den Titel, der dann zentriert wird, wie ein AlertDialog mit Icon. iconContentColor färbt es um (standardmäßig secondary).",
+ "8ujx4fso": "Ohne Schließen-Button",
+ "fgakuzdh": "Setze closable auf false, um das X im Header auszublenden und eine Entscheidung zwischen Abbrechen und Bestätigen zu verlangen.",
+ "lwg32fse": "Text der Bestätigungsnachricht",
+ "lhplmwoq": "Beschriftung des Bestätigen-Buttons – ohne Angabe der Text der Locale",
+ "lunpg77x": "Beschriftung des Abbrechen-Buttons – ohne Angabe der Text der Locale",
+ "3h2vs7ty": "Fehlerfarbe auf dem Bestätigen-Button, für destruktive Aktionen",
+ "qwaawple": "Zeigt einen Spinner auf dem Bestätigen-Button und deaktiviert Abbrechen",
+ "lt4ktstf": "Wird direkt an closable von MDialog weitergereicht – zeigt/verbirgt den Schließen-Button (X) im Header",
+ "ungz7yh2": "Material Symbol über dem Titel, wie icon beim AlertDialog von M3 (24dp, Farbe secondary); es zentriert den Titel. Der Slot #icon nimmt stattdessen eigenen Inhalt auf",
+ "dt3jhpxo": "Farbe des Icons, wie iconContentColor bei AlertDialog (Standard: secondary): eine M3-Rolle oder eine beliebige CSS-Farbe",
+ "myz3z8ou": "Das Hero-Icon anstelle der Prop icon (#icon von MDialog): zentriert den Titel",
+ "pvba9rpu": "Wird ausgelöst, wenn sich der Dialog öffnen/schließen soll – Grundlage für v-model",
+ "4jojutsh": "Wird beim Klick auf den Bestätigen-Button ausgelöst – der Dialog bleibt offen, bis der Aufrufer modelValue auf false setzt (oder loading aufhebt)"
+}

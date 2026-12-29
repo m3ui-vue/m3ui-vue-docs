@@ -1,0 +1,14 @@
+{
+ "dfnw2rpw": "Sprawia, że twój własny element <0><textarea></0> rośnie razem z tekstem: pole czatu, pole komentarza, edytor wpisu. Wiersze są mierzone na podstawie wysokości linii, odstępu wewnętrznego i obramowania samego textarea, więc działa to przy dowolnych stylach. W polu formularza z etykietą to samo robi <1>autoGrow</1> w MTextField.",
+ "1ad4e4rx": "Pole wiadomości na czacie",
+ "t6v338ff": "Na początku jeden wiersz, najwyżej pięć, potem przewijanie. Enter wysyła (Shift+Enter łamie wiersz), a po wyczyszczeniu pole się zmniejsza.",
+ "6sfelewn": "Ustawia height i overflow elementu textarea w stylu inline; pozostaw mu kontrolę nad wysokością (bez klas h-* i max-h-*)",
+ "qhnk54r1": "Zmiana szerokości inaczej zawija tekst, więc pomiar jest powtarzany, gdy textarea się poszerza lub zwęża",
+ "tj3ap698": "Wywołuj go wewnątrz <0>setup</0>: zwalnia textarea, gdy komponent jest odmontowywany",
+ "pu41rahk": "Powiększa <textarea> razem z tekstem, od minRows do maxRows wierszy, a powyżej ostatniego przewija",
+ "kycwjdpx": "Element textarea: działa ref szablonu, także taki, który pojawia się później (w oknie dialogowym)",
+ "duhmvbjj": "Najmniejsza liczba wierszy, do której się zmniejsza (domyślnie 1)",
+ "lm9kc0va": "Największa liczba wierszy, do której rośnie; powyżej niej się przewija. Bez wartości rośnie bez limitu",
+ "i940icjf": "Tekst, gdy zmienia się inaczej niż przez pisanie (czyszczenie po wysłaniu, wstawienie emoji): wysokość się do niego dopasowuje. Samo pisanie jest śledzone automatycznie",
+ "q1gniihs": "Mierzy ponownie, po każdej innej zmianie tekstu lub jego stylu"
+}

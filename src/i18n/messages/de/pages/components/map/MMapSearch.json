@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "Eine Karte für die Ortssuche in einer Ecke einer <0>MMap</0>, über einen Provider: standardmäßig Nominatim (gesucht wird bei Enter, wie es die Nutzungsrichtlinie von Nominatim verlangt) oder eine beliebige eigene Funktion. Wählst du einen Ort, fliegt die Karte dorthin oder passt sich an seine Ausdehnung an und markiert ihn.",
+ "hqdf0ye1": "Orte suchen",
+ "am4p8lbj": "Suche einen Ort in Argentinien und drücke Enter; wähle ein Ergebnis, um dorthin zu fliegen.",
+ "sk17hhnu": "Wo gesucht wird: eine Funktion (query, signal), die Orte zurückgibt ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) oder ein eigener (dein Server, die Suchdienste des Stils).",
+ "2gnpb34d": "Die Ecke.",
+ "wrt2qb7d": "Der Platzhalter des Felds (standardmäßig „Orte suchen“).",
+ "frxm67tf": "Die Zoomstufe für ein Ergebnis ohne Ausdehnung.",
+ "icbclxmg": "Markiert den gewählten Ort.",
+ "7ho8ho8q": "Beim Tippen suchen (mit Debounce), für Provider, die das erlauben.",
+ "4neamjxj": "Ein Ergebnis wurde gewählt (die Karte ist schon dorthin geflogen)."
+}

@@ -1,0 +1,14 @@
+{
+ "6f140in8": "GeoJSON na <0>MMap</0>, z obiektu lub adresu URL. Bez własnych warstw jest rysowany w głównym kolorze motywu (wypełnienia, kontury, linie i punkty) i przerysowywany przy zmianie palety lub trybu ciemnego; po zmianie stylu jest dodawany ponownie, a jego obiekty można klikać.",
+ "wd2l4r81": "Punkty w kolorach motywu",
+ "59i0vlkn": "FeatureCollection z punktami i nic więcej: domyślne warstwy rysują ją w głównym kolorze motywu. Zmień paletę lub tryb ciemny, aby zobaczyć, jak za nimi podąża.",
+ "2vt1av7u": "Strefy dostaw w kolorach motywu",
+ "xtbempg4": "Trzy kręgi dostaw z własnymi warstwami w głównym, drugorzędnym i trzeciorzędnym kolorze motywu, na mapie bazowej, która podąża za trybem jasnym i ciemnym. Kliknij strefę, aby zobaczyć opłatę. Przyciski po lewej to MMapControl, a persist zapamiętuje widok między wizytami.",
+ "9cwvjl01": "Obiekt GeoJSON lub adres URL. Podmień obiekt, aby go zaktualizować. Wymagane.",
+ "n2lavm2f": "Id źródła (i prefiks jego warstw: id-fill, id-line, id-circle…). Gdy go brak, jest generowane.",
+ "i27lqvee": "Warstwy MapLibre bez source. Domyślnie warstwy wypełnienia, konturu, linii i kół w głównym kolorze motywu, podążające za paletą i trybem ciemnym.",
+ "kjs5bxkv": "Wstawia warstwy pod tą warstwą stylu (np. pod jego etykietami).",
+ "afrusrlp": "Nad obiektami pokazuje kursor wskazujący.",
+ "gyw3swzv": "cluster, promoteId, tolerance…",
+ "i60c60qy": "Kliknięcie jednego z obiektów: e.features je zawiera, a e.lngLat mówi, gdzie kliknięto."
+}

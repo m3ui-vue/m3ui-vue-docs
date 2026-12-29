@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "Samodzielny przycisk przełączany z M3 Expressive – po zaznaczeniu przekształca swój kształt z pigułki w bardziej kwadratowy, a naciśnięty ściska się jeszcze mocniej, wszystko na prawdziwej sprężynie. Różni się od MSegmentedButton i MButtonGroup, które są grupami opcji – to pojedynczy przycisk.",
+ "bhs9tfoy": "Podstawowy przycisk przełączany",
+ "tmbxiwfv": "Kliknij, aby poczuć przekształcanie kształtu – pigułka przed zaznaczeniem, bardziej kwadratowy po nim, a przez chwilę ciaśniejszy podczas naciskania.",
+ "vto03r7u": "filled, tonal, elevated i outlined – ten ostatni się wyróżnia: po zaznaczeniu wypełnia się odwróconym kolorem powierzchni zamiast tonu głównego lub drugorzędnego.",
+ "lrcjgt9l": "Te same 5 ekspresywnych rozmiarów co w MButton (od xs do xl).",
+ "ii69nw92": "Czy przycisk jest zaznaczony – v-model",
+ "cmgcxatf": "Styl wizualny, z nazwami jak w MButton",
+ "8u6n5xlz": "Te same 5 ekspresywnych rozmiarów co w MButton",
+ "v0i9l4ei": "Nazwa ikony Material Symbol wyświetlanej przed etykietą",
+ "m2po064q": "Emitowane po kliknięciu – obsługuje v-model:checked"
+}

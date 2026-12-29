@@ -1,0 +1,20 @@
+{
+ "27011fp2": "Many points on an <0>MMap</0>, grouped into count bubbles that grow with their count and split as you zoom in; a click (or Enter, they're buttons) zooms in until one splits. The bubbles are HTML in the theme's colors and type scale, so a raster style without fonts works too; the points left on their own are circles in the same color. It's re-added after a style change.",
+ "4js6y000": "2,000 places",
+ "u79ouqxi": "Made-up cafés around Córdoba. Zoom with the wheel or click a bubble; switch the color, the palette or dark mode.",
+ "trq8hvip": "Your own bubbles, and what's inside",
+ "m0tvy7so": "A #cluster slot draws each bubble (a pill with its count and a zoom icon), and zoomOnClick off turns a click into a list of the cluster's places, from leaves(). The icon on the pill still zooms in, with zoomIn().",
+ "hixy2p10": "A FeatureCollection of points, or its URL. Replace the object to update it. Required.",
+ "buxmm31m": "The source id (and its layers' prefix: id-point-0…). Generated when left out.",
+ "s93z5oob": "The theme color of the bubbles and the single points; follows palette and dark mode.",
+ "cettpq8b": "How close points must be to be grouped, in pixels (MapLibre's clusterRadius).",
+ "5qqgmdyh": "Above this zoom nothing is grouped (clusterMaxZoom).",
+ "pkjgka1r": "Zoom in on a bubble when it's clicked, until it splits. Set it to false to do something else in cluster-click.",
+ "g0e123rq": "How to draw the single points: MapLibre layers without source (filter out the clusters: ['!', ['has', 'point_count']]). A circle in color by default.",
+ "1u1cb25w": "Insert the point layers below this layer of the style.",
+ "s6cz9tlm": "Show a pointer over the single points.",
+ "sz99ozss": "clusterProperties (sums, maxima… per cluster), clusterMinPoints, promoteId…",
+ "xcj0h0q5": "A click on a single point: e.features holds it.",
+ "0irsstsy": "{ id, count, lngLat, zoomIn(), leaves(limit?) }: a click on a bubble.",
+ "cuxnfnae": "A bubble's content instead of the default button (label is the count, compact: 1.2K). Call zoomIn() from your own button."
+}

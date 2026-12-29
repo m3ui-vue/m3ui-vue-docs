@@ -1,0 +1,15 @@
+{
+ "hnf44lty": "Un banner en línea para mensajes de estado contextuales: información, éxito, advertencia o error.",
+ "h0pp6899": "Cuatro variantes de alerta para distintos contextos.",
+ "snocfb9x": "Con botón de cerrar",
+ "djtyyoqw": "Alertas con un botón para descartarlas. Usa v-if para alternar la visibilidad y @close para manejar el cierre.",
+ "7mm43sx9": "Con acciones",
+ "wmskyjrd": "Usa el slot #actions para agregar botones debajo del cuerpo de la alerta.",
+ "0neswjvi": "Variante y color de la alerta",
+ "hum5rwk7": "Texto del título, en negrita",
+ "lre0jee5": "Muestra el botón de cerrar",
+ "ccq14dwl": "aria-label del botón de cerrar (por defecto, el texto del locale)",
+ "xexwgt3w": "Se emite cuando se hace clic en el botón de cerrar. El padre controla la visibilidad — combínalo con v-if/v-else para ocultar realmente la alerta.",
+ "rjryvc6z": "Contenido del cuerpo de la alerta",
+ "qv227kwf": "Fila opcional de botones de acción, renderizada debajo del cuerpo"
+}

@@ -1,0 +1,21 @@
+{
+ "a0v6j156": "A matrix between brackets that people edit, with its algebra under it. Cells take numbers, fractions and expressions (<0>1/3</0>, <1>-2.5</1>, <2>√2</2>, <3>pi/4</3>); a cell that doesn't evaluate yet keeps its text and an error underline. Arrow keys move between cells, Enter goes down, and a block pasted from a spreadsheet fills from the cell it lands in. From <4>/math</4>; the arithmetic is exported too (<5>matrixDeterminant</5>, <6>matrixInverse</6>, <7>matrixRref</7>…).",
+ "xpj4tc6s": "Editor with Tools",
+ "fldvgbfq": "Pick an operation: the inverse and the echelon form list every row operation, worked in exact fractions.",
+ "zbl395re": "Some Tools, Round Brackets",
+ "9belbgk1": "tools takes a list; brackets round, bar or none.",
+ "ax6nv53p": "Read Only",
+ "f3qb7f16": "To show a result. augmented draws the bar of a system's augmented matrix; fractions off shows decimals.",
+ "n333udpu": "The matrix, rows of numbers (v-model)",
+ "ymj5tsqz": "Show it without editing",
+ "zumcqvc1": "Buttons to add and remove rows and columns",
+ "gqsbbkv7": "Limits for resizing (and pasting)",
+ "6wbya3ln": "The brackets around it (bar for a determinant)",
+ "wiw1x744": "Show values as fractions where they are (1/3), otherwise decimals",
+ "6y40h67i": "Name shown before it (A =), also its accessible name",
+ "1smjj94w": "A vertical line before this column, for [A | b]",
+ "2clotzp2": "The operations offered under it, as filter chips",
+ "8oom7sw3": "List the row operations of the inverse, the rank and the echelon form",
+ "uwaev9xm": "Width of a cell, in characters (cells grow with what is typed)",
+ "x0didafl": "After each valid edit, paste or resize"
+}

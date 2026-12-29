@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Vordefinierte Platzierung in einer Ecke oder an einem Rand",
+ "8mtcymgj": "Abstand zu den Rändern bei Verwendung von placement (gilt für beide Achsen)",
+ "0jwi15vk": "Horizontaler Abstand – überschreibt offset für die X-Achse",
+ "v8f3u6r4": "Vertikaler Abstand – überschreibt offset für die Y-Achse",
+ "mctq5pqu": "Abstand von rechts",
+ "xru168f6": "Abstand von unten",
+ "ydcyhucv": "Setzt alle Seiten auf 0",
+ "wa41k6h4": "Dieselbe API wie MAbsolute, aber mit <0>position: fixed</0>. Positioniert Elemente relativ zum Viewport statt zu einem positionierten übergeordneten Element.",
+ "qbtdr56n": "Fixierte Positionierung",
+ "quglx8jg": "Verwende MFixed, um Elemente am Viewport zu fixieren. Unterstützt dieselben Props placement, offset, offsetX und offsetY wie MAbsolute.",
+ "r2z3b0l7": "Abstand von oben (Zahl = px)",
+ "zqechkmx": "Abstand von links"
+}

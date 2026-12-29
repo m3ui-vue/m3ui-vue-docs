@@ -1,0 +1,14 @@
+{
+ "x2pcbcq9": "Records a voice note: a live waveform and timer while recording (pause, resume, stop, discard), then the recording to play back over its own waveform and send or discard. Out comes a Blob with its duration and waveform peaks. The microphone is only on while recording. Needs https (or localhost): try it on a phone too.",
+ "8e7vk4li": "Voice notes, as in a chat",
+ "3m3imfsl": "Record, listen over its waveform, then send: sent notes are listed above, played from their blob URL. Limited to a minute.",
+ "q3s9qwv3": "A template ref exposes <0>start()</0>, <1>pause()</1>, <2>resume()</2>, <3>stop()</3> and <4>discard()</4>.",
+ "cummc4ja": "The recording used (v-model): { blob, url, duration, mimeType, peaks }. Shown with play and its waveform while idle.",
+ "skmoez6c": "Stop by itself after this many seconds (0: no limit).",
+ "rjnnecwv": "How many bars the waveform has (also the length of peaks).",
+ "h3so17c3": "Skip the review: a stopped recording is used right away (a chat's send-on-release).",
+ "wtnwbpb0": "The format to ask for when the browser can record it; by default WebM/Opus, else MP4 (Safari).",
+ "3mt0po2u": "The recording used: upload the blob.",
+ "8n82tqdp": "The recording used, or null after Discard.",
+ "zh0pruii": "The microphone failed; the component already says so."
+}

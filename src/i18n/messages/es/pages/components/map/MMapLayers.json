@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "Una lista de capas construida a partir de las convenciones del estilo, leídas por el adaptador de <0>MMap</0>: grupos plegables con visibilidad parcial y una cantidad; la visibilidad, la opacidad, la descripción, la leyenda y la descarga de cada capa; y una búsqueda. Ponla donde quieras: en un <1>MMapControl</1> que se expande, como aquí, en una hoja lateral, en un panel lateral de navegación o en un panel junto al mapa mediante <2>map</2>. <3>useMapLayers()</3> da el mismo estado para una lista tuya.",
+ "snykzaat": "Una lista de capas en un control",
+ "ssxg9gjg": "Un estilo de ejemplo con las convenciones de Orvian: el botón de capas se expande y muestra la lista. Muestra, oculta y atenúa capas y grupos, y abre una para ver su leyenda y su opacidad. Pruébalo en pantalla completa.",
+ "juutnc0z": "Junto al mapa",
+ "0mla2vyw": "Fuera del MMap, dales el mapa a la lista (y a MMapBaseLayers) mediante su ref de template. Hasta que el mapa se monta, no muestran nada.",
+ "z5h255ee": "Muestra el campo de búsqueda.",
+ "g7mob4r0": "Los grupos empiezan contraídos.",
+ "kayp7yic": "El mapa, cuando la lista está fuera de él (un panel lateral): la ref de template del MMap. No hace falta dentro del MMap.",
+ "ff9jvet1": "Botones adicionales en una capa expandida. Scope: layer, visible."
+}

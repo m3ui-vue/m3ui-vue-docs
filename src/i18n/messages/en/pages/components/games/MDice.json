@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Six-sided dice in 3D that are thrown, bounce twice and settle on their faces, with opposite faces adding up to 7 like real ones. <0>roll([3, 5])</0> lands on those values; <1>roll()</1> draws them with <2>crypto.getRandomValues</2>. The faces are a <3>v-model</3>, and screen readers hear the values and their total.",
+ "m1fcfpu4": "A Pair",
+ "jnkqxsi6": "Tap the dice.",
+ "wbjwk18s": "Five Dice, a Role Color, Rolled From Code",
+ "r55r0cy2": "roll() with no values, or roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0>: rolls and resolves with the values; while a roll runs, returns that roll",
+ "abkgzuzy": "The faces showing (v-model); its length is how many dice there are",
+ "b1filkpp": "How many dice when there's no v-model",
+ "y8p2o0e2": "A die's edge in px",
+ "hel84v8e": "Body color: an M3 role or any CSS color (ivory by default, with a red single pip like real dice)",
+ "z1zkxhpv": "Pip color; unset, the body's on-color",
+ "rec0rxp0": "Milliseconds a roll lasts",
+ "umq3whyu": "Tapping the dice rolls them (it is then a button)",
+ "xaj4q8o5": "No rolling",
+ "yfgjcy0w": "The dice landed",
+ "ewua59ez": "A roll starts, with the values it will land on",
+ "ajy4rj4z": "Every die has landed"
+}

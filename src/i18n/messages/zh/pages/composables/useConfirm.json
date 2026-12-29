@@ -1,0 +1,14 @@
+{
+ "3h2vs7ty": "确认按钮使用错误色，用于破坏性操作",
+ "61ww7sx0": "一行代码实现“确定吗？”：<0>await confirm({ … })</0> 打开 MConfirmDialog，并 resolve 为 <1>true</1> 或 <2>false</2>。无需在模板中放置组件，也不用绑定 v-model：与 <3>useToast</3> 一样，对话框会在首次需要时自行挂载，并使用应用的 locale。",
+ "spq0a6iq": "确认破坏性操作",
+ "8ylgvkpa": "danger 让确认按钮使用错误色。",
+ "tq1too0m": "在对话框中执行任务",
+ "s2y070o9": "设置 onConfirm 后，任务执行期间对话框保持打开，按钮上显示旋转加载指示器；如果抛出错误，对话框会保留，以便重试。试试上方的 Publish：第一次尝试会故意失败。",
+ "xpxxh4fy": "可在浏览器中的任何位置调用，包括组件之外（store、路由守卫）",
+ "h9im8chp": "打开对话框；确认时为 true，取消时为 false（“取消”、Escape、关闭按钮或 scrim）。已有对话框打开时，新的调用会排队等待。在服务器上立即 resolve 为 false",
+ "94wli8q7": "要询问的问题，或即将发生的事情",
+ "y8bq3of2": "确认按钮的标签；省略时使用 locale 的 confirm",
+ "03yw24wj": "取消按钮的标签；省略时使用 locale 的 cancel",
+ "ebrta6lg": "对话框保持打开时执行的任务：按钮持续显示加载状态，直到任务完成，随后 promise resolve 为 true。如果抛出错误，对话框会保持打开，可重试或取消（请自行报告错误，例如用 toast）"
+}

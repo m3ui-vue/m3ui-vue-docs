@@ -1,0 +1,16 @@
+{
+ "qolv46mu": "La leyenda de los estados de un MFloorPlan: el color, el icono y el nombre de cada uno, cuántas mesas lo tienen y los lugares ocupados. Si es interactiva, filtra el plano: elegir un estado resalta sus mesas y atenúa el resto. Lee las estadísticas del plano, que también puedes usar para un resumen propio (<0>plan.stats</0> o <1>useFloorPlan().stats</1>).",
+ "vj36v33r": "Estados, cantidades y lugares",
+ "rt8ikizr": "Elige un estado: sus mesas quedan y el resto se atenúa. Vuelve a elegirlo para verlas todas.",
+ "u5o5n8es": "Una columna junto al plano",
+ "7y5dyktl": "orientation=\"vertical\", solo los estados que quieras y sin cantidades, leyendo el plano de arriba mediante su ref: una leyenda puede ir en cualquier lugar.",
+ "ndi2evih": "El plano, cuando la leyenda no está dentro de su slot #overlay",
+ "co49blty": "Cuántas mesas tienen cada estado",
+ "pt2f130x": "Los lugares ocupados sobre el total (a partir de activeSeats de las mesas)",
+ "5ad7cmu9": "Elegir un estado resalta sus mesas en el plano (v-model:highlight del plano; el resto se atenúa); elegirlo de nuevo quita el resaltado",
+ "0xxrfnrf": "Solo estas claves de estado, en este orden",
+ "6jkuop9r": "Una fila que pasa a la línea siguiente cuando no cabe, o una columna",
+ "hsv9n80d": "Se eligió un estado (interactive), o null cuando se elige de nuevo para quitar el resaltado",
+ "ciuhtdah": "Un estado: { statusKey, status, tables, seats, active }",
+ "6y2yjfqp": "Después de los estados y del resumen de lugares"
+}

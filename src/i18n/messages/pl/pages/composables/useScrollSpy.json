@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "Silnik, na którym działa MScrollSpy, do użycia z własnym HTML: określa, która sekcja strony lub przewijanego obszaru jest właśnie czytana. Aktywna jest ostatnia sekcja, której górna krawędź minęła linię offset, a na samym dole przewijania – ostatnia sekcja, nawet jeśli jest za krótka, by do tej linii dotrzeć. Przecięcia wykrywa IntersectionObserver obserwujący tę linię, a resztą zajmuje się pasywny listener przewijania. To nie jest API M3 (dodatek).",
+ "4ocoomfd": "Pasek rozdziałów",
+ "1kmq4czu": "Przyklejony pasek wewnątrz obszaru pokazuje czytany rozdział; jego przyciski przeskakują przez scrollTo. Wartość offset to wysokość paska.",
+ "elskoshc": "Śledzi, która sekcja jest czytana; kończy, gdy komponent zostaje odmontowany. Na serwerze nic nie robi",
+ "r4ptfsf4": "Selektor CSS (szukany wewnątrz root, gdy jest to element) albo tablica elementów lub identyfikatorów, w kolejności dokumentu",
+ "hf1ber7c": "Kontener przewijania (domyślnie: najbliższy przewijany przodek pierwszej sekcji albo okno)",
+ "m4atbbqm": "Odległość w px od góry obszaru przewijania do linii, którą sekcja musi minąć, np. wysokość przyklejonego nagłówka; w tym samym miejscu scrollTo zatrzymuje sekcje (domyślnie 0)",
+ "0wbb5664": "Utrzymuje hash w URL zgodny z aktywną sekcją; 'push' dodaje wpis w historii przy każdym scrollTo, a przewijanie ręczne zastępuje bieżący. Hash wskazujący sekcję na starcie powoduje przewinięcie do niej (domyślnie false)",
+ "c358radn": "Id aktywnej sekcji, null powyżej pierwszej",
+ "w4r4bodm": "Jej indeks w targets, -1 powyżej pierwszej",
+ "o5cwvgfj": "Identyfikatory znalezionych sekcji",
+ "itdna7rc": "Przewija sekcję do linii offset (domyślnie płynnie, przy ograniczonym ruchu natychmiast). Sekcja pozostaje aktywna, aż przewijanie się skończy lub użytkownik sam zacznie przewijać, bez migotania mijanych po drodze sekcji",
+ "kqkkp994": "Ponownie wyszukuje sekcje po zmianie treści"
+}

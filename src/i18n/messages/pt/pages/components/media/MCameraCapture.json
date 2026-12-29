@@ -1,0 +1,15 @@
+{
+ "3uojpehq": "Tira uma foto com a câmera do dispositivo: prévia ao vivo, disparador, troca entre frontal e traseira e, depois, Tirar de novo ou Usar foto. A foto sai como um Blob para enviar ao servidor e uma data URL para exibir. A câmera só liga com um toque (ou com autostart), desliga quando a foto é usada e quando o componente sai da tela, e uma permissão negada é informada. Precisa de https (ou localhost). Experimente no celular.",
+ "y3zvbq3w": "Uma foto de perfil",
+ "m5m0gtft": "Ligue a câmera, tire a foto e use-a ou tire de novo. No celular, a câmera traseira liga primeiro e o botão de troca aparece.",
+ "iw7qxo8h": "Uma ref de template expõe <0>start()</0>, <1>stop()</1> e <2>capture()</2>.",
+ "92qk2p56": "A foto usada (v-model), como data URL.",
+ "od2p25vg": "Com qual câmera começar: a traseira ou a de selfie (prévia espelhada, salva como é).",
+ "z4gph9og": "A proporção da prévia.",
+ "cmvhlc8f": "O formato e a qualidade da foto.",
+ "sd46t0gq": "A resolução pedida (o lado maior, ideal).",
+ "2rd7e7mr": "Liga a câmera ao montar, e não ao pressionar um botão (o navegador pede permissão nos dois casos).",
+ "pcjbweco": "A foto usada, ou null depois de Tirar de novo.",
+ "32kn1gzy": "{ blob, dataUrl, width, height }: envie o blob ao servidor.",
+ "2nvvvi7k": "A câmera falhou; o próprio componente já avisa."
+}

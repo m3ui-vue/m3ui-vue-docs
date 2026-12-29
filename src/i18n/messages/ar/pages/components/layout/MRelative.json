@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "غلاف يضبط <0>position: relative</0> على حاوية. استخدمه عنصرًا أصلًا لتموضع MAbsolute بداخله.",
+ "btpqbdpn": "بلا props",
+ "kncmvuii": "ليس لـ MRelative أي props — فهو يعرض <0><div class=\"relative\"><slot /></div></0>، وينشئ بذلك سياق تموضع نسبي لا أكثر. انظر صفحة MAbsolute لمثال كامل يجمع بينهما."
+}

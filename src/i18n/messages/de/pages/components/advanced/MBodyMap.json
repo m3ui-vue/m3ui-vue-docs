@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "Eine Körpersilhouette von vorn und hinten mit markierbaren Regionen: wo es wehtut, eine Verletzung, ein Ausschlag, eine Injektionsstelle. Jedes Tippen hebt eine Region um eine Stufe an und am Ende zurück auf unmarkiert; per Tastatur schaltet Enter weiter, eine Ziffer setzt die Stufe und Entf löscht sie. Die Seiten sind die der behandelten Person, in der Vorderansicht liegt ihre rechte Schulter also links von dir. Die Namen der Regionen kommen aus der Locale (<0>shoulder-right</0> heißt „Schulter, rechts“).",
+ "wxg3yjqd": "Schmerzerfassung",
+ "hs3ad5x1": "Drei benannte Stufen. Die Liste neben der Karte verwendet die übersetzten Beschriftungen des Events select.",
+ "xgs6rn9q": "Injektionsstellen, nur Vorderseite",
+ "sk34j0xk": "levels 1 ist eine einfache Auswahl; levelColors bestimmt die Farbe, und disabledRegions nimmt Kopf und Hals aus.",
+ "bkal408x": "Markierte Regionen: ID → Stufe (v-model)",
+ "xepa25qp": "Stufen, die ein Tippen durchläuft; 1 ist eine einfache Ein/Aus-Auswahl",
+ "gubk40c4": "Farbe pro Stufe. Standardmäßig die Fehlerfarbe, bei höheren Stufen kräftiger",
+ "8pzfrzdd": "Namen der Stufen für die Legende und Screenreader",
+ "e18d1uqd": "Welche Seite(n) gezeichnet werden",
+ "4ucfod7d": "IDs der Regionen, die sich nicht markieren lassen",
+ "3pl6fdq2": "Zeigt die Markierungen, ohne dass sie sich ändern lassen",
+ "lgf7p2xa": "Ersetzt die Legende der Stufen",
+ "s3lev6kl": "Die markierten Regionen",
+ "c771dpos": "Eine Region hat sich geändert (Stufe 0 = gelöscht)"
+}

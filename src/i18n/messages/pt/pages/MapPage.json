@@ -1,0 +1,20 @@
+{
+ "sxb8fco6": "Um mapa MapLibre e os componentes que vão dentro dele: marcadores, popups, GeoJSON, controles, listas de camadas a partir das convenções do estilo, identificar, passar o cursor, medição, filtros e pesquisa. Tudo do ponto de entrada /map, com maplibre-gl como peer dependency opcional.",
+ "ort5bt19": "Um mapa MapLibre para qualquer estilo, com a visualização como v-model e controles M3 que acompanham o tema.",
+ "3whvx19n": "Um alfinete na cor do tema ou seu próprio conteúdo em um ponto, arrastável, com popup.",
+ "v1xkdxh9": "Um popup com seu próprio conteúdo em um ponto do mapa.",
+ "3rrc28g5": "GeoJSON desenhado nas cores do tema, ou com suas próprias camadas, clicável.",
+ "ketp00zs": "Muitos pontos agrupados em bolhas com contagem que se dividem ao aproximar o zoom.",
+ "318vvg6s": "Uma rota de entrega ou viagem: o trecho percorrido e o que falta, paradas e um veículo que anda pela rua.",
+ "juk4vsby": "Seu próprio controle em um canto: botões de ícone, qualquer outra coisa ou um botão que se expande em um painel.",
+ "ru0m2iz2": "Uma lista de camadas a partir das convenções do estilo: grupos, visibilidade, opacidade e legendas.",
+ "hnilfweh": "Um seletor com miniaturas das camadas base do estilo.",
+ "qtumtykk": "Clique em um elemento para ver seus dados formatados, em um popup ou no seu próprio painel.",
+ "1ohpu281": "Os resultados de identificar como cards, em qualquer lugar.",
+ "vkzhv3qt": "Um resumo dos elementos sob o cursor, com seu próprio botão de alternância.",
+ "dbyh7tpf": "Meça distâncias e áreas, editáveis, com rótulos M3.",
+ "fu38wa2v": "Desenhe e edite pontos, linhas e polígonos, como GeoJSON em um v-model.",
+ "ztseod2b": "Filtre uma camada pelos valores de uma propriedade, como chips.",
+ "fzd6iu46": "Um card de pesquisa de lugares, com Nominatim ou seu próprio geocodificador.",
+ "6iywed4n": "Um campo de endereço com pesquisa de lugares para qualquer formulário; o lugar escolhido, com coordenadas, é o v-model."
+}

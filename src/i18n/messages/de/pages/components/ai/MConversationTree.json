@@ -1,0 +1,23 @@
+{
+ "b7554890": "Eine Karte eines verzweigten KI-Gesprächs. Wer eine Nachricht bearbeitet oder eine Antwort neu generiert, fügt eine Version hinzu, statt sie zu ersetzen; hier ist jede Nachricht ein Punkt (deine und die des Assistenten in eigenen Farben), mit einer Zeile pro Gesprächsschritt, Versionen zur Seite versetzt und dem angezeigten Verlauf in primary. Klicke auf einen Punkt oder geh mit den Pfeiltasten und Enter durch den Baum, um zu diesem Zweig zu springen. <0>MBranchNavigator</0> ist der Umschalter „‹ 2/3 ›“ unter jeder Nachricht, und reine Hilfsfunktionen (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) arbeiten mit derselben flachen Liste. Keine M3-Komponente.",
+ "v0brl0sk": "Zweige eines Reiseplans",
+ "oaqf86dk": "Der Verlauf folgt dem aktiven Blatt. Wechsle mit den Pfeilen unter einer Nachricht die Version, generiere die letzte Antwort neu, um eine hinzuzufügen, oder klicke auf einen Punkt in der Karte.",
+ "zsqlgp90": "Hilfsfunktionen",
+ "pfujojjs": "Reine Funktionen aus dem Haupteinstieg, für dieselbe Liste aus <0>ConversationNode</0> (ohne Vue).",
+ "ql3plpzu": "Die Nachrichten: { id, parentId, role?, content? }, eine flache Liste, in der jede auf die Nachricht verweist, der sie folgt",
+ "963j36ll": "Das aktive Blatt: das Ende des angezeigten Verlaufs (Standard: das neueste Blatt der ersten Wurzel)",
+ "8v0ao3bs": "Abstand zwischen den Spalten, in px",
+ "psfzk90n": "Abstand zwischen den Zeilen, in px",
+ "byelro43": "Durchmesser der Punkte, in px",
+ "ky3lsgpj": "Ein Punkt wurde gewählt: das neueste Blatt darunter (oder das auf dem aktuellen Pfad)",
+ "gkr9pwod": "Ein Punkt wurde gewählt",
+ "e91gurkf": "Ersetzt den Inhalt eines Punkts",
+ "lr0o8qoj": "Die Nachrichten von der Wurzel bis zu einem Blatt",
+ "179lh6cd": "Die Versionen einer Nachricht (gleiches Elternelement), sie selbst eingeschlossen",
+ "ro9pdz2f": "Die wievielte Version eine Nachricht ist (ab 1 gezählt)",
+ "ipdx93jd": "Das Blatt, das auf dem Weg nach unten erreicht wird, über das Kindelement auf dem Pfad von prefer, sonst das neueste",
+ "n9717bk8": "Das neue aktive Blatt, nachdem eine Nachricht um delta Versionen weitergeschaltet wurde",
+ "b4bjiz8k": "Fügt eine neue Version einer Nachricht (eine Bearbeitung, eine neu generierte Antwort) als Geschwisterelement hinzu",
+ "x0apz1ch": "Spalte und Zeile für jede Nachricht, für deine eigene Darstellung",
+ "wd57bi7q": "Maps mit Knoten nach ID und Kindelementen nach ID des Elternelements"
+}

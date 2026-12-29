@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "識別した結果をカード（レイヤー名のヘッダーと、整形したフィールド）で、好きな場所に表示します。デフォルトでは <0>MMapIdentify</0> のポップアップの中に、または identify イベント（または useMapLayers().identifyFeatures()）から受け取る独自のパネルに表示できます。",
+ "vbhqmly4": "独自のパネルに結果を表示",
+ "r852m03p": "ポップアップなしの MMapIdentify です。identify イベントの結果を右上のカードに表示します。地区、自転車レーン、スポットをクリックしてください。",
+ "xypxxp9b": "MMapIdentify の identify イベント（または identifyFeatures()）で見つかったもの。必須",
+ "b7o6ek9l": "プロパティの値を独自に描画する。例: URL をリンクにする。スコープ: field、result"
+}

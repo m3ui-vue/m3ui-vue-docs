@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Use-a em elementos HTML. Em um componente, ela vai para o elemento raiz dele, e o Vue a ignora em componentes com mais de uma raiz",
+ "vy02nzs4": "Qualquer cor CSS ou token (var(--color-primary)); padrão: currentColor",
+ "rc23b943": "A camada de estado do Material 3 em qualquer elemento seu: uma tonalidade na cor do texto dele que mostra como é possível interagir, a 8% ao passar o cursor, 10% no foco pelo teclado e enquanto está pressionado, e 16% enquanto é arrastado. O mesmo feedback que dão os botões, chips e itens de lista da biblioteca. Combine-a com v-ripple para ter o efeito completo do M3 ao pressionar.",
+ "vnhls6nw": "Passe o cursor sobre as linhas, pressione-as ou chegue a elas com Tab. Junto com v-ripple, é o feedback de um item de lista do M3.",
+ "w04xxkwl": "Passe uma cor CSS, ou um token do tema para que ela acompanhe a paleta e o modo escuro. Ela segue os cantos do elemento.",
+ "vrxh2yga": "Desativado e arrastado",
+ "nb77kiu6": "Vincule { disabled } ao estado do próprio elemento (um botão desativado já fica sem a camada por conta própria) e { dragged } enquanto você o arrasta.",
+ "ulgspmih": "A camada é um span dentro do elemento com <0>border-radius: inherit</0> e sem eventos de ponteiro; um elemento com <1>position: static</1> passa a <2>relative</2>",
+ "dqidpogy": "O estado de cursor sobre o elemento só aparece em dispositivos que realmente têm cursor, então um toque no celular não deixa a camada ligada; o de foco só aparece no foco pelo teclado (<0>:focus-visible</0>), então dê um <1>tabindex</1> aos elementos não interativos",
+ "qpbkp7rr": "As opacidades vêm das regras <0>.m3-state-layer</0> na folha de estilos do tema da biblioteca",
+ "kxrvu1to": "O que v-state-layer aceita",
+ "8ucj1myf": "Camada de estado ligada, na cor do texto do elemento",
+ "is1t9nez": "Sem camada de estado (igual a { disabled: true })",
+ "tpf5r2uy": "Camada de estado ligada, nessa cor CSS (igual a { color })",
+ "abasazfj": "Sem camada de estado enquanto for true; vincule ao estado desativado do elemento. Elementos com disabled ou aria-disabled=\"true\" ficam sem ela de qualquer forma",
+ "7vgyawxi": "Mantém o estado arrastado (16%) enquanto for true, p. ex., enquanto você arrasta o elemento"
+}

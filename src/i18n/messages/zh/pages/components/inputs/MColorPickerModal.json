@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "不透明度",
+ "lkm6qguc": "为值添加不透明度滑块和 alpha 通道",
+ "6wzefr2w": "保留多少个最近使用的颜色",
+ "38npodj0": "在浏览器支持时（Chrome、Edge），显示从屏幕取色的按钮",
+ "i1khbhqj": "MColorPickerModal 仍可使用，但会在之后的主版本中移除。请改用 <0>MColorPicker</0> 并设置 <1>mode=\"modal\"</1>。",
+ "jrz6n3s0": "与 MColorPicker 相同的选择器，显示在对话框中（基于 MDialog）：饱和度/亮度区域、色相滑块、取色器、HEX/RGB/HSL 输入框、最近使用的颜色和预设色块。颜色只在确认后生效；预览会把它与原来的颜色并排显示（点击原来的颜色可恢复）。",
+ "w51bc2mq": "模态颜色选择器",
+ "he78l9su": "可从任意触发元素打开；只有用户确认后 v-model 才会改变。",
+ "wfmz6u56": "alpha 添加不透明度滑块；颜色并非完全不透明时，确认的值为 #rrggbbaa。",
+ "m8z5bv6w": "所选颜色，十六进制格式（v-model）：#rrggbb；开启 alpha 且颜色并非不透明时为 #rrggbbaa",
+ "ftx3vs3e": "对话框中显示的预设色块",
+ "rdr0sbhi": "记住确认过的颜色，并显示在预设上方（localStorage，所有选择器共享）",
+ "932wbqh7": "确认颜色时触发，用于支持 v-model。仅在确认时触发，拖动时不触发"
+}

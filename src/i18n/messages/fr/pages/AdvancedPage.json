@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Des composants interactifs complexes : calendriers, tableaux kanban, planificateurs, recherche, graphiques, shaders et codes.",
+ "w9ly3bq5": "Une grille de calendrier mensuel avec des événements colorés et cliquables.",
+ "s80oh4ko": "Un planificateur en grille horaire, à la semaine ou à la journée, pour des événements avec début et fin.",
+ "ar759zl8": "Un tableau kanban par glisser-déposer, au rendu de carte personnalisable.",
+ "hssfscoq": "Une palette de commandes avec recherche, pilotée au clavier, avec un raccourci global.",
+ "45r3b499": "Une recherche en superposition façon Spotlight, pour des résultats asynchrones fournis par votre application.",
+ "n9kwf74s": "Un wrapper de Chart.js qui suit le thème — lignes, barres, secteurs, anneau et radar.",
+ "sznev1rj": "Un conteneur canvas pour des shaders GLSL/WGSL écrits à la main.",
+ "hzfid6ei": "Des particules animées (liens, neige, bulles, étoiles) aux couleurs du thème, avec tsParticles.",
+ "l3zqtfhg": "Génère un QR code lisible en SVG intégré.",
+ "8jball7d": "Génère un code-barres en SVG intégré, dans plusieurs symbologies.",
+ "0wlbjjsx": "Sélecteur de places pour cinémas, théâtres, bus et avions, dessiné à partir de rangées de caractères.",
+ "i3nrbwfq": "Graphique de cours OHLC en SVG pur, avec volume, moyennes mobiles, déplacement et zoom.",
+ "nt60p0zq": "Profondeur de marché en direct : offres et demandes avec totaux, barres de profondeur, spread et flashs.",
+ "kiicu0pa": "Calculateur de prêt avec mensualité, part des intérêts et tableau d’amortissement.",
+ "rw43xyp8": "Silhouette du corps, de face et de dos, avec des zones à marquer et des niveaux de gravité.",
+ "2dqdw8z6": "Schéma dentaire : 32 ou 20 dents, cinq faces chacune, numérotation FDI ou universelle.",
+ "vtok7rks": "Feuille de surveillance des constantes : une ligne par signe vital, avec plages normales et réticule partagé.",
+ "9mkm0gu5": "Quiz avec questions à choix, vrai/faux, de classement et à réponse libre, score et correction."
+}

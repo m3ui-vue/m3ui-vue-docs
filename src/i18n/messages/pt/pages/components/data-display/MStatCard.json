@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Exibe um skeleton no lugar do valor",
+ "wdurpenx": "Um card de métrica compacto: título, valor, ícone opcional e um indicador de tendência, com skeleton de carregamento incluído.",
+ "ogjp346d": "Cards de métricas",
+ "kf25uzyb": "Exiba métricas importantes com indicadores de tendência e ícones.",
+ "6mxjqq7e": "Estado de carregamento",
+ "uzskcl67": "Card de métrica com um skeleton enquanto os dados carregam.",
+ "o7afpol4": "Slot footer",
+ "rdkmq916": "Use o slot #footer para acrescentar conteúdo ao lado da linha de tendência: um link, uma métrica secundária, o que quiser.",
+ "35do9mlr": "Valor animado",
+ "3k36q75g": "Com animated, um valor numérico rola a partir de 0 quando o card aparece (um dashboard desenhado quando os dados já chegaram) e rola até cada novo valor; format e locale o formatam como no MAnimatedNumber.",
+ "stij0shz": "Texto do rótulo da métrica (obrigatório)",
+ "lym823kl": "Valor principal da métrica (obrigatório)",
+ "ta31czii": "Ícone do Material Symbols exibido em um contêiner colorido à direita",
+ "3k79kfw2": "Variação percentual: positiva em verde/para cima, negativa em vermelho/para baixo, zero neutra/estável",
+ "197rgnav": "Texto ao lado do indicador de tendência (por exemplo, “em relação ao mês passado”); exibido só quando há uma tendência",
+ "icmnl83x": "Cor do contêiner do ícone",
+ "iirtaaer": "Um valor numérico rola a partir de 0 quando o card aparece e rola até cada novo valor (desenhado pelo MAnimatedNumber, com format e locale). Com movimento reduzido, ele aparece de uma vez",
+ "w5d5641j": "Opções de Intl.NumberFormat para um valor numérico (moeda, porcentagem, compacto…), animado ou não",
+ "oxtsetue": "Idioma BCP-47 para format; padrão: o locale do app",
+ "2e6u95y3": "O valor, desenhado do seu jeito (substitui o texto ou, com animated, o número que rola)",
+ "9s66xzlc": "Conteúdo extra acrescentado depois da linha do indicador e do rótulo de tendência (renderizado só quando há trend ou este slot)"
+}

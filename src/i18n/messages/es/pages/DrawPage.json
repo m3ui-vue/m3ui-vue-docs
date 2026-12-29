@@ -1,0 +1,6 @@
+{
+ "3je26j6n": "Bocetos y escritura a mano: lápices que siguen la presión del stylus (y su extremo borrador), formas, texto, capas y un lazo, en un lienzo infinito o en páginas. El dibujo son datos simples que guardas con v-model y exportas como SVG o PNG. Desde el punto de entrada /draw, sin dependencias.",
+ "n0w7n4n2": "Una superficie de dibujo: lápices con presión del stylus, un borrador que corta trazos, formas, texto, selección con lazo, capas y deshacer; infinita o en páginas.",
+ "3cjsmwxh": "La barra de herramientas flotante: herramientas, colores, tamaños, deshacer y rehacer.",
+ "41p2sz7s": "El panel de capas: elegir, mostrar, bloquear, renombrar, reordenar, agregar y eliminar."
+}

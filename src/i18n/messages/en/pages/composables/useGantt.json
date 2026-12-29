@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "History",
+ "60aotie3": "A Status Bar of Your Own",
+ "8c5fui95": "The enclosing MGantt's state and controls, from a component in its default slot. Outside it, MGantt's template ref exposes the same (with its refs unwrapped). <0>useResourceTimeline()</0> does the same for an MResourceTimeline. From <1>/gantt</1>.",
+ "8465bp4y": "Reads the critical path's end and the selected task's slack; Pull in schedules everything as soon as it can start.",
+ "cvf0b1u1": "The tasks as drawn (summaries rolled up), the selection, the folded summaries",
+ "9iwuv91j": "The nearest named scale and the zoom",
+ "t4adpw3t": "Zoom, sprung, around the middle of the view",
+ "h4hkudze": "Scroll to a date (default now) or a task (unfolding what hides it)",
+ "i7zzbtr6": "Fold summaries",
+ "r08lrjex": "Edit, as undoable steps (removing takes children and dependencies on them)",
+ "oagg99d6": "Dependencies (link refuses circles and duplicates)",
+ "94g4x5ds": "scheduleTasks over the tasks with MGantt's calendar, undoable",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, whether or not the chart highlights it",
+ "ms4ml104": "The day under a page x (to drop something there)",
+ "5mzhjsp9": "Whether the task list is hidden, and hiding or showing it",
+ "o0pmo3na": "Zooms and scrolls so every task fits the width",
+ "z654rz1d": "Bookings, the selection, and the ids that overlap past their capacity",
+ "cr59b8v4": "Edit, undoable",
+ "b3om7bda": "The time and the resource under a page point"
+}

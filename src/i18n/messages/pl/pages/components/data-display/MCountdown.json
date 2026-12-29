@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "Odliczanie do daty na premiery, wyprzedaże, rezerwacje i wydarzenia: dni, godziny, minuty i sekundy z przewijanymi cyframi, w polach lub w jednym wierszu tekstu. Nazwy jednostek pochodzą z <0>Intl</0> w języku twojej aplikacji, więc nie trzeba niczego tłumaczyć. Tyka równo z sekundą na jednym timerze, raz emituje <1>finished</1>, gdy dojdzie do zera, a czytniki ekranu dostają cały pozostały czas jako etykietę <2>role=\"timer\"</2>.",
+ "3s320pv6": "Premiera",
+ "kx8k80o9": "Domyślnie: jedno pole na jednostkę, z jej nazwą pod spodem.",
+ "he6ckzzn": "W tekście",
+ "p2630em9": "Jeden wiersz tekstu, który pasuje do zdania lub banera, w dowolnym rozmiarze.",
+ "3tgbmf3e": "Jednostki",
+ "188brcm9": "Wstępna rezerwacja tylko w godzinach i minutach: dni wliczają się do godzin, a sekundy zaokrąglają w górę do minut.",
+ "e8a6bv47": "Zakończenie i własne sloty",
+ "dq0j448o": "#finished zastępuje odliczanie, gdy dojdzie do zera, a zdarzenie finished jest emitowane raz. Slot domyślny rysuje twoje własne: dostaje days, hours, minutes, seconds, total i finished.",
+ "nsmsfhyb": "<0>finished</0>: raz, gdy dojdzie do zera (nie przy montowaniu, jeśli <1>to</1> już minęło)",
+ "0cdgfvax": "<0>tick</0>: co sekundę, z poszczególnymi częściami",
+ "gdy1qqah": "<0>#default</0>: zastępuje renderowanie; dostaje <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0>: wyświetlany zamiast odliczania, gdy dojdzie do zera",
+ "zuzoampz": "Chwila, do której odlicza: Date, znacznik czasu w ms lub ciąg znaków z datą",
+ "6w2389wf": "Wyświetlane jednostki. Pominięta wlicza się do następnej większej z wyświetlanych (bez dni → 52 godziny), a najmniejsza z wyświetlanych zaokrągla się w górę (30 s do końca bez sekund to 1 min)",
+ "86mtybml": "boxes: każda jednostka we własnym kontenerze z nazwą pod spodem; inline: jeden wiersz tekstu (3d 7h 42m 10s)",
+ "gvxaao4b": "Rozmiar cyfr: title-large, display-small lub display-medium",
+ "1tum2i3c": "Nazwy jednostek, z Intl w języku aplikacji i z właściwą formą liczby mnogiej (1 día, 3 días). Inline bez nazw oddziela je dwukropkami",
+ "osyn2bfp": "Ukrywa początkowe jednostki, dopóki są równe zero (bez „0 dni” na kilka godzin przed końcem); najmniejsza jednostka zawsze pozostaje",
+ "mxwln13s": "Przewija cyfry (MAnimatedNumber); false lub systemowe ograniczenie ruchu po prostu je podmienia",
+ "ofjh3e6f": "Język BCP-47 dla nazw jednostek; domyślnie locale aplikacji (lang)"
+}

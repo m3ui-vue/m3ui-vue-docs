@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "M3 Expressive 的独立切换按钮：选中时自身形状在胶囊形和方形圆角之间变形，按下时进一步压扁，全部由真实的弹簧驱动。与 MSegmentedButton/MButtonGroup 不同，它们是一组选项，而这是单个按钮。",
+ "bhs9tfoy": "基础切换",
+ "tmbxiwfv": "点击感受形状变形：未选中时为胶囊形，选中时变方，按下时圆角短暂收紧。",
+ "vto03r7u": "filled、tonal、elevated 和 outlined。其中 outlined 与众不同：选中时以反转表面颜色整体填充，而不是使用主色/次色色调。",
+ "lrcjgt9l": "与 MButton 相同的 5 档 Expressive 尺寸（xs 到 xl）。",
+ "ii69nw92": "按钮是否选中（v-model）",
+ "cmgcxatf": "视觉样式，命名与 MButton 一致",
+ "8u6n5xlz": "与 MButton 相同的 5 档 Expressive 尺寸",
+ "v0i9l4ei": "显示在标签之前的 Material Symbol 图标名称",
+ "m2po064q": "点击时触发，用于支持 v-model:checked"
+}

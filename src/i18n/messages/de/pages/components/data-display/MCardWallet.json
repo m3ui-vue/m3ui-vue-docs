@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "Eine Brieftasche für Zahlungskarten, wie Google Wallet oder die Kartenansicht einer Banking-App. Die ausgewählte Karte liegt vor einem Stapel (oder in einem Karussell); wische seitwärts durch die Karten, und sie federn an ihren Platz. Jede Karte zeigt Netzwerk, die letzten vier Ziffern, Inhaber und Ablaufdatum auf einer tonalen Farbe, mit einer Form aus M3 Expressive, die aufblüht, wenn die Karte nach vorn kommt. Tippe auf die vorderste Karte, um sie umzudrehen. Die Pfeiltasten wechseln zwischen den Karten, Enter dreht eine um.",
+ "g3pps629": "Deine Karten",
+ "d6ueszgx": "Wische über den Stapel (oder zieh ihn mit der Maus), tippe auf einen Punkt oder auf die vorderste Karte, um ihre Rückseite zu sehen.",
+ "7t9zvr2m": "Karussell, Farben und Formen",
+ "tz6v6y54": "layout=\"carousel\" legt die Karten nebeneinander. Jede Karte wählt ihre tonale Farbe und ihre Expressive-Form.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Nur die letzten vier Ziffern werden angezeigt; fehlt brand, wird das Netzwerk aus number erkannt. color ist eine Schlüsselrolle (gezeichnet als ihr tonaler Container) oder eine beliebige Rolle oder CSS-Farbe; shape ist eine Form aus M3 Expressive",
+ "6mopys15": "Die ID der ausgewählten Karte (v-model)",
+ "pcygbquj": "Die vorderste Karte zeigt ihre Rückseite (v-model:flipped)",
+ "49qnex3p": "Die anderen schauen hinter der vordersten Karte hervor oder liegen nebeneinander, mit den Nachbarn an den Rändern",
+ "cx0nl0fz": "Tippen auf die vorderste Karte (oder Enter / Leertaste) dreht sie um",
+ "8g0jjozq": "Punkte unter den Karten",
+ "cunvckb0": "Barrierefreier Name der Gruppe",
+ "6ikesmp8": "Der Netzwerk-Schriftzug einer Karte, z. B. ein Logo",
+ "3k9vj0uy": "Die ganze Vorderseite einer Karte",
+ "3fxteh1d": "Die Rückseite einer Karte",
+ "aa8k1ipf": "Die ID der ausgewählten Karte",
+ "0oy21fwl": "Die vorderste Karte wurde um- oder zurückgedreht"
+}

@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "With description",
+ "yqn07u3f": "Supporting text under the label; screen readers read it as the description",
+ "xki7p51u": "A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the thumb across: on release it settles to the side it's closer to, or the side you flung it toward. From the keyboard, Space or Enter toggles it.",
+ "2gya75pj": "Toggle switches with labels.",
+ "4d6js38a": "Switch Colors",
+ "zn4ti6ac": "Same 4 named colors as MCheckbox/MRadio, applied to the track, thumb, and on-check icon.",
+ "78kpukzd": "Without Icon",
+ "wc602rsj": "M3 officially has two Switch variants — with a check icon inside the thumb (the default here, for backwards compatibility) and without (actually Compose's own default — pass icon=false to match it).",
+ "khkmu5yd": "Thumb icons",
+ "o0is3q4m": "Compose's thumbContent: checkedIcon and uncheckedIcon put any Material Symbol in the thumb (16dp, SwitchDefaults.IconSize). With an unchecked icon the thumb stays 24dp when off. For anything else, the #thumb slot gets { checked } and keeps the icon colors (on-primary-container on, surface-container-highest off).",
+ "8x9phnuh": "description adds supporting text under the label, read by screen readers as the switch's description.",
+ "vaff30w4": "Toggle state (v-model)",
+ "y5bru1xx": "Disables the switch",
+ "0rg51ecq": "Label text",
+ "vnsuq69p": "Track/thumb color when on",
+ "mp3otnt9": "M3 officially has two Switch variants — with a check icon inside the thumb, and without (Compose's actual default). Set to false for the plain/no-icon variant.",
+ "cvkd0c3l": "Material Symbol in the thumb while on (Compose's thumbContent), in place of the check. Shown even with icon false",
+ "b09inp0p": "Material Symbol in the thumb while off (e.g. close). The thumb then stays 24dp when off instead of shrinking to 16dp, as Compose's does with thumb content",
+ "yhfmidw6": "Inside an MForm or with rules, must be on",
+ "pc62vc9f": "Content drawn inside the thumb, in place of the icons (Compose's thumbContent; scope { checked }). Sized for a 16px icon (SwitchDefaults.IconSize); with it the thumb is 24dp in both states"
+}

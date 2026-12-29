@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Annuler et rétablir",
+ "k8orawlp": "Vos propres contrôles au début",
+ "k6x7bjv9": "Vos propres contrôles à la fin",
+ "cx7e73qi": "La barre d’outils pour aménager un MFloorPlan : déplacer, dessiner un mur, tracer une zone, ajouter une table depuis vos préréglages ou un décor de n’importe quel type, dupliquer, supprimer, annuler et rétablir. Donnez-lui la ref de template du plan, ou placez-la dans son slot <0>#overlay</0>. Votre propre barre d’outils ne demande que quelques lignes avec <1>useFloorPlan()</1>.",
+ "8zarm176": "Vos propres préréglages",
+ "nxu0fi81": "Un tabouret et une banquette à côté des tables habituelles, seulement une partie du décor, et votre propre bouton Fit dans le slot end.",
+ "q6mam9ug": "Le plan, quand la barre d’outils n’est pas dans son slot #overlay",
+ "dmq1pek4": "Ce que propose Ajouter une table : { name?, shape, seats, width, height… } ; [] le masque (tables créées par votre API)",
+ "sg96yovm": "Types de décor proposés (y compris les vôtres, issus de decorKinds)",
+ "9e09qjf2": "Déplacer / mur / zone",
+ "9bjiya8b": "Le menu Organiser : aligne les tables sélectionnées sur un bord ou sur leurs centres, ou en répartit trois ou plus à intervalles réguliers"
+}

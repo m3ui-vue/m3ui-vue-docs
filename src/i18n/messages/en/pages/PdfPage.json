@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "A PDF viewer with search, thumbnails, the outline and annotations, and usePdf for a viewer of your own. From the /pdf entry point, with pdfjs-dist as an optional peer dependency.",
+ "r7tech2m": "A PDF viewer on pdf.js: continuous pages, zoom and pinch, search, thumbnails, outline, and annotations as JSON.",
+ "e0rggzta": "Sign and fill a PDF: signature, initials, date and text fields, several signers, and the signed file."
+}

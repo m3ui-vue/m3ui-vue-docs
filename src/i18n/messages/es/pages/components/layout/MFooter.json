@@ -1,0 +1,15 @@
+{
+ "gf8dlwqo": "Pie de página con slots para la marca, el contenido, los enlaces a redes sociales y una barra inferior. El padding se adapta al tamaño de la pantalla.",
+ "xx1iz8km": "Pie de página simple",
+ "ovf0nl3h": "Pie de página mínimo, solo con una barra inferior para el copyright.",
+ "4s8qxht9": "Pie de página completo",
+ "qsqbymae": "Pie de página completo con marca, columnas de navegación, enlaces a redes sociales y una barra inferior.",
+ "0sfij2td": "Superficie inversa",
+ "4ff6jtjr": "Pie de página oscuro que usa la superficie inversa para contrastar con páginas claras.",
+ "pcy85s96": "Agrega un borde superior (border-outline-variant)",
+ "k2k00m6d": "Color de superficie del fondo",
+ "pu146hn9": "Zona del logo y el eslogan (arriba)",
+ "bc2oysku": "Zona de contenido principal (columnas de navegación, etc.)",
+ "s5vsh4d3": "Botones de icono de redes sociales (fila flex con separación)",
+ "cd2h5n62": "Barra inferior con copyright / enlaces legales (separada por un borde superior)"
+}

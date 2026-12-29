@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Ikona Material Symbol",
+ "yqqtav5u": "Ocena gwiazdkami z krokiem co pół i dowolną ikoną Material Symbol. Nie należy do oficjalnej specyfikacji M3, więc powstała z jego elementów: par ikon wypełnionych i konturowych, warstwy stanu przy najechaniu i naciśnięciu oraz obwódki fokusu. Kliknij lub przeciągnij, aby ocenić (przeciągnij przed pierwszą ikonę, aby wyczyścić), albo ustaw fokus i użyj strzałek, <0>Home</0> i <1>End</1>.",
+ "89uzwut2": "Ocena gwiazdkami z krokiem co pół i własnymi ikonami.",
+ "aow3wnyj": "Własny kolor i rozmiar",
+ "4m7e2avw": "color przyjmuje dowolny kolor CSS, a nie tylko 4 role M3 – a size ustala rozmiar gwiazdki w pikselach.",
+ "8yyybpk9": "Własne ikony",
+ "27l8f0ix": "icon przyjmuje dowolny Material Symbol: niewypełniona część używa jego wersji konturowej, a wypełniona wersji FILL 1, więc połówki działają z każdą ikoną. Każdy wiersz poniżej jest interaktywny, z krokiem co pół.",
+ "yjr099td": "Wartości ułamkowe",
+ "3prsq6br": "Każda wartość ułamkowa jest renderowana dokładnie, co dobrze pokazuje średnią. Działa z dowolną ikoną, nie tylko z gwiazdką.",
+ "cnmp3d1g": "Emitowane, gdy użytkownik ocenia kliknięciem, przeciąganiem lub z klawiatury (v-model). Przeciągnięcie przed pierwszą ikonę emituje 0",
+ "7qhmjz9l": "Bieżąca ocena (v-model)",
+ "uqkcdwxr": "Maksymalna liczba gwiazdek",
+ "xau7719l": "Rozmiar gwiazdki w px",
+ "9kvbsi05": "Tylko do wyświetlania: nie przyjmuje fokusu, ma role=\"img\" z wartością jako etykietą",
+ "0hrix7nj": "Jedna z 4 ról M3 ('primary' | 'secondary' | 'tertiary' | 'error') lub dowolny inny kolor CSS",
+ "ht5tgb7q": "Pozwala wybierać pół gwiazdki (kliknij lewą połowę ikony). Wartości ułamkowe zawsze są renderowane dokładnie, z tym propem lub bez niego",
+ "thi532g6": "Wewnątrz MForm lub z rules wartość 0 (brak oceny) nie przechodzi walidacji"
+}

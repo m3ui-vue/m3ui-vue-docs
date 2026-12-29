@@ -1,0 +1,20 @@
+{
+ "112t01fp": "Um snackbar foi fechado, e como",
+ "mutgpug4": "Um botão de texto; pressioná-lo resolve com 'action'",
+ "fnn8maxa": "Um botão de fechar (✕)",
+ "y5nzuw6g": "4s, 10s, até ser fechado, ou ms. O padrão é short, ou indefinite com uma ação (como no Compose). O tempo não corre enquanto o ponteiro está sobre o snackbar ou o foco está dentro dele",
+ "pbjblq6a": "A estrutura de app do Material 3, uma adaptação do <0>Scaffold</0> do Compose: uma barra de apps superior, o conteúdo rolando entre as barras, uma barra inferior, um botão de ação flutuante 16dp acima dela e um host de snackbars que os mostra um de cada vez acima do FAB, onde o Compose os coloca (ou, com <1>snackbar-placement=\"above-bar\"</1>, logo acima da barra inferior, com o FAB subindo para dar espaço, como no Gmail) e informa se o usuário pressionou a ação. Sem barra inferior, o FAB e o snackbar respeitam a barra de gestos do celular. O elemento que rola é passado ao slot da barra superior, então um <2>MTopAppBar</2> pode se ocultar ou mudar de cor conforme o conteúdo rola. Ele não tem tamanho próprio: defina um (<3>h-dvh</3> para um app inteiro). <4>MAppLayout</4> é a outra estrutura de app, com gaveta de navegação; esta segue o posicionamento e os snackbars do Compose.",
+ "o9fckmoz": "Role a lista: a barra superior se oculta e volta (enter-always). Pressione o botão de arquivar em uma linha: o snackbar aparece acima do FAB, que não sai do lugar (Above bar: logo acima da barra inferior, e o FAB sobe para dar espaço); Undo traz a linha de volta. Experimente as posições do FAB.",
+ "v37iv49r": "Onde fica o FAB: no início, no centro ou no fim, 16dp acima da barra inferior, ou end-overlay, sobre a barra inferior (a 16dp da borda inferior)",
+ "yjnts3lh": "Onde os snackbars aparecem. above-fab (o Scaffold do Compose): acima do FAB, ou da barra inferior quando não há FAB, sem nunca cobrir a barra, e o FAB não sai do lugar. above-bar (Gmail): logo acima da barra inferior, e o FAB sobe para dar espaço",
+ "sgw2cn47": "Mantém o conteúdo, o FAB e o snackbar fora das áreas ocupadas pelo dispositivo (notch, barra de gestos, cantos arredondados), como o contentWindowInsets do Compose: o conteúdo recebe espaçamento nas laterais e, em cima / embaixo, só onde nenhuma barra superior / inferior já cuida disso",
+ "jf1o7feg": "Uma fila de snackbars de useSnackbarHost() (o Scaffold(snackbarHost = { SnackbarHost(hostState) }) do Compose): qualquer código pode chamar o showSnackbar() dela, e o scaffold os mostra no lugar certo. Sem ela, o scaffold tem uma fila própria, acessível por showSnackbar() em uma ref de template. Veja MSnackbarHost para snackbars sem scaffold",
+ "3n3w4uar": "A barra de apps superior. Passe scrollTarget ao scroll-target do MTopAppBar para que seu scroll-behavior acompanhe o conteúdo",
+ "jow0xjuq": "O conteúdo. Rola por conta própria entre as barras",
+ "54kl4lbe": "Uma barra de navegação, barra de apps inferior ou barra de ferramentas",
+ "wnh0ytg3": "O botão de ação flutuante",
+ "qjyz1e7u": "Desenha o snackbar por conta própria (o SnackbarHost(snackbar = ...) do Compose). data é o { message, actionLabel, withDismissAction, duration, actionOnNewLine } do que está visível; chame performAction() ou dismiss() para fechá-lo. Eles continuam aparecendo um de cada vez, animados, no mesmo lugar",
+ "3i07s11u": "Mostra um snackbar (depois dos que já estiverem visíveis) acima do FAB, ou acima da barra inferior com snackbar-placement=\"above-bar\", e se resolve informando como ele foi fechado",
+ "cevj76jx": "Fecha o snackbar que está na tela",
+ "4ve5qn1n": "Coloca a ação (e o botão de fechar) em uma linha própria abaixo da mensagem, para uma mensagem ou um rótulo de ação longo"
+}

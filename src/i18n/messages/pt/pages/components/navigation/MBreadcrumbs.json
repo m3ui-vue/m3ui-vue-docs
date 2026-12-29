@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "Uma trilha de navegação que mostra onde a página atual está em uma hierarquia, com ícones e separadores próprios.",
+ "3qyn5zdf": "Trilha de navegação",
+ "ylu38bcp": "Trilha de navegação com ícones e separadores próprios. O último item é renderizado como texto simples em negrito (não interativo).",
+ "6lxt1mfh": "Item desativado",
+ "hz7z4hov": "Um item com disabled: true é renderizado como texto esmaecido e não interativo, mesmo que não seja o último.",
+ "0co0psoy": "Itens da trilha de navegação (veja o tipo abaixo)",
+ "b79mefwf": "Ícone separador do Material Symbols",
+ "40nltrce": "Emitido quando um item que não é o último nem está desativado é clicado",
+ "6u2zbi2s": "Texto do item",
+ "9jalmxnr": "Caminho da rota (hoje não é usado para renderizar um RouterLink: os cliques emitem select)",
+ "4gx9n4ve": "É renderizado como texto simples, não interativo"
+}

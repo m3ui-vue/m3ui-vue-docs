@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "설명 추가",
+ "yqn07u3f": "레이블 아래의 보조 텍스트. 스크린 리더가 설명으로 읽음",
+ "xki7p51u": "선택적인 레이블, 네 가지 의미별 색상, M3의 두 가지 아이콘 변형을 지원하는 토글 스위치입니다. 클릭하거나 썸을 드래그하세요. 놓으면 더 가까운 쪽이나 튕겨 보낸 쪽에 멈춥니다. 키보드에서는 Space나 Enter로 전환합니다.",
+ "2gya75pj": "레이블이 있는 토글 스위치.",
+ "4d6js38a": "스위치 색상",
+ "zn4ti6ac": "MCheckbox/MRadio와 같은 네 가지 색상 이름을 트랙, 썸, 켜짐 아이콘에 적용합니다.",
+ "78kpukzd": "아이콘 없이",
+ "wc602rsj": "M3에는 공식적으로 두 가지 스위치 변형이 있습니다. 썸 안에 체크 아이콘이 있는 것(하위 호환성을 위해 여기서는 기본값)과 없는 것(Compose의 실제 기본값. 맞추려면 icon=false 전달)입니다.",
+ "khkmu5yd": "썸 아이콘",
+ "o0is3q4m": "Compose의 thumbContent에 해당합니다. checkedIcon과 uncheckedIcon은 썸에 원하는 Material Symbol을 넣습니다(16dp, SwitchDefaults.IconSize). 꺼짐 아이콘이 있으면 꺼져 있을 때도 썸이 24dp를 유지합니다. 그 밖의 콘텐츠는 { checked }를 받는 #thumb slot에 넣으며, 아이콘 색상(켜짐은 on-primary-container, 꺼짐은 surface-container-highest)은 유지됩니다.",
+ "8x9phnuh": "description은 레이블 아래에 보조 텍스트를 추가하며, 스크린 리더가 스위치의 설명으로 읽습니다.",
+ "vaff30w4": "토글 상태(v-model)",
+ "y5bru1xx": "스위치 비활성화",
+ "0rg51ecq": "레이블 텍스트",
+ "vnsuq69p": "켜졌을 때의 트랙/썸 색상",
+ "mp3otnt9": "M3에는 공식적으로 썸 안에 체크 아이콘이 있는 변형과 없는 변형(Compose의 실제 기본값)이 있음. false로 설정하면 아이콘 없는 변형 사용.",
+ "cvkd0c3l": "켜져 있을 때 체크 표시 대신 썸에 표시할 Material Symbol(Compose의 thumbContent). icon이 false여도 표시됨",
+ "b09inp0p": "꺼져 있을 때 썸에 표시할 Material Symbol(예: close). 이때 썸은 꺼져 있어도 16dp로 줄지 않고 24dp를 유지. thumbContent가 있는 Compose와 동일",
+ "yhfmidw6": "MForm 안에 있거나 rules가 있을 때 켜짐 필수",
+ "pc62vc9f": "아이콘 대신 썸 안에 그려지는 콘텐츠(Compose의 thumbContent, 스코프 { checked }). 16px 아이콘에 맞춘 크기(SwitchDefaults.IconSize)이며, 사용하면 두 상태 모두 썸이 24dp"
+}

@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "O botão de alternância independente do M3 Expressive: ao ser marcado, sua forma se transforma de pílula em quadrado de cantos arredondados e, ao pressionar, se comprime ainda mais, tudo com uma mola de verdade. É diferente de MSegmentedButton/MButtonGroup, que são grupos de opções; este é um único botão.",
+ "bhs9tfoy": "Alternância básica",
+ "tmbxiwfv": "Clique para sentir a transformação de forma: pílula quando desmarcado, quadrado quando marcado e, por um instante, mais comprimido enquanto é pressionado.",
+ "vto03r7u": "filled, tonal, elevated e outlined; outlined é o diferente: marcado, ganha preenchimento sólido com uma cor de superfície invertida em vez de um tom primary/secondary.",
+ "lrcjgt9l": "Os mesmos cinco tamanhos expressivos do MButton (de xs a xl).",
+ "ii69nw92": "Se o botão está marcado/selecionado; v-model",
+ "cmgcxatf": "Estilo visual, com os mesmos nomes do MButton",
+ "8u6n5xlz": "Os mesmos cinco tamanhos expressivos do MButton",
+ "v0i9l4ei": "Nome do ícone do Material Symbols exibido antes do rótulo",
+ "m2po064q": "Emitido ao clicar; é o que faz v-model:checked funcionar"
+}

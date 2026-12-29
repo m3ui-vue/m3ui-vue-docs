@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "제목 앞의 Material Symbol",
+ "vc0dz084": "뜯어내는 부분이 있는 티켓입니다. 탑승권, 버스나 기차 승차권, 콘서트나 영화 입장권, 쿠폰에 사용합니다. 양쪽에 홈이 파인 절취선이 반쪽 표를 나누며, 여기에는 보통 스캔할 코드가 들어갑니다. 해당 slot에 <0>MQRCode</0>나 <1>MBarcode</1>를 넣으세요. 홈은 실제로 뚫려 있어(마스크) 어떤 배경 위에서도 잘 어울립니다.",
+ "w9u6g8uq": "탑승권",
+ "oa2901dc": "휴대전화 지갑 앱에서 보이는 방식의 세로 티켓입니다. 시간이 있는 경로, 좌석을 강조한 필드, 반쪽 표의 QR로 구성됩니다.",
+ "a8bzxdsg": "행사 입장권과 버스 승차권",
+ "vywbpc5x": "반쪽 표가 오른쪽에 있는 가로 티켓입니다. 헤더와 색상을 커스텀했으며, 버스 승차권은 transport=\"directions_bus\"를 사용합니다.",
+ "8cq4o1xw": "색상 띠에 표시되는 제목: 항공사, 행사, 영화",
+ "imbqazrl": "제목 아래의 줄",
+ "uct7wd28": "띠의 색상: 역할(primary, secondary, tertiary, error, success) 또는 임의의 CSS 색상",
+ "l3o680yo": "{ code, name?, time? }, 출발지",
+ "bhj31lha": "{ code, name?, time? }, 도착지",
+ "89z8cakw": "from과 to 사이의 Material Symbol(directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? }, 그리드로 표시",
+ "g4nyvbmh": "반쪽 표를 본체 옆에 두거나, 휴대전화 탑승권처럼 아래에 배치",
+ "y8ccpagh": "가로 방향일 때 반쪽 표의 너비",
+ "4rff6mkr": "절취선 양끝 홈의 반경(px)",
+ "2l3x4sns": "띠의 제목 행을 대체(로고, 상태 chip)",
+ "ihf5tyn2": "본체의 콘텐츠, 경로와 필드 아래에 표시",
+ "ydrkf2k3": "뜯어내는 반쪽 표의 콘텐츠: QR, 바코드, 번호"
+}

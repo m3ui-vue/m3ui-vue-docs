@@ -1,0 +1,20 @@
+{
+ "jxalj6du": "Casas decimais dos preços",
+ "3cmlge65": "Um livro de ofertas ao vivo para uma corretora ou uma tela de trading: ofertas de venda e de compra com suas quantidades, totais acumulados e barras de profundidade, e entre elas o último preço e o spread. Os níveis cuja quantidade muda piscam, <0>step</0> agrupa os níveis em faixas maiores, e clicar em um nível o emite, por exemplo para preencher o preço de um formulário de ordem.",
+ "jzv3chxn": "Livro ao vivo com agrupamento",
+ "qlo9mf93": "Dados simulados que se atualizam a cada segundo. Mude o agrupamento; clique em um nível para usar seu preço no formulário de ordem.",
+ "ivs4qi01": "Layout dividido",
+ "d4pxhjha": "layout=\"split\" coloca as ofertas de compra e de venda lado a lado, com as barras de profundidade crescendo a partir do meio. Menos níveis para um widget compacto.",
+ "jvihgffr": "Obrigatório. Ordens de compra como [price, size], em qualquer ordem",
+ "esqkjqe8": "Obrigatório. Ordens de venda como [price, size], em qualquer ordem",
+ "7u3jpkp6": "Níveis exibidos de cada lado",
+ "60zlweoz": "Agrupa os preços em faixas deste tamanho (compra arredonda para baixo, venda para cima)",
+ "jih5c1o7": "Casas decimais das quantidades",
+ "6uxe2a4j": "Último preço negociado, no meio; sua seta segue o valor anterior",
+ "cttjyegs": "Vendas acima das compras, ou lado a lado",
+ "ggcrahun": "Faz piscar os níveis cuja quantidade mudou",
+ "3hmoihsl": "Cor das ofertas de compra",
+ "yicficpc": "Cor das ofertas de venda",
+ "wdcvmoir": "Substitui a linha de último preço / spread",
+ "rmbkhnua": "Um nível foi clicado"
+}

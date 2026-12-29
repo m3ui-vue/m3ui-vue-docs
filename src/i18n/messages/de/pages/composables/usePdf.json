@@ -1,0 +1,19 @@
+{
+ "ph95mk01": "Lädt ein PDF mit pdf.js und stellt bereit, was ein Viewer braucht: die Seiten und ihre Größen, die Gliederung, Metadaten, eine Textsuche über alle Seiten, Vorschaubilder, Download und Druck sowie den Ablauf für Passwörter. MPdfViewer baut darauf auf; verwende es für ein Raster aus Vorschaubildern, eine Suche oder einen eigenen Viewer. Verfügbar über den Einstiegspunkt <0>/pdf</0>, wenn <1>pdfjs-dist</1> installiert ist.",
+ "fqztn0fi": "Vorschaubilder und Suche",
+ "qpmd3j1g": "Jede Seite als Bild und eine Suche durch das ganze Dokument, mit jedem Treffer im Zusammenhang.",
+ "pbddao2d": "Das PDF; ein neues ersetzt das Dokument",
+ "x4q6cbxj": "Ein Passwort, das zuerst probiert wird (alles Weitere regelt needsPassword)",
+ "35s478kr": "Cookies bei einer Cross-Origin-URL mitsenden",
+ "bmdalfka": "Worker-URL von pdf.js, oder einmal setPdfWorker() für die ganze App",
+ "qthio35j": "Der Dokument-Proxy von pdf.js und das Modul pdfjs-dist, sobald geladen",
+ "dcd0slv3": "Ladezustand, Download-Fortschritt (0 bis 1) und der Fehler",
+ "wzn1dvve": "Der Passwortablauf einer verschlüsselten Datei",
+ "r0mnogoq": "Seitenzahl und Größe jeder Seite in Punkt (wird im Hintergrund ergänzt)",
+ "v4jih8ad": "Die Lesezeichen, auf Seiten aufgelöst; Titel, Autor, Datumsangaben…",
+ "204ujvw8": "Alle Treffer auf allen Seiten, mit ihrem Kontext (standardmäßig ohne Beachtung von Groß- und Kleinschreibung und Akzenten)",
+ "n0p83s61": "Ein Bild einer Seite als Objekt-URL, zwischengespeichert",
+ "w4mkvptf": "Der indexierte Text einer Seite oder der Seiten-Proxy von pdf.js",
+ "9ixdnqsu": "Vom Linkziel zur Seite",
+ "mog102oc": "Die Bytes der Datei; speichern; drucken"
+}

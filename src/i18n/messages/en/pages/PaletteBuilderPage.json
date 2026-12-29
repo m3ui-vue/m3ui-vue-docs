@@ -1,0 +1,6 @@
+{
+ "xq4xbfvo": "Pick your seed colors, preview every generated token, and apply the palette to this page in real time. The scheme comes from Google's dynamic color algorithm, the same one the library uses for <0>its seed option</0>, or from the builder's classic algorithm, which keeps very saturated colors closer to the ones you pick. Copy the CSS when you're happy and drop it into your project, or tweak any token by hand first.",
+ "q0a5fdvi": "Component preview",
+ "m42wdrd3": "Every component, in your palette.",
+ "svqxp4in": "All components below react to the active palette in real time — including any custom preview from the builder above (Preview on page)."
+}

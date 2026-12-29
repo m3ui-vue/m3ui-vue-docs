@@ -1,0 +1,20 @@
+{
+ "7k6w3d3y": "Deklaratywne pozycjonowanie absolutne bez klas Tailwind. Obsługuje ręczne przesunięcia, skróty położenia i sterowanie każdą osią osobno. Jako element nadrzędny dla pozycjonowania zastosuj <0>MRelative</0>.",
+ "57cp7sf0": "Ręczne przesunięcia",
+ "bcjg9j4p": "Użyj propsów top, right, bottom, left, aby ustawić dokładną pozycję.",
+ "3hy17z7w": "Nakładka na cały element",
+ "5zodrsar": "Użyj inset, aby wypełnić cały element nadrzędny.",
+ "xpmxeqql": "Skróty położenia",
+ "asyrfqfg": "Użyj placement, aby umieścić element w rogu, przy krawędzi lub na środku bez ręcznych przesunięć.",
+ "ryb9xxcq": "Osobne przesunięcia X / Y",
+ "uzgbo4tm": "Użyj offsetX i offsetY, aby ustawić inną odległość dla każdej osi. Nadpisują ogólny prop offset.",
+ "bt2xnmw2": "Gotowe położenie w rogu lub przy krawędzi",
+ "8mtcymgj": "Odległość od krawędzi przy użyciu placement (dla obu osi)",
+ "0jwi15vk": "Przesunięcie w poziomie – nadpisuje offset dla osi X",
+ "v8f3u6r4": "Przesunięcie w pionie – nadpisuje offset dla osi Y",
+ "drr2pv8l": "Odległość od góry (liczba = px). Domyślnie 8px, gdy nie ustawiono placement ani żadnego z top/right/bottom/left",
+ "mctq5pqu": "Odległość od prawej",
+ "xru168f6": "Odległość od dołu",
+ "nensv0s6": "Odległość od lewej. Domyślnie 8px, gdy nie ustawiono placement ani żadnego z top/right/bottom/left",
+ "ydcyhucv": "Ustawia wszystkie boki na 0"
+}

@@ -1,0 +1,9 @@
+{
+ "jiqgj3kj": "Avisa a quienes usan un lector de pantalla qué cambió cuando nada en la página toma el foco: un borrador guardado, un filtro que dejó 3 resultados, una conexión perdida. Un único par de regiones live compartido por toda la app en lugar de uno por componente, creado de antemano para que se lea el primer mensaje, que se mueve dentro del diálogo abierto para que VoiceOver lo oiga ahí, y tranquilo ante los cambios rápidos: al arrastrar un control deslizante se lee dónde se detuvo, no cada paso. Los propios componentes de la librería anuncian a través de él.",
+ "tg47qcv6": "Lo que oye un lector de pantalla",
+ "q8ufx8cn": "Cada control anuncia algo; el registro de la derecha muestra lo que dijeron las regiones compartidas (activa un lector de pantalla para oírlo). Arrastra el control deslizante: solo se lee dónde se detiene. Copia dos veces: se lee dos veces. El mensaje del diálogo se lee desde dentro del diálogo.",
+ "s7z95ddn": "En tu código",
+ "73d0cqbx": "Hace que los lectores de pantalla lean message mediante dos regiones live que comparte toda la app (una polite, una assertive), creadas en el primer uso para que ya estén en la página cuando llegue el texto. Mientras hay un diálogo abierto se mueven dentro de él: VoiceOver ignora todo lo que está fuera de uno con aria-modal. El mismo mensaje dos veces se lee dos veces; de los mensajes separados por menos de 100 ms, solo se lee el último. useAnnounce() devuelve { announce }",
+ "p04d0oo8": "polite (por defecto) espera a que el lector de pantalla termine; assertive lo interrumpe, para errores y conexiones perdidas",
+ "1by5wyb2": "Vacía la región después de esta cantidad de ms, para que el mensaje no vuelva a aparecer al leer la página"
+}

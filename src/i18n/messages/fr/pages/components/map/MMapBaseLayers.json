@@ -1,0 +1,11 @@
+{
+ "f50ik3o3": "Un sélecteur pour les calques de base du style (ceux que ses conventions marquent comme fonds de carte, avec une vignette chacun), un à la fois ou aucun, d’après l’adaptateur de <0>MMap</0> : <1>genericAdapter</1> avec <2>metadata: { base: true, image }</2> sur n’importe quel style, <3>orvianAdapter()</3> avec <4>isbaselayer</4>, ou le vôtre. Où trouver des fonds de carte : <5>Fonds de carte</5>. Son état est partagé avec <6>MMapLayers</6> et <7>useMapLayers()</7>.",
+ "lcwlh26s": "Des fonds de carte dans un coin",
+ "1h8mm3ix": "Les fonds de carte du style d’exemple sous forme de vignettes dans une carte, dans un MMapControl nu : choisissez-en un, ou aucun.",
+ "cukgdbac": "N’importe quel style, avec genericAdapter",
+ "fdean7ga": "Un style simple avec trois fonds de carte raster (OpenStreetMap, OpenTopoMap et l’imagerie satellite d’Esri) : le metadata de chaque calque indique base: true, plus un titre et une image de vignette. Les calques de base n’apparaissent pas dans la liste de MMapLayers ; children (une liste d’id de calques) regroupe les nombreux calques d’un fond vectoriel sous une seule entrée.",
+ "291y4vlj": "Préfixe des chemins des vignettes (p. ex. /images/) ; les URL complètes restent telles quelles.",
+ "k5mvf04e": "Propose « aucun fond de carte ».",
+ "vdsbyixi": "Les dispose en colonne.",
+ "ad6x7d9p": "La carte, quand le sélecteur est en dehors (un panneau latéral) : la ref de template du MMap. Inutile à l’intérieur du MMap."
+}

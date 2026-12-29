@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "Paso de los minutos",
+ "mdwegmtt": "El selector de hora con desplazamiento de Material 3 Expressive: una rueda de horas y una de minutos, una al lado de la otra, más un selector AM/PM en modo de 12 horas. Arrastra, lanza, usa la rueda del mouse o las flechas del teclado. Se actualiza mientras giran las ruedas, así que ponlo en un diálogo o un formulario para el paso de confirmación. Si buscas un diálogo ya armado con OK/Cancelar y entrada por teclado, usa <0>MTimePicker</0> con <1>mode=\"modal\" picker=\"scroll\"</1>.",
+ "wxne7j0o": "El valor siempre es HH:MM de 24 horas, muestren lo que muestren las ruedas. AM y PM aparecen en el idioma de la app.",
+ "k1l06dau": "use24h muestra 00–23 y quita el selector AM/PM.",
+ "6kb2gyko": "minuteStep limita la rueda de minutos a sus múltiplos, p. ej. cuartos de hora para una reserva.",
+ "mzqlfuff": "Sin contenedor, con botón para alternar",
+ "3apl64hz": "Al llenar el slot toggle se obtiene el TimeScroll sin contenedor de Compose: ruedas más altas y una columna lateral con las píldoras AM/PM y, debajo, el control del slot. MTimePickerInline con mode=\"scroll\" y toggle lo conecta a la entrada por teclado.",
+ "qm7fxf5j": "vibrant usa las formas de M3 Expressive: un separador más angosto y un bloque AM/PM tan alto como las ruedas.",
+ "fdjdeam2": "Hora seleccionada en HH:MM, 24 horas (v-model); null muestra 12:00 AM (00:00 en modo de 24 horas)",
+ "m7l5q3fb": "Rueda de 24 horas (00–23) en lugar de 1–12 con AM/PM",
+ "fsoxup61": "Incremento de minutos; la rueda de minutos solo muestra sus múltiplos",
+ "s3j5f628": "Deshabilita las ruedas y el selector AM/PM",
+ "lzan685t": "Las formas vibrantes de M3 Expressive (TimeScroll(shapes = …) de Compose): un separador de 16dp y un bloque AM/PM de 56 × 120dp a 8dp de distancia (estándar: 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "El TimeScroll(toggle = …) sin contenedor de Compose: un control debajo de AM/PM, en una columna lateral junto a ruedas más altas (136dp, elementos cada 60dp), p. ej. un botón de icono que cambia a la entrada por teclado. Lo usa la prop toggle de MTimePickerInline",
+ "y6hy3okt": "La hora como HH:MM (24 horas), cada vez que cambia una rueda o AM/PM"
+}

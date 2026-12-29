@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "Rozumowanie modelu zwinięte do jednego wiersza: „Myśli…” z połyskiem, gdy trwa, i „Czas myślenia: 12s” po zakończeniu; po rozwinięciu widać tekst rozumowania. Czas jest mierzony od chwili, gdy <0>status</0> przyjmie wartość <1>running</1>, do jego zmiany albo pochodzi z <2>duration</2>. Etykiety pochodzą z locale. To nie jest komponent M3, ale składa się z elementów M3.",
+ "gguq99y7": "Myślenie, potem gotowe",
+ "o6cstxqh": "Uruchom i otwórz nagłówek, aby obserwować napływające rozumowanie; po zakończeniu etykieta pokaże, ile trwało.",
+ "cith1o12": "Rozumowanie trwa (etykieta połyskuje) lub się zakończyło",
+ "61qo33q9": "Tekst rozumowania; możesz też użyć slotu domyślnego. Bez żadnego z nich nagłówek się nie otwiera",
+ "t5kcescb": "Czas trwania w ms. Bez wartości jest mierzony, gdy status to running",
+ "yeh2u7ha": "Zastępuje „Myśli…” / „Czas myślenia: {duration}”",
+ "c7naq0o8": "Material Symbol przed etykietą; pusta wartość go ukrywa",
+ "1lbcl0cv": "Rozwinięta lub zwinięta",
+ "dtkv5kbd": "Rozwinięto lub zwinięto",
+ "dq8lf0yf": "Rozumowanie zamiast tekstu z content",
+ "zbekwvk6": "Zastępuje ikonę początkową"
+}

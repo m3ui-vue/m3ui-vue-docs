@@ -1,0 +1,21 @@
+{
+ "oaet9ig2": "Skala odstępów Material 3 jako klasy narzędziowe Tailwind i zmienne CSS. Opiera się na module 8dp, w którym <0>space-100</0> to 8px, z kilkoma krokami pośrednimi (2, 4, 6, 10…), których używają układy i komponenty. Stosuj ją do odstępów wewnętrznych, odstępów między elementami i marginesów własnych powierzchni, aby pasowały do komponentów.",
+ "da3oal7c": "Skala odstępów",
+ "c8yop4vk": "18 kroków na siatce 8dp",
+ "kmyfjif4": "Każdy krok działa ze wszystkimi klasami odstępów: <0>p-</0>, <1>px-</1>, <2>ps-</2>, <3>gap-</3>, <4>m-</4>, <5>ms-</5>, <6>w-</6>, <7>h-</7>, <8>inset-</8> i resztą. Własna skala liczbowa Tailwind (<9>p-4</9>, <10>gap-2</10>) pozostaje bez zmian.",
+ "nv8o8k1y": "{0}px",
+ "wxixh29v": "{0} × 8dp",
+ "0mo2crjw": "Odstępy wewnętrzne, odstępy między elementami i marginesy",
+ "0hv7vi0x": "Wewnątrz, pomiędzy, na zewnątrz",
+ "anim6yt1": "<0>Odstęp wewnętrzny</0> to miejsce wewnątrz elementu, <1>odstępy między elementami</1> to miejsce pomiędzy elementami kontenera, a <2>marginesy</2> to miejsce na zewnątrz elementu. M3 zaleca odstępy wewnętrzne i odstępy między elementami ustawione na elemencie nadrzędnym zamiast marginesów na każdym elemencie podrzędnym: rozkładają równomiernie wszystko w środku i wymagają mniej tokenów. Krawędź początkowa i końcowa zamieniają się stronami w układzie od prawej do lewej, więc używaj logicznych klas narzędziowych (<3>ps-</3>/<4>pe-</4>, <5>ms-</5>/<6>me-</6>).",
+ "t47aloch": "Szukaj",
+ "ty3k44nk": "Dalej",
+ "urs0msgk": "Na początku kontener ma <0>px-space-200 py-space-100 gap-space-100</0>, a elementy podrzędne nie mają marginesów. Suwaki pozwalają wypróbować inne kroki: paski to odstęp wewnętrzny, a przerywane kontury to elementy podrzędne.",
+ "4dqc5a2q": "Odstęp wewnętrzny inline · {0}",
+ "tnn1fmxi": "Odstęp wewnętrzny block · {0}",
+ "yfu8bvt4": "Odstęp · {0}",
+ "awhsdh6i": "Zdefiniowane w <0>theme.css</0> biblioteki. Nadpisz dowolny z nich we własnym bloku <1>@theme</1>, po importach, aby zmienić wszystkie klasy, które go używają.",
+ "n7qrzoc0": "Dopasowanie do breakpointu",
+ "uro1iag3": "Od telefonu do komputera",
+ "v0axhemn": "Odstępy powinny dopasowywać się do kontekstu, na przykład telefonu lub komputera. Łącz tokeny z wariantami breakpointów albo z <0>useWindowSizeClass</0>, aby kierować się szerokością samego elementu."
+}

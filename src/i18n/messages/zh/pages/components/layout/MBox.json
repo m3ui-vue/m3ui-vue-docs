@@ -1,0 +1,13 @@
+{
+ "9odapyhy": "通用的表面容器，可设置内边距、圆角、高度和边框，适合搭建不值得单独做成组件的临时 layout。",
+ "d0g11qut": "表面变体",
+ "f5k9hqcz": "所有可用的表面颜色选项。",
+ "uo4ndw0o": "高度与边框",
+ "yn5cib0i": "M3 的 0 到 5 级高度（shadow-elevation-1 … shadow-elevation-5 工具类）和边框选项。",
+ "20a7ozga": "表面颜色变体",
+ "y5wqlvtm": "内边距大小",
+ "5xrg0nq8": "圆角",
+ "alp6sg0e": "阴影高度级别（M3 的 0–5 级）",
+ "eyzl1ygi": "显示边框",
+ "qy0g4vhi": "要渲染的 HTML 标签"
+}

@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "Skala typograficzna",
+ "bkaj81pk": "Wyróżniony",
+ "20xtc8dz": "Kolor tekstu",
+ "e8eqdl11": "Wyrównanie tekstu",
+ "rjdhqidj": "Skraca tekst wielokropkiem, gdy się nie mieści",
+ "q1awq1m6": "Renderuje dowolny z 15 wariantów typografii Material 3, z automatycznie dobranym semantycznym tagiem HTML.",
+ "aiha4eoc": "Wszystkie 15 wariantów typografii Material 3.",
+ "7gpeimhn": "M3 Expressive dodaje do każdego stylu wyróżniony odpowiednik: ten sam rozmiar, wysokość wiersza i odstęp między literami, ale większa grubość. Dodaj -emphasized do dowolnego wariantu, np. dla wybranego elementu, ważnej liczby lub głównego nagłówka.",
+ "8ed49ks2": "Kolory i grubość",
+ "xo11xe4o": "Różne połączenia koloru i grubości.",
+ "6p7tukad": "Skracanie",
+ "xrbhylpw": "Skracanie do jednego wiersza i ograniczanie do kilku wierszy.",
+ "7dic27c6": "Wariant ze skali typograficznej Material 3; dodaj -emphasized (headline-large-emphasized…), aby uzyskać grubszy odpowiednik z M3 Expressive",
+ "073pkw0n": "Renderowany tag HTML (dobierany automatycznie według wariantu – h1/h2/h3 dla display/headline, p dla title/body, span dla label)",
+ "27wal95f": "Ogranicza tekst do podanej liczby wierszy",
+ "gd4lui7c": "Nadpisuje grubość czcionki"
+}

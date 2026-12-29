@@ -1,0 +1,8 @@
+{
+ "a2fklest": "Muestra un atajo de teclado como teclas con estilo de chip. Es solo presentación: combina bien con MHotkeys o MCommandPalette para mostrar el atajo que activa una acción.",
+ "5g31d6q3": "Indicación de atajo de teclado",
+ "mold1gny": "Pasa un string delimitado por '+' o un array de teclas.",
+ "euj5m2yh": "Obligatorio. Un string delimitado por '+' (\"Ctrl+Shift+K\") o un array de teclas",
+ "gvm7stve": "Tamaño del chip de cada tecla",
+ "eubsf1fe": "Separador que se renderiza entre las teclas"
+}

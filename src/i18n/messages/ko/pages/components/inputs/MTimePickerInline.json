@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "토글로 선택기와 키보드 입력을 전환할 때 발생. v-model:display-mode에 사용",
+ "l3c7vkge": "페이지에 바로 배치하는 M3의 시간 선택기입니다. 대화상자, 헤드라인, 확인 / 취소가 없는 Compose의 <0>TimePicker</0>(시계 다이얼), <1>TimeInput</1>(시와 분 직접 입력), <2>TimeScroll</2>(휠)에 해당합니다. 값은 변경할 때마다 따라 바뀝니다. 대화상자가 필요하면 <3>MTimePicker mode=\"modal\"</3>을, 드롭다운이 있는 필드가 필요하면 <4>MTimePicker</4>를 사용하세요.",
+ "c4l4eey3": "시계 다이얼",
+ "pqkrbgfv": "시를 고른 다음 분을 고르세요. v-model은 고르는 대로 업데이트됩니다. 키보드: Tab으로 다이얼에 이동하고, 화살표로 둘레를 따라 움직이며, Enter로 선택합니다.",
+ "gyvhqxl6": "키보드 입력",
+ "eofusd3m": "display-mode=\"input\"은 Compose의 TimeInput입니다. 레이블이 붙은 시와 분을 직접 입력하며, 유효해지는 즉시 적용됩니다.",
+ "bw0f9opm": "토글이 있는 컨테이너 없는 스크롤",
+ "9bj3h5xi": "Compose의 UncontainedTimePickerSample입니다. 휠 옆 열에 오전/오후와 키보드 토글이 있으며, 토글을 누르면 직접 입력 필드로 전환했다가 돌아올 수 있습니다.",
+ "no7eudi2": "생동감 있는 스타일, 가로 방향",
+ "ju7bla3k": "vibrant는 M3 Expressive 스타일을 입히고, layout=\"horizontal\"은 다이얼을 시간 필드 옆에 놓습니다(Compose의 TimePickerLayoutType.Horizontal).",
+ "t4unen2j": "시간(24시간 형식 HH:MM, v-model). 변경할 때마다 업데이트. null이면 12:00 표시",
+ "2odkjlzd": "오전/오후가 있는 1–12 대신 24시간제 사용(다이얼 안쪽에 13–23 고리, 휠은 00–23)",
+ "kb3eghet": "다이얼 드래그, 휠, 직접 입력하는 분의 증가 단위",
+ "hobgwn8b": "선택기: 시계 다이얼(Compose의 TimePicker) 또는 스크롤 휠(TimeScroll)",
+ "d2u5um9k": "선택기 또는 키보드 입력(Compose의 TimeInput) 표시. v-model:display-mode",
+ "0fu13uvb": "다이얼의 layout(Compose의 TimePickerLayoutType): 필드가 다이얼 위, 옆, 또는 auto로 뷰포트 방향에 따라 결정",
+ "m59ogxip": "M3 Expressive의 생동감 있는 스타일(Compose의 TimePicker(shapes) / vibrantColors())",
+ "ydtn0blc": "선택기와 키보드 입력을 전환하는 버튼. mode가 scroll이면 Compose의 컨테이너 없는 형태(더 높은 필드, 옆 열에 오전/오후와 토글)이고, 다이얼이면 그 아래에 놓임",
+ "269btl9s": "변경할 때마다의 시간(24시간 형식 HH:MM). v-model에 사용"
+}

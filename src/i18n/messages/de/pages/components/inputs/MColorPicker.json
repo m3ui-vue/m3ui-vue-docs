@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "Ein umrandetes Feld, das eine Farbauswahl als Dropdown öffnet: Fläche für Sättigung/Helligkeit, Farbtonregler, Pipette, Felder für HEX/RGB/HSL, zuletzt verwendete Farben und vorgegebene Farbfelder. Der Wert aktualisiert sich live beim Auswählen; die Vorschau zeigt die Farbe, mit der das Panel geöffnet wurde, neben der neuen (klicke darauf, um zurückzukehren). Pfeiltasten bewegen Fläche und Regler (mit Umschalt in Zehnerschritten).",
+ "um1de0gr": "Farbauswahl",
+ "qitye20j": "Zieh auf der Fläche oder am Farbtonregler, gib einen Wert in HEX, RGB oder HSL ein oder wähle ein Farbfeld. Gewählte Farben erscheinen unter „Zuletzt verwendet“.",
+ "bv5uleeg": "Eigene Vorgaben",
+ "9g8o9tf8": "Überschreibe die 21 vorgegebenen Farbfelder mit deiner eigenen Markenpalette.",
+ "ttyn3rdj": "Deckkraft",
+ "16xf94db": "alpha ergänzt einen Deckkraftregler und ein Feld A; der Wert wird zu #rrggbbaa, wenn die Farbe nicht vollständig deckend ist. Im Panel und im Dialog von mode=\"modal\".",
+ "k7tubzlf": "Mit mode=\"modal\" öffnet das Feld dieselbe Auswahl als Dialog statt als Panel darunter, mit der Beschriftung (oder dialog-title) als Titel; die Farbe ändert sich erst mit „Bestätigen“ statt live wie im Panel. Praktisch auf kleinen Bildschirmen.",
+ "fjbqzh3j": "Ausgewählte Farbe im Hex-Format (v-model): #rrggbb, oder #rrggbbaa, wenn alpha aktiv und die Farbe nicht deckend ist. Aktualisiert sich live beim Auswählen",
+ "pr6k1unk": "Wie sie sich öffnet: als Panel unter dem Feld oder als Dialog mit derselben Auswahl (sein Titel ist die Beschriftung; der Wert ändert sich mit „Bestätigen“); oder auto: in einem kompakten Fenster (unter 600px Breite, ein Smartphone) der Dialog, sonst angedockt",
+ "4tbnkkea": "Titel des Dialogs (mode=\"modal\"); standardmäßig die Beschriftung, dann selectColor aus der Locale",
+ "j7nedrwh": "Vorgegebene Farbfelder im Panel",
+ "lkm6qguc": "Ergänzt einen Deckkraftregler und einen Alphakanal im Wert",
+ "j4xemh9s": "Merkt sich gewählte Farben und zeigt sie über den Vorgaben (localStorage, von allen Farbauswahlen geteilt)",
+ "6wzefr2w": "Wie viele zuletzt verwendete Farben behalten werden",
+ "38npodj0": "Zeigt einen Button, um eine Farbe vom Bildschirm aufzunehmen, sofern der Browser das unterstützt (Chrome, Edge)"
+}

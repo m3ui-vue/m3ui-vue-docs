@@ -1,0 +1,15 @@
+{
+ "onuwaqxy": "MFlow's default node, and a starting point for your own: an M3 card with an icon, a label and a subtitle, plus a handle on each side edges run through (where they arrive and where they leave). It gets a primary outline when selected and lifts while dragged. Use it inside a <0>#node-<type></0> slot to keep the look and the handles and add your own content. From <1>/flow</1>.",
+ "n4j1seey": "Variants and Content",
+ "sfme25pn": "The three card variants, icon colors, and a node of your own with a chip in the trailing slot and a button in the body.",
+ "y8uox6it": "The title",
+ "6jmb2f5r": "A second line",
+ "3v22cx95": "A Material Symbol, in a colored square",
+ "rp0ks8hd": "The M3 card style",
+ "igetx13d": "The icon square's color role",
+ "zh5uv6bz": "Which handles it draws",
+ "35l7ln93": "The handles' sides; default the node's, then MFlow's direction",
+ "j7zmfh6d": "Below the header, inside the card",
+ "bqg5b15t": "Instead of the icon square",
+ "lszhsbah": "At the header's end (a status, a menu button); controls in it don't start a drag"
+}

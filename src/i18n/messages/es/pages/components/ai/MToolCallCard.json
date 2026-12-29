@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Reemplaza la vista de los argumentos",
+ "t5kcescb": "Cuánto tardó, en ms. Si se omite, se mide mientras status es running",
+ "1lbcl0cv": "Abierta o contraída",
+ "dtkv5kbd": "Se abrió o se contrajo",
+ "vnpgtw7v": "Una llamada a una herramienta que hizo un agente de IA, en una tarjeta plegable: su nombre, un spinner mientras se ejecuta, una marca de verificación o un icono de error después, y cuánto tardó. Ábrela para ver los argumentos y el resultado, como árboles <0>MJsonViewer</0> (los strings, como texto normal) o con tus propias vistas mediante slots. No es un componente de M3; está construido con piezas de M3.",
+ "676oc1n4": "En curso, lista, fallida",
+ "jm66xbr1": "Ejecuta la llamada (tarda unos dos segundos) o haz que falle. Abre la tarjeta para ver los argumentos y el resultado.",
+ "o9waskbk": "El nombre de la herramienta (search_web)",
+ "u0c44qyt": "Un título legible en lugar de \"Ejecutando {name}\" / \"Se ejecutó {name}\" / \"{name} falló\"",
+ "adajphss": "Un spinner, una marca de verificación o un icono de error",
+ "jnhhprel": "Los argumentos: un objeto o un array se muestra como árbol JSON; un string, como texto",
+ "fw7wh5pv": "Lo que devolvió, mostrado de la misma forma",
+ "dhod3wux": "Por qué falló, visible en el cuerpo",
+ "jpqrxd01": "Niveles de los árboles JSON expandidos al principio",
+ "3fx9oiqt": "Reemplaza la vista del resultado (una tabla, una vista previa…)",
+ "bd6l5v6n": "Contenido extra al final del cuerpo",
+ "63m4yy9r": "Reemplaza el icono de estado"
+}

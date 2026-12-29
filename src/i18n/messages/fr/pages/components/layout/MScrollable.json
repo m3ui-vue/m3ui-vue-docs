@@ -1,0 +1,20 @@
+{
+ "w1e79qth": "Une zone de défilement délimitée — verticale, horizontale ou dans les deux sens. Elle peut remplacer la barre de défilement du navigateur par une de Material 3 : le fin indicateur de défilement, qui montre seulement où vous en êtes, ou la barre interactive, que vous pouvez faire glisser. Les deux apparaissent pendant le défilement et disparaissent en fondu peu après.",
+ "lr5bhy04": "Directions de défilement",
+ "xkxmpipw": "Zones de défilement délimitées, verticales, horizontales ou dans les deux sens.",
+ "c1stjy4a": "Indicateur de défilement",
+ "0rnfmjpk": "scrollbar=\"indicator\" dessine l’indicateur de défilement de 4px de Material 3 à la place de la barre du navigateur. Faites défiler pour le voir ; il disparaît en fondu 400ms après l’arrêt. Le second reste visible.",
+ "i5carebg": "Barre de défilement interactive",
+ "e3ytw6st": "scrollbar=\"interactive\" dessine la barre de défilement interactive de 8px de Material 3. Faites glisser sa poignée, ou appuyez sur la piste pour y sauter et continuer à glisser. La survoler la garde visible et assombrit la poignée.",
+ "aa9iv5bf": "Couleurs de la barre et état de la poignée",
+ "4m8mr8dt": "scrollbar-colors accepte une couleur (les opacités de Material 3 s’y ajoutent) ou les couleurs par état de Compose, chacune utilisée telle quelle. v-model:thumb-state et l’événement thumbInteraction signalent le survol, l’appui et le glissement de la poignée, comme le thumbInteractionSource de Compose. Survolez la poignée, appuyez dessus et faites-la glisser.",
+ "3gx1tser": "Direction du défilement",
+ "q1c25vhr": "Hauteur fixe (valeur CSS)",
+ "861g1nx6": "Hauteur maximale (valeur CSS)",
+ "3v24c1ny": "La barre de défilement du navigateur, le fin indicateur purement visuel de Material 3, la barre interactive de Material 3 (faites glisser la poignée, appuyez sur la piste pour y sauter), ou aucune",
+ "uzrjr0o7": "Avec l’indicateur ou la barre interactive : ne l’affiche que pendant le défilement (false le garde visible). Survoler la barre interactive la garde visible aussi",
+ "g0vmi4pb": "Couleurs de la barre de défilement. Une couleur CSS est le raccourci : la poignée dans cette couleur, aux 70 % de Material 3 (80 % au survol, 95 % à l’appui ou pendant le glissement). Un objet correspond à InteractiveScrollbarColors de Compose, chaque couleur étant utilisée telle quelle : { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor } ; celles qui manquent gardent leur valeur par défaut (outline à ces opacités, une piste transparente). L’indicateur utilise thumbColor et trackColor",
+ "znuy8m7e": "L’état de la poignée interactive par axe, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, le thumbInteractionSource remonté de Compose). Une fois lié, il pilote aussi l’apparence de la poignée : un état défini de l’extérieur en donne donc un aperçu (l’apparence seulement : désactivez scrollbarFade pour le voir)",
+ "rlev32q8": "Chaque interaction avec la poignée de la barre interactive, telle que Compose les émet dans son thumbInteractionSource : { axis, type, state }, où type est l’un de hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. Un appui sur la piste n’en est pas une (il devient un glissement une fois la poignée sous le pointeur et celui-ci en mouvement)",
+ "nsnyddnt": "Les états des poignées après chaque interaction (v-model:thumb-state)"
+}

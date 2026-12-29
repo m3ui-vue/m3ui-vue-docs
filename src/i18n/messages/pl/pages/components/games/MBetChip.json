@@ -1,0 +1,15 @@
+{
+ "wbxotbza": "Żeton kasynowy z wartością, w kolorze nominału jak w większości kasyn albo w wybranej roli lub własnym kolorze. Ułóż je w stos za pomocą <0>stack</0>; jako przyciski z <1>selected</1> tworzą stojak, na którym gracz wybiera, ile stawia jedno dotknięcie na MRouletteTable.",
+ "m2xzamtq": "Stojak na żetony",
+ "pywrn22q": "Wybierz wartość zakładu.",
+ "9x0tbqhe": "Stosy, kolory i tekst",
+ "2oodfdmh": "<0>click</0>: naciśnięto klikalny żeton",
+ "n0duvz2s": "Wartość żetonu (jego nazwa dostępnościowa, a także kolor, o ile nie ustawiono color)",
+ "8uv3ybfj": "Rola M3 lub dowolny kolor CSS; bez ustawienia według nominału: 1 biały, 5 czerwony, 25 zielony, 100 czarny, 500 fioletowy, 1000 pomarańczowy, 5000 szaroniebieski",
+ "wsakbfck": "Średnica w px",
+ "szrnrpz3": "Liczba żetonów w stosie (rysowanych jest maksymalnie 12)",
+ "bgwjl7op": "Uniesiony, z obwódką primary",
+ "36cuia9v": "Przycisk (także wtedy, gdy ma listener click)",
+ "yiu4sp8n": "Przyciemniony i nieklikalny",
+ "wmx84uj8": "Tekst na żetonie; bez ustawienia: wartość w zwartej postaci zgodnej z locale (1K, 2,5 mil…)"
+}

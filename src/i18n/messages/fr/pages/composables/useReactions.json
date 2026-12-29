@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "Un emoji ou une icône qui surgit et s’envole en se balançant, comme les réactions qui montent sur un direct ou un appel vidéo. Touchez encore et encore pour en obtenir tout un flot. Chacun est animé par le compositeur du navigateur, dans un calque au-dessus de la page qui laisse passer les clics et que les lecteurs d’écran ignorent ; avec les animations réduites, ils ne font qu’apparaître et disparaître en fondu à leur point de départ.",
+ "i2r4d5x1": "Réactions en emoji",
+ "8pszj1gm": "Passez l’événement de clic et l’emoji s’envole depuis le pointeur.",
+ "57xzav3l": "Un bouton J’aime",
+ "a8bebxpl": "Une icône s’envole du centre du bouton à chaque appui, remplie et dans sa couleur.",
+ "npt7ubin": "Une poignée, et en plus grand",
+ "5jdpn39m": "count en envoie plusieurs à la fois, légèrement espacés ; size, distance, duration et sway règlent leur envol. Une icône prend la couleur primary du jeu de couleurs où elle naît.",
+ "7pepm5uf": "Renvoie react(). fireReaction(origin, content, options?) est l’équivalent sous forme de simple fonction, en dehors des composants",
+ "s97e2qte": "Fait s’envoler le contenu depuis le pointeur d’un clic (depuis l’élément pour un clic au clavier), depuis le centre d’un élément ou depuis un point en pixels de la fenêtre d’affichage ; undefined le fait partir du bas de l’écran, au milieu",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "N’importe quel texte : un emoji, '+1', un mot court",
+ "262w842b": "Un Material Symbol, rempli sauf avec filled: false, dans color ou dans la couleur primary du thème là où il naît (celle du MScheme s’il est à l’intérieur)",
+ "2def9vob": "Combien s’envolent ensemble, légèrement espacés (1)",
+ "mx2g88px": "Taille en px (32)",
+ "xjntpjel": "Hauteur parcourue, en px (260)",
+ "je3k4hdl": "Durée de l’envol, en ms (2200)",
+ "xy18wc3e": "Amplitude du balancement de chaque côté, en px (20)"
+}

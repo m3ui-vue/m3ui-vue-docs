@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "Un avatar circulaire : une photo, une icône ou les initiales d’un nom. Si une photo ne se charge pas, l’icône ou les initiales prennent sa place.",
+ "ug5ifs3x": "Avatars",
+ "yjvxw0k9": "Initiales extraites de la prop name. Différentes tailles sont prises en charge.",
+ "glvs8s0u": "Photo et icône",
+ "a3rmjaow": "src affiche une photo (alt vaut le nom par défaut). Si l’URL ne fonctionne pas, l’avatar affiche l’icône ou les initiales plutôt qu’une image cassée. icon affiche un Material Symbol ; le slot par défaut accepte tout autre contenu, rogné en cercle. MListItem et MChatBubble acceptent avatarSrc.",
+ "59kjf227": "Texte de repli",
+ "93pj1irz": "Utilisez la prop fallback pour des initiales personnalisées quand aucun nom n’est disponible.",
+ "jid2zu1b": "Pile d’avatars",
+ "7c1iva5v": "Superposez des avatars avec un espacement négatif pour représenter un groupe.",
+ "ee1pz8d5": "Nom complet — les initiales sont extraites automatiquement (première + dernière). Prioritaire sur fallback",
+ "3cbm0nbv": "Texte personnalisé affiché quand name n’est pas fourni (p. ex. 'AJ'). À défaut des deux, '?'",
+ "en5dbwam": "Taille de l’avatar en px — ajuste aussi la taille de police en proportion (40 %)",
+ "lyxpg3ij": "URL de la photo. Affichée à la place des initiales ; si elle ne se charge pas, l’icône ou les initiales s’affichent",
+ "fvqlhssl": "Texte alternatif de la photo. Par défaut, name ; sans l’un ni l’autre, l’avatar est décoratif",
+ "nymlhqwy": "Material Symbol affiché à la place des initiales (person, group…), quand il n’y a pas de photo"
+}

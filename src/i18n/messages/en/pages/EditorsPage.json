@@ -1,0 +1,12 @@
+{
+ "g8mlxbtp": "Components for editing and displaying code, JSON, markdown, and terminal output.",
+ "ue31afkt": "A syntax-highlighted code editor built on CodeMirror 6.",
+ "zk29zamn": "What changed between two texts: side by side or unified, word highlights, folded context.",
+ "mysrta7s": "Edit an object through a schema, or one inferred from it: grouped, searchable, compact for design tools.",
+ "t0dhiwgb": "A JSON-aware editor with live validation and format/minify shortcuts.",
+ "uuklkhxi": "A read-only, expandable tree view for inspecting JSON data.",
+ "pd8pomsb": "A virtualized log viewer: levels, search with regex, ANSI colors, follow tail, expandable data.",
+ "q4083z0j": "Renders markdown source as styled HTML, with syntax-highlighted code blocks.",
+ "3maxhc60": "A terminal emulator built on xterm.js, static or fully interactive.",
+ "axqjdkpk": "A WYSIWYG editor built on tiptap with a formatting toolbar."
+}

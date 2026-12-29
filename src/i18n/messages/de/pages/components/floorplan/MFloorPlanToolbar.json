@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Rückgängig und Wiederholen",
+ "k8orawlp": "Eigene Steuerelemente am Anfang",
+ "k6x7bjv9": "Eigene Steuerelemente am Ende",
+ "cx7e73qi": "Die Toolbar zum Einrichten eines MFloorPlan: verschieben, eine Wand zeichnen, eine Zone aufziehen, einen Tisch aus deinen Presets oder Deko jeder Art hinzufügen, duplizieren, löschen, rückgängig machen und wiederholen. Gib ihr die Template-Ref des Plans oder setze sie in seinen Slot <0>#overlay</0>. Eine eigene Toolbar sind mit <1>useFloorPlan()</1> nur ein paar Zeilen.",
+ "8zarm176": "Eigene Presets",
+ "nxu0fi81": "Ein Hocker und eine Sitznische neben den üblichen Tischen, nur ein Teil der Deko und ein eigener Fit-Button im Slot end.",
+ "q6mam9ug": "Der Plan, wenn die Toolbar nicht in seinem Slot #overlay liegt",
+ "dmq1pek4": "Was „Tisch hinzufügen“ anbietet: { name?, shape, seats, width, height… }; [] blendet es aus (Tische, die über deine API entstehen)",
+ "sg96yovm": "Angebotene Dekoarten (auch deine eigenen aus decorKinds)",
+ "9e09qjf2": "Verschieben / Wand / Zone",
+ "9bjiya8b": "Das Menü „Anordnen“: richtet die ausgewählten Tische an einer Kante oder an ihren Mitten aus oder verteilt drei und mehr gleichmäßig"
+}

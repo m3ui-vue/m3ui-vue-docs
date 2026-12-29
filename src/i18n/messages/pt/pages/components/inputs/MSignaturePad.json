@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Exposto (via ref de template)",
+ "vnd44ayr": "Um canvas com borda que captura os traços do ponteiro para colher assinaturas. Não há v-model, já que uma assinatura não é um valor simples: obtenha-a pelos eventos ou pelos métodos expostos.",
+ "l37fnwne": "Captura de assinatura",
+ "kuq828c9": "clear(), undo(), isEmpty() e toDataURL() são expostos por uma ref de template: pensados para 2FA/verificação e fluxos de consentimento.",
+ "ydshlxix": "Largura do canvas em px",
+ "1eb2o8jn": "Altura do canvas em px",
+ "6lbuwrir": "Espessura do traço",
+ "1727s7k5": "Cor do traço",
+ "r4qdzy66": "Cor de fundo do canvas",
+ "o8ufdrtj": "Estilo da borda do contêiner",
+ "ibc9algg": "Desativa o desenho",
+ "hvd2j31x": "Dentro de um MForm ou com rules, é obrigatório desenhar uma assinatura (seu valor no formulário é a URL data: do PNG)",
+ "d0ux6874": "Emitido no primeiro pointerdown de um novo traço",
+ "7u03uc2j": "Emitido quando um traço termina, com uma URL data: do canvas em PNG",
+ "915pyz5v": "Emitido junto com end e também depois de undo(), com o mesmo payload de URL data:"
+}

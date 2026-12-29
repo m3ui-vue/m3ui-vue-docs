@@ -1,0 +1,19 @@
+{
+ "adjcupmb": "Ícone do Material Symbols",
+ "yqqtav5u": "Uma entrada de avaliação com estrelas, com meios incrementos e qualquer ícone do Material Symbols. Não faz parte da especificação oficial do M3, então é feita com primitivos do M3: pares de ícones preenchidos/com contorno, uma camada de estado ao passar o cursor e ao pressionar, e um anel de foco. Clique ou arraste para avaliar (arraste para antes do primeiro ícone para limpar) ou, com o foco nela, use as setas, <0>Home</0> e <1>End</1>.",
+ "89uzwut2": "Avaliação com estrelas, com meios incrementos e ícones próprios.",
+ "aow3wnyj": "Cor e tamanho personalizados",
+ "4m7e2avw": "color aceita qualquer string de cor CSS, não só os 4 papéis do M3, e size controla as dimensões da estrela em pixels.",
+ "8yyybpk9": "Ícones personalizados",
+ "27l8f0ix": "icon aceita qualquer Material Symbol: a parte vazia usa seu glifo com contorno e a preenchida, seu glifo com FILL 1, então os meios valores funcionam com todos os ícones. Cada linha abaixo é interativa e tem meios incrementos.",
+ "yjr099td": "Exibição fracionária",
+ "3prsq6br": "Qualquer valor fracionário é desenhado com exatidão, ideal para mostrar uma média. Funciona com qualquer ícone, não só star.",
+ "cnmp3d1g": "Emitido quando o usuário avalia com um clique, arrastando ou pelo teclado (v-model). Arrastar para antes do primeiro ícone emite 0",
+ "7qhmjz9l": "Avaliação atual (v-model)",
+ "uqkcdwxr": "Máximo de estrelas",
+ "xau7719l": "Tamanho da estrela em px",
+ "9kvbsi05": "Só para exibição: não recebe foco e é exposta como role=\"img\" com o valor como rótulo",
+ "0hrix7nj": "Um dos 4 papéis do M3 ('primary' | 'secondary' | 'tertiary' | 'error') ou qualquer outra string de cor CSS",
+ "ht5tgb7q": "Permite valores de meia estrela (clique na metade esquerda de um ícone). Os valores fracionários são sempre desenhados com exatidão, com ou sem esta prop",
+ "thi532g6": "Dentro de um MForm ou com rules, 0 (sem avaliar) não é válido"
+}

@@ -1,0 +1,14 @@
+{
+ "k8orawlp": "Eigene Steuerelemente am Anfang",
+ "k6x7bjv9": "Eigene Steuerelemente am Ende",
+ "8dla3d1q": "Eine Toolbar für MGantt oder MResourceTimeline: Aufgabenliste ein- / ausblenden (MGantt), der Zoom als benannte Maßstäbe, vergrößern und verkleinern, alles einpassen, heute, ein- und ausklappen, rückgängig machen und wiederholen. Setze sie in den jeweiligen Standard-Slot. Bei Fingerbedienung sind ihre Buttons 48 px groß. Aus <0>/gantt</0>.",
+ "lztmulbg": "Mit eigenen Steuerelementen",
+ "o5bnf9m2": "Der Slot end enthält einen Button zum Hinzufügen, der addTasks() des Diagramms aufruft.",
+ "upsim7ge": "Die als Segmented Button angebotenen Maßstäbe; [] blendet ihn aus",
+ "vde3qz2c": "Blendet die Aufgabenliste von MGantt ein / aus (v-model:grid-collapsed)",
+ "2o98p89c": "Buttons zum Verkleinern und Vergrößern",
+ "604p7kho": "Einpassen: zoomt und scrollt so, dass alle Aufgaben in die Breite passen",
+ "yhgvsra0": "Scrollt zu heute",
+ "ho0ymdgk": "„Alle erweitern“ / „Alle reduzieren“, wenn sich etwas einklappen lässt",
+ "9ic914mv": "Rückgängig und Wiederholen (nicht bei readonly)"
+}

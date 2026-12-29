@@ -1,0 +1,10 @@
+{
+ "dlv3iljl": "Mesure de distances et de surfaces sur un <0>MMap</0>, avec son propre contrôle (distance, surface, effacer). Cliquez pour ajouter des points ; un double-clic, Entrée, le premier point ou un nouveau clic sur le bouton actif termine. Les mesures terminées restent modifiables (faites glisser un sommet, ou un point milieu pour en ajouter un), et chaque étiquette de total ou de surface, un chip M3, a un ✕ qui la supprime. Des nombres géodésiques, dans la langue de la page. Pendant la mesure, il a la main sur les clics de la carte : <1>MMapIdentify</1> attend.",
+ "7u5hdevx": "Distances et surfaces",
+ "jbqlas8b": "Choisissez distance ou surface dans son contrôle (en haut à droite) et cliquez sur la carte pour ajouter des points. Chaque changement sort par l’événement change, listé ci-dessous.",
+ "4zcbh9vp": "Expose start(mode), finish(), clear() et remove(index). En plein écran, Échap termine une mesure là où le navigateur le permet (Chromium ; maintenir Échap quitte le plein écran).",
+ "qgt1f38r": "Le mode de mesure (v-model) : définissez-le pour commencer à mesurer depuis votre propre interface.",
+ "lmsowhfr": "Ses boutons (distance, surface, effacer), ou false.",
+ "gb6ucbla": "Le mode a changé (ses boutons, ou une mesure terminée).",
+ "hk48vl8p": "Toutes les mesures, après chaque changement : length en mètres, area en m²."
+}

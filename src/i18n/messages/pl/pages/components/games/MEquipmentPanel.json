@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "Sylwetka postaci: pola wyposażenia wokół figury. Przeciągaj założone przedmioty między polami, które je przyjmują (na zajęte, aby je zamienić). Nadaj jej to samo <0>dragGroup</0> co MInventoryGrid, a przedmioty będą wędrować w obie strony: z torby na pole, aby je założyć (to, co tam było, wraca na miejsce nowego), a z pola do torby, aby je zdjąć. Gdy coś przenosisz, pola, które to przyjmują, świecą się, a pole pod wskaźnikiem pokazuje, czy przedmiot pasuje. Korzysta z wzorca przeciągania biblioteki (przy dotyku długie naciśnięcie, więc strona nadal się przewija); na klawiaturze Delete lub Backspace zdejmuje przedmiot. Nie jest to komponent ze specyfikacji M3.",
+ "xigqei6m": "Załóż wyposażenie",
+ "n8phz4sw": "Torba i sylwetka mają wspólne dragGroup=\"hero\". Załóż Moonblade w miejsce Shortsword, a miecz trafi na dawne pole ostrza; statystyki zmieniają się wraz z wyposażeniem.",
+ "6019kxe7": "Wyposażenie samochodu",
+ "y4yeusrq": "Pasuje dowolna figura: samochód narysowany w slocie silhouette, pola bez reguł accept, rzadkość podana jako kolor CSS. Ustaw fokus na polu i naciśnij Delete, aby zdjąć część.",
+ "b1qnmz8m": "{ id, label, icon? (ikona zastępcza), accept? (typy przedmiotów lub funkcja sprawdzająca), side?: start | end | bottom }",
+ "xfgaanfy": "Założone przedmioty według id pola (v-model); to przedmioty ekwipunku, a ich type decyduje, gdzie pasują",
+ "o8eibwfd": "Wymiana przedmiotów z MInventoryGrid (lub innym panelem) o tym samym dragGroup",
+ "2px2x5nm": "Rozmiar pola w px",
+ "xvmqt5vh": "Bez możliwości zmian",
+ "6haeekg4": "Nazwa dostępnościowa (domyślnie „Ekwipunek” z locale)",
+ "uxxjz97l": "Wyposażenie po zmianie",
+ "ohxxe28d": "Przedmiot trafił na pole (previous: co tam było)",
+ "otn60zpk": "Przedmiot opuścił panel (do ekwipunku albo przez Delete / Backspace)",
+ "jd36jwrb": "Upuszczono na pole, które go nie przyjmuje",
+ "hi8rk7dm": "Kliknięto założony przedmiot",
+ "an8gbxsb": "Figura na środku",
+ "3kg1zlop": "Treść założonego przedmiotu",
+ "43q3h2n5": "Rozbudowany dymek założonego przedmiotu"
+}

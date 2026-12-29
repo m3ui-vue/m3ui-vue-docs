@@ -1,0 +1,17 @@
+{
+ "6q54oc0s": "Envuelve una lista con scroll y emite load cuando un centinela de IntersectionObserver al final se vuelve visible; tú pones la lógica para traer más.",
+ "ghykmk2j": "Scroll infinito",
+ "mdjidluu": "Carga más contenido automáticamente al acercarse al final (desplaza la caja de abajo).",
+ "qr63wvom": "Con disabled no se conecta ningún observer y load nunca se emite: útil para una lista que ya está completa, sin mostrar el mensaje de final.",
+ "9ppwpjll": "Se están cargando más elementos; muestra el slot loading",
+ "1i5aye72": "Desactiva por completo la carga (no se conecta ningún observer)",
+ "84o9wf7x": "Distancia en px hasta el centinela a la que se dispara la carga",
+ "rvuiu07r": "Texto que se muestra mientras carga (por defecto, el texto del locale, 'Cargando...')",
+ "0pw1u9m9": "Texto que se muestra al terminar (por defecto, el texto del locale, 'No hay más elementos')",
+ "bv8lorbd": "No quedan elementos por cargar: muestra el slot end y deja de observar",
+ "3pesndmi": "Se emite cuando el centinela entra en la vista y hay que traer más elementos",
+ "jaiz97in": "La propia lista de contenido",
+ "wjctwyvk": "Indicador de carga propio, visible cuando loading es true",
+ "0hgiedd9": "Contenido propio para el final de la lista, visible cuando ended es true",
+ "5f5v67i9": "Contenido que se muestra cuando no está cargando ni ha terminado (vacío por defecto)"
+}

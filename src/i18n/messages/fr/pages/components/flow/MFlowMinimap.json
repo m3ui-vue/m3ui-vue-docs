@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Où il se place par-dessus le canvas",
+ "wte4q2vt": "Une petite vue d’ensemble d’un MFlow : chaque nœud est un bloc, et la partie visible est encadrée. Cliquez ou faites glisser à l’intérieur pour y déplacer la vue ; la molette zoome. Placez-la dans le slot par défaut de MFlow. À importer depuis <0>/flow</0>.",
+ "5e5y0q1c": "Colorée par statut",
+ "2ttgbada": "Un pipeline plus long que le canvas : la mini-carte colore chaque étape selon son statut avec nodeColor (terminée, en cours, en attente).",
+ "9anurzbh": "Sa taille, en px",
+ "jsg93pee": "Le remplissage d’un nœud, toute couleur CSS ; outline-variant par défaut, primary s’il est sélectionné",
+ "pjbqn001": "Cliquer ou faire glisser à l’intérieur déplace la vue",
+ "79glc2yr": "La molette y contrôle le zoom"
+}

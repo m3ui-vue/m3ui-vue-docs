@@ -1,0 +1,22 @@
+{
+ "ifab4oj5": "Un bandeau défilant sans fin pour les murs de logos, les cours de bourse, les messages d’état ou les cartes d’avis. Le contenu est répété juste assez pour remplir la boîte et la bande avance d’exactement une copie par boucle : ni raccord visible, ni saut. L’animation est une Web Animation exécutée par le compositeur (aucun JavaScript par image) ; elle se met en pause au survol ou au focus, s’estompe sur les bords et s’arrête complètement, pour devenir une simple bande défilable, quand l’utilisateur demande des animations réduites. Ce n’est pas un composant de la spécification M3.",
+ "r38e33mz": "Mur de logos",
+ "vc1x4p5a": "Survolez pour mettre en pause. Le curseur de vitesse ajuste la boucle sans saut.",
+ "263e5vuo": "Cours de la bourse",
+ "v090bab7": "Une bande dense qui défile vers le bord de fin, avec un bouton de pause pour qui la préfère immobile.",
+ "m9bfg0zd": "Cartes d’avis sur deux rangées",
+ "qmo5jla0": "Des cartes avec du vrai contenu ; la deuxième rangée défile dans l’autre sens, plus lentement. Entrez-y avec Tab : le focus met la rangée en pause.",
+ "fh4h1f8u": "Fil d’état vertical",
+ "bruoelr3": "direction=\"up\" dans une boîte avec une hauteur : un tableau d’état qui défile sans arrêt.",
+ "wcw87m3d": "Le sens dans lequel le contenu se déplace : vers le début du sens de lecture (à gauche en LTR, à droite en RTL), vers sa fin, vers le haut ou vers le bas. À la verticale, le marquee a besoin d’une hauteur",
+ "kcxzxcjc": "Vitesse en px par seconde",
+ "q3hqghlb": "Espace entre les éléments, et entre une copie et la suivante (px)",
+ "orz9x1j7": "S’arrête tant que la souris est dessus",
+ "lhbq9v0r": "S’arrête tant qu’un élément à l’intérieur a le focus clavier",
+ "unjgfu1z": "Arrêté (v-model:paused, aussi basculé par le bouton de pause)",
+ "99y96ota": "Estompe le contenu vers les deux bords ; une longueur CSS fixe jusqu’où (48px par défaut)",
+ "mrqylfki": "Affiche un petit bouton pause / lecture à la fin, pour que chacun puisse arrêter le mouvement (WCAG 2.2.2)",
+ "1ibvvxvp": "Nom accessible de la région",
+ "hpzbrb8b": "Les éléments, répétés bout à bout. Toutes les copies après la première sont masquées aux technologies d’assistance et inertes : liens et boutons ne sont donc accessibles qu’une fois",
+ "a6mbk3d8": "Le bouton de pause a été actionné (ou pause() / play() appelée)"
+}

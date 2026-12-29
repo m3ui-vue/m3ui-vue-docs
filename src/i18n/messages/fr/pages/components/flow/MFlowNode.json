@@ -1,0 +1,15 @@
+{
+ "onuwaqxy": "Le nœud par défaut de MFlow, et un point de départ pour les vôtres : une carte M3 avec une icône, un libellé et un sous-titre, plus un point de connexion sur chaque côté que traversent les arêtes (là où elles arrivent et d’où elles partent). Il reçoit un contour primary quand il est sélectionné et se soulève pendant le glissement. Utilisez-le dans un slot <0>#node-<type></0> pour garder l’apparence et les points de connexion, et y ajouter votre contenu. À importer depuis <1>/flow</1>.",
+ "n4j1seey": "Variantes et contenu",
+ "sfme25pn": "Les trois variantes de carte, des couleurs d’icône, et un nœud sur mesure avec un chip dans le slot trailing et un bouton dans le corps.",
+ "y8uox6it": "Le titre",
+ "6jmb2f5r": "Une deuxième ligne",
+ "3v22cx95": "Un Material Symbol, dans un carré coloré",
+ "rp0ks8hd": "Le style de carte M3",
+ "igetx13d": "Le rôle de couleur du carré de l’icône",
+ "zh5uv6bz": "Les points de connexion à dessiner",
+ "35l7ln93": "Les côtés des points de connexion ; par défaut, ceux du nœud, puis direction de MFlow",
+ "j7zmfh6d": "Sous l’en-tête, dans la carte",
+ "bqg5b15t": "À la place du carré de l’icône",
+ "lszhsbah": "À la fin de l’en-tête (un statut, un bouton de menu) ; ses contrôles ne déclenchent pas de glissement"
+}

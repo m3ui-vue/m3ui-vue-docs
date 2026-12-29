@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "El selector “‹ 2/3 ›” bajo un mensaje con varias versiones (se editó, o se regeneró su respuesta). Las flechas llevan la conversación a la versión anterior o siguiente, hasta la respuesta más nueva de esa versión; se oculta solo mientras haya una única versión. Trabaja con la misma lista plana que <0>MConversationTree</0>. No es un componente de M3.",
+ "sc22mb02": "Respuestas regeneradas",
+ "yrszoowo": "Presiona regenerar varias veces y luego retrocede por las versiones.",
+ "bf5djgkp": "La conversación completa (la misma lista que recibe MConversationTree)",
+ "3mk4j28h": "El mensaje de la conversación activa cuyas versiones cambia",
+ "bcakbaa4": "El id de la hoja activa",
+ "r6l810tj": "Se muestra también con una sola versión",
+ "mm7xrduo": "Deshabilita las flechas (mientras llega una respuesta)",
+ "dbiltt64": "La conversación pasó a otra versión (su hoja más nueva)",
+ "3ihg2vcn": "Lo mismo, como evento común"
+}

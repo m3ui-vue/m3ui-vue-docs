@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "Poza MMap (np. w panelu bocznym) przekaż mu mapę: jej ref szablonu albo getter, który go zwraca (() => props.map). Wewnątrz wywołaj go bez argumentów",
+ "ytad84vz": "MMap (jego ref szablonu) lub jego kontekst; do czasu zamontowania wynik jest pusty, a onReady czeka",
+ "m90terlz": "Filtry warstw MMap, które zachowują filtry zapisane już w stylu: warstwa rysująca tylko parki nadal rysuje tylko parki, niezależnie od tego, jaki filtr dołożysz. Na nim zbudowano MMapFilter (chipy z wartościami właściwości); użyj go do każdego innego filtra: zakresu, daty, wyszukiwania, kilku właściwości naraz. Dostępny z punktu wejścia <0>/map</0>.",
+ "nnig459a": "Własny filtr zakresu",
+ "62b23asr": "MSlider w trybie zakresu dla liczby ludności przykładowych dzielnic: na mapie zostają tylko te, które się w nim mieszczą (najedź na nie, aby zobaczyć liczby).",
+ "s3g0zboy": "Wewnątrz <MMap>. Na nim zbudowano MMapFilter",
+ "vsmz3v8e": "Filtruje warstwę wyrażeniem filtra MapLibre, dodatkowo do filtra zapisanego już w stylu (działają oba); null przywraca sam filtr stylu",
+ "9xt2zcb1": "Różne wartości właściwości wśród obiektów warstwy załadowanych na mapie (przy kafelkach wektorowych: tych w widoku), posortowane"
+}

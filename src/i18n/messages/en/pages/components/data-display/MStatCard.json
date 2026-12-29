@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Show a skeleton placeholder instead of the value",
+ "wdurpenx": "A compact metric card — title, value, optional icon, and a trend indicator, with a built-in loading skeleton.",
+ "ogjp346d": "Stat Cards",
+ "kf25uzyb": "Display key metrics with trend indicators and icons.",
+ "6mxjqq7e": "Loading State",
+ "uzskcl67": "Stat card with a skeleton placeholder while data loads.",
+ "o7afpol4": "Footer Slot",
+ "rdkmq916": "Use the #footer slot to append extra content next to the trend row — a link, a secondary metric, anything.",
+ "35do9mlr": "Animated Value",
+ "3k36q75g": "With animated, a numeric value rolls in from 0 when the card appears (a dashboard drawn once its data is already there) and rolls to every new value; format and locale shape it like MAnimatedNumber.",
+ "stij0shz": "Stat label text — required",
+ "lym823kl": "Main stat value — required",
+ "ta31czii": "Material Symbol icon shown in a colored container on the right",
+ "3k79kfw2": "Percentage change — positive shows green/up, negative red/down, zero neutral/flat",
+ "197rgnav": "Text next to the trend indicator (e.g. \"vs last month\"); shown only with a trend",
+ "icmnl83x": "Icon container color",
+ "iirtaaer": "A numeric value rolls in from 0 when the card appears and rolls to each new value (drawn by MAnimatedNumber, with format and locale). Reduced motion shows it at once",
+ "w5d5641j": "Intl.NumberFormat options for a numeric value (currency, percent, compact…), animated or not",
+ "oxtsetue": "BCP-47 language for format; defaults to the app's locale",
+ "2e6u95y3": "The value, drawn your way (replaces the text, or the rolling number with animated)",
+ "9s66xzlc": "Extra content appended after the trend indicator/label row (only rendered when trend or this slot is present)"
+}

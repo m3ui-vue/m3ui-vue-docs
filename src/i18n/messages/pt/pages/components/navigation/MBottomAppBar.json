@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Transbordamento",
+ "09maka7c": "A barra de apps inferior do Material 3: navegação e ações principais na parte inferior de telas pequenas, com um FAB opcional no final. Com <0>flexible</0>, é a barra de apps inferior flexível do Material 3 Expressive, mais baixa e com as ações distribuídas por toda a largura. Ela pode se ocultar enquanto o conteúdo rola para baixo.",
+ "t3do71sh": "Barra de apps inferior com FAB",
+ "n4zgpva7": "80px de altura em surface-container, ações no início e um FAB no final. O FAB usa a cor secundária da barra e fica plano sobre ela.",
+ "ibg065ok": "Um MAppBarRow como conteúdo da barra (o BottomAppBarWithOverflow do Compose): as ações que não cabem ao lado do FAB vão para um menu ⋮. Arraste o canto da moldura.",
+ "t0vqnfsj": "Barra de apps inferior flexível",
+ "5bko7xdu": "A barra flexível do M3 Expressive: 64px, com as ações distribuídas por toda a largura. Escolha como espaçá-las; a segunda barra é uma vibrante, em primary-container.",
+ "l4q7qt80": "Ocultar ao rolar (exit-always)",
+ "ryx4aprv": "Role a lista: a barra se recolhe quando o conteúdo desce e volta quando ele sobe, cedendo seu espaço à lista. Pare no meio do caminho e ela se encaixa na ponta mais próxima. Sem scroll-target, ela segue a janela.",
+ "tcrvom0g": "O FlexibleBottomAppBar do M3 Expressive: 64px em vez de 80px, espaçamento lateral de 16px, ações distribuídas por toda a barra, sem slot de FAB",
+ "y95ly3dm": "Como as ações são distribuídas; fixed as centraliza com 32px entre suas caixas de 48px (40px entre botões de ícone), o FlexibleFixedHorizontalArrangement do Compose",
+ "7nhprogz": "Cor do contêiner: surface-container, ou o contêiner de uma cor para uma barra vibrante",
+ "ra5u2y9a": "exit-always recolhe a barra enquanto o conteúdo rola para baixo e a traz de volta quando rola para cima; se parar no meio do caminho, ela se encaixa na ponta mais próxima",
+ "kmj8fgjw": "O que exit-always segue: um elemento ou um seletor CSS para ele",
+ "lzzvbef5": "Com exit-always, arrastar a própria barra para baixo a recolhe e para cima a traz de volta; ao soltar, ela continua com o impulso e se encaixa, como em uma rolagem (o appBarDragModifier do Compose). A barra fica com o gesto: arrastar a partir dela não rola a página. false desativa",
+ "a04jro0i": "As ações, normalmente MIconButtons",
+ "8dgqyr3q": "Um FAB no final da barra padrão. Um MFab aqui fica secondary e perde a sombra, como o FAB da barra de apps inferior do M3"
+}

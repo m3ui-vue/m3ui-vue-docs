@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Desfazer e refazer",
+ "vj2vkeui": "Uma barra de ferramentas flutuante para um MDrawCanvas: selecionar e deslocar, canetas, borrachas, formas (com um botão de preenchimento), texto, cores (amostras e um seletor de cor para qualquer outra), tamanhos, desfazer e refazer, e excluir enquanto algo está selecionado. Coloque-a no slot padrão da tela; ela fica embaixo, no centro (use estilos na raiz dela para movê-la). De <0>/draw</0>.",
+ "b4ehesuj": "Suas próprias ferramentas e cores",
+ "4ktzdd2c": "Menos ferramentas, uma paleta própria e um botão Fit no slot end que chama o fitView() da tela.",
+ "u17r9pe6": "As ferramentas oferecidas. As canetas, as borrachas e as formas compartilham, cada grupo, um botão (que lembra a última escolhida) com um menu para as demais",
+ "9ignod4b": "Amostras de cor",
+ "gr3n9n7s": "Tamanhos oferecidos",
+ "pth43lw3": "Um botão que abre o MColorPickerModal para qualquer cor; ele mostra a cor quando ela não é uma das amostras",
+ "k8orawlp": "Controles seus no início",
+ "k6x7bjv9": "Controles seus no fim"
+}

@@ -1,0 +1,17 @@
+{
+ "kuqbbzrc": "Flux en direct",
+ "slftyvsz": "Affiche un horodatage sous forme de texte relatif lisible (« il y a 5 minutes », « dans 2 heures ») qui se met à jour tout seul, mis en forme avec l’API native Intl.RelativeTimeFormat. Il rend un élément sémantique <0><time></0>, et le survoler affiche la date absolue complète.",
+ "nhx69mej": "Temps relatif mis à jour automatiquement",
+ "hshuhku4": "La mise en forme vient de l’API native Intl.RelativeTimeFormat : toutes les langues fonctionnent donc sans fichier de locale. Le rendu se rafraîchit à un rythme adapté à l’ancienneté de la valeur : chaque seconde autour de « maintenant », puis de moins en moins, jusqu’à une fois par heure quand elle date de plusieurs jours.",
+ "y6k9iigx": "Publiez quelques messages et laissez-les là : chaque horodatage commence à « maintenant » et avance tout seul, sans aucun minuteur dans votre code. Survolez une heure pour voir la date exacte.",
+ "qwywnl1q": "Compte à rebours qui passe par maintenant",
+ "i9ml1bey": "Une valeur future décompte seconde par seconde (« dans 15 secondes »), passe par « maintenant », puis continue comme une valeur passée (« il y a 5 secondes »), toute seule.",
+ "nnjcnhvf": "Toutes les unités",
+ "zl69g5en": "L’unité est choisie selon la distance à maintenant, des secondes aux années. Les valeurs proches utilisent des mots naturels quand la langue en a : « hier », « demain », « la semaine dernière », « le mois prochain ».",
+ "18uq1pej": "Toutes les langues",
+ "3jto9kv0": "Passez locale à chaque instance, ou laissez-la suivre la locale de l’application, définie dans createM3UI. Les langues qui s’écrivent de droite à gauche, comme l’arabe, fonctionnent aussi.",
+ "75ip05gk": "Formats d’entrée",
+ "8gu5bbkc": "value accepte une chaîne ISO venue directement d’une API, des millisecondes epoch ou une Date.",
+ "5d7xei43": "Obligatoire. L’horodatage à mettre en forme : une chaîne ISO, des millisecondes epoch ou une Date",
+ "l9jbwx1b": "Balise de langue BCP-47 (par exemple 'es-ES'). Par défaut, la locale de l’application (de createM3UI/useLocale), puis celle du navigateur"
+}

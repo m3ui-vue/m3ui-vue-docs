@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "Le raisonnement d’un modèle réduit à une ligne : « Réflexion… » avec un effet de reflet pendant qu’il tourne, « A réfléchi pendant 12s » une fois terminé, et le texte du raisonnement à l’ouverture. Le temps se mesure entre le moment où <0>status</0> passe à <1>running</1> et celui où il change, ou vient de <2>duration</2>. Les libellés viennent de la locale. Ce n’est pas un composant M3 ; il est fait de pièces M3.",
+ "gguq99y7": "En réflexion, puis terminé",
+ "o6cstxqh": "Lancez-le et ouvrez l’en-tête pour voir le raisonnement arriver en streaming ; une fois terminé, le libellé indique le temps qu’il a pris.",
+ "cith1o12": "Raisonne encore (le libellé scintille), ou a terminé",
+ "61qo33q9": "Le texte du raisonnement ; vous pouvez aussi utiliser le slot par défaut. Sans l’un ni l’autre, l’en-tête ne s’ouvre pas",
+ "t5kcescb": "Durée, en ms. Si elle n’est pas définie : mesurée tant que status vaut running",
+ "yeh2u7ha": "Remplace « Réflexion… » / « A réfléchi pendant {duration} »",
+ "c7naq0o8": "Material Symbol avant le libellé ; vide pour aucun",
+ "1lbcl0cv": "Ouverte ou réduite",
+ "dtkv5kbd": "La carte s’est ouverte ou réduite",
+ "dq8lf0yf": "Le raisonnement, à la place du texte de content",
+ "zbekwvk6": "Remplace l’icône de début"
+}

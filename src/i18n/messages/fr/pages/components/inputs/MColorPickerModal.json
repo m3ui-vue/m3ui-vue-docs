@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "Opacité",
+ "lkm6qguc": "Ajoute un curseur d’opacité et un canal alpha à la valeur",
+ "6wzefr2w": "Nombre de couleurs récentes à conserver",
+ "38npodj0": "Affiche un bouton pour prélever une couleur à l’écran, là où le navigateur le permet (Chrome, Edge)",
+ "i1khbhqj": "MColorPickerModal fonctionne toujours, mais sera retiré dans une prochaine version majeure. Utilisez plutôt <0>MColorPicker</0> avec <1>mode=\"modal\"</1>.",
+ "jrz6n3s0": "Le même sélecteur que MColorPicker dans une boîte de dialogue (construite sur MDialog) : zone de saturation/luminosité, curseur de teinte, pipette, champs HEX/RGB/HSL, couleurs récentes et échantillons prédéfinis. La couleur ne s’applique qu’à la confirmation ; l’aperçu la montre à côté de l’originale (cliquez sur celle-ci pour y revenir).",
+ "w51bc2mq": "Sélecteur de couleur modal",
+ "he78l9su": "S’ouvre depuis n’importe quel déclencheur ; v-model ne change que lorsque l’utilisateur confirme.",
+ "wfmz6u56": "alpha ajoute un curseur d’opacité ; la valeur confirmée est #rrggbbaa quand la couleur n’est pas totalement opaque.",
+ "m8z5bv6w": "Couleur sélectionnée au format hexadécimal (v-model) : #rrggbb, ou #rrggbbaa quand alpha est active et que la couleur n’est pas opaque",
+ "ftx3vs3e": "Échantillons de couleur prédéfinis affichés dans la boîte de dialogue",
+ "rdr0sbhi": "Mémorise les couleurs confirmées et les affiche au-dessus des échantillons (localStorage, partagé par tous les sélecteurs)",
+ "932wbqh7": "Émis lorsqu’une couleur est confirmée — alimente v-model. Seulement à la confirmation, pas pendant le glissement"
+}

@@ -1,0 +1,23 @@
+{
+ "pmjot7cc": "Un control táctil en pantalla para juegos web en teléfonos y tabletas: una palanca analógica con zona muerta (o una cruceta), botones frontales ABXY (o A / B), botones superiores, select / start y una palanca derecha opcional. Hecho para varios dedos a la vez: cada grupo sigue su propio puntero, un dedo puede deslizarse por los botones frontales o la cruceta (las diagonales presionan dos direcciones) y la palanca vuelve con un resorte al soltarla. Léelo con eventos (<0>stick</0>, <1>press</1>, <2>release</2>) o consulta <3>state()</3> desde el bucle de tu juego. Respuesta háptica al presionar. Cada control es además un botón de verdad para teclados y lectores de pantalla (Space / Enter lo mantienen presionado, las flechas empujan la palanca con foco). Se mantiene de izquierda a derecha en páginas RTL. No es un componente de la especificación de M3. Se prueba mejor en una pantalla táctil.",
+ "6cclaziy": "Pilota la nave",
+ "gnq3zzt0": "La página consulta state() en cada fotograma: la palanca dirige, mantén B para acelerar y A dispara. La lectura muestra los valores analógicos después de la zona muerta.",
+ "l6zml2m6": "Cruceta retro",
+ "0jafvget": "left=\"dpad\" y right=\"ab\", leídos con eventos press: cada pulsación mueve al héroe una casilla (desliza el pulgar por la cruceta).",
+ "cacp35js": "Doble palanca",
+ "o75f3c1j": "Ambas palancas, los botones superiores y los de menú, leídos con eventos (prueba con los dos pulgares a la vez).",
+ "dpnpe6wm": "Mediante una ref de template: <0>state()</0> devuelve <1>{ left, right, buttons }</1> (las palancas y un Set de los botones presionados) para el bucle de un juego, e <2>isPressed(button)</2>.",
+ "6mlrhic2": "El grupo izquierdo",
+ "kku5bihb": "Botones frontales",
+ "pc09zvpg": "Una segunda palanca analógica junto a los botones frontales",
+ "1rh5ocib": "Botones superiores L y R",
+ "ndc4ejq0": "Select y start en el centro",
+ "xvyqcw9e": "Fracción del radio de la palanca que se lee como 0 (los valores de fuera se reescalan a 0…1)",
+ "6lmf4e5e": "Tamaño de los controles",
+ "vfat955v": "Un toque de respuesta háptica por pulsación (haptic() de la librería, que un contenedor nativo puede reemplazar)",
+ "xkremrbb": "Nombre accesible (por defecto, el del locale: \"Control\")",
+ "iya5nmao": "Se movió una palanca: x hacia la derecha / y hacia abajo en -1…1 (como en la Gamepad API), ángulo en grados",
+ "34e26n2x": "Se presionó un botón: 'a' 'b' 'x' 'y' 'l' 'r' 'start' 'select' 'up' 'down' 'left' 'right'",
+ "5l6b18th": "Se soltó un botón",
+ "b7yp75sj": "Contenido de un botón frontal en lugar de su letra"
+}

@@ -1,0 +1,8 @@
+{
+ "a2fklest": "将键盘快捷键显示为按键样式的 chip。仅用于展示，适合与 MHotkeys 或 MCommandPalette 搭配，显示触发操作的快捷键。",
+ "5g31d6q3": "键盘快捷键提示",
+ "mold1gny": "传入以“+”分隔的字符串，或按键数组。",
+ "euj5m2yh": "必填。以“+”分隔的字符串（\"Ctrl+Shift+K\"），或按键数组",
+ "gvm7stve": "按键 chip 的尺寸",
+ "eubsf1fe": "按键之间渲染的分隔符"
+}

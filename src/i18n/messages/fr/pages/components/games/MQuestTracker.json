@@ -1,0 +1,18 @@
+{
+ "skrcprw0": "Une liste de quêtes, chacune avec ses objectifs (des cases à cocher, ou des compteurs comme 4 / 6 avec leur propre barre), sa progression globale (objectifs obligatoires seulement, les compteurs selon leur fraction), des chips de récompense et un en-tête qui la replie (MCollapse). Quand le dernier objectif obligatoire est rempli, la quête fête l’événement une fois : son badge se transforme en soleil et éclate avec le ressort Expressive, la carte passe à la couleur de succès, <0>complete</0> est émis et annoncé, avec en plus des confettis si <1>celebrate</1> est active. Avec <2>editable</2>, les objectifs peuvent être cochés et comptés. Ce composant ne fait pas partie de la spécification M3.",
+ "izw8qxvb": "Journal de quêtes",
+ "7sebr7kc": "Des objectifs modifiables avec v-model:quests, des quêtes ouvertes avec v-model:expanded, et des confettis à la fin. Terminez les herbes (trois racines de plus, une mousse) pour les voir.",
+ "usdvofcv": "Liste de prise en main",
+ "4cxqo200": "Les mêmes pièces pour la prise en main d’un produit, avec un bouton de récompense dans le slot actions quand tout est terminé.",
+ "4denaufc": "{ id, title, description?, icon?, category?, color?, objectives: { id, label, done? | current? + target?, optional? }[], rewards?: { label, icon?, color? }[] } (v-model:quests avec editable)",
+ "gtn0wp45": "Ids des quêtes ouvertes (v-model:expanded). Sans valeur : toutes ouvertes, gérées en interne",
+ "6y4nsd2b": "Les objectifs à case peuvent être cochés et les compteurs reçoivent des boutons − / +",
+ "r3jqezhr": "Des confettis partent d’une quête quand elle se termine (useConfetti)",
+ "pmgowg3x": "Couleur d’accentuation des quêtes qui n’ont pas la leur : un rôle M3 ou toute couleur CSS",
+ "s8ls1f4n": "Nom accessible (par défaut, « Quêtes », le texte de la locale)",
+ "wb0xal4b": "Un objectif a changé (editable)",
+ "oznwd4ji": "Une quête s’est ouverte ou fermée",
+ "z3lmdh54": "Tous les objectifs obligatoires de la quête sont désormais remplis (une fois par quête terminée)",
+ "fruzq2dx": "Contenu d’une ligne d’objectif à la place de son libellé",
+ "3n3jjiyp": "À la fin d’une quête ouverte : un bouton pour la suivre, l’abandonner ou réclamer la récompense"
+}

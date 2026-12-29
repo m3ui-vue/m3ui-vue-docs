@@ -1,0 +1,8 @@
+{
+ "qy0g4vhi": "HTML tag to render",
+ "s9pyiaad": "Shows or hides content at specific breakpoints using pure CSS (Tailwind's <0>hidden</0>/<1>block</1> utilities) — no JS resize listener.",
+ "a9dljj1z": "Responsive Visibility",
+ "oqmizood": "Show or hide elements at different breakpoints.",
+ "8elif97y": "Show content only at this breakpoint range",
+ "zohtjmzi": "Hide content at this breakpoint range"
+}

@@ -1,0 +1,12 @@
+{
+ "1pjlsd0g": "Prosty filtr jednej warstwy: chipy z wartościami jednej właściwości (podanymi lub odczytanymi z wczytanych obiektów), dodatkowo względem filtra, który styl już ma. Umieść go w karcie, arkuszu lub pasku narzędzi. Powstał na <0>useMapFilter()</0>, z którego zbudujesz też własne filtry (zakres, data, wyszukiwanie).",
+ "w2uf9l78": "Filtrowanie według rodzaju",
+ "zvi0ucht": "Przykładowe miejsca narysowane przez MMapGeoJson (jego warstwa kół to spots-circle), filtrowane według rodzaju z karty w MMapControl bez ramki. Gdy nic nie wybrano, widać wszystkie.",
+ "ysgikqe6": "Id warstwy. Wymagane.",
+ "ljf1s16m": "Właściwość, według której filtruje. Wymagana.",
+ "aem8xxi9": "Wartości do wyboru; domyślnie te z wczytanych obiektów warstwy.",
+ "1v5cgh3u": "Etykiety wartości.",
+ "3ep9rsj0": "Wybrane wartości (v-model). Gdy nic nie wybrano, filtra nie ma.",
+ "mtxk3p0j": "Mapa, gdy chipy są poza nią (panel boczny): ref szablonu komponentu MMap. Zbędne wewnątrz MMap.",
+ "r3m861zk": "Przełączono chip."
+}

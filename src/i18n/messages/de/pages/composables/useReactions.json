@@ -1,0 +1,19 @@
+{
+ "vfoy7ldm": "Ein Emoji oder ein Icon, das aufpoppt und schwankend davonschwebt, so wie Reaktionen über einem Livestream oder Videoanruf aufsteigen. Tippe immer wieder, und es wird ein ganzer Strom daraus. Jedes wird vom Compositor des Browsers animiert, in einer Ebene über der Seite, die Klicks und Screenreader ignorieren; bei reduzierter Bewegung blenden sie nur an ihrem Startpunkt ein und aus.",
+ "i2r4d5x1": "Emoji-Reaktionen",
+ "8pszj1gm": "Übergib das Klick-Event, und es schwebt vom Zeiger aus nach oben.",
+ "57xzav3l": "Ein Gefällt-mir-Button",
+ "a8bebxpl": "Bei jedem Tippen schwebt ein Icon aus der Mitte des Buttons, gefüllt und in seiner Farbe.",
+ "npt7ubin": "Eine Handvoll, und größer",
+ "5jdpn39m": "count schickt mehrere auf einmal los, leicht versetzt; size, distance, duration und sway bestimmen, wie sie schweben. Ein Icon nimmt die Primärfarbe des Schemas an, in dem es startet.",
+ "7pepm5uf": "Gibt react() zurück. fireReaction(origin, content, options?) ist dasselbe als einfache Funktion, außerhalb von Komponenten",
+ "s97e2qte": "Lässt den Inhalt vom Zeiger eines Klicks aufsteigen (bei einem Klick per Tastatur vom Element), von der Mitte eines Elements oder von einem Punkt in Viewport-Pixeln; undefined startet unten in der Mitte des Bildschirms",
+ "pai07ffk": "string | { icon: string; filled?: boolean; color?: string }",
+ "59xtoc56": "Beliebiger Text: ein Emoji, '+1', ein kurzes Wort",
+ "262w842b": "Ein Material Symbol, gefüllt, sofern nicht filled: false, in color oder in der Primärfarbe des Themes am Startpunkt (innerhalb eines MScheme dessen Farbe)",
+ "2def9vob": "Wie viele zusammen aufsteigen, leicht versetzt (1)",
+ "mx2g88px": "Größe in px (32)",
+ "xjntpjel": "Wie weit es aufsteigt, in px (260)",
+ "je3k4hdl": "Wie lange es schwebt, in ms (2200)",
+ "xy18wc3e": "Wie weit es zu jeder Seite schwankt, in px (20)"
+}

@@ -1,0 +1,18 @@
+{
+ "urhrkndh": "Registriert globale Tastenkürzel, solange die Komponente gemountet ist, optional mit einem Overlay, das sie nach Kategorien gruppiert auflistet.",
+ "6cwzlzxk": "Manche Tastenkürzel gehören dem Browser",
+ "ubtzaitf": "Einige Kombinationen verarbeitet der Browser selbst und gibt sie nie an die Seite weiter, ein Kürzel darauf wird also nicht ausgelöst. Strg/Cmd+N, T, W, Q und Tab sowie Strg+Umschalt+N und Strg+Umschalt+P (neues privates Fenster in Firefox) lassen sich gar nicht übernehmen. Andere öffnen in mindestens einem Browser zuerst dessen Werkzeuge: Strg+Umschalt+A, C, I, J, K, O, D, Entf. Nimm lieber Kombinationen, die der Browser in Ruhe lässt, wie Strg/Cmd+K, Strg/Cmd+/, Umschalt+Buchstabe oder einzelne Tasten, und teste sie in Firefox und Chrome.",
+ "eaamvzil": "Tastenkürzel",
+ "9absz9uz": "Registriere globale Tastenkürzel mit einem Overlay, das sie nach dem Feld group gruppiert. Probier irgendwo auf dieser Seite Strg/Cmd+S, Strg/Cmd+/ oder Strg/Cmd+K.",
+ "cs14a4a1": "Sequenzen",
+ "ict4nfa3": "Trenne Schritte mit Leerzeichen für Kürzel im Stil von Gmail: 'g i' wird ausgelöst, wenn i innerhalb einer Sekunde auf g folgt. Eine Taste, die eine Sequenz fortsetzt, gehört zu ihr, daher löst das n einer Sequenz das einfache Kürzel n weiter unten nicht aus. Wie einzelne Tasten werden auch Sequenzen ohne Modifikatortaste ignoriert, während du in ein Feld tippst.",
+ "0y8bk02b": "Deaktiviertes Kürzel",
+ "0zpc8lm5": "Mit disabled bleibt ein Kürzel im Overlay aufgelistet (abgeblendet), wird aber nicht mehr ausgelöst – praktisch, um Kürzel je nach Bedingung umzuschalten, ohne das Array neu aufzubauen.",
+ "r6wdl8mu": "Array der Tastenkombinationen, die global registriert werden – siehe Typ weiter unten",
+ "keemxqfl": "Rendert eine sichtbare Liste der registrierten Kürzel (sonst ist die Komponente unsichtbar und lauscht nur)",
+ "p35k8er1": "Tastenkombination, z. B. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' ist auf dem Mac Cmd, sonst Strg), oder eine durch Leerzeichen getrennte Sequenz davon: 'g i' ist g, dann innerhalb einer Sekunde i",
+ "xkzoght1": "Anzeigename im Overlay",
+ "7b3774b6": "Callback, der beim Drücken der Kombination aufgerufen wird",
+ "d3kgj4ww": "Gruppiert zusammengehörige Kürzel im Overlay",
+ "e4bsjvbe": "Deaktiviert dieses Kürzel vorübergehend, ohne es aus dem Array zu entfernen"
+}

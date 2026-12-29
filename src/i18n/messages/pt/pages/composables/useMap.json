@@ -1,0 +1,19 @@
+{
+ "jvfjqwsd": "O mapa do MMap que envolve o componente, para seus próprios controles, camadas e ferramentas: o Map e o módulo do MapLibre, listeners que se removem por conta própria, uma forma de adicionar suas camadas de novo após uma troca de estilo e uma indicação compartilhada de qual ferramenta é dona dos cliques do mapa. Os componentes de mapa são construídos sobre ele. Disponível no ponto de entrada <0>/map</0>.",
+ "w1xcd39a": "Sua própria ferramenta",
+ "hghn87y0": "Uma ferramenta de soltar marcadores nos controles do mapa (ela ganha o visual do M3 e tooltips como os controles incluídos). Enquanto está ligada, é dona dos cliques por meio de activeTool, então a identificação das camadas de exemplo espera; desligue-a, e clicar em um distrito volta a mostrar os dados dele.",
+ "vcus7tkx": "Suas próprias camadas",
+ "q5bmetl2": "Uma troca de estilo (mapStyle do MMap) remove todas as fontes de dados e camadas que não vieram com o estilo: adicione as suas em onReady e de novo quando styleVersion mudar, como faz o MMapGeoJson.",
+ "09n9ob67": "Cores do tema nas suas camadas",
+ "s3hm3bx2": "Os controles, os popups e tudo o que é HTML recebem o tema por CSS. O que o MapLibre pinta no canvas precisa de valores de cor simples: leia-os dos tokens do tema, e de novo quando o tema, a paleta ou o contraste mudar. É exatamente o que fazem as camadas padrão do MMapGeoJson e o MMapMeasure.",
+ "b9xagkx9": "Fora de um MMap (um painel lateral), passe o mapa: a ref de template dele ou um getter para ela (() => props.map). Dentro de um, chame sem argumentos",
+ "ytad84vz": "O MMap (a ref de template dele) ou seu contexto; até ele ser montado, o resultado fica vazio e onReady espera",
+ "r61jyqas": "Dentro de <MMap>, ou passando um (caso contrário, lança um erro); os listeners são removidos quando o componente é desmontado",
+ "nt6hmynd": "O Map do MapLibre, depois que o estilo carrega (undefined antes disso e no servidor)",
+ "xida9h7l": "O módulo maplibre-gl que o MMap carregou: suas classes (Marker, Popup, LngLatBounds…) sem você precisar importá-lo",
+ "9nbhnauq": "Executa fn quando o mapa existe (na hora, se já existir), nunca antes de o componente ser montado, então as refs de template já estão lá",
+ "q7sn9pp8": "Um listener de evento do mapa (click, moveend, style.load…)",
+ "x9rdj133": "Um listener para as feições de uma camada (click, mouseenter, mousemove…; elas vêm em e.features). Associado ao id da camada, sobrevive às trocas de estilo",
+ "1a4zp6ig": "Aumenta a cada carregamento de estilo: observe-o para adicionar de novo suas fontes de dados e camadas depois que o estilo mudar",
+ "wfqxp1uf": "A ferramenta que é dona dos cliques do mapa (o MMapMeasure define 'measure'). Defina-o enquanto a sua for a dona e volte a null depois: nesse meio-tempo, o MMapIdentify espera"
+}

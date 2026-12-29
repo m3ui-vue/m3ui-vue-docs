@@ -1,0 +1,18 @@
+{
+ "ex3xq7w0": "Emoji reactions under a post, a comment or a message: a chip per emoji with its count, filled while you're one of the people who reacted, and a button with quick reactions plus the full emoji picker. Pressing a chip or picking an emoji toggles your reaction. (For reactions that float up over a video call, see <0>useReactions</0>.)",
+ "yenl5ai9": "On a post",
+ "yloiw7ga": "Press a chip to add or take back your reaction; the add button opens the picker.",
+ "jjl45npa": "In a chat",
+ "9fyxk62l": "size=\"small\" for chat bubbles.",
+ "6hmn0vsy": "The reactions (v-model). With v-model it counts for you",
+ "vittldfq": "A button opening the quick reactions and the emoji picker",
+ "5kqpeh2q": "One-tap reactions at the top of the picker",
+ "uwj3n5fv": "Only show the counts",
+ "kdr3zphz": "small chips (24px) fit chat bubbles; medium are 32px",
+ "lp2gfhao": "The reactions after one was toggled",
+ "swg6nj1r": "An emoji was toggled: send it to your server",
+ "lkr9rmxt": "The emoji",
+ "yq97b9ds": "How many reacted with it",
+ "ed03c6p3": "The current user is one of them (the chip is filled)",
+ "j8aji1y5": "Who reacted, in the chip's tooltip"
+}

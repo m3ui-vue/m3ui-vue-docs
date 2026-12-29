@@ -1,0 +1,15 @@
+{
+ "3uojpehq": "Takes a photo with the device's camera: a live preview, a shutter, front / back switching, then Retake or Use photo. The photo comes out as a Blob to upload and a data URL to show. The camera only starts on a press (or autostart), stops once the photo is used and when the component goes away, and a denied permission says so. It needs https (or localhost). Try it on a phone.",
+ "y3zvbq3w": "A profile photo",
+ "m5m0gtft": "Turn the camera on, take the photo, then use it or retake it. On a phone the back camera starts and the switch button appears.",
+ "iw7qxo8h": "A template ref exposes <0>start()</0>, <1>stop()</1> and <2>capture()</2>.",
+ "92qk2p56": "The photo used (v-model), as a data URL.",
+ "od2p25vg": "Which camera to start with: the back one, or the selfie one (previewed mirrored, saved as is).",
+ "z4gph9og": "The preview's aspect ratio.",
+ "cmvhlc8f": "The photo's format and quality.",
+ "sd46t0gq": "The resolution asked for (the longer side, ideal).",
+ "2rd7e7mr": "Start the camera on mount instead of on a button press (the browser asks for permission either way).",
+ "pcjbweco": "The photo used, or null after Retake.",
+ "32kn1gzy": "{ blob, dataUrl, width, height }: upload the blob.",
+ "2nvvvi7k": "The camera failed; the component already says so."
+}

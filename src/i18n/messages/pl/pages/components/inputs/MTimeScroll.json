@@ -1,0 +1,17 @@
+{
+ "ic4ds7xc": "Krok minut",
+ "mdwegmtt": "Przewijany selektor godziny z Material 3 Expressive: kółko godzin i kółko minut obok siebie, a w trybie 12-godzinnym także przełącznik AM/PM. Przeciągaj, przesuwaj szybkim ruchem, używaj kółka myszy lub strzałek. Wartość zmienia się wraz z obrotem kółek, więc jeśli potrzebujesz potwierdzenia, umieść go w oknie dialogowym lub formularzu. Gotowe okno dialogowe z OK/Anuluj i wpisywaniem z klawiatury to <0>MTimePicker</0> z <1>mode=\"modal\" picker=\"scroll\"</1>.",
+ "wxne7j0o": "Wartość ma zawsze 24-godzinny format HH:MM, niezależnie od tego, co pokazują kółka. AM i PM są w języku aplikacji.",
+ "k1l06dau": "use24h pokazuje 00–23 i usuwa przełącznik AM/PM.",
+ "6kb2gyko": "minuteStep ogranicza kółko minut do wielokrotności tej wartości, np. kwadransów przy rezerwacji.",
+ "mzqlfuff": "Bez kontenera, z przełącznikiem",
+ "3apl64hz": "Wypełnienie slotu toggle daje TimeScroll bez kontenera z Compose: wyższe kółka i boczną kolumnę z pigułkami AM/PM, a pod nimi kontrolką ze slotu. MTimePickerInline z mode=\"scroll\" i toggle podłącza ją do wpisywania z klawiatury.",
+ "qm7fxf5j": "vibrant używa kształtów M3 Expressive: węższego separatora i wyższej kolumny AM/PM, tak wysokiej jak kółka.",
+ "fdjdeam2": "Wybrana godzina w 24-godzinnym formacie HH:MM (v-model); null pokazuje 12:00 AM (00:00 w trybie 24-godzinnym)",
+ "m7l5q3fb": "Kółko 24-godzinne (00–23) zamiast 1–12 z AM/PM",
+ "fsoxup61": "Krok minut; kółko minut pokazuje tylko jego wielokrotności",
+ "s3j5f628": "Wyłącza kółka i przełącznik AM/PM",
+ "lzan685t": "Żywe kształty M3 Expressive (TimeScroll(shapes = …) z Compose): separator 16dp i kolumna AM/PM 56 × 120dp w odległości 8dp (standardowo: 24dp, 52 × 72dp, 4dp)",
+ "sriixl7x": "TimeScroll(toggle = …) bez kontenera z Compose: kontrolka pod AM/PM w bocznej kolumnie obok wyższych kółek (136dp, elementy co 60dp), np. przycisk z ikoną przełączający na wpisywanie z klawiatury. Używa jej prop toggle komponentu MTimePickerInline",
+ "y6hy3okt": "Godzina jako HH:MM (24-godzinna), przy każdej zmianie kółka lub AM/PM"
+}

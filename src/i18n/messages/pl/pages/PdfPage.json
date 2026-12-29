@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "Przeglądarka PDF z wyszukiwaniem, miniaturami, spisem treści i adnotacjami oraz usePdf do budowy własnej przeglądarki. Z punktu wejścia /pdf, z pdfjs-dist jako opcjonalną zależnością peer.",
+ "r7tech2m": "Przeglądarka PDF na pdf.js: strony w trybie ciągłym, powiększanie i gest szczypania, wyszukiwanie, miniatury, spis treści i adnotacje jako JSON.",
+ "e0rggzta": "Podpisz i wypełnij PDF: podpis, parafka, pola daty i tekstu, kilka osób podpisujących i gotowy, podpisany plik."
+}

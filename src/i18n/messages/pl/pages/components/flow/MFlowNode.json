@@ -1,0 +1,15 @@
+{
+ "onuwaqxy": "Domyślny węzeł MFlow i punkt wyjścia dla własnych: karta M3 z ikoną, etykietą i podtytułem oraz z punktem połączenia na każdym boku, przez który biegną połączenia (gdzie dochodzą i skąd wychodzą). Po zaznaczeniu otrzymuje obrys primary, a podczas przeciągania się unosi. Użyj go wewnątrz slotu <0>#node-<type></0>, aby zachować wygląd i punkty połączenia, a dodać własną treść. Z <1>/flow</1>.",
+ "n4j1seey": "Warianty i treść",
+ "sfme25pn": "Trzy warianty karty, kolory ikon oraz własny węzeł z chipem w slocie końcowym i przyciskiem w treści.",
+ "y8uox6it": "Tytuł",
+ "6jmb2f5r": "Drugi wiersz",
+ "3v22cx95": "Ikona Material Symbols w kolorowym kwadracie",
+ "rp0ks8hd": "Styl karty M3",
+ "igetx13d": "Rola koloru kwadratu z ikoną",
+ "zh5uv6bz": "Które punkty połączenia są rysowane",
+ "35l7ln93": "Boki punktów połączenia; domyślnie boki węzła, a potem direction z MFlow",
+ "j7zmfh6d": "Pod nagłówkiem, wewnątrz karty",
+ "bqg5b15t": "Zamiast kwadratu z ikoną",
+ "lszhsbah": "Na końcu nagłówka (status, przycisk menu); umieszczone tu kontrolki nie rozpoczynają przeciągania"
+}

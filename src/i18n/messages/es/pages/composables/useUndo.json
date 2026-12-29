@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Deshacer y rehacer para las acciones de tu app, con el snackbar \"Deshacer\" de Material después de cada una, como cuando Gmail dice \"Conversación archivada · Deshacer\". <0>run()</0> hace una acción y recuerda cómo revertirla; <1>undo()</1> y <2>redo()</2> recorren el historial, también con Ctrl/Cmd+Z. Una acción con <3>commit</3> solo se vuelve definitiva cuando ya no se ofrece Deshacer, así que una eliminación puede esperar antes de avisar a tu servidor.",
+ "3d7laqpa": "Tareas",
+ "8nw7umle": "Elimina una tarea: desaparece al instante, y la petición de abajo solo se envía cuando se cierra el snackbar (o cuando eliminas otra). Deshaz desde el snackbar, los botones o Ctrl+Z; marcar una tarea también se puede deshacer, sin snackbar.",
+ "fkh1gk57": "Devuelve las funciones de abajo. Llámalo en el setup de un componente",
+ "tft9odyv": "Hace la acción y la recuerda. Con un label, muestra un snackbar con Deshacer",
+ "4bglbe9g": "Revierte la última acción",
+ "azqsuwfh": "Vuelve a hacer la última acción deshecha",
+ "l8ih6aqr": "Olvida el historial y confirma lo que esté en espera",
+ "4ar77n3k": "Para habilitar los botones Deshacer y Rehacer",
+ "3vnntt6p": "La hace (y otra vez al rehacer)",
+ "bf62is95": "La revierte",
+ "d8575qtt": "Qué pasó (\"Mensaje archivado\"), en un snackbar con Deshacer. Sin él, no hay snackbar",
+ "d83qpz9h": "La vuelve definitiva cuando ya no se ofrece Deshacer (se cerró el snackbar o llegó la siguiente acción): la petición a tu servidor, cuando do solo ocultó el elemento. Nunca se llama si se deshizo",
+ "h9sczdr0": "Máximo de acciones que se conservan (50)",
+ "o78znm6k": "Ctrl/Cmd+Z deshace, Ctrl/Cmd+Shift+Z o Ctrl+Y rehacen, salvo en campos de texto. true (por defecto) escucha en la ventana, un elemento solo dentro de él, false en ningún lado",
+ "z3lfoiw8": "Cuánto tiempo se queda el snackbar, en ms (6000)",
+ "pbvag28e": "Muestra el snackbar por tu cuenta, p. ej. con showSnackbar() de MScaffold; resuelve true si se presionó Deshacer. Por defecto, useToast()"
+}

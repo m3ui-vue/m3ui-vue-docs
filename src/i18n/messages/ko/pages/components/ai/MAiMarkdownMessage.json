@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "텍스트를 <1>MMarkdown</1>으로 렌더링하는 <0>MAiMessage</0>입니다. 제목, 목록, 표, 인용문, 링크, 구문이 강조된 코드 블록을 지원하며 코드 블록마다 복사 버튼이 있습니다. 청크가 스트리밍될 때마다 다시 렌더링되고, 커서는 마지막 단락을 따라갑니다. 선택적 피어 의존성인 markdown-it이 기본 진입점에 포함되지 않도록 <2>@m3ui-vue/m3ui-vue/markdown</2>에서 제공합니다. 텍스트에 있는 원시 HTML은 절대 렌더링하지 않습니다.",
+ "ra6xkjtq": "스트리밍되는 마크다운",
+ "hy3lv078": "버튼을 눌러 응답을 다시 스트리밍해 보세요. 텍스트가 도착하면서 표, 코드 블록, 인용문이 모습을 갖춥니다.",
+ "ncldod4o": "MAiMessage의 모든 prop(role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error)과 이벤트, 그리고 #content를 제외한 모든 slot",
+ "2vrcg0gg": "줄바꿈 하나를 <br>로 변환",
+ "ru514pke": "일반 텍스트 URL을 링크로 변환"
+}

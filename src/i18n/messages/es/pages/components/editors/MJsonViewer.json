@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Etiquetas personalizadas",
+ "0h6um51t": "Todos los campos son opcionales: los que omitas usan el locale activo",
+ "tm9hmpu7": "Una vista de árbol de solo lectura, expandible en todos sus niveles, para inspeccionar datos compatibles con JSON.",
+ "md1l5b1w": "Visor de JSON",
+ "w1ky9iw4": "Vista de árbol de solo lectura para inspeccionar datos JSON, con nodos que se expanden y contraen.",
+ "shjvonat": "Reemplaza el texto de las unidades en los nodos contraídos con la prop labels, sin depender del locale de la app.",
+ "vxqwuqst": "variant=\"expressive\": botones en píldora cuya flecha gira con un resorte, píldoras de conteo en los nodos contraídos, y booleanos y nulos tonales. Abre y cierra algunos nodos. No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "yl06zpxp": "Datos que se muestran (cualquier valor compatible con JSON)",
+ "k5jh2r9g": "Nombre del nodo raíz",
+ "b3dnbxnp": "Niveles expandidos por defecto",
+ "o8bmppih": "Reemplazos para el texto de resumen de los nodos contraídos (ver el tipo más abajo); por defecto, los de useLocale()",
+ "3psk78wn": "El aspecto: 'standard' es la caja con borde; 'expressive', un mosaico tonal con botones en píldora cuya flecha gira con un resorte, píldoras de conteo en los nodos contraídos, y booleanos y nulos tonales; 'expressive-contained' pone el árbol en un mosaico de superficie dentro de un marco tonal. No es un aspecto de la especificación de M3 (M3 no tiene un componente de editor): está construido con el vocabulario de M3 Expressive que usan las tablas y el calendario. createM3UI({ expressive: true }) lo convierte en el predeterminado.",
+ "253g0sov": "Tamaño de un nodo de array contraído: una plantilla con {count} (admite bloques de plural, ver formatMessage) o una sola palabra que se muestra después del número",
+ "ok8fh5tv": "Tamaño de un nodo de objeto contraído, con el mismo formato que elements"
+}

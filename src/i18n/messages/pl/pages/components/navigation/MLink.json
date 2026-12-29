@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "Link tekstowy, który wie, dokąd prowadzi. Z <0>to</0> jest linkiem RouterLink z vue-router (a w aplikacji bez vue-router zwykłym <1><a href></1>); z <2>href</2> zawsze <3><a></3>. Linki do innych witryn są rozpoznawane po adresie URL i obsługiwane za ciebie: <4>rel=\"noopener noreferrer\"</4>, nowa karta, ikona <5>open_in_new</5> i informacja dla czytników ekranu, że link otwiera nową kartę. Pozostaje elementem w tekście, więc długi link zawija się razem z otaczającymi słowami.",
+ "z2gjokrm": "W ciągłym tekście",
+ "bm0ns37w": "Linki wewnętrzne otwierają się w tej samej karcie; zewnętrzny jest rozpoznawany po adresie URL. Domyślnie są podkreślone, więc link w akapicie nie wyróżnia się samym kolorem.",
+ "gkt7v0jh": "Pobieranie, ikony i kolory",
+ "blk3icel": "download dodaje atrybut i jego ikonę (ciąg znaków to nazwa zapisywanego pliku); newTab otwiera stronę z tej samej witryny w nowej karcie; color przyjmuje rolę lub inherit.",
+ "kgf9ni8d": "Bez podkreślenia",
+ "2a4gt1cs": "underline=\"none\" jest dla linków, które i tak wyraźnie są linkami, np. w stopce lub na liście nawigacji; \"hover\" pokazuje linię tylko pod wskaźnikiem. W ciągłym tekście zachowaj wartość domyślną.",
+ "2usoavos": "Tekst pozostaje czytelny, ale link jest wyłączony: bez href, z aria-disabled i poza kolejnością klawisza Tab.",
+ "3wweuycx": "Lokalizacja vue-router: RouterLink z vue-router, a bez niego <a href> (tylko ciąg znaków)",
+ "mfp3utry": "Zwykły URL, zawsze renderowany jako <a href>",
+ "r0t4dlhi": "Czy prowadzi do innej witryny. Rozpoznawane po adresie URL (bezwzględny adres http(s) na innym hoście); ustaw, aby nadpisać",
+ "6d813ui0": "Otwiera w nowej karcie (target=\"_blank\" z noopener). Domyślnie true dla linków zewnętrznych",
+ "j89ilt8b": "Plik do pobrania: true lub nazwa, pod którą ma zostać zapisany. Pokazuje ikonę pobierania",
+ "epm07vgy": "Początkowa ikona Material Symbols",
+ "24zl6bvf": "Końcowa ikona Material Symbols; false ukrywa automatyczną ikonę open_in_new / download",
+ "5410re61": "Kolor tekstu: rola koloru albo inherit, aby przejąć kolor otaczającego tekstu",
+ "jls5jr0f": "Linki w ciągłym tekście powinny wyróżniać się czymś więcej niż kolorem; hover lub none dla linków, które i tak wyraźnie są linkami (lista nawigacji, stopka)",
+ "wtjeo0j3": "Przygasza tekst i wyłącza link: bez nawigacji, poza kolejnością klawisza Tab",
+ "wvpz8l5q": "Z to i vue-router: zastępuje bieżący wpis w historii",
+ "uc5kdvif": "Natywne kliknięcie (nie jest emitowane, gdy link jest wyłączony)",
+ "8mbw5fgb": "Tekst linku"
+}

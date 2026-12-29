@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "M3 经典的 80dp 底部导航栏：3 到 5 个目的地，每个都由胶囊形指示器中的图标和下方的标签组成，支持徽标、链接和禁用项。选中项的指示器由弹簧驱动，展开并淡入。",
+ "hrs3m976": "底部导航",
+ "ktwekk8y": "移动端底部导航栏，带胶囊形指示器和徽标。selectedIcon 在选中该项时换用另一个图标（Alerts）。",
+ "voynri1l": "选中时填充",
+ "yssh1sg9": "fill-selected 通过 Material Symbols 的 FILL 轴把选中项自己的图标绘制为填充样式，因此无需另外指定 selectedIcon；选中项变化时，填充会平滑过渡。单个项可以用自己的 fillSelected: false 退出（Settings）。这是额外提供的功能，Compose 中没有。",
+ "87r0buaa": "仅显示选中项的标签",
+ "w0tgvejl": ":always-show-label=\"false\" 只显示选中项的标签：图标垂直居中，标签淡入时图标上移。disabled 让项变暗到 38%，且不可选择（Wallet）。",
+ "uvrqghsn": "当前项的值，v-model",
+ "ijt4wlb8": "导航栏各项的数组（参见下方的类型）",
+ "uelfoydf": "显示每一项的标签。为 false 时只有选中项显示标签，图标会上移为它腾出空间（Compose 的 alwaysShowLabel）；未选中的项对辅助技术仍有标签",
+ "k8nnd925": "当页面绘制到底部和两侧的安全区域（手势栏、刘海）之下时，为导航栏添加相应内边距。如果导航栏不在屏幕底部，请关闭",
+ "2yvyee6l": "把选中项的图标绘制为填充样式（Material Symbols 的 FILL 轴，200ms 平滑过渡），无需另外指定 selectedIcon。这是额外提供的功能，Compose 中没有。项的 selectedIcon 优先；项自己的 fillSelected 会覆盖此设置",
+ "u42gupoc": "容器颜色，同 Compose 的 containerColor：M3 角色（'surface-container-high'）或任意 CSS 颜色（'transparent' 表示无）",
+ "m33psn3l": "内容颜色（Compose 的 contentColor）：文字颜色和 --m3-content-color。默认为与 containerColor 搭配的角色（contentColorFor）；各项保持自己的颜色",
+ "drrczgx7": "点击某一项时触发，用于支持 v-model",
+ "g65yh8lf": "该项选中时显示的图标（Compose 换用填充图标）；默认为 icon",
+ "4lxlz74d": "为该项覆盖导航栏的 fillSelected（额外提供的功能，Compose 中没有）",
+ "yy79yhj0": "图标上显示的数字徽标",
+ "tbs1xuql": "显示小圆点徽标，而不是数字",
+ "rq8wxap4": "不可选择：图标和标签变暗到 38%，没有悬停效果"
+}

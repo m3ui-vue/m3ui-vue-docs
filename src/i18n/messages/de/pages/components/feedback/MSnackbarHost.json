@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "M3-Snackbars ohne <0>MScaffold</0> (<1>SnackbarHost</1> und <2>SnackbarHostState</2> aus Compose). <3>useSnackbarHost()</3> erstellt eine Warteschlange, an der jeder Code <4>showSnackbar()</4> aufrufen kann; der Aufruf wartet auf die Snackbar davor und liefert zurück, wie die eigene geschlossen wurde. <5>MSnackbarHost</5> zeigt sie nacheinander, blendet und skaliert sie ein und aus und schließt jede nach ihrer Dauer. Wie der Host in Compose platziert er nichts: Setz ihn dorthin, wo Snackbars erscheinen sollen, z. B. <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>. Auf Modulebene erstellt, bedient eine Warteschlange die ganze App; in einer Komponente erstellt, wird beim Unmount verworfen, was noch übrig ist. <7>MScaffold</7> verwendet denselben Host und nimmt ebenfalls eine Warteschlange an (<8>snackbar-host-state</8>). Für die farbigen Toasts (Erfolg, Warnung, Fehler) siehe <9>useToast()</9>.",
+ "j9ewyirn": "Überall",
+ "29e8q5y3": "Drück die Buttons: Jede Snackbar wartet auf die vorherige. Undo löst das Promise mit 'action' auf.",
+ "f6za6ghw": "Die anzuzeigende Warteschlange (hostState in Compose), aus useSnackbarHost(). Ohne sie erstellt der Host eine eigene, erreichbar über showSnackbar() an einer Template-Ref",
+ "112t01fp": "Eine Snackbar wurde geschlossen, und wie",
+ "da3vdnwm": "Zeichnet die Snackbar selbst (SnackbarHost(snackbar = ...) in Compose). data ist { message, actionLabel, withDismissAction, duration, actionOnNewLine } der angezeigten Snackbar. Weiterhin erscheint immer nur eine, animiert und an derselben Stelle",
+ "orvf5kvn": "Zeigt eine Snackbar nach allen bereits sichtbaren oder wartenden und liefert zurück, wie sie geschlossen wurde: Aktion gedrückt oder verworfen (Zeitablauf, Schließen-Button, dismiss())",
+ "pslc1jxd": "Die Snackbar auf dem Bildschirm (currentSnackbarData in Compose), reaktiv",
+ "bzq1a8l0": "Schließt die sichtbare, als wäre ihre Aktion gedrückt worden ('action')",
+ "z8j4u9du": "Schließt die sichtbare ('dismissed'); die nächste in der Schlange folgt",
+ "5u5py2lg": "Schließt die sichtbare und verwirft die wartenden",
+ "mutgpug4": "Ein Text-Button; ein Druck darauf liefert 'action' zurück",
+ "fnn8maxa": "Ein Schließen-Button (✕)",
+ "y5nzuw6g": "4s, 10s, bis zum Schließen oder ms. Standardmäßig short, mit einer Aktion indefinite (wie in Compose). Die Zeit läuft nicht, solange der Zeiger über der Snackbar oder der Fokus darin ist",
+ "23q65q7o": "Setzt die Aktion (und den Schließen-Button) in eine eigene Zeile, für eine lange Nachricht oder Beschriftung"
+}

@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Custom Labels",
+ "0h6um51t": "All fields optional — unset ones fall back to the active locale",
+ "tm9hmpu7": "A read-only, recursively expandable tree view for inspecting JSON-compatible data.",
+ "md1l5b1w": "JSON Viewer",
+ "w1ky9iw4": "Read-only tree view for inspecting JSON data with expand/collapse.",
+ "shjvonat": "Override the collapsed-node unit text via the labels prop, independent of the app-wide locale.",
+ "vxqwuqst": "variant=\"expressive\": pill toggles whose chevron turns on a spring, count pills on collapsed nodes and tonal booleans and nulls. Open and close a few nodes. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "yl06zpxp": "Data to display (any JSON-compatible value)",
+ "k5jh2r9g": "Name for the root node",
+ "b3dnbxnp": "Levels to expand by default",
+ "o8bmppih": "Overrides for the collapsed-node summary text (see the type below) — defaults come from useLocale()",
+ "3psk78wn": "The look: 'standard' is the outlined box; 'expressive' a tonal tile with pill toggles whose chevron turns on a spring, count pills on collapsed nodes and tonal booleans / nulls; 'expressive-contained' puts the tree in a surface tile inside a tonal frame. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "253g0sov": "Size of a collapsed array node: a template with {count} (plural blocks allowed, see formatMessage), or a bare word shown after the number",
+ "ok8fh5tv": "Size of a collapsed object node, same format as elements"
+}

@@ -1,0 +1,11 @@
+{
+ "mca86gst": "Le carouselParallaxScrollEffect de Compose : sur les éléments d’une simple ligne ou colonne défilante, chaque élément est masqué à l’approche des bords et son contenu se décale à contresens du défilement, une parallaxe qui donne un carrousel sans conteneur aux proportions multiples (éléments de tailles différentes). L’intensité suit les proportions de l’élément, comme dans Compose.",
+ "qqp918w3": "Ligne aux proportions multiples",
+ "pgmdkzxv": "Une ligne d’images de largeurs différentes à défilement horizontal, chacune avec v-carousel-parallax=\"28\". Faites-la défiler : les éléments qui entrent et sortent sont masqués et leur image glisse.",
+ "bl4o9zdh": "Un portage de <0>Modifier.carouselParallaxScrollEffect</0> de Compose (formules de masque, de translation et d’intensité), dessiné avec <1>clip-path</1> et <2>translate</2> ; inversé de droite à gauche",
+ "5zv83ovo": "Elle se place sur les éléments de n’importe quel conteneur de défilement, pas sur MCarousel, dont les éléments ont tous la même taille et sont masqués par ses keylines",
+ "691sr8ve": "Ce qu’accepte v-carousel-parallax",
+ "gpgvgywi": "Rayon des coins du masque (px ou toute longueur CSS), le shape de Compose",
+ "xmelzk4a": "Désactivé",
+ "5w75wh04": "radius, scroller (élément, sélecteur ou fenêtre ; par défaut : l’ancêtre défilant le plus proche), disabled"
+}

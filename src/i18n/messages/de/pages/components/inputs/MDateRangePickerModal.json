@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Welche Tage wählbar sind, zusätzlich zu min/max (SelectableDates.isSelectableDate in Compose): wird mit jedem Tag als YYYY-MM-DD aufgerufen; bei false ist er deaktiviert und wird beim Eintippen abgelehnt",
+ "tbyr53t8": "Der Modus, in dem sie sich öffnet: das Monatsraster oder das Datum zum Eintippen in der Reihenfolge der Locale (initialDisplayMode = DisplayMode.Input in Compose). v-model:display-mode merkt sich die Wahl des Umschalters für das nächste Mal",
+ "f5enj0vo": "Den Zeitraum eintippen",
+ "iktyyv1h": "Die Monate, durch die die Liste scrollt (alle Monate dieser Jahre), und die Jahre, in denen ein eingetipptes Datum liegen darf",
+ "h3uuxdi2": "MDateRangePickerModal funktioniert weiterhin, wird aber in einer späteren Hauptversion entfernt. Verwende stattdessen <0>MDateRangePicker</0> mit <1>mode=\"modal\"</1> oder <2>MDateRangePickerInline</2> in einem <3>MDialog</3>.",
+ "y018dchs": "Eine modale, zentrierte Auswahl für Zeiträume, DateRangePicker aus Compose in einem Dialog: das Monatsraster mit hervorgehobenem Zeitraum oder, über den Umschalter im Kopfbereich, die beiden Daten zum Eintippen, unter einer Zeile mit Schließen-Button und Speichern (angeordnet wie in DateRangePickerSample aus Compose). Das Innenleben ist dasselbe wie bei MDateRangePickerInline (der Picker direkt auf der Seite) und bei MDateRangePicker mit mode=\"modal\".",
+ "2c95b2i9": "Modale Auswahl für Zeiträume",
+ "5f3n2zo0": "Modale Auswahl für Zeiträume. Wähle Start- und Enddatum in einem Dialog, der den Zeitraum hervorhebt. Die Wochentage bleiben oben, während die Monate darunter scrollen. Vollbild auf Smartphones, Dialog in breiteren Fenstern: Ändere die Fenstergröße, während er offen ist, um den Wechsel zu sehen.",
+ "d57xgw3p": "display-mode=\"input\" öffnet sie mit DateRangeInput aus Compose: ein Feld für den Start und eines für das Ende, in der Reihenfolge der Locale. Ein Ende vor dem Start (oder ein Start nach dem Ende) zeigt „Ungültiger Zeitraum“ und wird nicht übernommen.",
+ "qehj6tem": "Ausgewählter Zeitraum (v-model) – siehe Typ DateRange auf der Seite zu MDateRangePicker",
+ "tinisged": "'auto': Vollbild auf Smartphones, Dialog in breiteren Fenstern (Vollbild, solange die kürzere Seite des Fensters höchstens 480px misst, die Regel von MaterialDatePicker aus MDC-Android für Zeiträume), wechselt beim Ändern der Fenstergröße live, ohne die Auswahl zu verlieren. true füllt immer den Bildschirm (DateRangePickerSample in Compose, fillMaxSize); false öffnet immer einen zentrierten, 360px breiten und höchstens 568dp hohen Dialog",
+ "nqhtadl7": "Text des Bestätigungsbuttons – standardmäßig „Speichern“ aus der aktuellen Locale",
+ "0vbokbrl": "Wird ausgelöst, wenn das Enddatum bestätigt wird – Grundlage für v-model"
+}

@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Débordement",
+ "09maka7c": "La barre d’application inférieure de Material 3 : navigation et actions clés en bas des petits écrans, avec un FAB facultatif à la fin. Avec <0>flexible</0>, c’est la barre d’application inférieure flexible de Material 3 Expressive, plus basse, avec les actions réparties sur sa largeur. Elle peut se masquer quand le contenu défile vers le bas.",
+ "t3do71sh": "Barre d’application inférieure avec FAB",
+ "n4zgpva7": "80px de haut sur surface-container, les actions au début et un FAB à la fin. Le FAB prend la couleur secondaire de la barre et repose à plat dessus.",
+ "ibg065ok": "Un MAppBarRow comme contenu de la barre (le BottomAppBarWithOverflow de Compose) : les actions qui ne tiennent pas à côté du FAB passent dans un menu ⋮. Faites glisser le coin du cadre.",
+ "t0vqnfsj": "Barre d’application inférieure flexible",
+ "5bko7xdu": "La barre flexible de M3 Expressive : 64px, avec les actions réparties sur sa largeur. Choisissez leur espacement ; la seconde barre est une version vibrante sur primary-container.",
+ "l4q7qt80": "Masquer au défilement (exit-always)",
+ "ryx4aprv": "Faites défiler la liste : la barre se replie quand le contenu descend et revient quand il remonte, en cédant sa place à la liste. Arrêtez-vous à mi-chemin et elle rejoint l’extrémité la plus proche. Sans scroll-target, elle suit la fenêtre.",
+ "tcrvom0g": "La FlexibleBottomAppBar de M3 Expressive : 64px au lieu de 80px, 16px de marge interne sur les côtés, actions réparties sur la barre, pas de slot pour le FAB",
+ "y95ly3dm": "Répartition des actions ; fixed les centre avec 32px entre leurs boîtes de 48px (40px entre boutons icônes), le FlexibleFixedHorizontalArrangement de Compose",
+ "7nhprogz": "Couleur de conteneur : surface-container, ou le conteneur d’une couleur pour une barre vibrante",
+ "ra5u2y9a": "exit-always replie la barre quand le contenu défile vers le bas et la ramène quand il remonte ; laissée à mi-chemin, elle rejoint l’extrémité la plus proche",
+ "kmj8fgjw": "Ce que suit exit-always : un élément ou un sélecteur CSS qui le désigne",
+ "lzzvbef5": "Avec exit-always, faire glisser la barre elle-même vers le bas la replie et vers le haut la ramène, puis elle poursuit sur son élan et se cale comme après un défilement (l’appBarDragModifier de Compose). La barre capte le geste : un glissement qui commence sur elle ne fait pas défiler la page. false le désactive",
+ "a04jro0i": "Les actions, en général des MIconButton",
+ "8dgqyr3q": "Un FAB à la fin de la barre standard. Un MFab placé ici devient secondaire et perd son ombre, comme le FAB de la barre d’application inférieure de M3"
+}

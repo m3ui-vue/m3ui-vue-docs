@@ -1,0 +1,10 @@
+{
+ "b9xagkx9": "Fora de um MMap (um painel lateral), passe o mapa: a ref de template dele ou um getter para ela (() => props.map). Dentro de um, chame sem argumentos",
+ "ytad84vz": "O MMap (a ref de template dele) ou seu contexto; até ele ser montado, o resultado fica vazio e onReady espera",
+ "m90terlz": "Filtros para as camadas de um MMap que mantêm os filtros que o estilo já tem: uma camada que só desenha parques continua assim, seja qual for o filtro que você aplicar por cima. O MMapFilter (chips para os valores de uma propriedade) é construído sobre ele; use-o para qualquer outro filtro: um intervalo, uma data, uma pesquisa, várias propriedades de uma vez. Disponível no ponto de entrada <0>/map</0>.",
+ "nnig459a": "Seu próprio filtro de intervalo",
+ "62b23asr": "Um MSlider no modo de intervalo sobre a população dos distritos de exemplo: só os que estão dentro dele ficam no mapa (passe o cursor sobre eles para ver os números).",
+ "s3g0zboy": "Dentro de um <MMap>. O MMapFilter é construído sobre ele",
+ "vsmz3v8e": "Filtra uma camada com uma expressão de filtro do MapLibre, somada ao filtro que o estilo já tem (os dois se aplicam); null volta ao filtro do estilo",
+ "9xt2zcb1": "Os valores distintos de uma propriedade entre as feições da camada carregadas no mapa (em tiles vetoriais, as que estão à vista), ordenados"
+}

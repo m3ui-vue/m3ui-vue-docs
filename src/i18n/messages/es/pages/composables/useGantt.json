@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "Historial",
+ "60aotie3": "Tu propia barra de estado",
+ "8c5fui95": "El estado y los controles del MGantt que lo contiene, desde un componente en su slot por defecto. Fuera de él, la ref de template de MGantt expone lo mismo (con sus refs desenvueltos). <0>useResourceTimeline()</0> hace lo mismo para un MResourceTimeline. Desde <1>/gantt</1>.",
+ "8465bp4y": "Lee el final de la ruta crítica y la holgura de la tarea seleccionada; Pull in programa todo lo antes posible.",
+ "cvf0b1u1": "Las tareas tal como se dibujan (con los resúmenes acumulados), la selección, los resúmenes plegados",
+ "9iwuv91j": "La escala con nombre más cercana y el zoom",
+ "t4adpw3t": "Zoom con resorte, alrededor del centro de la vista",
+ "h4hkudze": "Hace scroll hasta una fecha (por defecto, ahora) o una tarea (desplegando lo que la oculta)",
+ "i7zzbtr6": "Pliega los resúmenes",
+ "r08lrjex": "Edición, en pasos que se pueden deshacer (al quitar se van también los hijos y las dependencias que los usan)",
+ "oagg99d6": "Dependencias (link rechaza ciclos y duplicados)",
+ "94g4x5ds": "scheduleTasks sobre las tareas con el calendario de MGantt, se puede deshacer",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, tanto si el diagrama la resalta como si no",
+ "ms4ml104": "El día bajo una x de la página (para soltar algo ahí)",
+ "5mzhjsp9": "Si la lista de tareas está oculta, y ocultarla o mostrarla",
+ "o0pmo3na": "Ajusta el zoom y el scroll para que todas las tareas quepan en el ancho",
+ "z654rz1d": "Las reservas, la selección y los ids que se superponen por encima de su capacidad",
+ "cr59b8v4": "Edición, se puede deshacer",
+ "b3om7bda": "La hora y el recurso bajo un punto de la página"
+}

@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Material Symbol avant le titre",
+ "vc0dz084": "Un billet avec un talon détachable : une carte d’embarquement, un billet de bus ou de train, une entrée de concert ou de cinéma, un bon de réduction. Une ligne perforée avec deux encoches sépare le talon, qui contient en général le code à scanner : placez un <0>MQRCode</0> ou un <1>MBarcode</1> dans son slot. Les encoches sont de vraies découpes (un masque) : le billet fonctionne donc sur n’importe quel fond.",
+ "w9u6g8uq": "Carte d’embarquement",
+ "oa2901dc": "À la verticale, comme dans le portefeuille d’un téléphone : trajet avec les heures, champs avec le siège mis en valeur, et un QR code dans le talon.",
+ "a8bzxdsg": "Entrée d’événement et billet de bus",
+ "vywbpc5x": "À l’horizontale, avec le talon à droite. En-tête et couleur personnalisés ; le billet de bus utilise transport=\"directions_bus\".",
+ "8cq4o1xw": "Titre dans le bandeau coloré : la compagnie aérienne, l’événement, le film",
+ "imbqazrl": "Une ligne sous le titre",
+ "uct7wd28": "Couleur du bandeau : un rôle (primary, secondary, tertiary, error, success) ou n’importe quelle couleur CSS",
+ "l3o680yo": "{ code, name?, time? } du point de départ",
+ "bhj31lha": "{ code, name?, time? } du point d’arrivée",
+ "89z8cakw": "Material Symbol entre from et to (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } dans une grille",
+ "g4nyvbmh": "Talon à côté de la partie principale, ou en dessous comme sur une carte d’embarquement mobile",
+ "y8ccpagh": "Largeur du talon en orientation horizontale",
+ "4rff6mkr": "Rayon des encoches au niveau de la perforation, en px",
+ "2l3x4sns": "Remplace la ligne de titre du bandeau (un logo, un chip d’état)",
+ "ihf5tyn2": "Contenu de la partie principale, sous le trajet et les champs",
+ "ydrkf2k3": "Contenu du talon détachable : un QR code, un code-barres, un numéro"
+}

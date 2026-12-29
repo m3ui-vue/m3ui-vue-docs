@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "O raciocínio de um modelo recolhido em uma linha: “Pensando…” com um brilho enquanto roda, “Pensou por 12s” ao terminar, que se abre para mostrar o texto do raciocínio. O tempo é medido desde que <0>status</0> passa a <1>running</1> até mudar, ou vem de <2>duration</2>. Os rótulos vêm do locale. Não é um componente do M3; é feito com partes do M3.",
+ "gguq99y7": "Pensando, depois concluído",
+ "o6cstxqh": "Inicie-o e abra o cabeçalho para ver o raciocínio chegar em streaming; ao terminar, o rótulo diz quanto tempo levou.",
+ "cith1o12": "Ainda raciocinando (o rótulo brilha), ou concluído",
+ "61qo33q9": "O texto do raciocínio, ou use o slot padrão. Sem nenhum dos dois, o cabeçalho não se abre",
+ "t5kcescb": "Quanto tempo levou, em ms. Se não for definido, é medido enquanto status é running",
+ "yeh2u7ha": "Substitui \"Pensando…\" / \"Pensou por {duration}\"",
+ "c7naq0o8": "Material Symbol antes do rótulo; vazio para nenhum",
+ "1lbcl0cv": "Aberto ou recolhido",
+ "dtkv5kbd": "Foi aberto ou recolhido",
+ "dq8lf0yf": "O raciocínio, em vez do texto de content",
+ "zbekwvk6": "Substitui o ícone inicial"
+}

@@ -1,0 +1,20 @@
+{
+ "27011fp2": "在 <0>MMap</0> 上显示大量点，并聚合为计数气泡：数量越多气泡越大，放大时会拆分；点击气泡（或按 Enter，它们都是按钮）会放大到它拆分为止。气泡是使用主题颜色和字阶的 HTML，因此没有字体的栅格样式也能使用；未聚合的单个点显示为同色圆点。样式更换后会重新添加。",
+ "4js6y000": "2,000 个地点",
+ "u79ouqxi": "科尔多瓦附近虚构的咖啡馆。用滚轮缩放或点击气泡；试着切换颜色、调色板或深色模式。",
+ "trq8hvip": "自定义气泡及其内容",
+ "m0tvy7so": "#cluster slot 负责绘制每个气泡（带计数和缩放图标的胶囊）；关闭 zoomOnClick 后，点击会列出该聚合中的地点，数据来自 leaves()。胶囊上的图标仍可通过 zoomIn() 放大。",
+ "hixy2p10": "由点组成的 FeatureCollection，或其 URL。替换该对象即可更新。必填。",
+ "buxmm31m": "数据源 id（也是其图层的前缀：id-point-0…）。省略时自动生成。",
+ "s93z5oob": "气泡和单个点的主题颜色；跟随调色板和深色模式。",
+ "cettpq8b": "点之间相距多近才会聚合，以像素为单位（MapLibre 的 clusterRadius）。",
+ "5qqgmdyh": "超过此缩放级别后不再聚合（clusterMaxZoom）。",
+ "pkjgka1r": "点击气泡时放大，直到它拆分。设为 false 可在 cluster-click 中执行其他操作。",
+ "g0e123rq": "单个点的绘制方式：不带 source 的 MapLibre 图层（需过滤掉聚合：['!', ['has', 'point_count']]）。默认为使用 color 的圆点。",
+ "1u1cb25w": "将点图层插入到样式中的此图层之下。",
+ "s6cz9tlm": "指针位于单个点上时显示手形光标。",
+ "sz99ozss": "clusterProperties（每个聚合的总和、最大值…）、clusterMinPoints、promoteId…",
+ "xcj0h0q5": "点击单个点时触发：e.features 包含该点。",
+ "0irsstsy": "点击气泡时触发：{ id, count, lngLat, zoomIn(), leaves(limit?) }。",
+ "cuxnfnae": "气泡的内容，代替默认按钮（label 为紧凑格式的计数：1.2K）。可在你自己的按钮中调用 zoomIn()。"
+}

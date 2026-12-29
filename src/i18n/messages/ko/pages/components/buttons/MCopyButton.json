@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "MIconButton을 감싸며, 복사에 성공하면 resetDelay ms 동안 체크 표시로 바뀝니다.",
+ "e1gx1ajq": "클립보드에 복사",
+ "qwe55v0x": "복사한 값과 함께 copied를 내보내고, 브라우저가 클립보드 쓰기를 거부하면 error를 내보냅니다.",
+ "s96vpr65": "클릭하면 클립보드에 복사되는 텍스트",
+ "c81w98in": "평소 상태에서 표시되는 아이콘",
+ "hobj6cyf": "복사에 성공한 직후 표시되는 아이콘",
+ "fxoj2vze": "평소 상태의 aria-label. 기본값은 locale의 copy 문자열",
+ "xgegcd5d": "복사에 성공한 직후의 aria-label. 기본값은 locale의 copied 문자열",
+ "gf24m2a7": "시각적 스타일(MIconButton과 동일)",
+ "9tcguvng": "버튼 모양",
+ "5r1a4puo": "버튼 비활성화",
+ "1dsoa535": "복사 후 아이콘이 원래대로 돌아가기까지의 밀리초",
+ "3rcf5peq": "클립보드 쓰기에 성공하면 복사한 값과 함께 발생",
+ "lwm693lv": "브라우저가 클립보드 쓰기를 거부하면 발생"
+}

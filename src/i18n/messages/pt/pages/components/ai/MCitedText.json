@@ -1,0 +1,13 @@
+{
+ "z9v9v8hk": "Texto com marcadores de citação: cada <0>[1]</0> ou <1>[1, 3]</1> vira um <2>MSourceCitation</2> com seu card de prévia. Funciona enquanto a resposta chega em streaming (um marcador aparece quando seu colchete de fechamento chega) e no slot <4>#content</4> do <3>MAiMessage</3>. Um número sem fonte continua como texto. Não é um componente do M3.",
+ "c1ddjohn": "Em streaming, com as fontes em sincronia",
+ "oz93bdrq": "Transmita a resposta e veja os marcadores aparecerem; passe o cursor sobre um para destacar sua fonte.",
+ "j4erc478": "Chips",
+ "sd5fa92h": "variant=\"chip\" mostra o site de cada fonte em vez do número.",
+ "kby7oh70": "O texto, com marcadores [1] ou [1, 3]; as linhas em branco separam parágrafos",
+ "91eo2ikw": "As fontes que os marcadores numeram, a partir de 1",
+ "at3245dt": "O visual dos marcadores",
+ "4hlikstn": "O marcador sob o ponteiro ou o foco, para destacar uma linha do MSourceList",
+ "j0tbwjfh": "O ponteiro ou o foco entrou em um marcador ou saiu dele",
+ "xc0sv7m3": "Substitui o conteúdo de todos os cards de prévia"
+}

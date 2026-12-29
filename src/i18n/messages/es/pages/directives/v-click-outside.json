@@ -1,0 +1,17 @@
+{
+ "35kmqjwy": "Ejecuta una función cuando se presiona fuera de un elemento: cierra tu propio panel, popover o editor en línea. Los menús, selects y diálogos de la librería ya lo hacen solos.",
+ "n3hgrrqn": "Cerrar un panel",
+ "8bshtuwm": "Abre el panel y haz clic en cualquier otro lugar. El botón que lo alterna está excluido, así que al hacer clic en él se alterna en lugar de cerrarse y volver a abrirse.",
+ "afn2rvrq": "Edición en línea",
+ "e8wdg75d": "Haz clic en el título para editarlo; un clic en cualquier otro lugar termina la edición. Con event: 'click', seleccionar texto y soltar fuera no la termina.",
+ "0s2ltwd5": "Empieza a escuchar después del evento que montó el elemento, así el clic que abrió un panel no lo cierra de inmediato",
+ "jp2ngwhj": "Solo cuenta el botón principal (clic izquierdo, toque, lápiz): un clic derecho fuera no cierra nada",
+ "t41ciovd": "El contenido que el elemento lleva a otra parte con teleport (un menú abierto dentro del panel) no está dentro de él en el DOM: agrega su selector a <0>exclude</0>",
+ "b9shziiq": "Qué acepta v-click-outside",
+ "41nirvgb": "El handler, con los valores por defecto",
+ "ixokdh3l": "El handler y sus ajustes",
+ "m6cq781e": "Se llama con el evento que cayó fuera",
+ "ree37ctp": "Elementos o selectores CSS que también cuentan como dentro: el botón que alterna el panel, un popup que el panel lleva a <body> con teleport",
+ "3nlk4448": "'pointerdown' (por defecto) reacciona al empezar a presionar, como los menús; 'click', al terminar, así que salirse arrastrando al seleccionar texto no cuenta",
+ "vt3ywa6p": "Desactivada mientras sea true"
+}

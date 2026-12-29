@@ -1,0 +1,16 @@
+{
+ "odfrhd9i": "Stan, na którym opiera się <0>MPageProgress</0>, cienki pasek ładowania u góry strony. MPageProgress sam śledzi nawigację vue-router; wywołaj ten composable, aby pokazać pasek przy czymkolwiek innym: pobieraniu, zapisie, przesyłaniu.",
+ "dsexcwse": "Wokół pracy asynchronicznej",
+ "tuw7kwtn": "start(), gdy praca się zaczyna, i done(), gdy się kończy. Obserwuj górę tej strony.",
+ "xkwizv4n": "Rzeczywisty postęp",
+ "5953inhp": "Gdy operacja podaje, ile już zrobiono, ustaw procent przez set(), zamiast pozwalać paskowi powoli pełznąć. progress i isActive to refy, więc tę samą wartość możesz pokazać też gdzie indziej.",
+ "p9cns1h5": "Pasek jest jeden na całą aplikację: nakładające się wywołania <0>start()</0> uruchamiają go od nowa, a pierwsze <1>done()</1> go kończy",
+ "p214hfcj": "Działa bez zamontowanego komponentu, ale nic nie widać, dopóki na stronie nie ma <0>MPageProgress</0> (albo twojego własnego paska, który odczytuje <1>progress</1>)",
+ "080r1snk": "Aby sterować MPageProgress wyłącznie ręcznie, wyłącz jego połączenie z routerem przez <0>:auto=\"false\"</0>",
+ "i1g6pnjx": "Zwracany obiekt – stan na poziomie modułu, więc MPageProgress i wszystkie miejsca wywołania pozostają zsynchronizowane",
+ "cqwmm71m": "Bieżący procent, 0–100",
+ "jqo0zxum": "Czy pasek jest widoczny",
+ "5hpbbu9v": "Pokazuje pasek na poziomie 5% i powoli przesuwa go w stronę 90%, dopóki trwa praca",
+ "sekhcolq": "Ustawia rzeczywisty procent (ograniczony do 0–100), gdy operacja podaje swój postęp",
+ "3cowlt9p": "Wypełnia pasek i ukrywa go 200ms później"
+}

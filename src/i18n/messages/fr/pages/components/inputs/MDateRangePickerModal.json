@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Les jours qui peuvent être choisis, en plus de min/max (SelectableDates.isSelectableDate de Compose) : appelée avec chaque jour au format YYYY-MM-DD ; false l’affiche désactivé et le refuse à la saisie",
+ "tbyr53t8": "Le mode à l’ouverture : la grille du mois, ou la date saisie dans l’ordre de la locale (initialDisplayMode = DisplayMode.Input de Compose). v-model:display-mode conserve le choix du bouton bascule pour la fois suivante",
+ "f5enj0vo": "Saisir la plage au clavier",
+ "iktyyv1h": "Les mois que parcourt la liste (tous les mois de ces années) et les années acceptées pour une date saisie",
+ "h3uuxdi2": "MDateRangePickerModal fonctionne toujours, mais sera supprimé dans une prochaine version majeure. Utilisez plutôt <0>MDateRangePicker</0> avec <1>mode=\"modal\"</1>, ou <2>MDateRangePickerInline</2> dans un <3>MDialog</3>.",
+ "y018dchs": "Un sélecteur de plage de dates modal et centré, le DateRangePicker de Compose dans une boîte de dialogue : la grille du mois avec la plage en évidence ou, avec le bouton bascule de l’en-tête, les deux dates saisies au clavier, sous une ligne avec un bouton de fermeture et Save (la disposition du DateRangePickerSample de Compose). Son contenu est le même que celui de MDateRangePickerInline (le sélecteur posé dans la page) et de MDateRangePicker avec mode=\"modal\".",
+ "2c95b2i9": "Sélecteur de plage de dates modal",
+ "5f3n2zo0": "Sélecteur de plage de dates modal. Sélectionnez les dates de début et de fin dans une boîte de dialogue, avec la plage mise en évidence. Les jours de la semaine restent en haut pendant que les mois défilent en dessous. Plein écran sur les téléphones, boîte de dialogue sur les fenêtres plus larges : redimensionnez la fenêtre pendant qu’il est ouvert pour le voir changer.",
+ "d57xgw3p": "display-mode=\"input\" l’ouvre sur le DateRangeInput de Compose : un champ de début et un champ de fin, dans l’ordre de la locale. Une fin antérieure au début (ou un début postérieur à la fin) affiche « Invalid date range input » et n’est pas prise en compte.",
+ "qehj6tem": "Plage de dates sélectionnée (v-model) — voir le type DateRange sur la page de MDateRangePicker",
+ "tinisged": "'auto' : plein écran sur les téléphones, boîte de dialogue sur les fenêtres plus larges (plein écran tant que le petit côté de la fenêtre mesure au plus 480px, la règle du MaterialDatePicker de MDC-Android pour les sélecteurs de plage), avec un changement en direct au redimensionnement, sans perdre la sélection. true remplit toujours l’écran (le DateRangePickerSample de Compose, fillMaxSize) ; false ouvre toujours une boîte de dialogue centrée de 360px, haute d’au plus 568dp",
+ "nqhtadl7": "Le texte du bouton de confirmation — par défaut, le 'Save' de la locale actuelle",
+ "0vbokbrl": "Émis lorsque la date de fin est confirmée — alimente v-model"
+}

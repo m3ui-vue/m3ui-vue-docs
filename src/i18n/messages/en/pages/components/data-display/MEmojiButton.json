@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "A single emoji button that cycles through a random pool on hover (Discord-style) and emits whichever emoji is showing when clicked.",
+ "41eav78w": "Discord-style Hover",
+ "uk2x746g": "Hover the button to see random emojis cycle. Click to trigger.",
+ "yda7pwyt": "Default/current emoji shown before any hover cycling or click",
+ "z7vcpje5": "Emoji font size in pixels (the button itself is size + 12px)",
+ "aaldgxzq": "Accessible label — defaults to 'Emoji {emoji}'",
+ "gbqvetfx": "Cycle to a random emoji on hover (Discord-style)",
+ "lq17q20y": "Limit the random pool to a category id (e.g. 'smileys', 'animals') when randomOnHover is on",
+ "2xcey7wi": "Emitted on click with the currently displayed emoji (whatever hover last cycled to)"
+}

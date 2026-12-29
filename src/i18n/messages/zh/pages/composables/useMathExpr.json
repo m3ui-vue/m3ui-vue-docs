@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "用户输入的表达式，随输入实时解析：提供语法树、未写完时的错误及其位置、TeX、变量，以及求值、编译和求导的函数。任何情况下都不会抛出错误。同一个解析器也以普通函数的形式导出。来自 <0>/math</0>，没有依赖。",
+ "2zrdi428": "解析、求值、求导",
+ "fukqxz6v": "输入一个关于 x 的表达式。",
+ "k6fp77no": "函数",
+ "y0w5j0ba": "语法树（无法解析时为 null）和 MathExprError，含其在文本中的索引",
+ "0a35j5pv": "供 MMath 使用的 TeX",
+ "gqxoc7gq": "表达式中既非常量也非函数的名称",
+ "kv01468b": "代入这些变量后的值；无法解析或缺少某个名称时为 NaN",
+ "64yhms7b": "以 params 为参数的普通 JS 函数（默认为 ['x']），用于多次求值",
+ "s0rud36b": "导数的语法树，已化简（不存在时为 null）",
+ "rwo7av2m": "解析，失败时抛出 MathExprError（message + index）。支持隐式乘法（2x、xy、2(x+1)）、不带括号的 sin x、sin^2 x、|x|、n!、√、π、上标（x²）",
+ "yyk3k9es": "求值；scope 提供变量（数字）和你自己的函数",
+ "yllqfj88": "高效的闭包，不使用 eval 构建（符合 CSP）",
+ "rvnlv6r1": "转换回 TeX 或文本，只保留必要的括号",
+ "kc3lmxm4": "符号求导；会折叠常量并去掉平凡项",
+ "u59l8sj3": "数值计算辅助函数（自适应 Simpson、二分法、中心差分）",
+ "lt72orgl": "所有表达式都能识别的内容：sin…atanh、ln、log(x, b)、sqrt、root(x, n)、abs、floor、min、max、mod、gcd、nCr…；pi、e、tau、phi、inf"
+}

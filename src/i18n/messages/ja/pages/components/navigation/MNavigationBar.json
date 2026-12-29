@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "M3 の従来型の、高さ 80dp のボトムナビゲーションバーです。行き先は 3〜5 個で、それぞれラベルの上にピル型のインジケーターに入ったアイコンがあり、バッジ、リンク、無効な項目を使えます。選択した項目のインジケーターは、スプリングで広がりながらフェードインします。",
+ "hrs3m976": "ボトムナビゲーション",
+ "ktwekk8y": "ピル型のインジケーターとバッジを備えた、モバイル向けのボトムナビゲーションバーです。selectedIcon は、項目が選択されている間アイコンを差し替えます（Alerts）。",
+ "voynri1l": "選択時に塗りつぶし",
+ "yssh1sg9": "fill-selected は、選択した項目のアイコン自体を Material Symbols の FILL 軸で塗りつぶして描画するので、別の selectedIcon を指定する必要がありません。選択が移ると、塗りつぶしもなめらかに変化します。項目ごとに fillSelected: false で対象から外せます（Settings）。Compose にはない追加機能です。",
+ "87r0buaa": "選択した項目のラベルのみ",
+ "w0tgvejl": ":always-show-label=\"false\" は、選択した項目のラベルだけを表示します。アイコンは中央に置かれ、ラベルがフェードインするのに合わせて上にスライドします。disabled は項目を 38% に薄くし、選択できないようにします（Wallet）。",
+ "uvrqghsn": "アクティブな項目の値。v-model",
+ "ijt4wlb8": "ナビゲーションバーの項目の配列（下の型を参照）",
+ "uelfoydf": "すべての項目のラベルを表示する。false の場合、選択した項目だけがラベルを表示し、アイコンが上にスライドしてその場所を空ける（Compose の alwaysShowLabel）。選択されていない項目のラベルも支援技術には伝わる",
+ "k8nnd925": "ページがセーフエリア（ジェスチャーバー、ノッチ）の下まで描画される場合に、下と左右のセーフエリア分のパディングをバーに付ける。画面の下端に置かないバーではオフにする",
+ "2yvyee6l": "別の selectedIcon を指定する代わりに、選択した項目のアイコンを塗りつぶして描画する（Material Symbols の FILL 軸、200ms でなめらかに変化）。Compose にはない追加機能。項目の selectedIcon が優先され、項目自体の fillSelected はこの設定を上書きする",
+ "u42gupoc": "コンテナの色。Compose の containerColor と同じ: M3 のロール（'surface-container-high'）または任意の CSS の色（'transparent' でなし）",
+ "m33psn3l": "コンテンツの色（Compose の contentColor）: テキストの色と --m3-content-color。デフォルトは containerColor の上に載るロール（contentColorFor）。項目は独自の色を保つ",
+ "drrczgx7": "項目がクリックされたときに発行。v-model を支える",
+ "g65yh8lf": "項目が選択されている間に表示するアイコン（Compose は塗りつぶしのアイコンに差し替える）。デフォルトは icon",
+ "4lxlz74d": "この項目について、バーの fillSelected を上書きする（Compose にはない追加機能）",
+ "yy79yhj0": "アイコンに表示する数値バッジの数",
+ "tbs1xuql": "数の代わりに小さなドットのバッジを表示する",
+ "rq8wxap4": "選択できない: アイコンとラベルは 38% に薄くなり、ホバーに反応しない"
+}

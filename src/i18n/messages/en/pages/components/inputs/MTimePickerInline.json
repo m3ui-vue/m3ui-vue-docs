@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "Emitted when the toggle switches between the picker and the keyboard input — powers v-model:display-mode",
+ "l3c7vkge": "M3's time picker inline, on the page: Compose's <0>TimePicker</0> (clock dial), <1>TimeInput</1> (typed hour and minute) and <2>TimeScroll</2> (wheels) without a dialog, a headline or OK / Cancel. The value follows every change. For a dialog use <3>MTimePicker mode=\"modal\"</3>; for a field with a dropdown, <4>MTimePicker</4>.",
+ "c4l4eey3": "Clock dial",
+ "pqkrbgfv": "Pick the hour, then the minutes; v-model updates as you go. Keyboard: Tab to the dial, arrows move round it, Enter picks.",
+ "gyvhqxl6": "Keyboard input",
+ "eofusd3m": "display-mode=\"input\" is Compose's TimeInput: the typed hour and minute, each labeled, applied as soon as they're valid.",
+ "bw0f9opm": "Uncontained scroll with a toggle",
+ "9bj3h5xi": "Compose's UncontainedTimePickerSample: the wheels with AM/PM and a keyboard toggle in a side column; the toggle switches to the typed fields and back.",
+ "no7eudi2": "Vibrant, landscape",
+ "ju7bla3k": "vibrant gives M3 Expressive's look; layout=\"horizontal\" puts the dial beside the time fields (Compose's TimePickerLayoutType.Horizontal).",
+ "t4unen2j": "The time (HH:MM, 24-hour; v-model), updated on every change. Null shows 12:00",
+ "2odkjlzd": "24-hour clock (an inner 13–23 ring on the dial, a 00–23 wheel) instead of 1–12 with AM/PM",
+ "kb3eghet": "Minute increment for the dial's drag, the wheels and typed minutes",
+ "hobgwn8b": "The picker: a clock dial (Compose's TimePicker) or scroll wheels (TimeScroll)",
+ "d2u5um9k": "Shows the picker or the keyboard input (Compose's TimeInput); v-model:display-mode",
+ "0fu13uvb": "The dial's layout (Compose's TimePickerLayoutType): fields over the dial, beside it, or auto by the viewport's orientation",
+ "m59ogxip": "M3 Expressive's vibrant look (Compose's TimePicker(shapes) / vibrantColors())",
+ "ydtn0blc": "A button switching between the picker and the keyboard input. With mode scroll it's Compose's uncontained form (taller fields, a side column with AM/PM and the toggle); with the dial it sits under it",
+ "269btl9s": "The time (HH:MM, 24-hour) on every change — powers v-model"
+}

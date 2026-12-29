@@ -1,0 +1,19 @@
+{
+ "5m218g44": "Des dés à six faces en 3D, lancés, qui rebondissent deux fois et se posent sur leurs faces ; les faces opposées totalisent 7, comme sur de vrais dés. <0>roll([3, 5])</0> donne ces valeurs ; <1>roll()</1> les tire au sort avec <2>crypto.getRandomValues</2>. Les faces sont un <3>v-model</3>, et les lecteurs d’écran entendent les valeurs et leur total.",
+ "m1fcfpu4": "Une paire",
+ "jnkqxsi6": "Touchez les dés.",
+ "wbjwk18s": "Cinq dés, une couleur de rôle, lancés par le code",
+ "r55r0cy2": "roll() sans valeurs, ou roll([6, 6, 6, 6, 6]).",
+ "tohrem81": "<0>roll(values?)</0> : lance les dés et se résout avec les valeurs ; pendant un lancer, renvoie le lancer en cours",
+ "abkgzuzy": "Les faces visibles (v-model) ; sa longueur est le nombre de dés",
+ "b1filkpp": "Le nombre de dés en l’absence de v-model",
+ "y8p2o0e2": "L’arête d’un dé en px",
+ "hel84v8e": "Couleur du dé : un rôle M3 ou toute couleur CSS (ivoire par défaut, avec le point unique en rouge comme sur certains vrais dés)",
+ "z1zkxhpv": "Couleur des points ; à défaut, la couleur « on » du dé",
+ "rec0rxp0": "Durée d’un lancer en millisecondes",
+ "umq3whyu": "Toucher les dés les lance (l’ensemble devient alors un bouton)",
+ "xaj4q8o5": "Empêche le lancer",
+ "yfgjcy0w": "Les dés se sont posés",
+ "ewua59ez": "Un lancer commence, avec les valeurs qu’il donnera",
+ "ajy4rj4z": "Tous les dés se sont posés"
+}

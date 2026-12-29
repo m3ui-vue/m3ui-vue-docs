@@ -1,0 +1,5 @@
+{
+ "auvvcaci": "Um visualizador de PDF com pesquisa, miniaturas, sumário e anotações, e usePdf para criar seu próprio visualizador. No ponto de entrada /pdf, com pdfjs-dist como peer dependency opcional.",
+ "r7tech2m": "Um visualizador de PDF sobre o pdf.js: páginas contínuas, zoom e pinça, pesquisa, miniaturas, sumário e anotações em JSON.",
+ "e0rggzta": "Assine e preencha um PDF: campos de assinatura, rubrica, data e texto, vários signatários e o arquivo assinado."
+}

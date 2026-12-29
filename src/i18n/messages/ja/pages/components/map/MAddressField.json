@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "地図と一緒に",
+ "ebv3ajxh": "フォームで使う",
+ "he0g7mcl": "MTextField と同じ",
+ "mc61njpg": "どんなフォームでも使える住所フィールドです。場所を検索してフィールドの下に候補を並べ、選んだ場所が座標付きで v-model になります。地図は不要です。デフォルトでは OpenStreetMap の Nominatim に問い合わせます。その公開サーバーは入力中の検索を許可していないため、Enter で検索します（フィールドにもそう表示されます）。独自のジオコーダーがあれば、<0>instant</0> で入力しながら検索できます。<1>provider</1> は <2>MMapSearch</2> と共通です。",
+ "jkz9u8i1": "配送フォームの例です。通りの名前を入力して Enter を押し、矢印キーと Enter、またはクリックで選びます。フォームが受け取るのは、下に表示される座標付きの場所です。後から住所を編集すると、選択は解除されます。",
+ "pmsepnzs": "同じフィールドを MMap の上に置いた例です。場所を選ぶと、そこへ移動してマーカーを表示します。provider はアルゼンチン国内を検索し、コルドバ周辺を優先します（countryCodes と viewbox）。こちらは枠線付きです。",
+ "z8jjsrlb": "テンプレート参照から <0>search()</0>、<1>clear()</1>、<2>focus()</2> を使えます。<3>Nominatim の利用ポリシー</3>（検索は 1 秒に 1 回、オートコンプリート禁止、識別できる referrer が必要）を守るか、<4>url</4> に独自のサーバーを指定してください。",
+ "h1e9xvks": "選んだ場所（v-model）: { label, lngLat, bbox?, type? }。選んだ後にテキストを編集すると null に戻る",
+ "9j6gv8sf": "検索先: nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded })、または自作の関数 (query, signal) => Promise<MapSearchResult[]>。MMapSearch と同じ",
+ "hrzwmjgu": "入力しながら検索する（デバウンス付き）。許可しているプロバイダー向け。Nominatim の公開サーバーは許可していないため、デフォルトでは Enter で検索",
+ "dj0d9f3z": "instant の検索までの待ち時間（ms）",
+ "8wyj0vz1": "検索を始めるのに必要な文字数",
+ "nmewsusy": "フィールドのラベル。デフォルトは locale の「住所」",
+ "assh5ct0": "フィールドのスタイル",
+ "kr2qp554": "左側の Material Symbol（#leading slot には任意のコンテンツを入れられる）",
+ "9dpv96k0": "検証。MTextField と同じ（MForm を参照）。MAddressField では選んだ場所を検証するため、required では場所を選ぶ必要がある",
+ "wcsk7jqv": "場所が選ばれたとき、または選んだ後にテキストが変わったとき（null）に発行",
+ "xvi1t8re": "場所が選ばれたときに発行"
+}

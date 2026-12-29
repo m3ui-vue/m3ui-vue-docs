@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "Numbers, money, percentages, sizes, units, dates, relative times, durations, lists and plurals, written the way the app's language writes them. One place instead of an <0>Intl</0> formatter per component: each one is built once and reused, money follows the same rule as the library's price components (AR$, MX$, US$ instead of a bare $), and templates follow a change of language by themselves. <1>createFormatter(lang)</1> does the same outside Vue.",
+ "4pobm3lr": "Every formatter, in any language",
+ "igsi1ku8": "Pick a language and move the slider: one value runs through every formatter.",
+ "bb21oxad": "In a component",
+ "l9i5hal8": "Formatters in the app's language (useFormat, from createM3UI({ locale })), or in one you name (createFormatter, no Vue needed). Built on Intl, with each formatter cached; a language Intl doesn't know falls back to English",
+ "ch0kaw2z": "The language it writes in",
+ "b8mja5z5": "A number; Intl.NumberFormat's options pass through",
+ "h9mys1bp": "An amount: the dollar-sign currencies say their country (AR$, MX$, US$) unless display is set (narrowSymbol: a plain $); without a currency, two decimals. trimZeros drops the decimals of a whole amount. The same rule as MPrice",
+ "wciurheb": "0.2 → 20 %, with digits decimals (0)",
+ "cwpfozce": "1.3M; display long: 1.3 million",
+ "po08wf3d": "In the largest unit that keeps it ≥ 1: 5.3 MB",
+ "6zbuyrat": "A unit of the units helpers (km, °C, m²…) or an Intl unit name (kilometer-per-hour, liter); display short, long or narrow",
+ "pb02w22l": "A Date, epoch ms or ISO string, by preset (short, medium (default), long, full, time, datetime) or Intl.DateTimeFormat options. An invalid date gives an empty string",
+ "oowpu824": "In the unit a person would use: 3 minutes ago, tomorrow, in 2 weeks. numeric always: in 1 day",
+ "j4f270zc": "short (default), long, narrow or digital (1:30:00); zero parts left out",
+ "w0dz1g7e": "a, b and c; type or: a, b or c; type unit: a, b, c",
+ "1yvsnd0r": "The form for the count by the language's plural rules ({ one, few, many, other… }); # is the count, written as the language writes it; zero, when given, is used for exactly 0"
+}

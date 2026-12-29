@@ -1,0 +1,18 @@
+{
+ "tvv4ugvs": "Échelle typographique",
+ "bkaj81pk": "Accentué",
+ "20xtc8dz": "Couleur du texte",
+ "e8eqdl11": "Alignement du texte",
+ "rjdhqidj": "Tronque le texte avec des points de suspension s’il déborde",
+ "q1awq1m6": "Affiche l’une des 15 variantes typographiques de Material 3, avec une balise HTML sémantique choisie automatiquement.",
+ "aiha4eoc": "Les 15 variantes typographiques de Material 3.",
+ "7gpeimhn": "M3 Expressive associe à chaque style un jumeau accentué : même taille, même hauteur de ligne et même interlettrage, avec une graisse plus forte. Ajoutez -emphasized à n’importe quelle variante, par exemple pour l’élément sélectionné, un chiffre clé ou un grand titre.",
+ "8ed49ks2": "Couleurs et graisse",
+ "xo11xe4o": "Différentes combinaisons de couleur et de graisse.",
+ "6p7tukad": "Troncature",
+ "xrbhylpw": "Troncature sur une ligne et limitation à plusieurs lignes.",
+ "7dic27c6": "Variante typographique de l’échelle de Material 3 ; ajoutez -emphasized (headline-large-emphasized…) pour le jumeau plus gras de M3 Expressive",
+ "073pkw0n": "Balise HTML à rendre (choisie automatiquement selon la variante — h1/h2/h3 pour display/headline, p pour title/body, span pour label)",
+ "27wal95f": "Limite le texte à un nombre de lignes donné",
+ "gd4lui7c": "Remplace la graisse de la police"
+}

@@ -1,0 +1,15 @@
+{
+ "gf8dlwqo": "Pied de page avec slots pour la marque, le contenu, les réseaux sociaux et une barre du bas. Sa marge interne responsive s’adapte à la taille de l’écran.",
+ "xx1iz8km": "Pied de page simple",
+ "ovf0nl3h": "Pied de page minimal, avec seulement une barre du bas pour le copyright.",
+ "4s8qxht9": "Pied de page complet",
+ "qsqbymae": "Pied de page complet avec marque, colonnes de navigation, réseaux sociaux et barre du bas.",
+ "0sfij2td": "Surface inversée",
+ "4ff6jtjr": "Pied de page sombre avec la surface inversée, pour contraster avec les pages claires.",
+ "pcy85s96": "Ajoute une bordure en haut (border-outline-variant)",
+ "k2k00m6d": "Couleur de surface du fond",
+ "pu146hn9": "Zone du logo et du slogan (en haut)",
+ "bc2oysku": "Zone de contenu principale (colonnes de navigation, etc.)",
+ "s5vsh4d3": "Boutons icônes des réseaux sociaux (ligne flex avec espacement)",
+ "cd2h5n62": "Barre du bas avec copyright et liens légaux (séparée par une bordure en haut)"
+}

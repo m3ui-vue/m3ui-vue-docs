@@ -1,0 +1,11 @@
+{
+ "xb1w7ii0": "Stan i działania nadrzędnego komponentu MDrawCanvas, dostępne z komponentu w jego slocie domyślnym: na tym zbudowano pasek narzędzi i panel warstw, a ty możesz zbudować własne. Poza płótnem działania udostępnia jego ref szablonu. Z punktu wejścia <0>/draw</0>.",
+ "7vhmk742": "Własna kolumna boczna",
+ "0zzhz6k1": "Pionowa kolumna z kilkoma narzędziami, suwakiem rozmiaru i licznikiem stron zamiast MDrawToolbar.",
+ "8suj6h32": "Do zapisu: płótno reaguje na zmianę (a jego wartości v-model się aktualizują)",
+ "81r0hnkm": "Rysunek i identyfikatory zaznaczonych elementów",
+ "xdcesnv9": "Warstwy, od najniższej, oraz ta, na którą trafiają nowe elementy",
+ "v5vono2e": "Tryb stron",
+ "8a86bqos": "Edycja",
+ "dfmwt6k6": "Rysunek lub strona jako tekst SVG albo blob PNG"
+}

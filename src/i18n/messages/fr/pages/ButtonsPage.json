@@ -1,0 +1,13 @@
+{
+ "p8wxj9ao": "Les boutons permettent d’agir et de faire des choix d’un seul geste.",
+ "30kdudrp": "Le bouton M3 standard — cinq variantes, cinq tailles expressives.",
+ "o14ynw9b": "Un bouton qui n’affiche qu’une icône, avec les mêmes tailles que MButton.",
+ "3xg15d56": "Floating Action Button — étendu, avec actions rapides ou avec un panneau entièrement personnalisé.",
+ "88dqqggd": "Un FAB qui se déploie en une liste d’actions avec libellé.",
+ "47q4z3st": "Une action principale et une liste déroulante d’alternatives.",
+ "ltj88ocn": "Un ensemble de boutons qui partagent un état de sélection, standard ou connectés.",
+ "s2ms6z6b": "Des segments accolés pour choisir parmi quelques options.",
+ "db6zb95h": "Un bouton bascule autonome dont la forme et la couleur se transforment quand il est coché.",
+ "yqkg3to6": "Copie une valeur dans le presse-papiers et devient une coche en cas de succès.",
+ "hiz3r9a4": "Sérialise des données et lance un vrai téléchargement CSV/JSON."
+}

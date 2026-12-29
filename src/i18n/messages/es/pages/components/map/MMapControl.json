@@ -1,0 +1,16 @@
+{
+ "89ogzfuw": "Tu propio control en una esquina de un <0>MMap</0>, apilado con los de MapLibre. Como grupo de controles (lo predeterminado), los botones de icono toman el aspecto M3 de los botones de zoom; sin grupo, vale cualquier cosa. Dale un #panel y un botón dentro de él expande el control en el lugar para mostrar tu propio contenido, con un tamaño que se abre y se cierra con un resorte.",
+ "7708875v": "Un grupo de controles",
+ "ya8fc1ps": "Botones de icono, cada uno con su handler de clic, con el aspecto de los botones de zoom: aria-pressed marca el activo, y title se convierte en el tooltip de la librería. Aquí, una inclinación 3D y volver al norte, mediante los v-model de la vista de MMap.",
+ "50dpxiqc": "Expandirse en un panel",
+ "by6lapx5": "Un botón que se expande, en su esquina, en un panel tuyo: aquí, un selector de estilo de mapa. Su tamaño se abre y se cierra con un resorte, y el botón de abajo se mueve a la par. Se cierra con su ✕, con Escape o al presionar fuera; v-model:expanded lo sigue.",
+ "7j0yjs1y": "Cualquier cosa en una esquina",
+ "66cxnwp8": "Con :group=\"false\" el control va sin marco: aquí, una tarjeta M3 con controles deslizantes para la rotación y la inclinación del mapa, hecha con componentes de la librería y conectada con useMap(). Sigue al mapa en ambos sentidos: rótalo o inclínalo con el botón derecho del mouse, con Ctrl + arrastrar o con dos dedos, y los controles también se mueven.",
+ "c1qby15y": "La esquina, apilado con los controles de MapLibre.",
+ "a11rvld4": "Un grupo de controles como los botones de zoom: los botones que contiene toman el mismo aspecto M3 (aria-pressed para el activo, title para el tooltip). false para cualquier otra cosa, sin marco: una tarjeta, una barra de búsqueda, una leyenda, un MFab…",
+ "l7yo40sx": "Expandido en su #panel (v-model:expanded).",
+ "gogj427j": "Anima su tamaño con un resorte cuando cambia el de su contenido (al expandirse o por cualquier otra cosa), así los controles de abajo se mueven a la par.",
+ "s9fntj9q": "Se abrió o se cerró el panel (con su botón, close, Escape o al presionar fuera): hace funcionar v-model:expanded.",
+ "4fb0psuh": "El contenido del control. Con un #panel, su scope tiene expanded y toggle: llama a toggle desde tu botón.",
+ "oprnyjuh": "En qué se expande el control, en el lugar, sobre una superficie propia (tus botones conservan ahí su aspecto). Scope: close."
+}

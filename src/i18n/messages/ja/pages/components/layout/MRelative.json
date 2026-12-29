@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "コンテナに <0>position: relative</0> を設定するラッパーです。MAbsolute の子要素の配置の基準となる親要素として使います。",
+ "btpqbdpn": "Props なし",
+ "kncmvuii": "MRelative に prop はありません。<0><div class=\"relative\"><slot /></div></0> を描画し、相対配置のコンテキストを作るだけです。2 つを組み合わせた例は MAbsolute のページを参照してください。"
+}

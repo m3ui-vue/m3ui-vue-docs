@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Flex-Stapel mit Abstand, Ausrichtung und optionalen Trennlinien zwischen den Elementen.",
+ "o4c7ww6q": "Lässt Elemente umbrechen",
+ "o5lt030l": "Horizontaler Stapel",
+ "ejznnhy3": "Zeilenlayout mit einstellbarem Abstand und einstellbarer Ausrichtung.",
+ "tj02ss6f": "Vertikaler Stapel",
+ "thslt528": "Spaltenlayout, das Elemente vertikal stapelt.",
+ "8tw3919q": "Mit Trennlinien",
+ "cnhw72xn": "Automatische Trennlinien zwischen den Elementen – die gap-Prop wird ignoriert, es gilt der eigene Abstand der Trennlinie.",
+ "xhrr227u": "Richtung des Stapels",
+ "1kbhozvz": "Abstand zwischen den Elementen (wird ignoriert, wenn divider true ist)",
+ "uh6y8yg3": "Ausrichtung auf der Querachse",
+ "ficwob8u": "Ausrichtung auf der Hauptachse",
+ "qcadmc61": "Zeigt Trennlinien statt eines Abstands zwischen den Elementen",
+ "51jnnn66": "inline-flex verwenden"
+}

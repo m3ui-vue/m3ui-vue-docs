@@ -1,0 +1,5 @@
+{
+ "pqp7po5v": "컨테이너에 <0>position: relative</0>를 설정하는 래퍼입니다. MAbsolute 자식의 위치 기준이 되는 부모로 사용하세요.",
+ "btpqbdpn": "Props 없음",
+ "kncmvuii": "MRelative에는 prop이 없습니다. <0><div class=\"relative\"><slot /></div></0>를 렌더링해 상대 위치의 기준을 만들 뿐입니다. 둘을 함께 쓰는 전체 예제는 MAbsolute 페이지를 참조하세요."
+}

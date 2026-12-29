@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "見出しの上のタイトル",
+ "up6ar2td": "ページ内に直接配置する期間ピッカーで、Compose の <0>DateRangePicker</0> にあたります。タイトル、見出しとしての期間、2 つの日付の入力への切り替えボタンを持つヘッダーの下に、月が並びます。曜日は上に固定され、yearRange のすべての月が縦に続いてスクロールします（Compose の VerticalMonthsList。矢印や年グリッドはありません）。選択中の高さは 568dp（ContainerHeight）で、変えるには高さのクラスを指定します。1 回目のクリックで期間が始まり、次のクリックで終わります。開始日より前の日をクリックすると、そこから選び直しになります。フィールドから開くには MDateRangePicker を、ダイアログには mode=\"modal\" を指定した MDateRangePicker（中身は同じ）を使ってください。",
+ "brnx8arr": "期間ピッカー",
+ "rubnermc": "開始日と終了日を選ぶと、その間が帯でつながります。もう一度選ぶと新しい期間が始まります。",
+ "ibf39j7b": "期間の入力",
+ "kdluwpn0": "display-mode=\"input\" は Compose の DateRangeInput で始まります。開始と終了のフィールドが横に並びます。終了日が開始日より前の場合は「無効な期間です」と表示され、期間は変わりません。",
+ "wsbeb0dk": "選択中の期間（v-model）。MDateRangePicker のページの DateRange 型を参照。1 段階ごとに変わり、片方だけ選んだ状態では end が null",
+ "56wrz3kt": "月グリッド、または locale の順序での 2 つの日付の入力（Compose の DisplayMode）。v-model:display-mode で切り替えた選択を保持できる",
+ "4egyrffe": "見出しの上のタイトル。false で非表示。デフォルトは locale の「範囲を選択」（入力中は「日付を入力」）",
+ "dxhkapx1": "期間の見出しを表示する（期間がない間は「開始日 - 終了日」）",
+ "0vhxkx9t": "min / max に加えて、どの日を選べるか（Compose の SelectableDates.isSelectableDate）。false を返すと無効として表示し、入力されても拒否する",
+ "htrcejmu": "どの年を選べるか（SelectableDates.isSelectableYear）。対象外の年は、その年のすべての日とともに無効になる",
+ "iktyyv1h": "リストでスクロールできる月の範囲（指定した年のすべての月）と、入力する日付として受け付ける年の範囲",
+ "nwrxqz6t": "月名と曜日名、および入力する日付の順序に使う locale。指定がなければアプリに設定された locale（createM3UI({ locale })）を使う",
+ "fx3dmx9x": "各段階での期間。v-model を支える",
+ "s1tolg5f": "見出し。デフォルトは「開始日 - 終了日」"
+}

@@ -1,0 +1,18 @@
+{
+ "d77iy455": "Ein Quiz für einen Kurs, ein Onboarding oder eine Schulung, eine Frage nach der anderen: Einfach- und Mehrfachauswahl, wahr/falsch, Elemente in die richtige Reihenfolge bringen und getippte Antworten, bei denen Groß- und Kleinschreibung, Akzente und überzählige Leerzeichen egal sind. Fragen können mehr Punkte wert sein und eine Erklärung haben. Die Ergebnisse zeigen Punktzahl, bestanden / nicht bestanden und eine Übersicht aller Antworten.",
+ "qwp0rekl": "Kursquiz mit sofortigem Feedback",
+ "ji13gevz": "Alle Fragetypen, eine Frage mit 2 Punkten und eine Bestehensgrenze von 70 %.",
+ "q3zur2oj": "Prüfung auf Zeit, Antworten am Ende",
+ "b18jbd5a": "feedback=\"end\" geht weiter, ohne etwas zu verraten; ein Limit von 60 Sekunden beendet das Quiz von selbst. Der Timer startet mit dem Mounten des Quiz, mounte es also erst, wenn die Prüfung beginnt.",
+ "g3uq4mgx": "Erforderlich. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Prüft jede Antwort sofort oder zeigt alles erst in den Ergebnissen",
+ "7fikb6m1": "Mischt die Fragen bei jedem Versuch",
+ "07rpxp8g": "Mischt die Optionen von Auswahlfragen",
+ "net9mu99": "Prozentsatz zum Bestehen; ohne ihn gibt es kein bestanden / nicht bestanden",
+ "k3nzypsm": "Sekunden für das ganze Quiz; es endet, wenn sie abgelaufen sind",
+ "d0d3zn5c": "Führt in den Ergebnissen jede Frage mit der gegebenen und der richtigen Antwort auf",
+ "1zjimkce": "Bietet einen neuen Versuch an",
+ "i07z8lz7": "Ersetzt den Ergebnisbildschirm",
+ "yloy4nxb": "Eine Frage wurde beantwortet",
+ "k0naqd0b": "{ score, total, percent, passed, answers }, wenn das Quiz endet"
+}

@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "Ein Hypotheken- oder Kreditrechner für ein Immobilienangebot oder eine Bank: Preis, Eigenkapital, Zinssatz und Laufzeit hinein; Monatsrate, Aufteilung in Tilgung und Zinsen und der jährliche Tilgungsplan heraus. Er beherrscht das französische System (jeden Monat dieselbe Rate) und das deutsche (jeden Monat dieselbe Tilgung, die Raten sinken also). Die Berechnung wird als <0>amortize()</0> auch einzeln exportiert.",
+ "lqk0tw1y": "Rechner für ein Angebot",
+ "88wpps0z": "Gib den Preis ein, zieh das Eigenkapital, wähle eine Laufzeit. Monatliche Zusatzkosten kommen zur Rate hinzu. Wechsle das System, um die sinkenden Raten des deutschen Plans zu sehen.",
+ "1pwom25y": "Schreibgeschütztes Angebot und die reine Berechnung",
+ "31raua8w": "readonly zeigt nur die Ergebnisse, z. B. bei einem vorab genehmigten Angebot. amortize() gibt den ganzen Plan für deine eigene Oberfläche zurück.",
+ "vprxw25t": "Erforderlich. { price, down, rate, years } (v-model); rate in % pro Jahr",
+ "h9x457xj": "Feste Rate oder feste Tilgung mit sinkenden Raten",
+ "5w1wc36j": "Angebotene Laufzeiten, in Jahren",
+ "o8ot37y2": "Monatliche Kosten zusätzlich zur Rate: Steuer, Versicherung, Hausgeld",
+ "sekz2hxr": "ISO-4217-Code zum Formatieren der Beträge",
+ "16c1xmrh": "Nur die Ergebnisse, keine Eingaben (ein schreibgeschütztes Angebot)",
+ "uz9osjyr": "Beginnt mit offenem Jahresplan",
+ "6gpu92qq": "Ersetzt das Ergebnis-Panel",
+ "rt4xd37e": "Eine Eingabe hat sich geändert"
+}

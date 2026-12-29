@@ -1,0 +1,10 @@
+{
+ "c7h7j646": "Kliknij obiekt, aby zobaczyć jego dane: właściwości, które konwencje stylu oznaczają do identyfikacji, z nazwami, prefiksami, sufiksami i maskami liczb, ze wszystkich identyfikowalnych warstw pod kliknięciem, w popupie ze znacznikiem. Możesz też pokazać je po swojemu ze zdarzenia identify, za pomocą <0>MMapFeatureInfo</0>. Komponent czeka, gdy kliknięcia mapy należą do innego narzędzia (<1>MMapMeasure</1> podczas pomiaru).",
+ "25jc0q7j": "Kliknij, aby zobaczyć dane",
+ "ay5vmsb2": "Kliknij dzielnicę, ścieżkę rowerową lub miejsce w przykładowym stylu: jego sformatowane właściwości otworzą się w popupie w miejscu kliknięcia.",
+ "vc90mzsr": "Nasłuchuje kliknięć (wstrzymaj, gdy używa ich inne narzędzie).",
+ "j75jja34": "Pokazuje wyniki w popupie w miejscu kliknięcia. false, aby pokazać je po swojemu ze zdarzenia identify (za pomocą MMapFeatureInfo).",
+ "vxfxw9l7": "Dopóki są wyniki, zaznacza miejsce kliknięcia.",
+ "nbw7qnme": "Każde kliknięcie wraz z tym, co tam znaleziono.",
+ "tqbod58b": "Zastępuje treść popupu. Zakres: results, lngLat, close."
+}

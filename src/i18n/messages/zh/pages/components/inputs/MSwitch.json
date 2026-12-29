@@ -1,0 +1,22 @@
+{
+ "6pd1minp": "带描述",
+ "yqn07u3f": "标签下方的辅助文字；屏幕阅读器会将其作为描述读出",
+ "xki7p51u": "开关，带可选标签、4 种语义颜色和 M3 的两种图标变体。可以点击，也可以拖动手柄：松开时，它会停到更近的一侧，或你甩向的一侧。用键盘时，按空格键或 Enter 切换。",
+ "2gya75pj": "带标签的开关。",
+ "4d6js38a": "开关颜色",
+ "zn4ti6ac": "与 MCheckbox/MRadio 相同的 4 种命名颜色，应用于轨道、手柄和开启时的图标。",
+ "78kpukzd": "不带图标",
+ "wc602rsj": "M3 官方有两种 Switch 变体：手柄内带对勾图标（这里为了向后兼容而作为默认），以及不带图标（其实是 Compose 自己的默认，设置 icon=false 即可与之一致）。",
+ "khkmu5yd": "手柄图标",
+ "o0is3q4m": "Compose 的 thumbContent：checkedIcon 和 uncheckedIcon 可在手柄中放入任意 Material Symbol（16dp，SwitchDefaults.IconSize）。有未选中图标时，手柄在关闭状态下保持 24dp。需要其他内容时，#thumb slot 会得到 { checked }，并保留图标颜色（开启时为 on-primary-container，关闭时为 surface-container-highest）。",
+ "8x9phnuh": "description 在标签下方添加辅助文字，屏幕阅读器会将其作为开关的描述读出。",
+ "vaff30w4": "开关状态（v-model）",
+ "y5bru1xx": "禁用开关",
+ "0rg51ecq": "标签文字",
+ "vnsuq69p": "开启时轨道/手柄的颜色",
+ "mp3otnt9": "M3 官方有两种 Switch 变体：手柄内带对勾图标，以及不带图标（Compose 实际的默认）。设为 false 则使用不带图标的普通变体。",
+ "cvkd0c3l": "开启时手柄中的 Material Symbol（Compose 的 thumbContent），代替对勾。即使 icon 为 false 也会显示",
+ "b09inp0p": "关闭时手柄中的 Material Symbol（例如 close）。此时手柄在关闭状态下保持 24dp，而不会缩小到 16dp，与 Compose 中手柄有内容时相同",
+ "yhfmidw6": "在 MForm 内或设置了 rules 时，必须开启",
+ "pc62vc9f": "绘制在手柄内的内容，代替图标（Compose 的 thumbContent；scope 为 { checked }）。按 16px 图标的大小设计（SwitchDefaults.IconSize）；使用它时，手柄在两种状态下都是 24dp"
+}

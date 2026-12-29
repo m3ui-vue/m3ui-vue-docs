@@ -1,0 +1,17 @@
+{
+ "3azn03k1": "Emulator terminala zbudowany na xterm.js – ze statyczną treścią podaną z góry lub w pełni interaktywny, z obsługą klawiatury.",
+ "qzxd5i30": "MTerminal wymaga <0>@xterm/xterm</0> i <1>@xterm/addon-fit</1> jako zależności peer. Zainstaluj je poleceniem: <2>pnpm add @xterm/xterm @xterm/addon-fit</2>",
+ "gkm6l2zv": "Emulator terminala z podanymi z góry wierszami treści.",
+ "kcbwcfjl": "Interaktywny terminal",
+ "cfcckmpo": "Terminal, który przyjmuje prawdziwe wpisywanie z klawiatury – kliknij w środku i spróbuj wpisać polecenie. Używa refa szablonu, aby z handlera zdarzenia line wywoływać opisane niżej metody instancji (write/writeln/clear).",
+ "h5yf22zg": "variant=\"expressive\": tonalny kafelek z plakietką z ikoną i terminalem na tej samej tonalnej powierzchni (dostosowuje się do palety i trybu ciemnego). variant=\"expressive-contained\" umieszcza go na kafelku powierzchni wewnątrz tonalnej ramki. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "vl0qq7ex": "Metody instancji (przez ref szablonu)",
+ "9wqv1soa": "MTerminal udostępnia kilka metod imperatywnych do sterowania treścią z zewnątrz – powyżej służą do odpowiadania na wpisane polecenia.",
+ "2uixybwb": "Początkowe wiersze do wyświetlenia",
+ "c5k5itc7": "Wyłącza wpisywanie",
+ "2hzc8oot": "Tekst na pasku tytułu",
+ "zy1acfpa": "Minimalna wysokość",
+ "3bsh8pyp": "Wygląd: 'standard' to terminal z obramowaniem; 'expressive' to tonalny kafelek z bardzo dużymi rogami, plakietką z ikoną i terminalem na tej samej tonalnej powierzchni; 'expressive-contained' rysuje go na kafelku powierzchni wewnątrz tonalnej ramki. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "pytriwgd": "Emitowane przy każdym surowym naciśnięciu klawisza lub porcji danych, które odbiera xterm (nie przy readonly)",
+ "lr709kj8": "Emitowane ze zbuforowanym tekstem, gdy użytkownik naciśnie Enter – to zdarzenie zwykle służy do obsługi wpisanego polecenia"
+}

@@ -1,0 +1,15 @@
+{
+ "s0ldq41z": "El controlador detrás de MContainerTransform, para cuando los elementos que abren la vista expandida viven aparte de ella: una cuadrícula o lista de tarjetas en un componente y una única vista de detalle en otro. Cada elemento la abre con su propio clic y su elemento de datos; la vista expandida crece desde él y se encoge de vuelta hacia él.",
+ "efgbmgs1": "Muchos elementos, un detalle",
+ "xepdnddg": "open($event, item) hace crecer el elemento en el que se hizo clic; el controlador puede vivir en un store o pasarse hacia abajo.",
+ "6n6209hv": "De contactos a una tarjeta",
+ "mkqf5ff1": "Un avatar redondo crece hasta ser una tarjeta de contacto centrada (mode=\"dialog\"): las esquinas pasan de un círculo a las del panel, y la página se queda alrededor.",
+ "nhiq1zmk": "Un mes de planes",
+ "lpkqoc5l": "Cada día de un calendario abre el mismo panel de agenda con sus propios planes: la celda diminuta crece hasta ser el día.",
+ "1zq5jnqw": "Un controlador para MContainerTransform, para elementos que viven aparte de la vista expandida. Pásalo como :controller",
+ "7wujtnqo": "Abre desde origin: un clic (su elemento), un elemento o un componente, que crece hasta ser la vista expandida; item se entrega al slot expanded",
+ "6dkgfmz1": "Encoge la vista expandida de vuelta al elemento desde el que se abrió",
+ "a45xnm56": "Si la vista expandida está abierta (o abriéndose)",
+ "f94a17ws": "Lo que se le pasó a open()",
+ "2tgrbt69": "El elemento desde el que crece y al que vuelve al encogerse"
+}

@@ -1,0 +1,16 @@
+{
+ "4cojy0wi": "Envuelve MIconButton y cambia a una marca de verificación durante resetDelay ms después de copiar.",
+ "e1gx1ajq": "Copiar al portapapeles",
+ "qwe55v0x": "Emite copied con el valor copiado, o error si el navegador rechaza la escritura en el portapapeles.",
+ "s96vpr65": "Texto que se copia al portapapeles al hacer clic",
+ "c81w98in": "Icono que se muestra en reposo",
+ "hobj6cyf": "Icono que se muestra justo después de copiar",
+ "fxoj2vze": "aria-label en reposo; por defecto, el texto copy del locale",
+ "xgegcd5d": "aria-label justo después de copiar; por defecto, el texto copied del locale",
+ "gf24m2a7": "Estilo visual (igual que en MIconButton)",
+ "9tcguvng": "Forma del botón",
+ "5r1a4puo": "Deshabilita el botón",
+ "1dsoa535": "Milisegundos hasta que el icono vuelve al estado de reposo después de copiar",
+ "3rcf5peq": "Se emite con el valor copiado después de escribir en el portapapeles",
+ "lwm693lv": "Se emite si el navegador rechaza la escritura en el portapapeles"
+}

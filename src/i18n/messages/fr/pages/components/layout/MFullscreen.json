@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Utilisation",
+ "sizczg36": "Remplit toute la fenêtre d’affichage (ou le parent avec <0>fixed=false</0>). Utile pour les écrans de chargement, les écrans splash ou les fonds de fenêtres modales.",
+ "2aocax6y": "Pas de rendu en direct sur cette page : un élément vraiment fixe, qui remplit la fenêtre d’affichage, couvrirait le reste de la documentation.",
+ "bp1j0o69": "Utilise position: fixed pour remplir la fenêtre d’affichage au lieu de l’élément parent"
+}

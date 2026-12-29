@@ -1,0 +1,13 @@
+{
+ "jjjsomhq": "Usa inline-flex en vez de flex",
+ "16eh34jx": "Una envoltura ligera de flexbox de CSS que se maneja con props: dirección, alineación, distribución, separación y salto de línea.",
+ "7sehp5mj": "Disposición en fila",
+ "srwzpoq2": "Flex horizontal con separación y centrado.",
+ "ouzm8ewv": "Distribución del contenido",
+ "tki9hstd": "Distribuye los elementos en el eje principal.",
+ "us615olb": "Dirección del flex",
+ "xsrzlkel": "Alineación en el eje transversal (align-items)",
+ "gk24jwf4": "Alineación en el eje principal (justify-content)",
+ "0tw6dugm": "Espacio entre elementos",
+ "o4c7ww6q": "Permite que los elementos pasen a otra línea"
+}

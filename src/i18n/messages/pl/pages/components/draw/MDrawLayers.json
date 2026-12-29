@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "Warstwy MDrawCanvas, od najwyższej: dotknij jednej, aby na niej rysować, pokaż ją lub ukryj, zablokuj (tego, co na niej jest, nie da się wymazać, zaznaczyć ani przesunąć), kliknij dwukrotnie, aby zmienić nazwę, zmieniaj kolejność strzałkami, dodawaj i usuwaj (razem z zawartością). Edytuje <0>v-model:layers</0> płótna. Domyślnie znajduje się w prawym górnym rogu. Z <1>/draw</1>.",
+ "r5jtsss0": "Zablokowane tło",
+ "r2rlnq5b": "Warstwa tła jest zablokowana: rysuj nad nią na warstwie Ink, wymazuj bez obaw, a niebo zostanie. Ukryj warstwę Tree, aby zobaczyć, co jest za nią."
+}

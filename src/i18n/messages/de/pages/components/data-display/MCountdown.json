@@ -1,0 +1,23 @@
+{
+ "jlkzif8q": "Ein Countdown bis zu einem Datum, für Launches, Angebote, Buchungen und Events: Tage, Stunden, Minuten und Sekunden mit rollenden Ziffern, in Boxen oder als eine Textzeile. Die Namen der Einheiten kommen in der Sprache deiner App aus <0>Intl</0>, du musst also nichts übersetzen. Er tickt mit einem einzigen Timer genau im Sekundentakt, löst beim Erreichen von null einmal <1>finished</1> aus, und Screenreader bekommen die gesamte Restzeit als Beschriftung mit <2>role=\"timer\"</2>.",
+ "3s320pv6": "Launch",
+ "kx8k80o9": "Der Standard: eine Box pro Einheit mit ihrem Namen darunter.",
+ "he6ckzzn": "Inline",
+ "p2630em9": "Eine Textzeile, die in einem Satz oder Banner Platz findet, in jeder Größe.",
+ "3tgbmf3e": "Einheiten",
+ "188brcm9": "Eine Reservierung, nur in Stunden und Minuten: Die Tage gehen in den Stunden auf, und die Sekunden werden auf Minuten aufgerundet.",
+ "e8a6bv47": "Abgelaufen und eigene Slots",
+ "dq0j448o": "#finished ersetzt ihn, sobald er null erreicht, und das Event finished wird einmal ausgelöst. Mit dem Standard-Slot zeichnest du deinen eigenen: Er erhält days, hours, minutes, seconds, total und finished.",
+ "nsmsfhyb": "<0>finished</0>: einmal beim Erreichen von null (nicht beim Mounten, wenn <1>to</1> schon vorbei ist)",
+ "0cdgfvax": "<0>tick</0>: jede Sekunde, mit den Teilen",
+ "gdy1qqah": "<0>#default</0>: ersetzt die Darstellung; erhält <1>{ days, hours, minutes, seconds, total, finished }</1>",
+ "grd3jjtu": "<0>#finished</0>: erscheint anstelle des Countdowns, sobald er null erreicht",
+ "zuzoampz": "Der Zeitpunkt, bis zu dem gezählt wird: ein Date, ein Zeitstempel in ms oder ein Datums-String",
+ "6w2389wf": "Angezeigte Einheiten. Eine ausgelassene geht in der nächstgrößeren angezeigten auf (ohne Tage → 52 Stunden), und die kleinste angezeigte wird aufgerundet (30s Rest ergeben ohne Sekunden 1 Min.)",
+ "86mtybml": "boxes: jede Einheit in einem eigenen Container mit ihrem Namen darunter; inline: eine Textzeile (3d 7h 42m 10s)",
+ "gvxaao4b": "Größe der Ziffern: title-large, display-small oder display-medium",
+ "1tum2i3c": "Namen der Einheiten, aus Intl in der Sprache der App und mit korrekten Pluralformen (1 día, 3 días). Inline ohne Beschriftungen trennt mit Doppelpunkten",
+ "osyn2bfp": "Blendet führende Einheiten aus, solange sie null sind (kein „0 Tage“ wenige Stunden vorher); die kleinste Einheit bleibt immer",
+ "mxwln13s": "Lässt die Ziffern rollen (MAnimatedNumber); false oder reduzierte Bewegung im System tauscht sie einfach aus",
+ "ofjh3e6f": "BCP-47-Sprache für die Namen der Einheiten; Standard ist die Locale der App (lang)"
+}

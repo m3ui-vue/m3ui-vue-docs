@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "Karta parametrów życiowych: jeden wiersz na każdy parametr, na wspólnej osi czasu. Każdy wiersz ma zakres prawidłowy jako zielony pas, pomiary poza nim na czerwono i ostatnią wartość z oznaczeniem „Wysokie” lub „Niskie”. Ciśnienie krwi i każdy inny pomiar złożony z pary wartości jest rysowany jako słupek od niższej do wyższej wartości, z osobnym zakresem dla każdej. Najedź na wykres (albo ustaw na nim fokus i użyj strzałek), aby przesuwać jeden celownik przez wszystkie wiersze; wartości obok nich się dopasowują. Czyste SVG, bez biblioteki wykresów.",
+ "yo7li6ks": "24 godziny na oddziale",
+ "t5xk2w1l": "Popołudniowa gorączka wyprowadza tętno, temperaturę, ciśnienie krwi i oddech poza zakres i obniża SpO₂.",
+ "s6djsu4v": "Wymagane. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] }; para wartości, np. [120, 80], to pomiar zakresu",
+ "z58jl0vx": "Wysokość wykresu w każdym wierszu, w px",
+ "vo5faq9w": "Początek osi czasu (domyślnie pierwszy pomiar)",
+ "5clh0hme": "Koniec osi czasu (domyślnie ostatni pomiar)",
+ "f24f6fw7": "Zastępuje kolumnę z etykietą wiersza",
+ "9b622nc6": "Czas pod celownikiem (epoch ms)"
+}

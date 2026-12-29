@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Cofanie i ponawianie działań w twojej aplikacji, ze snackbarem Material „Cofnij” po każdym z nich, tak jak Gmail pokazuje „Zarchiwizowano wątek · Cofnij”. <0>run()</0> wykonuje działanie i zapamiętuje, jak je odwrócić; <1>undo()</1> i <2>redo()</2> poruszają się po historii, także przez Ctrl/Cmd+Z. Działanie z <3>commit</3> staje się ostateczne dopiero wtedy, gdy nie można go już cofnąć, więc usunięcie może poczekać z powiadomieniem twojego serwera.",
+ "3d7laqpa": "Zadania",
+ "8nw7umle": "Usuń zadanie: znika od razu, a żądanie poniżej jest wysyłane dopiero, gdy snackbar się zamknie (albo gdy usuniesz kolejne). Cofaj ze snackbara, przyciskami lub przez Ctrl+Z; odhaczenie zadania też można cofnąć, ale bez snackbara.",
+ "fkh1gk57": "Zwraca poniższe funkcje. Wywołuj w setup komponentu",
+ "tft9odyv": "Wykonuje działanie i je zapamiętuje. Jeśli podano label, pokazuje snackbar z opcją cofnięcia",
+ "4bglbe9g": "Odwraca ostatnie działanie",
+ "azqsuwfh": "Ponownie wykonuje ostatnio cofnięte działanie",
+ "l8ih6aqr": "Czyści historię i zatwierdza wszystko, co czeka",
+ "4ar77n3k": "Do włączania przycisków cofania i ponawiania",
+ "3vnntt6p": "Wykonuje działanie (także przy ponowieniu)",
+ "bf62is95": "Odwraca działanie",
+ "d8575qtt": "Co się stało („Zarchiwizowano wiadomość”), widoczne w snackbarze z opcją cofnięcia. Bez tego nie ma snackbara",
+ "d83qpz9h": "Zatwierdza działanie, gdy nie można go już cofnąć (snackbar się zamknął lub nastąpiło kolejne działanie): to żądanie do serwera, podczas gdy do tylko ukryło element. Nigdy nie jest wywoływane po cofnięciu",
+ "h9sczdr0": "Największa liczba zapamiętanych działań (50)",
+ "o78znm6k": "Ctrl/Cmd+Z cofa, a Ctrl/Cmd+Shift+Z lub Ctrl+Y ponawia, z wyjątkiem pól tekstowych. true (domyślnie) nasłuchuje na obiekcie window, element – tylko w swoim wnętrzu, false – wcale",
+ "z3lfoiw8": "Jak długo snackbar pozostaje widoczny, w ms (6000)",
+ "pbvag28e": "Pokazuje snackbar po twojemu, np. przez showSnackbar() z MScaffold; rozwiąż obietnicę wartością true, jeśli naciśnięto przycisk cofania. Domyślnie useToast()"
+}

@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "커스텀 레이블",
+ "q24ymaxf": "MCodeEditor 위에 만든 JSON 전용 편집기입니다. 입력하는 동안 유효성을 검사하고 서식 지정/압축 버튼을 제공합니다.",
+ "cprci2l0": "MJsonEditor는 MCodeEditor 위에 만들어졌으므로 같은 CodeMirror 피어 의존성이 필요합니다. 다음 명령으로 설치하세요: <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "JSON 편집기",
+ "cpnz3yun": "구문 강조와 유효성 검사를 갖춘 JSON 데이터 편집.",
+ "bvdblcwu": "앱 전체의 locale과 별개로 labels prop을 통해 유효성 배지와 버튼의 텍스트를 재정의합니다.",
+ "ix0s735s": "variant=\"expressive\": 알약 모양 유효성 표시, 연결된 버튼 그룹으로 묶인 서식 지정/압축, error-container 카드에 표시되는 구문 오류. JSON을 일부러 망가뜨려 오류 상태를 확인해 보세요. M3 사양의 스타일은 아닙니다(M3에는 편집기 컴포넌트가 없습니다). 표와 캘린더에 쓰인 M3 Expressive의 표현 방식으로 만들었습니다. createM3UI({ expressive: true })를 사용하면 기본값이 됩니다.",
+ "0dapwnh0": "JSON 데이터(v-model, 유효한 모든 JSON)",
+ "4etze3gf": "읽기 전용 모드",
+ "r8l3h8gm": "최소 높이",
+ "m8coxq4z": "최대 높이",
+ "t8zvgkk8": "유효/무효 배지와 서식 지정/압축 버튼의 텍스트 재정의(아래 타입 참조). 기본값은 useLocale()에서 가져옴",
+ "thzaev4y": "MForm 안에 있거나 rules와 함께 쓰면 null일 수 없음. 구문 분석이 되지 않는 텍스트는 항상 실패",
+ "5kmlov21": "스타일. MCodeEditor와 같음: 'standard', 'expressive'(토널 타일, 알약 모양 유효성 표시, 연결된 버튼 그룹으로 묶인 서식 지정과 압축, error-container 카드의 구문 오류), 'expressive-contained'(같은 구성을 토널 프레임에 담음). M3 사양의 스타일은 아님(M3에는 편집기 컴포넌트가 없음). 표와 캘린더에 쓰인 M3 Expressive의 표현 방식으로 만듦. createM3UI({ expressive: true })를 사용하면 기본값이 됨.",
+ "ini61meg": "텍스트가 유효한 JSON일 때마다 구문 분석된 값과 함께 발생. v-model에 사용",
+ "0h6um51t": "모든 필드는 선택 사항이며, 설정하지 않은 필드는 활성 locale의 값을 사용",
+ "sl4i0q43": "JSON 구문 분석에 성공했을 때의 유효성 배지 텍스트('유효함')",
+ "log1xfc8": "구문 분석에 실패했을 때의 유효성 배지 텍스트('유효하지 않음')",
+ "d1oan1tm": "서식 지정 버튼의 레이블('서식 지정')",
+ "nggjvfh4": "압축 버튼의 레이블('압축')"
+}

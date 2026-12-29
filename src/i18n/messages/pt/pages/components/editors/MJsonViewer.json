@@ -1,0 +1,16 @@
+{
+ "1r4631vt": "Rótulos personalizados",
+ "0h6um51t": "Todos os campos são opcionais; os não definidos usam o locale ativo",
+ "tm9hmpu7": "Uma visualização em árvore somente leitura, expansível recursivamente, para inspecionar dados compatíveis com JSON.",
+ "md1l5b1w": "Visualizador de JSON",
+ "w1ky9iw4": "Visualização em árvore somente leitura para inspecionar dados JSON, com expandir/recolher.",
+ "shjvonat": "Substitua o texto de unidade dos nós recolhidos com a prop labels, independentemente do locale do app.",
+ "vxqwuqst": "variant=\"expressive\": botões de alternância em forma de pílula cujo chevron gira com uma mola, pílulas de contagem nos nós recolhidos e booleanos e nulls tonais. Abra e feche alguns nós. Não é um visual da especificação do M3 (o M3 não tem um componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) faz dele o padrão.",
+ "yl06zpxp": "Dados a exibir (qualquer valor compatível com JSON)",
+ "k5jh2r9g": "Nome do nó raiz",
+ "b3dnbxnp": "Níveis a expandir por padrão",
+ "o8bmppih": "Substituições para o texto de resumo dos nós recolhidos (veja o tipo abaixo); os padrões vêm de useLocale()",
+ "3psk78wn": "O visual: 'standard' é a caixa com contorno; 'expressive', um bloco tonal com botões de alternância em forma de pílula cujo chevron gira com uma mola, pílulas de contagem nos nós recolhidos e booleanos / nulls tonais; 'expressive-contained' coloca a árvore em um bloco de superfície dentro de uma moldura tonal. Não é um visual da especificação do M3 (o M3 não tem um componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) faz dele o padrão.",
+ "253g0sov": "Tamanho de um nó de array recolhido: um template com {count} (blocos de plural permitidos, veja formatMessage) ou só uma palavra exibida depois do número",
+ "ok8fh5tv": "Tamanho de um nó de objeto recolhido, no mesmo formato de elements"
+}

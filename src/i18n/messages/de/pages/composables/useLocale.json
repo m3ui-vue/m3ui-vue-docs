@@ -1,0 +1,15 @@
+{
+ "pc0agh4t": "Die integrierten Texte der Bibliothek in der Sprache der App, dieselben, die ihre Komponenten anzeigen. Verwende sie in deinen eigenen Komponenten, damit ein „Abbrechen“ von dir zu dem in MConfirmDialog passt, in jeder Sprache, die die App unterstützt.",
+ "au4uy3fx": "In deiner eigenen Komponente",
+ "e300496k": "Wechsle die Sprache: Die Texte kommen aus der Locale, die createM3UI() übergeben wurde, und ändern sich live, wenn sie eine Ref ist.",
+ "mvhkv5gh": "Die Locale bereitstellen",
+ "vgfhad46": "Übergib createM3UI eine mitgelieferte Locale (oder dein eigenes Teilobjekt). Schlüssel, die du weglässt, bleiben englisch.",
+ "flz3wgdr": "Rufe es innerhalb von <0>setup</0> auf: Es liest die Locale, die <1>createM3UI()</1> der App bereitstellt",
+ "iwrbsss2": "Ohne das Plugin oder ohne die Option <0>locale</0> sind alle Texte englisch",
+ "c95rqa1n": "Manche Texte haben Platzhalter, die erst beim Aufruf gefüllt werden, z. B. ist <0>paginationPage</0> <1>'Page {page} of {pages}'</1>: Verwende <2>.replace('{page}', …)</2>",
+ "oghv0bai": "Komponenten mit integriertem Text nehmen ihn auch als Prop an; eine Prop hat immer Vorrang vor der Locale",
+ "sxqx2r1t": "Gibt ein reaktives M3Locale zurück: die englischen Standardtexte, überlagert von der Locale der App. Es wird aktualisiert, wenn sich die Locale der App ändert",
+ "zwbrher6": "BCP-47-Sprachkennung ('en', 'es', …), für deine eigene Intl-Formatierung",
+ "2qunhnhr": "Alle integrierten Texte: cancel, confirm, close, search, noResults, previous, next, today, selectDate, … (die vollständige Liste steht auf der i18n-Seite)",
+ "icme8q72": "M3Locale: die englischen Texte, exportiert, um eine eigene Locale zu erstellen"
+}

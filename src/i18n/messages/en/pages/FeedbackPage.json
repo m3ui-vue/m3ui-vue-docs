@@ -1,0 +1,20 @@
+{
+ "4sf804pr": "Components for communicating status, progress, and confirmations to the user.",
+ "hnf44lty": "An inline banner for contextual status messages — info, success, warning, or error.",
+ "vqx593o0": "The generic M3 modal shell — centered card or full-screen, icon slot, scroll divider.",
+ "epy1uqi5": "A pre-built confirmation dialog with loading state and danger mode.",
+ "szoznamt": "Explains a permission before the system asks; offers the settings once it is denied for good.",
+ "44yg5v1f": "A launch screen while the app starts: logo, name, a late loading indicator and an exit.",
+ "1iwrvg3l": "A hover/focus-triggered label — plain text, or a rich variant with actions.",
+ "oxgoix2q": "A label anchored to its content, shown while it's pressed, dragged or hovered, or always.",
+ "8lol0vso": "A linear progress indicator — determinate, indeterminate, or wavy.",
+ "qk7fk7nc": "A thin route/page-level loading bar, auto-wired to vue-router.",
+ "k2h3un9d": "A circular progress indicator — smooth arc or the wavy Expressive ring.",
+ "ij8ow0q0": "A small circular loading spinner, standard or wavy.",
+ "uz3zfxxp": "The M3 Expressive shape-morphing loading indicator.",
+ "gdyw3f5m": "Wraps a scrollable container and fires a refresh event on pull.",
+ "fqc7n4o2": "A collapsible section with a smooth height animation.",
+ "18oehic2": "Shows and hides its content with a height animation; inert while closed.",
+ "50da28fs": "An inbox: grouped by day, unread marked, filter, mark all read, swipe to dismiss.",
+ "423ycnk3": "M3 snackbars anywhere: a queue you call from any code, shown one at a time."
+}

@@ -1,0 +1,15 @@
+{
+ "z8o1vsg0": "The sources an AI answer drew on, numbered like its <0>MSourceCitation</0> markers: stacked rows with the site, title and a snippet, or a sideways row of small cards. Each opens its page in a new tab. Not an M3 component; built from M3 parts.",
+ "41c9jzq6": "List",
+ "vcm6tmj0": "Rows with the site, title and snippet; the third source is highlighted, as when its marker is hovered.",
+ "il0o3zkk": "Cards",
+ "lctjfudk": "A row of cards that scrolls sideways, to sit above or under a reply.",
+ "prl43xdm": "The sources, in citation order (the type is on MSourceCitation's page)",
+ "yhjswrbg": "Stacked rows, or a row of small cards that scrolls sideways",
+ "8z80jhdw": "Header text",
+ "bqnddq9f": "Show the snippets (list)",
+ "b2kjjued": "The number of the source to highlight (e.g. the marker being hovered)",
+ "g59ohjge": "A source was followed (it opens in a new tab)",
+ "qdoql4zo": "Replaces the header text",
+ "d75yfjse": "Replaces a source's content"
+}

@@ -1,0 +1,13 @@
+{
+ "81wpwdy7": "Met la page en plein écran et détecte quand l’utilisateur en sort. C’est toute la page qui passe en plein écran, pas un seul élément : la partie de votre mise en page qui doit s’agrandir le fait en CSS, tandis que les menus, boîtes de dialogue et infobulles autour continuent de fonctionner. Sans l’API Fullscreen (iPhone), <0>isFullscreen</0> change quand même et Échap le désactive : une mise en page qui s’agrandit en CSS y fonctionne donc aussi. Il en va de même quand le navigateur refuse (un iframe sans allowfullscreen). Un appui sur Échap qui ferme d’abord une boîte de dialogue ou un menu ne quitte pas le plein écran.",
+ "7qn06ua8": "Un panneau qui occupe l’écran",
+ "wz62epdg": "Le panneau couvre l’écran tant qu’isFullscreen est actif. Ouvrez le menu en plein écran : il s’affiche au-dessus.",
+ "1egu035k": "Les navigateurs n’accordent le plein écran qu’à la suite d’un geste de l’utilisateur : appelez <0>enter</0> ou <1>toggle</1> depuis un clic ou une touche. En cas de refus, seul l’état change, comme sans l’API",
+ "mjijm2i3": "Avec votre propre élément comme <0>target</0>, les menus, infobulles, boîtes de dialogue et effets de la bibliothèque s’y déplacent tant qu’il est en plein écran (lui seul est alors dessiné)",
+ "wwnf5nfd": "Quitter le composant qui l’a appelé quitte le plein écran",
+ "sxvakkrl": "Le plein écran pour la page ou l’un de ses éléments, en détectant quand l’utilisateur en sort (Échap, le geste de retour)",
+ "dpl5os6o": "Ce qui passe en plein écran. Par défaut, toute la page (<html>) : votre mise en page décide de ce qui s’agrandit, et les boîtes de dialogue et menus téléportés dans <body> restent visibles",
+ "xwdtjfki": "Actif pendant le plein écran. Modifiable : le définir fait entrer en plein écran ou en sortir, donc v-model:fullscreen de MFloorPlan peut le prendre tel quel. Ou servez-vous-en pour agrandir votre mise en page",
+ "sekei9xs": "Indique si le navigateur dispose de l’API Fullscreen (false dans Safari sur iPhone)",
+ "6xq7whlb": "Fait la demande au navigateur (depuis un clic ou une touche, sinon il refuse), en masquant son interface de navigation sur téléphone"
+}

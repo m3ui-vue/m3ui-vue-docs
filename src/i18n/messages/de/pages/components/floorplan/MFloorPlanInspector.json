@@ -1,0 +1,19 @@
+{
+ "1g2h1tok": "Bearbeitet, was auf einem MFloorPlan ausgewählt ist: einen Tisch (Name, Plätze, Form, Größe, Winkel; seine Tischgruppe trennen), mehrere Tische (zusammenstellen), eine Zone (Name, Farbe, Größe), eine Wand (Stärke, eine Ecke zum Löschen) oder Deko (Name, Größe, Winkel, die Seite einer Tür). Ein Header nennt das Ausgewählte und enthält seine Aktionen als Icon-Buttons: sperren (damit es stehen bleibt, während der Rest bearbeitet wird), duplizieren, löschen und schließen. Der Winkel bietet die rechten Winkel mit einem Tippen und dreht über die Buttons daneben um 15°; Größen stehen im <0>measure</0> des Plans (Meter, Zellen…). Ein Slot pro Art ergänzt eigene Felder, mit einem <1>update</1>, das in den Rückgängig-Verlauf des Plans eingeht. Jedes Bedienelement nimmt Berührungen auf 48px an.",
+ "p4q2e6iu": "Ein eigenes Feld",
+ "878minah": "Wähle einen Tisch aus: Der Slot #table ergänzt einen Schalter Wheelchair access, gespeichert in table.data. Klicke mit Umschalt auf zwei Tische, um sie zusammenzustellen.",
+ "uxdtthz1": "Über dem Plan, in Zellen",
+ "0faxxbul": "placement overlay: eine Karte über der Ecke des Plans, die erscheint, solange etwas ausgewählt ist, und dem Plan keinen Platz wegnimmt. Das measure des Plans sind Zellen zu 60 Einheiten mit einer Schrittweite von einer halben Zelle. Auf dem Smartphone liegt die Karte in voller Breite am unteren Rand und lässt sich auf ihren Header einklappen.",
+ "cgpm90qw": "Der Plan, wenn der Inspektor nicht in dessen Slot #overlay sitzt",
+ "a2h4qiuj": "Farben, die für Zonen angeboten werden: M3-Rollen oder CSS-Farben",
+ "uvrlyu6r": "Buttons zum Zusammenstellen (mehrere Tische) und Trennen (ein zusammengestellter Tisch)",
+ "oio1068r": "Die tonalen Felder von M3 Expressive",
+ "caaggkvv": "inline: nur der Inhalt, in einem eigenen Container. side: ein Panel, das immer da ist (neben dem Plan, auf dem Smartphone darunter) und sagt, was zu tun ist, solange nichts ausgewählt ist. overlay: eine schwebende Karte, die nur erscheint, solange etwas ausgewählt ist, und als Geschwisterelement über dem Plan liegt (nicht in dessen Slot #overlay, der sich beim Verschieben mitbewegt); auf dem Smartphone ist sie so breit wie ihr Container und lässt sich auf ihren Header einklappen",
+ "hh3w85ax": "Layout fürs Smartphone: die schwebende Karte in voller Breite, mit Einklappen anstelle von Schließen",
+ "je6bfmhx": "Unter den Feldern eines Tischs: { table, update } (update(patch) ist ein Schritt im Rückgängig-Verlauf)",
+ "7fvsv406": "Unter mehreren ausgewählten Tischen: { ids }",
+ "pyt3ddm7": "Unter den Feldern einer Zone: { area, update }",
+ "v6lajo0f": "Unter den Feldern einer Wand: { wall, update }",
+ "f24s35up": "Unter den Feldern eines Deko-Elements: { item, kind, update }",
+ "pbmnt3v0": "Wenn nichts ausgewählt ist (inline und side)"
+}

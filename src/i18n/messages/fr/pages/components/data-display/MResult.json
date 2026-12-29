@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "Un écran de résultat complet pour la fin d’un parcours : succès, erreurs, états vides et pages d’erreur HTTP. Chaque statut a son icône, ses couleurs, son titre et sa description, et vous pouvez remplacer chacun d’eux. Les textes par défaut viennent de la locale active (<0>useLocale</0>) : ils suivent donc la langue passée à <1>createM3UI({ locale })</1>.",
+ "s1mzq42p": "Statuts",
+ "0rgft3pe": "Les sept statuts avec leurs textes par défaut.",
+ "g5qx3d5m": "Commande confirmée",
+ "japm7qz0": "Un écran de succès à la fin d’un achat, avec un titre et une description personnalisés et deux actions.",
+ "k6jyx76j": "Page introuvable",
+ "62rcva4q": "Une route 404 avec les textes par défaut et un moyen de revenir.",
+ "33ea3jpr": "Accès refusé",
+ "b66rcgbv": "Une 403 pour une page que l’utilisateur connecté ne peut pas ouvrir, qui propose de demander l’accès ou de changer de compte.",
+ "ujj03o01": "Erreur du serveur",
+ "b0ux30sf": "Une 500 avec une action pour réessayer. Le slot par défaut ajoute un lien vers la page d’état du service et une référence d’erreur à communiquer à l’assistance.",
+ "snddawxg": "État vide",
+ "tndvqhaa": "Le statut info sert d’état vide, avec un titre et une description personnalisés et un appel à l’action.",
+ "7vn5fmio": "Échec du paiement",
+ "33034t9e": "Un écran d’erreur avec une action pour corriger le problème et un lien vers l’assistance dans le slot par défaut.",
+ "7mqq8equ": "Obligatoire. Détermine l’icône, ses couleurs et le titre et la description par défaut. Les trois statuts HTTP affichent aussi le code en grand au-dessus de l’icône",
+ "vhbbqdwo": "Titre personnalisé, remplace celui du statut",
+ "wvvsarhg": "Description personnalisée, remplace celle du statut",
+ "n0i2bcua": "Boutons d’action, sur une ligne centrée sous la description",
+ "r007nkoy": "Contenu supplémentaire sous la ligne d’actions, par exemple un lien secondaire ou des mentions en petits caractères"
+}

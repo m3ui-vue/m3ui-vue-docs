@@ -1,0 +1,9 @@
+{
+ "jiqgj3kj": "Tell screen reader users what changed when nothing on the page takes their focus: a draft saved, a filter that left 3 results, a lost connection. One shared pair of live regions for the whole app instead of one per component, created ahead so the first message is read, moved into an open dialog so VoiceOver hears it there, and calm with fast changes: dragging a slider reads where it stopped, not every step. The library's own components announce through it.",
+ "tg47qcv6": "What a screen reader hears",
+ "q8ufx8cn": "Each control announces something; the log on the right shows what the shared regions said (turn on a screen reader to hear it). Drag the slider: only where it stops is read. Copy twice: read twice. The dialog's message is read from inside the dialog.",
+ "s7z95ddn": "In your code",
+ "73d0cqbx": "Has screen readers read message, through two live regions the whole app shares (one polite, one assertive), created on first use so they're already in the page when the text arrives. While a dialog is open they move into it: VoiceOver ignores everything outside an aria-modal one. The same message twice is read twice; messages closer together than 100 ms: only the last one. useAnnounce() returns { announce }",
+ "p04d0oo8": "polite (default) waits for the screen reader to finish; assertive interrupts it, for errors and lost connections",
+ "1by5wyb2": "Empty the region after this many ms, so the message isn't found again when reading the page"
+}

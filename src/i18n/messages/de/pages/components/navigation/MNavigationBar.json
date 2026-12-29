@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "Die klassische untere Navigationsleiste von M3 mit 80dp: 3 bis 5 Ziele, jedes ein Icon in einem pillenförmigen Indikator über seiner Beschriftung, mit Badges, Links und deaktivierten Einträgen. Der Indikator des ausgewählten Eintrags wächst und erscheint mit einer Feder.",
+ "hrs3m976": "Navigation am unteren Rand",
+ "ktwekk8y": "Untere Navigationsleiste für Mobilgeräte mit Pillenindikator und Badges. selectedIcon tauscht das Icon, solange der Eintrag ausgewählt ist (Alerts).",
+ "voynri1l": "Ausgewählt gefüllt",
+ "yssh1sg9": "fill-selected zeichnet das eigene Icon des ausgewählten Eintrags gefüllt, über die FILL-Achse der Material Symbols, sodass du kein zweites selectedIcon angeben musst; die Füllung blendet weich ein, wenn die Auswahl wandert. Ein Eintrag kann sich mit eigenem fillSelected: false ausnehmen (Settings). Ein Extra, nicht in Compose.",
+ "87r0buaa": "Nur Beschriftung des ausgewählten Eintrags",
+ "w0tgvejl": ":always-show-label=\"false\" zeigt nur die Beschriftung des ausgewählten Eintrags: Die Icons sitzen mittig und gleiten nach oben, während ihre Beschriftung erscheint. disabled blendet einen Eintrag auf 38 % ab und macht ihn nicht auswählbar (Wallet).",
+ "uvrqghsn": "Wert des aktiven Eintrags, v-model",
+ "ijt4wlb8": "Array der Einträge in der Navigationsleiste (siehe Typ weiter unten)",
+ "uelfoydf": "Zeigt die Beschriftung jedes Eintrags. Bei false hat nur der ausgewählte Eintrag eine Beschriftung, und das Icon gleitet nach oben, um ihr Platz zu machen (alwaysShowLabel in Compose); nicht ausgewählte Einträge bleiben für assistive Technologien beschriftet",
+ "k8nnd925": "Gibt der Leiste Innenabstand für die unteren und seitlichen Safe Areas (Gestenleiste, Notch), wenn die Seite darunter zeichnet. Schalte das für eine Leiste ab, die nicht am unteren Bildschirmrand sitzt",
+ "2yvyee6l": "Zeichnet das Icon des ausgewählten Eintrags gefüllt (die FILL-Achse der Material Symbols, über 200ms eingeblendet), statt ein zweites selectedIcon anzugeben. Ein Extra, nicht in Compose. selectedIcon eines Eintrags hat Vorrang; dessen eigenes fillSelected überschreibt diese Prop",
+ "u42gupoc": "Containerfarbe, wie containerColor in Compose: eine M3-Rolle ('surface-container-high') oder eine beliebige CSS-Farbe ('transparent' für keine)",
+ "m33psn3l": "Inhaltsfarbe (contentColor in Compose): Textfarbe und --m3-content-color. Standardmäßig die Rolle, die auf containerColor gehört (contentColorFor); die Einträge behalten ihre eigenen Farben",
+ "drrczgx7": "Wird ausgelöst, wenn ein Eintrag angeklickt wird – Grundlage für v-model",
+ "g65yh8lf": "Icon, solange der Eintrag ausgewählt ist (Compose wechselt zu einem gefüllten Icon); standardmäßig icon",
+ "4lxlz74d": "Überschreibt fillSelected der Leiste für diesen Eintrag (ein Extra, nicht in Compose)",
+ "yy79yhj0": "Zahl im Badge auf dem Icon",
+ "tbs1xuql": "Zeigt ein kleines Punkt-Badge statt einer Zahl",
+ "rq8wxap4": "Nicht auswählbar: Icon und Beschriftung auf 38 % abgeblendet, kein Hover"
+}

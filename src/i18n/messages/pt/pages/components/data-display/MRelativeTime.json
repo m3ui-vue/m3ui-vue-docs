@@ -1,0 +1,17 @@
+{
+ "kuqbbzrc": "Dados ao vivo",
+ "slftyvsz": "Renderiza uma data e hora como texto relativo legível (\"há 5 minutos\", \"em 2 horas\") que se mantém atualizado sozinho, formatado com o Intl.RelativeTimeFormat nativo. Renderiza um elemento semântico <0><time></0>, e passar o cursor mostra a data absoluta completa.",
+ "nhx69mej": "Tempo relativo que se atualiza sozinho",
+ "hshuhku4": "A formatação vem do Intl.RelativeTimeFormat nativo, então todos os idiomas funcionam sem arquivos de locale. Ele é renderizado de novo em um ritmo que corresponde a quão recente é o valor: a cada segundo perto de 'agora', diminuindo até uma vez por hora quando já tem dias.",
+ "y6k9iigx": "Publique algumas mensagens e deixe-as ali: cada horário começa em 'agora' e vai contando sozinho, sem nenhum timer no seu código. Passe o cursor sobre um horário para ver a data exata.",
+ "qwywnl1q": "Contagem regressiva que passa por agora",
+ "i9ml1bey": "Um valor futuro faz a contagem segundo a segundo ('em 15 segundos'), passa por 'agora' e continua como um valor passado ('há 5 segundos'), tudo sozinho.",
+ "nnjcnhvf": "Todas as unidades",
+ "zl69g5en": "A unidade é escolhida pela distância até agora, de segundos a anos. Os valores próximos usam palavras naturais onde o idioma as tem: 'ontem', 'amanhã', 'semana passada', 'próximo mês'.",
+ "18uq1pej": "Qualquer idioma",
+ "3jto9kv0": "Passe locale em cada instância, ou deixe que siga o locale do app definido em createM3UI. Os idiomas da direita para a esquerda, como o árabe, também funcionam.",
+ "75ip05gk": "Formatos de entrada",
+ "8gu5bbkc": "value aceita uma string ISO direto de uma API, milissegundos desde a época Unix ou um Date.",
+ "5d7xei43": "Obrigatório. A data e hora a formatar: uma string ISO, milissegundos desde a época Unix ou um Date",
+ "l9jbwx1b": "Tag de locale BCP-47 (por exemplo, 'es-ES'). O padrão é o locale do app (de createM3UI/useLocale) e, na falta dele, o do navegador"
+}

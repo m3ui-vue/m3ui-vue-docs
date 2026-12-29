@@ -1,0 +1,8 @@
+{
+ "xdqnuh9k": "Un editor de nodos para flujos de trabajo, automatizaciones, pipelines, organigramas y diagramas: nodos que arrastras en un lienzo con desplazamiento y zoom, unidos por aristas que dibujas entre puntos de conexión. Desde el punto de entrada /flow, sin dependencias.",
+ "pye5qszv": "Un editor de nodos: arrastra nodos, conecta puntos de conexión, desplázate y haz zoom, selecciona, deshaz, copia y pega, con grupos y layouts automáticos.",
+ "u6bltdgl": "El nodo por defecto: una tarjeta M3 con icono, etiqueta, subtítulo y sus puntos de conexión.",
+ "2elkwpw8": "Un punto de conexión en un nodo, para tus propios nodos.",
+ "okbrm8jf": "Zoom, ajustar, bloquear, deshacer y rehacer en una barra de herramientas flotante sobre el lienzo.",
+ "2azat1ih": "Una vista general de todo el flujo que mueve la vista al arrastrarla."
+}

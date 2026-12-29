@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Elevation",
+ "4ridqera": "Die Skala der Eckenradien von Material 3 als Tailwind-Utilities und CSS-Variablen. Die Komponenten verwenden sie für ihre eigenen Ecken; nimm dieselben Stufen in deinem Markup, damit eigene Oberflächen dazu passen.",
+ "dimv5agl": "Eckenskala",
+ "3x2pq07u": "Zehn Stufen, von eckig bis rund",
+ "u3ow7787": "Jede Stufe ist eine Klasse <0>rounded-*</0> (und <1>rounded-t-*</1>, <2>rounded-s-*</2> sowie die übrigen Seiten und Ecken). Die drei mit <3>Expressiv</3> markierten stammen aus Material 3 Expressive, das Container stärker abrundet. Die größte heißt <4>xxl</4>, nicht <5>2xl</5>: <6>rounded-2xl</6> und <7>rounded-3xl</7> bleiben Tailwinds eigene 16px und 24px.",
+ "fsri9reg": "Definiert in der <0>theme.css</0> der Bibliothek. Überschreibe beliebige davon in deinem eigenen <1>@theme</1>-Block nach den Importen, und jede Komponente und Utility, die sie verwendet, ändert sich mit.",
+ "2hjvp356": "Schatten für alles, was schwebt",
+ "mcr7qnrb": "M3 drückt Elevation vor allem über Farbe aus: Eine höhere Oberfläche hat einen höheren Ton von <0>surface-container</0>, keinen größeren Schatten. Schatten sind für das, was über dem Rest schwebt (FABs, Menüs, ein gezogenes Element). Die fünf Stufen sind die Klassen <1>shadow-elevation-1</1> bis <2>shadow-elevation-5</2> und die Variablen <3>--shadow-elevation-*</3>, gleich in Hell und Dunkel.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Expressive Formen",
+ "5oxynh67": "35 MaterialShapes",
+ "m3dsry52": "Die weiteren Formen von M3 Expressive (Keks, Kleeblatt, Blume, Sonne und die übrigen) und das Morphing zwischen ihnen findest du bei <0>MShape</0>. Wähle unten eine aus und sieh zu, wie die Bühne mit der Feder von MShape in sie übergeht.",
+ "sdvwbw9s": "Flach: die meisten Oberflächen, gefüllte Karten",
+ "a6tj714y": "Erhöhte Karten und Buttons, Sheets",
+ "ofl3wayp": "Menüs, eine App-Leiste nach dem Scrollen",
+ "z0ifb9vr": "FABs, Dialoge, Suche",
+ "izr7gc9h": "FAB bei Hover, ein angehobenes gezogenes Element",
+ "pd1cheom": "Die höchste: selten nötig"
+}

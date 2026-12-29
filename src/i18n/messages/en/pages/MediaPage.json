@@ -1,0 +1,8 @@
+{
+ "95dindg8": "Players for video and audio, ported from Media3's Material 3 UI for Compose, with the lock screen's media controls, and useMediaPlayer for a player of your own. All from the /media entry point, with no dependencies (hls.js only if you stream HLS where the browser can't).",
+ "2gb0zfd5": "Media3's Material 3 video player: subtitles, chapters, gestures, keys, full screen, picture in picture and HLS.",
+ "b39kvjzn": "An audio player: Media3's mini controller, or a full bar with shuffle, repeat, speed and volume.",
+ "3je9ehxb": "Records voice notes with a live waveform; out as a Blob with duration and peaks.",
+ "f2a6ljxc": "Takes a photo with the device's camera: preview, shutter, front / back, retake; out as a Blob.",
+ "4wj3i3v0": "Reads QR codes and barcodes with the camera through an M3 viewfinder (BarcodeDetector, or your own reader)."
+}

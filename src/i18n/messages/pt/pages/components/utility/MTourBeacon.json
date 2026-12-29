@@ -1,0 +1,18 @@
+{
+ "qiiza1uu": "Uma forma discreta de anunciar algo novo: um ponto pulsante sobre o elemento. Nada se abre até ser clicado e, depois de lido, ele some de vez.",
+ "apay524d": "Novidades",
+ "26zsh8mr": "Clique em um ponto. Ele é lembrado pelo id, junto com os tours de useTour().",
+ "botz7oz1": "Como ele é lembrado depois de lido",
+ "68bcbsq4": "O título do card e o nome acessível do ponto",
+ "qnb11xvx": "O texto do card",
+ "pu8atcdw": "Uma imagem acima do texto",
+ "5jjx2qan": "Inicia este tour (um id de defineTour()) em vez de abrir o card",
+ "vr7lg043": "Mude-o para exibir o ponto de novo a quem já o leu",
+ "vwg8vfbl": "O lado do elemento em que o card aparece",
+ "ee7zswav": "O canto em que o ponto fica",
+ "8srqj6hy": "O papel de cor do ponto",
+ "jcs2v47u": "O ponto foi clicado",
+ "ydhk8m5j": "O card foi fechado ou o tour começou: o ponto some",
+ "dbaq6opc": "Aquilo de que ele fala; o ponto fica no canto dele",
+ "k5s2p7me": "Substitui o título e o texto do card"
+}

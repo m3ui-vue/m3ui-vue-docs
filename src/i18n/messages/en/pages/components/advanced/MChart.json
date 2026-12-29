@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "A thin Chart.js wrapper — line, bar, pie, doughnut, and radar types, with legend/tooltip/axis colors that automatically track the active M3 theme (light/dark, and any palette swap). Available from the <0>/chart</0> entry point.",
+ "yu5d7rq0": "MChart requires Chart.js and vue-chartjs as peer dependencies. Install them with: <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Follows the theme and palette",
+ "jw9p3ybm": "MChart styles its axes, grid, legend and tooltips from the current theme, and gives datasets that don't set their own colors the theme's too: primary, tertiary, secondary, success, error and outline in turn (one per slice in a pie or doughnut). colors picks your own order, from M3 roles or any CSS colors. Everything recolors when the theme, the palette or the contrast changes: switch them here, then hover a point.",
+ "iu4m4jav": "Bar & Line",
+ "k7h6wtij": "Multi-dataset charts with custom colors per series.",
+ "hbapr4gs": "Pie & Doughnut",
+ "7p47im32": "Circular charts with distinct colors per segment.",
+ "icndgwam": "Radar",
+ "kkj7bixw": "Multi-axis comparison chart, ideal for comparing feature sets.",
+ "dqn5umdo": "Custom Options",
+ "3aoygn9a": "options is deep-merged on top of MChart's own theme-aware defaults, so you only need to specify what you want to override — here, hiding the legend.",
+ "17hkg3qz": "Chart type. Required — there is no default.",
+ "dbjq2ka1": "Chart.js data object with labels and datasets. Required — there is no default.",
+ "l1stlwni": "Chart.js options, deep-merged on top of MChart's own M3-themed defaults (legend/tooltip/axis colors that track the active theme automatically)",
+ "a6kmk9kr": "Chart height",
+ "nqufggit": "Colors for datasets that don't set their own, in order (one per series; per slice in a pie or doughnut): M3 role names or any CSS colors. They follow the theme. A dataset's own colors always win"
+}

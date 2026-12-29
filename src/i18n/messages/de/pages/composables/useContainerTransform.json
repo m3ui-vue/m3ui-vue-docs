@@ -1,0 +1,15 @@
+{
+ "s0ldq41z": "Der Controller hinter MContainerTransform, für den Fall, dass die Elemente, die die ausgeklappte Ansicht öffnen, getrennt von ihr leben: ein Raster oder eine Liste von Karten in einer Komponente, eine einzige Detailansicht in einer anderen. Jedes Element öffnet sie mit seinem eigenen Klick und Eintrag; die ausgeklappte Ansicht wächst aus diesem Element heraus und schrumpft wieder dorthin zurück.",
+ "efgbmgs1": "Viele Elemente, eine Detailansicht",
+ "xepdnddg": "open($event, item) lässt das angeklickte Element wachsen; der Controller kann in einem Store liegen oder weitergereicht werden.",
+ "6n6209hv": "Von Kontakten zur Karte",
+ "mkqf5ff1": "Ein runder Avatar wächst zu einer zentrierten Kontaktkarte (mode=\"dialog\"): Die Ecken gehen vom Kreis in die des Panels über, und die Seite bleibt rundherum sichtbar.",
+ "nhiq1zmk": "Ein Monat voller Pläne",
+ "lpkqoc5l": "Jeder Tag eines Kalenders öffnet dasselbe Agenda-Panel mit seinen eigenen Plänen: Die winzige Zelle wächst zum ganzen Tag heran.",
+ "1zq5jnqw": "Ein Controller für MContainerTransform, für Elemente, die getrennt von der ausgeklappten Ansicht leben. Übergib ihn als :controller",
+ "7wujtnqo": "Öffnet von origin aus: ein Klick (dessen Element), ein Element oder eine Komponente, das bzw. die zur ausgeklappten Ansicht heranwächst; item wird an den Slot expanded übergeben",
+ "6dkgfmz1": "Lässt die ausgeklappte Ansicht in das Element zurückschrumpfen, aus dem sie sich geöffnet hat",
+ "a45xnm56": "Ob die ausgeklappte Ansicht offen ist (oder sich gerade öffnet)",
+ "f94a17ws": "Was open() übergeben wurde",
+ "2tgrbt69": "Das Element, aus dem sie herauswächst und in das sie zurückschrumpft"
+}

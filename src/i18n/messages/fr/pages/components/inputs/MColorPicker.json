@@ -1,0 +1,18 @@
+{
+ "zuiw2act": "Un champ avec contour qui ouvre un sélecteur de couleur dans un panneau déroulant : zone de saturation/luminosité, curseur de teinte, pipette, champs HEX/RGB/HSL, couleurs récentes et échantillons prédéfinis. La valeur se met à jour en direct pendant le choix ; l’aperçu montre la couleur présente à l’ouverture à côté de la nouvelle (cliquez dessus pour y revenir). Les flèches déplacent la zone et les curseurs (Maj pour des pas de 10).",
+ "um1de0gr": "Sélecteur de couleur",
+ "qitye20j": "Faites glisser dans la zone ou sur le curseur de teinte, saisissez une valeur en HEX, RGB ou HSL, ou choisissez un échantillon. Les couleurs choisies apparaissent parmi les récentes.",
+ "bv5uleeg": "Échantillons personnalisés",
+ "9g8o9tf8": "Remplacez les 21 échantillons par défaut par la palette de votre marque.",
+ "ttyn3rdj": "Opacité",
+ "16xf94db": "alpha ajoute un curseur d’opacité et un champ A ; la valeur devient #rrggbbaa quand la couleur n’est pas totalement opaque. Dans le panneau comme dans la boîte de dialogue de mode=\"modal\".",
+ "k7tubzlf": "Avec mode=\"modal\", le champ ouvre le même sélecteur dans une boîte de dialogue au lieu du panneau en dessous, avec pour titre le libellé (ou dialog-title) ; la couleur ne change qu’à la confirmation, et non en direct comme dans le panneau. Pratique sur les petits écrans.",
+ "fjbqzh3j": "Couleur sélectionnée au format hexadécimal (v-model) : #rrggbb, ou #rrggbbaa quand alpha est active et que la couleur n’est pas opaque. Mise à jour en direct pendant le choix",
+ "pr6k1unk": "Mode d’ouverture : un panneau sous le champ, ou le même sélecteur dans une boîte de dialogue (son titre est le libellé ; la valeur change à la confirmation) ; ou auto : la boîte de dialogue dans une fenêtre compacte (moins de 600px de large, un téléphone), docked sinon",
+ "4tbnkkea": "Le titre de la boîte de dialogue (mode=\"modal\") ; par défaut le libellé, puis selectColor de la locale",
+ "j7nedrwh": "Échantillons de couleur prédéfinis affichés dans le panneau",
+ "lkm6qguc": "Ajoute un curseur d’opacité et un canal alpha à la valeur",
+ "j4xemh9s": "Mémorise les couleurs choisies et les affiche au-dessus des échantillons (localStorage, partagé par tous les sélecteurs)",
+ "6wzefr2w": "Nombre de couleurs récentes à conserver",
+ "38npodj0": "Affiche un bouton pour prélever une couleur à l’écran, là où le navigateur le permet (Chrome, Edge)"
+}

@@ -1,0 +1,20 @@
+{
+ "ihtynova": "Pełny ekran",
+ "wvwlpiwm": "Nakładka ze spinnerem i tekstem: na wybranej treści, przez slot <0>#content</0>, albo na całym oknie przeglądarki, z <1>fullscreen</1>.",
+ "2y0wiu16": "Nakładka na karcie",
+ "xk0dcx5u": "Umieść treść w slocie #content, aby nałożyć na nią stan ładowania.",
+ "g0ellch2": "Rozmiary spinnera",
+ "xwsxmj25": "Rozmiar wskaźnika ładowania ustawia spinnerSize.",
+ "jsz085ql": "Z tekstem",
+ "0o71mg6h": "Wyświetl komunikat pod spinnerem, aby poinformować użytkownika.",
+ "gbhn88qr": "Nieprzezroczyste tło",
+ "fhj25839": "Domyślnie nakładka to półprzezroczysta, rozmyta powierzchnia. Ustaw opaque, aby użyć jednolitego tła.",
+ "r9cpgcl4": "Z fullscreen nakładka teleportuje się do <body> i zakrywa całe okno przeglądarki, a nie tylko slot #content – przydatne do globalnego stanu ładowania całej aplikacji.",
+ "7ysbagvy": "Pokazuje lub ukrywa nakładkę",
+ "03uiman4": "Tekst ładowania wyświetlany pod spinnerem",
+ "4q0j61ic": "Zakrywa całe okno przeglądarki przez Teleport zamiast samego slotu #content",
+ "4azh6rz5": "Jednolite tło surface zamiast półprzezroczystego i rozmytego",
+ "ekch5trp": "Rozmiar spinnera w px",
+ "2zvjlkgi": "Treść, na którą nakładana jest nakładka (używana tylko, gdy fullscreen ma wartość false)",
+ "7nm3r3hj": "Dodatkowa treść pod spinnerem i tekstem, w obu trybach"
+}

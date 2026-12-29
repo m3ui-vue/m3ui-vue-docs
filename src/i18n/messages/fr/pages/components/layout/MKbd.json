@@ -1,0 +1,8 @@
+{
+ "a2fklest": "Affiche un raccourci clavier sous forme de touches stylisées. Purement visuel — se marie bien avec MHotkeys ou MCommandPalette pour montrer le raccourci qui déclenche une action.",
+ "5g31d6q3": "Indication de raccourci clavier",
+ "mold1gny": "Passez une chaîne délimitée par '+' ou un tableau de touches.",
+ "euj5m2yh": "Obligatoire. Une chaîne délimitée par '+' (\"Ctrl+Shift+K\") ou un tableau de touches",
+ "gvm7stve": "Taille des touches",
+ "eubsf1fe": "Séparateur affiché entre les touches"
+}

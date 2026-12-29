@@ -1,0 +1,15 @@
+{
+ "ttyn3rdj": "Deckkraft",
+ "lkm6qguc": "Ergänzt einen Deckkraftregler und einen Alphakanal im Wert",
+ "6wzefr2w": "Wie viele zuletzt verwendete Farben behalten werden",
+ "38npodj0": "Zeigt einen Button, um eine Farbe vom Bildschirm aufzunehmen, sofern der Browser das unterstützt (Chrome, Edge)",
+ "i1khbhqj": "MColorPickerModal funktioniert weiterhin, wird aber in einer späteren Major-Version entfernt. Verwende stattdessen <0>MColorPicker</0> mit <1>mode=\"modal\"</1>.",
+ "jrz6n3s0": "Dieselbe Auswahl wie MColorPicker in einem Dialog (auf Basis von MDialog): Fläche für Sättigung/Helligkeit, Farbtonregler, Pipette, Felder für HEX/RGB/HSL, zuletzt verwendete Farben und vorgegebene Farbfelder. Die Farbe wird erst beim Bestätigen übernommen; die Vorschau zeigt sie neben der ursprünglichen (klicke auf die ursprüngliche, um zurückzukehren).",
+ "w51bc2mq": "Farbauswahl als Modal",
+ "he78l9su": "Öffnet sich von einem beliebigen Auslöser aus; v-model ändert sich erst beim Bestätigen.",
+ "wfmz6u56": "alpha ergänzt einen Deckkraftregler; der bestätigte Wert ist #rrggbbaa, wenn die Farbe nicht vollständig deckend ist.",
+ "m8z5bv6w": "Ausgewählte Farbe im Hex-Format (v-model): #rrggbb, oder #rrggbbaa, wenn alpha aktiv und die Farbe nicht deckend ist",
+ "ftx3vs3e": "Vorgegebene Farbfelder im Dialog",
+ "rdr0sbhi": "Merkt sich bestätigte Farben und zeigt sie über den Vorgaben (localStorage, von allen Farbauswahlen geteilt)",
+ "932wbqh7": "Wird ausgelöst, wenn eine Farbe bestätigt wird – Grundlage für v-model. Nur beim Bestätigen, nicht beim Ziehen"
+}

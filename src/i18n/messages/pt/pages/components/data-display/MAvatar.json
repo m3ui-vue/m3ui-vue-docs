@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "Um avatar circular: uma foto, um ícone ou as iniciais de um nome. Se uma foto não carregar, o ícone ou as iniciais aparecem no lugar dela.",
+ "ug5ifs3x": "Avatares",
+ "yjvxw0k9": "Iniciais extraídas da prop name. Aceita diferentes tamanhos.",
+ "glvs8s0u": "Foto e ícone",
+ "a3rmjaow": "src mostra uma foto (o padrão de alt é o nome). Se a URL não funcionar, o avatar mostra o ícone ou as iniciais em vez de uma imagem quebrada. icon mostra um Material Symbol; o slot padrão aceita qualquer outra coisa, recortada no círculo. MListItem e MChatBubble aceitam avatarSrc.",
+ "59kjf227": "Alternativa",
+ "93pj1irz": "Use a prop fallback para iniciais próprias quando não há nome disponível.",
+ "jid2zu1b": "Pilha de avatares",
+ "7c1iva5v": "Sobreponha avatares com espaçamento negativo para mostrar grupos.",
+ "ee1pz8d5": "Nome completo; as iniciais são extraídas automaticamente (primeiro + último). Tem prioridade sobre fallback",
+ "3cbm0nbv": "Texto próprio exibido quando não há name (p. ex., 'AJ'). Na falta dos dois, '?'",
+ "en5dbwam": "Tamanho do avatar em px; também ajusta o tamanho da fonte em proporção (40%)",
+ "lyxpg3ij": "URL da foto. É exibida no lugar das iniciais; se não carregar, aparecem o ícone ou as iniciais",
+ "fvqlhssl": "Texto alternativo da foto. O padrão é name; um avatar sem nenhum dos dois é decorativo",
+ "nymlhqwy": "Material Symbol exibido no lugar das iniciais (person, group…) quando não há foto"
+}

@@ -255,7 +255,7 @@ const swipeProps: PropDef[] = [
 
 const swipeEvents: EventDef[] = [
   { name: 'update:open', payload: "'start' | 'end' | null", description: 'Emitted when the row opens on a side or closes' },
-  { name: 'action', payload: "(action: SwipeAction, side: 'start' | 'end')", description: 'Emitted when an actions button is clicked or committed by a full swipe' },
+  { name: 'action', payload: "(action: SwipeAction, side: 'start' | 'end')", description: 'Emitted when an action button is clicked or committed by a full swipe' },
   { name: 'full-swipe', payload: "'start' | 'end'", description: 'Emitted when a full swipe commits, with slot actions too' },
 ]
 

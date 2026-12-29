@@ -1,0 +1,4 @@
+{
+ "xnnwawth": "Donne un nom à un élément pour les visites guidées, dont les étapes le désignent par <0>'@name'</0>. Cela revient à écrire <1>data-tour=\"name\"</1>. Plusieurs éléments peuvent partager un nom, comme une action qui se trouve dans le rail sur ordinateur et dans la barre inférieure sur téléphone : la visite prend celui qui est à l’écran. Vue n’exécute les directives que sur les composants à un seul nœud racine : sur ceux qui en ont plusieurs (MFab, MMenu, MRating, MSearchBar…), écrivez <2>data-tour=\"name\"</2>, que tous les composants acceptent.",
+ "7phql4gs": "Nommez l’élément, puis ciblez-le par ce nom."
+}

@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "Eine vollständige Ergebnisseite für das Ende eines Ablaufs: Erfolg, Fehler, leere Zustände und HTTP-Fehlerseiten. Jeder Status bringt eigenes Icon, eigene Farben, Titel und Beschreibung mit, und du kannst alles davon überschreiben. Die Standardtexte kommen aus der aktiven Locale (<0>useLocale</0>), folgen also der Sprache, die du an <1>createM3UI({ locale })</1> übergibst.",
+ "s1mzq42p": "Status",
+ "0rgft3pe": "Die sieben Status mit ihren Standardtexten.",
+ "g5qx3d5m": "Bestellung bestätigt",
+ "japm7qz0": "Eine Erfolgsseite am Ende eines Bestellvorgangs, mit eigenem Titel, eigener Beschreibung und zwei Aktionen.",
+ "k6jyx76j": "Seite „Nicht gefunden“",
+ "62rcva4q": "Eine 404-Route mit den Standardtexten und einem Weg zurück.",
+ "33ea3jpr": "Zugriff verweigert",
+ "b66rcgbv": "Ein 403 für eine Seite, die mit dem angemeldeten Konto nicht zugänglich ist, mit dem Angebot, Zugriff anzufordern oder das Konto zu wechseln.",
+ "ujj03o01": "Serverfehler",
+ "b0ux30sf": "Ein 500 mit einer Aktion zum erneuten Versuch. Der Standard-Slot ergänzt einen Link zur Statusseite und eine Fehlerreferenz für den Support.",
+ "snddawxg": "Leerer Zustand",
+ "tndvqhaa": "Der Status info funktioniert als leerer Zustand, mit eigenem Titel, eigener Beschreibung und einer Handlungsaufforderung.",
+ "7vn5fmio": "Zahlung fehlgeschlagen",
+ "33034t9e": "Eine Fehlerseite mit einer Aktion zur Behebung und einem Support-Link im Standard-Slot.",
+ "7mqq8equ": "Erforderlich. Bestimmt das Icon, seine Farben sowie Standardtitel und -beschreibung. Die drei HTTP-Status zeigen außerdem den Code in großer Schrift über dem Icon",
+ "vhbbqdwo": "Eigener Titel, ersetzt den Standard des Status",
+ "wvvsarhg": "Eigene Beschreibung, ersetzt den Standard des Status",
+ "n0i2bcua": "Aktions-Buttons, in einer zentrierten Zeile unter der Beschreibung",
+ "r007nkoy": "Zusätzlicher Inhalt unter der Aktionszeile, z. B. ein zweiter Link oder Kleingedrucktes"
+}

@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "Uma caixa de diálogo de confirmação pronta, construída sobre o MDialog: título, mensagem, botões de cancelar e confirmar, um modo com cor de perigo e um estado de carregamento, para você não ter que montar uma à mão para cada “tem certeza?”. Para perguntar por código sem colocar uma no template, <0>useConfirm()</0> a abre para você e retorna uma promise.",
+ "u9vc4yen": "Caixa de diálogo de confirmação",
+ "jlq9xups": "Caixa de diálogo de confirmação pronta, com estado de carregamento e modo de perigo.",
+ "xhergexa": "Com um ícone",
+ "9frcwcjb": "icon coloca o ícone de destaque do M3 acima do título, que então fica centralizado, como em um AlertDialog com ícone. iconContentColor muda a cor dele (secondary por padrão).",
+ "8ujx4fso": "Sem o botão de fechar",
+ "fgakuzdh": "Defina closable como false para ocultar o X do cabeçalho e obrigar o usuário a passar por Cancelar/Confirmar.",
+ "lwg32fse": "Corpo da mensagem de confirmação",
+ "lhplmwoq": "Rótulo do botão de confirmar; na falta dele, o texto do locale",
+ "lunpg77x": "Rótulo do botão de cancelar; na falta dele, o texto do locale",
+ "3h2vs7ty": "Cor de erro no botão de confirmar, para ações destrutivas",
+ "qwaawple": "Exibe um spinner no botão de confirmar e desativa o de cancelar",
+ "lt4ktstf": "Repassada diretamente ao closable do MDialog; exibe ou oculta o botão de fechar (X) do cabeçalho",
+ "ungz7yh2": "Material Symbol exibido acima do título, como o ícone do AlertDialog do M3 (24dp, cor secondary); centraliza o título. O slot #icon aceita conteúdo próprio no lugar",
+ "dt3jhpxo": "Cor do ícone, como o iconContentColor do AlertDialog (padrão: secondary): um papel do M3 ou qualquer cor CSS",
+ "myz3z8ou": "O ícone de destaque, no lugar da prop icon (o #icon do MDialog): centraliza o título",
+ "pvba9rpu": "Emitido quando a caixa de diálogo deve abrir ou fechar; é o que faz v-model funcionar",
+ "4jojutsh": "Emitido quando o botão de confirmar é clicado; a caixa de diálogo continua aberta até que quem a usa defina modelValue como false (ou desligue loading)"
+}

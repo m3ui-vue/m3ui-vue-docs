@@ -1,0 +1,17 @@
+{
+ "n3dovfaa": "Okrągły awatar: zdjęcie, ikona lub inicjały nazwy. Gdy zdjęcia nie da się wczytać, zastępuje je ikona lub inicjały.",
+ "ug5ifs3x": "Awatary",
+ "yjvxw0k9": "Inicjały pobrane z propa name. Obsługuje różne rozmiary.",
+ "glvs8s0u": "Zdjęcie i ikona",
+ "a3rmjaow": "src pokazuje zdjęcie (alt to domyślnie name). Jeśli URL nie działa, awatar pokazuje ikonę lub inicjały zamiast uszkodzonego obrazu. icon pokazuje Material Symbol; slot domyślny przyjmuje cokolwiek innego, przycięte do koła. MListItem i MChatBubble przyjmują avatarSrc.",
+ "59kjf227": "Wartość zastępcza",
+ "93pj1irz": "Użyj propa fallback, aby podać własne inicjały, gdy nie ma nazwy.",
+ "jid2zu1b": "Stos awatarów",
+ "7c1iva5v": "Nałóż awatary na siebie ujemnym odstępem, aby pokazać grupę.",
+ "ee1pz8d5": "Pełna nazwa – inicjały są pobierane automatycznie (pierwszy i ostatni człon). Ma pierwszeństwo przed fallback",
+ "3cbm0nbv": "Własny tekst wyświetlany, gdy nie podano name (np. 'AJ'). W razie braku obu używane jest '?'",
+ "en5dbwam": "Rozmiar awatara w px – proporcjonalnie skaluje też rozmiar czcionki (40%)",
+ "lyxpg3ij": "URL zdjęcia. Wyświetlane zamiast inicjałów; jeśli nie da się go wczytać, widać ikonę lub inicjały",
+ "fvqlhssl": "Tekst alternatywny zdjęcia. Domyślnie name; awatar bez żadnego z nich jest dekoracją",
+ "nymlhqwy": "Material Symbol wyświetlany zamiast inicjałów (person, group…), gdy nie ma zdjęcia"
+}

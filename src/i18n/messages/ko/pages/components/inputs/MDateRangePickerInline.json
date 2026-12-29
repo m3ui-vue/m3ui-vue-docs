@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "헤드라인 위의 제목",
+ "up6ar2td": "페이지에 바로 배치하는 날짜 범위 선택기로, Compose의 <0>DateRangePicker</0>에 해당합니다. 제목, 헤드라인으로 표시되는 범위, 두 날짜 직접 입력으로 바꾸는 토글이 있는 헤더가 달력 위에 놓입니다. 요일은 위에 고정되고 yearRange의 모든 달이 차례로 이어져 스크롤됩니다(Compose의 VerticalMonthsList. 화살표나 연도 그리드는 없습니다). 고르는 화면의 높이는 568dp(ContainerHeight)이며, 바꾸려면 높이 클래스를 지정하세요. 클릭하면 범위가 시작되고, 다음 클릭으로 끝나며, 더 이른 날짜를 클릭하면 다시 시작합니다. 선택기를 여는 필드가 필요하면 MDateRangePicker를, 대화상자가 필요하면 mode=\"modal\"을 지정한 MDateRangePicker를 사용하세요(내부 구성은 같습니다).",
+ "brnx8arr": "날짜 범위 선택기",
+ "rubnermc": "시작일과 종료일을 고르면 띠가 둘을 이어 줍니다. 다시 고르면 새 범위가 시작됩니다.",
+ "ibf39j7b": "날짜 범위 입력",
+ "kdluwpn0": "display-mode=\"input\"은 Compose의 DateRangeInput으로 시작합니다. 시작 필드와 종료 필드가 나란히 놓입니다. 종료일이 시작일보다 앞서면 \"잘못된 기간입니다\"를 표시하고 범위를 바꾸지 않습니다.",
+ "wsbeb0dk": "선택한 범위(v-model). MDateRangePicker 페이지의 DateRange 타입 참조. 단계마다 변경되며, 범위를 절반만 고른 동안에는 end가 null",
+ "56wrz3kt": "월 그리드, 또는 locale 순서에 따른 두 날짜 직접 입력(Compose의 DisplayMode). v-model:display-mode로 토글의 선택 유지",
+ "4egyrffe": "헤드라인 위의 제목. false이면 숨김. 기본값: locale의 \"범위 선택\"(직접 입력할 때는 \"날짜 입력\")",
+ "dxhkapx1": "범위가 있는 헤드라인 표시(범위가 없으면 \"시작일 - 종료일\")",
+ "0vhxkx9t": "min/max에 더해 고를 수 있는 날짜(Compose의 SelectableDates.isSelectableDate). false이면 비활성화된 상태로 표시하고 직접 입력해도 거부",
+ "htrcejmu": "고를 수 있는 연도(SelectableDates.isSelectableYear). 제외된 연도는 그 해의 모든 날짜와 함께 비활성화",
+ "iktyyv1h": "목록이 스크롤하는 달(이 연도들의 모든 달)이자 직접 입력한 날짜가 속할 수 있는 연도",
+ "nwrxqz6t": "월/요일 이름과 직접 입력하는 날짜의 순서에 쓰는 locale. 기본값은 앱에 설정된 locale(createM3UI({ locale }))",
+ "fx3dmx9x": "각 단계의 범위. v-model에 사용",
+ "s1tolg5f": "헤드라인. 기본은 \"시작일 - 종료일\""
+}

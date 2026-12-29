@@ -1,0 +1,7 @@
+{
+ "8szxb97r": "Identify results as cards (a header with the layer's name, then its formatted fields), anywhere: inside <0>MMapIdentify</0>'s popup by default, or in a panel of your own fed by its identify event (or by useMapLayers().identifyFeatures()).",
+ "vbhqmly4": "Results in a panel of your own",
+ "r852m03p": "MMapIdentify without its popup: its identify event fills a card in the top-right corner. Click a district, a bike lane or a place.",
+ "xypxxp9b": "What MMapIdentify's identify event (or identifyFeatures()) found. Required.",
+ "b7o6ek9l": "Draws a property's value your way, e.g. a URL as a link. Scope: field, result."
+}

@@ -1,0 +1,15 @@
+{
+ "8ian5q7h": "Componentes para herramientas de desarrollo, IDEs y consolas de administración: un grafo de commits, un editor hexadecimal, un explorador de archivos, un espacio de trabajo con paneles acoplables y pestañas de editor, un cliente de API, un panel de red, un explorador de pruebas, un pipeline de CI, ajustes de atajos de teclado y más, construidos con partes de Material 3 (ninguno es un componente de la especificación de M3). Muestran y editan los datos que les das y emiten eventos; nada aquí hace peticiones ni ejecuta pruebas por sí solo. Todo en la entrada principal, sin dependencias: los carriles del grafo de commits, el árbol de paneles y el inspector de bytes son pequeños motores propios de la librería, exportados también como funciones comunes.",
+ "hinibtkr": "Un historial de commits con su grafo: carriles, curvas de ramas y merges en colores de énfasis, refs como chips, fechas con Intl. Virtualizado.",
+ "xj070qu4": "Datos binarios en hexadecimal y ASCII lado a lado: edición por nibble, ir a un offset, grupos de bytes y un inspector de datos, little o big endian.",
+ "3xlxbke8": "Una vista de gestor de archivos: árbol de carpetas, lista o cuadrícula, breadcrumbs, iconos por tipo de archivo, selección múltiple, renombrar en el lugar y arrastrar para mover.",
+ "yzvsykaf": "Un espacio de trabajo tipo IDE con paneles acoplables en pestañas: arrastra una pestaña para dividir o unir grupos, maximiza y guarda el layout como JSON.",
+ "oe1h2ng2": "Pestañas de editor: punto de cambios sin guardar que se convierte en cerrar, pestañas fijadas, arrastrar para reordenar, cerrar con clic central, menús de excedente y contextual.",
+ "rvv5a0jx": "Un constructor de peticiones estilo Postman: método, URL sincronizada con sus parámetros, autenticación, encabezados y cuerpo, y luego Enviar.",
+ "ij0q1qgr": "La respuesta: estado por clase, tiempo y tamaño, el cuerpo con formato, sin formato o en vista previa, encabezados y cookies.",
+ "crcxz69h": "Un registro de red estilo DevTools con una cascada de DNS, conexión, TLS, espera y descarga, virtualizado.",
+ "xju9nlix": "Un explorador de pruebas: suites y pruebas con estado y duración, filtros, y fallos con un diff.",
+ "904b07yo": "Un pipeline de CI como etapas de jobs con conectores, duraciones en vivo, reintentos y ejecuciones manuales.",
+ "24oxzf2a": "Ajustes de atajos de teclado: graba un atajo presionándolo, con conflictos, búsqueda y restablecer.",
+ "87djguk4": "Una cinta sin fin de logos, titulares o tarjetas, que se pausa al pasar el puntero y se difumina en los bordes."
+}

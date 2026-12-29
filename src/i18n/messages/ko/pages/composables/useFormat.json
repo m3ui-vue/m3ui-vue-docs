@@ -1,0 +1,19 @@
+{
+ "y5zwcpxs": "숫자, 금액, 백분율, 크기, 단위, 날짜, 상대 시간, 지속 시간, 목록, 복수형을 앱 언어의 표기 방식대로 작성합니다. 컴포넌트마다 <0>Intl</0> 포매터를 두는 대신 한곳에서 처리합니다. 각 포매터는 한 번만 만들어 재사용하고, 금액은 라이브러리의 가격 컴포넌트와 같은 규칙을 따르며($만 쓰는 대신 AR$, MX$, US$), 언어가 바뀌면 템플릿도 자동으로 따라 바뀝니다. <1>createFormatter(lang)</1>는 Vue 밖에서 같은 일을 합니다.",
+ "4pobm3lr": "모든 포매터를, 어떤 언어로든",
+ "igsi1ku8": "언어를 고르고 슬라이더를 움직여 보세요. 값 하나가 모든 포매터를 거칩니다.",
+ "bb21oxad": "컴포넌트에서 사용",
+ "l9i5hal8": "앱 언어의 포매터(createM3UI({ locale })을 따르는 useFormat) 또는 지정한 언어의 포매터(createFormatter, Vue 불필요). Intl 기반이며 각 포매터를 캐시함. Intl이 모르는 언어는 영어로 대체",
+ "ch0kaw2z": "작성에 사용하는 언어",
+ "b8mja5z5": "숫자. Intl.NumberFormat의 옵션을 그대로 전달",
+ "h9mys1bp": "금액: 달러 기호를 쓰는 통화는 display를 설정하지 않는 한 국가를 함께 표시(AR$, MX$, US$)(narrowSymbol: $만 표시). 통화가 없으면 소수점 이하 두 자리. trimZeros는 정수 금액의 소수 부분을 생략. MPrice와 같은 규칙",
+ "wciurheb": "0.2 → 20 %, 소수 자릿수는 digits(0)",
+ "cwpfozce": "1.3M, display가 long이면 1.3 million",
+ "po08wf3d": "값이 1 이상이 되는 가장 큰 단위로 표시: 5.3 MB",
+ "6zbuyrat": "units 헬퍼의 단위(km, °C, m²…) 또는 Intl 단위 이름(kilometer-per-hour, liter). display는 short, long 또는 narrow",
+ "pb02w22l": "Date, epoch ms 또는 ISO 문자열을 프리셋(short, medium(기본값), long, full, time, datetime)이나 Intl.DateTimeFormat 옵션으로 표시. 유효하지 않은 날짜는 빈 문자열을 반환",
+ "oowpu824": "사람이 자연스럽게 쓰는 단위로 표시: 3 minutes ago, tomorrow, in 2 weeks. numeric이 always이면 in 1 day",
+ "j4f270zc": "short(기본값), long, narrow 또는 digital(1:30:00). 0인 부분은 생략",
+ "w0dz1g7e": "a, b and c. type이 or이면 a, b or c, type이 unit이면 a, b, c",
+ "1yvsnd0r": "언어의 복수형 규칙에 따라 개수에 맞는 형태({ one, few, many, other… }). #은 해당 언어의 표기 방식으로 쓴 개수. zero를 전달하면 정확히 0일 때 사용"
+}

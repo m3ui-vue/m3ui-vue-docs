@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "Zamienia pojedyncze znaki nowego wiersza na <br>",
+ "e4a5db6c": "Renderuje źródło Markdown jako ostylowany HTML – nagłówki, listy, tabele, cytaty, linki i bloki kodu z opcjonalnym podświetlaniem składni, wyróżnianiem wierszy i przyciskiem kopiowania.",
+ "mv4zkp83": "Renderowanie Markdown",
+ "e8s6wij9": "Renderuj treść Markdown z podświetlaniem składni, listami, linkami i nie tylko. Zainstaluj highlight.js, aby kolorować kod.",
+ "7skjo8or": "Podziały wierszy i linki",
+ "ie5ioqp2": "Przy wyłączonym linkify same adresy URL są zwykłym tekstem zamiast linków; breaks decyduje, czy pojedynczy znak nowego wiersza staje się <br>.",
+ "kc91wko2": "Z math KaTeX składa $…$ w tekście, a $$…$$ jako wyśrodkowany blok. KaTeX pozostaje opcjonalny: /markdown nigdy go nie importuje, tylko dostaje od ciebie loader (albo samo math, gdy aplikacja zaimportowała już coś z /math-tex). $, po którym jest spacja, oraz zamykający $, po którym jest cyfra, pozostają znakiem dolara. katex/dist/katex.min.css importujesz samodzielnie.",
+ "kgpsbm4p": "variant=\"expressive\" zmienia wygląd bloków: tonalne bloki kodu z przyciskiem kopiowania w kształcie pigułki, cytaty w SecondaryContainer, segmentowe tabele, linia pozioma w kształcie pigułki. variant=\"expressive-contained\" umieszcza też dokument w tonalnej karcie. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny.",
+ "o0jbqkxt": "Tekst źródłowy Markdown",
+ "njiuycb5": "Automatycznie wykrywa same adresy URL i zamienia je na linki",
+ "n7k1p7nr": "Dodaje każdemu blokowi kodu stale widoczny przycisk kopiowania (bez tego mają go tylko bloki, których opis zawiera copy, i to po najechaniu)",
+ "bqzxmjqj": "Składa $…$ w tekście i $$…$$ jako blok za pomocą KaTeX: loader (() => import('katex')) albo true, aby użyć KaTeX z /math-tex, gdy aplikacja go zaimportuje. Bez KaTeX zapis TeX jest pokazywany jako kod, z jednym ostrzeżeniem w konsoli",
+ "28xjkvnk": "Wygląd bloków: 'standard'; 'expressive' rysuje bloki kodu, cytaty, tabele i przycisk kopiowania na tonalnych powierzchniach, z większą skalą kształtów (bez obramowań); 'expressive-contained' umieszcza też cały dokument w tonalnej karcie. Ten wygląd nie pochodzi ze specyfikacji M3 (M3 nie ma komponentu edytora): powstał ze środków wyrazu M3 Expressive, z których korzystają tabele i kalendarz. createM3UI({ expressive: true }) ustawia go jako domyślny."
+}

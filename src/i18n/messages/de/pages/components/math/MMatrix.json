@@ -1,0 +1,21 @@
+{
+ "a0v6j156": "Eine Matrix in Klammern, die sich bearbeiten lässt, mit ihrer Algebra darunter. Zellen nehmen Zahlen, Brüche und Ausdrücke auf (<0>1/3</0>, <1>-2.5</1>, <2>√2</2>, <3>pi/4</3>); eine Zelle, die sich noch nicht auswerten lässt, behält ihren Text und eine Unterstreichung in der Fehlerfarbe. Die Pfeiltasten wechseln zwischen den Zellen, Enter geht nach unten, und ein aus einer Tabellenkalkulation eingefügter Block füllt sich ab der Zelle, in der er landet. Aus <4>/math</4>; die Rechenfunktionen werden ebenfalls exportiert (<5>matrixDeterminant</5>, <6>matrixInverse</6>, <7>matrixRref</7>…).",
+ "xpj4tc6s": "Editor mit Werkzeugen",
+ "fldvgbfq": "Wähle eine Operation: Die Inverse und die Stufenform listen jede Zeilenumformung auf, gerechnet in exakten Brüchen.",
+ "zbl395re": "Einige Werkzeuge, runde Klammern",
+ "9belbgk1": "tools nimmt eine Liste; brackets round, bar oder none.",
+ "ax6nv53p": "Schreibgeschützt",
+ "f3qb7f16": "Um ein Ergebnis zu zeigen. augmented zeichnet den Strich in der erweiterten Matrix eines Gleichungssystems; ohne fractions erscheinen Dezimalzahlen.",
+ "n333udpu": "Die Matrix, Zeilen aus Zahlen (v-model)",
+ "ymj5tsqz": "Zeigt die Matrix, ohne dass sie sich bearbeiten lässt",
+ "zumcqvc1": "Buttons zum Hinzufügen und Entfernen von Zeilen und Spalten",
+ "gqsbbkv7": "Grenzen für das Ändern der Größe (und das Einfügen)",
+ "6wbya3ln": "Die Klammern ringsum (bar für eine Determinante)",
+ "wiw1x744": "Zeigt Werte als Brüche, wo es welche sind (1/3), sonst als Dezimalzahlen",
+ "6y40h67i": "Name, der davorsteht (A =), zugleich ihr barrierefreier Name",
+ "1smjj94w": "Eine senkrechte Linie vor dieser Spalte, für [A | b]",
+ "2clotzp2": "Die darunter angebotenen Operationen, als Filter-Chips",
+ "8oom7sw3": "Die Zeilenumformungen von Inverse, Rang und Stufenform auflisten",
+ "uwaev9xm": "Breite einer Zelle, in Zeichen (Zellen wachsen mit der Eingabe)",
+ "x0didafl": "Nach jeder gültigen Bearbeitung, jedem Einfügen und jeder Größenänderung"
+}

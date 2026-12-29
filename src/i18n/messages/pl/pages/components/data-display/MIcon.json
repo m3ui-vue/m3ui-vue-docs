@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Renderuje glif Material Symbols Outlined o podanej nazwie. Kolor jest taki jak otaczającego tekstu (ustaw go klasą text-* z Tailwinda).",
+ "c66l5q7j": "Ikony",
+ "fgu0077d": "Renderuje Material Symbols Outlined. Wszystkie ikony znajdziesz na fonts.google.com/icons.",
+ "afj9q770": "Skaluj ikony do dowolnego rozmiaru w pikselach.",
+ "tgz6fl3a": "filled przełącza glif na wersję wypełnioną. Material 3 używa jej dla wybranych ikon, np. aktywnej pozycji paska nawigacji.",
+ "07qi4zv5": "Grubość i stopień (weight i grade)",
+ "c9hrg6q7": "Czcionka Material Symbols jest zmienna: weight ustawia grubość kreski (100–700), grade precyzyjnie ją koryguje bez zmiany rozmiaru (-50 dla jasnych ikon na ciemnym tle, do 200 dla wyróżnienia), a opticalSize dobiera kreskę do rozmiaru (20–48). Osie działają tylko wtedy, gdy czcionka jest z nimi załadowana, tak jak w linku na stronie Konfiguracja.",
+ "z2n8oyeb": "Nazwa Material Symbol (np. \"settings\", \"favorite\") – wymagana",
+ "hy1zd7s0": "Rozmiar ikony w px",
+ "3j36j7hd": "Wypełniony glif (oś FILL czcionki), tak jak M3 rysuje wybraną ikonę. Wymaga czcionki załadowanej z osią FILL, jak na stronie Konfiguracja",
+ "bg4nlc4g": "Grubość kreski, oś wght czcionki: od 100 (cienka) do 700 (pogrubiona); domyślnie 400",
+ "6z1hhp4u": "Stopień, oś GRAD: od -50 (lżejszy, dla jasnych ikon na ciemnym tle) do 200 (cięższy, dla wyróżnienia); domyślnie 0",
+ "e6o3lar5": "Rozmiar optyczny, oś opsz (20–48): kreska dopasowana do tego rozmiaru. Domyślnie zgodny z propem size",
+ "dofp2zw1": "Odbija glif w układzie od prawej do lewej. Domyślnie dotyczy to tylko ikon, które wskazują kierunek tekstu (strzałki, szewrony, wysyłanie, cofnij, ponów, listy…); true lub false wymusza zachowanie dla tej ikony",
+ "hr0weaas": "Co oznacza ikona, gdy nie mówi tego nic obok: staje się wtedy obrazem o tej nazwie. Bez tego ikona jest ozdobą ukrytą przed czytnikami ekranu, które inaczej odczytałyby jej nazwę (np. \"arrow_drop_down\")"
+}

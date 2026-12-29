@@ -1,0 +1,17 @@
+{
+ "d1ddykns": "无需 <0>MScaffold</0> 的 M3 snackbar（Compose 的 <1>SnackbarHost</1> 和 <2>SnackbarHostState</2>）。<3>useSnackbarHost()</3> 创建一个队列，任何代码都可以对它调用 <4>showSnackbar()</4>；调用会等待前面的 snackbar，并在自己的 snackbar 关闭时以关闭方式 resolve。<5>MSnackbarHost</5> 逐个显示它们，以淡入淡出加缩放的方式进出，并在各自的时长结束后关闭。与 Compose 一样，host 不负责定位：把它放在 snackbar 应出现的位置，例如 <6>class=\"fixed inset-x-0 bottom-0 z-300\"</6>。在模块级创建时，一个队列服务整个应用；在组件中创建时，组件卸载会关闭剩余的 snackbar。<7>MScaffold</7> 使用的就是这个 host，也可以接收队列（<8>snackbar-host-state</8>）。彩色 toast（成功、警告、错误）请参见 <9>useToast()</9>。",
+ "j9ewyirn": "任意位置",
+ "29e8q5y3": "按下这些按钮：每个 snackbar 都会等待前一个。Undo 会让 promise 以 'action' resolve。",
+ "f6za6ghw": "要显示的队列（Compose 的 hostState），来自 useSnackbarHost()。不设置时，host 会自行创建，可通过模板引用上的 showSnackbar() 使用",
+ "112t01fp": "某个 snackbar 已关闭，以及关闭方式",
+ "da3vdnwm": "自行绘制 snackbar（Compose 的 SnackbarHost(snackbar = ...)）。data 是当前所显示的 { message, actionLabel, withDismissAction, duration, actionOnNewLine }。仍然在同一位置逐个显示，并带动画",
+ "orvf5kvn": "在正在显示或等待中的 snackbar 之后显示一个 snackbar，并以关闭方式 resolve：按下了操作，或已关闭（超时、关闭按钮、dismiss()）",
+ "pslc1jxd": "屏幕上的 snackbar（Compose 的 currentSnackbarData），响应式",
+ "bzq1a8l0": "关闭屏幕上的 snackbar，等同于按下了它的操作（'action'）",
+ "z8j4u9du": "关闭屏幕上的 snackbar（'dismissed'），随后显示队列中的下一个",
+ "5u5py2lg": "关闭屏幕上的 snackbar，并丢弃等待中的",
+ "mutgpug4": "文本按钮；按下后以 'action' resolve",
+ "fnn8maxa": "关闭（✕）按钮",
+ "y5nzuw6g": "4s、10s、直到手动关闭，或指定 ms。默认为 short，有操作时默认为 indefinite（与 Compose 相同）。指针位于 snackbar 上方或焦点在其中时，不会计时",
+ "23q65q7o": "把操作（和关闭按钮）单独放在一行，适合较长的消息或标签"
+}

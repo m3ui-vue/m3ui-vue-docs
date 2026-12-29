@@ -1,0 +1,11 @@
+{
+ "fqsi328l": "Uma lista de camadas criada a partir das convenções do estilo, lidas pelo adaptador do <0>MMap</0>: grupos recolhíveis com visibilidade parcial e contagem; visibilidade, opacidade, descrição, legenda e download de cada camada; e uma pesquisa. Coloque-a onde quiser: em um <1>MMapControl</1> que se expande, como aqui, em uma página lateral, uma gaveta ou um painel ao lado do mapa por meio de <2>map</2>. <3>useMapLayers()</3> dá o mesmo estado para uma lista própria.",
+ "snykzaat": "Uma lista de camadas em um controle",
+ "ssxg9gjg": "Um estilo de exemplo com as convenções do Orvian: o botão de camadas se expande na lista. Mostre, oculte e esmaeça camadas e grupos, abra uma para ver a legenda e a opacidade. Experimente em tela cheia.",
+ "juutnc0z": "Ao lado do mapa",
+ "0mla2vyw": "Fora do MMap, dê o mapa à lista (e ao MMapBaseLayers) pela ref de template dele. Até o mapa ser montado, eles não mostram nada.",
+ "z5h255ee": "Exibe o campo de pesquisa.",
+ "g7mob4r0": "Os grupos começam recolhidos.",
+ "kayp7yic": "O mapa, quando a lista está fora dele (um painel lateral): a ref de template do MMap. Desnecessário dentro do MMap.",
+ "ff9jvet1": "Botões extras em uma camada expandida. Escopo: layer, visible."
+}

@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Funkcje pomocnicze",
+ "55ps4bix": "Wizualny filtr: warunki pole · operator · wartość połączone tak, aby pasowały wszystkie lub dowolny z nich, z grupami dla połączeń w rodzaju „nieukończone ORAZ (Ana LUB więcej niż 5 punktów)”. Typ pola określa jego operatory i sposób wpisywania (pole tekstowe, liczba, selektor daty, lista wielokrotnego wyboru). Filtr to zwykły JSON w v-model; <0>filterRows()</0> stosuje go do wierszy dowolnej tabeli, możesz go też wysłać na serwer. Układ zależy od szerokości samego komponentu: gdy jest wąsko, warunki się zawijają.",
+ "a0s83zgq": "Nad tabelą",
+ "e11xfhpv": "40 zmyślonych zadań w MDataTable, filtrowanych na bieżąco. Na początku: nieukończone ORAZ (przypisane do Any LUB więcej niż 5 punktów): zmień warunek, dodaj nowy albo grupę.",
+ "299ehg4g": "W oknie dialogowym, z licznikiem",
+ "cpbmh4wa": "Przycisk Filters, który pokazuje, ile warunków jest włączonych, i otwiera kreator filtrów w MDialog. Zmiany trafiają do kopii i są stosowane po naciśnięciu Apply, więc anulowanie nie rusza tabeli.",
+ "fh0xttlq": "Filtr (v-model): { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, zwykły JSON, który możesz zapisać lub wysłać na serwer.",
+ "etr5h6vi": "Co można filtrować: { key (działa ścieżka z kropkami), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Wymagane.",
+ "xsho4z80": "Jak głęboko mogą zagnieżdżać się grupy. 0: same warunki, bez grup.",
+ "174utwut": "Filtr się zmienił.",
+ "51drcaw3": "Wiersze, które spełniają warunki. Reguły jeszcze nieuzupełnione pasują do wszystkiego, więc niedokończony filtr nigdy nie opróżnia tabeli.",
+ "zpj9zcxp": "Czy pojedynczy wiersz spełnia warunki.",
+ "t30op24e": "Ile ma kompletnych warunków, np. do przycisku „Filtry (3)”.",
+ "uy9idqrc": "Filtr na początek: createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "Operatory dostępne dla pola: tekst (zawiera, jest, zaczyna się od…), liczba (=, >, pomiędzy…), data (jest, jest po, jest przed, pomiędzy), wybór (jest jednym z, nie jest żadnym z), wartość logiczna (jest tak / nie) oraz jest puste / nie jest puste."
+}

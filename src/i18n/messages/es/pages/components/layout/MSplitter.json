@@ -1,0 +1,13 @@
+{
+ "a5k3942p": "Dos paneles de tamaño ajustable separados por una barra que se arrastra, con el tirador de Material 3 (MDragHandle) encima. El tirador crece y se oscurece mientras lo sostienes, y también funciona con el teclado: dale el foco con Tab y usa las flechas (Shift para pasos del 10%) o Home/End.",
+ "u610ynab": "Divisor horizontal",
+ "bowd2mkk": "Arrastra el tirador para cambiar el tamaño de dos paneles contiguos.",
+ "5itmn51u": "Divisor vertical",
+ "ccigyvon": "Paneles superior e inferior con arrastre vertical.",
+ "euir1f3g": "Dirección de la división",
+ "15gxbnsm": "Porcentaje inicial de la división",
+ "z2ldv2ik": "Porcentaje mínimo del panel",
+ "gruw8aap": "Porcentaje máximo del panel",
+ "rp05qrhv": "Contenido del primer panel (izquierdo/superior)",
+ "61q8yn1w": "Contenido del segundo panel (derecho/inferior)"
+}

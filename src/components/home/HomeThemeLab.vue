@@ -156,7 +156,7 @@ const roles = [
         <div class="flex flex-col gap-2">
           <p class="text-label-large opacity-80">Component language</p>
           <p class="text-body-medium opacity-80">
-            Switches every component's built-in strings (dates, validation, empty states) live. This page's own text stays in English.
+            Every component's built-in strings (dates, validation, empty states) follow along. Some languages translate this whole site too.
           </p>
           <div class="flex flex-wrap gap-2">
             <MChip

@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "Active item value, v-model",
+ "ijt4wlb8": "Array of nav bar items (see the type below)",
+ "k8nnd925": "Pads the bar by the bottom and side safe areas (gesture bar, notch) when the page draws under them. Turn it off for a bar that doesn't sit at the bottom of the screen",
+ "2yvyee6l": "Draws the selected item's icon filled (the Material Symbols FILL axis, eased in over 200ms) instead of naming a second selectedIcon. A plus, not in Compose. An item's selectedIcon wins; an item's own fillSelected overrides this",
+ "u42gupoc": "Container color, as Compose's containerColor: an M3 role ('surface-container-high') or any CSS color ('transparent' for none)",
+ "m33psn3l": "Content color (Compose's contentColor): text color and --m3-content-color. Defaults to the role that goes on containerColor (contentColorFor); items keep their own colors",
+ "drrczgx7": "Emitted when an item is clicked — powers v-model",
+ "g65yh8lf": "Icon shown while the item is selected (Compose swaps to a filled icon); defaults to icon",
+ "4lxlz74d": "Overrides the bar's fillSelected for this item (a plus, not in Compose)",
+ "yy79yhj0": "Numeric badge count shown on the icon",
+ "tbs1xuql": "Shows a small dot badge instead of a count",
+ "rq8wxap4": "Not selectable: icon and label dimmed to 38%, no hover",
+ "ip8jg1b7": "M3 Expressive's shorter navigation bar (64dp, vs. MNavigationBar's classic 80dp) — a genuinely separate component, not just a size variant.",
+ "5jzkhjy8": "Equal Weight — Small Screens",
+ "7ltm3lu9": "The default: items fill the bar edge to edge with a top icon position, exactly like a phone in portrait mode. selectedIcon swaps the icon while the item is selected (Alerts).",
+ "2hnsy79z": "Centered + Start Icon — Medium Screens",
+ "v2a9nqev": "arrangement='centered' groups items toward the middle instead of stretching them, and iconPosition='start' puts the icon beside the label in one pill — recommended together for a phone in landscape mode or a foldable/tablet.",
+ "9vnxnj5t": "Disabled item",
+ "cpntda7u": "disabled on an item makes it unselectable: its icon and label are dimmed to 38% and it gets no hover, for example a section not available yet for this account.",
+ "6psyudlr": "'equal' fills the bar edge to edge (small screens); 'centered' groups items toward the middle instead, recommended for medium/landscape screens",
+ "9nagnb11": "'top' stacks the icon above the label; 'start' places it beside the label in one wider pill — typically paired with arrangement='centered'"
+}

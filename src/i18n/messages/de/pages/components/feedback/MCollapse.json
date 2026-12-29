@@ -1,0 +1,10 @@
+{
+ "9myd7zd2": "Mehr anzeigen",
+ "h3uzm37f": "Blendet seinen Inhalt mit einer Höhenanimation ein und aus, genau bis zu dessen Größe, ohne dass du etwas messen musst. Geschlossen ist der Inhalt inert: kein Tab-Stopp darin, für Screenreader verborgen. Damit öffnet sich auch <0>MExpansionPanel</0>; verwende es für jedes eigene „Mehr anzeigen“.",
+ "zocol0k4": "Ein eigener Button schaltet um; das Protokoll zeigt after-open und after-close, sobald die jeweilige Animation endet.",
+ "w53oia9f": "Sichtbar oder nicht. Erforderlich.",
+ "yzsa0ou3": "Entfernt den Inhalt nach dem Schließen aus dem DOM (und mountet ihn beim Öffnen neu); standardmäßig bleibt er und behält seinen Zustand.",
+ "j5sez800": "Dauer der Animation in ms (emphasized-Kurve von M3). Bei reduzierter Bewegung wechselt der Zustand sofort.",
+ "hj18xqa5": "Die Öffnungsanimation ist abgeschlossen.",
+ "c3szf1qn": "Die Schließanimation ist abgeschlossen (danach wird der Inhalt mit unmountOnClose entfernt)."
+}

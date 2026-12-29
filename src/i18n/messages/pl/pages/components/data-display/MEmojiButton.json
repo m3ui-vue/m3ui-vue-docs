@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "Przycisk z pojedynczym emoji, który po najechaniu przełącza losowe emoji z puli (jak w Discordzie), a po kliknięciu emituje to, które akurat widać.",
+ "41eav78w": "Najechanie jak w Discordzie",
+ "uk2x746g": "Najedź na przycisk, aby zobaczyć, jak zmieniają się losowe emoji. Kliknij, aby wybrać.",
+ "yda7pwyt": "Domyślne (bieżące) emoji, wyświetlane przed najechaniem lub kliknięciem",
+ "z7vcpje5": "Rozmiar czcionki emoji w pikselach (sam przycisk ma size + 12px)",
+ "aaldgxzq": "Etykieta dostępnościowa – domyślnie 'Emoji {emoji}'",
+ "gbqvetfx": "Po najechaniu przełącza na losowe emoji (jak w Discordzie)",
+ "lq17q20y": "Ogranicza losową pulę do id kategorii (np. 'smileys', 'animals'), gdy włączone jest randomOnHover",
+ "2xcey7wi": "Emitowane po kliknięciu z aktualnie wyświetlanym emoji (ostatnim, na które przełączyło najechanie)"
+}

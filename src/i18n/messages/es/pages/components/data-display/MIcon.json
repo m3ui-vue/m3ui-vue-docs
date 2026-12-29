@@ -1,0 +1,17 @@
+{
+ "7bebvxcq": "Renderiza un glifo de Material Symbols Outlined por su nombre. El color sigue el del texto que lo rodea (defínelo con una clase text-* de Tailwind).",
+ "c66l5q7j": "Iconos",
+ "fgu0077d": "Renderiza Material Symbols Outlined. Explora todos los iconos en fonts.google.com/icons.",
+ "afj9q770": "Escala los iconos a cualquier tamaño en píxeles.",
+ "tgz6fl3a": "filled cambia el glifo a su versión rellena. Material 3 la usa para los iconos seleccionados, p. ej. la pestaña activa de una barra de navegación.",
+ "07qi4zv5": "Peso y grado",
+ "c9hrg6q7": "La fuente Material Symbols es variable: weight define el trazo (100–700), grade ajusta con precisión su grosor sin cambiar el tamaño (-50 para iconos claros sobre fondo oscuro, hasta 200 para dar énfasis) y opticalSize, el trazo afinado para un tamaño (20–48). Los ejes necesitan que la fuente se cargue con ellos, como hace el enlace de Configuración.",
+ "z2n8oyeb": "Nombre del icono de Material Symbols (p. ej. \"settings\", \"favorite\") — obligatorio",
+ "hy1zd7s0": "Tamaño del icono en px",
+ "3j36j7hd": "Glifo relleno (el eje FILL de la fuente), como M3 dibuja un icono seleccionado. Necesita la fuente cargada con FILL, como en Configuración",
+ "bg4nlc4g": "Peso del trazo, el eje wght de la fuente: de 100 (fino) a 700 (grueso); 400 es el predeterminado",
+ "6z1hhp4u": "Grado, el eje GRAD: de -50 (más liviano, para iconos claros sobre fondo oscuro) a 200 (más pesado, para dar énfasis); 0 es el predeterminado",
+ "e6o3lar5": "Tamaño óptico, el eje opsz (20–48): el trazo afinado para ese tamaño. Por defecto, sigue a size",
+ "dofp2zw1": "Refleja el glifo en un layout de derecha a izquierda. Por defecto, solo se reflejan los iconos que apuntan en el sentido del texto (flechas, enviar, deshacer, rehacer, listas…); true o false lo fuerza para este",
+ "hr0weaas": "Qué significa el icono, cuando nada a su lado lo dice: pasa a ser una imagen con este nombre. Sin él, el icono es decorativo y se oculta a los lectores de pantalla, que de otro modo leerían su nombre (p. ej. \"arrow_drop_down\")"
+}

@@ -1,0 +1,20 @@
+{
+ "ihtynova": "Fullscreen",
+ "wvwlpiwm": "A spinner-and-text overlay, either layered on top of a piece of content via the <0>#content</0> slot, or covering the whole viewport with <1>fullscreen</1>.",
+ "2y0wiu16": "Inline Overlay on a Card",
+ "xk0dcx5u": "Wrap content in the #content slot to overlay a loading state on top of it.",
+ "g0ellch2": "Spinner Sizes",
+ "xwsxmj25": "Use spinnerSize to control the loading indicator size.",
+ "jsz085ql": "With Text",
+ "0o71mg6h": "Display a message below the spinner to inform the user.",
+ "gbhn88qr": "Opaque Background",
+ "fhj25839": "By default the overlay is a translucent, blurred surface. Set opaque to use a solid background instead.",
+ "r9cpgcl4": "With fullscreen, the overlay Teleports to <body> and covers the entire viewport instead of just the #content slot — useful for a global app-level loading state.",
+ "7ysbagvy": "Show/hide the overlay",
+ "03uiman4": "Loading text message shown below the spinner",
+ "4q0j61ic": "Cover the entire viewport via Teleport, instead of overlaying just the #content slot",
+ "4azh6rz5": "Solid surface background instead of a translucent, blurred one",
+ "ekch5trp": "Spinner size in px",
+ "2zvjlkgi": "The content the overlay is layered on top of (only used when fullscreen is false)",
+ "7nm3r3hj": "Extra content shown below the spinner/text, in either mode"
+}

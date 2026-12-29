@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0> avec son texte rendu en markdown par <1>MMarkdown</1> : titres, listes, tableaux, citations, liens et blocs de code colorés, chacun avec un bouton de copie. Le rendu se rafraîchit à chaque fragment reçu, et le curseur suit le dernier paragraphe. Il se trouve dans <2>@m3ui-vue/m3ui-vue/markdown</2> pour que markdown-it (une peer dependency facultative) reste hors du point d’entrée principal. Le HTML brut contenu dans le texte n’est jamais rendu.",
+ "ra6xkjtq": "Markdown en streaming",
+ "hy3lv078": "Appuyez sur le bouton pour relancer la réponse en streaming : les tableaux, le bloc de code et la citation prennent forme à mesure que le texte arrive.",
+ "ncldod4o": "Toutes les props (role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error), tous les événements et tous les slots de MAiMessage, sauf #content",
+ "2vrcg0gg": "Convertit les retours à la ligne simples en <br>",
+ "ru514pke": "Transforme les URL brutes en liens"
+}

@@ -1,0 +1,21 @@
+{
+ "o66sbwcu": "장비 인형입니다. 인물 주위에 장비 칸이 있습니다. 장착한 아이템을 받을 수 있는 다른 칸으로 드래그하세요(이미 장착된 칸이면 교환). MInventoryGrid와 같은 <0>dragGroup</0>을 지정하면 아이템이 양방향으로 오갑니다. 가방에서 칸으로 옮기면 장착되고(원래 있던 아이템은 새 아이템이 있던 자리로 이동), 칸에서 가방으로 옮기면 해제됩니다. 아이템을 옮기는 동안 받을 수 있는 칸이 빛나고, 아래에 있는 칸은 들어맞는지 보여 줍니다. 라이브러리의 드래그 패턴을 사용하며(터치는 길게 누르기라 페이지 스크롤은 그대로 동작), 키보드에서는 Delete나 Backspace로 해제합니다. M3 사양에 있는 컴포넌트는 아닙니다.",
+ "xigqei6m": "장비 갖추기",
+ "n8phz4sw": "가방과 장비 인형이 dragGroup=\"hero\"를 공유합니다. Shortsword 위에 Moonblade를 장착하면 Shortsword는 Moonblade가 있던 칸으로 갑니다. 능력치는 장비를 따라 바뀝니다.",
+ "6019kxe7": "자동차 부품",
+ "y4yeusrq": "인물 그림은 무엇이든 될 수 있습니다. silhouette slot에 그린 자동차, accept 규칙이 없는 칸, CSS 색상으로 지정한 희귀도입니다. 칸에 포커스하고 Delete를 누르면 부품이 제거됩니다.",
+ "b1qnmz8m": "{ id, label, icon?(자리 표시자), accept?(아이템 유형 목록 또는 검사 함수), side?: start | end | bottom }",
+ "xfgaanfy": "칸 id별로 장착한 아이템(v-model). 인벤토리 아이템이며, type이 들어갈 칸을 결정",
+ "o8eibwfd": "dragGroup이 같은 MInventoryGrid(또는 다른 패널)와 아이템 교환",
+ "2px2x5nm": "칸 크기(px)",
+ "xvmqt5vh": "변경 불가",
+ "6haeekg4": "접근성 이름(기본값: locale의 \"장비\")",
+ "uxxjz97l": "변경 후의 장비",
+ "ohxxe28d": "아이템이 칸에 놓임(previous: 원래 있던 아이템)",
+ "otn60zpk": "아이템이 패널에서 빠짐(인벤토리로 이동, 또는 Delete / Backspace)",
+ "jd36jwrb": "받을 수 없는 칸에 놓음",
+ "hi8rk7dm": "장착한 아이템을 클릭함",
+ "an8gbxsb": "가운데의 인물 그림",
+ "3kg1zlop": "장착한 아이템의 콘텐츠",
+ "43q3h2n5": "장착한 아이템의 리치 툴팁"
+}

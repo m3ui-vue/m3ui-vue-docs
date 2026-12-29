@@ -1,0 +1,21 @@
+{
+ "w5hf9l3p": "Komplexe interaktive Komponenten für Kalender, Kanban-Boards, Terminplaner, Suche, Diagramme, Shader und Codes.",
+ "w9ly3bq5": "Ein Monatsraster mit farbcodierten, anklickbaren Terminen.",
+ "s80oh4ko": "Ein Terminplaner mit Zeitraster für Woche oder Tag, für Termine mit Beginn und Ende.",
+ "ar759zl8": "Ein Kanban-Board mit Drag-and-drop und anpassbarer Darstellung der Karten.",
+ "hssfscoq": "Eine durchsuchbare, per Tastatur bediente Befehlspalette mit globalem Tastenkürzel.",
+ "45r3b499": "Ein Such-Overlay im Stil von Spotlight für asynchrone Ergebnisse, die du lieferst.",
+ "n9kwf74s": "Ein Wrapper für Chart.js, der dem Theme folgt – Linien, Balken, Kreis, Ring und Netz.",
+ "sznev1rj": "Ein Canvas-Container für handgeschriebene GLSL-/WGSL-Shader.",
+ "hzfid6ei": "Animierte Partikel (Verbindungen, Schnee, Blasen, Sterne) in den Farben des Themes, auf Basis von tsParticles.",
+ "l3zqtfhg": "Erzeugt einen scanbaren QR-Code als Inline-SVG.",
+ "8jball7d": "Erzeugt einen Barcode als Inline-SVG in mehreren Symbologien.",
+ "0wlbjjsx": "Sitzplatzauswahl für Kinos, Theater, Busse und Flugzeuge, gezeichnet aus Zeichenreihen.",
+ "i3nrbwfq": "OHLC-Kursdiagramm in reinem SVG mit Volumen, gleitenden Durchschnitten, Verschieben und Zoom.",
+ "nt60p0zq": "Markttiefe live: Geld- und Briefkurse mit Summen, Tiefenbalken, Spread und Aufblinken.",
+ "kiicu0pa": "Kreditrechner mit Monatsrate, Zinsanteil und Tilgungsplan.",
+ "rw43xyp8": "Körpersilhouette von vorn und hinten mit markierbaren Regionen und Schweregraden.",
+ "2dqdw8z6": "Zahnschema: 32 oder 20 Zähne mit je fünf Flächen, Nummerierung nach FDI oder Universal.",
+ "vtok7rks": "Vitalwertkurve: Zeilen pro Vitalwert mit Normalbereichen und gemeinsamem Fadenkreuz.",
+ "9mkm0gu5": "Quiz mit Auswahl-, Richtig/Falsch-, Reihenfolge- und Eingabefragen, Punktzahl und Auswertung."
+}

@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "Tytuł nad tekstem głównym",
+ "up6ar2td": "Selektor zakresu dat w układzie strony, <0>DateRangePicker</0> z Compose: nagłówek z tytułem, zakresem jako tekstem głównym i przełącznikiem na wpisywanie obu dat, a pod nim miesiące: dni tygodnia przypięte u góry i wszystkie miesiące z yearRange przewijane jeden pod drugim (VerticalMonthsList z Compose; bez strzałek i siatki lat). W trybie wybierania ma 568dp wysokości (ContainerHeight); aby to zmienić, nadaj mu klasę wysokości. Kliknięcie zaczyna zakres, następne go kończy, a wcześniejszy dzień zaczyna go od nowa. Jeśli potrzebujesz pola, które go otwiera, użyj MDateRangePicker; jeśli okna dialogowego, użyj MDateRangePicker z mode=\"modal\" (to samo wnętrze).",
+ "brnx8arr": "Selektor zakresu dat",
+ "rubnermc": "Wybierz początek i koniec; połączy je pasek. Kolejny wybór zaczyna nowy zakres.",
+ "ibf39j7b": "Wpisywanie zakresu dat",
+ "kdluwpn0": "display-mode=\"input\" zaczyna od DateRangeInput z Compose: pól początku i końca obok siebie. Koniec przed początkiem pokazuje „Nieprawidłowy zakres dat”, a zakres się nie zmienia.",
+ "wsbeb0dk": "Wybrany zakres (v-model) – zobacz typ DateRange na stronie MDateRangePicker. Zmienia się na każdym kroku: end ma wartość null, dopóki zakres jest wybrany w połowie",
+ "56wrz3kt": "Siatka miesiąca albo dwie daty wpisywane w kolejności z locale (DisplayMode z Compose). v-model:display-mode zachowuje wybór z przełącznika",
+ "4egyrffe": "Tytuł nad tekstem głównym; false go ukrywa. Domyślnie „Wybierz zakres” z locale („Wpisz daty” podczas wpisywania)",
+ "dxhkapx1": "Pokazuje tekst główny z zakresem („Data rozpoczęcia - Data zakończenia”, gdy go jeszcze nie ma)",
+ "0vhxkx9t": "Które dni można wybrać, dodatkowo względem min/max (SelectableDates.isSelectableDate z Compose); false pokazuje dzień jako wyłączony i odrzuca go przy wpisywaniu",
+ "htrcejmu": "Które lata można wybrać (SelectableDates.isSelectableYear): pominięty rok jest wyłączony razem ze wszystkimi swoimi dniami",
+ "iktyyv1h": "Miesiące, przez które przewija się lista (wszystkie miesiące tych lat), i lata dozwolone dla wpisywanej daty",
+ "nwrxqz6t": "Locale dla nazw miesięcy i dni oraz kolejności wpisywanych dat. W razie braku używane jest locale skonfigurowane w aplikacji (createM3UI({ locale }))",
+ "fx3dmx9x": "Zakres na każdym kroku – obsługuje v-model",
+ "s1tolg5f": "Tekst główny: domyślnie „początek - koniec”"
+}

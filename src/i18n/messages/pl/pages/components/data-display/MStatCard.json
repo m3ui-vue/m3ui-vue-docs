@@ -1,0 +1,23 @@
+{
+ "mtcb31vq": "Pokazuje skeleton zamiast wartości",
+ "wdurpenx": "Kompaktowa karta wskaźnika – tytuł, wartość, opcjonalna ikona i wskaźnik trendu, z wbudowanym skeletonem na czas ładowania.",
+ "ogjp346d": "Karty statystyk",
+ "kf25uzyb": "Pokazują kluczowe wskaźniki z trendem i ikonami.",
+ "6mxjqq7e": "Stan ładowania",
+ "uzskcl67": "Karta statystyki ze skeletonem na czas ładowania danych.",
+ "o7afpol4": "Slot stopki",
+ "rdkmq916": "Użyj slotu #footer, aby dodać treść obok wiersza trendu – link, dodatkowy wskaźnik, cokolwiek.",
+ "35do9mlr": "Animowana wartość",
+ "3k36q75g": "Z propem animated wartość liczbowa przewija się od 0, gdy karta się pojawia (na przykład pulpit rysowany dopiero, gdy dane już są), a potem do każdej nowej wartości; format i locale formatują ją tak jak w komponencie MAnimatedNumber.",
+ "stij0shz": "Etykieta statystyki – wymagana",
+ "lym823kl": "Główna wartość statystyki – wymagana",
+ "ta31czii": "Ikona Material Symbol w kolorowym kontenerze po prawej",
+ "3k79kfw2": "Zmiana procentowa – dodatnia na zielono/w górę, ujemna na czerwono/w dół, zero neutralnie/bez zmian",
+ "197rgnav": "Tekst obok wskaźnika trendu (np. „w porównaniu z zeszłym miesiącem”); widoczny tylko z propem trend",
+ "icmnl83x": "Kolor kontenera ikony",
+ "iirtaaer": "Wartość liczbowa przewija się od 0, gdy karta się pojawia, a potem do każdej nowej wartości (rysuje ją MAnimatedNumber, z propami format i locale). Przy ograniczonym ruchu pokazuje się od razu",
+ "w5d5641j": "Opcje Intl.NumberFormat dla wartości liczbowej (waluta, procent, zapis skrócony…), animowanej lub nie",
+ "oxtsetue": "Język BCP-47 dla propa format; domyślnie locale aplikacji",
+ "2e6u95y3": "Wartość narysowana po twojemu (zastępuje tekst albo, z propem animated, przewijaną liczbę)",
+ "9s66xzlc": "Dodatkowa treść za wierszem ze wskaźnikiem trendu i etykietą (renderowana tylko wtedy, gdy podano trend lub ten slot)"
+}

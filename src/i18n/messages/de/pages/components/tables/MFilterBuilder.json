@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Hilfsfunktionen",
+ "55ps4bix": "Ein visueller Filter: Bedingungen aus Feld · Operator · Wert, so kombiniert, dass alle oder eine davon zutreffen müssen, mit Gruppen für Mischungen wie „nicht erledigt UND (Ana ODER mehr als 5 Punkte)“. Der Typ jedes Felds bestimmt seine Operatoren und seine Eingabe (ein Textfeld, eine Zahl, eine Datumsauswahl, eine Mehrfachauswahl). Der Filter ist einfaches JSON in einem v-model; <0>filterRows()</0> wendet ihn auf die Zeilen jeder Tabelle an, oder du schickst ihn an deinen Server. Das Layout richtet sich nach der eigenen Breite: Wird es schmal, brechen die Bedingungen um.",
+ "a0s83zgq": "Über einer Tabelle",
+ "e11xfhpv": "40 erfundene Aufgaben in einer MDataTable, gefiltert, während du baust. Am Anfang steht: nicht erledigt UND (Ana zugewiesen ODER mehr als 5 Punkte). Ändere eine Bedingung, füge eine hinzu oder gleich eine Gruppe.",
+ "299ehg4g": "In einem Dialog, mit Anzahl",
+ "cpbmh4wa": "Ein Button „Filters“, der anzeigt, wie viele Bedingungen aktiv sind, und den Builder in einem MDialog öffnet. Bearbeitet wird eine Kopie, übernommen erst mit „Apply“, beim Abbrechen bleibt die Tabelle also unberührt.",
+ "fh0xttlq": "Der Filter (v-model): { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, einfaches JSON, das du speichern oder an einen Server schicken kannst.",
+ "etr5h6vi": "Was sich filtern lässt: { key (auch ein Pfad mit Punkten), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Erforderlich.",
+ "xsho4z80": "Wie tief sich Gruppen verschachteln lassen. 0: nur Bedingungen, keine Gruppen.",
+ "174utwut": "Der Filter hat sich geändert.",
+ "51drcaw3": "Die Zeilen, die passen. Noch nicht fertig ausgefüllte Regeln treffen auf alles zu, ein halb gebauter Filter leert die Tabelle also nie.",
+ "zpj9zcxp": "Ob eine einzelne Zeile passt.",
+ "t30op24e": "Wie viele vollständige Bedingungen er hat, für einen Button „Filters (3)“.",
+ "uy9idqrc": "Ein Filter als Ausgangspunkt: createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "Die Operatoren, die ein Feld anbietet: Text (enthält, ist, beginnt mit…), Zahl (=, >, zwischen…), Datum (ist, ist nach, ist vor, zwischen), Auswahl (ist eines von, ist keines von), boolescher Wert (ist ja / nein) sowie ist leer / nicht leer."
+}

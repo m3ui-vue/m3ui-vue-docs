@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Des attributs qui ajoutent les comportements de la bibliothèque à vos propres éléments, quand un composant entier serait de trop. <0>createM3UI()</0> les enregistre globalement ; sans le plugin, importez-les par leur nom et utilisez-les dans <1><script setup></1> (<2>vRipple</2> devient <3>v-ripple</3>).",
+ "i31xpsfb": "Le ripple d’appui de Material 3 sur n’importe quel élément : cartes, lignes, tuiles, vos propres boutons.",
+ "te45i1fn": "La teinte de survol, de focus, d’appui et de glissement de Material 3 sur n’importe quel élément.",
+ "eaexs8nd": "Une infobulle simple sur n’importe quel élément à partir d’une chaîne, sans l’envelopper.",
+ "5lu3x66q": "L’anneau de focus de Material 3 au focus clavier, pour vos propres éléments focalisables.",
+ "fa3ern8z": "Votre propre en-tête prend la couleur de défilement dès que le contenu passe dessous.",
+ "77vmv1az": "La barre de défilement de Material 3, indicateur fin ou à faire glisser, sur n’importe quel élément qui défile.",
+ "yvvk6p1p": "La parallaxe du carrousel de Compose : masque et décale les éléments d’une rangée défilante quand ils atteignent les bords.",
+ "50cugtkh": "Exécute une fonction lors d’un appui prolongé sur un élément, sans déclencher aussi un clic.",
+ "u9qezs02": "Exécute une fonction quand on balaie un élément vers la gauche, la droite, le haut ou le bas.",
+ "8rayyhqs": "Exécute une fonction lors d’un appui en dehors d’un élément, pour fermer vos propres panneaux.",
+ "4z795rmd": "L’élément réel devient son propre skeleton de chargement, en gardant sa taille.",
+ "af6abynu": "Donne un nom à un élément pour que les visites guidées le désignent sans sélecteur CSS.",
+ "dunbz898": "De petites étoiles scintillent sur un élément, pour attirer l’œil vers une nouveauté ou quelque chose de spécial.",
+ "wo4aznsg": "Les éléments apparaissent en fondu ou en glissant quand ils entrent dans la zone visible, en cascade dans une liste."
+}

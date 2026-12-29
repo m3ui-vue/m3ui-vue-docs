@@ -54,7 +54,7 @@ const slots: SlotDef[] = [
       <p class="mb-8 text-body-large text-on-surface-variant">
         The date picker laid out in the page, Compose's <code>DatePicker</code>: a header with the title, the picked
         date as the headline and a toggle to typing it, over the month grid. The value changes right away, with no OK
-        button. For a field that opens it, use MDatePicker; for a dialog with Cancel / OK, MDatePickerModal (the same
+        button. For a field that opens it, use MDatePicker; for a dialog with Cancel / OK, MDatePicker mode="modal" (the same
         insides).
       </p>
     </PageHeader>

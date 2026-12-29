@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "单个 emoji 按钮，悬停时在随机 emoji 之间切换（Discord 风格），点击时触发事件并附带当前显示的 emoji。",
+ "41eav78w": "Discord 风格的悬停",
+ "uk2x746g": "悬停在按钮上，查看随机 emoji 切换。点击即可触发。",
+ "yda7pwyt": "悬停切换或点击之前显示的默认/当前 emoji",
+ "z7vcpje5": "emoji 的字号，单位像素（按钮本身为 size + 12px）",
+ "aaldgxzq": "无障碍标签，默认为 'Emoji {emoji}'",
+ "gbqvetfx": "悬停时切换为随机 emoji（Discord 风格）",
+ "lq17q20y": "启用 randomOnHover 时，将随机范围限定为某个类别 id（例如 'smileys'、'animals'）",
+ "2xcey7wi": "点击时触发，附带当前显示的 emoji（即悬停时最后切换到的那个）"
+}

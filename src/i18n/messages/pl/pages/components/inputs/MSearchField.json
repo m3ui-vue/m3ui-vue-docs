@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "Pole wyszukiwania w kształcie pigułki, które filtruje na miejscu: listę, tabelę, siatkę produktów. W przeciwieństwie do MSearchBar nigdy nie rozwija się w widok wyników; to samo pole, w kolorach i kształcie paska wyszukiwania M3.",
+ "bvit50gs": "Filtrowanie listy",
+ "2xbadm45": "Powiąż tekst przez v-model i filtruj to, co jest pod polem. Przycisk czyszczenia widać, gdy w polu jest tekst; Escape też go czyści, a gdy pole jest już puste, Escape zabiera z niego fokus i przechodzi dalej (więc zamyka otaczające okno dialogowe lub menu).",
+ "pu8ub65u": "lg to pasek wyszukiwania 56px z M3; md (48px) i sm (40px, tekst body-medium) pasują do pasków narzędzi i gęstych nagłówków.",
+ "apyrq5lw": "Sloty, kolory i Enter",
+ "6d3w0ka2": "#leading i #trailing mieszczą przyciski lub awatar, jak pasek wyszukiwania w aplikacji na telefon. Twoje klasy mają pierwszeństwo przed domyślnymi (tutaj ciemniejszy kontener), a @search jest emitowane po naciśnięciu Enter.",
+ "agi2i51l": "Twoje <0>class</0> i <1>style</1> trafiają na pigułkę; wszystkie inne atrybuty (<2>name</2>, <3>autocomplete</3>, aria-*, listenery takie jak @focus) na input. Ref szablonu udostępnia <4>focus()</4>, <5>blur()</5> i <6>inputEl</6>.",
+ "4in7g1wg": "Tekst (v-model)",
+ "203slnyg": "Tekst zastępczy. Domyślnie search z locale",
+ "i7qvyg0r": "Nazwa dostępnościowa, gdy nie ma widocznej etykiety. Domyślnie tekst zastępczy",
+ "m0qpvcov": "Ikona początkowa, Material Symbol. Ustaw '', aby jej nie było",
+ "ygpwmp6y": "Wysokość: sm 40px (tekst body-medium), md 48px, lg 56px (pasek wyszukiwania M3)",
+ "e9vwcern": "Pokazuje przycisk czyszczenia, gdy w polu jest tekst",
+ "t77n1czb": "Escape opróżnia pole (i nie pozwala klawiszowi zamknąć otaczającego okna dialogowego lub menu); w pustym polu zabiera z niego fokus i przepuszcza klawisz dalej",
+ "njdqm14l": "Tekst, po każdym naciśnięciu klawisza – obsługuje v-model",
+ "bxn8khd9": "Naciśnięto Enter; przekazuje tekst",
+ "ynsrv5oo": "Przycisk czyszczenia (lub Escape) opróżnił pole",
+ "ta07vglt": "Zastępuje ikonę wyszukiwania (awatar, przycisk menu lub wstecz…)",
+ "o3fomos4": "Dodatkowa treść za przyciskiem czyszczenia (przycisk mikrofonu, awatar, menu filtrów…)"
+}

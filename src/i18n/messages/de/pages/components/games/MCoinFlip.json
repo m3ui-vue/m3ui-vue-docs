@@ -1,0 +1,19 @@
+{
+ "wsakbfck": "Durchmesser in px",
+ "ecg30q7v": "Eine Münze, in 3D geworfen: Sie steigt in einer Parabel auf, dreht sich, wird größer, je näher sie dem Auge kommt, und landet. <0>flip('tails')</0> landet auf dieser Seite; <1>flip()</1> zieht eine mit <2>crypto.getRandomValues</2>. Die Wörter folgen der Sprache der App (Cara/Cruz, Pile/Face, Kopf/Zahl…), und <3>#heads</3>/<4>#tails</4> nehmen beliebige Seiten auf.",
+ "9i5pe845": "Kopf oder Zahl",
+ "rmyn0f5q": "Tippe auf die Münze; der Zähler hält die Ergebnisse fest.",
+ "ffsix2qg": "Eigene Seiten",
+ "fgxt7wl5": "Ein Münzwurf zum Anstoß mit Slots für beide Seiten, in der Farbe primary.",
+ "s2f5b7nz": "<0>#heads</0>, <1>#tails</1>: die beiden Seiten",
+ "3ncdtrxs": "<0>flip(side?)</0>: wirft und liefert die Seite, auf der sie gelandet ist",
+ "jo1u9m1u": "Die sichtbare Seite (v-model)",
+ "tz3uuc05": "Farbe der Münze: eine M3-Rolle oder eine beliebige CSS-Farbe (standardmäßig Gold)",
+ "edha6o6l": "Icon auf Kopf",
+ "i41w0wjh": "Icon auf Zahl",
+ "kns4gu4x": "Millisekunden in der Luft",
+ "uyj87zy6": "Tippen auf die Münze wirft sie (sie ist dann ein Button)",
+ "i1aellhp": "Kein Werfen",
+ "4mdu22un": "Die Münze ist gelandet",
+ "jm7vqmbb": "Ein Wurf beginnt, mit der Seite, auf der sie landen wird"
+}

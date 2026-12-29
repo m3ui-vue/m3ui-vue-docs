@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Sugestões de prompt como chips de sugestão M3: uma linha com rolagem lateral (abaixo de um campo de mensagem) ou quebradas em quantas linhas forem necessárias (em um chat vazio). Escolher uma emite seu prompt, que pode ser diferente do rótulo curto.",
+ "ua498jin": "Com rolagem e em várias linhas",
+ "haf19cvv": "Deslize ou role a primeira fileira para o lado; a segunda quebra em linhas. O prompt escolhido aparece abaixo.",
+ "zmgyg5on": "Strings, ou { label, value?, icon? }, em que value é o prompt enviado (padrão: o rótulo)",
+ "ogt5ouu5": "Uma linha com rolagem lateral, ou várias linhas",
+ "5qpzzexf": "Chips elevados em vez de com contorno, para fundos carregados",
+ "wf5uzzlq": "Desativa todos os chips",
+ "3sb855pb": "O nome acessível do grupo (padrão: 'Sugestões', do locale)",
+ "206vglhi": "Uma sugestão foi escolhida",
+ "xuwhmn3g": "Substitui o conteúdo de um chip"
+}

@@ -1,0 +1,22 @@
+{
+ "q9vlhdre": "Requiere una peer dependency",
+ "ol0qt5yi": "Datos que se codifican. Obligatorio: no tiene valor por defecto.",
+ "zitrki2m": "aria-label del svg. Por defecto, value",
+ "yy1hx8fq": "Renderiza un código QR como SVG en línea: nítido a cualquier tamaño, sin canvas ni imágenes. Disponible en el punto de entrada <0>/qrcode</0>, así que nunca suma peso al bundle principal.",
+ "h4mjzunu": "MQRCode requiere qrcode-generator como peer dependency. Instálala con: <0>pnpm add qrcode-generator</0>",
+ "ld1nvti7": "Generador de códigos QR",
+ "1zqdm1eg": "Uso básico: un valor, un tamaño y una etiqueta accesible; si no la pasas, el propio valor sirve de aria-label.",
+ "jdwi6cef": "Estilo de los módulos",
+ "j4ei8j1k": "moduleStyle controla los módulos en sí, sin depender de rounded (que solo afecta al contenedor). 'square' (por defecto) es la cuadrícula clásica; 'dots' redondea cada módulo: las esquinas solo se redondean donde el módulo no toca a un vecino, así que los bloques conectados, como los cuadrados de los patrones de búsqueda, siguen sólidos. Ambos se escanean igual.",
+ "qet4hn6h": "size define el ancho y el alto en píxeles: el código se vuelve a dibujar desde cero (no se escala), así que los módulos se ven nítidos a cualquier tamaño, en los dos estilos.",
+ "f40270ky": "Colores, margen y redondeo",
+ "56o49ekb": "color/background cambian el color de los módulos y del fondo, margin controla la zona de silencio (en módulos) y rounded activa o desactiva el redondeo de las esquinas del contenedor.",
+ "19hlv7ty": "Ancho y alto en píxeles (cuadrado)",
+ "t7vwqmkg": "Zona de silencio alrededor del código, en módulos",
+ "0m6xqo86": "Los niveles más altos toleran más daño u obstrucción a cambio de un código más denso",
+ "szfpw8z0": "Color de los módulos oscuros",
+ "6ygzxlc1": "Color de los módulos claros y del fondo",
+ "ag4c52bh": "Redondea las esquinas exteriores del contenedor",
+ "yqyuidya": "Cuadrícula clásica de píxeles, o módulos redondeados (\"dots\") para un aspecto más suave, igual de fáciles de escanear",
+ "u8855o73": "Se muestra en lugar del SVG cuando value es demasiado grande para codificarlo con el errorCorrectionLevel elegido"
+}

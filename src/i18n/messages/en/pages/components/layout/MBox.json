@@ -1,0 +1,13 @@
+{
+ "9odapyhy": "Generic surface box with padding, radius, elevation, and border — a building block for ad-hoc layout that doesn't warrant a dedicated component.",
+ "d0g11qut": "Surface Variants",
+ "f5k9hqcz": "All available surface color options.",
+ "uo4ndw0o": "Elevation & Border",
+ "yn5cib0i": "M3's elevation levels 0 to 5 (the shadow-elevation-1 … shadow-elevation-5 utilities) and the border option.",
+ "20a7ozga": "Surface color variant",
+ "y5wqlvtm": "Padding size",
+ "5xrg0nq8": "Border radius",
+ "alp6sg0e": "Shadow elevation level (M3 levels 0–5)",
+ "eyzl1ygi": "Show border",
+ "qy0g4vhi": "HTML tag to render"
+}

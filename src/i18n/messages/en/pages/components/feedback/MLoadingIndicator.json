@@ -1,0 +1,16 @@
+{
+ "285w5id2": "The M3 Expressive loading indicator — continuously morphs between rounded shapes (soft burst, cookie, pentagon, pill, sunny, oval) via an underdamped spring while slowly rotating. Comes in a plain and a contained (circle-backed) variant. The shapes are the real MaterialShapes polygons, as Compose draws them.",
+ "aaja9z38": "Loading indicators",
+ "w0upuqqb": "A plain shape, per color, and the contained (circle-backed) variant.",
+ "bzc4rf14": "The size prop controls the overall footprint (the active shape scales down proportionally inside the container when contained).",
+ "vx0jsrjm": "With progress (0 to 1) the indicator shows how far along a task is, as Compose's determinate LoadingIndicator: a circle that grows into the soft burst while turning half a turn counterclockwise. Plain or contained.",
+ "q1e8wl1l": "Custom Shapes",
+ "m9rd7cy3": "shapes takes any sequence of MaterialShapes names, like Compose's LoadingIndicator(polygons): the indeterminate one loops through them (the last morphs back to the first), the determinate one goes from the first to the last as progress grows.",
+ "cnspph1a": "Overall footprint in px. The active shape sits inset within it (38/48 ratio) unless contained, where it scales to 55% of size.",
+ "h5eu88tt": "Wraps the shape in a filled container circle, and recolors the shape to the OnXContainer role instead of the bare X role",
+ "y2txxgjj": "Active shape (and container, when contained) color",
+ "8dyw1rks": "Aria label for the indicator's status role — falls back to the locale string ('Loading') when omitted",
+ "heykyy33": "Makes it determinate (Compose's LoadingIndicator(progress)): 0 to 1, coerced. A circle morphs into the soft burst and turns counterclockwise up to 180° as it grows; changes ease in on ProgressIndicatorDefaults.ProgressAnimationSpec. A progressbar for assistive technology. Leave it out for the indeterminate loop",
+ "gmz6j7o4": "Whether a progress change eases in, or is drawn right away (for a value that already follows something live, like a finger)",
+ "k8udyvzz": "Your own sequence of M3 shapes (the MaterialShapes names MShape takes, at least two) instead of the default seven, like Compose's LoadingIndicator(polygons): in a loop, or with progress from the first to the last across the range. Like the default ones, drawn from the real polygons"
+}

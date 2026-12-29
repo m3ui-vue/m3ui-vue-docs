@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Recorta seu conteúdo (ou renderiza uma forma preenchida sem conteúdo) em uma das 35 formas “expressivas” reais do Material 3. Mudar <0>shape</0> transforma o contorno no novo com uma mola, em vez de trocar de repente.",
+ "wny2l3sg": "Transformar ao clicar",
+ "19ju72y1": "Física de mola de verdade a cada quadro, não uma transição CSS: clique na forma.",
+ "5n6jcrz7": "Recortar conteúdo",
+ "ew2kvezd": "Com um slot padrão, o MShape recorta o que estiver dentro dele (uma imagem, um gradiente, qualquer coisa), totalmente responsivo, sem se prender a uma caixa fixa em pixels.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Escolha uma forma, ajuste a velocidade da transformação e alterne animate para sentir a mola.",
+ "p9l0ytao": "As 35 formas",
+ "pqjchvhu": "O catálogo completo do MaterialShapes.kt.",
+ "f76gut15": "Uma das 35 formas expressivas do M3, por exemplo 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "fill do SVG usado só quando não há conteúdo no slot padrão (uma forma sólida decorativa). Não é um background-color, então pinte-o com uma classe text-* ou direto com a prop fill, não com bg-*",
+ "17my2cdh": "Transforma-se no novo contorno com uma mola quando shape muda; com false, troca de imediato",
+ "yrvmk96u": "Multiplicador da velocidade da mola de transformação. Escala stiffness e damping juntos para que a mola mantenha o mesmo caráter, só mais rápida ou mais lenta"
+}

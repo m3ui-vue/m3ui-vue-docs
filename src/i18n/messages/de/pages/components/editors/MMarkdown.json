@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "Wandelt einzelne Zeilenumbrüche in <br> um",
+ "e4a5db6c": "Rendert Markdown-Quelltext als gestaltetes HTML – Überschriften, Listen, Tabellen, Zitatblöcke, Links und umzäunte Codeblöcke, auf Wunsch mit Syntaxhervorhebung, Zeilenhervorhebung und einem Button zum Kopieren.",
+ "mv4zkp83": "Markdown-Renderer",
+ "e8s6wij9": "Rendere Markdown-Inhalte mit Syntaxhervorhebung, Listen, Links und mehr. Installiere highlight.js, um Code einzufärben.",
+ "7skjo8or": "Umbrüche und Verlinkung",
+ "ie5ioqp2": "Ist linkify aus, erscheinen reine URLs als einfacher Text statt als Links; breaks steuert, ob ein einzelner Zeilenumbruch zu einem <br> wird.",
+ "kc91wko2": "Mit math setzt KaTeX $…$ in der Zeile und $$…$$ als zentrierten Block. KaTeX bleibt optional: /markdown importiert es nie, du übergibst einen Loader (oder nur math, sobald etwas aus /math-tex importiert ist). Ein $ vor einem Leerzeichen oder ein schließendes vor einer Ziffer bleibt ein Dollarzeichen. Importiere katex/dist/katex.min.css selbst.",
+ "kgpsbm4p": "variant=\"expressive\" gestaltet die Blöcke um: tonale Codeblöcke mit einem pillenförmigen Button zum Kopieren, Zitate in SecondaryContainer, segmentierte Tabellen, eine pillenförmige Trennlinie. variant=\"expressive-contained\" setzt das Dokument zusätzlich in eine tonale Karte. Kein Look aus der M3-Spezifikation (M3 kennt keine Editor-Komponente), sondern aus dem Vokabular von M3 Expressive gebaut, das auch Tabellen und Kalender verwenden. createM3UI({ expressive: true }) macht ihn zum Standard.",
+ "o0jbqkxt": "Markdown-Quelltext",
+ "njiuycb5": "Erkennt reine URLs automatisch und macht Links daraus",
+ "n7k1p7nr": "Gibt jedem umzäunten Codeblock einen dauerhaft sichtbaren Button zum Kopieren (ohne diese Prop bekommen ihn nur Blöcke mit copy in der Infozeile, und er erscheint bei Hover)",
+ "bqzxmjqj": "Setzt $…$ in der Zeile und $$…$$ als Block mit KaTeX: ein Loader (() => import('katex')) oder true, um das KaTeX aus /math-tex zu verwenden, sobald die App es importiert. Ohne KaTeX erscheint das TeX als Code, mit einer einmaligen Warnung in der Konsole",
+ "28xjkvnk": "Der Look der Blöcke: 'standard'; 'expressive' zeichnet Codeblöcke, Zitate, Tabellen und den Button zum Kopieren auf tonalen Oberflächen mit der vergrößerten Formskala (ohne Konturen); 'expressive-contained' setzt zusätzlich das ganze Dokument in eine tonale Karte. Kein Look aus der M3-Spezifikation (M3 kennt keine Editor-Komponente), sondern aus dem Vokabular von M3 Expressive gebaut, das auch Tabellen und Kalender verwenden. createM3UI({ expressive: true }) macht ihn zum Standard."
+}

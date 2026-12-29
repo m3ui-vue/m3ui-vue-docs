@@ -1,0 +1,13 @@
+{
+ "q4su7114": "Superposition en plein écran avec scrim et teleport vers body.",
+ "l21xk63w": "Superposition en plein écran avec scrim et teleport vers body. Une brique générique de bas niveau — le contenu dépend entièrement de vous, via le slot par défaut.",
+ "m1nsfpvx": "Superposition",
+ "egb9mhd6": "Visionneuse plein écran",
+ "9qftcsv7": "Sans scrim, vos classes peignent et disposent la couche de contenu (elles s’appliquent à elle, au-dessus du scrim, et non à l’enveloppe téléportée), ce qui en fait une visionneuse de photos ou de stories. closeOnEscape et lockScroll apportent ce dont une surface modale a besoin ; Échap va à ce qui s’est ouvert en dernier : si la boîte de dialogue est ouverte, c’est elle qui se ferme d’abord. transition joue votre propre animation d’entrée et de sortie.",
+ "o2l8xeuu": "Contrôle la visibilité (v-model)",
+ "zavupfqi": "Affiche un arrière-plan sombre",
+ "8bcpibyb": "Se ferme avec Échap. Partage la pile Échap de la bibliothèque avec MDialog et les feuilles : une boîte de dialogue ou un menu ouvert par-dessus reçoit Échap en premier",
+ "1zx4wowi": "Verrouille le défilement de la page tant que la superposition est ouverte (verrou partagé avec les autres surfaces modales de la bibliothèque, qui peuvent donc s’empiler sans risque)",
+ "rpznxlao": "Nom d’une <Transition> (vos classes CSS) à jouer à la place du fondu par défaut. La superposition est téléportée : définissez donc les classes globalement (un <style> non scoped, ou :global() dans un scoped)",
+ "s4jzyyfg": "Émis avec false au clic sur le scrim (ou à l’appui sur Échap avec closeOnEscape), pour la prise en charge de v-model"
+}

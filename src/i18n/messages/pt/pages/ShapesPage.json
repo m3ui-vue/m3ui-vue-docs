@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Elevação",
+ "4ridqera": "A escala de raio dos cantos do Material 3, como utilitários do Tailwind e variáveis CSS. Os componentes a usam nos próprios cantos; use os mesmos níveis na sua marcação para que suas superfícies combinem com eles.",
+ "dimv5agl": "Escala de cantos",
+ "3x2pq07u": "Dez níveis, do quadrado ao redondo",
+ "u3ow7787": "Cada nível é uma classe <0>rounded-*</0> (e <1>rounded-t-*</1>, <2>rounded-s-*</2> e os demais lados e cantos). Os três marcados como <3>Expressive</3> vêm do Material 3 Expressive, que arredonda mais os contêineres. O maior é <4>xxl</4>, não <5>2xl</5>: <6>rounded-2xl</6> e <7>rounded-3xl</7> continuam sendo os 16px e 24px do próprio Tailwind.",
+ "fsri9reg": "Definidos no <0>theme.css</0> da biblioteca. Substitua qualquer um deles no seu próprio bloco <1>@theme</1>, depois dos imports, para mudar todos os componentes e utilitários que o usam.",
+ "2hjvp356": "Sombras para o que flutua",
+ "mcr7qnrb": "O M3 indica a maior parte da elevação com cor: uma superfície mais alta é um tom mais alto de <0>surface-container</0>, não uma sombra maior. As sombras são para o que flutua acima do resto (FABs, menus, um item arrastado). Os cinco níveis são as classes <1>shadow-elevation-1</1> a <2>shadow-elevation-5</2> e as variáveis <3>--shadow-elevation-*</3>, iguais no claro e no escuro.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Formas expressivas",
+ "5oxynh67": "35 MaterialShapes",
+ "m3dsry52": "Para as outras formas do M3 Expressive (biscoito, trevo, flor, sol e as demais), com transformação entre elas, veja <0>MShape</0>. Escolha uma abaixo e veja o palco se transformar nela com a mola do MShape.",
+ "sdvwbw9s": "Plano: a maioria das superfícies, cards preenchidos",
+ "a6tj714y": "Cards e botões elevados, páginas inferiores e laterais",
+ "ofl3wayp": "Menus, uma barra de apps com rolagem",
+ "z0ifb9vr": "FABs, caixas de diálogo, pesquisa",
+ "izr7gc9h": "FAB sob o cursor, um item levantado ao arrastar",
+ "pd1cheom": "O mais alto: raramente necessário"
+}

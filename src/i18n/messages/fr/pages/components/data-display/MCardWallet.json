@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "Un portefeuille de cartes de paiement, comme Google Wallet ou l’écran des cartes d’une application bancaire. La carte sélectionnée est devant une pile (ou un carrousel) ; balayez latéralement pour les parcourir et elles se mettent en place sur un ressort. Chaque carte montre son réseau, les quatre derniers chiffres, le titulaire et la date d’expiration sur une couleur tonale, avec une forme expressive de M3 qui s’épanouit quand la carte passe devant. Touchez la carte de devant pour la retourner. Les flèches passent d’une carte à l’autre, Entrée en retourne une.",
+ "g3pps629": "Vos cartes",
+ "d6ueszgx": "Balayez la pile (ou faites-la glisser à la souris), touchez un point, ou touchez la carte de devant pour voir son verso.",
+ "7t9zvr2m": "Carrousel, couleurs et formes",
+ "tz6v6y54": "layout=\"carousel\" pose les cartes côte à côte. Chaque carte choisit sa couleur tonale et sa forme expressive.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Seuls les quatre derniers chiffres sont affichés ; le réseau est détecté à partir de number quand brand est omis. color est un rôle clé (dessiné avec son conteneur tonal), tout autre rôle ou une couleur CSS ; shape est une forme expressive de M3",
+ "6mopys15": "L’id de la carte sélectionnée (v-model)",
+ "pcygbquj": "La carte de devant montre son verso (v-model:flipped)",
+ "49qnex3p": "Les autres qui dépassent derrière la carte de devant, ou côte à côte avec les voisines sur les bords",
+ "cx0nl0fz": "Toucher la carte de devant (ou Entrée / Espace) la retourne",
+ "8g0jjozq": "Points sous les cartes",
+ "cunvckb0": "Nom accessible du groupe",
+ "6ikesmp8": "Le nom du réseau d’une carte, p. ex. un logo",
+ "3k9vj0uy": "Tout le recto d’une carte",
+ "3fxteh1d": "Le verso d’une carte",
+ "aa8k1ipf": "L’id de la carte sélectionnée",
+ "0oy21fwl": "La carte de devant a été retournée, dans un sens ou dans l’autre"
+}

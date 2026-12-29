@@ -1,0 +1,21 @@
+{
+ "cngq3quz": "Emitido quando o botão alterna entre o seletor e a entrada pelo teclado; é o que faz v-model:display-mode funcionar",
+ "l3c7vkge": "O seletor de hora do M3 na própria página: <0>TimePicker</0> (mostrador de relógio), <1>TimeInput</1> (hora e minutos digitados) e <2>TimeScroll</2> (rodas) do Compose, sem caixa de diálogo, título nem OK / Cancelar. O valor acompanha cada mudança. Para uma caixa de diálogo, use <3>MTimePicker mode=\"modal\"</3>; para um campo com menu suspenso, <4>MTimePicker</4>.",
+ "c4l4eey3": "Mostrador de relógio",
+ "pqkrbgfv": "Escolha a hora e depois os minutos; v-model se atualiza ao longo do caminho. Teclado: Tab até o mostrador, as setas o percorrem, Enter escolhe.",
+ "gyvhqxl6": "Entrada pelo teclado",
+ "eofusd3m": "display-mode=\"input\" é o TimeInput do Compose: a hora e os minutos digitados, cada um com seu rótulo, aplicados assim que são válidos.",
+ "bw0f9opm": "Rolagem sem contêiner, com botão de alternância",
+ "9bj3h5xi": "O UncontainedTimePickerSample do Compose: as rodas com AM/PM e um botão de teclado em uma coluna lateral; o botão muda para os campos digitados e volta.",
+ "no7eudi2": "Vibrante, paisagem",
+ "ju7bla3k": "vibrant dá o visual do M3 Expressive; layout=\"horizontal\" coloca o mostrador ao lado dos campos de hora (TimePickerLayoutType.Horizontal do Compose).",
+ "t4unen2j": "A hora (HH:MM, 24 horas; v-model), atualizada a cada mudança. Null mostra 12:00",
+ "2odkjlzd": "Relógio de 24 horas (um anel interno de 13–23 no mostrador, uma roda de 00–23) em vez de 1–12 com AM/PM",
+ "kb3eghet": "Incremento dos minutos ao arrastar no mostrador, nas rodas e nos minutos digitados",
+ "hobgwn8b": "O seletor: um mostrador de relógio (TimePicker do Compose) ou rodas de rolagem (TimeScroll)",
+ "d2u5um9k": "Exibe o seletor ou a entrada pelo teclado (TimeInput do Compose); v-model:display-mode",
+ "0fu13uvb": "O layout do mostrador (TimePickerLayoutType do Compose): os campos acima dele, ao lado, ou auto, conforme a orientação da área visível",
+ "m59ogxip": "O visual vibrante do M3 Expressive (TimePicker(shapes) / vibrantColors() do Compose)",
+ "ydtn0blc": "Um botão que alterna entre o seletor e a entrada pelo teclado. Com mode scroll, é a forma sem contêiner do Compose (campos mais altos, uma coluna lateral com AM/PM e o botão); com o mostrador, fica abaixo dele",
+ "269btl9s": "A hora (HH:MM, 24 horas) a cada mudança; é o que faz v-model funcionar"
+}

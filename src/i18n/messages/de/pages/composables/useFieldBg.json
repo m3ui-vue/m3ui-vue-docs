@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "Die schwebende Beschriftung eines umrandeten Felds sitzt auf dem Rahmen und hat ein Stück Hintergrund hinter sich, das zu dem passen muss, worauf das Feld liegt. Dieses Composable findet diesen Hintergrund, damit die Beschriftung den Rahmen auf jeder Oberfläche sauber unterbricht. Die umrandeten Felder der Bibliothek verwenden es; greif darauf zurück, wenn du ein eigenes Feld baust.",
+ "q5hglm1c": "Integrierte Felder",
+ "e9aekdgv": "MTextField, MSelect, die Picker und die anderen umrandeten Felder erkennen ihn von selbst. Setze den Fokus nacheinander auf jedes Feld: Das Stück hinter der Beschriftung passt zur Karte dahinter.",
+ "y4oacyr0": "Ein eigenes Feld",
+ "tdmgabj7": "Übergib den Container des Felds und verwende var(--field-bg) als Hintergrund der Beschriftung.",
+ "bq8zp4i6": "Die Suche beginnt beim Elternelement des Containers und geht nach oben. Eine Utility-Klasse des Themes (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) wird als ihre CSS-Variable übernommen, sodass das Stück seine Farbe zusammen mit dem Theme wechselt",
+ "o01yq7xj": "Jedes andere Element mit nicht transparentem Hintergrund liefert seine berechnete Farbe; findet sich vor <0><body></0> nichts, ist es <1>var(--color-surface)</1>",
+ "vdq2e941": "Es sucht erneut, wenn sich <0>class</0> oder <1>style</1> von <2><html></2> ändert (Dunkelmodus, Palette); ändert sich ein Hintergrund weiter unten, bleibt das unbemerkt, übergib die Farbe in dem Fall also explizit",
+ "v34ly7ub": "Findet beim Mounten den Hintergrund hinter containerEl und setzt ihn auf diesem Element als --field-bg",
+ "esfmw2ox": "Das äußere Element des Felds; es erhält den Inline-Stil --field-bg",
+ "k23xb5qu": "Getter für eine explizite Farbe (z. B. deine eigene Prop fieldBg); liefert er einen Wert, entfällt die Erkennung",
+ "zr6kudp2": "Die verwendete Farbe: die explizite, sonst die erkannte (bis zum Mounten var(--color-surface))"
+}

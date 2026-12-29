@@ -1,0 +1,11 @@
+{
+ "mca86gst": "Compose's carouselParallaxScrollEffect: on the items of a plain scrolling row or column, each item is masked as it nears the edges and its content shifts against the scroll, a parallax that gives an uncontained, multi-aspect carousel (items of different sizes). The strength follows the item's aspect ratio, as in Compose.",
+ "qqp918w3": "Multi-aspect row",
+ "pgmdkzxv": "A horizontally scrolling row of images of different widths, each with v-carousel-parallax=\"28\". Scroll it: items entering and leaving are masked and their picture slides.",
+ "bl4o9zdh": "A port of Compose's <0>Modifier.carouselParallaxScrollEffect</0> (mask, translation and intensity formulas), drawn with <1>clip-path</1> and <2>translate</2>; mirrored in right to left",
+ "5zv83ovo": "It goes on the items of any scroll container, not on MCarousel, whose items are all the same size and masked by its keylines",
+ "691sr8ve": "What v-carousel-parallax accepts",
+ "gpgvgywi": "Corner radius of the mask (px or any CSS length), Compose's shape",
+ "xmelzk4a": "Off",
+ "5w75wh04": "radius, scroller (element, selector or window; default: the nearest scrolling ancestor), disabled"
+}

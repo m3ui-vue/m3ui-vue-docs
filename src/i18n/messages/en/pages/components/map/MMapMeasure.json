@@ -1,0 +1,10 @@
+{
+ "dlv3iljl": "Distance and area measuring on an <0>MMap</0>, with its own control (distance, area, clear). Click to add points; double-click, Enter, the first point or the active button again finishes. Finished measurements stay editable (drag a vertex, or a midpoint to add one), and each total or area label, an M3 chip, has a ✕ that deletes it. Geodesic numbers, in the page's language. While measuring it owns the map's clicks: <1>MMapIdentify</1> waits.",
+ "7u5hdevx": "Distances and areas",
+ "jbqlas8b": "Pick distance or area in its control (top right) and click the map to add points. Every change comes out of the change event, listed below.",
+ "4zcbh9vp": "Exposes start(mode), finish(), clear() and remove(index). In fullscreen, Escape finishes a measurement where the browser allows it (Chromium; holding Escape leaves fullscreen).",
+ "qgt1f38r": "The measuring mode (v-model): set it to start measuring from your own UI.",
+ "lmsowhfr": "Its buttons (distance, area, clear), or false.",
+ "gb6ucbla": "The mode changed (its buttons, or a measurement finished).",
+ "hk48vl8p": "Every measurement, after each change: length in meters, area in m²."
+}

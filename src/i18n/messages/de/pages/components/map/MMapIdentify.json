@@ -1,0 +1,10 @@
+{
+ "c7h7j646": "Klicke auf ein Objekt, um seine Daten zu sehen: die Eigenschaften, die die Konventionen des Stils dafür vorsehen, mit Namen, Präfixen, Suffixen und Zahlenmasken, aus jeder abfragbaren Ebene unter dem Klick, in einem Popup mit Marker. Oder zeig sie selbst an, über das identify-Event und mit <0>MMapFeatureInfo</0>. Sie wartet, solange ein anderes Werkzeug die Klicks der Karte braucht (<1>MMapMeasure</1> beim Messen).",
+ "25jc0q7j": "Klicken und Daten sehen",
+ "ay5vmsb2": "Klicke auf einen Bezirk, einen Radweg oder einen Ort des Beispielstils: Seine formatierten Eigenschaften öffnen sich dort in einem Popup.",
+ "vc90mzsr": "Reagiert auf Klicks (halte es an, während ein anderes Werkzeug sie braucht).",
+ "j75jja34": "Zeigt die Ergebnisse in einem Popup an der Klickstelle. Mit false zeigst du sie selbst an, über das identify-Event (mit MMapFeatureInfo).",
+ "vxfxw9l7": "Markiert die Klickstelle, solange es Ergebnisse gibt.",
+ "nbw7qnme": "Jeder Klick, mit dem, was dort gefunden wurde.",
+ "tqbod58b": "Ersetzt den Inhalt des Popups. Scope: results, lngLat, close."
+}

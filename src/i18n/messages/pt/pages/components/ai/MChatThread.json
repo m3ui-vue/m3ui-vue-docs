@@ -1,0 +1,16 @@
+{
+ "npyanksi": "A coluna com rolagem de um chat. Ela se mantém no fim enquanto chegam mensagens e texto em streaming, para de acompanhar no momento em que o usuário rola para cima para ler e mostra um FAB de ir ao mais recente que o leva de volta para baixo (e volta a acompanhar). Dê uma altura a ela (<0>flex-1</0> em uma coluna, ou uma fixa) e chame <1>scrollToBottom()</1> depois que o usuário enviar, para que a mensagem dele esteja sempre à vista. Não é um componente do M3.",
+ "fw48dgyp": "Acompanhar e voltar ao fim",
+ "d3xg2s1c": "Pergunte: a resposta longa chega em streaming e a conversa a acompanha. Role para cima enquanto ela chega: a coluna para de acompanhar e o FAB aparece; pressione-o para voltar ao fim.",
+ "jq9vycmu": "Acompanha o conteúdo novo enquanto o usuário está no fim",
+ "dznph0p7": "A que distância do fim (px) ainda conta como estar no fim",
+ "da79lr7b": "Mostra o FAB de ir ao mais recente enquanto se está rolado para cima",
+ "s766egsp": "Classes para a caixa ao redor das mensagens (padding, largura máxima, espaço)",
+ "saqejvmw": "Uma resposta está chegando em streaming: marca o log como ocupado para que os leitores de tela a leiam uma vez, quando estiver completa",
+ "cpysj8sn": "O usuário chegou ao fim ou saiu dele",
+ "xa2hmi2m": "As mensagens",
+ "tolk7ahs": "Substitui o FAB de ir ao mais recente",
+ "wmyk4ml7": "Rola até a mensagem mais recente e volta a acompanhar; chame-o depois que o usuário enviar",
+ "tj3979ue": "Se o usuário está no fim (acompanhando)",
+ "lqpc63fi": "Vai até o fim depois de uma mudança que ele não pôde ver, se o usuário está ali"
+}

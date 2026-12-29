@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "年の選択",
+ "huss0rt8": "日付の入力",
+ "0bpxe19f": "選択できる日付",
+ "3emxhsa4": "min / max に加えて、どの日を選べるか（Compose の SelectableDates.isSelectableDate）。各日を YYYY-MM-DD で渡して呼び出され、false を返すと無効として表示し、入力されても拒否する",
+ "s9umuugt": "MDatePickerModal は引き続き動作しますが、今後のメジャーバージョンで削除されます。代わりに <1>mode=\"modal\"</1> を指定した <0>MDatePicker</0>（同じダイアログを開くフィールド）か、<3>MDialog</3> の中に置いた <2>MDatePickerInline</2> を使ってください。",
+ "615cs1n6": "画面中央に開くモーダルの日付ピッカーで、Compose の DatePickerDialog で DatePicker を包んだものにあたります。月グリッド、またはヘッダーの切り替えボタンで locale の順序での日付の入力を表示し、その下にキャンセル / OK が並びます。中身は MDatePickerInline（ページ内に直接配置するピッカー）や MDatePicker の mode=\"modal\" と同じです。",
+ "neqdldoz": "モーダルの日付ピッカー",
+ "dsshfq4u": "カレンダーとキーボード入力の 2 つのモードを持つモーダルの日付ピッカーです。編集アイコンでカレンダー表示とテキスト入力を切り替えます。月のタイトルをタップすると別の年へ移動できます。",
+ "0zr9fjut": "月のタイトル（▾ 付き）を押すと、M3 と同じく年のグリッドが開きます。年を選ぶと月はそのままでその年へ移動し、続けて日を選べます。矢印キーでグリッド内を移動できます。ここでは生年月日を選びます。yearRange は 1920 年から 2100 年までを並べ、max（今日）は今年より後の年を無効にします。Compose の selectable dates と同じ動作です。",
+ "0cgq6chl": "display-mode=\"input\" は、Compose の DateInput で開きます。数字だけを受け付ける枠線付きのフィールドで、locale の区切り文字を自動で表示します（スペインでは DD/MM/YYYY、米国では MM/DD/YYYY）。存在しない日付、yearRange の範囲外の日付、許可されていない日付では Compose と同じエラーが表示され、OK は無効のままです。ヘッダーのカレンダーアイコンでグリッドに戻れます。",
+ "mwti69si": "selectableDates は、min / max に加えて、どの日を選べるかを 1 日ごとに決めます（Compose の SelectableDates）。ここでは平日だけを選べます。週末の日付を入力すると「許可されていない日付」として拒否されます。selectableYears は年単位で同じことをします。",
+ "smqpgey4": "YYYY-MM-DD 形式の選択中の日付（v-model）",
+ "5vboexvk": "年グリッド（月のタイトルから開く）に並べ、日付の入力でも受け付ける最初の年と最後の年。min / max の範囲内の日が 1 日もない年は無効になる",
+ "jahi5svu": "月のタイトルを月ボタン（12 か月のグリッド。1 回のタップで目的の月へ移動）と年ボタン（年グリッド）に分ける。年単位でしか移動できない M3 のピッカーにはない機能。createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } }) でアプリ全体に設定できる",
+ "tbyr53t8": "開いたときのモード: 月グリッド、または locale の順序での日付の入力（Compose の initialDisplayMode = DisplayMode.Input）。v-model:display-mode で切り替えた選択を次回も保持できる",
+ "mm2wv1or": "日付を確定したときに発行。v-model を支える"
+}

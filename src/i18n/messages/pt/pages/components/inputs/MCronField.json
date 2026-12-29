@@ -1,0 +1,19 @@
+{
+ "zsqlgp90": "Funções auxiliares",
+ "wap8eqte": "Um editor de expressões cron que dispensa saber cron de cor: controles para os agendamentos comuns, a própria expressão para todo o resto, uma frase que diz o que ela significa no idioma do app e as próximas execuções. Os nomes dos dias e dos meses vêm do navegador, no idioma do locale. Quando os dois campos de dia estão definidos, um dia que corresponda a qualquer um deles é executado, como faz o crontab.",
+ "5pgobzn1": "Uma tarefa agendada",
+ "vtsn2r0g": "Um backup noturno, todos os dias às 2:00. Mude para Semanal e escolha os dias, ou para Personalizado e digite qualquer expressão; a frase e as próximas execuções acompanham.",
+ "cf41clzu": "Sem o construtor, e as funções auxiliares",
+ "e9fr8qdq": "Com builder desativado, ficam a expressão e sua frase. Abaixo, describeCron() com algumas expressões, no idioma deste site: troque-o na barra superior.",
+ "ydyp2sa7": "A expressão (v-model): minuto hora dia-do-mês mês dia-da-semana, com *, intervalos a-b, passos */n, listas, nomes (JAN, MON) e macros (@daily, @weekly, @monthly, @yearly, @hourly). Só são emitidas expressões válidas.",
+ "8vrbv8ib": "Controles para os agendamentos comuns acima da expressão: a cada poucos minutos, de hora em hora, diário, semanal em alguns dias, mensal em um dia; todo o resto é Personalizado.",
+ "uo2ttagx": "Quantas próximas execuções listar abaixo dele (0: nenhuma).",
+ "jdkb8my5": "O rótulo do campo; por padrão, “Expressão cron”, do locale.",
+ "fav0l1hl": "Estilo de campo, para todos os seus campos (o seletor de hora também).",
+ "kvn7py8o": "Desativa o campo.",
+ "t26998f6": "Dentro de um MForm ou com rules, é preciso definir uma expressão",
+ "r2aa2t3x": "A expressão mudou (só as válidas; enquanto o texto é inválido, o campo mostra um erro).",
+ "z8z9f6gj": "Uma frase no idioma do locale: describeCron('0 9 * * 1-5', useLocale()) → \"At 9:00 AM, Monday to Friday\". null quando é inválida.",
+ "nhk45556": "As próximas execuções, como objetos Date no horário local (dentro de quatro anos).",
+ "s3q3v8bb": "Os valores que cada campo permite, ou null; se é válida."
+}

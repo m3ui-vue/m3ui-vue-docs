@@ -1,0 +1,19 @@
+{
+ "4ogodru1": "직접 만든 헤더나 툴바가 M3의 상단 앱 바처럼 아래에서 스크롤되는 콘텐츠에 반응합니다. 콘텐츠가 맨 위를 벗어나면 스크롤된 컨테이너 색상(surface-container)이 되고, 콘텐츠가 돌아오면 원래대로 돌아갑니다. 다른 스타일도 바꿀 수 있도록 <0>data-scrolled</0> 속성도 추가됩니다. 완전한 앱 바라면 MTopAppBar의 <1>scrollBehavior</1>가 이미 이 기능을 제공합니다.",
+ "lzin2crb": "목록 위의 헤더",
+ "40eritzh": "목록을 스크롤해 보세요. 헤더가 스크롤된 색상이 되며, transition-colors 덕분에 서서히 바뀝니다.",
+ "xzfl3tvp": "직접 정한 스크롤 스타일",
+ "fc5y4826": "color: false이면 data-scrolled만 설정하므로 Tailwind의 data-scrolled: 변형으로 스타일을 지정합니다. 여기서는 40px 이후 그림자와 구분선이 나타납니다.",
+ "bp90gyyl": "스크롤된 동안 색상이 인라인으로 적용되므로 요소 자체의 <0>bg-*</0> 클래스보다 우선하며, 맨 위로 돌아가면 원래 색상으로 돌아갑니다",
+ "unpxcz39": "M3는 스크롤할 때 색상만 바꿉니다(그림자 없음). 디자인에 그림자가 필요하면 <0>data-scrolled:</0>로 추가하세요",
+ "t4rd8wtl": "요소가 마운트될 때 아직 없는 템플릿 ref나 선택자는 다음 렌더링에서 감지됩니다",
+ "bra5uxxh": "v-scroll-elevation이 받는 값",
+ "6lrzwf34": "창을 따름",
+ "gaz8vj88": "꺼짐({ disabled: true }와 같음)",
+ "q6rpa7fh": "선택자가 찾은 요소를 따름({ target }과 같음)",
+ "hzg625g1": "스크롤되는 대상: 요소(템플릿 ref 가능), CSS 선택자 또는 창(기본값)",
+ "mh9zlk5i": "스크롤된 것으로 간주하기까지 스크롤해야 하는 거리(px)(기본값 0: 조금이라도 스크롤하면 적용)",
+ "7yjjs7cu": "스크롤된 동안의 배경(기본값 var(--color-surface-container), M3의 스크롤된 앱 바 색상). false이면 색상을 바꾸지 않으므로 [data-scrolled]의 스타일을 직접 지정",
+ "hehokssz": "스크롤 상태가 바뀔 때 호출",
+ "s78ldnyr": "true인 동안 스크롤을 따르지 않음"
+}

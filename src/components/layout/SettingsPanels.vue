@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 /*
  * The site's appearance settings, written once and shown in two places: one part per menu of the top bar's toolbar
  * (palette, font, language), or all of them stacked in the Customize sheet on narrow screens (part="all").
@@ -32,25 +33,25 @@ const { theme } = useTheme()
 const { palette, palettes: paletteList, set: setPalette, seed, contrast, setContrast } = useColorPalette()
 
 const themeOptions = [
-  { value: 'light', label: 'Light', icon: 'light_mode' },
-  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
-  { value: 'system', label: 'System', icon: 'brightness_auto' },
+  { value: 'light', label: tr('Light'), icon: 'light_mode' },
+  { value: 'dark', label: tr('Dark'), icon: 'dark_mode' },
+  { value: 'system', label: tr('System'), icon: 'brightness_auto' },
 ]
 const themeModel = computed({
   get: () => theme.value as string,
   set: (v: string) => { theme.value = v as typeof theme.value },
 })
 const directionOptions = [
-  { value: 'ltr', label: 'Left to right', icon: 'format_textdirection_l_to_r' },
-  { value: 'rtl', label: 'Right to left', icon: 'format_textdirection_r_to_l' },
+  { value: 'ltr', label: tr('Left to right'), icon: 'format_textdirection_l_to_r' },
+  { value: 'rtl', label: tr('Right to left'), icon: 'format_textdirection_r_to_l' },
 ]
 const directionModel = computed({
   get: () => siteDirection.value as string,
   set: (v: string) => setSiteDirection(v as 'ltr' | 'rtl'),
 })
 const motionSchemeOptions = [
-  { value: 'standard', label: 'Standard' },
-  { value: 'expressive', label: 'Expressive' },
+  { value: 'standard', label: tr('Standard') },
+  { value: 'expressive', label: tr('Expressive') },
 ]
 const motionSchemeModel = computed({
   get: () => siteMotionScheme.value as string,
@@ -58,17 +59,17 @@ const motionSchemeModel = computed({
 })
 const { mode: motionMode } = useReducedMotion()
 const reduceOptions = [
-  { value: 'system', label: 'Follow device' },
-  { value: 'always', label: 'Always' },
+  { value: 'system', label: tr('Follow device') },
+  { value: 'always', label: tr('Always') },
 ]
 const reduceModel = computed({
   get: () => motionMode.value as string,
   set: (v: string) => { motionMode.value = v as 'system' | 'always' },
 })
 const contrastOptions = [
-  { value: 'standard', label: 'Default' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'high', label: 'High' },
+  { value: 'standard', label: tr('Default') },
+  { value: 'medium', label: tr('Medium') },
+  { value: 'high', label: tr('High') },
 ]
 const contrastModel = computed({
   get: () => (contrast.value === 'system' ? 'standard' : contrast.value),
@@ -178,7 +179,7 @@ const contrastModel = computed({
     <section v-if="show('language')">
       <h3 class="text-title-small font-medium" :class="all ? 'text-on-surface-variant' : 'px-2 text-on-surface'">Language</h3>
       <p class="mb-2 text-body-small text-on-surface-variant" :class="!all && 'px-2'">
-        Components only — this site's own text stays in English for now
+        Some languages only change the components for now, not the site's own text
       </p>
       <div :class="all ? 'grid grid-cols-2' : 'flex flex-col'">
         <button

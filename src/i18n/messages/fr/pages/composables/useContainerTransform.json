@@ -1,0 +1,15 @@
+{
+ "s0ldq41z": "Le contrôleur derrière MContainerTransform, pour les cas où les éléments qui ouvrent la vue agrandie se trouvent ailleurs : une grille ou une liste de cartes dans un composant, une vue détaillée unique dans un autre. Chaque élément l’ouvre avec son propre clic et sa propre donnée ; la vue agrandie naît de cet élément et y retourne en rétrécissant.",
+ "efgbmgs1": "Plusieurs éléments, un seul détail",
+ "xepdnddg": "open($event, item) agrandit l’élément cliqué ; le contrôleur peut résider dans un store ou être transmis aux enfants.",
+ "6n6209hv": "Des contacts à une carte",
+ "mkqf5ff1": "Un avatar rond s’agrandit en une carte de contact centrée (mode=\"dialog\") : les coins passent du cercle à ceux du panneau, et la page reste visible autour.",
+ "nhiq1zmk": "Un mois de rendez-vous",
+ "lpkqoc5l": "Chaque jour d’un calendrier ouvre le même panneau d’agenda avec ses propres rendez-vous : la minuscule cellule s’agrandit pour devenir la journée.",
+ "1zq5jnqw": "Un contrôleur pour MContainerTransform, destiné aux éléments situés en dehors de la vue agrandie. À passer via :controller",
+ "7wujtnqo": "Ouvre depuis origin : un clic (son élément), un élément ou un composant, qui s’agrandit pour devenir la vue agrandie ; item est transmis au slot expanded",
+ "6dkgfmz1": "Réduit la vue agrandie jusqu’à l’élément depuis lequel elle s’est ouverte",
+ "a45xnm56": "Indique si la vue agrandie est ouverte (ou en cours d’ouverture)",
+ "f94a17ws": "Ce qui a été passé à open()",
+ "2tgrbt69": "L’élément depuis lequel elle s’agrandit et vers lequel elle rétrécit"
+}

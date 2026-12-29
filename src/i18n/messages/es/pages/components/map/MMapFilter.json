@@ -1,0 +1,12 @@
+{
+ "1pjlsd0g": "Un filtro simple para una capa: chips con los valores de una propiedad (los que indiques, o leídos de los elementos cargados), que se suma al filtro que el estilo ya tiene. Ponlo en una tarjeta, una hoja o una barra de herramientas. Está construido sobre <0>useMapFilter()</0>, que te sirve para tus propios filtros (un rango, una fecha, una búsqueda).",
+ "w2uf9l78": "Filtrar por tipo",
+ "zvi0ucht": "Lugares de ejemplo dibujados con MMapGeoJson (su capa de círculos es spots-circle), filtrados por tipo desde una tarjeta en un MMapControl sin marco. Sin ninguno seleccionado se muestran todos.",
+ "ysgikqe6": "El id de la capa. Obligatorio.",
+ "ljf1s16m": "La propiedad por la que se filtra. Obligatorio.",
+ "aem8xxi9": "Los valores que se ofrecen; por defecto, los de los elementos cargados de la capa.",
+ "1v5cgh3u": "Etiquetas de los valores.",
+ "3ep9rsj0": "Los valores seleccionados (v-model). Sin ninguno seleccionado: sin filtro.",
+ "mtxk3p0j": "El mapa, cuando los chips están fuera de él (un panel lateral): la ref de template del MMap. No hace falta dentro del MMap.",
+ "r3m861zk": "Se activó o desactivó un chip."
+}

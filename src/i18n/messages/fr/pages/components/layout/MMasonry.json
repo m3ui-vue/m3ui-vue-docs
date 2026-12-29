@@ -1,0 +1,12 @@
+{
+ "0tw6dugm": "Espacement entre les éléments",
+ "cmqcm4x1": "Nombre de colonnes par défaut",
+ "a6g7r7kb": "Disposition en colonnes façon Pinterest, qui remplit d’abord la colonne la plus courte. Se recalcule au redimensionnement du conteneur via <0>ResizeObserver</0> et quand le contenu du slot change.",
+ "padl1uoo": "Disposition masonry",
+ "nlux81yd": "Disposition façon Pinterest qui remplit d’abord la colonne la plus courte.",
+ "1h4qfb26": "Colonnes responsive",
+ "c6429nqz": "Un nombre de colonnes différent selon le point de rupture.",
+ "z4c1akf8": "Colonnes au point de rupture sm (640px)",
+ "qepxb8j1": "Colonnes au point de rupture md (768px)",
+ "lkl62js3": "Colonnes au point de rupture lg (1024px)"
+}

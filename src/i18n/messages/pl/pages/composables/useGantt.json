@@ -1,0 +1,21 @@
+{
+ "i4adg3sl": "Historia",
+ "60aotie3": "Własny pasek stanu",
+ "8c5fui95": "Stan i kontrolki nadrzędnego komponentu MGantt, dostępne z komponentu w jego slocie domyślnym. Poza nim to samo udostępnia ref szablonu MGantt (z rozpakowanymi refami). <0>useResourceTimeline()</0> robi to samo dla MResourceTimeline. Z punktu wejścia <1>/gantt</1>.",
+ "8465bp4y": "Odczytuje koniec ścieżki krytycznej i zapas czasu zaznaczonego zadania; Pull in planuje wszystko na najwcześniejszy możliwy termin.",
+ "cvf0b1u1": "Zadania tak, jak są rysowane (z podsumowanymi zadaniami zbiorczymi), zaznaczenie, zwinięte zadania zbiorcze",
+ "9iwuv91j": "Najbliższa nazwana skala i powiększenie",
+ "t4adpw3t": "Powiększa na sprężynie względem środka widoku",
+ "h4hkudze": "Przewija do daty (domyślnie do teraz) lub zadania (rozwijając to, co je ukrywa)",
+ "i7zzbtr6": "Zwijają zadania zbiorcze",
+ "r08lrjex": "Edycja w krokach, które można cofnąć (usunięcie obejmuje też elementy podrzędne i ich zależności)",
+ "oagg99d6": "Zależności (link odrzuca cykle i duplikaty)",
+ "94g4x5ds": "scheduleTasks na zadaniach, z kalendarzem MGantt i możliwością cofnięcia",
+ "w1aisj6c": "{ tasks, dependencies, slack, finish }, niezależnie od tego, czy wykres ją wyróżnia",
+ "ms4ml104": "Dzień pod współrzędną x strony (aby coś tam upuścić)",
+ "5mzhjsp9": "Czy lista zadań jest ukryta oraz jej ukrywanie i pokazywanie",
+ "o0pmo3na": "Powiększa i przewija tak, aby wszystkie zadania zmieściły się na szerokość",
+ "z654rz1d": "Rezerwacje, zaznaczenie i identyfikatory tych, które nakładają się ponad dostępną pojemność",
+ "cr59b8v4": "Edycja z możliwością cofnięcia",
+ "b3om7bda": "Czas i zasób pod punktem strony"
+}

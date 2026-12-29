@@ -1,0 +1,11 @@
+{
+ "4xj01glc": "Una planilla de signos vitales: una fila por signo sobre un eje de tiempo compartido. Cada fila muestra su rango normal como una banda verde, las lecturas fuera de él en rojo y el último valor con una etiqueta Alto / Bajo. La presión arterial, o cualquier lectura doble, se dibuja como una barra del valor menor al mayor, con un rango para cada uno. Pasa el puntero (o ponle el foco y usa las flechas) para mover una sola retícula por todas las filas; los valores de al lado la siguen. SVG puro, sin librería de gráficos.",
+ "yo7li6ks": "24 horas en la sala",
+ "t5xk2w1l": "Una fiebre por la tarde saca de rango la frecuencia cardíaca, la temperatura, la presión arterial y la respiración, y hace bajar la SpO₂.",
+ "s6djsu4v": "Obligatorio. { key, label, unit?, color?, decimals?, normal?, domain?, data: { time, value }[] }; un value doble como [120, 80] es una lectura de rango",
+ "z58jl0vx": "Altura del gráfico de cada fila, en px",
+ "vo5faq9w": "Inicio del eje de tiempo (por defecto, la primera lectura)",
+ "5clh0hme": "Fin del eje de tiempo (por defecto, la última lectura)",
+ "f24f6fw7": "Reemplaza la columna de etiqueta de una fila",
+ "9b622nc6": "Momento bajo la retícula (ms epoch)"
+}

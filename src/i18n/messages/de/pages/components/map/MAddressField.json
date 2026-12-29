@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "Mit einer Karte",
+ "ebv3ajxh": "In einem Formular",
+ "he0g7mcl": "Wie bei MTextField.",
+ "mc61njpg": "Ein Adressfeld für jedes Formular: Es sucht Orte, listet sie unter dem Feld zur Auswahl auf, und der gewählte Ort samt Koordinaten ist das v-model. Eine Karte braucht es nicht. Standardmäßig fragt es Nominatim von OpenStreetMap ab, dessen öffentlicher Server keine Suche beim Tippen erlaubt, daher sucht Enter (das Feld weist darauf hin); mit einem eigenen Geocoder sucht <0>instant</0> schon beim Tippen. Seinen <1>provider</1> teilt es sich mit <2>MMapSearch</2>.",
+ "jkz9u8i1": "Ein Lieferformular: Gib eine Straße ein und drücke Enter, dann wähle sie mit den Pfeiltasten und Enter oder per Klick. Was das Formular erhält, ist der Ort darunter, samt Koordinaten. Wird die Adresse danach bearbeitet, wird er gelöscht.",
+ "pmsepnzs": "Dasselbe Feld über einer MMap: Wählst du einen Ort, fliegt die Karte dorthin und markiert ihn. Sein provider sucht in Argentinien und bevorzugt die Gegend um Córdoba (countryCodes und viewbox). Diesmal umrandet.",
+ "z8jjsrlb": "Eine Template-Ref stellt <0>search()</0>, <1>clear()</1> und <2>focus()</2> bereit. Beachte die <3>Nutzungsrichtlinie von Nominatim</3> (eine Suche pro Sekunde, kein Autocomplete, ein identifizierender Referrer) oder richte <4>url</4> auf deinen eigenen Server.",
+ "h1e9xvks": "Der gewählte Ort (v-model): { label, lngLat, bbox?, type? }. Wird der Text danach bearbeitet, ist der Wert wieder null.",
+ "9j6gv8sf": "Wo gesucht wird: nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) oder eine eigene Funktion (query, signal) => Promise<MapSearchResult[]>, dieselbe wie bei MMapSearch.",
+ "hrzwmjgu": "Sucht beim Tippen, mit Debounce, für Anbieter, die das erlauben. Der öffentliche Server von Nominatim tut das nicht: Standardmäßig sucht Enter.",
+ "dj0d9f3z": "Die Verzögerung vor einer Suche mit instant, in ms.",
+ "8wyj0vz1": "Wie viele Zeichen vor der Suche nötig sind.",
+ "nmewsusy": "Die Beschriftung des Feldes; standardmäßig „Adresse“ aus der Locale.",
+ "assh5ct0": "Stil des Feldes.",
+ "kr2qp554": "Material Symbol links (oder beliebiger Inhalt im Slot #leading)",
+ "9dpv96k0": "Validierung, wie bei MTextField (siehe MForm). Bei MAddressField wird der gewählte Ort geprüft, required verlangt also, dass ein Ort gewählt ist.",
+ "wcsk7jqv": "Ein Ort wurde gewählt, oder der Text wurde nach der Auswahl geändert (null).",
+ "xvi1t8re": "Ein Ort wurde gewählt."
+}

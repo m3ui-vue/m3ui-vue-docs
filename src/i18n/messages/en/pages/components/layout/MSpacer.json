@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "No Props",
+ "qv19tje1": "Pushes flex siblings apart — renders a simple <0>flex: 1</0> div. Use it inside MFlex/MStack (or any flex container) to push a group of items to the far edge.",
+ "2sltqh9d": "Spacer",
+ "z6kugha0": "Pushes items apart in a flex container (flex: 1).",
+ "5y5bdznj": "MSpacer renders a simple flex-1 div with no configurable props."
+}

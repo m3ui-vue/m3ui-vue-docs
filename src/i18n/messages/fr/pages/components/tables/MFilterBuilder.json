@@ -1,0 +1,17 @@
+{
+ "zsqlgp90": "Fonctions utilitaires",
+ "55ps4bix": "Un filtre visuel : des conditions champ · opérateur · valeur, combinées pour que toutes ou au moins une correspondent, avec des groupes pour des mélanges comme « non terminé ET (Ana OU plus de 5 points) ». Le type de chaque champ détermine ses opérateurs et sa saisie (un champ de texte, un nombre, un sélecteur de date, une sélection multiple). Le filtre est du JSON simple dans un v-model ; <0>filterRows()</0> l’applique aux lignes de n’importe quel tableau, ou envoyez-le à votre serveur. Il se dispose selon sa propre largeur : les conditions passent à la ligne quand il est étroit.",
+ "a0s83zgq": "Au-dessus d’un tableau",
+ "e11xfhpv": "40 tâches inventées dans un MDataTable, filtrées à mesure que vous construisez. Au départ : non terminé ET (assigné à Ana OU plus de 5 points) ; changez une condition, ajoutez-en une, ou un groupe.",
+ "299ehg4g": "Dans une boîte de dialogue, avec un décompte",
+ "cpbmh4wa": "Un bouton Filters qui indique le nombre de conditions actives et ouvre l’éditeur de filtre dans un MDialog. Les modifications se font sur une copie, appliquée avec Apply : annuler laisse donc le tableau intact.",
+ "fh0xttlq": "Le filtre (v-model) : { combinator: 'and' | 'or', rules: (FilterRule | FilterGroup)[] }, du JSON simple que vous pouvez enregistrer ou envoyer à un serveur.",
+ "etr5h6vi": "Ce qui peut être filtré : { key (un chemin avec des points fonctionne), label, type?: text | number | date | select | boolean, options? (select), operators?, accessor? }. Obligatoire.",
+ "xsho4z80": "Profondeur d’imbrication des groupes. 0 : des conditions uniquement, pas de groupes.",
+ "174utwut": "Le filtre a changé.",
+ "51drcaw3": "Les lignes qui passent le filtre. Les règles encore incomplètes correspondent à tout : un filtre à moitié construit ne vide donc jamais le tableau.",
+ "zpj9zcxp": "Indique si une ligne passe le filtre.",
+ "t30op24e": "Le nombre de conditions complètes qu’il contient, pour un bouton « Filters (3) ».",
+ "uy9idqrc": "Un filtre de départ : createFilter([{ field: 'done', operator: 'isFalse' }]).",
+ "r2i5r3hn": "Les opérateurs que propose un champ : texte (contient, est, commence par…), nombre (=, >, entre…), date (est, est après, est avant, entre), sélection (est l’un de, n’est aucun de), booléen (est oui / non), et est vide / n’est pas vide."
+}

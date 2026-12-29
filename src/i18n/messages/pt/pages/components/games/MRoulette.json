@@ -1,0 +1,20 @@
+{
+ "cft8bzaz": "Uma roleta, europeia ou americana, com as casas na ordem real. A roda gira em um sentido e a bola no outro; a bola sai da pista, quica nos separadores, cai em sua casa e segue com ela enquanto a roda desacelera. <0>spin(number)</0> a faz cair onde você disser (a partir do seu servidor, para apostas de verdade); <1>spin()</1> sorteia uma casa com <2>crypto.getRandomValues</2>. Combine-a com MRouletteTable e <3>settleRoulette()</3>.",
+ "qbqtwejx": "Roda e histórico",
+ "6tzspa0n": "Troque de variante; os dez últimos números aparecem embaixo.",
+ "ht3a454s": "Um número à sua escolha, cores do tema",
+ "0zglxf6t": "spin(17) sempre cai no 17. Casas nas cores error e tertiary da paleta.",
+ "gm6hosnm": "Sem um número, <0>spin()</0> sorteia todas as casas com a mesma chance, como faz uma roda justa: a vantagem da casa vem dos pagamentos (<1>settleRoulette()</1> paga 35 para 1 em 37 ou 38 casas), não da roda.",
+ "tggqt4y5": "<0>#center</0>: conteúdo sobre o centro da roda",
+ "12hpgbq5": "<0>spin(number?)</0>: lança a bola e resolve com o número quando ela para",
+ "9nd3mmvg": "<0>reset()</0>: bola de volta à pista, nenhum número marcado",
+ "2ay9gru2": "Regras exportadas para o cliente e o servidor: <0>EUROPEAN_WHEEL</0>, <1>AMERICAN_WHEEL</1>, <2>rouletteColor(n)</2>, <3>RED_NUMBERS</3>",
+ "qs3dd1x4": "Um zero (37 casas) ou zero duplo (38), na ordem real das casas",
+ "x46958wc": "Diâmetro em px; sem definir, 320px ou a largura dada por uma classe",
+ "ux6b2u85": "Milissegundos desde o lançamento até a bola parar",
+ "cck7memu": "Cores das casas; por padrão, vermelho, preto e verde de cassino",
+ "ayadkfwr": "Mantém o último número contornado na roda",
+ "9s4lq1k9": "Nome acessível (padrão: o do locale)",
+ "ofgujsp8": "A bola é lançada, com a casa em que vai cair",
+ "iz4mqsno": "A bola parou"
+}

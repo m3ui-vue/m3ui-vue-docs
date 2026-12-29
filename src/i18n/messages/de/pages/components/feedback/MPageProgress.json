@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "Höhe der Striche in px",
+ "fvwhcgob": "Farbe der Striche",
+ "4jtzx3mh": "Ein schmaler Balken am oberen oder unteren Rand des Viewports für den Ladezustand von Seiten und Routen – standardmäßig automatisch mit vue-router verbunden oder über usePageProgress() komplett von Hand gesteuert.",
+ "ga8vz55q": "Automatisch mit dem Router dieser Website verbunden",
+ "w537ab99": "Einmal in App.vue eingebunden, mit der standardmäßig aktiven Prop auto. Navigiere irgendwohin in dieser Dokumentation – auch mit dem Button unten –, und der Balken animiert sich über die Hooks beforeEach/afterEach von vue-router von selbst. Mehr als die Komponente in dein Root-Layout zu setzen, ist nicht nötig. Schalte unten position um, um den echten Balken zwischen oberem und unterem Seitenrand zu verschieben.",
+ "46jtmtk0": "Manuelle Steuerung mit usePageProgress()",
+ "aii7nkgt": "Derselbe gemeinsame Zustand, den MPageProgress intern liest – rufe start() auf, wenn die Arbeit beginnt, done(), wenn sie fertig ist, oder set(pct), wenn du den echten Fortschritt kennst (z. B. bei einem Upload). Praktisch ohne vue-router oder zusätzlich dazu, wenn etwas ohne Navigation lädt (ein fetch, ein Hintergrundjob).",
+ "1i77jddu": "Rand des Viewports, an dem der Balken sitzt",
+ "kd4k9g95": "Verbindet sich automatisch mit beforeEach/afterEach/onError von vue-router, wenn die App-Instanz einen Router hat. Setze false, um den Balken ganz über usePageProgress() zu steuern.",
+ "swyqzop1": "Zurückgegebenes Objekt – gemeinsamer Zustand auf Modulebene, damit MPageProgress und jede Aufrufstelle synchron bleiben",
+ "812wwl3n": "Aktueller Prozentwert (0–100), in der Praxis schreibgeschützt",
+ "rh3ltlur": "Ob der Balken gerade sichtbar ist bzw. animiert wird",
+ "3fwz7nzg": "Startet den Balken (neu) bei 5 % und lässt ihn langsam auf 90 % zulaufen, während die eigentliche Arbeit fertig wird",
+ "us7ni2ix": "Setzt einen festen Prozentwert, wenn der echte Fortschritt bekannt ist (z. B. bei einem Upload)",
+ "drugs9qj": "Füllt den Balken auf 100 % und blendet ihn aus"
+}

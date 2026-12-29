@@ -1,0 +1,14 @@
+{
+ "11bn6bgi": "Un sélecteur de pays : tous les pays, nommés dans la langue de l’application par le navigateur (Intl.DisplayNames), avec leur drapeau et une recherche pendant la saisie. Le v-model est le code ISO. Construit sur <0>MAutocomplete</0>, avec la même liste de pays que <1>MPhoneInput</1>. Changez la langue des composants dans la barre supérieure pour voir les noms changer.",
+ "k1xmjaqb": "Tous les pays, quelques-uns en premier",
+ "bo93lq2b": "Saisissez pour rechercher ; ceux de preferred viennent en premier. En dessous, un champ avec contour limité au Cône Sud, sans drapeaux.",
+ "gb7yqr99": "Le code ISO 3166-1 alpha-2 du pays (v-model) : 'AR', 'DE'…",
+ "tk2xhhpy": "Ces codes en premier, au-dessus des autres (les pays que vos utilisateurs choisissent le plus).",
+ "rx6gssd0": "Seulement ces pays, dans cet ordre.",
+ "isikmwqb": "L’emoji du drapeau avant chaque nom (Windows n’en a pas : il affiche les deux lettres).",
+ "iksaw72f": "« Pays » par défaut, le texte de la locale.",
+ "7qa33y45": "Une liste déroulante, ou une boîte de dialogue avec recherche (téléphones).",
+ "v9ivt27w": "Comme dans MAutocomplete.",
+ "13gda9jb": "Validation, comme dans MTextField (voir MForm).",
+ "7astxc1b": "Un pays a été choisi (son code), ou effacé."
+}

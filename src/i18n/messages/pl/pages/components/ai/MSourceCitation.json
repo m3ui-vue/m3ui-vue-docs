@@ -1,0 +1,19 @@
+{
+ "vy42c7d2": "Znacznik cytowania w tekście odpowiedzi AI: mała pigułka z numerem (lub chip z nazwą witryny), która otwiera podgląd źródła z witryną, tytułem, fragmentem i adresem po najechaniu, fokusie klawiatury lub dotknięciu. <0>MCitedText</0> zamienia w nie znaczniki <1>[1]</1> w odpowiedzi, a <2>MSourceList</2> wymienia źródła pod nią. To nie jest komponent M3; karta to rozbudowany <3>MTooltip</3>.",
+ "u29gaizf": "W odpowiedzi asystenta",
+ "hl7c2h5n": "MCitedText w slocie #content komponentu MAiMessage, źródła w jego #footer. Najedź na numer (lub dotknij go na telefonie): odpowiadające mu źródło podświetli się na liście.",
+ "km8rsr2e": "Samodzielnie",
+ "wyoufhdm": "Umieszczaj znaczniki w dowolnym tekście. variant=\"chip\" podaje nazwę witryny, jak robią to wyszukiwarki odpowiedzi.",
+ "qgpak6ti": "Źródło (zobacz typ poniżej)",
+ "uzk53b6w": "Numer źródła, od 1",
+ "mguq6nm7": "Pigułka z numerem albo chip z ikoną i nazwą witryny",
+ "75azf13v": "Opóźnienie po najechaniu, zanim otworzy się karta, w ms",
+ "tdngur9o": "Otwarto link z karty",
+ "tk89yl9a": "Zastępuje zawartość karty podglądu",
+ "zr7tlezz": "Tytuł strony",
+ "l736bq9r": "Adres strony",
+ "xlk2zrgy": "Fragment strony",
+ "0vz9w2ne": "Nazwa witryny (domyślnie: host z URL)",
+ "dt7shd6t": "URL ikony witryny (w razie braku inicjał)",
+ "pw4c6uuq": "Data publikacji, już sformatowana"
+}

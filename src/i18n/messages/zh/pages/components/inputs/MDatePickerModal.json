@@ -1,0 +1,18 @@
+{
+ "oe3km82w": "选择年份",
+ "huss0rt8": "键入日期",
+ "0bpxe19f": "可选日期",
+ "3emxhsa4": "在 min/max 的基础上决定哪些日期可选（Compose 的 SelectableDates.isSelectableDate）：每个日期都以 YYYY-MM-DD 的形式传入并调用一次；返回 false 则显示为禁用，键入时也会拒绝",
+ "s9umuugt": "MDatePickerModal 仍可使用，但会在之后的某个主版本中移除。请改用 <0>MDatePicker</0> 并设置 <1>mode=\"modal\"</1>（由输入框打开同一个对话框），或在 <3>MDialog</3> 中使用 <2>MDatePickerInline</2>。",
+ "615cs1n6": "居中显示的模态日期选择器，即 Compose 中包裹 DatePicker 的 DatePickerDialog：月份网格，或通过头部的切换按钮按 locale 的顺序键入日期，然后是“取消”/“确定”。其内容与 MDatePickerInline（直接放在页面中的选择器）和 MDatePicker 的 mode=\"modal\" 相同。",
+ "neqdldoz": "模态日期选择器",
+ "dsshfq4u": "模态日期选择器，带日历和键盘输入两种模式。用编辑图标在日历视图和文本输入之间切换。轻触月份标题可跳到其他年份。",
+ "0zr9fjut": "与 M3 一致，月份标题（带 ▾）会打开年份网格：选一个年份即可跳转过去并保持月份不变，然后再选日期。方向键可在网格中移动。这里是选择出生日期：yearRange 列出 1920 到 2100 年，max（今天）则禁用今年之后的年份，与 Compose 处理可选日期的方式相同。",
+ "0cgq6chl": "display-mode=\"input\" 让它打开时显示 Compose 的 DateInput：一个只接受数字的轮廓输入框，并自动加上 locale 的分隔符（西班牙为 DD/MM/YYYY，美国为 MM/DD/YYYY）。如果日期不存在、超出 yearRange 或不允许选择，会显示 Compose 的错误，“确定”保持禁用。头部的日历图标可返回网格。",
+ "mwti69si": "selectableDates 在 min/max 的基础上逐日决定哪些日期可选（Compose 的 SelectableDates）：这里只能选工作日。键入周末日期会被拒绝，并提示“不允许的日期”。selectableYears 的作用相同，但针对整年。",
+ "smqpgey4": "选中的日期，格式为 YYYY-MM-DD（v-model）",
+ "5vboexvk": "年份网格（点击月份标题打开）提供的、键入的日期可落入的第一年和最后一年；在 min/max 内没有任何日期的年份会被禁用",
+ "jahi5svu": "把月份标题拆成月份按钮（打开十二个月的网格，一次轻触即可跳到某个月）和年份按钮（打开年份网格）。M3 中没有此功能，其选择器只能按年跳转；可通过 createM3UI({ defaults: { MDatePickerModal: { monthPicker: true } } }) 为整个应用设置",
+ "tbyr53t8": "打开时的模式：月份网格，或按 locale 的顺序键入日期（Compose 的 initialDisplayMode = DisplayMode.Input）。v-model:display-mode 会为下次打开保留切换按钮的选择",
+ "mm2wv1or": "确认日期时触发，用于支持 v-model"
+}

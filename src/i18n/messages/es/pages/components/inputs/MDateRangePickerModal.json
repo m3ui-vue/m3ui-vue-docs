@@ -1,0 +1,15 @@
+{
+ "3emxhsa4": "Qué días se pueden elegir, además de min/max (SelectableDates.isSelectableDate de Compose): se llama con cada día como YYYY-MM-DD; false lo muestra deshabilitado y lo rechaza al escribirlo",
+ "tbyr53t8": "El modo en que se abre: la cuadrícula del mes o la fecha escrita en el orden del locale (initialDisplayMode = DisplayMode.Input de Compose). v-model:display-mode conserva para la próxima vez lo elegido con el botón",
+ "f5enj0vo": "Escribir el rango",
+ "iktyyv1h": "Los meses que recorre la lista (todos los de estos años) y los años en los que puede caer una fecha escrita",
+ "h3uuxdi2": "MDateRangePickerModal sigue funcionando, pero se eliminará en una versión mayor futura. Usa <0>MDateRangePicker</0> con <1>mode=\"modal\"</1>, o <2>MDateRangePickerInline</2> dentro de un <3>MDialog</3>.",
+ "y018dchs": "Un selector de rango de fechas modal y centrado, el DateRangePicker de Compose en un diálogo: la cuadrícula del mes con el rango resaltado o, con el botón del encabezado, las dos fechas escritas, bajo una fila con un botón de cerrar y Guardar (como lo dispone el DateRangePickerSample de Compose). Por dentro es igual que MDateRangePickerInline (el selector integrado en la página) y que MDateRangePicker con mode=\"modal\".",
+ "2c95b2i9": "Selector de rango de fechas modal",
+ "5f3n2zo0": "Selector de rango de fechas modal. Selecciona las fechas de inicio y fin en un diálogo, con el rango resaltado. Los días de la semana quedan arriba mientras los meses se desplazan debajo. A pantalla completa en teléfonos y como diálogo en ventanas más anchas: cambia el tamaño de la ventana mientras está abierto para ver cómo alterna.",
+ "d57xgw3p": "display-mode=\"input\" lo abre en el DateRangeInput de Compose: un campo de inicio y uno de fin en el orden del locale. Un fin anterior al inicio (o un inicio posterior al fin) muestra \"Rango de fechas no válido\" y no se acepta.",
+ "qehj6tem": "Rango de fechas seleccionado (v-model); ver el tipo DateRange en la página de MDateRangePicker",
+ "tinisged": "'auto': a pantalla completa en teléfonos, un diálogo en ventanas más anchas (a pantalla completa mientras el lado más corto de la ventana mida 480px o menos, la regla de MaterialDatePicker de MDC-Android para los selectores de rango); alterna en vivo al cambiar el tamaño, sin perder la selección. true llena siempre la pantalla (el DateRangePickerSample de Compose, fillMaxSize); false abre siempre un diálogo centrado de 360px y 568dp de alto como máximo",
+ "nqhtadl7": "El texto del botón de confirmar; por defecto, el 'Guardar' del locale actual",
+ "0vbokbrl": "Se emite cuando se confirma la fecha de fin — hace funcionar v-model"
+}

@@ -1,0 +1,10 @@
+{
+ "c7h7j646": "Clique em um elemento para ver seus dados: as propriedades que as convenções do estilo marcam para identificar, com seus nomes, prefixos, sufixos e máscaras de número, de cada camada identificável sob o clique, em um popup com um marcador. Ou exiba-os por conta própria a partir do evento identify, com o <0>MMapFeatureInfo</0>. Ele espera enquanto outra ferramenta é dona dos cliques do mapa (o <1>MMapMeasure</1> medindo).",
+ "25jc0q7j": "Clique para ver os dados",
+ "ay5vmsb2": "Clique em um bairro, uma ciclovia ou um lugar do estilo de exemplo: suas propriedades formatadas se abrem em um popup no ponto do clique.",
+ "vc90mzsr": "Escuta os cliques (pause-o enquanto outra ferramenta os usa).",
+ "j75jja34": "Mostra os resultados em um popup no ponto do clique. false para exibi-los por conta própria a partir do evento identify (com o MMapFeatureInfo).",
+ "vxfxw9l7": "Marca onde o usuário clicou enquanto há resultados.",
+ "nbw7qnme": "Cada clique, com o que foi encontrado ali.",
+ "tqbod58b": "Substitui o conteúdo do popup. Escopo: results, lngLat, close."
+}

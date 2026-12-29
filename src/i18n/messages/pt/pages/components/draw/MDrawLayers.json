@@ -1,0 +1,5 @@
+{
+ "lxzn15ou": "As camadas de um MDrawCanvas, a mais alta primeiro: toque em uma para desenhar nela, exiba-a ou oculte-a, bloqueie-a (o que está nela não pode ser apagado, selecionado nem movido), clique duas vezes para renomear, reordene com as setas, adicione ou exclua (excluir leva junto o que está nela). Edita o <0>v-model:layers</0> da tela. Por padrão, fica no canto superior direito. De <1>/draw</1>.",
+ "r5jtsss0": "Um fundo bloqueado",
+ "r2rlnq5b": "A camada de fundo está bloqueada: desenhe em Ink por cima dela, apague à vontade, e o céu permanece. Oculte Tree para ver o que há atrás."
+}

@@ -1,0 +1,15 @@
+{
+ "2vrcg0gg": "Converte quebras de linha simples em <br>",
+ "e4a5db6c": "Renderiza markdown como HTML estilizado: títulos, listas, tabelas, citações, links e blocos de código com realce de sintaxe opcional, realce de linhas e um botão de copiar.",
+ "mv4zkp83": "Renderizador de markdown",
+ "e8s6wij9": "Renderiza conteúdo markdown com realce de sintaxe, listas, links e mais. Instale o highlight.js para colorir o código.",
+ "7skjo8or": "Quebras de linha e links",
+ "ie5ioqp2": "Com linkify desativado, as URLs soltas aparecem como texto simples em vez de links; breaks controla se uma quebra de linha simples vira um <br>.",
+ "kc91wko2": "Com math, $…$ é composto dentro da linha e $$…$$ como bloco centralizado pelo KaTeX. O KaTeX continua opcional: /markdown nunca o importa; você passa um loader a ele (ou só math, depois que algo de /math-tex for importado). Um $ seguido de espaço, ou um de fechamento seguido de um dígito, continua sendo um cifrão. Importe katex/dist/katex.min.css por conta própria.",
+ "kgpsbm4p": "variant=\"expressive\" muda o estilo dos blocos: blocos de código tonais com um botão de copiar em forma de pílula, citações em SecondaryContainer, tabelas segmentadas, uma linha divisória em forma de pílula. variant=\"expressive-contained\" também coloca o documento em um card tonal. Não é um visual da especificação do M3 (o M3 não tem um componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) faz dele o padrão.",
+ "o0jbqkxt": "Texto-fonte em markdown",
+ "njiuycb5": "Detecta URLs soltas automaticamente e as transforma em links",
+ "n7k1p7nr": "Dá a cada bloco de código um botão de copiar que fica sempre visível (sem isso, só o recebem os blocos cuja info string tem copy, exibido ao passar o cursor)",
+ "bqzxmjqj": "Compõe $…$ dentro da linha e $$…$$ como bloco com o KaTeX: um loader (() => import('katex')), ou true para usar o KaTeX de /math-tex depois que o app o importar. Sem o KaTeX, o TeX aparece como código, com um único aviso no console",
+ "28xjkvnk": "O visual dos seus blocos: 'standard'; 'expressive' desenha os blocos de código, as citações, as tabelas e o botão de copiar sobre superfícies tonais com a escala de formas ampliada (sem contornos); 'expressive-contained' também coloca o documento inteiro em um card tonal. Não é um visual da especificação do M3 (o M3 não tem um componente de editor): foi construído com o vocabulário do M3 Expressive que as tabelas e o calendário usam. createM3UI({ expressive: true }) faz dele o padrão."
+}

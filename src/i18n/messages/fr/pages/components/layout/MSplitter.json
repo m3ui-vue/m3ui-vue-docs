@@ -1,0 +1,13 @@
+{
+ "a5k3942p": "Deux panneaux redimensionnables séparés par une barre à faire glisser, avec la poignée de Material 3 (MDragHandle). La poignée grandit et s’assombrit quand vous la tenez, et elle fonctionne aussi au clavier : donnez-lui le focus avec Tab, puis utilisez les flèches (Maj pour des pas de 10 %) ou Début/Fin.",
+ "u610ynab": "Séparation horizontale",
+ "bowd2mkk": "Faites glisser la poignée pour redimensionner deux panneaux côte à côte.",
+ "5itmn51u": "Séparation verticale",
+ "ccigyvon": "Panneaux du haut et du bas, avec glissement vertical.",
+ "euir1f3g": "Direction de la séparation",
+ "15gxbnsm": "Pourcentage initial de la séparation",
+ "z2ldv2ik": "Pourcentage minimal d’un panneau",
+ "gruw8aap": "Pourcentage maximal d’un panneau",
+ "rp05qrhv": "Contenu du premier panneau (gauche/haut)",
+ "61q8yn1w": "Contenu du second panneau (droite/bas)"
+}

@@ -1,0 +1,10 @@
+{
+ "2ddgciub": "Dónde se ubica sobre el lienzo",
+ "wte4q2vt": "Una pequeña vista general de un MFlow: cada nodo es un bloque y la parte visible lleva un contorno. Haz clic o arrastra en ella para llevar ahí la vista; la rueda sobre ella hace zoom. Ponla en el slot por defecto de MFlow. Se importa desde <0>/flow</0>.",
+ "5e5y0q1c": "Coloreado por estado",
+ "2ttgbada": "Un pipeline más largo que el lienzo: el minimapa colorea cada etapa según su estado con nodeColor (terminada, en curso, en espera).",
+ "9anurzbh": "Su tamaño, px",
+ "jsg93pee": "Relleno de un nodo, cualquier color CSS; por defecto, outline-variant, y primary si está seleccionado",
+ "pjbqn001": "Haz clic o arrastra en él para mover la vista",
+ "79glc2yr": "La rueda sobre él hace zoom"
+}

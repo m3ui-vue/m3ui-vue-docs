@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "溢出",
+ "09maka7c": "Material 3 的底部应用栏：在小屏幕底部放置导航和关键操作，末端可带一个 FAB。设置 <0>flexible</0> 后，它就是 Material 3 Expressive 的灵活底部应用栏，高度更矮，操作沿整栏分布。内容向下滚动时可以隐藏。",
+ "t3do71sh": "带 FAB 的底部应用栏",
+ "n4zgpva7": "高 80px，使用 surface-container，操作在起始端，FAB 在末端。FAB 采用应用栏的次色，平贴在栏上，没有阴影。",
+ "ibg065ok": "用 MAppBarRow 作为应用栏的内容（Compose 的 BottomAppBarWithOverflow）：FAB 旁边放不下的操作会进入 ⋮ 菜单。拖动框的一角试试。",
+ "t0vqnfsj": "灵活底部应用栏",
+ "5bko7xdu": "M3 Expressive 的灵活应用栏：高 64px，操作沿整栏分布。可选择间距方式；第二个是使用 primary-container 的鲜艳应用栏。",
+ "l4q7qt80": "滚动时隐藏（exit-always）",
+ "ryx4aprv": "滚动列表：内容向下滚动时应用栏收起，向上滚动时重新出现，收起后的空间让给列表。停在半途时会吸附到较近的一端。未设置 scroll-target 时跟随窗口。",
+ "tcrvom0g": "M3 Expressive 的 FlexibleBottomAppBar：高 64px 而不是 80px，两侧内边距 16px，操作沿整栏分布，没有 FAB slot",
+ "y95ly3dm": "操作的分布方式；fixed 将它们居中，48px 的框之间相隔 32px（图标按钮之间为 40px），即 Compose 的 FlexibleFixedHorizontalArrangement",
+ "7nhprogz": "容器颜色：surface-container，或使用某种颜色的容器色，得到鲜艳的应用栏",
+ "ra5u2y9a": "exit-always 在内容向下滚动时收起应用栏，向上滚动时恢复；停在半途时吸附到较近的一端",
+ "kmj8fgjw": "exit-always 跟随的对象：元素或其 CSS 选择器",
+ "lzzvbef5": "启用 exit-always 时，向下拖动应用栏本身会将其收起，向上拖动则恢复，松手后像滚动一样继续惯性滑动并吸附（Compose 的 appBarDragModifier）。手势由应用栏接管：从栏上开始的拖动不会滚动页面。设为 false 可关闭",
+ "a04jro0i": "操作，通常是 MIconButton",
+ "8dgqyr3q": "标准应用栏末端的 FAB。放在这里的 MFab 会变为次色并去掉阴影，与 M3 底部应用栏的 FAB 一致"
+}

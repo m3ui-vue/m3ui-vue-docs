@@ -1,0 +1,16 @@
+{
+ "g8pr6v71": "Una pantalla con la hoja inferior estándar de Material 3: la hoja se apoya sobre la parte inferior del contenido, sin scrim, asoma cuando está parcialmente expandida, y el contenido de detrás sigue utilizable. Arrastra la hoja hacia arriba y hacia abajo (cuando está arriba del todo, su contenido hace scroll) o toca el asa. Para una hoja que bloquea la pantalla tras un scrim, usa <0>MBottomSheet</0>.",
+ "xcvk8fdu": "Hoja inferior estándar",
+ "jkaix15u": "Una pantalla tipo mapa con una lista de lugares en la hoja. Arrástrala hacia arriba (más de 56px, o con un gesto rápido), desplaza la lista cuando esté arriba del todo y vuelve a bajarla desde el inicio de la lista. No se puede descartar deslizando: eso es skipHiddenState, activada por defecto. peek-height está en 80 para que el encabezado de la hoja se vea debajo del asa de 48px; con el valor por defecto, 56, solo se ven el asa y el borde superior del contenido, como en Compose.",
+ "kt6b7ug5": "Descartable (skipHiddenState en false)",
+ "jku3nh7q": "Con skip-hidden-state en false, la hoja también se puede deslizar hacia abajo hasta que desaparece, y v-model la trae de vuelta.",
+ "a656ymla": "El estado de la hoja (v-model): partial muestra peekHeight de ella; expanded, toda; hidden, nada",
+ "gbt04ge8": "Altura en px que muestra la hoja parcialmente expandida",
+ "llneydak": "Omite el estado oculto, así la hoja no se puede descartar deslizando. Ponla en false para una hoja que se pueda descartar y traer de vuelta",
+ "ji8bijmo": "Permite arrastrar la hoja; con false solo se mueve con v-model y el asa",
+ "xhh29gqg": "Ancho máximo en px; la hoja se centra cuando la pantalla es más ancha",
+ "qecmsnpo": "El contenido de la pantalla. Recibe un padding inferior igual a peekHeight para que nada quede oculto debajo de la hoja que asoma",
+ "d4edwsli": "El contenido de la hoja, debajo del asa de arrastre. Hace scroll cuando la hoja está expandida del todo",
+ "5yk8x7h6": "Una barra de la app sobre el contenido (la hoja puede subir por encima de ella)",
+ "zguryvdv": "Se emite cuando la hoja se detiene en otro estado tras un arrastre o un toque en el asa — hace funcionar v-model"
+}

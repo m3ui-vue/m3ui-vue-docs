@@ -1,0 +1,18 @@
+{
+ "7iseyv27": "Używaj go na elementach HTML. Na komponencie trafia na jego element główny, a Vue ignoruje go w komponentach, które mają więcej niż jeden taki element",
+ "vy02nzs4": "Dowolny kolor CSS lub token (var(--color-primary)); domyślnie currentColor",
+ "rc23b943": "Warstwa stanu Material 3 na dowolnym twoim elemencie: odcień w kolorze jego tekstu, który pokazuje, że można z nim wejść w interakcję – 8% przy najechaniu, 10% przy fokusie z klawiatury i naciśnięciu oraz 16% podczas przeciągania. Tak samo reagują przyciski, chipy i elementy list w bibliotece. Połącz ją z v-ripple, aby uzyskać pełny efekt naciśnięcia M3.",
+ "vnhls6nw": "Najedź na wiersze, naciśnij je albo przejdź do nich klawiszem Tab. Razem z v-ripple to zachowanie elementu listy M3.",
+ "w04xxkwl": "Przekaż kolor CSS albo token motywu, aby podążał za paletą i trybem ciemnym. Warstwa dopasowuje się do narożników elementu.",
+ "vrxh2yga": "Wyłączony i przeciągany",
+ "nb77kiu6": "Powiąż { disabled } ze stanem elementu (wyłączony przycisk sam z siebie nie ma warstwy), a { dragged } włączaj na czas przeciągania.",
+ "ulgspmih": "Warstwa to span wewnątrz elementu z <0>border-radius: inherit</0>, który nie przechwytuje zdarzeń wskaźnika; element z <1>position: static</1> dostaje <2>relative</2>",
+ "dqidpogy": "Najechanie działa tylko na urządzeniach, które naprawdę je obsługują, więc stuknięcie na telefonie nie zostawia włączonej warstwy; fokus jest widoczny tylko z klawiatury (<0>:focus-visible</0>), więc elementom nieinteraktywnym nadaj <1>tabindex</1>",
+ "qpbkp7rr": "Wartości krycia pochodzą z reguł <0>.m3-state-layer</0> w arkuszu stylów motywu biblioteki",
+ "kxrvu1to": "Co przyjmuje v-state-layer",
+ "8ucj1myf": "Warstwa stanu włączona, w kolorze tekstu elementu",
+ "is1t9nez": "Bez warstwy stanu (to samo co { disabled: true })",
+ "tpf5r2uy": "Warstwa stanu włączona, w podanym kolorze CSS (to samo co { color })",
+ "abasazfj": "Bez warstwy stanu, gdy true; powiąż ze stanem wyłączenia elementu. Elementy z disabled lub aria-disabled=\"true\" i tak jej nie mają",
+ "7vgyawxi": "Utrzymuje stan przeciągania (16%), gdy true, np. podczas przeciągania elementu"
+}

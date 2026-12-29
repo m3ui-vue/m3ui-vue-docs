@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "Un espacio de trabajo al estilo de un IDE: el área se divide en partes lado a lado o una sobre otra, con cualquier profundidad (cada divisor es un MSplitter), y cada parte es un grupo de paneles con pestañas (MEditorTabs). Arrastra una pestaña fuera de su fila para acoplarla: sobre la mitad izquierda, derecha, superior o inferior de otro grupo para dividirlo, en el centro para sumarse a sus pestañas, o a lo largo de un borde de todo el layout, con una vista previa que salta con un resorte al lugar donde va a quedar. El layout es un árbol JSON común en <0>v-model</0>, así que un espacio de trabajo se puede guardar y restaurar, y las funciones exportadas <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> y compañía lo cambian desde el código. No es un componente de M3.",
+ "nlgxkrh2": "Un espacio de trabajo",
+ "i7299x43": "Arrastra una pestaña (Terminal, por ejemplo) fuera de su fila hasta la mitad derecha de los editores, o hasta el borde mismo del espacio de trabajo. Arrastra los divisores. Haz doble clic en una parte vacía de una fila de pestañas, o usa su botón ⤢, para maximizar un grupo (Escape lo restaura). Haz clic derecho en una pestaña para Dividir a la derecha / Dividir hacia abajo sin arrastrar. El panel Layout JSON muestra el v-model a medida que cambia; Save layout y Restore lo guardan en localStorage. Escape cancela un arrastre.",
+ "v1haiqlv": "Angosto: una sola fila de pestañas",
+ "pgycgv53": "Por debajo de compactWidth (600px por defecto), las divisiones dejan lugar a una sola fila con todos los paneles, para que el espacio de trabajo siga sirviendo en un teléfono. El layout en sí se conserva para cuando vuelva a haber espacio.",
+ "4ziepudy": "Funciones del layout",
+ "o9ptofm4": "Funciones puras sobre el árbol; cada una devuelve uno nuevo: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, además de <6>dockGroups()</6>, <7>dockPanelIds()</7> y <8>dockFindPanel()</8> para leerlo. Los paneles que pasan a otro grupo se vuelven a montar allí; cambiar de pestaña dentro de un grupo conserva su estado.",
+ "vw90jc7m": "El layout: un árbol de divisiones { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } y grupos { type: group, id, panels: string[], active? }. JSON común: guárdalo y vuelve a pasarlo para restaurar",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: lo que muestra la pestaña de cada panel",
+ "9uam8kcw": "Las pestañas se reordenan dentro de su fila y se acoplan en otra parte al arrastrarlas afuera",
+ "disdpboc": "Devuelve false para mantener abierto un panel (y preguntar antes si se guarda)",
+ "9xoc21zi": "El id del grupo maximizado",
+ "5s13ia1q": "Con menos ancho que este (px), todos los paneles van en una sola fila de pestañas",
+ "6tq2vj9g": "La parte más pequeña de una división, en porcentaje",
+ "5ribmqej": "El contenido de un panel, por su id",
+ "cfbdipz1": "Cualquier panel sin slot propio",
+ "t242tvya": "Se muestra cuando no hay ningún panel abierto",
+ "5kkrcyxp": "El layout cambió: algo se soltó, se movió un divisor, o una pestaña se reordenó, abrió o cerró",
+ "4cgo0h3a": "Se maximizó o restauró un grupo",
+ "kcule8h1": "Se cerró un panel (con el visto bueno de beforeClose)",
+ "38fqyayx": "Se acopló un panel al arrastrarlo o desde un menú (target null: el borde del layout)"
+}

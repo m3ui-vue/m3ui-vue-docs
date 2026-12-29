@@ -1,0 +1,21 @@
+{
+ "r7e5cb6f": "Little stars that twinkle over an element, to draw the eye to something new or special: a new feature, a premium plan, a reward. They're drawn in a layer over the element that ignores clicks and screen readers, pause while it's off screen, and don't appear when the system asks for reduced motion.",
+ "msz2mwbr": "Add v-sparkle to any element.",
+ "py7d4m5c": "On Hover",
+ "488em5u4": "'hover' sparkles only while the pointer is over it, or keyboard focus is inside it.",
+ "rmkjqdrv": "Colors, Shapes and Rate",
+ "nb1pecaq": "Your own colors, MShape's shapes instead of stars, more of them or bigger.",
+ "l6030m6f": "On and Off",
+ "a1vzlm0a": "Bind false (or { disabled }) to stop it; the sparkles already out finish.",
+ "3xyj8gj0": "What v-sparkle accepts",
+ "96w586li": "Sparkles all the time, in the theme's primary and tertiary",
+ "txjy81f9": "No sparkles (same as { disabled: true })",
+ "abtdg7wz": "Only while the pointer is over it or focus is in it (same as { trigger })",
+ "m2yfgrdc": "In that CSS color (same as { color })",
+ "f53ngcpd": "No sparkles while true",
+ "arubvhbx": "'always' (default), or only while hovered or focused",
+ "d8gxlvi0": "Any CSS colors or tokens, one picked per sparkle. Default: var(--color-primary) and var(--color-tertiary), so an MScheme around it recolors them",
+ "t6knk7u1": "Sparkle size in px, each a bit bigger or smaller (14)",
+ "0e2077x2": "Sparkles per second (3)",
+ "gmha1i9d": "MShape's shapes instead of the four-pointed star (Heart, Sunny, Flower…)"
+}

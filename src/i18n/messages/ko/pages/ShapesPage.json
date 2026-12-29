@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "고도",
+ "4ridqera": "Material 3의 모서리 반경 스케일을 Tailwind 유틸리티와 CSS 변수로 제공합니다. 컴포넌트도 자신의 모서리에 이 스케일을 사용합니다. 마크업에서 같은 단계를 사용하면 직접 만든 표면도 컴포넌트와 어울립니다.",
+ "dimv5agl": "모서리 스케일",
+ "3x2pq07u": "각진 모서리부터 원형까지, 열 단계",
+ "u3ow7787": "각 단계는 <0>rounded-*</0> 클래스입니다(<1>rounded-t-*</1>, <2>rounded-s-*</2>를 비롯한 다른 변과 모서리도 지원). <3>Expressive</3>로 표시된 세 단계는 컨테이너를 더 둥글게 만드는 Material 3 Expressive에서 온 것입니다. 가장 큰 단계는 <5>2xl</5>이 아니라 <4>xxl</4>이며, <6>rounded-2xl</6>과 <7>rounded-3xl</7>은 Tailwind의 16px과 24px 그대로입니다.",
+ "fsri9reg": "라이브러리의 <0>theme.css</0>에 정의되어 있습니다. import 다음에 자신의 <1>@theme</1> 블록에서 재정의하면 이를 사용하는 모든 컴포넌트와 유틸리티가 함께 바뀝니다.",
+ "2hjvp356": "떠 있는 요소를 위한 그림자",
+ "mcr7qnrb": "M3는 고도를 대부분 색상으로 나타냅니다. 더 높은 표면은 더 큰 그림자가 아니라 더 높은 <0>surface-container</0> 톤을 사용합니다. 그림자는 다른 요소 위에 떠 있는 것(FAB, 메뉴, 드래그 중인 항목)을 위한 것입니다. 다섯 단계는 <1>shadow-elevation-1</1>부터 <2>shadow-elevation-5</2>까지의 클래스와 <3>--shadow-elevation-*</3> 변수로 제공되며 라이트와 다크에서 같습니다.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Expressive 도형",
+ "5oxynh67": "MaterialShapes 35가지",
+ "m3dsry52": "M3 Expressive의 다른 도형(cookie, clover, flower, sunny 등)과 도형 간 모핑은 <0>MShape</0>를 참조하세요. 아래에서 하나를 고르면 스테이지가 MShape의 스프링으로 그 도형으로 모핑됩니다.",
+ "sdvwbw9s": "평평함: 대부분의 표면, 채움 카드",
+ "a6tj714y": "돌출 카드와 버튼, 시트",
+ "ofl3wayp": "메뉴, 스크롤된 앱 바",
+ "z0ifb9vr": "FAB, 대화상자, 검색",
+ "izr7gc9h": "호버된 FAB, 들어 올려 드래그 중인 항목",
+ "pd1cheom": "가장 높음: 거의 필요하지 않음"
+}

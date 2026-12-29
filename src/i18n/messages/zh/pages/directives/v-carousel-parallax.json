@@ -1,0 +1,11 @@
+{
+ "mca86gst": "即 Compose 的 carouselParallaxScrollEffect：用于普通滚动行或列中的项，每一项在接近边缘时会被遮罩裁切，内容则朝滚动的反方向移动，形成视差，从而得到不受容器限制、多种宽高比的轮播（各项尺寸不同）。强度取决于该项的宽高比，与 Compose 相同。",
+ "qqp918w3": "多种宽高比的行",
+ "pgmdkzxv": "一行可水平滚动、宽度各异的图片，每张都使用 v-carousel-parallax=\"28\"。滚动试试：进入和离开的项会被遮罩裁切，其中的图片随之滑动。",
+ "bl4o9zdh": "移植自 Compose 的 <0>Modifier.carouselParallaxScrollEffect</0>（遮罩、位移和强度公式），使用 <1>clip-path</1> 和 <2>translate</2> 绘制；从右到左时会镜像",
+ "5zv83ovo": "用于任意滚动容器中的项，而不是 MCarousel：后者的各项尺寸相同，由其 keyline 控制遮罩",
+ "691sr8ve": "v-carousel-parallax 接受的值",
+ "gpgvgywi": "遮罩的圆角半径（px 或任意 CSS 长度），即 Compose 的 shape",
+ "xmelzk4a": "关闭",
+ "5w75wh04": "radius、scroller（元素、选择器或 window；默认为最近的可滚动祖先元素）、disabled"
+}

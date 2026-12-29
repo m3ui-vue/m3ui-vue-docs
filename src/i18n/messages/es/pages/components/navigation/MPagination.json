@@ -1,0 +1,18 @@
+{
+ "rakuiejt": "Navegación por páginas: anterior/siguiente con una etiqueta de rango calculada automáticamente, o los propios números de página (variant=\"pages\"). Sus textos (“1–10 de 25”, “Página 1 de 3” y las etiquetas de los botones) salen del locale de la app.",
+ "b8o7pr7t": "Paginación",
+ "jxhirajg": "Navegación por páginas con cálculo automático del rango.",
+ "j61plxem": "Números de página",
+ "pwv3vlyw": "variant=\"pages\" muestra la primera página y la última, la actual con siblings páginas a cada lado, y un hueco (…) solo donde oculta dos o más, así la barra mantiene su ancho mientras cambias de página. showFirstLast agrega botones para saltar a los extremos (en cualquiera de las variantes); showRange agrega la etiqueta de rango.",
+ "a42orl9h": "Total pequeño",
+ "3k6amkr8": "Con un total menor que perPage hay una sola página y ambos botones quedan deshabilitados.",
+ "zktx2lhe": "Página actual (empieza en 1)",
+ "riyf444f": "Elementos por página",
+ "sxw8nbfc": "Cantidad total de elementos",
+ "p94hobmr": "simple: etiqueta de rango + anterior/siguiente. pages: los números de página entre anterior y siguiente",
+ "0k20je2y": "Con pages: cuántas páginas se muestran a cada lado de la actual antes de un hueco (…)",
+ "dcpzqdib": "Agrega en los extremos botones para ir a la primera y a la última página",
+ "gd4pmw54": "Con pages: muestra también la etiqueta de rango (“1–10 de 25”)",
+ "68u1k6za": "Para lugares angostos (un teléfono): 'simple' quita el texto “Página 1 de 3” (el rango ya dice dónde estás), y 'pages' no muestra páginas vecinas a la actual ni la etiqueta de rango. MTable y MDataTable la activan cuando son más angostas que su mobileBreakpoint",
+ "awayqm3b": "Se emite al hacer clic en un botón de página; actualiza page con él para tener un enlace bidireccional al estilo de v-model"
+}

@@ -1,0 +1,6 @@
+{
+ "hqzdyk8n": "Użycie",
+ "sizczg36": "Wypełnia całe okno przeglądarki (lub element nadrzędny, gdy <0>fixed=false</0>). Przydatny do ekranów ładowania, ekranów startowych i teł okien modalnych.",
+ "2aocax6y": "Nie jest tu pokazany na żywo – element naprawdę przypięty i wypełniający okno przeglądarki zasłoniłby resztę dokumentacji.",
+ "bp1j0o69": "Używa position: fixed, aby wypełnić okno przeglądarki zamiast elementu nadrzędnego"
+}

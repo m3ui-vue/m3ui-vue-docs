@@ -1,0 +1,22 @@
+{
+ "01iknwmi": "A full result screen for the end of a flow: success, errors, empty states and HTTP error pages. Each status comes with its own icon, colors, title and description, and you can override any of them. The default texts come from the active locale (<0>useLocale</0>), so they follow the language passed to <1>createM3UI({ locale })</1>.",
+ "s1mzq42p": "Statuses",
+ "0rgft3pe": "The seven statuses with their default texts.",
+ "g5qx3d5m": "Order confirmed",
+ "japm7qz0": "A success screen at the end of a checkout, with a custom title and description and two actions.",
+ "k6jyx76j": "Not found page",
+ "62rcva4q": "A 404 route with the default texts and a way back.",
+ "33ea3jpr": "Access denied",
+ "b66rcgbv": "A 403 for a page the signed-in user can't open, offering to request access or switch accounts.",
+ "ujj03o01": "Server error",
+ "b0ux30sf": "A 500 with a retry action. The default slot adds a status page link and an error reference to quote to support.",
+ "snddawxg": "Empty state",
+ "tndvqhaa": "The info status works as an empty state, with a custom title and description and a call to action.",
+ "7vn5fmio": "Payment failed",
+ "33034t9e": "An error screen with a fix-it action and a support link in the default slot.",
+ "7mqq8equ": "Required. Picks the icon, its colors, and the default title/description. The three HTTP statuses also show the code in large type above the icon",
+ "vhbbqdwo": "Custom title, replaces the status default",
+ "wvvsarhg": "Custom description, replaces the status default",
+ "n0i2bcua": "Action buttons, in a centered row below the description",
+ "r007nkoy": "Extra content below the actions row, e.g. a secondary link or fine print"
+}

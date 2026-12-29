@@ -1,0 +1,13 @@
+{
+ "rr8gx5fr": "Ścieżka nawigacji pokazująca położenie bieżącej strony w hierarchii, z ikonami i własnymi separatorami.",
+ "3qyn5zdf": "Ścieżka nawigacji",
+ "ylu38bcp": "Ścieżka nawigacji z ikonami i własnymi separatorami. Ostatni element jest renderowany jako zwykły (nieinteraktywny) pogrubiony tekst.",
+ "6lxt1mfh": "Wyłączony element",
+ "hz7z4hov": "Element z disabled: true jest renderowany jako nieinteraktywny, przygaszony tekst, nawet jeśli nie jest ostatni.",
+ "0co0psoy": "Elementy ścieżki nawigacji (zobacz typ poniżej)",
+ "b79mefwf": "Ikona Material Symbols używana jako separator",
+ "40nltrce": "Emitowane po kliknięciu elementu, który nie jest ostatni ani wyłączony",
+ "6u2zbi2s": "Tekst elementu",
+ "9jalmxnr": "Ścieżka trasy (obecnie nie służy do renderowania RouterLink – kliknięcia emitują select)",
+ "4gx9n4ve": "Renderowany jako zwykły, nieinteraktywny tekst"
+}

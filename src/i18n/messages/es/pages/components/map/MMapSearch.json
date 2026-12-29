@@ -1,0 +1,12 @@
+{
+ "b8vs7m53": "Una tarjeta de búsqueda de lugares en una esquina de un <0>MMap</0>, mediante un proveedor: Nominatim por defecto (busca al presionar Enter, como exige su política de uso) o cualquier función tuya. Al elegir un lugar, el mapa vuela hasta él, o se ajusta a su extensión, y lo marca.",
+ "hqdf0ye1": "Buscar lugares",
+ "am4p8lbj": "Busca un lugar en Argentina y presiona Enter; elige un resultado para volar hasta él.",
+ "sk17hhnu": "Dónde buscar: una función (query, signal) que devuelve lugares ({ label, lngLat, bbox?, type? }). nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) o la tuya (tu servidor, los servicios de búsqueda del estilo).",
+ "2gnpb34d": "La esquina.",
+ "wrt2qb7d": "El placeholder del campo (\"Buscar lugares\" por defecto).",
+ "frxm67tf": "El zoom para un resultado sin extensión.",
+ "icbclxmg": "Marca el lugar elegido.",
+ "7ho8ho8q": "Busca mientras se escribe (con debounce), para proveedores que lo permiten.",
+ "4neamjxj": "Se eligió un resultado (el mapa ya voló hasta él)."
+}

@@ -1,0 +1,19 @@
+{
+ "kq5qfz07": "Une fine surcouche de Chart.js : graphiques en ligne, à barres, en secteurs, en anneau et en radar, avec des couleurs de légende, d’infobulle et d’axes qui suivent automatiquement le thème M3 actif (clair ou sombre, et tout changement de palette). Disponible depuis le point d’entrée <0>/chart</0>.",
+ "yu5d7rq0": "MChart nécessite Chart.js et vue-chartjs comme peer dependencies. Installez-les avec : <0>pnpm add chart.js vue-chartjs</0>",
+ "bc6hngaz": "Suit le thème et la palette",
+ "jw9p3ybm": "MChart met en forme ses axes, sa grille, sa légende et ses infobulles d’après le thème actuel, et donne aussi les couleurs du thème aux jeux de données qui n’en définissent pas : primary, tertiary, secondary, success, error et outline, à tour de rôle (une par part dans un graphique en secteurs ou en anneau). colors choisit votre propre ordre, à partir de rôles M3 ou de couleurs CSS quelconques. Tout se recolore quand le thème, la palette ou le contraste change : changez-les ici, puis survolez un point.",
+ "iu4m4jav": "Barres et lignes",
+ "k7h6wtij": "Des graphiques à plusieurs jeux de données, avec des couleurs personnalisées par série.",
+ "hbapr4gs": "Secteurs et anneau",
+ "7p47im32": "Des graphiques circulaires avec une couleur distincte par segment.",
+ "icndgwam": "Radar",
+ "kkj7bixw": "Un graphique de comparaison sur plusieurs axes, idéal pour comparer des ensembles de fonctionnalités.",
+ "dqn5umdo": "Options personnalisées",
+ "3aoygn9a": "options est fusionné en profondeur avec les valeurs par défaut de MChart, adaptées au thème : il suffit d’indiquer ce que vous voulez remplacer, ici pour masquer la légende.",
+ "17hkg3qz": "Type de graphique. Obligatoire — il n’y a pas de valeur par défaut.",
+ "dbjq2ka1": "Objet data de Chart.js avec labels et datasets. Obligatoire — il n’y a pas de valeur par défaut.",
+ "l1stlwni": "Options de Chart.js, fusionnées en profondeur avec les valeurs par défaut de MChart au thème M3 (couleurs de légende, d’infobulle et d’axes qui suivent automatiquement le thème actif)",
+ "a6kmk9kr": "Hauteur du graphique",
+ "nqufggit": "Couleurs des jeux de données qui n’en définissent pas, dans l’ordre (une par série ; une par part dans un graphique en secteurs ou en anneau) : noms de rôles M3 ou couleurs CSS quelconques. Elles suivent le thème. Les couleurs propres à un jeu de données l’emportent toujours"
+}

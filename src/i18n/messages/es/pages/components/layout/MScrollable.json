@@ -1,0 +1,20 @@
+{
+ "w1e79qth": "Un área de scroll delimitada: vertical, horizontal o en ambas direcciones. Puede cambiar la barra de scroll del navegador por una de Material 3: el indicador de scroll fino, que solo muestra dónde estás, o la barra de scroll interactiva, que se puede arrastrar. Ambas aparecen al hacer scroll y se desvanecen poco después.",
+ "lr5bhy04": "Direcciones del scroll",
+ "xkxmpipw": "Áreas de scroll delimitadas en vertical, en horizontal o en ambas direcciones.",
+ "c1stjy4a": "Indicador de scroll",
+ "0rnfmjpk": "scrollbar=\"indicator\" dibuja el indicador de scroll de 4px de Material 3 en lugar de la barra del navegador. Haz scroll para verlo; se desvanece 400ms después de que te detienes. El segundo queda siempre visible.",
+ "i5carebg": "Barra de scroll interactiva",
+ "e3ytw6st": "scrollbar=\"interactive\" dibuja la barra de scroll interactiva de 8px de Material 3. Arrastra su tirador, o presiona la pista para saltar a ese punto y seguir arrastrando. Al pasar el puntero se mantiene visible y el tirador se oscurece.",
+ "aa9iv5bf": "Colores de la barra y estado del tirador",
+ "4m8mr8dt": "scrollbar-colors acepta un color (al que se le aplican las opacidades de Material 3) o los colores por estado de Compose, que se usan tal cual. v-model:thumb-state y el evento thumbInteraction informan cuando el puntero pasa por el tirador, lo presiona o lo arrastra, como el thumbInteractionSource de Compose. Pasa el puntero por el tirador, presiónalo y arrástralo.",
+ "3gx1tser": "Dirección del scroll",
+ "q1c25vhr": "Altura fija (valor CSS)",
+ "861g1nx6": "Altura máxima (valor CSS)",
+ "3v24c1ny": "La barra de scroll del navegador, el indicador fino y solo visual de Material 3, la barra interactiva de Material 3 (arrastra el tirador, presiona la pista para saltar) o ninguna",
+ "uzrjr0o7": "Con el indicador o la barra interactiva: se muestra solo al hacer scroll (false lo mantiene visible). Pasar el puntero por la interactiva también la mantiene visible",
+ "g0vmi4pb": "Colores de la barra de scroll. Un color CSS es la forma abreviada: el tirador en ese color al 70% de Material 3 (80% al pasar el puntero, 95% al presionar o arrastrar). Un objeto es el InteractiveScrollbarColors de Compose, con cada color usado tal cual: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }; los que falten conservan su valor por defecto (outline con esas opacidades, una pista transparente). El indicador usa thumbColor y trackColor",
+ "znuy8m7e": "El estado del tirador interactivo por eje, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, el thumbInteractionSource elevado de Compose). Si se enlaza, también controla el aspecto del tirador, así que un estado definido desde fuera lo previsualiza (solo el aspecto: desactiva scrollbarFade para verlo)",
+ "rlev32q8": "Cada interacción con el tirador de la barra interactiva, tal como Compose las emite en su thumbInteractionSource: { axis, type, state }, donde type es hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop o drag-cancel. Presionar la pista no cuenta (pasa a ser un arrastre cuando el tirador queda bajo el puntero y este se mueve)",
+ "nsnyddnt": "Los estados de los tiradores después de cada interacción (v-model:thumb-state)"
+}

@@ -1,0 +1,21 @@
+{
+ "fnpfjfw6": "Material Symbol vor dem Titel",
+ "vc0dz084": "Ein Ticket mit Abreißabschnitt: eine Bordkarte, ein Bus- oder Bahnticket, eine Konzert- oder Kinokarte, ein Gutschein. Eine Perforation mit zwei ausgestanzten Kerben trennt den Abschnitt ab, der meist den Code zum Scannen enthält: Setze einen <0>MQRCode</0> oder <1>MBarcode</1> in seinen Slot. Die Kerben sind echte Aussparungen (eine Maske), das Ticket funktioniert also auf jedem Hintergrund.",
+ "w9u6g8uq": "Bordkarte",
+ "oa2901dc": "Vertikal, wie in einer Wallet auf dem Smartphone: Strecke mit Zeiten, Felder mit hervorgehobenem Sitzplatz und ein QR-Code im Abschnitt.",
+ "a8bzxdsg": "Eintrittskarte und Busticket",
+ "vywbpc5x": "Horizontal mit dem Abschnitt rechts. Eigener Header und eigene Farbe; das Busticket verwendet transport=\"directions_bus\".",
+ "8cq4o1xw": "Titel im farbigen Band: die Airline, die Veranstaltung, der Film",
+ "imbqazrl": "Eine Zeile unter dem Titel",
+ "uct7wd28": "Farbe des Bands: eine Rolle (primary, secondary, tertiary, error, success) oder eine beliebige CSS-Farbe",
+ "l3o680yo": "{ code, name?, time? }, wo die Reise beginnt",
+ "bhj31lha": "{ code, name?, time? }, wo sie endet",
+ "89z8cakw": "Material Symbol zwischen Start und Ziel (directions_bus, train, directions_boat…)",
+ "zm6q5try": "{ label, value, strong? } in einem Raster",
+ "g4nyvbmh": "Abschnitt neben dem Hauptteil oder darunter wie bei einer Bordkarte auf dem Smartphone",
+ "y8ccpagh": "Breite des Abschnitts bei horizontaler Ausrichtung",
+ "4rff6mkr": "Radius der Kerben an der Perforation, in px",
+ "2l3x4sns": "Ersetzt die Titelzeile im Band (ein Logo, ein Status-Chip)",
+ "ihf5tyn2": "Inhalt des Hauptteils, unter Strecke und Feldern",
+ "ydrkf2k3": "Inhalt des Abreißabschnitts: ein QR-Code, ein Barcode, eine Nummer"
+}

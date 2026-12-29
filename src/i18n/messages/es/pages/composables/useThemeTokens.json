@@ -1,0 +1,12 @@
+{
+ "c6bu8vhv": "Los colores del tema como strings comunes, para lo que no puede leer variables CSS: tu propio canvas, la pintura de una capa de mapa, colores de gráficos que calculas en el código. Se mantienen al día con los cambios de claro/oscuro, paleta, contraste y paletas generadas (semilla), y se leen cuando se asienta la transición de color del cambio de tema.",
+ "q7yc2ayi": "Gráfico en canvas",
+ "md4v6g04": "Las barras y la cuadrícula se dibujan en un canvas con los valores de los tokens, y se vuelven a dibujar cuando cambian: cambia el tema o la paleta en la barra superior. Con live activado, el canvas se funde junto con la página; desactivado, salta a los colores nuevos cuando termina el fundido.",
+ "f8dbve7c": "Todo lo que acepte una variable CSS (un enlace de estilo, el fill de un SVG) debería usar <0>var(--color-primary)</0>: sigue el tema sin JavaScript",
+ "14c3fl4f": "Observa la clase <0>dark</0> y los atributos de paleta y contraste en <html>, y la hoja de estilos que escribe una paleta generada; un cambio se lee de inmediato y otra vez cuando termina la transición de color de 250ms. Con <1>live</1> se lee además en cada fotograma intermedio (Chromium y Safari animan los propios tokens; en Firefox, que funde cada elemento, se reproduce el mismo fundido a partir de los colores anteriores)",
+ "b8a4iea0": "MChart ya lo usa: sus ejes, su leyenda, sus tooltips y todo conjunto de datos sin colores siguen el tema por su cuenta (elige los roles con su prop <0>colors</0>). Recurre a esto para tu propio canvas, una capa de mapa o colores de gráficos que calculas en el código",
+ "tdizp80f": "Los valores actuales de algunos tokens de color, al día con los cambios de tema",
+ "j2vinpua": "Nombres de tokens sin el prefijo: ['primary', 'outline-variant'] lee --color-primary y --color-outline-variant. Pásalos como const para obtener un resultado tipado",
+ "leq2z201": "Se actualiza en cada fotograma mientras se funden los colores del cambio de tema (como rgba() a mitad de camino), así un canvas que se redibuja al cambiar se funde con la página en lugar de saltar a los colores nuevos. Desactivado por defecto: Chart.js, MChart y los mapas animan ellos mismos los cambios de color y solo necesitan los valores finales",
+ "o78ghhka": "El valor actual de cada token (p. ej. '#6750a4'). Es un objeto nuevo cada vez que cambia alguno, así que obsérvalo o léelo en un computed. Strings vacíos en el servidor"
+}

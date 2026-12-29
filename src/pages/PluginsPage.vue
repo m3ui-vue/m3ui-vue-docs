@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '@/i18n'
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { MButton, MChip, MIcon, MShape, type ShapeName } from '@m3ui-vue/m3ui-vue'
@@ -134,7 +135,7 @@ const kit: { group: string; items: string; icon: string; tone: GuideTileTone; sh
 const rules = [
   ['palette', 'Colors from the M3 roles (bg-surface-container, text-on-surface-variant…) or your registered ones, never fixed hex values: that\'s what makes dark mode, palettes and seeds work.'],
   ['format_textdirection_r_to_l', 'Logical utilities (ms-, pe-, start-, text-start, rounded-s) and the m3-rtl: variant; isRtl / logicalKey for pointer math and arrow keys.'],
-  ['translate', 'No hardcoded text: every built-in string through usePluginLocale, with English as the fallback.'],
+  ['translate', tr('No hardcoded text: every built-in string through usePluginLocale, with English as the fallback.')],
   ['touch_app', 'Interactive pieces get M3\'s feedback: vStateLayer for hover/press, a 3px secondary focus ring, TOUCH_TARGET for 48px taps.'],
   ['animation', 'Motion from motionSprings / useSpring, and nothing moves under shouldReduceMotion().'],
   ['crop_free', 'No size or position utilities on a component\'s root: defaults go in @layer base on its own class, so a consumer\'s class always wins.'],

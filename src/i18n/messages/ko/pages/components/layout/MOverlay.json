@@ -1,0 +1,13 @@
+{
+ "q4su7114": "scrim이 있고 body로 teleport되는 전체 화면 오버레이.",
+ "l21xk63w": "scrim이 있고 body로 teleport되는 전체 화면 오버레이입니다. 범용 저수준 구성 요소로, 콘텐츠는 기본 slot에 원하는 대로 넣으면 됩니다.",
+ "m1nsfpvx": "오버레이",
+ "egb9mhd6": "전체 화면 뷰어",
+ "9qftcsv7": "scrim이 없으면 직접 지정한 클래스가 콘텐츠 레이어의 배경과 배치를 정하므로(클래스는 teleport된 래퍼가 아니라 scrim 위의 콘텐츠 레이어에 적용됩니다) 사진이나 스토리 뷰어로 만들 수 있습니다. closeOnEscape와 lockScroll은 모달에 필요한 동작을 처리합니다. Escape는 마지막에 열린 것에 전달되므로 대화상자가 열려 있으면 대화상자가 먼저 닫힙니다. transition은 직접 만든 등장/퇴장 애니메이션을 재생합니다.",
+ "o2l8xeuu": "표시 여부 제어(v-model)",
+ "zavupfqi": "어두운 배경막 표시",
+ "8bcpibyb": "Escape로 닫음. 라이브러리의 Escape 스택을 MDialog 및 시트와 공유하므로, 그 위에 열린 대화상자나 메뉴가 Escape를 먼저 받음",
+ "1zx4wowi": "열려 있는 동안 페이지 스크롤을 잠금(라이브러리의 다른 모달 표면과 공유하므로 겹쳐 열어도 안전함)",
+ "rpznxlao": "기본 페이드 대신 재생할 <Transition>의 이름(직접 만든 CSS 클래스). 오버레이는 teleport되므로 전역으로 정의하세요(scoped가 아닌 <style>, 또는 scoped 안의 :global())",
+ "s4jzyyfg": "scrim을 클릭할 때(또는 closeOnEscape 사용 시 Escape를 누를 때) false와 함께 발생. v-model 지원용"
+}

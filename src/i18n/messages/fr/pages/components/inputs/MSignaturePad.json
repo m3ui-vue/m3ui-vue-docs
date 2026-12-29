@@ -1,0 +1,17 @@
+{
+ "980lcoeq": "Exposé (via une ref de template)",
+ "vnd44ayr": "Un canvas bordé qui capture les traits du pointeur pour recueillir une signature. Il n’y a pas de v-model, car une signature n’est pas une valeur simple : récupérez-la par les événements ou les méthodes exposées.",
+ "l37fnwne": "Capture de signature",
+ "kuq828c9": "clear(), undo(), isEmpty() et toDataURL() sont exposées par une ref de template, pensées pour les parcours de 2FA, de vérification et de consentement.",
+ "ydshlxix": "Largeur du canvas en px",
+ "1eb2o8jn": "Hauteur du canvas en px",
+ "6lbuwrir": "Épaisseur du trait",
+ "1727s7k5": "Couleur du trait",
+ "r4qdzy66": "Couleur de fond du canvas",
+ "o8ufdrtj": "Style de bordure du conteneur",
+ "ibc9algg": "Désactive le dessin",
+ "hvd2j31x": "Dans un MForm ou avec rules, une signature doit être tracée (sa valeur dans le formulaire est l’URL data: du PNG)",
+ "d0ux6874": "Émis au premier pointerdown d’un nouveau trait",
+ "7u03uc2j": "Émis à la fin d’un trait, avec une URL data: PNG du canvas",
+ "915pyz5v": "Émis en même temps que end, et aussi après undo() — même payload, une URL data:"
+}

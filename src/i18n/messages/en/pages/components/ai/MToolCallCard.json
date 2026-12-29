@@ -1,0 +1,19 @@
+{
+ "xt7lay5s": "Replaces the arguments view",
+ "t5kcescb": "How long it took, in ms. Unset: measured while status is running",
+ "1lbcl0cv": "Open or collapsed",
+ "dtkv5kbd": "Opened or collapsed",
+ "vnpgtw7v": "A tool call an AI agent made, on a collapsible card: its name, a spinner while it runs, a check or an error icon after, and how long it took. Open it for the arguments and the result, shown as <0>MJsonViewer</0> trees (strings as plain text), or your own views through slots. Not an M3 component; built from M3 parts.",
+ "676oc1n4": "Running, done, failed",
+ "jm66xbr1": "Run the call (it takes about two seconds) or make it fail. Open the card for the arguments and the result.",
+ "o9waskbk": "The tool's name (search_web)",
+ "u0c44qyt": "A readable title instead of \"Running {name}\" / \"Ran {name}\" / \"{name} failed\"",
+ "adajphss": "A spinner, a check or an error icon",
+ "jnhhprel": "The arguments: an object or array shows as a JSON tree, a string as text",
+ "fw7wh5pv": "What it returned, shown the same way",
+ "dhod3wux": "Why it failed, shown in the body",
+ "jpqrxd01": "Levels of the JSON trees expanded at first",
+ "3fx9oiqt": "Replaces the result view (a table, a preview…)",
+ "bd6l5v6n": "Extra content at the end of the body",
+ "63m4yy9r": "Replaces the status icon"
+}

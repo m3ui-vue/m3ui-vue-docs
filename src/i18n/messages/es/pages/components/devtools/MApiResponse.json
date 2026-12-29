@@ -1,0 +1,23 @@
+{
+ "6htiv4vv": "La pestaña abierta (v-model:tab)",
+ "zlz1vpf7": "El lado de la respuesta de un cliente de API: un chip de estado con el color de su clase, el tiempo y el tamaño, y pestañas para el cuerpo, los encabezados y las cookies (leídas de Set-Cookie). El JSON se muestra con formato en un árbol MJsonViewer, con una vista sin procesar al lado; el HTML se previsualiza en un marco aislado (sin scripts) y las imágenes se muestran como imágenes. Copiar y descargar están en el encabezado. Combínalo con <0>MApiRequest</0>. No es un componente de la especificación de M3.",
+ "4c7bspbn": "Tipos de respuesta",
+ "jgosumos": "JSON (con cookies), una página HTML para previsualizar, una imagen, un 4xx, un 5xx y un error de red.",
+ "4ugzhzrp": "Con MApiRequest",
+ "kc7kd90o": "El cliente completo, contra una API falsa que responde en la página.",
+ "hpq2nisp": "Estado HTTP; el chip es success para 2xx, info para 1xx y 3xx, warning para 4xx, error para 5xx y 0 (error de red)",
+ "iiw9x3ob": "Texto después del código (OK, Not Found…)",
+ "9t81aifn": "Cuánto tardó (ms)",
+ "oel5d256": "Tamaño de la respuesta en bytes",
+ "e6fug6m8": "Encabezados de la respuesta; los pares (o un valor de Record con saltos de línea) conservan varios Set-Cookie",
+ "alnidt3e": "Texto, un valor ya parseado (se muestra como JSON), una URL data: / http de una imagen o un Blob",
+ "j2petqla": "Decide si se muestra JSON con formato, vista previa de HTML o vista previa de imagen",
+ "z9n68byx": "{ name, value, domain?, path?, expires?, maxAge?, httpOnly?, secure?, sameSite? }",
+ "c09pd4wg": "Esperando la respuesta (MLoadingIndicator)",
+ "cfcv305n": "Un error de red que se muestra en lugar del cuerpo",
+ "fjknqjyy": "Nombre del archivo descargado",
+ "zr45nv6n": "Altura del área del cuerpo",
+ "5b4ez87c": "Se muestra antes de que haya una respuesta",
+ "bnur3ad1": "Botones adicionales en el encabezado, antes de copiar y descargar",
+ "ap5nq7j1": "Cambió la pestaña"
+}

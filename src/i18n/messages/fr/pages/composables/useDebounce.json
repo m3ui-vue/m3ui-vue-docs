@@ -1,0 +1,13 @@
+{
+ "hwgfccfd": "N’exécute une fonction qu’une fois que ses appels ont cessé pendant un instant : rechercher pendant la saisie sans une requête par frappe, enregistrer un brouillon quand l’utilisateur fait une pause. Un appel en attente est abandonné au démontage du composant.",
+ "890ggpyv": "Rechercher pendant la saisie",
+ "gd2pfld5": "Tapez rapidement : une seule requête part, 400ms après votre dernière frappe.",
+ "3osl0c4c": "Appelez-le dans <0>setup</0> : il enregistre un hook de démontage pour annuler l’appel en attente",
+ "a9co8hnm": "En fin de pause uniquement : <0>fn</0> s’exécute à la fin de la pause, jamais au premier appel",
+ "8prjeew5": "Pour un simple champ de texte, la prop <0>debounce</0> et l’événement <1>@debounced</1> de MTextField font la même chose sans ce composable",
+ "quo907n8": "Attend que les appels cessent pendant ms millisecondes, puis appelle fn une seule fois avec les derniers arguments",
+ "iiq2rvgk": "La fonction à temporiser",
+ "liqgmd2v": "Temps de calme en millisecondes avant l’exécution de fn",
+ "64729xvq": "À appeler à la place de fn ; chaque appel relance l’attente",
+ "yx8tex96": "Abandonne un appel en attente. S’exécute aussi de lui-même au démontage du composant"
+}

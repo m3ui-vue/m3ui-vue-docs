@@ -1,0 +1,23 @@
+{
+ "86f7rc3s": "Les éléments du chat d’un assistant IA, faits de pièces Material 3 (aucun n’est un composant de la spécification M3). Ils ne parlent à aucun modèle : vous diffusez la réponse en streaming depuis votre backend et ajoutez chaque fragment au <0>content</0> d’un message ; les composants s’occupent du curseur, du défilement automatique, du bouton d’arrêt et du reste. Tout est dans l’entrée principale sauf <1>MAiMarkdownMessage</1>, dans <2>@m3ui-vue/m3ui-vue/markdown</2> pour que markdown-it reste facultatif, et <3>MAgentGraph</3>, dessiné avec MFlow et placé dans <4>@m3ui-vue/m3ui-vue/flow</4>.",
+ "pni3smzn": "Un assistant complet",
+ "c8fpye52": "Choisissez une suggestion ou saisissez un message. Les réponses arrivent en streaming, précédées de la réflexion avec Lumen Reasoning ; la météo appelle un outil et cite ses sources, et le nettoyage des branches demande d’abord votre approbation. Régénérez une réponse et passez d’une version à l’autre, regardez l’anneau de contexte se remplir (les 8K de Pocket Nano se remplissent vite), essayez le bouton d’arrêt en pleine réponse, saisissez / ou @, changez de modèle, et déposez ou collez une image.",
+ "abmyatyv": "La colonne défilante : suit le texte diffusé tant que vous êtes en bas, s’arrête quand vous remontez et propose un FAB pour revenir au plus récent.",
+ "6j9dy2j4": "Une réponse de l’assistant ou une bulle de l’utilisateur, avec curseur de streaming, blocs de code copiables et actions copier, régénérer et pouce.",
+ "wkut1giv": "MAiMessage rendu en markdown (tableaux, listes, code coloré), depuis l’entrée /markdown.",
+ "k9815d7g": "La zone de rédaction : grandit avec le texte, envoi et arrêt, pièces jointes par sélecteur, dépôt ou collage, sélecteur de modèle, commandes slash et mentions.",
+ "77b355h6": "Une rangée de suggestions de prompts qui défile latéralement ou passe à la ligne.",
+ "3n7r0baj": "Le raisonnement du modèle réduit à une ligne : « Réflexion… » pendant qu’il tourne, « A réfléchi pendant 12 s » ensuite.",
+ "w94z317t": "Un appel d’outil avec son état, sa durée, ses arguments et son résultat sous forme d’arbres JSON.",
+ "py85lm0y": "Un sélecteur de modèle groupé par fournisseur, avec recherche, chips de capacités, taille du contexte et indications de vitesse et de coût.",
+ "lwd2blbl": "Le remplissage de la fenêtre de contexte, par système, historique, pièces jointes et sortie, en barre ou en anneau compact.",
+ "u66cdrnv": "Un marqueur [1] dans le texte qui donne un aperçu de sa source (site, titre, extrait) au survol ou au toucher.",
+ "zdwpfl6s": "Un texte dont les marqueurs [n] deviennent des citations, même pendant le streaming.",
+ "52uqg2yl": "Les sources sous une réponse, en lignes ou en rangée de cartes à défilement latéral.",
+ "osdvfty4": "Un agent qui demande à exécuter un outil : niveau de risque, arguments JSON modifiables, approuver, refuser ou toujours autoriser.",
+ "jogwa8xw": "Le plan d’un agent en liste de contrôle en direct, avec sous-étapes, temps écoulés, journaux et en-tête de progression.",
+ "fw8cgy5m": "Une exécution multi-agent sur MFlow : état des nœuds en direct, messages animés en transit, détails au clic.",
+ "357vyk8q": "Des réponses côte à côte pour choisir la meilleure, avec diff par mot et notes.",
+ "s3b9t2vh": "Une carte des branches d’une conversation ; cliquez sur un point pour aller à cette branche.",
+ "zxrd8h35": "Le sélecteur ‹ 2/3 › entre les versions modifiées ou régénérées d’un message."
+}

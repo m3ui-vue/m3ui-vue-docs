@@ -1,0 +1,23 @@
+{
+ "25wtnbf6": "Formeln, Plots, Matrizen und deskriptive Statistik für Lern-Apps, Taschenrechner, Notebooks und Berichte. Ausdrücke liest ein eigener Parser der Bibliothek (<0>2x^2 - sin(x)/3</0>, <1>√(1-x²)</1>, <2>|x| + 3!</2>): kein <3>eval</3>, keine Abhängigkeit; derselbe Parser wertet aus, zeichnet Plots, leitet ab und schreibt TeX (<4>useMathExpr</4>).",
+ "s0m5q7t0": "Außerdem: <0>useUnits</0> rechnet Einheiten um und formatiert sie, und <1>MMarkdown</1> setzt <2>$…$</2> und <3>$$…$$</3> mit seiner <4>math</4>-Prop.",
+ "g8eggbjg": "Kurven y = f(x), parametrisch und polar, auf einem Gitter zum Verschieben und Zoomen mit zwei Fingern: Werte ablesen, Nullstellen und Extrema, Flächen mit ihrem Integral, Tangenten, ziehbare Punkte.",
+ "fzgdtps1": "Eine 3D-Fläche z = f(x, y) oder parametrisch, schattiert mit einem M3-Farbverlauf in einem Kasten mit Zahlen: drehen, mit zwei Fingern zoomen, Tasten, Werte ablesen. Ohne WebGL.",
+ "efe5uabr": "F(x, y) als Pfeile, nach Stärke gefärbt, Stromlinien durch ziehbare Startpunkte und Partikel, die im Feld fließen.",
+ "4pdw14tc": "Komplexe Zahlen als ziehbare Vektoren, Summen und Produkte mit ihrer Konstruktion gezeichnet und Domain Coloring von f(z).",
+ "fw6nsc4z": "Eine Zeichenfläche im Stil von GeoGebra: Punkte, Geraden, Kreise, Polygone, Schnittpunkte und Senkrechten, die beim Ziehen gültig bleiben. JSON als v-model.",
+ "is4c4fdu": "Knoten und Kanten der Graphentheorie, gerichtet und gewichtet, mit Kräfte-, Kreis-, Schichten- und Baumlayout und hervorgehobenen kürzesten Wegen.",
+ "7dc0ri06": "Ein Matrixeditor zwischen Klammern mit Determinante, Inverser, Rang und Stufenform, jede Zeilenumformung in exakten Brüchen aufgeführt.",
+ "c6mkuc54": "Ein Zahlenstrahl mit Teilstrichen, beschriftet in deiner Sprache, offenen und geschlossenen Intervallen, Strahlen und ziehbaren Punkten, die einrasten.",
+ "94bl8yqs": "Zieh einen Winkel um den Einheitskreis und sieh Sinus, Kosinus und Tangens als Strecken, mit exakten Werten bei den besonderen Winkeln.",
+ "az7sgyq1": "Brüche als Balken oder Kreise, die du durch Tippen einfärbst, um sie zu vergleichen und gleichwertige Brüche zu finden, Ganze inbegriffen.",
+ "ioiwq5cz": "Ein wissenschaftlicher Taschenrechner mit Live-Vorschau, Grad oder Bogenmaß, Speicher, Ans, Tastatureingabe und Verlauf, auf expressiven Buttons.",
+ "q3f5vf31": "Wahrheitstabellen aus einem booleschen Ausdruck in Worten, Symbolen oder Code, mit Spalten für Zwischenschritte, Hervorhebungen und Übungen.",
+ "u30syn1o": "Endliche Automaten (DFA und NFA) als Zustandsdiagramme, die du bearbeitest und Schritt für Schritt mit einer Eingabe ausführst, mit Determinisieren und Minimieren.",
+ "ap8wvcgm": "Eine Stichprobe auf einen Blick: Anzahl, Mittelwert, Median, Modus, Standardabweichung, Quartile, Minimum und Maximum, formatiert in der Sprache der App.",
+ "59pcr16y": "Wie eine Stichprobe streut: Klassen nach Regel, Anzahl oder Grenzen, Anzahlen / Prozente / Dichte, eine Normalverteilungskurve, Linien für Mittelwert und Median, Tooltips.",
+ "usbv7kil": "Boxplots zum Vergleich von Gruppen: Quartile, Whisker nach Tukey, Ausreißer und Mittelwert, vertikal oder horizontal.",
+ "qos92beo": "Eine Lösung oder ein Beweis Schritt für Schritt: Ausdrücke mit ihrer Begründung, einklappbare Teilschritte, einzeln nacheinander aufgedeckt.",
+ "3kcsli5y": "Eine von KaTeX gesetzte Formel, inline oder als Block, aus TeX oder einem einfachen Ausdruck. Auch als Direktive v-math.",
+ "suvelv4d": "Ein Feld zum Eintippen einer Formel, mit gesetzter Vorschau, einer Symboltastatur und dem Parserfehler an der Stelle, an der er auftritt."
+}

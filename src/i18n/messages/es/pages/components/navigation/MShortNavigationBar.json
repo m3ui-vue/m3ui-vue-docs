@@ -1,0 +1,23 @@
+{
+ "uvrqghsn": "Valor del elemento activo, v-model",
+ "ijt4wlb8": "Array de elementos de la barra de navegación (ver el tipo más abajo)",
+ "k8nnd925": "Agrega a la barra el padding de las áreas seguras inferior y laterales (barra de gestos, notch) cuando la página se dibuja debajo de ellas. Desactívala en una barra que no esté en la parte inferior de la pantalla",
+ "2yvyee6l": "Dibuja relleno el icono del elemento seleccionado (el eje FILL de Material Symbols, con una transición de 200ms) en lugar de indicar un segundo selectedIcon. Es un extra, no está en Compose. El selectedIcon de un elemento tiene prioridad; el fillSelected propio de un elemento reemplaza a este",
+ "u42gupoc": "Color de contenedor, como containerColor de Compose: un rol de M3 ('surface-container-high') o cualquier color CSS ('transparent' para ninguno)",
+ "m33psn3l": "Color del contenido (contentColor de Compose): color del texto y --m3-content-color. Por defecto, el rol que va sobre containerColor (contentColorFor); los elementos conservan sus propios colores",
+ "drrczgx7": "Se emite al hacer clic en un elemento — hace funcionar v-model",
+ "g65yh8lf": "Icono que se muestra mientras el elemento está seleccionado (Compose cambia a un icono relleno); por defecto, icon",
+ "4lxlz74d": "Reemplaza el fillSelected de la barra en este elemento (un extra, no está en Compose)",
+ "yy79yhj0": "Número que se muestra en una insignia sobre el icono",
+ "tbs1xuql": "Muestra una insignia de punto pequeño en lugar de un número",
+ "rq8wxap4": "No se puede seleccionar: icono y etiqueta atenuados al 38%, sin efecto al pasar el puntero",
+ "ip8jg1b7": "La barra de navegación más baja de M3 Expressive (64dp, frente a los 80dp clásicos de MNavigationBar): un componente realmente aparte, no solo una variante de tamaño.",
+ "5jzkhjy8": "Mismo peso — pantallas pequeñas",
+ "7ltm3lu9": "La opción por defecto: los elementos llenan la barra de borde a borde con el icono arriba, igual que en un teléfono en vertical. selectedIcon cambia el icono mientras el elemento está seleccionado (Alerts).",
+ "2hnsy79z": "Centrada + icono al inicio — pantallas medianas",
+ "v2a9nqev": "arrangement='centered' agrupa los elementos hacia el centro en lugar de estirarlos, e iconPosition='start' pone el icono junto a la etiqueta en una sola píldora: se recomiendan juntas para un teléfono en horizontal, un plegable o una tablet.",
+ "9vnxnj5t": "Elemento deshabilitado",
+ "cpntda7u": "disabled en un elemento impide seleccionarlo: su icono y su etiqueta se atenúan al 38% y no reacciona al pasar el puntero; por ejemplo, una sección que todavía no está disponible para esta cuenta.",
+ "6psyudlr": "'equal' llena la barra de borde a borde (pantallas pequeñas); 'centered' agrupa los elementos hacia el centro, recomendado para pantallas medianas u horizontales",
+ "9nagnb11": "'top' apila el icono sobre la etiqueta; 'start' lo coloca a su lado en una píldora más ancha, normalmente junto con arrangement='centered'"
+}

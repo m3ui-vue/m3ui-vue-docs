@@ -1,0 +1,20 @@
+{
+ "eosgrgtn": "With a map",
+ "ebv3ajxh": "In a form",
+ "he0g7mcl": "As on MTextField.",
+ "mc61njpg": "An address field for any form: it looks places up and lists them under the field to pick one, and the picked place, with its coordinates, is the v-model. It needs no map. By default it asks OpenStreetMap's Nominatim, whose public server allows no search-as-you-type, so Enter searches (the field says so); with your own geocoder, <0>instant</0> searches while typing. It shares its <1>provider</1> with <2>MMapSearch</2>.",
+ "jkz9u8i1": "A delivery form: type a street and press Enter, then pick it with the arrows and Enter or with a click. What the form gets is the place below, coordinates included. Editing the address afterwards clears it.",
+ "pmsepnzs": "The same field over an MMap: picking a place flies there and marks it. Its provider searches Argentina and prefers the Córdoba area (countryCodes and viewbox). Outlined, this time.",
+ "z8jjsrlb": "A template ref exposes <0>search()</0>, <1>clear()</1> and <2>focus()</2>. Mind <3>Nominatim's usage policy</3> (one search per second, no autocomplete, an identifying referrer) or point <4>url</4> at your own.",
+ "h1e9xvks": "The picked place (v-model): { label, lngLat, bbox?, type? }. Editing the text after picking sets it back to null.",
+ "9j6gv8sf": "Where to search: nominatimProvider({ url, limit, language, countryCodes, viewbox, bounded }) or a function of yours (query, signal) => Promise<MapSearchResult[]>, the same as MMapSearch's.",
+ "hrzwmjgu": "Search while typing, debounced, for providers that allow it. Nominatim's public server doesn't: by default Enter searches.",
+ "dj0d9f3z": "The delay before an instant search, in ms.",
+ "8wyj0vz1": "Characters needed before searching.",
+ "nmewsusy": "The field's label; the locale's \"Address\" by default.",
+ "assh5ct0": "Field style.",
+ "kr2qp554": "Material Symbol on the left (or any content in the #leading slot)",
+ "9dpv96k0": "Validation, as on MTextField (see MForm). On MAddressField they check the picked place, so required needs a place picked.",
+ "wcsk7jqv": "A place was picked, or the text changed after picking one (null).",
+ "xvi1t8re": "A place was picked."
+}

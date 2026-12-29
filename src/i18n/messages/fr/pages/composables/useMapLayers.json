@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "En dehors d’un MMap (un panneau latéral), passez-lui la carte : sa ref de template ou un getter qui la renvoie (() => props.map). À l’intérieur, appelez-le sans argument",
+ "ytad84vz": "Le MMap (sa ref de template) ou son contexte ; jusqu’à son montage, le résultat est vide et onReady attend",
+ "kwbgybkb": "Les calques du style d’un MMap tels que son adaptateur les décrit, avec leur visibilité et leur opacité : pour votre propre panneau de calques ou sélecteur de fond de carte. C’est l’état qu’utilisent MMapLayers et MMapBaseLayers, partagé, si bien que tout reste synchronisé. Disponible depuis le point d’entrée <0>/map</0>.",
+ "aou0evxo": "Votre propre panneau de calques",
+ "an3kr90f": "Des chips de filtre pour les calques du style d’exemple, un curseur d’opacité et le fond de carte sous forme de bouton segmenté, construits avec des composants de la bibliothèque sur useMapLayers. Masquer Districts masque aussi son contour : les enfants suivent leur calque.",
+ "zwba4kp4": "Identifier avec votre propre interface",
+ "8km4114g": "identifyFeatures() fait ce que MMapIdentify fait au clic et renvoie les résultats : affichez-les où vous voulez (MMapFeatureInfo les présente sous forme de cartes).",
+ "nq2g8aoc": "À l’intérieur d’un <MMap> avec un adaptateur. L’état est partagé : MMapLayers, MMapBaseLayers et votre interface restent synchronisés",
+ "u7wm55wn": "Le modèle du style selon l’adaptateur : titre, groupes, calques",
+ "uo6n748n": "Ses calques (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "La visibilité d’un calque ; ses enfants la suivent",
+ "hrvr2b9o": "L’opacité d’un calque, sur les propriétés de dessin de son type ; ses enfants la suivent",
+ "6zauwpp0": "Les calques listés d’un groupe, ou ceux sans groupe avec null",
+ "qlspoil0": "Un groupe entier d’un coup",
+ "yrbg22gj": "Les fonds de carte, celui qui est affiché et le changement de fond (null : aucun)",
+ "r126yrbi": "Ce que MMapIdentify énumère au clic, pour votre propre interface : les entités des calques identify en un point, en partant du dessus",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, les valeurs étant formatées selon les champs du calque",
+ "97ipguej": "Le formatage qu’utilisent les composants : un masque (#,###.00 : groupement et décimales, selon la <html lang> de la page), puis prefix et suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

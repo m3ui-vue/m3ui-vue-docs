@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "Liczba, godzina lub czas trwania, których cyfry przewijają się do nowej wartości na sprężynie, jak w liczniku przebiegu: każda osobno, w górę, gdy wartość rośnie, i w dół, gdy maleje, a cyfry, które się pojawiają lub znikają, rozsuwają się i zsuwają. Dowolny format <0>Intl</0> w języku twojej aplikacji: waluty, procenty, jednostki, liczby kompaktowe, zegary i daty. Czytniki ekranu odczytują wartość, a nie cyfry. Rozmiar i kolor ustawiasz jak dla tekstu.",
+ "qhfqcr4y": "Licznik",
+ "9ggn964h": "Przejdź z 99 → 100, aby zobaczyć, jak rozsuwa się nowa cyfra, i z 100 → 99, aby zobaczyć, jak znika.",
+ "jd58nxrl": "Przewinięcie przy montowaniu",
+ "1vxjmvg6": "Na ekranie rysowanym dopiero po nadejściu danych wartość się nie zmienia, więc nic by się nie przewinęło: from daje liczbie wartość początkową, od której przewija się, gdy się pojawia. Przy ograniczonym ruchu wartość widać od razu.",
+ "vyt3hane": "Waluta",
+ "jd3h87gc": "Suma koszyka w euro: separatory i symbol zależą od locale.",
+ "xif9fs1k": "Wartość na żywo",
+ "yhzzoj8g": "Cena aktualizowana co dwie sekundy: cyfry, które się nie zmieniły, stoją w miejscu.",
+ "w2qpvbuc": "Dowolny format",
+ "1c040ti6": "Wybierz format: waluty z własnym symbolem i separatorami danego kraju, procenty, liczby kompaktowe i jednostki. Działa wszystko, co przyjmuje Intl.NumberFormat.",
+ "uxfhnmcx": "Zegar i minutnik",
+ "co33uqnp": "Date przewija się jako godzina (Intl.DateTimeFormat, zegar twojego locale); type=\"duration\" pokazuje sekundy jako m:ss, a powyżej godziny dodaje godziny. Dziesiątki minut i sekund przewijają się tylko przez 0-5, więc 59 → 00 to jeden krok.",
+ "639jki20": "Wartość: liczba, Date dla godzin albo sekundy dla czasu trwania",
+ "dw0md2q7": "number (Intl.NumberFormat), datetime (Intl.DateTimeFormat; Date lub znacznik czasu) albo duration (sekundy jako h:mm:ss, godziny tylko wtedy, gdy są). Domyślnie datetime dla Date, w pozostałych przypadkach number",
+ "drc1hb45": "Opcje Intl dla danego typu: { style: 'currency', currency: 'EUR' }, { style: 'percent' }, { style: 'unit', unit: 'celsius' }, { notation: 'compact' } dla liczb; { timeStyle: 'medium' } (domyślnie), { hour: '2-digit', minute: '2-digit' }, { dateStyle: 'short' } dla godzin. Nieużywane dla czasu trwania. Waluty ze znakiem dolara pokazują swój kraj (AR$, MX$, US$) w każdym języku; ustaw currencyDisplay, aby dostać wynik samego Intl ('symbol' pokazuje lokalne peso jako samo $)",
+ "8thui66j": "Język BCP-47 formatu (es-AR dla argentyńskich peso i separatorów); domyślnie locale aplikacji (lang)",
+ "e7714gej": "Sprężyna przewijania; domyślnie SlowSpatial ze schematu Standard (spokojne zatrzymanie, bez widocznego odbicia). Sprężyny M3 są w motionSprings",
+ "2h9hnz4y": "Przewija się do nowych wartości; false (lub systemowe ograniczenie ruchu) przeskakuje do nich od razu",
+ "6gouyyk4": "Przy pierwszym pojawieniu się przewija się od tej wartości (np. 0), dla ekranu rysowanego, gdy dane już są; bez tego pierwszą wartość widać od razu. Znacznik czasu dla godzin, sekundy dla czasu trwania"
+}

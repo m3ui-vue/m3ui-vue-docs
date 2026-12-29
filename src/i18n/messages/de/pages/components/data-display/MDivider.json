@@ -1,0 +1,18 @@
+{
+ "qu2i4685": "Eine dünne Trennlinie, horizontal oder vertikal, optional mit zentrierter Beschriftung.",
+ "001kgyda": "Trennlinie",
+ "4kwlgfuw": "Horizontale und vertikale Trennlinien mit optionaler Beschriftung.",
+ "g0eh3xed": "Dicke und Farbe",
+ "dpegbw55": "Die Parameter von Composes HorizontalDivider / VerticalDivider: Dicke in px und eine beliebige M3-Rolle oder CSS-Farbe.",
+ "kyp3w4b5": "Wellenförmig",
+ "ev07dwr6": "Nicht in M3 (ein Extra): die Linie als Welle der wellenförmigen Fortschrittsindikatoren. Funktioniert mit Beschriftung und vertikal und kann sich mit animated bewegen.",
+ "53nib79m": "Rendert eine vertikale Trennlinie (füllt die Höhe eines Flex-Containers)",
+ "wodf1jjm": "Beschriftung in der Mitte der Trennlinie (nur horizontal)",
+ "w294pcmw": "Ergänzt links einen Außenabstand (ml-16), um sie an Inhalt mit vorangestelltem Icon auszurichten",
+ "6nr16cot": "Dicke der Linie in px (DividerTokens.Thickness von M3: 1dp)",
+ "al3wameg": "Farbe der Linie: eine M3-Rolle (outline-variant, primary, …) oder eine beliebige CSS-Farbe",
+ "c85dtpr0": "Zeichnet die Linie als Welle, wie bei den wellenförmigen Fortschrittsindikatoren (ein Extra: Trennlinien in M3 sind gerade)",
+ "8zpte8yw": "wavy: Länge einer Welle in px",
+ "lwwmyt1l": "wavy: Höhe der Welle ab der Linienmitte, in px",
+ "8dwv44ml": "wavy: Die Welle wandert zum Anfang hin, eine Wellenlänge pro Sekunde (steht bei reduzierter Bewegung still)"
+}

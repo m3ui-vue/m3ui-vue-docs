@@ -1,0 +1,19 @@
+{
+ "wc72wxfd": "Portfel kart płatniczych, jak w Google Wallet lub na ekranie kart w aplikacji bankowej. Wybrana karta leży na wierzchu stosu (lub w karuzeli); przesuwaj palcem w bok, aby je przeglądać, a na sprężynie wskoczą na miejsce. Każda karta pokazuje sieć płatniczą, ostatnie cztery cyfry, posiadacza i datę ważności na tonalnym kolorze, z ekspresywnym kształtem M3, który rozkwita, gdy karta trafia na wierzch. Dotknij karty z wierzchu, aby ją odwrócić. Strzałki przechodzą między kartami, a Enter odwraca kartę.",
+ "g3pps629": "Twoje karty",
+ "d6ueszgx": "Przesuń stos palcem (lub przeciągnij myszą), dotknij kropki albo karty z wierzchu, aby zobaczyć jej tył.",
+ "7t9zvr2m": "Karuzela, kolory i kształty",
+ "tz6v6y54": "layout=\"carousel\" układa karty obok siebie. Każda karta wybiera swój tonalny kolor i ekspresywny kształt.",
+ "jq3b3mxk": "{ id, number?, last4?, brand?, holder?, expiry?, label?, color?, shape? }. Widać tylko ostatnie cztery cyfry; gdy nie podasz brand, sieć jest rozpoznawana z number. color to rola kluczowa (rysowana jako jej tonalny kontener) albo dowolna rola lub kolor CSS; shape to ekspresywny kształt M3",
+ "6mopys15": "id wybranej karty (v-model)",
+ "pcygbquj": "Karta z wierzchu pokazuje tył (v-model:flipped)",
+ "49qnex3p": "Pozostałe wystają zza karty z wierzchu albo leżą obok siebie, z sąsiednimi przy krawędziach",
+ "cx0nl0fz": "Dotknięcie karty z wierzchu (lub Enter / Spacja) ją odwraca",
+ "8g0jjozq": "Kropki pod kartami",
+ "cunvckb0": "Nazwa dostępnościowa grupy",
+ "6ikesmp8": "Znak sieci płatniczej na karcie, np. logo",
+ "3k9vj0uy": "Cały przód karty",
+ "3fxteh1d": "Tył karty",
+ "aa8k1ipf": "id wybranej karty",
+ "0oy21fwl": "Karta z wierzchu odwróciła się na drugą stronę lub z powrotem"
+}

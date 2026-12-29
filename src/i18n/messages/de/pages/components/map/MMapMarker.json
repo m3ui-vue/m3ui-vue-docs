@@ -1,0 +1,15 @@
+{
+ "9htk00ac": "Ein Punkt auf einer <0>MMap</0>: eine Nadel in primary aus dem Theme oder dein eigener Inhalt, ziehbar mit der Position als v-model, dazu ein eigenes Popup, das sich per Klick öffnet.",
+ "sxbk3slw": "Marker und Nadeln",
+ "vnfxnvdg": "Marker mit eigenem Inhalt und je einem Popup, dazu Nadeln, die du durch Klicken auf die Karte setzt (zieh sie umher: Ihre Position ist ein v-model).",
+ "842b06br": "Position (v-model mit draggable). Erforderlich.",
+ "svhcp6jd": "Die Farbe der Nadel, ein einfacher Farbwert (MapLibre schreibt ihn als SVG-Attribut, wo var() nicht funktioniert). Standardmäßig primary aus dem Theme; wird bei eigenem Inhalt ignoriert.",
+ "3tozuw2k": "Erlaubt das Ziehen.",
+ "jc2k9pdk": "Welcher Teil auf lngLat sitzt. Standardmäßig die Spitze der Nadel (die Platzierung von MapLibre selbst) und die Mitte bei eigenem Inhalt.",
+ "xa6jhavw": "Versatz in Pixeln. Der Standard der Nadel, [0, -14] von MapLibre, setzt ihre Spitze genau auf lngLat.",
+ "mpnf2dmv": "Drehung in Grad.",
+ "lx1fapvb": "An eine neue Position gezogen (draggable): Grundlage für v-model:lng-lat.",
+ "03kj664q": "Der Marker wurde angeklickt.",
+ "7su8amqf": "Der Marker selbst, anstelle der Nadel (ein beliebiges Element, verankert über anchor).",
+ "ahoebsqj": "Inhalt eines Popups, das sich beim Klick auf den Marker öffnet."
+}

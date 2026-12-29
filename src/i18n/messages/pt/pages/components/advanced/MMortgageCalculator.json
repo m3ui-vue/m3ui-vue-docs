@@ -1,0 +1,16 @@
+{
+ "t29e3yuq": "Uma calculadora de financiamento imobiliário ou empréstimo para o anúncio de um imóvel ou um banco: entram preço, entrada, taxa e prazo; saem a parcela mensal, a divisão entre amortização e juros e a tabela de amortização por ano. Ela calcula o sistema francês (a mesma parcela todo mês) e o alemão (a mesma amortização todo mês, então as parcelas diminuem). O cálculo é exportado separadamente como <0>amortize()</0>.",
+ "lqk0tw1y": "Calculadora de anúncio",
+ "88wpps0z": "Digite o preço, arraste a entrada, escolha um prazo. Os extras mensais são somados à parcela. Troque o sistema para ver as parcelas decrescentes da tabela alemã.",
+ "1pwom25y": "Cotação somente leitura e só o cálculo",
+ "31raua8w": "readonly mostra só os resultados, por exemplo em uma oferta pré-aprovada. amortize() retorna a tabela inteira para sua própria interface.",
+ "vprxw25t": "Obrigatório. { price, down, rate, years } (v-model); rate é a % anual",
+ "h9x457xj": "Parcela fixa, ou amortização fixa com parcelas decrescentes",
+ "5w1wc36j": "Prazos oferecidos, em anos",
+ "o8ot37y2": "Custos mensais além da parcela: impostos, seguro, condomínio",
+ "sekz2hxr": "Código ISO 4217 para formatar os valores",
+ "16c1xmrh": "Só os resultados, sem campos (uma cotação somente leitura)",
+ "uz9osjyr": "Começa com a tabela anual aberta",
+ "6gpu92qq": "Substitui o painel de resultados",
+ "rt4xd37e": "Um dos dados de entrada mudou"
+}

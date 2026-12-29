@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "O controle “‹ 2/3 ›” abaixo de uma mensagem com várias versões (foi editada, ou sua resposta foi gerada novamente). As setas levam a conversa à versão anterior ou à próxima, seguindo até a resposta mais recente dessa versão; ele se esconde enquanto há só uma. Funciona com a mesma lista plana que o <0>MConversationTree</0>. Não é um componente do M3.",
+ "sc22mb02": "Respostas geradas novamente",
+ "yrszoowo": "Pressione gerar novamente algumas vezes e depois volte pelas versões.",
+ "bf5djgkp": "A conversa inteira (a mesma lista que o MConversationTree recebe)",
+ "3mk4j28h": "A mensagem do ramo ativo cujas versões ele alterna",
+ "bcakbaa4": "O id da folha ativa",
+ "r6l810tj": "Mostra-o também com uma só versão",
+ "mm7xrduo": "Desativa as setas (enquanto uma resposta chega em streaming)",
+ "dbiltt64": "A conversa passou para outra versão (sua folha mais recente)",
+ "3ihg2vcn": "O mesmo, como evento simples"
+}

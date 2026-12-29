@@ -1,0 +1,21 @@
+{
+ "38wp9y5z": "Um campo de pesquisa em forma de pílula que filtra no próprio lugar: uma lista, uma tabela, uma grade de produtos. Ao contrário do MSearchBar, ele nunca se expande em uma tela de resultados; é só o campo, com as cores e a forma da barra de pesquisa do M3.",
+ "bvit50gs": "Filtrar uma lista",
+ "2xbadm45": "Use v-model no texto e filtre o que estiver abaixo dele. O botão de limpar aparece enquanto há texto; Escape também o limpa e, com o campo já vazio, Escape sai dele e segue adiante (então uma caixa de diálogo ou um menu ao redor se fecha).",
+ "pu8ub65u": "lg é a barra de pesquisa de 56px do M3; md (48px) e sm (40px, texto body-medium) cabem em barras de ferramentas e cabeçalhos densos.",
+ "apyrq5lw": "Slots, cores e Enter",
+ "6d3w0ka2": "#leading e #trailing recebem botões ou um avatar, como a barra de pesquisa de um app de celular. Suas classes têm prioridade sobre as padrão (aqui, um contêiner mais escuro), e @search é emitido com Enter.",
+ "agi2i51l": "Seu <0>class</0> e seu <1>style</1> vão para a pílula; todos os outros atributos (<2>name</2>, <3>autocomplete</3>, aria-*, listeners como @focus) vão para o input. Uma ref de template expõe <4>focus()</4>, <5>blur()</5> e <6>inputEl</6>.",
+ "4in7g1wg": "O texto (v-model)",
+ "203slnyg": "Placeholder. Padrão: o texto de pesquisa do locale",
+ "i7qvyg0r": "Nome acessível quando não há rótulo visível. Padrão: o placeholder",
+ "m0qpvcov": "Ícone inicial, do Material Symbols. Defina como '' para nenhum",
+ "ygpwmp6y": "Altura: sm 40px (texto body-medium), md 48px, lg 56px (a barra de pesquisa do M3)",
+ "e9vwcern": "Exibe um botão de limpar enquanto há texto",
+ "t77n1czb": "Escape esvazia o campo (e impede que a tecla feche uma caixa de diálogo ou um menu ao redor); em um campo vazio, sai dele e deixa a tecla passar",
+ "njdqm14l": "O texto, a cada tecla; é o que faz v-model funcionar",
+ "bxn8khd9": "Enter foi pressionado, com o texto",
+ "ynsrv5oo": "O botão de limpar (ou Escape) esvaziou o campo",
+ "ta07vglt": "Substitui o ícone de pesquisa (um avatar, um botão de menu ou de voltar…)",
+ "o3fomos4": "Conteúdo extra depois do botão de limpar (um botão de microfone, um avatar, um menu de filtros…)"
+}

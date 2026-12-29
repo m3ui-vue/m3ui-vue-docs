@@ -1,0 +1,15 @@
+{
+ "vq1seeje": "The engine behind MScrollSpy, for your own markup: which section of a page or a scrolling box is being read. The active one is the last section whose top has passed the offset line, and at the very bottom of the scroll the last section wins even when it's too short to get there. An IntersectionObserver watching that line finds the crossings and a passive scroll listener covers the rest. Not an M3 API (a plus).",
+ "4ocoomfd": "A chapter bar",
+ "1kmq4czu": "A sticky bar inside the box shows the chapter being read; its buttons jump with scrollTo. The offset is the bar's height.",
+ "elskoshc": "Tracks which section is being read; stops when the component unmounts. Does nothing on the server",
+ "r4ptfsf4": "A CSS selector (looked up inside root when it is an element), or an array of elements and/or ids, in document order",
+ "hf1ber7c": "The scroll container (default: the nearest scrolling ancestor of the first section, or the window)",
+ "m4atbbqm": "Px from the top of the scroll area to the line a section has to pass, e.g. a sticky header; scrollTo stops sections there too (default 0)",
+ "0wbb5664": "Keep the URL hash in step; 'push' adds a history entry per scrollTo, scrolling by hand replaces. A hash naming a section on start scrolls to it (default false)",
+ "c358radn": "Id of the active section, null above the first one",
+ "w4r4bodm": "Its index in targets, -1 above the first one",
+ "o5cwvgfj": "Ids of the sections found",
+ "itdna7rc": "Scrolls a section to the offset line (smooth by default, instant under reduced motion). It stays active until the scroll ends or the user scrolls, without flickering through the sections passed",
+ "kqkkp994": "Looks the sections up again after the content changed"
+}

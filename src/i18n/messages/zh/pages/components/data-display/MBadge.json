@@ -1,0 +1,20 @@
+{
+ "mf0b4wmr": "叠加在其他元素（如图标按钮或头像）上的小型数字、文字或圆点指示器。",
+ "x1z7ty1e": "徽标",
+ "ryyjbm7k": "数字徽标、圆点指示器和颜色变体。",
+ "4fr7rsak": "文字与自定义内容",
+ "orrhxhjb": "与 Compose 的 Badge(content) 一样，大徽标可以容纳任何简短内容：文字，或通过 #content slot 放入的图标。",
+ "w9jlixlo": "位置",
+ "2vwktb4n": "用 position prop 把徽标放在任意一角。",
+ "ximz7f67": "重叠",
+ "ina0jw4e": "控制徽标与内容的重叠程度：外侧、边缘或内侧。",
+ "gl0rnipv": "徽标的数值",
+ "nqim3w56": "大徽标的简短文字，例如 \"New\" 或 \"!\"（Compose 的 Badge(content)）；取代 count",
+ "mpe7uapl": "显示小圆点而不是数字",
+ "tjrsfha7": "徽标颜色",
+ "3a190nh7": "超过该最大值时显示“N+”。可通过 createM3UI({ defaults: { MBadge: { max } } }) 为整个应用设置（配置 › 全局默认值），标签页的徽标也会遵循",
+ "0q4pvhaf": "徽标所在的角。start/end 遵循阅读方向（top-end 为右上角，从右到左时为左上角）；left/right 始终表示固定的那一角",
+ "e8d90ygv": "徽标与内容的重叠程度",
+ "t1wdckmx": "徽标所依附的元素",
+ "nl4ljuxg": "大徽标的简短自定义内容（图标、带样式的文字），类似 Compose 的 Badge(content)；设置后徽标会直接显示，取代 text/count"
+}

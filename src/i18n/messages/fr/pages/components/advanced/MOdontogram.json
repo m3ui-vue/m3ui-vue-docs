@@ -1,0 +1,18 @@
+{
+ "j7lmbaeh": "Un schéma dentaire. Chaque dent a ses cinq faces (mésiale vers la ligne médiane, vestibulaire vers les lèvres) et des états qui concernent la dent entière : absente, à extraire, couronne, traitement de canal, implant. Choisissez un état, puis touchez une face ou le numéro d’une dent ; toucher à nouveau le retire. Au clavier, chaque dent est un arrêt : les flèches déplacent, M / D / B / L / O notent une face, Entrée un état de la dent, Suppr efface.",
+ "1a7jigr4": "Denture adulte",
+ "3tpxxc2x": "Un patient déjà renseigné. Passez à la numérotation Universal pour voir le même schéma avec les clés 1–32 (la valeur a pour clés les numéros du système utilisé).",
+ "nlmdc4db": "Dents de lait",
+ "p3tbtodh": "dentition=\"primary\" affiche les 20 dents de lait, ici avec les lettres A–T du système Universal.",
+ "hmrytdja": "Numéro de dent → { surfaces?: { mesial | distal | buccal | lingual | occlusal: condition }, conditions?: string[] } (v-model)",
+ "rc5h8tti": "État choisi, ou \"eraser\" (v-model:tool)",
+ "f7n1r437": "{ key, label, color, scope: surface | tooth }",
+ "32h0mwxp": "FDI (11–48) ou Universal (1–32, A–T)",
+ "5lwgz5bk": "32 dents adultes ou 20 dents de lait",
+ "rvnw5osl": "Masque le sélecteur d’états",
+ "zkejsd82": "Affiche le schéma sans permettre de le modifier",
+ "1kz92kbe": "Remplace le sélecteur d’états",
+ "v8cxshlq": "Le schéma a changé",
+ "5qv4sed9": "Un état a été choisi",
+ "3nn58380": "Une dent a changé (condition null = effacée)"
+}

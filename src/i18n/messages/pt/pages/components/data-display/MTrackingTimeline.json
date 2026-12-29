@@ -1,0 +1,23 @@
+{
+ "bnpd7b2t": "Seu nome",
+ "imbqazrl": "Uma linha abaixo do título",
+ "wbetgmrn": "O andamento de um pedido, para entregas, corridas e envios: a etapa e a hora de chegada em cima, uma barra de ícones de etapas cujo trecho atual se preenche conforme avança, estados de atraso e cancelamento, e as etapas com seus horários embaixo. Não é um componente da especificação do M3: é feito com <0>MTimeline</0>, MCollapse e os papéis de cor do M3.",
+ "p27xylye": "Uma encomenda",
+ "0mybo26p": "Mova a etapa e o trecho atual; abra os detalhes para ver os horários.",
+ "eosgrgtn": "Com um mapa",
+ "3ip2u17e": "O progress do MMapRoute move o trecho atual; o entregador vai em #extra.",
+ "ajrii5au": "As etapas, em ordem",
+ "3q70mu78": "A etapa em que está (a partir de 0); as anteriores já foram concluídas. steps.length − 1, na última, significa entregue",
+ "5ipm7ltw": "Quanto do trecho da etapa atual já foi percorrido, 0–1 (por exemplo, o progress do MMapRoute)",
+ "0ff1nprw": "A chegada prevista: os minutos que faltam e a hora, atualizados sozinhos",
+ "gzjuv5ps": "No horário, atrasado (tertiary, um chip) ou cancelado (error; nada se move)",
+ "uf3j5pdq": "O título, em vez do nome da etapa atual",
+ "w9otria8": "Oferece as etapas com seus horários em uma lista que abre embaixo",
+ "klv0lvx7": "Se os detalhes estão abertos (v-model:expanded)",
+ "gid3qdt1": "Os detalhes abriram ou fecharam",
+ "qcigt8a8": "Substitui o título. Escopo: { step, index }",
+ "7higazf3": "Conteúdo entre a barra e os detalhes: o entregador, um botão de ligar, um mapa",
+ "irg3b80z": "Uma linha abaixo dela nos detalhes",
+ "r0escfgq": "Um Material Symbol para o seu ponto",
+ "c91h9o6y": "Quando aconteceu (ou está previsto), exibido nos detalhes"
+}

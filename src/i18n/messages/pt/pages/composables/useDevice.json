@@ -1,0 +1,10 @@
+{
+ "1u82oa25": "Um composable que acompanha de forma reativa se a área visível tem tamanho de celular, com um único listener de resize da janela compartilhado, não importa quantos componentes o chamem. Com renderização no servidor, ele parte da área visível informada em <0>createM3UI({ initialState: { viewport } })</0> (o módulo do Nuxt a guarda em um cookie), então um celular já recebe do servidor sua marcação móvel, em vez de trocar depois de carregar.",
+ "yryfrgiz": "Detecção de dispositivo móvel",
+ "0ol7ba2p": "Composable reativo que acompanha se a área visível tem tamanho de celular (< 768px).",
+ "q60061u7": "O breakpoint é fixo em <0>768px</0>; por enquanto não é configurável",
+ "h7nwp8cs": "O listener de resize é compartilhado: só um é adicionado a <0>window</0>, não importa quantos componentes chamem <1>useDevice()</1>, com contagem interna de referências",
+ "uy43nq7d": "O listener é removido automaticamente quando o último consumidor é desmontado e volta a ser adicionado (com uma nova leitura) se outro consumidor for montado depois",
+ "206vkcer": "O objeto retornado por useDevice().",
+ "pl6u9ipt": "true quando window.innerWidth está abaixo do breakpoint de 768px. Correto desde a primeira renderização no navegador; com renderização no servidor, usa a área visível informada ao createM3UI (o cookie viewport do módulo do Nuxt) ou, na falta dela, false"
+}

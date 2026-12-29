@@ -1,0 +1,12 @@
+{
+ "lxn6inwy": "Annuler et rétablir",
+ "vj2vkeui": "Une barre d’outils flottante pour un MDrawCanvas : sélectionner et déplacer la vue, stylos, gommes, formes (avec un bouton bascule de remplissage), texte, couleurs (des échantillons et un sélecteur de couleur pour toutes les autres), tailles, annuler et rétablir, et supprimer quand quelque chose est sélectionné. Placez-la dans le slot par défaut du canvas ; elle se met en bas au centre (stylez sa racine pour la déplacer). Depuis <0>/draw</0>.",
+ "b4ehesuj": "Vos propres outils et couleurs",
+ "4ktzdd2c": "Moins d’outils, votre propre palette et un bouton Fit dans le slot end qui appelle le fitView() du canvas.",
+ "u17r9pe6": "Les outils proposés. Les stylos, les gommes et les formes partagent chacun un bouton (qui retient le dernier choisi) avec un menu pour les autres",
+ "9ignod4b": "Échantillons de couleur",
+ "gr3n9n7s": "Tailles proposées",
+ "pth43lw3": "Un bouton qui ouvre MColorPickerModal pour n’importe quelle couleur ; il affiche la couleur quand elle ne fait pas partie des échantillons",
+ "k8orawlp": "Vos propres contrôles au début",
+ "k6x7bjv9": "Vos propres contrôles à la fin"
+}

@@ -1,0 +1,16 @@
+{
+ "odfrhd9i": "Der Zustand hinter <0>MPageProgress</0>, dem schmalen Ladebalken am oberen Seitenrand. MPageProgress folgt den Navigationen von vue-router von selbst; rufe dies auf, um ihn für alles andere zu zeigen: einen Abruf, ein Speichern, einen Upload.",
+ "dsexcwse": "Rund um asynchrone Arbeit",
+ "tuw7kwtn": "start(), wenn die Arbeit beginnt, und done(), wenn sie endet. Achte auf den oberen Rand dieser Seite.",
+ "xkwizv4n": "Echter Fortschritt",
+ "5953inhp": "Meldet die Arbeit, wie weit sie ist, setze mit set() den Prozentwert, statt den Balken langsam vorrücken zu lassen. progress und isActive sind Refs, du kannst denselben Wert also auch anderswo zeigen.",
+ "p9cns1h5": "Es gibt einen Balken für die ganze App: Überlappende Aufrufe von <0>start()</0> starten ihn neu, und das erste <1>done()</1> schließt ihn ab",
+ "p214hfcj": "Es funktioniert auch ohne gemountete Komponente, aber zu sehen ist nur etwas, wenn ein <0>MPageProgress</0> (oder ein eigener Balken, der <1>progress</1> liest) auf der Seite ist",
+ "080r1snk": "Soll MPageProgress nur von Hand gesteuert werden, schalte seine Router-Anbindung mit <0>:auto=\"false\"</0> aus",
+ "i1g6pnjx": "Zurückgegebenes Objekt – Zustand auf Modulebene, sodass MPageProgress und alle Aufrufstellen synchron bleiben",
+ "cqwmm71m": "Aktueller Prozentwert, 0–100",
+ "jqo0zxum": "Ob der Balken zu sehen ist",
+ "5hpbbu9v": "Zeigt den Balken bei 5 % und lässt ihn langsam Richtung 90 % vorrücken, solange die Arbeit läuft",
+ "sekhcolq": "Setzt einen echten Prozentwert (auf 0–100 begrenzt), für Arbeit, die ihren Fortschritt meldet",
+ "3cowlt9p": "Füllt den Balken und blendet ihn 200ms später aus"
+}

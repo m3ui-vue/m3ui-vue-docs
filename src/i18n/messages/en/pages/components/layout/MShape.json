@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Clips its content — or renders a filled shape with no content — into one of Material 3's 35 real \"expressive\" shapes. Changing <0>shape</0> spring-morphs into the new outline instead of snapping.",
+ "wny2l3sg": "Morph on Click",
+ "19ju72y1": "Real spring physics per frame, not a CSS transition — click the shape.",
+ "5n6jcrz7": "Clip Content",
+ "ew2kvezd": "With a default slot, MShape clips whatever's inside it — an image, a gradient, anything — fully responsive, not locked to a fixed pixel box.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Pick a shape, tune the morph speed, and toggle animate to feel the spring for yourself.",
+ "p9l0ytao": "All 35 Shapes",
+ "pqjchvhu": "The full MaterialShapes.kt catalog.",
+ "f76gut15": "One of M3's 35 expressive shapes — e.g. 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "SVG fill used only when there's no default slot content (a decorative solid shape) — not a background-color, so color it with a text-* class or the fill prop directly, not bg-*",
+ "17my2cdh": "Spring-morph into the new outline when shape changes — false snaps instantly instead",
+ "yrvmk96u": "Multiplier on the morph spring's speed. Scales stiffness/damping together so the spring keeps the same character, just faster or slower"
+}

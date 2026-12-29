@@ -1,0 +1,21 @@
+{
+ "bkmvpzvn": "Direção do layout",
+ "a5nn1jky": "Um assistente de várias etapas, horizontal ou vertical, com ícones, descrições e estados opcional e de erro.",
+ "afeykq0r": "Assistente de etapas horizontal",
+ "rmxckrrp": "Assistente de várias etapas com ícones e descrições.",
+ "vsu1jcyv": "Etapas com erro e opcionais",
+ "pcdakbow": "Uma etapa com error: true aparece na cor de erro com um ícone de aviso; optional: true adiciona a indicação 'Opcional' abaixo do rótulo.",
+ "e1pavl34": "Assistente de etapas vertical",
+ "djfe7bpu": "Layout vertical para descrições de etapas mais longas.",
+ "29bcw233": "Vertical com conteúdo por etapa",
+ "g02r1te2": "Use o slot dinâmico #step-{i} para renderizar conteúdo próprio (um formulário, por exemplo) só abaixo da etapa ativa, na direção vertical.",
+ "5fv0tnfc": "Índice da etapa ativa (a partir de 0), v-model",
+ "4hdbza27": "Definições das etapas (veja o tipo abaixo)",
+ "25xa4vqx": "Com true, as etapas não são clicáveis: a etapa ativa só muda por fora, via v-model. Com false, clicar em qualquer etapa não ativa vai direto para ela.",
+ "kslt8fdp": "Só na direção vertical: conteúdo exibido abaixo do rótulo/descrição de uma etapa enquanto ela (índice i) é a ativa, por exemplo #step-0, #step-1.",
+ "cphpjerf": "Título da etapa",
+ "rle07z9q": "Texto secundário abaixo do rótulo",
+ "1wca6i9x": "Ícone do Material Symbols exibido no círculo (só nos estados inativo/ativo)",
+ "z5jzvwq5": "Exibe a indicação “Opcional” abaixo do rótulo",
+ "3szuprv6": "Renderiza o círculo/rótulo na cor de erro com um ícone de aviso"
+}

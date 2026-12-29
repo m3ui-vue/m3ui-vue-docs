@@ -1,0 +1,17 @@
+{
+ "xn4izvyj": "Uma silhueta do corpo, de frente e de costas, com regiões para marcar: onde dói, uma lesão, uma erupção na pele, um local de injeção. Cada toque sobe a região um nível e, no fim, volta a desmarcá-la; com o teclado, Enter percorre os níveis, um dígito define o nível e Delete limpa. Os lados são os do paciente, então, na vista frontal, o ombro direito dele fica à sua esquerda. Os nomes das regiões vêm do locale (<0>shoulder-right</0> é lido como “Ombro, direita”).",
+ "wxg3yjqd": "Avaliação da dor",
+ "hs3ad5x1": "Três níveis com nomes. A lista ao lado do mapa usa os rótulos traduzidos do evento select.",
+ "xgs6rn9q": "Locais de injeção, só de frente",
+ "sk34j0xk": "levels 1 é uma seleção simples; levelColors escolhe a cor, e disabledRegions deixa a cabeça e o pescoço de fora.",
+ "bkal408x": "Regiões marcadas: id → nível (v-model)",
+ "xepa25qp": "Níveis que um toque percorre; 1 é uma simples seleção de marcar/desmarcar",
+ "gubk40c4": "Cor de cada nível. O padrão é a cor de erro, mais forte nos níveis mais altos",
+ "8pzfrzdd": "Nomes dos níveis para a legenda e os leitores de tela",
+ "e18d1uqd": "Que lado(s) desenhar",
+ "4ucfod7d": "Ids das regiões que não podem ser marcadas",
+ "3pl6fdq2": "Mostra as marcas sem permitir mudá-las",
+ "lgf7p2xa": "Substitui a legenda dos níveis",
+ "s3lev6kl": "As regiões marcadas",
+ "c771dpos": "Uma região mudou (nível 0 = desmarcada)"
+}

@@ -1,0 +1,20 @@
+{
+ "6m9wz39x": "Une boîte de confirmation toute prête, construite sur MDialog : titre, message, boutons annuler/confirmer, mode de couleur danger et état de chargement, pour ne pas avoir à en refaire une à chaque « êtes-vous sûr ? ». Pour poser la question depuis le code sans en placer une, <0>useConfirm()</0> l’ouvre pour vous et renvoie une promesse.",
+ "u9vc4yen": "Boîte de confirmation",
+ "jlq9xups": "Boîte de confirmation toute prête, avec état de chargement et mode danger.",
+ "xhergexa": "Avec une icône",
+ "9frcwcjb": "icon place l’icône principale de M3 au-dessus du titre, qui se centre alors, comme un AlertDialog avec icône. iconContentColor en change la couleur (secondary par défaut).",
+ "8ujx4fso": "Sans le bouton de fermeture",
+ "fgakuzdh": "Passez closable à false pour masquer le X de l’en-tête et obliger l’utilisateur à passer par Annuler/Confirmer.",
+ "lwg32fse": "Corps du message de confirmation",
+ "lhplmwoq": "Libellé du bouton de confirmation ; à défaut, le texte de la locale",
+ "lunpg77x": "Libellé du bouton d’annulation ; à défaut, le texte de la locale",
+ "3h2vs7ty": "Couleur d’erreur sur le bouton de confirmation, pour les actions destructrices",
+ "qwaawple": "Affiche un spinner sur le bouton de confirmation et désactive l’annulation",
+ "lt4ktstf": "Transmise telle quelle à la prop closable de MDialog : affiche ou masque le bouton de fermeture (X) de l’en-tête",
+ "ungz7yh2": "Material Symbol affiché au-dessus du titre, comme l’icône de l’AlertDialog de M3 (24dp, couleur secondary) ; elle centre le titre. Le slot #icon accepte un contenu personnalisé à la place",
+ "dt3jhpxo": "Couleur de l’icône, comme iconContentColor d’AlertDialog (secondary par défaut) : un rôle M3 ou n’importe quelle couleur CSS",
+ "myz3z8ou": "L’icône principale, à la place de la prop icon (le #icon de MDialog) : centre le titre",
+ "pvba9rpu": "Émis lorsque la boîte de dialogue doit s’ouvrir ou se fermer ; alimente v-model",
+ "4jojutsh": "Émis au clic sur le bouton de confirmation ; la boîte de dialogue reste ouverte jusqu’à ce que l’appelant passe modelValue à false (ou désactive loading)"
+}

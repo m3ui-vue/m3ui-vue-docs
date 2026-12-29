@@ -1,0 +1,9 @@
+{
+ "g19ld7tw": "Components for displaying tabular data with sorting, searching, and pagination.",
+ "wtlqfd5f": "A simple table — sortable columns, search, pagination, optional selection.",
+ "wqlq6x2n": "Feature-rich table: resize/pin/toggle columns, grouping, density, expandable rows, CSV export.",
+ "1mvovfag": "Hierarchical table with expandable rows for nested data like file systems.",
+ "liougnld": "Virtualized rendering for smooth scrolling through thousands of rows.",
+ "7whzl2de": "Editable cells like a small Excel: formulas, fill handle, copy and paste with Excel, frozen rows.",
+ "lqwf7577": "Visual filters (field · operator · value, all / any, groups) and filterRows() to apply them to any table."
+}

@@ -1,0 +1,8 @@
+{
+ "sjdjonvh": "<0>MAiMessage</0> z tekstem renderowanym jako Markdown przez <1>MMarkdown</1>: nagłówki, listy, tabele, cytaty, linki i podświetlone bloki kodu, każdy z przyciskiem kopiowania. Renderuje się od nowa z każdym nadchodzącym fragmentem, a kursor podąża za ostatnim akapitem. Znajduje się w <2>@m3ui-vue/m3ui-vue/markdown</2>, aby markdown-it (opcjonalna zależność peer) nie trafiał do głównego punktu wejścia. Surowy HTML w tekście nigdy nie jest renderowany.",
+ "ra6xkjtq": "Strumieniowany Markdown",
+ "hy3lv078": "Naciśnij przycisk, aby ponownie odebrać odpowiedź strumieniem: tabele, blok kodu i cytat nabierają kształtu w miarę napływania tekstu.",
+ "ncldod4o": "Wszystkie propsy MAiMessage (role, content, streaming, smooth, name, avatar, avatarSrc, avatarIcon, actions, feedback, error), zdarzenia i sloty poza #content",
+ "2vrcg0gg": "Zamienia pojedyncze znaki nowego wiersza na <br>",
+ "ru514pke": "Zamienia same adresy URL na linki"
+}

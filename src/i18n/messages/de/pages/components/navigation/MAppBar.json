@@ -1,0 +1,14 @@
+{
+ "9m8zki7f": "Hintergrundfarbe",
+ "158xqzwv": "Eine einfache, allgemeine App-Leiste auf Slot-Basis mit vorderem, mittlerem und hinterem Bereich – die schlankere Alternative zu MTopAppBar, wenn du deren Varianten und Titelzeilen nicht brauchst. Für die untere App-Leiste von Material 3 verwende <0>MBottomAppBar</0>.",
+ "okuiwvb7": "App-Leiste",
+ "d3fuos6p": "Einfache App-Leiste auf Slot-Basis mit vorderem, mittlerem und hinterem Bereich.",
+ "3r5lrdol": "Mit Rahmen",
+ "w8kdyfk6": "Mit der Prop bordered bekommt die Leiste einen unteren Rahmen statt Elevation.",
+ "9qi678to": "Fügt einen Elevationsschatten hinzu",
+ "thybmyl8": "Kompakte Höhe (48px statt 64px)",
+ "tj0u2el6": "Fügt einen unteren Rahmen hinzu (border-outline-variant)",
+ "8tzyowc1": "Vorderer Bereich (z. B. Zurück-Button, Menü-Icon)",
+ "czbyu8o7": "Hauptinhalt (Titeltext)",
+ "4lypi1fb": "Aktions-Buttons am Ende"
+}

@@ -1,0 +1,22 @@
+{
+ "qthmyekp": "La clásica barra de navegación inferior de M3, de 80dp: de 3 a 5 destinos, cada uno con un icono en un indicador en forma de píldora sobre su etiqueta, con insignias, enlaces y elementos deshabilitados. El indicador del elemento seleccionado crece y aparece con un resorte.",
+ "hrs3m976": "Navegación inferior",
+ "ktwekk8y": "Barra de navegación inferior para móviles, con indicador en forma de píldora e insignias. selectedIcon cambia el icono mientras el elemento está seleccionado (Alerts).",
+ "voynri1l": "Relleno al seleccionar",
+ "yssh1sg9": "fill-selected dibuja relleno el propio icono del elemento seleccionado mediante el eje FILL de Material Symbols, así no hay que indicar un segundo selectedIcon; el relleno aparece poco a poco al moverse la selección. Un elemento puede excluirse con su propio fillSelected: false (Settings). Es un extra, no está en Compose.",
+ "87r0buaa": "Solo la etiqueta seleccionada",
+ "w0tgvejl": ":always-show-label=\"false\" muestra solo la etiqueta del elemento seleccionado: los iconos quedan centrados y suben mientras su etiqueta aparece con un fundido. disabled atenúa un elemento al 38% e impide seleccionarlo (Wallet).",
+ "uvrqghsn": "Valor del elemento activo, v-model",
+ "ijt4wlb8": "Array de elementos de la barra de navegación (ver el tipo más abajo)",
+ "uelfoydf": "Muestra la etiqueta de todos los elementos. Si es false, solo la muestra el elemento seleccionado, y el icono sube para hacerle lugar (alwaysShowLabel de Compose); los no seleccionados siguen teniendo etiqueta para las tecnologías de asistencia",
+ "k8nnd925": "Agrega a la barra el padding de las áreas seguras inferior y laterales (barra de gestos, notch) cuando la página se dibuja debajo de ellas. Desactívala en una barra que no esté en la parte inferior de la pantalla",
+ "2yvyee6l": "Dibuja relleno el icono del elemento seleccionado (el eje FILL de Material Symbols, con una transición de 200ms) en lugar de indicar un segundo selectedIcon. Es un extra, no está en Compose. El selectedIcon de un elemento tiene prioridad; el fillSelected propio de un elemento reemplaza a este",
+ "u42gupoc": "Color de contenedor, como containerColor de Compose: un rol de M3 ('surface-container-high') o cualquier color CSS ('transparent' para ninguno)",
+ "m33psn3l": "Color del contenido (contentColor de Compose): color del texto y --m3-content-color. Por defecto, el rol que va sobre containerColor (contentColorFor); los elementos conservan sus propios colores",
+ "drrczgx7": "Se emite al hacer clic en un elemento — hace funcionar v-model",
+ "g65yh8lf": "Icono que se muestra mientras el elemento está seleccionado (Compose cambia a un icono relleno); por defecto, icon",
+ "4lxlz74d": "Reemplaza el fillSelected de la barra en este elemento (un extra, no está en Compose)",
+ "yy79yhj0": "Número que se muestra en una insignia sobre el icono",
+ "tbs1xuql": "Muestra una insignia de punto pequeño en lugar de un número",
+ "rq8wxap4": "No se puede seleccionar: icono y etiqueta atenuados al 38%, sin efecto al pasar el puntero"
+}

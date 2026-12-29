@@ -1,0 +1,4 @@
+{
+ "xnnwawth": "Le pone nombre a un elemento para los recorridos, así sus pasos lo señalan con <0>'@name'</0>. Es lo mismo que escribir <1>data-tour=\"name\"</1>. Varios elementos pueden compartir un nombre, como una acción que está en el riel en una computadora y en la barra inferior en un teléfono: el recorrido toma el que está en pantalla. Vue solo ejecuta directivas en componentes con un único nodo raíz: en uno con más (MFab, MMenu, MRating, MSearchBar…) escribe <2>data-tour=\"name\"</2>, que todos los componentes aceptan.",
+ "7phql4gs": "Ponle nombre al elemento y luego señálalo con ese nombre."
+}

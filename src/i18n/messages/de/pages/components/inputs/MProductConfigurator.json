@@ -1,0 +1,22 @@
+{
+ "4cdi4qvc": "ISO-4217-Code zum Formatieren der Preise",
+ "qa4jv2b2": "Deaktiviert alles",
+ "uw1cbyv4": "Die Auswahl hat sich geändert",
+ "ayhq71du": "Wählt Variante und Extras eines Produkts, während sich der Preis live aktualisiert: Garstufe, Beilage und Extras eines Gerichts, Größe und Farbe eines Shirts, die Getränke eines Menüs. Eine Gruppe ist eine Einfachauswahl, eine Mehrfachauswahl mit Minimum/Maximum oder eine Anzahl pro Option, dargestellt als Liste, Chips oder Farbfelder. <0>isAvailable</0> streicht Kombinationen durch, die es nicht gibt, und der Button zum Hinzufügen bleibt deaktiviert, bis die Regel jeder Gruppe erfüllt ist.",
+ "o7ats6o6": "Gericht im Restaurant",
+ "vtyxj6u5": "Erforderliche Einfachauswahlen, eine Beilage als Chips mit Aufpreis, bis zu 3 Extras (eines ausverkauft) und bis zu 3 Dips, pro Option gezählt.",
+ "w23qwlh9": "Shop-Varianten mit Lagerbestand",
+ "zc4a2q5l": "Farbfelder für die Farbe und Chips für die Größe. isAvailable prüft eine Bestandstabelle: Wählst du Forest, bleiben nur M und L übrig; wählst du XS, werden die Farben durchgestrichen, die es darin nicht gibt.",
+ "0fuk962n": "Erforderlich. { key, label, type?: single | multiple | quantity, display?: list | chips | swatches, required?, min?, max?, options }",
+ "xxchqmib": "Auswahl nach Gruppenschlüssel: ein string (single), string[] (multiple) oder { option: count } (quantity)",
+ "ixrybrbc": "Preis ohne Optionen",
+ "3gh9bpa1": "Stückzahl (v-model:quantity); null blendet den Stepper aus",
+ "nxaa9fst": "Höchste Stückzahl",
+ "fijkargv": "Beschriftung des Buttons zum Hinzufügen, der die Summe zeigt; ohne sie gibt es keinen Button",
+ "jd16aw96": "Streicht Optionen durch, die es mit der übrigen Auswahl nicht gibt",
+ "n8jxsjqb": "Über den Gruppen: Foto, Name und Beschreibung des Produkts",
+ "jrq09yvx": "Ersetzt die Beschriftung einer Option in der Listendarstellung",
+ "r2bkwrot": "Ersetzt den Button zum Hinzufügen",
+ "8l6uc2bf": "Die Stückzahl hat sich geändert",
+ "eri3jyrs": "Der Button zum Hinzufügen wurde mit gültiger Auswahl gedrückt"
+}

@@ -1,0 +1,19 @@
+{
+ "w2riuimu": "Ein kompakter Mengen-Stepper, „− 2 +“ in einer Pille, für Warenkorbpositionen und Produktkarten. Die Zahl lässt sich auch eintippen: Er ist ein Spinbutton, die Pfeiltasten gehen also um einen Schritt weiter, Bild auf und Bild ab um zehn, Pos1 und Ende zu den Grenzen. Mit <0>removable</0> wird das − beim Mindestwert zum Löschen-Button. Keine Komponente der M3-Spezifikation: Icon-Buttons auf einer tonalen, umrandeten oder gefüllten Pille.",
+ "b9dp50dm": "Varianten und Größen",
+ "2466sl8o": "Standardmäßig tonal (secondary container), umrandet für eine ruhigere Zeile, gefüllt für mehr Betonung; 40 oder 32px hoch. max stoppt das + beim Lagerbestand.",
+ "0smquks9": "Beim Mindestwert entfernen",
+ "ualnhqeh": "removable macht aus dem − beim Mindestwert einen Löschen-Button, der remove auslöst: Die Menge einer Warenkorbposition geht nie von selbst auf null.",
+ "in8ex2oy": "Nach Gewicht",
+ "ctgew2ff": "Eine Schrittweite mit Nachkommastellen (Frischetheke, Stoff als Meterware) behält ihre eigene Genauigkeit: 0,1 + 0,2 ist hier 0,3.",
+ "0rcjbx2h": "Erforderlich. Die Menge (v-model)",
+ "zt7loedw": "Die kleinste Menge",
+ "oeu4mvcv": "Die größte Menge (der Lagerbestand)",
+ "j2jptm19": "Was ein Schritt hinzufügt; eine eingetippte Zahl wird darauf gerundet",
+ "e2asj4db": "Beim Mindestwert wird das − zum Löschen-Button, der remove auslöst",
+ "neph3fha": "Die Pille: secondary container, eine Kontur oder primary",
+ "6v7he91c": "32 oder 40px hoch",
+ "fj8jmqwm": "Wovon die Zahl die Menge angibt, für assistive Technologien (der Produktname)",
+ "zlu4tsr8": "Die neue Menge, auf min…max begrenzt und auf step gerundet",
+ "wj7mrhmp": "Der Löschen-Button beim Mindestwert wurde gedrückt (removable)"
+}

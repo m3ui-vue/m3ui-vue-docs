@@ -1,0 +1,14 @@
+{
+ "7v8cuzma": "La etiqueta flotante de un campo con borde va sobre el borde, con un parche de fondo detrás que tiene que coincidir con lo que haya bajo el campo. Esto encuentra ese fondo, para que la etiqueta corte el contorno con limpieza sobre cualquier superficie. Los campos con borde de la librería lo usan; recurre a él cuando construyas un campo propio.",
+ "q5hglm1c": "Campos incluidos",
+ "e9aekdgv": "MTextField, MSelect, los selectores y los demás campos con borde lo detectan solos. Pon el foco en cada uno: el parche de la etiqueta coincide con la tarjeta que tiene detrás.",
+ "y4oacyr0": "Un campo propio",
+ "tdmgabj7": "Pásale el contenedor del campo; usa var(--field-bg) como fondo de la etiqueta.",
+ "bq8zp4i6": "Sube desde el padre del contenedor. Una clase utilitaria del tema (<0>bg-surface-container-high</0>, <1>bg-primary-container</1>, …) se toma como su variable CSS, así el parche cambia de color junto con el tema",
+ "o01yq7xj": "De cualquier otro elemento con un fondo no transparente se usa el color calculado; si no se encuentra nada antes de <0><body></0>, es <1>var(--color-surface)</1>",
+ "vdq2e941": "Vuelve a buscar cuando cambia el <0>class</0> o el <1>style</1> de <2><html></2> (modo oscuro, paleta); un fondo que cambia más abajo no se detecta, así que en ese caso pasa el color de forma explícita",
+ "v34ly7ub": "Encuentra el fondo detrás de containerEl al montarse y lo asigna como --field-bg en ese elemento",
+ "esfmw2ox": "El elemento exterior del campo; recibe el estilo en línea --field-bg",
+ "k23xb5qu": "Getter de un color explícito (p. ej. tu propia prop fieldBg); cuando devuelve un valor, se omite la detección",
+ "zr6kudp2": "El color en uso: el explícito o, si no hay, el detectado (var(--color-surface) hasta que se monta)"
+}

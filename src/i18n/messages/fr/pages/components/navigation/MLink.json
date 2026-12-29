@@ -1,0 +1,23 @@
+{
+ "ffhyoikn": "Un lien de texte qui sait où il va. Avec <0>to</0>, c’est un RouterLink de vue-router (un simple <1><a href></1> dans une application sans vue-router) ; avec <2>href</2>, toujours un <3><a></3>. Les liens vers un autre site sont repérés à partir de l’URL et traités pour vous : <4>rel=\"noopener noreferrer\"</4>, un nouvel onglet, l’icône <5>open_in_new</5>, et une note qui prévient les lecteurs d’écran qu’il ouvre un nouvel onglet. Il reste en ligne : un long lien passe à la ligne avec le texte qui l’entoure.",
+ "z2gjokrm": "Dans un texte suivi",
+ "bm0ns37w": "Les liens internes restent dans l’onglet ; le lien externe est détecté à partir de son URL. Souligné par défaut, pour qu’un lien dans un paragraphe ne se distingue pas uniquement par sa couleur.",
+ "gkt7v0jh": "Téléchargements, icônes et couleurs",
+ "blk3icel": "download ajoute l’attribut et son icône (une chaîne donne le nom du fichier enregistré) ; newTab ouvre une page du même site dans un nouvel onglet ; color accepte un rôle ou inherit.",
+ "kgf9ni8d": "Sans soulignement",
+ "2a4gt1cs": "underline=\"none\" pour les liens clairement identifiables comme tels, dans un pied de page ou une liste de navigation ; \"hover\" n’affiche la ligne que sous le pointeur. Gardez la valeur par défaut dans un texte suivi.",
+ "2usoavos": "Le texte reste lisible mais le lien est désactivé : pas de href, aria-disabled, et hors de l’ordre de tabulation.",
+ "3wweuycx": "Un emplacement vue-router : un RouterLink avec vue-router, un <a href> (chaîne uniquement) sans lui",
+ "mfp3utry": "Une simple URL, toujours rendue en <a href>",
+ "r0t4dlhi": "Indique s’il mène à un autre site. Détecté à partir de l’URL (une URL http(s) absolue vers un autre hôte) ; définissez-la pour décider vous-même",
+ "6d813ui0": "Ouvre dans un nouvel onglet (target=\"_blank\" avec noopener). true par défaut pour les liens externes",
+ "j89ilt8b": "Un fichier à télécharger : true, ou le nom sous lequel l’enregistrer. Affiche l’icône de téléchargement",
+ "epm07vgy": "Icône Material Symbols de début",
+ "24zl6bvf": "Icône Material Symbols de fin ; false masque celle ajoutée automatiquement (open_in_new / download)",
+ "5410re61": "Couleur du texte : un rôle de couleur, ou inherit pour reprendre celle du texte environnant",
+ "jls5jr0f": "Dans un texte suivi, un lien doit se distinguer par autre chose que sa couleur ; hover ou none pour les liens clairement identifiables comme tels (une liste de navigation, un pied de page)",
+ "wtjeo0j3": "Affiche le texte estompé et désactive le lien : pas de navigation, hors de l’ordre de tabulation",
+ "wvpz8l5q": "Avec to et vue-router : remplace l’entrée actuelle de l’historique",
+ "uc5kdvif": "Le clic natif (pas émis lorsque le lien est désactivé)",
+ "8mbw5fgb": "Le texte du lien"
+}

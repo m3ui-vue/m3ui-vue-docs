@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Elevation",
+ "4ridqera": "Material 3's corner radius scale, as Tailwind utilities and CSS variables. Components use it for their own corners; use the same steps in your markup so custom surfaces match them.",
+ "dimv5agl": "Corner scale",
+ "3x2pq07u": "Ten steps, from square to round",
+ "u3ow7787": "Each step is a <0>rounded-*</0> class (and <1>rounded-t-*</1>, <2>rounded-s-*</2> and the other sides and corners). The three marked <3>Expressive</3> come from Material 3 Expressive, which rounds containers more. The largest is <4>xxl</4>, not <5>2xl</5>: <6>rounded-2xl</6> and <7>rounded-3xl</7> stay Tailwind's own 16px and 24px.",
+ "fsri9reg": "Defined in the library's <0>theme.css</0>. Override any of them in your own <1>@theme</1> block, after the imports, to change every component and utility that uses it.",
+ "2hjvp356": "Shadows for what floats",
+ "mcr7qnrb": "M3 tells most elevation with color: a higher surface is a higher <0>surface-container</0> tone, not a bigger shadow. Shadows are for what floats above the rest (FABs, menus, a dragged item). The five levels are <1>shadow-elevation-1</1> to <2>shadow-elevation-5</2> classes and <3>--shadow-elevation-*</3> variables, the same in light and dark.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Expressive shapes",
+ "5oxynh67": "35 MaterialShapes",
+ "m3dsry52": "For M3 Expressive's other shapes (cookie, clover, flower, sunny and the rest), with morphing between them, see <0>MShape</0>. Pick one below and watch the stage morph into it on MShape's spring.",
+ "sdvwbw9s": "Flat: most surfaces, filled cards",
+ "a6tj714y": "Elevated cards and buttons, sheets",
+ "ofl3wayp": "Menus, a scrolled app bar",
+ "z0ifb9vr": "FABs, dialogs, search",
+ "izr7gc9h": "Hovered FAB, a lifted dragged item",
+ "pd1cheom": "The highest: rarely needed"
+}

@@ -1,0 +1,20 @@
+{
+ "4sf804pr": "Des composants pour communiquer à l’utilisateur un état, une progression ou une confirmation.",
+ "hnf44lty": "Une bannière intégrée pour les messages d’état contextuels — information, succès, avertissement ou erreur.",
+ "vqx593o0": "La base modale M3 générique — carte centrée ou plein écran, slot d’icône, séparateur au défilement.",
+ "epy1uqi5": "Une boîte de dialogue de confirmation toute prête, avec état de chargement et mode danger.",
+ "szoznamt": "Explique une autorisation avant que le système ne la demande ; propose les réglages si elle est refusée définitivement.",
+ "44yg5v1f": "Un écran de lancement pendant le démarrage de l’application : logo, nom, indicateur de chargement tardif et animation de sortie.",
+ "1iwrvg3l": "Un libellé déclenché au survol ou au focus — texte simple, ou variante riche avec des actions.",
+ "oxgoix2q": "Un libellé ancré à son contenu, affiché pendant l’appui, le glissement ou le survol, ou en permanence.",
+ "8lol0vso": "Un indicateur de progression linéaire — déterminé, indéterminé ou ondulé.",
+ "qk7fk7nc": "Une fine barre de chargement au niveau de la route ou de la page, branchée automatiquement sur vue-router.",
+ "k2h3un9d": "Un indicateur de progression circulaire — arc lisse ou anneau ondulé de M3 Expressive.",
+ "ij8ow0q0": "Un petit spinner de chargement circulaire, standard ou ondulé.",
+ "uz3zfxxp": "L’indicateur de chargement de M3 Expressive, dont la forme se transforme.",
+ "gdyw3f5m": "Enveloppe un conteneur de défilement et émet un événement d’actualisation quand on tire.",
+ "fqc7n4o2": "Une section repliable avec une animation de hauteur fluide.",
+ "18oehic2": "Affiche et masque son contenu avec une animation de hauteur ; inerte tant qu’il est fermé.",
+ "50da28fs": "Une boîte de réception : groupée par jour, non-lus signalés, filtre, tout marquer comme lu, balayer pour écarter.",
+ "423ycnk3": "Les snackbars de M3 n’importe où : une file que vous appelez depuis n’importe quel code, affichée une par une."
+}

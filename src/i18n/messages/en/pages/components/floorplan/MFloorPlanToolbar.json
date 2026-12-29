@@ -1,0 +1,13 @@
+{
+ "lxn6inwy": "Undo and redo",
+ "k8orawlp": "Controls of yours at the start",
+ "k6x7bjv9": "Controls of yours at the end",
+ "cx7e73qi": "The toolbar to arrange an MFloorPlan: move, draw a wall, drag out a zone, add a table from your presets or decor of any kind, duplicate, delete, undo and redo. Give it the plan's template ref, or put it in the plan's <0>#overlay</0> slot. A toolbar of your own is a few lines with <1>useFloorPlan()</1>.",
+ "8zarm176": "Presets of Your Own",
+ "nxu0fi81": "A stool and a booth next to the usual tables, only some decor, and a Fit button of your own in the end slot.",
+ "q6mam9ug": "The plan, when the toolbar isn't inside its #overlay slot",
+ "dmq1pek4": "What Add a table offers: { name?, shape, seats, width, height… }; [] hides it (tables created through your API)",
+ "sg96yovm": "Decor kinds offered (yours from decorKinds included)",
+ "9e09qjf2": "Move / wall / zone",
+ "9bjiya8b": "The Arrange menu: align the selected tables by an edge or their centers, or space three or more evenly"
+}

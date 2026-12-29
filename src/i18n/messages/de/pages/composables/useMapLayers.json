@@ -1,0 +1,21 @@
+{
+ "b9xagkx9": "Übergib ihm außerhalb eines MMap (in einem Seitenbereich) die Karte: ihre Template-Ref oder einen Getter dafür (() => props.map). Innerhalb rufst du es ohne Argumente auf",
+ "ytad84vz": "Der MMap (seine Template-Ref) oder sein Kontext; bis er gemountet ist, bleibt das Ergebnis leer und onReady wartet",
+ "kwbgybkb": "Die Ebenen im Stil eines MMap, wie sein Adapter sie beschreibt, mit Sichtbarkeit und Deckkraft: für ein eigenes Ebenen-Panel oder einen eigenen Umschalter für Grundkarten. Es ist derselbe geteilte Zustand, den MMapLayers und MMapBaseLayers verwenden, also bleibt alles synchron. Verfügbar über den Einstiegspunkt <0>/map</0>.",
+ "aou0evxo": "Ein eigenes Ebenen-Panel",
+ "an3kr90f": "Filter-Chips für die Ebenen des Beispielstils, ein Schieberegler für die Deckkraft und die Grundkarte als segmentierter Button, gebaut aus Komponenten der Bibliothek auf Basis von useMapLayers. Blendest du Districts aus, verschwindet auch der Umriss: Untergeordnete Ebenen folgen ihrer Ebene.",
+ "zwba4kp4": "Abfrage mit eigener Oberfläche",
+ "8km4114g": "identifyFeatures() tut, was MMapIdentify beim Klicken tut, und gibt die Ergebnisse zurück: Zeige sie, wo du willst (MMapFeatureInfo zeichnet sie als Karten).",
+ "nq2g8aoc": "Innerhalb eines <MMap> mit Adapter. Der Zustand wird geteilt: MMapLayers, MMapBaseLayers und deine Oberfläche bleiben synchron",
+ "u7wm55wn": "Das Modell des Adapters für den Stil: Titel, Gruppen, Ebenen",
+ "uo6n748n": "Seine Ebenen (id, title, description, group, listed, base, children, identify, hover, legend, download)",
+ "sgqaj57s": "Sichtbarkeit einer Ebene; ihre untergeordneten Ebenen folgen",
+ "hrvr2b9o": "Deckkraft einer Ebene, über die Paint-Eigenschaften ihres Typs; ihre untergeordneten Ebenen folgen",
+ "6zauwpp0": "Die gelisteten Ebenen einer Gruppe, mit null die ohne Gruppe",
+ "qlspoil0": "Eine ganze Gruppe auf einmal",
+ "yrbg22gj": "Die Grundkarten, die angezeigte und das Umschalten (null: keine)",
+ "r126yrbi": "Was MMapIdentify beim Klicken auflistet, für eine eigene Oberfläche: die Objekte der abfragbaren Ebenen an einem Punkt, oberste zuerst",
+ "uq6vpqnr": "{ layer, feature, fields: [{ key, label, value }] }, Werte formatiert nach den Feldern der Ebene",
+ "97ipguej": "Die Formatierung der Komponenten: eine Maske (#,###.00: Gruppierung und Dezimalstellen, in der Sprache aus <html lang> der Seite), dann Präfix und Suffix",
+ "veapgnoo": "{ label?, prefix?, suffix?, mask?, hidden? }"
+}

@@ -1,0 +1,18 @@
+{
+ "qub1y2aa": "大标题上方的标题",
+ "up6ar2td": "直接放在页面中的日期范围选择器，即 Compose 的 <0>DateRangePicker</0>：头部包含标题、作为大标题的范围和改为键入两个日期的切换按钮，下方是各个月份：星期固定在顶部，yearRange 内的每个月自上而下依次排列，可滚动（Compose 的 VerticalMonthsList；没有箭头和年份网格）。选取时高 568dp（ContainerHeight）；添加高度类即可更改。第一次点击开始范围，第二次点击结束范围，如果点击更早的日期则重新开始。需要由输入框打开时，使用 MDateRangePicker；需要对话框时，使用设置了 mode=\"modal\" 的 MDateRangePicker（内容相同）。",
+ "brnx8arr": "日期范围选择器",
+ "rubnermc": "选择开始和结束日期，中间由色带相连。再次选择会开始新的范围。",
+ "ibf39j7b": "日期范围输入",
+ "kdluwpn0": "display-mode=\"input\" 让它从 Compose 的 DateRangeInput 开始：开始和结束输入框并排显示。结束早于开始时会显示“日期范围无效”，范围保持不变。",
+ "wsbeb0dk": "选中的范围（v-model），参见 MDateRangePicker 页面上的 DateRange 类型。每一步都会改变：范围只选了一半时，end 为 null",
+ "56wrz3kt": "月份网格，或按 locale 的顺序键入两个日期（Compose 的 DisplayMode）。v-model:display-mode 会保留切换按钮的选择",
+ "4egyrffe": "大标题上方的标题；设为 false 则隐藏。默认为 locale 中的“选择范围”（键入时为“输入日期”）",
+ "dxhkapx1": "显示带有范围的大标题（没有范围时为“开始日期 - 结束日期”）",
+ "0vhxkx9t": "在 min/max 的基础上决定哪些日期可选（Compose 的 SelectableDates.isSelectableDate）；返回 false 则显示为禁用，键入时也会拒绝",
+ "htrcejmu": "哪些年份可选（SelectableDates.isSelectableYear）：被排除的年份会连同其中的所有日期一并禁用",
+ "iktyyv1h": "列表可滚动的月份（这些年份的每个月），以及键入的日期可落入的年份",
+ "nwrxqz6t": "月份和星期名称以及键入日期的顺序所用的 locale。未设置时回退到应用配置的 locale（createM3UI({ locale })）",
+ "fx3dmx9x": "每一步的范围，用于支持 v-model",
+ "s1tolg5f": "大标题：默认为“开始 - 结束”"
+}

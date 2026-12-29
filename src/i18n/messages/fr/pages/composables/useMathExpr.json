@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "Une expression saisie par l’utilisateur, analysée à mesure qu’elle change : son arbre, l’erreur et sa position tant qu’elle est inachevée, son TeX, ses variables et des fonctions pour l’évaluer, la compiler et la dériver. Rien ne lève d’erreur. Le même analyseur est exporté sous forme de simples fonctions. Depuis <0>/math</0>, sans dépendance.",
+ "2zrdi428": "Analyser, évaluer, dériver",
+ "fukqxz6v": "Saisissez une expression en x.",
+ "k6fp77no": "Fonctions",
+ "y0w5j0ba": "L’arbre (null tant que l’expression n’est pas analysable) et la MathExprError, avec son index dans le texte",
+ "0a35j5pv": "Du TeX pour MMath",
+ "gqxoc7gq": "Les noms qu’elle utilise et qui ne sont ni des constantes ni des fonctions",
+ "kv01468b": "La valeur avec ces variables ; NaN si l’expression n’est pas analysable ou s’il manque un nom",
+ "64yhms7b": "Une simple fonction JS de params (['x'] par défaut), pour l’évaluer de nombreuses fois",
+ "s0rud36b": "L’arbre de la dérivée, simplifié (null s’il n’y en a pas)",
+ "rwo7av2m": "Analyse ou lève MathExprError (message + index). Produits implicites (2x, xy, 2(x+1)), sin x sans parenthèses, sin^2 x, |x|, n!, √, π, exposants (x²)",
+ "yyk3k9es": "Évalue ; scope fournit des variables (nombres) et vos propres fonctions",
+ "yllqfj88": "Une closure rapide, construite sans eval (compatible avec CSP)",
+ "rvnlv6r1": "Reconvertit en TeX ou en texte, avec les seules parenthèses nécessaires",
+ "kc3lmxm4": "Dérivée symbolique ; constantes calculées et termes triviaux supprimés",
+ "u59l8sj3": "Helpers numériques (Simpson adaptatif, dichotomie, différence centrée)",
+ "lt72orgl": "Ce que connaît toute expression : sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr… ; pi, e, tau, phi, inf"
+}

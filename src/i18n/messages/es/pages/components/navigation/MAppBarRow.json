@@ -1,0 +1,19 @@
+{
+ "q1ists29": "Una fila de acciones de barra que guarda lo que no cabe en un menú de desbordamiento ⋮ (<0>AppBarRow</0> de M3 Expressive). Ponla en las acciones de un <1>MTopAppBar</1>, <2>MBottomAppBar</2> o <3>MToolbar</3>: los elementos siguen siendo botones de icono con tooltip mientras caben, en orden, y el resto aparece en el menú con su etiqueta. Para una barra de herramientas vertical, usa <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Acciones adaptables",
+ "qpe1ljnh": "Arrastra la esquina del marco: las acciones que no caben pasan al menú ⋮. Las que se activan y desactivan conservan su estado en ambos lugares.",
+ "bew4c5pq": "Máximo de elementos",
+ "vfwbfz5o": "maxItemCount limita las acciones de la barra sin importar el espacio: con 3, se muestran dos y el tercer lugar es para el botón ⋮.",
+ "zk7g2she": "En una barra de herramientas flotante",
+ "poz3qgo2": "Una barra de herramientas flotante se ajusta a su contenido, así que ponle un max-width a la fila: lo que no cabe pasa al menú.",
+ "krtdrpir": "Elementos propios",
+ "4wuqxt6l": "Un elemento con custom: true lo dibuja el slot #item en la barra y #menu-item en el menú (customItem de Compose).",
+ "8j8ceerb": "Las acciones, primero las más importantes. Cada una: `label` (tooltip, nombre accesible y texto del menú), `icon`, `onClick`, `checked` + `onCheckedChange` para las que se activan y desactivan, `disabled`, `key`, `custom` (la dibujan los slots)",
+ "4a21ecbl": "Máximo de elementos en la barra antes de que el resto pase al menú. Si hay más elementos que este número, se muestran como mucho maxItemCount − 1: el último lugar es el botón ⋮",
+ "d31aatom": "Los apila de arriba abajo y se ajusta a la altura (lo que hace MAppBarColumn)",
+ "0j65f09k": "Nombre accesible y tooltip del botón ⋮",
+ "d7n0z0h4": "Dibuja un elemento `custom` en la barra. Props: `{ item }`",
+ "8fmcx4wx": "Dibuja un elemento `custom` en el menú de desbordamiento. Props: `{ item, close }`",
+ "2wsyks79": "Se hizo clic en un elemento, en la barra o en el menú (después de su propio onClick)",
+ "ucs45qf9": "Se activó o desactivó un elemento con dos estados (después de su propio onCheckedChange)"
+}

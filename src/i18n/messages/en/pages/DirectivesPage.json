@@ -1,0 +1,17 @@
+{
+ "n0o1vui7": "Attributes that add library behavior to your own elements, for when a whole component would be too much. <0>createM3UI()</0> registers them globally; without the plugin, import them by name and use them in <1><script setup></1> (<2>vRipple</2> becomes <3>v-ripple</3>).",
+ "i31xpsfb": "The Material 3 press ripple on any element: cards, rows, tiles, your own buttons.",
+ "te45i1fn": "The Material 3 hover, focus, pressed and dragged tint on any element.",
+ "eaexs8nd": "A plain tooltip on any element from a string, without wrapping it.",
+ "5lu3x66q": "The Material 3 focus ring on keyboard focus, for your own focusable elements.",
+ "fa3ern8z": "Your own header takes the scrolled color once the content scrolls under it.",
+ "77vmv1az": "Material 3's scrollbar, thin indicator or draggable, on any element that scrolls.",
+ "yvvk6p1p": "Compose's carousel parallax: masks and shifts the items of a scrolling row as they reach the edges.",
+ "50cugtkh": "Run a function when an element is pressed and held, without also clicking it.",
+ "u9qezs02": "Run a function when an element is swiped left, right, up or down.",
+ "8rayyhqs": "Run a function when a press lands outside an element, to close your own panels.",
+ "4z795rmd": "The real element becomes its own loading placeholder, keeping its size.",
+ "af6abynu": "Names an element so tours point at it without a CSS selector.",
+ "dunbz898": "Little stars twinkle over an element, to draw the eye to something new or special.",
+ "wo4aznsg": "Elements fade or slide in as they scroll into view, cascading through a list."
+}

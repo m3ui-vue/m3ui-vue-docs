@@ -1,0 +1,8 @@
+{
+ "wyvmlafs": "<0>MAppBarRow</0>, von oben nach unten gestapelt (<1>AppBarColumn</1> aus M3 Expressive), für eine vertikale Toolbar: Was nicht in die Höhe passt, wandert in ein ⋯-Menü. Dieselben Einträge, Slots und Events wie bei MAppBarRow.",
+ "qz96uqdh": "Vertikale schwebende Toolbar",
+ "8qvq6w95": "Eine vertikale schwebende Toolbar richtet ihre Größe nach dem Inhalt, gib der Spalte also eine max-height: Verringere sie, und die letzten Werkzeuge wandern ins ⋯-Menü.",
+ "rf8eegqv": "Die Aktionen, die wichtigste zuerst (dieselben Einträge wie bei MAppBarRow)",
+ "ccu1ttm0": "Höchstzahl sichtbarer Einträge, bevor der Rest ins Menü wandert (gibt es mehr Einträge, sind es höchstens maxItemCount − 1)",
+ "4dfa9er8": "Barrierefreier Name und Tooltip des ⋯-Buttons"
+}

@@ -1,0 +1,19 @@
+{
+ "iasty7ur": "An expression people type, parsed as it changes: its tree, the error with its position while it's unfinished, its TeX, its variables, and functions to evaluate, compile and differentiate it. Nothing throws. The same parser is exported as plain functions. From <0>/math</0>, no dependencies.",
+ "2zrdi428": "Parse, Evaluate, Differentiate",
+ "fukqxz6v": "Type an expression of x.",
+ "k6fp77no": "Functions",
+ "y0w5j0ba": "The tree (null while it doesn't parse) and the MathExprError, with its index in the text",
+ "0a35j5pv": "TeX for MMath",
+ "gqxoc7gq": "The names it uses that aren't constants or functions",
+ "kv01468b": "The value with these variables; NaN when it doesn't parse or a name is missing",
+ "64yhms7b": "A plain JS function of params (default ['x']), for evaluating it many times",
+ "s0rud36b": "The derivative's tree, simplified (null when there is none)",
+ "rwo7av2m": "Parses or throws MathExprError (message + index). Implicit products (2x, xy, 2(x+1)), sin x without parentheses, sin^2 x, |x|, n!, √, π, superscripts (x²)",
+ "yyk3k9es": "Evaluates; scope gives variables (numbers) and your own functions",
+ "yllqfj88": "A fast closure, built without eval (CSP safe)",
+ "rvnlv6r1": "Back to TeX or to text with only the parentheses it needs",
+ "kc3lmxm4": "Symbolic derivative; constant folding and trivial terms dropped",
+ "u59l8sj3": "Numeric helpers (adaptive Simpson, bisection, central difference)",
+ "lt72orgl": "What every expression knows: sin…atanh, ln, log(x, b), sqrt, root(x, n), abs, floor, min, max, mod, gcd, nCr…; pi, e, tau, phi, inf"
+}

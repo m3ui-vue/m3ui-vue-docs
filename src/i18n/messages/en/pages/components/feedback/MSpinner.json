@@ -1,0 +1,10 @@
+{
+ "c37tpd8t": "A small circular loading spinner — a standard ring, or the M3 Expressive wavy variant. For a larger, shape-morphing loading affordance, see MLoadingIndicator.",
+ "1tpdqkp8": "Spinners",
+ "defikkze": "Standard and wavy loading spinners in different sizes.",
+ "cjgcxpr7": "Inside a button",
+ "uxamobr6": "A common pattern — swap in a spinner sized to match the surrounding text while an action is pending. (MButton's own loading prop already does this for you — shown here for the raw building block.)",
+ "lwcy35ro": "Size in px",
+ "lbmc7efr": "M3 Expressive wavy animation style — the ring rotates while a wave travels along its stroke, instead of a plain spin",
+ "5yfj4d1b": "Aria label for the spinner's status role — falls back to the locale string ('Loading') when omitted"
+}

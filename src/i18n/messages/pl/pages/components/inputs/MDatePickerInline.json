@@ -1,0 +1,22 @@
+{
+ "e5dl7mw3": "Selektor daty",
+ "0bpxe19f": "Daty do wyboru",
+ "g4e7wru1": "Selektor daty w układzie strony, <0>DatePicker</0> z Compose: nagłówek z tytułem, wybraną datą jako tekstem głównym i przełącznikiem na wpisywanie, a pod nim siatka miesiąca. Wartość zmienia się od razu, bez przycisku OK. Jeśli potrzebujesz pola, które go otwiera, użyj MDatePicker; jeśli okna dialogowego z Anuluj / OK, użyj MDatePicker mode=\"modal\" (to samo wnętrze).",
+ "frzvyush": "Wybierz dzień, a stanie się wartością. Tytuł miesiąca otwiera siatkę lat; ołówek przełącza na wpisywanie daty.",
+ "3uncps05": "Wpisywanie daty",
+ "81f0v677": "display-mode=\"input\" zaczyna od DateInput z Compose: tylko cyfry, separatory z locale pojawiające się podczas pisania i błąd pod polem, gdy data nie istnieje, wykracza poza yearRange lub jest niedozwolona.",
+ "82h1hfeh": "Przykład SelectableDates z Compose: selectableDates blokuje soboty i niedziele, a selectableYears dopuszcza lata od 2023 (wcześniejsze są w siatce lat wyłączone).",
+ "6isjp7uc": "Bez nagłówka",
+ "m1m1zio1": "title false, show-headline false i show-mode-toggle false zostawiają sam kalendarz, tak jak w Compose title = null, headline = null, showModeToggle = false.",
+ "n43ydts2": "Wybrana data w formacie YYYY-MM-DD (v-model). Zmienia się od razu po wybraniu dnia lub wpisaniu całej poprawnej daty; null, dopóki wpisywana data jest niepełna lub niedozwolona",
+ "yvjf6up8": "Siatka miesiąca albo data wpisywana w kolejności z locale (DisplayMode z Compose). v-model:display-mode zachowuje wybór z przełącznika",
+ "okp1kj9q": "Tytuł nad tekstem głównym; false go ukrywa (title = null z Compose). Domyślnie „Wybierz datę” z locale",
+ "hplmifkv": "Pokazuje tekst główny z wybraną datą („Wybrana data” / „Wpisana data”, gdy jej jeszcze nie ma)",
+ "3emxhsa4": "Które dni można wybrać, dodatkowo względem min/max (SelectableDates.isSelectableDate z Compose): wywoływane z każdym dniem jako YYYY-MM-DD; false pokazuje dzień jako wyłączony i odrzuca go przy wpisywaniu",
+ "z3ewe4vl": "Pierwszy i ostatni rok w siatce lat, a zarazem zakres dla wpisywanej daty",
+ "i5et8s96": "Dzieli tytuł miesiąca na przycisk miesiąca (siatka dwunastu miesięcy, aby przejść do wybranego jednym dotknięciem) i przycisk roku (siatka lat). Nie ma tego w M3, którego selektory przeskakują tylko między latami; do ustawienia w całej aplikacji przez createM3UI({ defaults: { MDatePickerInline: { monthPicker: true } } })",
+ "kj7uytim": "Locale dla nazw miesięcy i dni oraz kolejności wpisywanej daty. W razie braku używane jest locale skonfigurowane w aplikacji (createM3UI({ locale }))",
+ "ax5u4eiz": "Wybrana data – obsługuje v-model",
+ "qub1y2aa": "Tytuł nad tekstem głównym",
+ "6rsu1m3g": "Tekst główny: domyślnie wybrana data"
+}

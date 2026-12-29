@@ -1,0 +1,12 @@
+{
+ "jz5woqx5": "The “‹ 2/3 ›” switch under a message with several versions (it was edited, or its reply regenerated). The arrows move the thread to the previous or next version, followed down to that version's newest reply; it hides itself while there's only one. It works on the same flat list as <0>MConversationTree</0>. Not an M3 component.",
+ "sc22mb02": "Regenerated replies",
+ "yrszoowo": "Press regenerate a few times, then step back through the versions.",
+ "bf5djgkp": "The whole conversation (the same list MConversationTree takes)",
+ "3mk4j28h": "The message on the active thread whose versions it switches",
+ "bcakbaa4": "The active leaf's id",
+ "r6l810tj": "Show it with a single version too",
+ "mm7xrduo": "Disables the arrows (while a reply streams)",
+ "dbiltt64": "The thread moved to another version (its newest leaf)",
+ "3ihg2vcn": "Same, as a plain event"
+}

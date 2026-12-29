@@ -1,0 +1,16 @@
+{
+ "tt47aeak": "A scratch-off cover over any content. Scratch with a finger or the mouse; past <0>threshold</0> the rest fades away and <1>revealed</1> fires. Size it with a class. Keyboard and screen-reader users get a Reveal button instead (Tab to it), and the content stays hidden from them until then.",
+ "2ubj0psg": "Coupon",
+ "xe1al079": "Scratch the card; confetti when it's revealed.",
+ "mbhsrclm": "<0>#default</0>: what's under the cover",
+ "vo6xyvo1": "<0>#cover</0>: extra content over the cover, gone at the first scratch",
+ "ze7759m7": "<0>reveal()</0>, <1>reset()</1> (template ref)",
+ "qph0qpm8": "Cover color: an M3 role ('secondary') or any CSS color",
+ "dj267mr1": "An image painted on the cover (same-origin or CORS-enabled)",
+ "q6zcer7b": "Text on the cover (defaults to the locale's “Scratch here”); empty for none",
+ "itzsq52t": "Width of the scratch in px",
+ "41qdqzp4": "Share scratched off at which the rest clears by itself",
+ "z7rd3duy": "No scratching",
+ "jx8zyhqp": "How much is scratched off, 0 to 1",
+ "uf10kajh": "Once, when the cover is gone"
+}

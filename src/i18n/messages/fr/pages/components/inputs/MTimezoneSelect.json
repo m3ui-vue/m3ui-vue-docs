@@ -1,0 +1,13 @@
+{
+ "7qa33y45": "Une liste déroulante, ou une boîte de dialogue avec recherche (téléphones).",
+ "v9ivt27w": "Comme dans MAutocomplete.",
+ "13gda9jb": "Validation, comme dans MTextField (voir MForm).",
+ "px59q9hy": "Un sélecteur de fuseau horaire : tous les fuseaux IANA que connaît le navigateur, désignés par leur décalage UTC et leur ville (\"UTC−03:00 · Buenos Aires\"), triés par décalage et consultables par ville, région ou décalage (saisissez −03 ou Tokyo). Le v-model est le nom IANA, prêt pour Intl ou votre serveur. Les décalages sont ceux du jour : ils suivent donc l’heure d’été. Construit sur <0>MAutocomplete</0>.",
+ "nr391gx4": "Votre fuseau, et l’heure qu’il y est",
+ "x37t7oep": "detect démarre le premier sur le fuseau de ce navigateur ; la ligne en dessous formate l’heure actuelle dans le fuseau choisi. Le second est un champ simple, avec un texte d’aide.",
+ "nal3rf92": "Le nom IANA du fuseau horaire (v-model) : 'America/Argentina/Buenos_Aires'.",
+ "bxfauyku": "Commence sur le fuseau de l’utilisateur quand le v-model est vide.",
+ "seiz0r8u": "Seulement ces fuseaux, au lieu de tous ceux que connaît le navigateur.",
+ "yyfrmjkh": "« Fuseau horaire » par défaut, le texte de la locale.",
+ "jvuhc3p8": "Un fuseau a été choisi (son nom IANA), ou effacé."
+}

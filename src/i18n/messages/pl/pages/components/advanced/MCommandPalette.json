@@ -1,0 +1,22 @@
+{
+ "gl2ijqm4": "Paleta poleceń z wyszukiwaniem, obsługiwana z klawiatury – pogrupowane polecenia, proste wyszukiwanie fragmentów tekstu i globalny skrót (domyślnie Cmd/Ctrl+K).",
+ "ihayjxcl": "Paleta poleceń",
+ "ckvpsjq6": "Paleta poleceń z wyszukiwaniem i obsługą skrótów klawiszowych. Naciśnij Ctrl+K, aby ją otworzyć, albo użyj przycisku poniżej.",
+ "aoi7dk09": "Własne teksty",
+ "k6f8x4zx": "placeholder, noResultsText oraz podpowiedzi w stopce (nawigacja, wybór, zamknięcie) można nadpisać niezależnie od aktywnego locale – przydaje się to przy tekstach specyficznych dla aplikacji.",
+ "gaiufbf2": "Stan otwarcia (v-model). Wymagane – nie ma wartości domyślnej.",
+ "fwua2cfp": "Polecenia do przeszukiwania (zobacz typ poniżej). Wymagane – nie ma wartości domyślnej.",
+ "t3n681in": "Tekst zastępczy pola wyszukiwania – w razie braku używany jest tekst z locale",
+ "mszh1a3f": "Tekst pustego stanu – w razie braku używany jest tekst z locale",
+ "f5jt421y": "Klawisz globalnego skrótu, w połączeniu z Cmd/Ctrl, który otwiera i zamyka paletę",
+ "5c5sxfhw": "Podpowiedź w stopce dla klawiszy strzałek – w razie braku używany jest tekst z locale",
+ "b42o2zjs": "Podpowiedź w stopce dla klawisza Enter – w razie braku używany jest tekst z locale",
+ "pvf1slvg": "Podpowiedź w stopce dla klawisza Escape – w razie braku używany jest tekst z locale",
+ "wrhtdwbt": "Emitowane przy otwarciu i zamknięciu – obsługuje v-model",
+ "maln5sbs": "Emitowane po wybraniu elementu (kliknięciem lub klawiszem Enter) – przed uruchomieniem callbacku onSelect tego elementu",
+ "z2r081l5": "Wyświetlany tekst, także porównywany z wyszukiwaną frazą",
+ "p36kub7z": "Etykieta skrótu klawiszowego pokazana po prawej (tylko do wyświetlenia, nie jest podłączona)",
+ "41fgd7va": "Nagłówek grupy, w której jest element, także porównywany z wyszukiwaną frazą",
+ "w6lg5i8k": "Całkowicie wyklucza element z listy wyników",
+ "riebkvzt": "Wywoływane tuż po zdarzeniu select i zamknięciu palety"
+}

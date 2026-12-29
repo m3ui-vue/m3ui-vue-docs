@@ -1,0 +1,12 @@
+{
+ "w0647g1f": "M3 Expressive の単独のトグルボタンです。チェックするとシェイプがピル型と角ばった形の間でモーフし、押している間はさらに縮みます。すべて本物のスプリングで動きます。オプションのグループである MSegmentedButton/MButtonGroup とは異なり、これは 1 つのボタンです。",
+ "bhs9tfoy": "基本のトグル",
+ "tmbxiwfv": "クリックしてシェイプモーフを体感してください。未チェックではピル型、チェックすると角ばり、押している間は一時的に角が締まります。",
+ "vto03r7u": "filled、tonal、elevated、outlined があります。outlined だけは例外で、チェックするとプライマリやセカンダリのトーンではなく、反転したサーフェスの色で塗りつぶされます。",
+ "lrcjgt9l": "MButton と同じ、Expressive の 5 段階のサイズ（xs から xl）。",
+ "ii69nw92": "ボタンがチェック / 選択されているかどうか（v-model）",
+ "cmgcxatf": "見た目のスタイル。名前は MButton と同じ",
+ "8u6n5xlz": "MButton と同じ、Expressive の 5 段階のサイズ",
+ "v0i9l4ei": "ラベルの前に表示する Material Symbols のアイコン名",
+ "m2po064q": "クリックされたときに発行。v-model:checked を支える"
+}

@@ -1,0 +1,20 @@
+{
+ "h9d5p3n4": "Élévation",
+ "4ridqera": "L’échelle des rayons de coin de Material 3, sous forme d’utilitaires Tailwind et de variables CSS. Les composants l’utilisent pour leurs propres coins ; reprenez les mêmes paliers dans votre balisage pour que vos surfaces personnalisées s’y accordent.",
+ "dimv5agl": "Échelle des coins",
+ "3x2pq07u": "Dix paliers, du carré au rond",
+ "u3ow7787": "Chaque palier est une classe <0>rounded-*</0> (ainsi que <1>rounded-t-*</1>, <2>rounded-s-*</2> et les autres côtés et coins). Les trois marqués <3>Expressive</3> viennent de Material 3 Expressive, qui arrondit davantage les conteneurs. Le plus grand est <4>xxl</4>, pas <5>2xl</5> : <6>rounded-2xl</6> et <7>rounded-3xl</7> restent les 16px et 24px de Tailwind.",
+ "fsri9reg": "Définie dans le <0>theme.css</0> de la bibliothèque. Remplacez n’importe quel palier dans votre propre bloc <1>@theme</1>, après les imports, pour changer tous les composants et utilitaires qui s’en servent.",
+ "2hjvp356": "Des ombres pour ce qui flotte",
+ "mcr7qnrb": "M3 exprime surtout l’élévation par la couleur : une surface plus haute a un ton <0>surface-container</0> plus élevé, pas une ombre plus grande. Les ombres sont pour ce qui flotte au-dessus du reste (les FAB, les menus, un élément que l’on fait glisser). Les cinq niveaux sont les classes <1>shadow-elevation-1</1> à <2>shadow-elevation-5</2> et les variables <3>--shadow-elevation-*</3>, identiques en clair et en sombre.",
+ "ao1tsc8y": "{0}dp",
+ "2d3tqyan": "Formes expressives",
+ "5oxynh67": "35 MaterialShapes",
+ "m3dsry52": "Pour les autres formes de M3 Expressive (cookie, trèfle, fleur, soleil et les autres), avec transformation de l’une à l’autre, voyez <0>MShape</0>. Choisissez-en une ci-dessous et regardez la scène se transformer avec le ressort de MShape.",
+ "sdvwbw9s": "À plat : la plupart des surfaces, cartes remplies",
+ "a6tj714y": "Cartes et boutons surélevés, feuilles",
+ "ofl3wayp": "Menus, barre d’application après défilement",
+ "z0ifb9vr": "FAB, boîtes de dialogue, recherche",
+ "izr7gc9h": "FAB survolé, élément soulevé pendant un glissement",
+ "pd1cheom": "Le plus haut : rarement nécessaire"
+}

@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "Um espaço de trabalho no estilo de uma IDE: a área se divide lado a lado ou uma parte sobre a outra, em qualquer profundidade (cada divisor é um MSplitter), e cada parte é um grupo de painéis em abas (MEditorTabs). Arraste uma aba para fora de sua linha para acoplá-la: na metade esquerda, direita, superior ou inferior de outro grupo para dividi-lo, no meio para juntá-la às abas dele ou em uma borda do layout inteiro, com uma prévia que vai com uma mola até onde ela vai cair. O layout é uma árvore JSON simples em <0>v-model</0>, então um espaço de trabalho pode ser salvo e restaurado, e as funções exportadas <1>dockMovePanel()</1>, <2>dockRemovePanel()</2> e companhia o alteram por código. Não é um componente do M3.",
+ "nlgxkrh2": "Um espaço de trabalho",
+ "i7299x43": "Arraste uma aba (Terminal, por exemplo) para fora de sua linha até a metade direita dos editores ou até a borda do espaço de trabalho. Arraste os divisores. Clique duas vezes em uma parte vazia de uma linha de abas, ou use o botão ⤢ dela, para maximizar um grupo (Escape restaura). Clique com o botão direito em uma aba para usar Dividir à direita / Dividir para baixo sem arrastar. O painel Layout JSON mostra o v-model conforme ele muda; Save layout e Restore o guardam em localStorage. Escape cancela um arraste.",
+ "v1haiqlv": "Estreito: uma só linha de abas",
+ "pgycgv53": "Abaixo de compactWidth (600px por padrão), as divisões dão lugar a uma única linha com todos os painéis, então o espaço de trabalho continua funcionando em um celular. O layout em si é mantido para quando houver espaço de novo.",
+ "4ziepudy": "Funções de layout",
+ "o9ptofm4": "Funções puras sobre a árvore, cada uma retornando uma nova: <0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>, <1>dockRemovePanel(layout, panel)</1>, <2>dockAddPanel(layout, panel, group?)</2>, <3>dockSetActive(layout, group, panel)</3>, <4>dockSetPanels(layout, group, panels)</4>, <5>dockSetRatio(layout, path, ratio)</5>, além de <6>dockGroups()</6>, <7>dockPanelIds()</7> e <8>dockFindPanel()</8> para lê-la. Os painéis movidos para outro grupo são montados de novo ali; trocar de aba dentro de um grupo mantém o estado deles.",
+ "vw90jc7m": "O layout: uma árvore de divisões { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } e grupos { type: group, id, panels: string[], active? }. É JSON simples: salve-o e passe-o de volta para restaurar",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }: o que a aba de cada painel exibe",
+ "9uam8kcw": "As abas são reordenadas dentro da linha e acopladas em outro lugar quando arrastadas para fora",
+ "disdpboc": "Retorne false para manter um painel aberto (perguntar antes se quer salvar)",
+ "9xoc21zi": "O id do grupo maximizado",
+ "5s13ia1q": "Abaixo desta largura (px), todos os painéis ficam em uma só linha de abas",
+ "6tq2vj9g": "Menor parte de uma divisão, em porcentagem",
+ "5ribmqej": "O conteúdo de um painel, pelo id",
+ "cfbdipz1": "Qualquer painel sem um slot próprio",
+ "t242tvya": "Exibido quando nenhum painel está aberto",
+ "5kkrcyxp": "O layout mudou: algo foi solto, um divisor se moveu ou uma aba foi reordenada, aberta ou fechada",
+ "4cgo0h3a": "Um grupo foi maximizado ou restaurado",
+ "kcule8h1": "Um painel foi fechado (depois que beforeClose permitiu)",
+ "38fqyayx": "Um painel foi acoplado por arraste ou por um menu (target null: a borda do layout)"
+}

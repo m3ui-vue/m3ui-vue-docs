@@ -1,0 +1,19 @@
+{
+ "q1ists29": "Eine Reihe von Aktionen für die App-Leiste, die in ein ⋮-Überlaufmenü verschiebt, was nicht hineinpasst (<0>AppBarRow</0> aus M3 Expressive). Setze sie in die Aktionen von <1>MTopAppBar</1>, <2>MBottomAppBar</2> oder <3>MToolbar</3>: Solange der Platz reicht, bleiben die Einträge der Reihe nach Icon-Buttons mit Tooltip, die übrigen erscheinen mit ihrer Beschriftung im Menü. Für eine vertikale Toolbar verwende <4>MAppBarColumn</4>.",
+ "m7aqcw7q": "Adaptive Aktionen",
+ "qpe1ljnh": "Zieh an der Ecke des Rahmens: Die Aktionen, die nicht hineinpassen, wandern ins ⋮-Menü. Umschalter behalten ihren Zustand an beiden Orten.",
+ "bew4c5pq": "Höchstzahl der Einträge",
+ "vfwbfz5o": "maxItemCount begrenzt die Aktionen in der Leiste, egal wie viel Platz ist: Bei 3 sind zwei zu sehen, und der dritte Platz geht an den ⋮-Button.",
+ "zk7g2she": "In einer schwebenden Toolbar",
+ "poz3qgo2": "Eine schwebende Toolbar richtet ihre Größe nach dem Inhalt, gib der Reihe also eine max-width: Was nicht hineinpasst, wandert ins Menü.",
+ "krtdrpir": "Eigene Einträge",
+ "4wuqxt6l": "Einen Eintrag mit custom: true zeichnet in der Leiste der Slot #item und im Menü der Slot #menu-item (customItem in Compose).",
+ "8j8ceerb": "Die Aktionen, die wichtigste zuerst. Jede hat: `label` (Tooltip, barrierefreier Name und Menütext), `icon`, `onClick`, `checked` + `onCheckedChange` für einen Umschalter, `disabled`, `key`, `custom` (von den Slots gezeichnet)",
+ "4a21ecbl": "Höchstzahl der Einträge in der Leiste, bevor der Rest ins Menü wandert. Gibt es mehr Einträge, sind höchstens maxItemCount − 1 zu sehen: Der letzte Platz gehört dem ⋮-Button",
+ "d31aatom": "Stapelt sie von oben nach unten und passt sie in die Höhe ein (was MAppBarColumn tut)",
+ "0j65f09k": "Barrierefreier Name und Tooltip des ⋮-Buttons",
+ "d7n0z0h4": "Zeichnet einen Eintrag mit `custom` in der Leiste. Props: `{ item }`",
+ "8fmcx4wx": "Zeichnet einen Eintrag mit `custom` im Überlaufmenü. Props: `{ item, close }`",
+ "2wsyks79": "Ein Eintrag wurde angeklickt, in der Leiste oder im Menü (nach seinem eigenen onClick)",
+ "ucs45qf9": "Ein Umschalter wurde umgeschaltet (nach seinem eigenen onCheckedChange)"
+}

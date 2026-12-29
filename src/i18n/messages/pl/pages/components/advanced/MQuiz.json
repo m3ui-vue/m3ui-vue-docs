@@ -1,0 +1,18 @@
+{
+ "d77iy455": "Quiz do kursu, onboardingu lub szkolenia, pytanie po pytaniu: jednokrotny i wielokrotny wybór, prawda/fałsz, układanie elementów w kolejności oraz odpowiedzi wpisywane, w których nie liczą się wielkość liter, znaki diakrytyczne ani zbędne spacje. Pytania mogą być warte więcej punktów i mieć wyjaśnienie. Wyniki pokazują punktację, zaliczenie lub jego brak oraz przegląd każdej odpowiedzi.",
+ "qwp0rekl": "Quiz do kursu z natychmiastową oceną",
+ "ji13gevz": "Wszystkie typy pytań, pytanie za 2 punkty i próg zaliczenia 70%.",
+ "q3zur2oj": "Egzamin na czas, odpowiedzi na końcu",
+ "b18jbd5a": "feedback=\"end\" przechodzi dalej, niczego nie zdradzając; limit 60 sekund sam kończy quiz. Czas liczy się od zamontowania quizu, więc zamontuj go, gdy zaczyna się egzamin.",
+ "g3uq4mgx": "Wymagane. { id, type?: single | multiple | truefalse | order | text, prompt, image?, options?, answer?, explanation?, points? }",
+ "0hgy3or9": "Sprawdza każdą odpowiedź od razu albo ujawnia wszystko w wynikach",
+ "7fikb6m1": "Miesza pytania przy każdej próbie",
+ "07rpxp8g": "Miesza opcje w pytaniach wyboru",
+ "net9mu99": "Procent potrzebny do zaliczenia; bez niego nie ma zaliczenia ani jego braku",
+ "k3nzypsm": "Liczba sekund na cały quiz; po jej upływie quiz się kończy",
+ "d0d3zn5c": "Pokazuje w wynikach każde pytanie z udzieloną i poprawną odpowiedzią",
+ "1zjimkce": "Pozwala spróbować ponownie",
+ "i07z8lz7": "Zastępuje ekran wyników",
+ "yloy4nxb": "Udzielono odpowiedzi na pytanie",
+ "k0naqd0b": "{ score, total, percent, passed, answers } po zakończeniu quizu"
+}

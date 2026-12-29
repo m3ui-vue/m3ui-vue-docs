@@ -1,0 +1,19 @@
+{
+ "wd1qf5ii": "Ein Einstellungsbildschirm für Tastenkürzel wie in einem Code-Editor: jeder Befehl mit seinem Kürzel als Tasten-Chips (⌘ ⇧ ⌥ auf einem Mac, sonst Ctrl / Shift / Alt), gruppiert und durchsuchbar. Klicke auf ein Kürzel oder fokussiere es und drücke Enter, dann drücke die neue Kombination; Escape bricht ab. Zwei Befehle auf denselben Tasten werden markiert, und ein Punkt kennzeichnet alle, die vom Standard abweichen, mit einem Button zum Zurücksetzen. Die Belegungen verwenden die Syntax von MHotkeys, das v-model kann sie also direkt registrieren. Keine Komponente der M3-Spezifikation.",
+ "f2dk5pgz": "Tastenkürzel eines Editors",
+ "0c4lfvj0": "Klicke auf ein Kürzel und drücke neue Tasten. Gib Replace die Tasten von Find, um einen Konflikt zu sehen, suche nach „shift“ oder nimm eine Folge wie g, dann x auf (Folgen sind aktiviert).",
+ "fh9ahjy9": "Mit MHotkeys verbunden",
+ "c5i43k1y": "Belege eine Taste neu, und es funktioniert sofort: Dasselbe v-model speist MHotkeys. Mit conflict=\"replace\" verliert ein anderer Befehl seine Belegung, wenn du ihm die Taste wegnimmst.",
+ "t4gal5l7": "{ id, label, description?, group?, defaultKeys?, icon?, readonly? }: die aufgelisteten Befehle. defaultKeys verwendet die Syntax von MHotkeys (mod+k, shift+/, g i) und ist der Wert, auf den zurückgesetzt wird",
+ "y03be1hm": "Belegungen nach Befehls-ID (v-model); eine fehlende ID verwendet ihre defaultKeys. Wird vollständig ausgegeben: die Tasten jedes Befehls, '' ohne Belegung",
+ "y8k7s1wi": "Zeigt das Suchfeld (durchsucht Namen, Gruppen und Tasten: \"ctrl\", \"shift+p\")",
+ "tkdgrcme": "Nimmt ⌘ auf Apple-Geräten / Ctrl anderswo als mod auf, damit eine Belegung auf jeder Plattform dasselbe bedeutet",
+ "eydakb52": "Eine zweite Kombination innerhalb einer Sekunde ergibt eine Folge (g i)",
+ "fq7ihr1q": "Aufnahme von Tasten, die ein anderer Befehl hat: beide Zeilen markieren oder dem anderen Befehl die Tasten wegnehmen",
+ "923d6lb9": "Beschriftet Tasten wie auf Apple-Plattformen (⌘ ⇧ ⌥) oder wie anderswo (Ctrl Shift Alt)",
+ "uq37wx48": "Zeigt Gruppen-Header",
+ "0loh2fo8": "Der Namensbereich eines Befehls",
+ "zo15fjqf": "Die Belegung jedes Befehls nach einer Änderung",
+ "j4d4stoy": "Eine Belegung hat sich geändert (aufgenommen, entfernt oder zurückgesetzt)",
+ "q5hq6gmt": "Eine aufgenommene Belegung wird schon von anderen Befehlen verwendet"
+}

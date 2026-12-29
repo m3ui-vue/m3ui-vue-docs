@@ -1,0 +1,7 @@
+{
+ "btpqbdpn": "Props 없음",
+ "qv19tje1": "flex 형제 요소를 서로 밀어냅니다. 단순한 <0>flex: 1</0> div를 렌더링합니다. MFlex/MStack(또는 다른 flex 컨테이너) 안에서 항목 묶음을 반대쪽 가장자리로 밀 때 사용하세요.",
+ "2sltqh9d": "스페이서",
+ "z6kugha0": "flex 컨테이너에서 항목을 서로 밀어냅니다(flex: 1).",
+ "5y5bdznj": "MSpacer는 단순한 flex-1 div를 렌더링하며 설정할 수 있는 prop이 없습니다."
+}

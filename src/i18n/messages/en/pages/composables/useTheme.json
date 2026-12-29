@@ -1,0 +1,17 @@
+{
+ "sx6tek55": "Light, dark or system color scheme. The choice is saved in localStorage and applied as the <0>dark</0> class on <1><html></1>, which every component and token follows. Several apps on one domain under different paths keep their own with <2>createM3UI({ storagePrefix })</2> (see <3>useColorPalette</3>).",
+ "9vfb49nl": "Choosing a scheme",
+ "0ckjg88j": "theme is a ref: bind it to a control, or assign it. 'system' follows the operating system and updates live when it changes.",
+ "2x3xkih2": "One toggle button",
+ "yq4fcm9x": "cycle() steps through the three schemes, for a compact app bar button. isDark says which one is showing, with system resolved.",
+ "1l6o5jfk": "Styling your own markup",
+ "bj82z2o6": "Theme tokens switch by themselves. For anything else, Tailwind's dark: variant is wired to the same class.",
+ "j97enzjg": "The saved scheme (<0>localStorage['m3-theme']</0>, <1>'system'</1> when there's none) is applied as soon as the library loads, before any component mounts, so a reload doesn't flash the wrong colors",
+ "l4nhcg1m": "Switching animates the colors over 250ms. Chrome and Safari transition the color tokens themselves on <0><html></0> (registered with <1>@property</1> just for the switch, with components' own transitions paused so everything moves together); Firefox and older browsers transition the colors of each element through the <2>theme-transitioning</2> class. Nothing animates with reduced motion or on the first paint. Palette and contrast switches animate the same way",
+ "i3t20hmd": "The operating system's scheme is watched while at least one mounted component uses <0>useTheme()</0>",
+ "uc2zh0mn": "Palettes are a separate setting that combines with the scheme: see <0>useColorPalette</0>",
+ "iysd2s8v": "Returned object — module-level state, so every call site shares the same theme",
+ "5uhgk0hj": "The chosen scheme. Assign it to switch: theme.value = 'dark'",
+ "b25khrb2": "Whether dark is showing right now: theme resolved against the device setting when it's 'system' (a chart or a map style can follow it). On the server only an explicit 'dark' is known, so 'system' renders as light",
+ "9wjvdb87": "Steps light → dark → system → light, for a single toggle button"
+}

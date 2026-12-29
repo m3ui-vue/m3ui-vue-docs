@@ -1,0 +1,14 @@
+{
+ "x2pcbcq9": "Nagrywa notatkę głosową: w trakcie nagrywania pokazuje przebieg fali na żywo i licznik czasu (można wstrzymać, wznowić, zatrzymać, odrzucić), a potem gotowe nagranie, które można odsłuchać na tle jego przebiegu fali i wysłać lub odrzucić. Wynikiem jest Blob z czasem trwania i wartościami szczytowymi fali. Mikrofon jest włączony tylko podczas nagrywania. Wymaga https (lub localhost): wypróbuj go też na telefonie.",
+ "8e7vk4li": "Notatki głosowe, jak na czacie",
+ "3m3imfsl": "Nagraj, odsłuchaj na tle przebiegu fali i wyślij: wysłane notatki pojawiają się na liście powyżej i są odtwarzane ze swoich adresów URL typu blob. Limit to minuta.",
+ "q3s9qwv3": "Ref szablonu udostępnia <0>start()</0>, <1>pause()</1>, <2>resume()</2>, <3>stop()</3> i <4>discard()</4>.",
+ "cummc4ja": "Użyte nagranie (v-model): { blob, url, duration, mimeType, peaks }. W stanie bezczynności wyświetlane z przyciskiem odtwarzania i przebiegiem fali.",
+ "skmoez6c": "Zatrzymuje się samo po tylu sekundach (0: bez limitu).",
+ "rjnnecwv": "Liczba słupków w przebiegu fali (a zarazem długość peaks).",
+ "h3so17c3": "Pomija odsłuch: zatrzymane nagranie jest od razu używane (jak na czacie, który wysyła po puszczeniu przycisku).",
+ "wtnwbpb0": "Preferowany format, jeśli przeglądarka potrafi w nim nagrywać; domyślnie WebM/Opus, a w razie braku MP4 (Safari).",
+ "3mt0po2u": "Użyte nagranie: prześlij blob na serwer.",
+ "8n82tqdp": "Użyte nagranie albo null po naciśnięciu „Odrzuć”.",
+ "zh0pruii": "Błąd mikrofonu; komponent sam już o nim informuje."
+}

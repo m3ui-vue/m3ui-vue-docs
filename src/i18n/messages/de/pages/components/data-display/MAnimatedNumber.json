@@ -1,0 +1,22 @@
+{
+ "78lpz8p6": "Eine Zahl, Uhrzeit oder Dauer, deren Ziffern mit einer Feder zum neuen Wert rollen, wie bei einem Kilometerzähler: Jede Ziffer rollt für sich, nach oben, wenn der Wert steigt, nach unten, wenn er sinkt, und Ziffern, die hinzukommen oder wegfallen, öffnen und schließen sich. Jedes <0>Intl</0>-Format in der Sprache deiner App: Währungen, Prozent, Einheiten, kompakte Zahlen, Uhrzeiten und Daten. Screenreader lesen den Wert, nicht die Ziffern. Größe und Farbe legst du wie bei Text fest.",
+ "qhfqcr4y": "Zähler",
+ "9ggn964h": "Geh von 99 → 100, um zu sehen, wie sich eine neue Ziffer öffnet, und von 100 → 99, um zu sehen, wie sie sich schließt.",
+ "jd58nxrl": "Beim Mounten hereinrollen",
+ "1vxjmvg6": "Ein Bildschirm, der erst gezeichnet wird, wenn seine Daten da sind, ändert den Wert nie, es würde also nichts rollen: from gibt der Zahl einen Startwert, von dem aus sie beim Erscheinen hereinrollt. Bei reduzierter Bewegung erscheint der Wert sofort.",
+ "vyt3hane": "Währung",
+ "jd3h87gc": "Eine Warenkorbsumme in Euro: Trennzeichen und Symbol folgen der Locale.",
+ "xif9fs1k": "Live-Wert",
+ "yhzzoj8g": "Ein Preis, der sich alle zwei Sekunden aktualisiert: Ziffern, die sich nicht ändern, bleiben stehen.",
+ "w2qpvbuc": "Beliebiges Format",
+ "1c040ti6": "Wähle ein Format: Währungen mit Symbol und Trennzeichen des jeweiligen Landes, Prozent, kompakte Zahlen und Einheiten. Alles, was Intl.NumberFormat annimmt, funktioniert.",
+ "uxfhnmcx": "Uhr und Timer",
+ "co33uqnp": "Ein Date rollt als Uhrzeit (Intl.DateTimeFormat, im Uhrzeitformat deiner Locale); type=\"duration\" zeigt Sekunden als m:ss und ab einer Stunde auch die Stunden. Die Zehnerstellen von Minuten und Sekunden rollen nur durch 0–5, sodass 59 → 00 ein einziger Schritt ist.",
+ "639jki20": "Der Wert: eine Zahl, ein Date für Uhrzeiten oder Sekunden für eine Dauer",
+ "dw0md2q7": "number (Intl.NumberFormat), datetime (Intl.DateTimeFormat; ein Date oder ein Zeitstempel) oder duration (Sekunden als h:mm:ss, Stunden nur, wenn es welche gibt). Standard: datetime bei einem Date, sonst number",
+ "drc1hb45": "Intl-Optionen für den Typ: { style: 'currency', currency: 'EUR' }, { style: 'percent' }, { style: 'unit', unit: 'celsius' }, { notation: 'compact' } für Zahlen; { timeStyle: 'medium' } (der Standard), { hour: '2-digit', minute: '2-digit' }, { dateStyle: 'short' } für Uhrzeiten. Bei einer Dauer ohne Wirkung. Währungen mit Dollarzeichen nennen in jeder Sprache ihr Land (AR$, MX$, US$); setz currencyDisplay für die eigene Ausgabe von Intl ('symbol' zeigt den lokalen Peso als einfaches $)",
+ "8thui66j": "BCP-47-Sprache für das Format (es-AR für argentinische Pesos und Trennzeichen); Standard ist die Locale der App (lang)",
+ "e7714gej": "Die Feder beim Rollen; standardmäßig SlowSpatial aus Standard (landet gemächlich, ohne sichtbares Nachfedern). motionSprings enthält die von M3",
+ "2h9hnz4y": "Rollt zu neuen Werten; false (oder reduzierte Bewegung im System) springt direkt dorthin",
+ "6gouyyk4": "Rollt beim ersten Erscheinen von diesem Wert aus herein (z. B. 0), für einen Bildschirm, der erst gezeichnet wird, wenn seine Daten schon da sind; ohne Angabe erscheint der erste Wert unverändert. Ein Zeitstempel für Uhrzeiten, Sekunden für eine Dauer"
+}

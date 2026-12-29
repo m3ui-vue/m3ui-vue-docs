@@ -1,0 +1,22 @@
+{
+ "1r4631vt": "Custom Labels",
+ "q24ymaxf": "A JSON-aware editor built on top of MCodeEditor — validates as you type and adds format/minify shortcuts.",
+ "cprci2l0": "MJsonEditor is built on top of MCodeEditor, so it requires the same CodeMirror peer dependencies. Install them with: <0>pnpm add codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/theme-one-dark</0>",
+ "wvhcttzm": "JSON Editor",
+ "cpnz3yun": "Edit JSON data with syntax highlighting and validation.",
+ "bvdblcwu": "Override the validation badge and button text via the labels prop, independent of the app-wide locale.",
+ "ix0s735s": "variant=\"expressive\": a validity pill, Format / Minify as a connected button group and parse errors in an error-container card. Break the JSON to see the error state. Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "0dapwnh0": "JSON data (v-model, any valid JSON)",
+ "4etze3gf": "Read-only mode",
+ "r8l3h8gm": "Min height",
+ "m8coxq4z": "Max height",
+ "t8zvgkk8": "Overrides for the valid/invalid badge and format/minify button text (see the type below) — defaults come from useLocale()",
+ "thzaev4y": "Inside an MForm or with rules, it cannot be null; text that does not parse always fails",
+ "5kmlov21": "The look, as MCodeEditor's: 'standard'; 'expressive' (tonal tile, a validity pill, Format and Minify as a connected button group, the parse error in an error-container card); 'expressive-contained' (the same inside a tonal frame). Not an M3 spec look (M3 has no editor component): built from the M3 Expressive vocabulary the tables and the calendar use. createM3UI({ expressive: true }) makes it the default.",
+ "ini61meg": "Emitted with the parsed value whenever the text is valid JSON — powers v-model",
+ "0h6um51t": "All fields optional — unset ones fall back to the active locale",
+ "sl4i0q43": "Validation badge text when the JSON parses ('Valid')",
+ "log1xfc8": "Validation badge text when it doesn't ('Invalid')",
+ "d1oan1tm": "Pretty-print button label ('Format')",
+ "nggjvfh4": "Minify button label ('Minify')"
+}

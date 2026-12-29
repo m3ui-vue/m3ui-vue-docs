@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "Le moteur derrière v-reveal, pour les éléments que vous gardez dans des refs : un v-for de tuiles, une section construite dans le code. Ils apparaissent en fondu avec les ressorts de Material 3 lorsque le défilement les rend visibles, en cascade quand plusieurs entrent ensemble. Inactif avec les animations réduites.",
+ "uipu18kw": "Une grille à partir d’une ref de v-for",
+ "aklqlpd4": "Faites défiler jusqu’à la grille, ou rejouez l’animation : les tuiles s’agrandissent l’une après l’autre.",
+ "jp0t5534": "Révèle les éléments lorsque le défilement les rend visibles ; s’arrête au démontage du composant",
+ "ehxkgrv3": "Un élément, une ref de template, un tableau de ceux-ci (une ref de v-for) ou un getter. Les éléments ajoutés plus tard sont pris en compte",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme : voir v-reveal",
+ "5d62a635": "Arrête l’observation ; ce qui a été révélé reste visible"
+}

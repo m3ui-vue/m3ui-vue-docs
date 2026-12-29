@@ -1,0 +1,9 @@
+{
+ "fh47o94x": "El motor detrás de v-reveal, para elementos que guardas en refs: un v-for de mosaicos, una sección creada por código. Aparecen con los resortes de Material 3 a medida que entran en la vista al hacer scroll, en cascada cuando entran varios juntos. Desactivado con movimiento reducido.",
+ "uipu18kw": "Una cuadrícula a partir de una ref de v-for",
+ "aklqlpd4": "Haz scroll hasta ver la cuadrícula, o repítela: los mosaicos crecen uno tras otro.",
+ "jp0t5534": "Revela elementos a medida que entran en la vista al hacer scroll; se detiene cuando el componente se desmonta",
+ "ehxkgrv3": "Un elemento, una ref de template, un array de ellos (una ref de v-for) o un getter. Los elementos que se agregan después también se detectan",
+ "ttkpar3y": "effect, distance, delay, stagger, once, threshold, rootMargin, scheme: ver v-reveal",
+ "5d62a635": "Deja de observar; lo que ya se reveló se queda"
+}

@@ -1,0 +1,23 @@
+{
+ "xy23n3o3": "把 Material 3 的按下 ripple 用到你自己的任意元素上：磁贴、自定义按钮、行。库中的按钮、chip、卡片、列表项和菜单项、分段按钮以及选择控件用的都是同一种 ripple。它从指针按下的位置扩散，默认使用元素的文字颜色，也可以另行指定。按下元素内部的控件（卡片中的按钮）时，元素本身不会产生 ripple。要在所有地方关闭 ripple，请把 <0>ripple: false</0> 传给 <1>createM3UI()</1>，或在 <3><html></3> 上设置 <2>data-m3-ripple=\"off\"</2>。",
+ "hh9hcrxu": "把 v-ripple 加到任意元素上。它会按元素的圆角裁剪，无需 overflow-hidden。",
+ "gan0vhzb": "传入 CSS 颜色，或传入主题 token，让它跟随调色板和深色模式。",
+ "h7c3h4vj": "关闭",
+ "mxc1x5ri": "绑定 false，或用 { disabled } 绑定元素自身的状态。",
+ "e31gscb4": "按钮：rippleColor",
+ "tbtk517d": "库中的按钮使用同样的 ripple，并通过 rippleColor prop 设置颜色。",
+ "mawffni6": "每个 ripple 都绘制在元素内部单独的一层中，使用 <0>border-radius: inherit</0>，因此会贴合元素的圆角，即使圆角正在变化",
+ "xn97z7ua": "<0>position: static</0> 的元素会在第一次按下时改为 <1>relative</1>；absolute、fixed 或 sticky 的元素保持原有定位",
+ "ur5p0z0u": "只有主按钮会产生 ripple（左键、触摸、触控笔）；右键不会",
+ "7iseyv27": "请用于 HTML 元素。用在组件上时，它会作用于组件的根元素；组件有多个根节点时，Vue 会忽略它",
+ "k5w6t5ov": "ripple 的外观（450ms，15% 不透明度）来自库主题样式表中的 <0>.m3-ripple</0> class",
+ "f0r0brkc": "v-ripple 接受的值",
+ "9j398zbh": "开启 ripple，使用元素的文字颜色",
+ "2vqeisqb": "无 ripple（等同于 { disabled: true }）",
+ "808pki9q": "开启 ripple，使用该 CSS 颜色（等同于 { color }）",
+ "1lyvyeg0": "同时设置两项",
+ "h2bxtz54": "为 true 时没有 ripple；可绑定到元素的禁用状态",
+ "vy02nzs4": "任意 CSS 颜色或 token（var(--color-primary)）；默认为 currentColor",
+ "ae70i2sg": "把 ripple 绘制在此元素而不是宿主元素中，并按其形状裁剪（例如复选框周围的圆形层）。它接收宿主元素作为参数，因此 v-for 的各项可以指向自身的某个部分：(el) => el.querySelector('[data-pill]')",
+ "ctvp831e": "从中心而不是指针处扩散，与选择控件相同"
+}

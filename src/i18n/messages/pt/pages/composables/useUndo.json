@@ -1,0 +1,19 @@
+{
+ "l3aqd7ui": "Desfazer e refazer para as ações do seu app, com o snackbar “Desfazer” do Material depois de cada uma, do jeito que o Gmail diz “Conversa arquivada · Desfazer”. <0>run()</0> faz uma ação e lembra como revertê-la; <1>undo()</1> e <2>redo()</2> percorrem o histórico, também com Ctrl/Cmd+Z. Uma ação com <3>commit</3> só se torna definitiva quando Desfazer deixa de ser oferecido, então uma exclusão pode esperar antes de avisar seu servidor.",
+ "3d7laqpa": "Tarefas",
+ "8nw7umle": "Exclua uma tarefa: ela some na hora, e a solicitação abaixo só é enviada quando o snackbar fecha (ou quando você exclui outra). Desfaça pelo snackbar, pelos botões ou com Ctrl+Z; marcar uma tarefa também pode ser desfeito, sem snackbar.",
+ "fkh1gk57": "Retorna as funções abaixo. Chame-o no setup de um componente",
+ "tft9odyv": "Faz a ação e a lembra. Com label, mostra um snackbar com Desfazer",
+ "4bglbe9g": "Reverte a última ação",
+ "azqsuwfh": "Faz de novo a última ação desfeita",
+ "l8ih6aqr": "Esquece o histórico e efetiva o que estiver esperando",
+ "4ar77n3k": "Para ativar os botões Desfazer e Refazer",
+ "3vnntt6p": "Faz a ação (de novo ao refazer)",
+ "bf62is95": "Reverte a ação",
+ "d8575qtt": "O que aconteceu (“Mensagem arquivada”), exibido em um snackbar com Desfazer. Sem ele, não há snackbar",
+ "d83qpz9h": "Torna a ação definitiva quando Desfazer deixa de ser oferecido (o snackbar fechou ou veio a próxima ação): a solicitação ao seu servidor, enquanto do só ocultou o item. Nunca é chamado se ela foi desfeita",
+ "h9sczdr0": "Máximo de ações guardadas (50)",
+ "o78znm6k": "Ctrl/Cmd+Z desfaz, Ctrl/Cmd+Shift+Z ou Ctrl+Y refaz, exceto em campos de texto. true (padrão) escuta na janela, um elemento só dentro dele, false em lugar nenhum",
+ "z3lfoiw8": "Quanto tempo o snackbar fica, em ms (6000)",
+ "pbvag28e": "Mostra o snackbar do seu jeito, p. ex., com showSnackbar() do MScaffold; resolva com true se Desfazer foi pressionado. Padrão: useToast()"
+}

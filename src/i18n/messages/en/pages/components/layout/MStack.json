@@ -1,0 +1,16 @@
+{
+ "h44908oj": "Flex stack with gap, alignment, and optional dividers between items.",
+ "o4c7ww6q": "Allow items to wrap",
+ "o5lt030l": "Horizontal Stack",
+ "ejznnhy3": "Row layout with gap and alignment control.",
+ "tj02ss6f": "Vertical Stack",
+ "thslt528": "Column layout stacking items vertically.",
+ "8tw3919q": "With Dividers",
+ "cnhw72xn": "Automatic dividers between stack items — the gap prop is ignored in favor of the divider's own spacing.",
+ "xhrr227u": "Stack direction",
+ "1kbhozvz": "Gap between items (ignored when divider is true)",
+ "uh6y8yg3": "Cross-axis alignment",
+ "ficwob8u": "Main-axis alignment",
+ "qcadmc61": "Show dividers between items instead of a gap",
+ "51jnnn66": "Use inline-flex"
+}

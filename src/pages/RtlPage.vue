@@ -95,7 +95,7 @@ export default defineNuxtConfig({
             </h2>
             <p class="max-w-[60ch] text-body-large opacity-90">
               The direction button in the top bar flips every page and demo; picking العربية in the language menu
-              does too. This page's own text stays in English.
+              does too.
             </p>
             <MButton
               size="md"

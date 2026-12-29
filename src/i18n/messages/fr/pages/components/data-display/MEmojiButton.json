@@ -1,0 +1,11 @@
+{
+ "apvbn0gl": "Un bouton à un seul emoji qui en fait défiler d’autres au hasard au survol (façon Discord) et émet au clic celui qui est affiché.",
+ "41eav78w": "Survol façon Discord",
+ "uk2x746g": "Survolez le bouton pour voir défiler des emojis au hasard. Cliquez pour déclencher.",
+ "yda7pwyt": "Emoji par défaut, affiché avant tout survol ou clic",
+ "z7vcpje5": "Taille de police de l’emoji en pixels (le bouton fait size + 12px)",
+ "aaldgxzq": "Libellé accessible — par défaut 'Emoji {emoji}'",
+ "gbqvetfx": "Passe à un emoji au hasard au survol (façon Discord)",
+ "lq17q20y": "Limite le tirage au hasard à l’id d’une catégorie (p. ex. 'smileys', 'animals') quand randomOnHover est activée",
+ "2xcey7wi": "Émis au clic avec l’emoji affiché (le dernier auquel le survol est arrivé)"
+}

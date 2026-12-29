@@ -1,0 +1,23 @@
+{
+ "2xmu3t11": "IDE 风格的工作区：区域可左右或上下拆分，层级不限（每条分隔线都是一个 MSplitter），每个部分是一组带标签页的面板（MEditorTabs）。把标签页拖出所在的行即可停靠：拖到另一组的左、右、上、下半边可拆分该组，拖到中间则加入它的标签页，拖到整个 layout 的边缘则沿边停靠，预览会弹到即将落下的位置。layout 是 <0>v-model</0> 中的普通 JSON 树，因此工作区可以保存和恢复；导出的 <1>dockMovePanel()</1>、<2>dockRemovePanel()</2> 等函数可在代码中修改它。不属于 M3 规范的组件。",
+ "nlgxkrh2": "工作区",
+ "i7299x43": "把一个标签页（比如 Terminal）从所在的行拖到编辑器的右半边，或拖到工作区的最边缘。拖动分隔线试试。双击标签行的空白处，或使用它的 ⤢ 按钮，可将该组最大化（按 Escape 恢复）。右键点击标签页，可用“向右拆分”/“向下拆分”，无需拖动。Layout JSON 面板实时显示 v-model 的变化；Save layout 和 Restore 将其保存在 localStorage 中。按 Escape 取消拖动。",
+ "v1haiqlv": "窄屏：单个标签行",
+ "pgycgv53": "宽度低于 compactWidth（默认 600px）时，拆分会让位给包含所有面板的单个标签行，因此工作区在手机上依然可用。layout 本身会保留，等空间足够时恢复。",
+ "4ziepudy": "layout 函数",
+ "o9ptofm4": "操作这棵树的纯函数，各自返回一棵新树：<0>dockMovePanel(layout, panel, targetGroup | null, zone)</0>、<1>dockRemovePanel(layout, panel)</1>、<2>dockAddPanel(layout, panel, group?)</2>、<3>dockSetActive(layout, group, panel)</3>、<4>dockSetPanels(layout, group, panels)</4>、<5>dockSetRatio(layout, path, ratio)</5>；另有 <6>dockGroups()</6>、<7>dockPanelIds()</7> 和 <8>dockFindPanel()</8> 用于读取。移到另一组的面板会在那里重新挂载；在组内切换标签页则保留其状态。",
+ "vw90jc7m": "layout：由拆分 { type: split, direction: horizontal | vertical, ratio?, children: [a, b] } 和组 { type: group, id, panels: string[], active? } 构成的树。它是普通 JSON：保存下来，再传回即可恢复",
+ "8kk61vb3": "{ id, title, icon?, iconColor?, dirty?, closable? }：各面板的标签页显示的内容",
+ "9uam8kcw": "标签页可在行内重新排序，拖出后可停靠到别处",
+ "disdpboc": "返回 false 可让面板保持打开（例如先询问是否保存）",
+ "9xoc21zi": "最大化的组的 id",
+ "5s13ia1q": "宽度小于该值（px）时，所有面板合并到一个标签行",
+ "6tq2vj9g": "拆分中一侧的最小占比，以百分比表示",
+ "5ribmqej": "面板的内容，按其 id 命名",
+ "cfbdipz1": "没有专属 slot 的面板",
+ "t242tvya": "没有打开任何面板时显示",
+ "5kkrcyxp": "layout 变化时触发：放下、拖动分隔线，或标签页重新排序、打开、关闭",
+ "4cgo0h3a": "组最大化或恢复时触发",
+ "kcule8h1": "面板关闭时触发（在 beforeClose 同意之后）",
+ "38fqyayx": "通过拖动或菜单停靠面板时触发（target 为 null：layout 的边缘）"
+}

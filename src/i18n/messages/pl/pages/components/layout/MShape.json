@@ -1,0 +1,15 @@
+{
+ "o7zx6vwx": "Przycina swoją treść – albo bez treści renderuje wypełniony kształt – do jednego z 35 prawdziwych „ekspresywnych” kształtów Material 3. Zmiana <0>shape</0> przekształca go na sprężynie w nowy kontur, zamiast przełączać skokowo.",
+ "wny2l3sg": "Przekształcanie po kliknięciu",
+ "19ju72y1": "Prawdziwa fizyka sprężyny w każdej klatce, nie przejście CSS – kliknij kształt.",
+ "5n6jcrz7": "Przycinanie treści",
+ "ew2kvezd": "Gdy wypełnisz slot domyślny, MShape przycina wszystko, co jest w środku – obraz, gradient, cokolwiek – w pełni responsywnie, bez sztywnej ramki w pikselach.",
+ "t5jsmewd": "Playground",
+ "qzofgm26": "Wybierz kształt, dostosuj szybkość przekształcania i przełącz animate, aby poczuć sprężynę.",
+ "p9l0ytao": "Wszystkie 35 kształtów",
+ "pqjchvhu": "Pełny katalog MaterialShapes.kt.",
+ "f76gut15": "Jeden z 35 ekspresywnych kształtów M3 – np. 'Cookie9Sided', 'Clover4Leaf', 'Gem', 'Sunny', 'Heart'",
+ "81oi7xzn": "Wypełnienie SVG używane tylko wtedy, gdy slot domyślny jest pusty (ozdobny pełny kształt) – to nie background-color, więc koloruj go klasą text-* lub bezpośrednio propem fill, a nie bg-*",
+ "17my2cdh": "Przekształca na sprężynie w nowy kontur, gdy zmienia się shape – false przełącza natychmiast",
+ "yrvmk96u": "Mnożnik szybkości sprężyny przekształcania. Skaluje razem sztywność i tłumienie, więc sprężyna zachowuje charakter, a jest tylko szybsza lub wolniejsza"
+}

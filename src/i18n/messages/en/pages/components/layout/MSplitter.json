@@ -1,0 +1,13 @@
+{
+ "a5k3942p": "Two resizable panels divided by a draggable bar with Material 3's drag handle (MDragHandle) on it. The handle grows and darkens while you hold it, and it also works from the keyboard: focus it with Tab, then use the arrow keys (Shift for steps of 10%) or Home/End.",
+ "u610ynab": "Horizontal Splitter",
+ "bowd2mkk": "Drag the handle to resize two panels side by side.",
+ "5itmn51u": "Vertical Splitter",
+ "ccigyvon": "Top and bottom panels with vertical dragging.",
+ "euir1f3g": "Split direction",
+ "15gxbnsm": "Initial split percentage",
+ "z2ldv2ik": "Minimum panel percentage",
+ "gruw8aap": "Maximum panel percentage",
+ "rp05qrhv": "Content for the first (left/top) panel",
+ "61q8yn1w": "Content for the second (right/bottom) panel"
+}

@@ -1,0 +1,19 @@
+{
+ "6zu9vo2y": "Nadmiar opcji",
+ "09maka7c": "Dolny pasek aplikacji z Material 3: nawigacja i najważniejsze działania u dołu małych ekranów, z opcjonalnym FAB-em na końcu. Z <0>flexible</0> to elastyczny dolny pasek aplikacji z Material 3 Expressive, niższy, z działaniami rozłożonymi na całej szerokości. Może się chować, gdy treść przewija się w dół.",
+ "t3do71sh": "Dolny pasek aplikacji z FAB-em",
+ "n4zgpva7": "Wysokość 80px na surface-container, działania na początku i FAB na końcu. FAB przyjmuje drugorzędny kolor paska i leży na nim płasko.",
+ "ibg065ok": "MAppBarRow jako treść paska (BottomAppBarWithOverflow z Compose): działania, które nie mieszczą się obok FAB-u, trafiają do menu ⋮. Przeciągnij róg ramki.",
+ "t0vqnfsj": "Elastyczny dolny pasek aplikacji",
+ "5bko7xdu": "Elastyczny pasek z M3 Expressive: 64px, z działaniami rozłożonymi na całej szerokości. Wybierz sposób ich rozmieszczenia; drugi pasek to żywy wariant na primary-container.",
+ "l4q7qt80": "Ukrywanie przy przewijaniu (exit-always)",
+ "ryx4aprv": "Przewiń listę: pasek zwija się, gdy treść idzie w dół, i wraca, gdy idzie w górę, a swoje miejsce oddaje liście. Zatrzymaj się w połowie, a dociągnie się do bliższego położenia. Bez scroll-target podąża za oknem.",
+ "tcrvom0g": "FlexibleBottomAppBar z M3 Expressive: 64px zamiast 80px, boczne odstępy wewnętrzne 16px, działania rozłożone na całej szerokości paska, bez slotu na FAB",
+ "y95ly3dm": "Sposób rozłożenia działań; fixed wyśrodkowuje je z odstępem 32px między ich obszarami 48px (40px między przyciskami z ikoną), czyli FlexibleFixedHorizontalArrangement z Compose",
+ "7nhprogz": "Kolor kontenera: surface-container albo kontener wybranego koloru dla żywego paska",
+ "ra5u2y9a": "exit-always zwija pasek, gdy treść przewija się w dół, i przywraca go, gdy przewija się w górę; zatrzymany w połowie dociąga się do bliższego położenia",
+ "kmj8fgjw": "Za czym podąża exit-always: element lub wskazujący go selektor CSS",
+ "lzzvbef5": "Przy exit-always przeciągnięcie samego paska w dół go zwija, a w górę przywraca, po czym pasek nabiera rozpędu i dociąga się jak przy przewijaniu (appBarDragModifier z Compose). Pasek przejmuje gest: przeciąganie rozpoczęte na nim nie przewija strony. false to wyłącza",
+ "a04jro0i": "Działania, zwykle komponenty MIconButton",
+ "8dgqyr3q": "FAB na końcu standardowego paska. MFab staje się tu drugorzędny i traci cień, jak FAB dolnego paska aplikacji w M3"
+}

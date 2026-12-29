@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Tryb zaznaczania",
+ "41nirvgb": "Handler, z wartościami domyślnymi",
+ "ixokdh3l": "Handler i jego ustawienia",
+ "vt3ywa6p": "Nieaktywna, gdy true",
+ "dfvscqbn": "Wywołuje funkcję, gdy element zostanie naciśnięty i przytrzymany palcem, rysikiem lub myszą. Długo naciśnięty przycisk nie wywołuje dodatkowo kliknięcia, menu długiego naciśnięcia przeglądarki się nie otwiera, a ruch palca (przewijanie) anuluje całość.",
+ "l81q0vkf": "Kliknij przycisk, a potem naciśnij go i przytrzymaj. Atrybut data-long-pressing zmniejsza go w trakcie przytrzymywania.",
+ "hc4z1xm9": "Typowy wzorzec w telefonie: przytrzymanie zdjęcia rozpoczyna zaznaczanie, a potem zaznaczają już zwykłe dotknięcia. Przewijanie siatki go nie uruchamia.",
+ "gejtqd4l": "Liczy się tylko przycisk główny (lewy przycisk myszy, dotyk, rysik). Handler dostaje zdarzenie <0>pointerdown</0>, od którego zaczęło się naciśnięcie, aby znać jego pozycję",
+ "qvicp80h": "Po wywołaniu kliknięcie kończące naciśnięcie jest pochłaniane, podobnie jak menu kontekstowe przeglądarki (oraz menu kopiowania/udostępniania w iOS)",
+ "uiiou8mg": "Przy dotyku przewijanie przesuwa palec poza tolerancję, więc przewijanie listy elementów z długim naciśnięciem ich nie uruchamia",
+ "mn52cfgl": "Co przyjmuje v-long-press",
+ "uhbkeml4": "Wywoływany, gdy naciśnięcie trwa wystarczająco długo, ze zdarzeniem pointerdown, od którego się zaczęło",
+ "mc9wmqqd": "Jak długo trzeba przytrzymać, w ms (domyślnie 500)",
+ "z3tp316c": "Jak daleko (px) może przesunąć się wskaźnik, zanim zostanie to uznane za przewijanie lub przeciąganie i anuluje naciśnięcie (domyślnie 10)",
+ "wkvf366w": "Krótka wibracja przy wywołaniu, jeśli urządzenie ją obsługuje (domyślnie true)",
+ "1294cq9t": "Także myszą (domyślnie true); false oznacza tylko dotyk i rysik"
+}

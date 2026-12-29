@@ -1,0 +1,23 @@
+{
+ "b7554890": "Um mapa de uma conversa com IA que se ramifica. Editar uma mensagem ou gerar uma resposta novamente adiciona uma versão em vez de substituí-la; ele desenha cada mensagem como um ponto (as suas e as do assistente em cores próprias), uma linha por turno, as versões deslocadas para o lado e, em primary, a conversa que está na tela. Clique em um ponto, ou percorra a árvore com as setas e Enter, para ir a esse ramo. <0>MBranchNavigator</0> é o controle “‹ 2/3 ›” abaixo de cada mensagem, e funções auxiliares puras (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) trabalham com a mesma lista plana. Não é um componente do M3.",
+ "v0brl0sk": "Ramos de um plano de viagem",
+ "oaqf86dk": "A conversa segue a folha ativa. Use as setas abaixo de uma mensagem para trocar de versão, gere novamente a última resposta para adicionar uma, ou clique em um ponto do mapa.",
+ "zsqlgp90": "Funções auxiliares",
+ "pfujojjs": "Funções puras exportadas da entrada principal, sobre a mesma lista de <0>ConversationNode</0> (sem precisar do Vue).",
+ "ql3plpzu": "As mensagens: { id, parentId, role?, content? }, uma lista plana em que cada uma aponta para a mensagem que ela segue",
+ "963j36ll": "A folha ativa: o fim da conversa que está na tela (padrão: a folha mais recente da primeira raiz)",
+ "8v0ao3bs": "Espaço entre as colunas, em px",
+ "psfzk90n": "Espaço entre as linhas, em px",
+ "byelro43": "Diâmetro dos pontos, em px",
+ "ky3lsgpj": "Um ponto foi escolhido: a folha mais recente abaixo dele (ou a do caminho atual)",
+ "gkr9pwod": "Um ponto foi escolhido",
+ "e91gurkf": "Substitui o conteúdo de um ponto",
+ "lr0o8qoj": "As mensagens da raiz até uma folha",
+ "179lh6cd": "As versões de uma mensagem (mesmo pai), incluindo ela mesma",
+ "ro9pdz2f": "Qual versão uma mensagem é (a partir de 1)",
+ "ipdx93jd": "A folha a que se chega descendo, pelo filho no caminho de prefer ou, na falta dele, pelo mais recente",
+ "n9717bk8": "A nova folha ativa depois de mover uma mensagem delta versões",
+ "b4bjiz8k": "Adiciona uma nova versão de uma mensagem (uma edição, uma resposta gerada novamente) como sua irmã",
+ "x0apz1ch": "Uma coluna e uma linha para cada mensagem, para seu próprio desenho",
+ "wd57bi7q": "Mapas dos nós por id e dos filhos por id do pai"
+}

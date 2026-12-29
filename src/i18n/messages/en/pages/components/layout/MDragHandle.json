@@ -1,0 +1,9 @@
+{
+ "hu7lk6kh": "Material 3's drag handle: the small capsule people drag to resize or move something, most often the divider between two panes. At rest it's a thin outline-colored pill; while held or dragged it grows and turns on-surface. It only draws the handle: the dragging is yours to implement (MSplitter uses it for its divider).",
+ "r0gu5k4j": "Orientations",
+ "8qycw5mp": "Press and hold a handle to see its pressed look.",
+ "09d1t4ev": "Resizing a Pane",
+ "1867l4gy": "Put the handle in the 24px space between two panes and pass dragging while the pointer is down.",
+ "xdztmrbr": "vertical is a tall capsule, for dragging sideways (between side-by-side panes); horizontal is a wide one, for dragging up and down",
+ "9ndkx45e": "Show the dragged look while the parent is dragging"
+}

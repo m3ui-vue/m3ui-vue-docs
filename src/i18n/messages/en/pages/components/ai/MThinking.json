@@ -1,0 +1,14 @@
+{
+ "iz47qimu": "A model's reasoning collapsed to one line: \"Thinking…\" with a shimmer while it runs, \"Thought for 12s\" once it's done, opening to the reasoning text. The time is measured from when <0>status</0> turns <1>running</1> until it changes, or comes from <2>duration</2>. Labels come from the locale. Not an M3 component; built from M3 parts.",
+ "gguq99y7": "Thinking, then done",
+ "o6cstxqh": "Start it and open the header to watch the reasoning stream in; once it's done the label says how long it took.",
+ "cith1o12": "Still reasoning (the label shimmers), or finished",
+ "61qo33q9": "The reasoning text, or use the default slot. With neither, the header doesn't open",
+ "t5kcescb": "How long it took, in ms. Unset: measured while status is running",
+ "yeh2u7ha": "Replaces \"Thinking…\" / \"Thought for {duration}\"",
+ "c7naq0o8": "Material Symbol before the label; empty for none",
+ "1lbcl0cv": "Open or collapsed",
+ "dtkv5kbd": "Opened or collapsed",
+ "dq8lf0yf": "The reasoning, instead of the content text",
+ "zbekwvk6": "Replaces the leading icon"
+}

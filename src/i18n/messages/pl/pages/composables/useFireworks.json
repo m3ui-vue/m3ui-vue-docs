@@ -1,0 +1,18 @@
+{
+ "slioqx5i": "Rakiety, które wznoszą się od dołu ekranu i wybuchają: klasycznie, z iskrami lecącymi ze środka we wszystkie strony, ciągnącymi smugi i opadającymi w miarę gaśnięcia, albo ułożonymi wzdłuż ekspresywnych kształtów Material 3: pierścieni, serc, kwiatów, gwiazd. W kolorach twojego motywu, na wielkie chwile: kamień milowy, premierę, nowy rok. Korzysta z tego samego canvasu nad stroną co useConfetti; canvas ignoruje kliknięcia i czytniki ekranu, a znika, gdy zgaśnie ostatnia iskra. Gdy w systemie włączono ograniczony ruch, nic się nie dzieje.",
+ "tfegieqv": "Kilka rakiet wystrzelonych jedna po drugiej: głównie klasyczne wybuchy, od czasu do czasu jakiś kształt.",
+ "ix2k70qy": "Ile rakiet",
+ "t74exyrg": "count określa, ile rakiet poleci w górę, jedna po drugiej.",
+ "emqmq2sy": "Kształty i kolory",
+ "caegfzkn": "Wybierz wygląd wybuchów, klasyczny lub w kształcie, oraz ich kolory.",
+ "3wceu2f6": "Pokaz, który trwa",
+ "fy27dyy9": "Z duration rakiety startują przez podany czas, a count oznacza ich liczbę na sekundę. Infinity działa, dopóki nie wywołasz funkcji zwróconej przez launch().",
+ "44pfty7j": "Najlepiej wyglądają na ciemnej powierzchni: w trybie jasnym blade kolory kontenerów zlewają się ze stroną. Aby pokaz był wyrazistszy, podaj własne kolory (albo używaj go w trybie ciemnym).",
+ "5fmoetcn": "Zwraca launch(). launchFireworks(options?) to to samo w postaci zwykłej funkcji, do użycia poza komponentami",
+ "9k9r9bkx": "Wystrzeliwuje z dołu ekranu rakiety, które wybuchają wysoko w górze. Zwraca funkcję, która wcześniej kończy pokaz z duration; to, co jest już w powietrzu, dolatuje do końca",
+ "2dhqkn8v": "Liczba rakiet (6, wystrzelonych w ciągu około półtorej sekundy); z duration: liczba rakiet na sekundę",
+ "f6kyr3zm": "Wygląd wybuchów, losowany osobno dla każdego: 'classic' (iskry lecące ze środka, ciągnące smugi i opadające w miarę gaśnięcia) albo kształt MShape, wzdłuż którego układają się iskry: Circle (pierścień z mniejszym w środku), Heart, Flower, Sunny, Clover4Leaf… Domyślnie: głównie klasyczne, od czasu do czasu jakiś kształt",
+ "l5iaaqt4": "Dowolne kolory CSS, jeden na wybuch (czasem dwa). Domyślnie: primary, secondary, tertiary i ich kontenery",
+ "mb6diur6": "Promień wybuchu w px. Domyślnie: jedna szósta krótszego boku ekranu, od 70 do 180",
+ "w8jwts7z": "Jak długo mają startować rakiety, w ms; count oznacza wtedy liczbę rakiet na sekundę. Infinity działa do wywołania zwróconej funkcji stop()"
+}

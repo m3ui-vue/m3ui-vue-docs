@@ -1,0 +1,14 @@
+{
+ "bt2xnmw2": "Placement prédéfini dans un coin ou sur un bord",
+ "8mtcymgj": "Distance aux bords avec placement (s’applique aux deux axes)",
+ "0jwi15vk": "Décalage horizontal — remplace offset sur l’axe X",
+ "v8f3u6r4": "Décalage vertical — remplace offset sur l’axe Y",
+ "mctq5pqu": "Décalage à droite",
+ "xru168f6": "Décalage en bas",
+ "ydcyhucv": "Met tous les côtés à 0",
+ "wa41k6h4": "La même API que MAbsolute, mais avec <0>position: fixed</0>. Positionne les éléments par rapport à la fenêtre d’affichage, et non à un ancêtre positionné.",
+ "qbtdr56n": "Positionnement fixe",
+ "quglx8jg": "Utilisez MFixed pour fixer des éléments à la fenêtre d’affichage. Prend en charge les mêmes props placement, offset, offsetX et offsetY que MAbsolute.",
+ "r2z3b0l7": "Décalage en haut (nombre = px)",
+ "zqechkmx": "Décalage à gauche"
+}

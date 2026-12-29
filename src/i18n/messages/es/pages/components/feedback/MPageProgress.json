@@ -1,0 +1,17 @@
+{
+ "ifvdob97": "Altura de las barras en px",
+ "fvwhcgob": "Color de las barras",
+ "4jtzx3mh": "Una barra fina fijada al borde superior o inferior del viewport para el estado de carga de la página o la ruta: conectada automáticamente a vue-router por defecto, o controlada del todo a mano con usePageProgress().",
+ "ga8vz55q": "Conectada automáticamente al router de este sitio",
+ "w537ab99": "Montada una sola vez en App.vue con la prop auto por defecto. Navega a cualquier parte de esta documentación (también con el botón de abajo) y la barra se anima sola mediante los hooks beforeEach/afterEach de vue-router. No hay que conectar nada más: basta con poner el componente en tu layout raíz. Cambia position abajo para mover la barra real entre los bordes superior e inferior de la página.",
+ "46jtmtk0": "Control manual con usePageProgress()",
+ "aii7nkgt": "El mismo estado compartido que MPageProgress lee internamente: llama a start() cuando empieza el trabajo, a done() cuando termina, o a set(pct) si conoces el progreso real (p. ej., una subida). Útil sin vue-router, o junto a él para cargas que no son de navegación (un fetch, un trabajo en segundo plano).",
+ "1i77jddu": "Borde del viewport al que se fija la barra",
+ "kd4k9g95": "Se conecta automáticamente a beforeEach/afterEach/onError de vue-router cuando detecta un router en la instancia de la app. Ponla en false para controlarla solo con usePageProgress().",
+ "swyqzop1": "Objeto devuelto: estado compartido a nivel de módulo, así que MPageProgress y todos los lugares que lo usan están sincronizados",
+ "812wwl3n": "Porcentaje actual (0–100), en la práctica de solo lectura",
+ "rh3ltlur": "Si la barra está visible o animándose en este momento",
+ "3fwz7nzg": "Inicia (o reinicia) la barra en 5% y la acerca poco a poco a 90% mientras termina el trabajo real",
+ "us7ni2ix": "Fija un porcentaje explícito, para quien conoce el progreso real (p. ej., una subida)",
+ "drugs9qj": "Completa la barra hasta 100% y la desvanece"
+}

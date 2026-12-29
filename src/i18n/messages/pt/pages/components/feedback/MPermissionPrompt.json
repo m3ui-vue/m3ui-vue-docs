@@ -1,0 +1,16 @@
+{
+ "f60qli2b": "A pergunta",
+ "nwz7rpx2": "Explica por que o app precisa de uma permissão antes que o sistema a peça, como recomenda o Android: uma caixa de diálogo M3 com o ícone da permissão, para que ela serve, <0>Continuar</0> (e depois o pedido do próprio sistema) e <1>Agora não</1>. Quando o usuário já a negou em definitivo, o sistema para de perguntar, então <2>denied</2> a transforma na saída: o que mudar e <3>Abrir configurações</3>. Construído sobre o MDialog; não é um componente da especificação do M3. Em um app Capacitor, <4>usePermission()</4> o controla a partir das chamadas de permissão do próprio plugin.",
+ "6g6d94px": "Antes de pedir",
+ "4hfju8ew": "Peça quando o recurso precisar dela, não ao iniciar. Alterne denied para ver o estado negado em definitivo.",
+ "jc21bs7w": "O Material Symbol da permissão (photo_camera, location_on, notifications, mic…)",
+ "p22xg0mb": "O que o app faz com ela, em uma ou duas frases",
+ "lvu0gs0z": "Negada em definitivo: o sistema não vai perguntar de novo, então oferece as configurações em vez de Continuar",
+ "fneacwar": "O texto depois de negada (padrão: text)",
+ "uzpkri3w": "Esconde Abrir configurações quando o app não consegue abri-las (e então o único botão é Fechar)",
+ "v92ljj2a": "Substitui o texto (uma lista do que a permissão possibilita, uma ilustração)",
+ "35mf1322": "Todos os botões a fecham primeiro, então o pedido do sistema nunca abre por cima dela",
+ "6i7jq4gv": "Continuar: o momento de pedir ao sistema",
+ "ifb61ep3": "Agora não, Escape, voltar ou o scrim",
+ "7jrtumwi": "Abrir configurações (só com denied)"
+}

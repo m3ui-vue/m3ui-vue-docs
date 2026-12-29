@@ -1,0 +1,19 @@
+{
+ "ph95mk01": "Ładuje plik PDF przez pdf.js i udostępnia to, czego potrzebuje przeglądarka dokumentów: strony i ich rozmiary, konspekt, metadane, wyszukiwanie tekstu na wszystkich stronach, miniatury, pobieranie i drukowanie oraz obsługę hasła. Na nim zbudowano MPdfViewer; użyj go do siatki miniatur, wyszukiwania lub własnej przeglądarki. Dostępny z punktu wejścia <0>/pdf</0>, przy zainstalowanym <1>pdfjs-dist</1>.",
+ "fqztn0fi": "Miniatury i wyszukiwanie",
+ "qpmd3j1g": "Każda strona jako obraz oraz wyszukiwanie w całym dokumencie, z każdym trafieniem w kontekście.",
+ "pbddao2d": "Plik PDF; nowy zastępuje dokument",
+ "x4q6cbxj": "Hasło do wypróbowania na początek (resztą zajmuje się needsPassword)",
+ "35s478kr": "Wysyła pliki cookie, gdy URL jest z innego źródła (cross-origin)",
+ "bmdalfka": "URL workera pdf.js albo jednorazowe setPdfWorker() dla całej aplikacji",
+ "qthio35j": "Obiekt proxy dokumentu z pdf.js i moduł pdfjs-dist, po załadowaniu",
+ "dcd0slv3": "Stan ładowania, postęp pobierania (od 0 do 1) i błąd",
+ "wzn1dvve": "Obsługa hasła zaszyfrowanego pliku",
+ "r0mnogoq": "Liczba stron i rozmiar każdej strony w punktach (uzupełniany w tle)",
+ "v4jih8ad": "Zakładki dokumentu z ustalonymi stronami; tytuł, autor, daty…",
+ "204ujvw8": "Wszystkie trafienia na wszystkich stronach, z kontekstem (domyślnie bez rozróżniania wielkości liter i znaków diakrytycznych)",
+ "n0p83s61": "Obraz strony jako URL obiektu, zapisany w pamięci podręcznej",
+ "w4mkvptf": "Zindeksowany tekst strony albo obiekt proxy strony z pdf.js",
+ "9ixdnqsu": "Zamienia cel linku na stronę",
+ "mog102oc": "Bajty pliku; zapisanie go; wydrukowanie"
+}

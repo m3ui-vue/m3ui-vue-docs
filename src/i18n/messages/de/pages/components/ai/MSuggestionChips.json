@@ -1,0 +1,12 @@
+{
+ "1es0z4yq": "Prompt-Vorschläge als Vorschlags-Chips von M3: eine seitlich scrollende Zeile (unter einem Eingabebereich) oder auf so viele Zeilen umbrochen wie nötig (in einem leeren Chat). Wer einen wählt, löst seinen Prompt aus, der von der kurzen Beschriftung abweichen kann.",
+ "ua498jin": "Scrollend und umbrochen",
+ "haf19cvv": "Wisch oder scroll die erste Reihe zur Seite; die zweite bricht um. Der gewählte Prompt erscheint darunter.",
+ "zmgyg5on": "Strings oder { label, value?, icon? }, wobei value der gesendete Prompt ist (Standard: label)",
+ "ogt5ouu5": "Eine seitlich scrollende Zeile oder umbrochene Zeilen",
+ "5qpzzexf": "Erhöhte statt umrandeter Chips, für unruhige Hintergründe",
+ "wf5uzzlq": "Deaktiviert alle Chips",
+ "3sb855pb": "Der barrierefreie Name der Gruppe (Standard: „Vorschläge“ aus der Locale)",
+ "206vglhi": "Ein Vorschlag wurde gewählt",
+ "xuwhmn3g": "Ersetzt den Inhalt eines Chips"
+}

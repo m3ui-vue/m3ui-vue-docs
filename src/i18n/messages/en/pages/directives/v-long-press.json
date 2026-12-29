@@ -1,0 +1,18 @@
+{
+ "13f6c3rr": "Selection mode",
+ "41nirvgb": "The handler, with the defaults",
+ "ixokdh3l": "The handler and its settings",
+ "vt3ywa6p": "Off while true",
+ "dfvscqbn": "Calls a function when an element is pressed and held, with a finger, a pen or the mouse. A long-pressed button doesn't also click, the browser's own long-press menu stays closed, and moving the finger (a scroll) cancels it.",
+ "l81q0vkf": "Click the button, then press and hold it. The data-long-pressing attribute shrinks it while you hold.",
+ "hc4z1xm9": "The usual pattern on a phone: holding a photo starts selecting, after which taps select. Scrolling over the grid doesn't trigger it.",
+ "gejtqd4l": "Only the primary button counts (left click, touch, pen). The handler gets the <0>pointerdown</0> that started the press, for its position",
+ "qvicp80h": "Once it fires, the click the press ends in is swallowed, and so is the browser's context menu (and iOS's copy/share callout)",
+ "uiiou8mg": "On touch, a scroll moves the finger past the tolerance, so scrolling over a list of long-pressable items doesn't trigger them",
+ "mn52cfgl": "What v-long-press accepts",
+ "uhbkeml4": "Called once the press has been held long enough, with the pointerdown that started it",
+ "mc9wmqqd": "How long to hold, in ms (default 500)",
+ "z3tp316c": "How far (px) the pointer may move before it counts as a scroll or a drag and cancels (default 10)",
+ "wkvf366w": "A short vibration when it fires, where the device supports it (default true)",
+ "1294cq9t": "Also with a mouse (default true); false is for touch and pen only"
+}

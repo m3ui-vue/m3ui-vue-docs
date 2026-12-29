@@ -1,0 +1,16 @@
+{
+ "285w5id2": "Der Ladeindikator von M3 Expressive – morpht fortlaufend zwischen abgerundeten Formen (Soft Burst, Cookie, Fünfeck, Pille, Sonne, Oval), angetrieben von einer unterdämpften Feder, und dreht sich dabei langsam. Es gibt ihn schlicht und mit Container (auf einem Kreis). Die Formen sind die echten Polygone der MaterialShapes, so wie Compose sie zeichnet.",
+ "aaja9z38": "Ladeindikatoren",
+ "w0upuqqb": "Eine schlichte Form in jeder Farbe und die Variante mit Container (auf einem Kreis).",
+ "bzc4rf14": "Die Prop size bestimmt die Gesamtgröße (mit Container wird die aktive Form darin proportional verkleinert).",
+ "vx0jsrjm": "Mit progress (0 bis 1) zeigt der Indikator, wie weit eine Aufgabe ist, wie der bestimmte LoadingIndicator in Compose: ein Kreis, der zum Soft Burst heranwächst und sich dabei eine halbe Drehung gegen den Uhrzeigersinn dreht. Schlicht oder mit Container.",
+ "q1e8wl1l": "Eigene Formen",
+ "m9rd7cy3": "shapes nimmt eine beliebige Folge von MaterialShapes-Namen, wie LoadingIndicator(polygons) in Compose: Der unbestimmte Indikator durchläuft sie in einer Schleife (die letzte morpht zurück zur ersten), der bestimmte geht mit wachsendem progress von der ersten zur letzten.",
+ "cnspph1a": "Gesamtgröße in px. Die aktive Form sitzt mit etwas Rand darin (Verhältnis 38/48), mit contained wird sie auf 55 % von size skaliert.",
+ "h5eu88tt": "Setzt die Form in einen gefüllten Kreis als Container und färbt sie in der Rolle OnXContainer statt in der einfachen Rolle X",
+ "y2txxgjj": "Farbe der aktiven Form (und des Containers bei contained)",
+ "8dyw1rks": "Aria-Label für die Rolle status des Indikators – ohne Angabe der Text der Locale („Laden“)",
+ "heykyy33": "Macht ihn zu einem bestimmten Indikator (LoadingIndicator(progress) in Compose): 0 bis 1, wird auf den Bereich begrenzt. Ein Kreis morpht zum Soft Burst und dreht sich beim Wachsen um bis zu 180° gegen den Uhrzeigersinn; Änderungen gleiten mit ProgressIndicatorDefaults.ProgressAnimationSpec hinein. Für assistive Technologien ein progressbar. Lass die Prop weg, um die unbestimmte Schleife zu erhalten",
+ "gmz6j7o4": "Ob eine Änderung von progress weich hineingleitet oder sofort gezeichnet wird (für einen Wert, der schon etwas Direktem wie einem Finger folgt)",
+ "k8udyvzz": "Deine eigene Folge von M3-Formen (die MaterialShapes-Namen, die auch MShape annimmt, mindestens zwei) anstelle der sieben Standardformen, wie LoadingIndicator(polygons) in Compose: in einer Schleife oder mit progress über den Bereich verteilt von der ersten zur letzten. Wie die Standardformen aus den echten Polygonen gezeichnet"
+}
