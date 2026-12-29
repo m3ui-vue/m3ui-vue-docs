@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "상태",
- "daxa0df1": "키를 입력할 때마다 발생. v-model에 사용",
- "ynln8yey": "사용자가 입력을 멈춘 뒤 debounce ms가 지나면 발생(debounce가 0보다 클 때만)",
  "osyoxdrn": "네이티브 name. MForm에서 이 필드의 키로도 사용",
+ "ynln8yey": "사용자가 입력을 멈춘 뒤 debounce ms가 지나면 발생(debounce가 0보다 클 때만)",
+ "daxa0df1": "키를 입력할 때마다 발생. v-model에 사용",
  "251ra38l": "떠오르는 레이블이 있는 표준 한 줄 또는 여러 줄 텍스트 입력입니다. 채움과 윤곽선 스타일이 있습니다.",
  "5d33fk7b": "채움과 윤곽선 스타일.",
  "632ukyag": "앞쪽 콘텐츠",

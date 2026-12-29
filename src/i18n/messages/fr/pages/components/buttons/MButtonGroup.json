@@ -38,7 +38,6 @@
  "3uc9ohz5": "Une option kind: 'toggleable' demande un nouvel état coché",
  "l5kcglxt": "Le contenu d’une option kind: 'custom' dans le groupe (le buttonGroupContent de Compose). Avec animateWidth sur l’option, donnez w-full à sa racine pour qu’elle suive l’agrandissement à l’appui",
  "7inh5lwt": "La ligne d’une option kind: 'custom' dans le menu à développer (le menuContent de Compose) ; close() ferme le menu",
- "oz7z494s": "Tab",
  "s187q1hb": "Sélection unique : entre dans le groupe sur le bouton sélectionné (ou le premier activé), puis en sort. Sélection multiple : passe par chaque bouton",
  "lyc7tmmw": "Sélection unique : bouton activé suivant / précédent, en le sélectionnant (en boucle ; ← → suivent le sens de la page)",
  "e2wdoqzo": "Espace / Entrée",

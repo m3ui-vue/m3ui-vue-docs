@@ -3,6 +3,10 @@
  "2gb0zfd5": "Media3's Material 3 video player: subtitles, chapters, gestures, keys, full screen, picture in picture and HLS.",
  "b39kvjzn": "An audio player: Media3's mini controller, or a full bar with shuffle, repeat, speed and volume.",
  "3je9ehxb": "Records voice notes with a live waveform; out as a Blob with duration and peaks.",
+ "btpb5512": "An audio waveform to seek in, with regions, trim handles, markers, zoom and a map.",
+ "o44tsy62": "A graphic equalizer: paint the bands, presets, preamp, bypass and the live spectrum behind them.",
+ "unu6g2fb": "An animation or video timeline: tracks of keyframes and clips, easing, snapping, loop and zoom.",
  "f2a6ljxc": "Takes a photo with the device's camera: preview, shutter, front / back, retake; out as a Blob.",
- "4wj3i3v0": "Reads QR codes and barcodes with the camera through an M3 viewfinder (BarcodeDetector, or your own reader)."
+ "4wj3i3v0": "Reads QR codes and barcodes with the camera through an M3 viewfinder (BarcodeDetector, or your own reader).",
+ "i8urqw2o": "Boxes, polygons, points and lines on an image, with labels, zoom and undo."
 }

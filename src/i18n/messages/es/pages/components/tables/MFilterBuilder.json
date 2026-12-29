@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Funciones auxiliares",
  "55ps4bix": "Un filtro visual: condiciones de campo · operador · valor, combinadas para que se cumplan todas o alguna, con grupos para mezclas como \"no terminada Y (Ana O más de 5 puntos)\". El tipo de cada campo determina sus operadores y su control (un campo de texto, un número, un selector de fecha, una selección múltiple). El filtro es JSON puro en un v-model; <0>filterRows()</0> lo aplica a las filas de cualquier tabla, o envíalo a tu servidor. Se acomoda según su propio ancho: las condiciones pasan a otra línea cuando es angosto.",
  "a0s83zgq": "Sobre una tabla",
  "e11xfhpv": "40 tareas inventadas en un MDataTable, filtradas mientras armas el filtro. Empieza con no terminada Y (asignada a Ana O más de 5 puntos): cambia una condición, agrega una o agrega un grupo.",

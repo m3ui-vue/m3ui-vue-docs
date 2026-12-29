@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Fonctions utilitaires",
  "55ps4bix": "Un filtre visuel : des conditions champ · opérateur · valeur, combinées pour que toutes ou au moins une correspondent, avec des groupes pour des mélanges comme « non terminé ET (Ana OU plus de 5 points) ». Le type de chaque champ détermine ses opérateurs et sa saisie (un champ de texte, un nombre, un sélecteur de date, une sélection multiple). Le filtre est du JSON simple dans un v-model ; <0>filterRows()</0> l’applique aux lignes de n’importe quel tableau, ou envoyez-le à votre serveur. Il se dispose selon sa propre largeur : les conditions passent à la ligne quand il est étroit.",
  "a0s83zgq": "Au-dessus d’un tableau",
  "e11xfhpv": "40 tâches inventées dans un MDataTable, filtrées à mesure que vous construisez. Au départ : non terminé ET (assigné à Ana OU plus de 5 points) ; changez une condition, ajoutez-en une, ou un groupe.",

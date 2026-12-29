@@ -17,7 +17,6 @@
  "uijays9x": "Líneas de la cuadrícula en las marcas de valor",
  "t5ab8wsa": "El grosor de una caja, como fracción del espacio de cada grupo",
  "6ogguxdm": "Opciones de Intl.NumberFormat para los valores (eje y tooltip)",
- "jr4irlks": "Idioma BCP-47 para los números; por defecto, el locale de la app",
  "nszajltf": "Tooltips con el puntero y el teclado, eventos hover / select",
  "087usc1b": "Nombre accesible; por defecto, \"Diagrama de caja\"",
  "ysg3oaa9": "Lleva las cajas a los datos nuevos con un resorte; con false (o con movimiento reducido) saltan",

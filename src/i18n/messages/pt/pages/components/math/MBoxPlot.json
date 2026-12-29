@@ -17,7 +17,6 @@
  "uijays9x": "Linhas da grade nas marcas de valor",
  "t5ab8wsa": "A espessura de uma caixa, como fração do espaço de cada grupo",
  "6ogguxdm": "Opções de Intl.NumberFormat para os valores (eixo e tooltip)",
- "jr4irlks": "Idioma BCP-47 dos números; padrão: o locale do app",
  "nszajltf": "Tooltips ao passar o cursor e pelo teclado, eventos hover / select",
  "087usc1b": "Nome acessível; padrão: “Diagrama de caixa”",
  "ysg3oaa9": "Leva as caixas aos novos dados com uma mola; com false (ou movimento reduzido), salta",

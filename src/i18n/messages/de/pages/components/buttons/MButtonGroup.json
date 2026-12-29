@@ -38,7 +38,6 @@
  "3uc9ohz5": "Eine Option mit kind: 'toggleable' fordert einen neuen aktivierten Zustand an",
  "l5kcglxt": "Inhalt einer Option mit kind: 'custom' in der Gruppe (Composes buttonGroupContent). Mit animateWidth an der Option gib dem Wurzelelement w-full, damit es das Wachsen beim Drücken mitmacht",
  "7inh5lwt": "Zeile einer Option mit kind: 'custom' im Überlaufmenü (Composes menuContent); close() schließt das Menü",
- "oz7z494s": "Tab",
  "s187q1hb": "Einfachauswahl: in die Gruppe auf den ausgewählten Button (oder den ersten nicht deaktivierten), dann hinaus. Mehrfachauswahl: jeder Button",
  "lyc7tmmw": "Einfachauswahl: der nächste / vorherige nicht deaktivierte Button, der dabei ausgewählt wird (läuft am Ende um; ← → folgen der Leserichtung der Seite)",
  "e2wdoqzo": "Leertaste / Enter",

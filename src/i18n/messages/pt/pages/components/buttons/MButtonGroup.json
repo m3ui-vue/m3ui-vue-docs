@@ -38,7 +38,6 @@
  "3uc9ohz5": "Uma opção kind: 'toggleable' pede um novo estado marcado",
  "l5kcglxt": "O conteúdo de uma opção kind: 'custom' no grupo (o buttonGroupContent do Compose). Com animateWidth na opção, dê w-full à raiz do conteúdo para que ela acompanhe o crescimento ao pressionar",
  "7inh5lwt": "A linha de uma opção kind: 'custom' no menu de transbordamento (o menuContent do Compose); close() fecha o menu",
- "oz7z494s": "Tab",
  "s187q1hb": "Seleção única: entra no grupo pelo botão selecionado (ou pelo primeiro que não esteja desativado) e depois sai. Seleção múltipla: cada botão",
  "lyc7tmmw": "Seleção única: o próximo botão / o anterior que não esteja desativado, selecionando-o (dá a volta; ← → seguem a direção da página)",
  "e2wdoqzo": "Espaço / Enter",

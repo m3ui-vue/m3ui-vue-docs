@@ -11,6 +11,12 @@
  "zjrm81gs": "The headline number, big: a rolling amount, trend chip, sparkline and expressive shapes on a tonal container.",
  "r9f20xdz": "A meter for dashboards: arc, semicircle, ring, linear and signal, with ranges and a needle.",
  "oypv61sg": "A small line, area or bar trend chart for next to a number, with no chart library.",
+ "7iuphvvv": "Flows between nodes, each link as wide as its value, with paths that light up on hover.",
+ "dczyh647": "Conversion funnel: tapered, smooth or bars, with drop-off, segments and a previous period.",
+ "1zbeu5s0": "Concentric progress rings, one per goal, that lap past 100%, with icons and a legend.",
+ "8jzt6724": "A hierarchy as nested rectangles sized by value, with zoom, breadcrumbs and color by branch or change.",
+ "w7kg3ady": "A hierarchy as rings: click an arc to zoom in, the middle to go back, with labels that fit.",
+ "0ixcaagr": "A matrix of values on a color scale, with totals, missing cells and headers that stay while it scrolls.",
  "u2g0as38": "A number whose digits roll to their new value on a spring, formatted for your locale.",
  "2thrwk9h": "A countdown to a date with rolling digits, in boxes or inline, with unit names in your language.",
  "odsaw3ww": "Text that types itself out and cycles through phrases behind a blinking caret.",
@@ -43,6 +49,7 @@
  "965j0vns": "A chat message bubble with sender, avatar, and read status.",
  "fz5uapfb": "Comments with nested replies, reactions, mentions, edit and delete.",
  "5dhbul4h": "A self-updating \"5 minutes ago\"-style relative timestamp.",
+ "nj4hkq6u": "Cuts text to a few lines, with Show more only when it's really cut; middle ellipsis for file names.",
  "145zgp3f": "A forecast: an hourly strip and a daily list whose low-high bars share one scale.",
  "dclezams": "An animated MShape character: moods, eyes that follow the pointer and blink, a speech bubble."
 }

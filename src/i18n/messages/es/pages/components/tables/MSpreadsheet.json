@@ -1,6 +1,7 @@
 {
  "yszkih96": "El nombre accesible de la cuadrícula",
  "vwgac8ho": "Fórmulas",
+ "n01321b4": "Delete, Backspace",
  "o909g3r4": "Una cuadrícula de celdas editable, como un pequeño Excel o Google Sheets: escribe en las celdas, selecciona rangos, copia y pega desde y hacia Excel, arrastra el controlador de relleno, usa fórmulas con referencias relativas o fijadas con <0>$</0>, deshacer, filas y columnas inmovilizadas, columnas de ancho ajustable. Solo se renderizan las filas a la vista. No es un componente de la especificación de M3: para mostrar filas en lugar de editar celdas, usa <1>MDataTable</1>.",
  "2r22s9zg": "Un pedido",
  "ktfz0bxq": "Cambia una cantidad o un precio: los totales se actualizan. Selecciona D2 y arrastra su esquina hacia abajo, o copia un bloque y pégalo en Excel.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Salta al borde de los datos, a los extremos de la fila, una página",
  "c42p0n6u": "Ctrl+C, Ctrl+X, Ctrl+V",
  "hha2pt9i": "Copia, corta y pega texto separado por tabulaciones: desde y hacia Excel, Google Sheets, LibreOffice",
- "n01321b4": "Delete, Backspace",
  "lk6qceqo": "Borra el contenido de la selección",
  "i2vlo58y": "Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y",
  "jzuhfr4t": "Deshace, rehace",

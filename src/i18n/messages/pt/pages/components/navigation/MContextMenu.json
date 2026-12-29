@@ -1,6 +1,5 @@
 {
  "4xyvckyt": "Menu de contexto",
- "o03g8wiy": "Home / End",
  "gain7516": "Um menu de contexto do botão direito composto com MMenuItem: as mesmas peças de item/divisor/submenu do MMenu, mas posicionado no cursor em vez de ancorado a um elemento acionador.",
  "b0njv9od": "Menu do botão direito composto com MMenuItem, no mesmo padrão do MMenu. Cada item final mostra um toast ao clicar, para você confirmar que o clique realmente chegou (antes isso falhava no toque dentro de um submenu).",
  "vr07d3b2": "Variante expressiva",

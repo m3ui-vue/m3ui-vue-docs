@@ -1,5 +1,4 @@
 {
- "jr4irlks": "BCP-47 language for the numbers; defaults to the app's locale",
  "nszajltf": "Hover and keyboard tooltips, hover / select events",
  "86b77v5w": "How a sample is spread out, as SVG with no chart library. Bins come from a rule, a count or your own edges; bars show counts, percents or a density, with an optional normal curve and mean / median lines. Hover a bar, or focus the chart and use the arrow keys, for its range and count; screen readers get the bins as a list. It fills its box (240px tall by default) and springs to new data. From <0>/math</0>, with the engine (<1>histogram</1>, <2>histogramEdges</2>, <3>binCount</3>).",
  "vni2nwqd": "Bins, Measure and the Normal Curve",

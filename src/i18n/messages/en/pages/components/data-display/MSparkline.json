@@ -1,5 +1,6 @@
 {
  "yip4cq59": "Interactive",
+ "erkyzl7y": "Spring to new data; false (or reduced motion) jumps",
  "b38tdxge": "A small trend chart, drawn as SVG with no chart library: a line, an area or bars, for next to a number in a stat card, a table or a list. It fills its box (size it with classes), and when the data changes the shape springs to the new values. Screen readers hear a summary of the data instead of the drawing.",
  "0tgwpb8n": "The same week as a line, an area and bars.",
  "jiv58prb": "Live Stat Cards",
@@ -18,6 +19,5 @@
  "nt0gfrgs": "A dashed reference line at this value: a target, yesterday's close",
  "zrd3t9do": "Follow the pointer with a dot and emit hover with the index under it",
  "hyjax014": "Accessible name; defaults to a summary of the data (first, last, low, high) in the app's language",
- "erkyzl7y": "Spring to new data; false (or reduced motion) jumps",
  "b3akewfl": "With interactive: the index of the point under the pointer, or null when it leaves"
 }

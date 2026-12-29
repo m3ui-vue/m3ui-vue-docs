@@ -1,6 +1,7 @@
 {
  "yszkih96": "Der barrierefreie Name des Rasters",
  "vwgac8ho": "Formeln",
+ "n01321b4": "Entf, Rücktaste",
  "o909g3r4": "Ein bearbeitbares Zellenraster, wie ein kleines Excel oder Google Sheets: in Zellen tippen, Bereiche auswählen, von und nach Excel kopieren und einfügen, den Ausfüllgriff ziehen, Formeln mit relativen und mit <0>$</0> fixierten Bezügen, Rückgängig, fixierte Zeilen und Spalten, anpassbare Spaltenbreiten. Gerendert werden nur die sichtbaren Zeilen. Keine Komponente der M3-Spezifikation: Um Zeilen anzuzeigen statt Zellen zu bearbeiten, verwende <1>MDataTable</1>.",
  "2r22s9zg": "Eine Bestellung",
  "ktfz0bxq": "Ändere eine Menge oder einen Preis: Die Summen ziehen nach. Wähle D2 aus und zieh die Ecke nach unten, oder kopiere einen Block und füge ihn in Excel ein.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Sprung zum Rand der Daten, an die Enden der Zeile, um eine Seite",
  "c42p0n6u": "Strg+C, Strg+X, Strg+V",
  "hha2pt9i": "Tabulatorgetrennten Text kopieren, ausschneiden und einfügen: von und nach Excel, Google Sheets, LibreOffice",
- "n01321b4": "Entf, Rücktaste",
  "lk6qceqo": "Die ausgewählten Zellen leeren",
  "i2vlo58y": "Strg+Z, Strg+Umschalt+Z / Strg+Y",
  "jzuhfr4t": "Rückgängig machen, wiederholen",

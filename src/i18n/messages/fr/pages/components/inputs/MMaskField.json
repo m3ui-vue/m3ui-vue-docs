@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Icône Material Symbols (ou tout contenu dans le slot #leading)",
+ "ynln8yey": "Émis debounce ms après la fin de la saisie (uniquement si debounce > 0)",
  "jedfduj5": "Un champ de texte avec un masque de saisie — préréglages intégrés ou motif personnalisé où <0>#</0> représente un chiffre.",
  "m8c21uca": "Champs avec masque",
  "28zp8pbx": "Champ avec masques de saisie. Utilisez des préréglages comme 'credit-card', 'phone', 'date', ou des motifs personnalisés où # = chiffre.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "Valeur masquée (v-model)",
  "nz74oluq": "Motif du masque (# = chiffre) ou nom d’un préréglage intégré (voir le type ci-dessous)",
  "zn7iimdn": "Texte d’aide",
- "dwpewhpj": "Icône Material Symbols (ou tout contenu dans le slot #leading)",
  "6zoblwk2": "Affiche le bouton d’effacement",
- "cbjjxjjv": "Délai (ms) avant l’émission de l’événement @debounced",
  "daxa0df1": "Émis à chaque frappe — alimente v-model",
- "ynln8yey": "Émis debounce ms après la fin de la saisie (uniquement si debounce > 0)",
  "jevs5uow": "Motifs intégrés acceptés par la prop mask — passez toute autre chaîne pour définir un motif personnalisé",
  "hbbh0sci": "Numéro de carte à 16 chiffres",
  "mniow0ev": "Numéro de téléphone au format américain",

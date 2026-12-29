@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Funciones auxiliares",
  "wap8eqte": "Un editor de expresiones cron que no obliga a nadie a recordar cron: controles para las programaciones habituales, la propia expresión para todo lo demás, una frase que dice qué significa en el idioma de la app y las próximas ejecuciones. Los nombres de días y meses vienen del navegador, en el idioma del locale. Cuando los dos campos de día están definidos, se ejecuta en los días que cumplan cualquiera de los dos, como hace crontab.",
  "5pgobzn1": "Una tarea programada",
  "vtsn2r0g": "Una copia de seguridad nocturna, todos los días a las 2:00. Cambia a Semanal y elige días, o a Personalizado y escribe cualquier expresión; la frase y las próximas ejecuciones la siguen.",

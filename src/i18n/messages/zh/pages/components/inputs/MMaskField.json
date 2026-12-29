@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Material Symbol 图标（或在 #leading slot 中放入任意内容）",
+ "ynln8yey": "用户停止输入 debounce 毫秒后触发（仅当 debounce > 0 时）",
  "jedfduj5": "带格式掩码的文本框：可用内置预设，也可以自定义模式，其中 <0>#</0> 代表一位数字。",
  "m8c21uca": "带掩码的输入框",
  "28zp8pbx": "带格式掩码的输入框。可使用 'credit-card'、'phone'、'date' 等预设，或自定义模式，其中 # = 数字。",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "带掩码的值（v-model）",
  "nz74oluq": "掩码模式（# = 数字）或内置预设的名称（参见下方的类型）",
  "zn7iimdn": "提示文字",
- "dwpewhpj": "Material Symbol 图标（或在 #leading slot 中放入任意内容）",
  "6zoblwk2": "显示清除按钮",
- "cbjjxjjv": "触发 @debounced 事件前的延迟（ms）",
  "daxa0df1": "每次按键时触发，用于支持 v-model",
- "ynln8yey": "用户停止输入 debounce 毫秒后触发（仅当 debounce > 0 时）",
  "jevs5uow": "mask prop 接受的内置模式；传入其他任意字符串即可自定义模式",
  "hbbh0sci": "16 位卡号",
  "mniow0ev": "美国格式的电话号码",

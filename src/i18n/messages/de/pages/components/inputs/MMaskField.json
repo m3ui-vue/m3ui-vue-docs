@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Material-Symbols-Icon (oder beliebiger Inhalt im Slot #leading)",
+ "ynln8yey": "Wird debounce ms nach dem letzten Tastendruck ausgelöst (nur bei debounce > 0)",
  "jedfduj5": "Ein Textfeld mit Formatierungsmaske – integrierte Presets oder ein eigenes Muster, in dem <0>#</0> für eine Ziffer steht.",
  "m8c21uca": "Eingaben mit Maske",
  "28zp8pbx": "Eingabe mit Formatierungsmasken. Verwende Presets wie 'credit-card', 'phone', 'date' oder eigene Muster, in denen # = Ziffer.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "Maskierter Wert (v-model)",
  "nz74oluq": "Muster der Maske (# = Ziffer) oder Name eines integrierten Presets (siehe Typ weiter unten)",
  "zn7iimdn": "Hinweistext",
- "dwpewhpj": "Material-Symbols-Icon (oder beliebiger Inhalt im Slot #leading)",
  "6zoblwk2": "Button zum Leeren anzeigen",
- "cbjjxjjv": "Verzögerung (ms), bevor das Event @debounced ausgelöst wird",
  "daxa0df1": "Wird bei jedem Tastendruck ausgelöst – Grundlage für v-model",
- "ynln8yey": "Wird debounce ms nach dem letzten Tastendruck ausgelöst (nur bei debounce > 0)",
  "jevs5uow": "Integrierte Muster, die die mask-Prop akzeptiert – jeder andere String definiert ein eigenes Muster",
  "hbbh0sci": "16-stellige Kartennummer",
  "mniow0ev": "Telefonnummer im US-Format",

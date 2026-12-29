@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "Estados",
- "daxa0df1": "Se emite con cada pulsación de tecla — hace funcionar v-model",
- "ynln8yey": "Se emite debounce ms después de que el usuario deja de escribir (solo con debounce > 0)",
  "osyoxdrn": "name nativo; también es la clave de este campo en su MForm",
+ "ynln8yey": "Se emite debounce ms después de que el usuario deja de escribir (solo con debounce > 0)",
+ "daxa0df1": "Se emite con cada pulsación de tecla — hace funcionar v-model",
  "251ra38l": "El campo de texto estándar, de una o varias líneas, relleno o con borde, con etiqueta flotante.",
  "5d33fk7b": "Estilos relleno y con borde.",
  "632ukyag": "Contenido inicial",

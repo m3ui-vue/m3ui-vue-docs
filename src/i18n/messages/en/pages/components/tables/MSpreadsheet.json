@@ -1,6 +1,7 @@
 {
  "yszkih96": "The grid's accessible name",
  "vwgac8ho": "Formulas",
+ "n01321b4": "Delete, Backspace",
  "o909g3r4": "An editable grid of cells, like a small Excel or Google Sheets: type into cells, select ranges, copy and paste to and from Excel, drag the fill handle, formulas with relative and <0>$</0>-locked references, undo, frozen rows and columns, resizable columns. Only the rows in view are rendered. Not an M3 spec component: for showing rows rather than editing cells, use <1>MDataTable</1>.",
  "2r22s9zg": "An order",
  "ktfz0bxq": "Change a quantity or a price: the totals follow. Select D2 and drag its corner down, or copy a block and paste it into Excel.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Jump to the data's edge, the row's ends, a page",
  "c42p0n6u": "Ctrl+C, Ctrl+X, Ctrl+V",
  "hha2pt9i": "Copy, cut and paste tab-separated text: to and from Excel, Google Sheets, LibreOffice",
- "n01321b4": "Delete, Backspace",
  "lk6qceqo": "Clear the selection",
  "i2vlo58y": "Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y",
  "jzuhfr4t": "Undo, redo",

@@ -17,7 +17,6 @@
  "uijays9x": "Grid lines at the value ticks",
  "t5ab8wsa": "A box's thickness, as a fraction of the space each group gets",
  "6ogguxdm": "Intl.NumberFormat options for the values (axis and tooltip)",
- "jr4irlks": "BCP-47 language for the numbers; defaults to the app's locale",
  "nszajltf": "Hover and keyboard tooltips, hover / select events",
  "087usc1b": "Accessible name; defaults to \"Box plot\"",
  "ysg3oaa9": "Spring the boxes to new data; false (or reduced motion) jumps",

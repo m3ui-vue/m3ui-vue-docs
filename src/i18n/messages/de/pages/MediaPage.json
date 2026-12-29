@@ -3,6 +3,10 @@
  "2gb0zfd5": "Der Material-3-Videoplayer von Media3: Untertitel, Kapitel, Gesten, Tasten, Vollbild, Bild im Bild und HLS.",
  "b39kvjzn": "Ein Audioplayer: der Mini-Controller von Media3 oder eine volle Leiste mit Zufallswiedergabe, Wiederholen, Tempo und Lautstärke.",
  "3je9ehxb": "Nimmt Sprachnotizen mit Live-Wellenform auf; Ausgabe als Blob mit Dauer und Pegelspitzen.",
+ "btpb5512": "Eine Audio-Wellenform zum Spulen, mit Bereichen, Zuschnittgriffen, Markern, Zoom und Übersicht.",
+ "o44tsy62": "Ein grafischer Equalizer: Bänder mit dem Zeiger malen, Presets, Vorverstärker, Bypass und dahinter das Live-Spektrum.",
+ "unu6g2fb": "Eine Zeitleiste für Animation oder Video: Spuren mit Keyframes und Clips, Easing, Einrasten, Schleife und Zoom.",
  "f2a6ljxc": "Macht ein Foto mit der Kamera des Geräts: Vorschau, Auslöser, vorne / hinten, neu aufnehmen; Ausgabe als Blob.",
- "4wj3i3v0": "Liest QR-Codes und Barcodes mit der Kamera durch einen M3-Sucher (BarcodeDetector oder dein eigener Leser)."
+ "4wj3i3v0": "Liest QR-Codes und Barcodes mit der Kamera durch einen M3-Sucher (BarcodeDetector oder dein eigener Leser).",
+ "i8urqw2o": "Rechtecke, Polygone, Punkte und Linien auf einem Bild, mit Labels, Zoom und Rückgängig."
 }

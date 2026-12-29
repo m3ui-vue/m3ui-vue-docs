@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Material Symbol 아이콘(또는 #leading slot의 임의 콘텐츠)",
+ "ynln8yey": "사용자가 입력을 멈춘 뒤 debounce ms가 지나면 발생(debounce가 0보다 클 때만)",
  "jedfduj5": "서식 마스크가 있는 텍스트 필드입니다. 기본 제공 프리셋을 쓰거나, <0>#</0>가 숫자 하나를 나타내는 커스텀 패턴을 사용하세요.",
  "m8c21uca": "마스크 입력",
  "28zp8pbx": "서식 마스크가 있는 입력입니다. 'credit-card', 'phone', 'date' 같은 프리셋을 쓰거나 # = 숫자인 커스텀 패턴을 사용하세요.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "마스크가 적용된 값(v-model)",
  "nz74oluq": "마스크 패턴(# = 숫자) 또는 기본 제공 프리셋 이름(아래 타입 참조)",
  "zn7iimdn": "힌트 텍스트",
- "dwpewhpj": "Material Symbol 아이콘(또는 #leading slot의 임의 콘텐츠)",
  "6zoblwk2": "지우기 버튼 표시",
- "cbjjxjjv": "@debounced 이벤트가 발생하기까지의 지연(ms)",
  "daxa0df1": "키를 입력할 때마다 발생. v-model에 사용",
- "ynln8yey": "사용자가 입력을 멈춘 뒤 debounce ms가 지나면 발생(debounce가 0보다 클 때만)",
  "jevs5uow": "mask prop이 받는 기본 제공 패턴입니다. 그 외의 문자열을 전달하면 커스텀 패턴이 됩니다",
  "hbbh0sci": "16자리 카드 번호",
  "mniow0ev": "미국식 전화번호",

@@ -38,7 +38,6 @@
  "3uc9ohz5": "Opcja kind: 'toggleable' prosi o nowy stan zaznaczenia",
  "l5kcglxt": "Treść opcji kind: 'custom' w grupie (buttonGroupContent z Compose). Gdy opcja ma animateWidth, nadaj jej elementowi głównemu w-full, aby podążał za wzrostem przy naciśnięciu",
  "7inh5lwt": "Wiersz opcji kind: 'custom' w menu dodatkowych opcji (menuContent z Compose); close() zamyka menu",
- "oz7z494s": "Tab",
  "s187q1hb": "Pojedynczy wybór: wchodzi do grupy na zaznaczony przycisk (lub pierwszy włączony), a potem z niej wychodzi. Wybór wielu: każdy przycisk po kolei",
  "lyc7tmmw": "Pojedynczy wybór: następny / poprzedni włączony przycisk, od razu zaznaczany (z zapętleniem; ← → są zgodne z kierunkiem strony)",
  "e2wdoqzo": "Spacja / Enter",

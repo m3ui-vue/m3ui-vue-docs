@@ -1,6 +1,7 @@
 {
  "yszkih96": "O nome acessível da grade",
  "vwgac8ho": "Fórmulas",
+ "n01321b4": "Delete, Backspace",
  "o909g3r4": "Uma grade de células editável, como um pequeno Excel ou Google Sheets: digite nas células, selecione intervalos, copie e cole do Excel e para ele, arraste a alça de preenchimento, use fórmulas com referências relativas e travadas com <0>$</0>, desfaça, congele linhas e colunas, redimensione colunas. Só as linhas visíveis são renderizadas. Não é um componente da especificação do M3: para exibir linhas em vez de editar células, use <1>MDataTable</1>.",
  "2r22s9zg": "Um pedido",
  "ktfz0bxq": "Mude uma quantidade ou um preço: os totais acompanham. Selecione D2 e arraste seu canto para baixo, ou copie um bloco e cole-o no Excel.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Salta para a borda dos dados, as pontas da linha, uma página",
  "c42p0n6u": "Ctrl+C, Ctrl+X, Ctrl+V",
  "hha2pt9i": "Copia, recorta e cola texto separado por tabulações: do Excel, Google Sheets e LibreOffice e para eles",
- "n01321b4": "Delete, Backspace",
  "lk6qceqo": "Limpa o conteúdo da seleção",
  "i2vlo58y": "Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y",
  "jzuhfr4t": "Desfaz, refaz",

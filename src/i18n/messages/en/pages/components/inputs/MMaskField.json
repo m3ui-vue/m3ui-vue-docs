@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Material Symbol icon (or any content in the #leading slot)",
+ "ynln8yey": "Emitted debounce ms after the user stops typing (only when debounce > 0)",
  "jedfduj5": "A text field with a formatting mask — built-in presets or a custom pattern where <0>#</0> stands for a digit.",
  "m8c21uca": "Masked Inputs",
  "28zp8pbx": "Input with formatting masks. Use presets like 'credit-card', 'phone', 'date', or custom patterns where # = digit.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "Masked value (v-model)",
  "nz74oluq": "Mask pattern (# = digit) or a built-in preset name (see the type below)",
  "zn7iimdn": "Hint text",
- "dwpewhpj": "Material Symbol icon (or any content in the #leading slot)",
  "6zoblwk2": "Show clear button",
- "cbjjxjjv": "Delay (ms) before firing the @debounced event",
  "daxa0df1": "Emitted on every keystroke — powers v-model",
- "ynln8yey": "Emitted debounce ms after the user stops typing (only when debounce > 0)",
  "jevs5uow": "Built-in patterns accepted by the mask prop — pass any other string to define a custom pattern",
  "hbbh0sci": "16-digit card number",
  "mniow0ev": "US-style phone number",

@@ -1,6 +1,7 @@
 {
  "yszkih96": "Le nom accessible de la grille",
  "vwgac8ho": "Formules",
+ "n01321b4": "Suppr, Retour arrière",
  "o909g3r4": "Une grille de cellules modifiable, comme un petit Excel ou Google Sheets : saisie dans les cellules, sélection de plages, copier-coller depuis et vers Excel, poignée de recopie, formules avec références relatives ou verrouillées par <0>$</0>, annulation, lignes et colonnes figées, colonnes redimensionnables. Seules les lignes visibles sont rendues. Ce n’est pas un composant de la spécification M3 : pour afficher des lignes plutôt que modifier des cellules, utilisez <1>MDataTable</1>.",
  "2r22s9zg": "Une commande",
  "ktfz0bxq": "Changez une quantité ou un prix : les totaux suivent. Sélectionnez D2 et faites glisser son coin vers le bas, ou copiez un bloc et collez-le dans Excel.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Va au bord des données, aux extrémités de la ligne, d’une page à l’autre",
  "c42p0n6u": "Ctrl+C, Ctrl+X, Ctrl+V",
  "hha2pt9i": "Copie, coupe et colle du texte séparé par des tabulations : depuis et vers Excel, Google Sheets, LibreOffice",
- "n01321b4": "Suppr, Retour arrière",
  "lk6qceqo": "Efface le contenu de la sélection",
  "i2vlo58y": "Ctrl+Z, Ctrl+Maj+Z / Ctrl+Y",
  "jzuhfr4t": "Annule, rétablit",

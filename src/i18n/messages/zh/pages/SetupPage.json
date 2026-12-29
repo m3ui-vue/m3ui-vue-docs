@@ -76,7 +76,7 @@
  "7t1e1zr5": "控制台",
  "1awsz3ch": "整个应用",
  "flh7ufj3": "按下时的形状变形（切换图标按钮在选中时还会变方，并使用鲜艳的颜色）。",
- "rblhjd9y": "输入框：MTextField、MNumberField、MMaskField、MPhoneInput、MPinInput、MTagInput、MSelect、MMultiSelect、MAutocomplete、MMultiAutocomplete、MCascader、MTreeSelect、MDatePicker、MDateRangePicker、MTimePicker、MColorPicker、MFormRenderer、MPropertyGrid、MFloorPlanInspector",
+ "9orve6h8": "输入框：MTextField、MNumberField、MMaskField、MDurationField、MPhoneInput、MPinInput、MTagInput、MSelect、MMultiSelect、MAutocomplete、MMultiAutocomplete、MCascader、MTreeSelect、MDatePicker、MDateRangePicker、MTimePicker、MColorPicker、MFormRenderer、MPropertyGrid、MFloorPlanInspector",
  "geyt7lqf": "色调输入框：12dp 圆角，没有指示线。绘制普通输入框的复合组件（表格筛选、MAddressField…）通过内部的输入框获得这一外观。",
  "sj2c6qn3": "更圆润的垂直菜单（16dp 圆角）。",
  "hohcl47p": "鲜艳的时间选择器。",

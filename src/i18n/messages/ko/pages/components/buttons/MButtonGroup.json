@@ -38,7 +38,6 @@
  "3uc9ohz5": "kind: 'toggleable' 옵션이 새 선택 상태를 요청함",
  "l5kcglxt": "그룹 안에 표시되는 kind: 'custom' 옵션의 콘텐츠(Compose의 buttonGroupContent). 옵션에 animateWidth를 쓴다면 루트에 w-full을 지정해야 누를 때 함께 커짐",
  "7inh5lwt": "더보기 메뉴에 표시되는 kind: 'custom' 옵션의 행(Compose의 menuContent). close()로 메뉴를 닫음",
- "oz7z494s": "Tab",
  "s187q1hb": "단일 선택: 그룹 안의 선택된 버튼(없으면 활성화된 첫 버튼)으로 들어간 뒤 밖으로 나감. 다중 선택: 버튼마다 이동",
  "lyc7tmmw": "단일 선택: 활성화된 다음 / 이전 버튼으로 이동하며 선택(끝에서 순환, ← →는 페이지 방향을 따름)",
  "e2wdoqzo": "Space / Enter",

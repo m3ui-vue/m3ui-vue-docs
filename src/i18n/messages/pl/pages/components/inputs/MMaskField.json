@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Ikona Material Symbols (lub dowolna treść w slocie #leading)",
+ "ynln8yey": "Emitowane debounce ms po tym, jak użytkownik przestanie pisać (tylko gdy debounce > 0)",
  "jedfduj5": "Pole tekstowe z maską formatowania – wbudowane presety albo własny wzorzec, w którym <0>#</0> oznacza cyfrę.",
  "m8c21uca": "Pola z maską",
  "28zp8pbx": "Pole z maskami formatowania. Użyj presetów, takich jak 'credit-card', 'phone' czy 'date', albo własnych wzorców, w których # = cyfra.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "Wartość z maską (v-model)",
  "nz74oluq": "Wzorzec maski (# = cyfra) albo nazwa wbudowanego presetu (zobacz typ poniżej)",
  "zn7iimdn": "Tekst podpowiedzi",
- "dwpewhpj": "Ikona Material Symbols (lub dowolna treść w slocie #leading)",
  "6zoblwk2": "Pokazuje przycisk czyszczenia",
- "cbjjxjjv": "Opóźnienie (ms) przed wyemitowaniem zdarzenia @debounced",
  "daxa0df1": "Emitowane po każdym naciśnięciu klawisza – obsługuje v-model",
- "ynln8yey": "Emitowane debounce ms po tym, jak użytkownik przestanie pisać (tylko gdy debounce > 0)",
  "jevs5uow": "Wbudowane wzorce przyjmowane przez prop mask – podaj dowolny inny tekst, aby zdefiniować własny wzorzec",
  "hbbh0sci": "16-cyfrowy numer karty",
  "mniow0ev": "Numer telefonu w stylu amerykańskim",

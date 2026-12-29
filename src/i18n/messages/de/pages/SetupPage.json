@@ -76,7 +76,7 @@
  "7t1e1zr5": "Konsole",
  "1awsz3ch": "Die ganze App",
  "flh7ufj3": "Das Form-Morphing beim Drücken (ein umschaltbarer Icon-Button wird im aktivierten Zustand außerdem eckig, mit den lebhaften Farben).",
- "rblhjd9y": "Felder: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "Felder: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "Das tonale Feld: 12dp-Ecken, keine Indikatorlinie. Zusammengesetzte Komponenten, die einfache Felder zeichnen (Tabellenfilter, MAddressField…), bekommen es über ihre inneren Felder.",
  "sj2c6qn3": "Das rundere vertikale Menü (16dp-Ecken).",
  "hohcl47p": "Die lebhafte Uhrzeitauswahl.",

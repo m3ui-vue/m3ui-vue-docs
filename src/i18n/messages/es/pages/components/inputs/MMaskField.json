@@ -1,4 +1,6 @@
 {
+ "dwpewhpj": "Icono de Material Symbols (o cualquier contenido en el slot #leading)",
+ "ynln8yey": "Se emite debounce ms después de que el usuario deja de escribir (solo con debounce > 0)",
  "jedfduj5": "Un campo de texto con máscara de formato: preajustes incluidos o un patrón propio donde <0>#</0> representa un dígito.",
  "m8c21uca": "Campos con máscara",
  "28zp8pbx": "Entrada con máscaras de formato. Usa preajustes como 'credit-card', 'phone' o 'date', o patrones propios donde # = dígito.",
@@ -8,11 +10,8 @@
  "yjr1l1g4": "Valor con máscara (v-model)",
  "nz74oluq": "Patrón de la máscara (# = dígito) o el nombre de un preajuste incluido (ver el tipo más abajo)",
  "zn7iimdn": "Texto de ayuda",
- "dwpewhpj": "Icono de Material Symbols (o cualquier contenido en el slot #leading)",
  "6zoblwk2": "Muestra el botón de borrar",
- "cbjjxjjv": "Espera (ms) antes de emitir el evento @debounced",
  "daxa0df1": "Se emite con cada pulsación de tecla — hace funcionar v-model",
- "ynln8yey": "Se emite debounce ms después de que el usuario deja de escribir (solo con debounce > 0)",
  "jevs5uow": "Patrones incluidos que acepta la prop mask; pasa cualquier otro string para definir un patrón propio",
  "hbbh0sci": "Número de tarjeta de 16 dígitos",
  "mniow0ev": "Número de teléfono al estilo de EE. UU.",

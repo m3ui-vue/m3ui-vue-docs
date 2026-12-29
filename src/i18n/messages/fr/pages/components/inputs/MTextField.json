@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "États",
- "daxa0df1": "Émis à chaque frappe — alimente v-model",
- "ynln8yey": "Émis debounce ms après la fin de la saisie (uniquement si debounce > 0)",
  "osyoxdrn": "name natif ; aussi la clé de ce champ dans son MForm",
+ "ynln8yey": "Émis debounce ms après la fin de la saisie (uniquement si debounce > 0)",
+ "daxa0df1": "Émis à chaque frappe — alimente v-model",
  "251ra38l": "Le champ de texte standard, sur une ou plusieurs lignes, rempli ou avec contour, à libellé flottant.",
  "5d33fk7b": "Styles rempli et avec contour.",
  "632ukyag": "Contenu de début",

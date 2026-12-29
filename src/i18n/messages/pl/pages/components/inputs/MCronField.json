@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Funkcje pomocnicze",
  "wap8eqte": "Edytor wyrażeń cron, przy którym nikt nie musi pamiętać składni cron: kontrolki dla typowych harmonogramów, samo wyrażenie dla całej reszty, zdanie opisujące jego znaczenie w języku aplikacji oraz najbliższe uruchomienia. Nazwy dni i miesięcy pochodzą z przeglądarki, w języku locale. Gdy ustawione są oba pola dnia, zadanie uruchamia się w dniu pasującym do dowolnego z nich, jak w crontab.",
  "5pgobzn1": "Zaplanowane zadanie",
  "vtsn2r0g": "Nocna kopia zapasowa, codziennie o 2:00. Przełącz na „Co tydzień” i wybierz dni albo na „Niestandardowo” i wpisz dowolne wyrażenie; zdanie i następne uruchomienia się dopasują.",

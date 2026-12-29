@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "Stany",
- "daxa0df1": "Emitowane po każdym naciśnięciu klawisza – obsługuje v-model",
- "ynln8yey": "Emitowane debounce ms po tym, jak użytkownik przestanie pisać (tylko gdy debounce > 0)",
  "osyoxdrn": "Natywny atrybut name; także klucz tego pola w jego MForm",
+ "ynln8yey": "Emitowane debounce ms po tym, jak użytkownik przestanie pisać (tylko gdy debounce > 0)",
+ "daxa0df1": "Emitowane po każdym naciśnięciu klawisza – obsługuje v-model",
  "251ra38l": "Standardowe pole tekstowe, jedno- lub wielowierszowe, wypełnione lub z obramowaniem, z unoszącą się etykietą.",
  "5d33fk7b": "Style wypełniony i z obramowaniem.",
  "632ukyag": "Zawartość początkowa",

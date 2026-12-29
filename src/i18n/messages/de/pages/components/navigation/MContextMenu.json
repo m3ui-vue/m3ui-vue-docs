@@ -1,6 +1,5 @@
 {
  "4xyvckyt": "Kontextmenü",
- "o03g8wiy": "Pos1 / Ende",
  "gain7516": "Ein Kontextmenü per Rechtsklick, zusammengesetzt aus MMenuItem – dieselben Bausteine für Einträge, Trennlinien und Untermenüs wie bei MMenu, aber am Mauszeiger positioniert statt an einem Auslöser verankert.",
  "b0njv9od": "Rechtsklickmenü, zusammengesetzt aus MMenuItem – dasselbe Muster wie MMenu. Jeder Eintrag ohne Untermenü zeigt beim Klick einen Toast, damit du siehst, dass der Klick wirklich angekommen ist (in einem Untermenü ging das bei Touch früher schief).",
  "vr07d3b2": "Expressive Variante",

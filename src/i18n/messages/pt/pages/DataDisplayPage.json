@@ -11,6 +11,12 @@
  "zjrm81gs": "O número principal, em destaque: um valor que rola, chip de tendência, sparkline e formas expressivas sobre um contêiner tonal.",
  "r9f20xdz": "Um medidor para dashboards: arco, semicírculo, anel, linear e sinal, com faixas e ponteiro.",
  "oypv61sg": "Um pequeno gráfico de tendência de linha, área ou barras para acompanhar um número, sem biblioteca de gráficos.",
+ "7iuphvvv": "Fluxos entre nós, cada ligação com a largura do seu valor, com caminhos que se iluminam ao passar o cursor.",
+ "dczyh647": "Funil de conversão: afunilado, suave ou em barras, com desistência, segmentos e um período anterior.",
+ "1zbeu5s0": "Anéis de progresso concêntricos, um por meta, que dão outra volta ao passar de 100%, com ícones e legenda.",
+ "8jzt6724": "Uma hierarquia como retângulos aninhados dimensionados pelo valor, com zoom, trilha de navegação e cor por ramo ou variação.",
+ "w7kg3ady": "Uma hierarquia como anéis: clique em um arco para ampliar, no meio para voltar, com rótulos que cabem.",
+ "0ixcaagr": "Uma matriz de valores em uma escala de cores, com totais, células sem dados e cabeçalhos que ficam fixos durante a rolagem.",
  "u2g0as38": "Um número cujos dígitos rolam até o novo valor com uma mola, formatado para seu locale.",
  "2thrwk9h": "Uma contagem regressiva até uma data, com dígitos que rolam, em caixas ou no texto, com os nomes das unidades no seu idioma.",
  "odsaw3ww": "Texto que se digita sozinho e percorre frases com um cursor que pisca.",
@@ -43,6 +49,7 @@
  "965j0vns": "Um balão de mensagem de chat com remetente, avatar e status de leitura.",
  "fz5uapfb": "Comentários com respostas aninhadas, reações, menções, edição e exclusão.",
  "5dhbul4h": "Um horário relativo do tipo “há 5 minutos” que se atualiza sozinho.",
+ "nj4hkq6u": "Corta o texto em algumas linhas, com Mostrar mais só quando ele é mesmo cortado; reticências no meio para nomes de arquivo.",
  "145zgp3f": "Uma previsão do tempo: uma faixa por hora e uma lista por dia cujas barras de mínima e máxima dividem a mesma escala.",
  "dclezams": "Um personagem animado feito com MShape: humores, olhos que seguem o cursor e piscam, um balão de fala."
 }

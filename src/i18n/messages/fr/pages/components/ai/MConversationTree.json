@@ -2,7 +2,6 @@
  "b7554890": "Une carte d’une conversation IA à plusieurs branches. Modifier un message ou régénérer une réponse ajoute une version au lieu de la remplacer ; ce composant dessine chaque message comme un point (les vôtres et ceux de l’assistant ont chacun leur couleur), une ligne par tour, les versions décalées sur le côté et le fil affiché à l’écran en primary. Cliquez sur un point, ou parcourez l’arborescence avec les flèches et Entrée, pour sauter à cette branche. <0>MBranchNavigator</0> est le sélecteur « ‹ 2/3 › » sous chaque message, et des fonctions pures (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) utilisent la même liste à plat. Ce n’est pas un composant M3.",
  "v0brl0sk": "Les branches d’un projet de voyage",
  "oaqf86dk": "Le fil suit la feuille active. Utilisez les flèches sous un message pour changer de version, régénérez la dernière réponse pour en ajouter une, ou cliquez sur un point de la carte.",
- "zsqlgp90": "Fonctions utilitaires",
  "pfujojjs": "Des fonctions pures exportées par le point d’entrée principal, sur la même liste de <0>ConversationNode</0> (sans Vue).",
  "ql3plpzu": "Les messages : { id, parentId, role?, content? }, une liste à plat où chacun désigne le message auquel il fait suite",
  "963j36ll": "La feuille active : la fin du fil affiché à l’écran (par défaut : la feuille la plus récente de la première racine)",

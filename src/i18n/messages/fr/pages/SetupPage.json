@@ -76,7 +76,7 @@
  "7t1e1zr5": "Console",
  "1awsz3ch": "Toute l’application",
  "flh7ufj3": "La transformation de forme à l’appui (un bouton icône à bascule devient aussi plus carré une fois activé, avec les couleurs vibrantes).",
- "rblhjd9y": "Champs : MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "Champs : MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "Le champ tonal : coins de 12dp, pas de ligne d’indication. Les composites qui affichent des champs simples (filtres de tableau, MAddressField…) l’obtiennent par leurs champs internes.",
  "sj2c6qn3": "Le menu vertical plus arrondi (coins de 16dp).",
  "hohcl47p": "Le sélecteur d’heure vibrant.",

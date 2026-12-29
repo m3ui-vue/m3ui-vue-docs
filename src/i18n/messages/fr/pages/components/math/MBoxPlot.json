@@ -17,7 +17,6 @@
  "uijays9x": "Lignes de grille aux graduations des valeurs",
  "t5ab8wsa": "L’épaisseur d’une boîte, en fraction de l’espace accordé à chaque groupe",
  "6ogguxdm": "Options Intl.NumberFormat pour les valeurs (axe et infobulle)",
- "jr4irlks": "Langue BCP-47 pour les nombres ; par défaut, la locale de l’application",
  "nszajltf": "Infobulles au survol et au clavier, événements hover / select",
  "087usc1b": "Nom accessible ; « Box plot » par défaut",
  "ysg3oaa9": "Anime les boîtes vers les nouvelles données avec un ressort ; false (ou les animations réduites) les fait sauter directement",

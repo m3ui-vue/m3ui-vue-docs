@@ -1,8 +1,9 @@
 {
  "n02jg0k9": "Kennzeichnet das Feld als Pflichtfeld – setzt ein rotes Sternchen hinter die Beschriftung.",
- "zn7iimdn": "Hinweistext",
+ "08chtrad": "Zeigt die Buttons für +/-",
+ "osyoxdrn": "Natives name; zugleich der Schlüssel dieses Felds in seinem MForm",
  "dwpewhpj": "Material-Symbols-Icon (oder beliebiger Inhalt im Slot #leading)",
- "cbjjxjjv": "Verzögerung (ms), bevor das Event @debounced ausgelöst wird",
+ "zn7iimdn": "Hinweistext",
  "0hc49tjm": "Ein Zahlenfeld mit Stepper-Buttons für +/-, Begrenzung auf Minimum/Maximum und Pfeiltasten.",
  "x2c8wdm4": "Zahleneingabe",
  "v1yt902k": "Zahleneingabe mit Stepper-Buttons für +/-, Begrenzung auf Minimum/Maximum und Pfeiltasten.",
@@ -13,8 +14,6 @@
  "uakhs07t": "Kleinster erlaubter Wert",
  "zhsgpvc4": "Größter erlaubter Wert",
  "lyjigtou": "Schrittweite beim Erhöhen/Verringern",
- "osyoxdrn": "Natives name; zugleich der Schlüssel dieses Felds in seinem MForm",
- "08chtrad": "Zeigt die Buttons für +/-",
  "m0wqbw4a": "Zeigt und nimmt die Zahl mit dem Dezimaltrennzeichen der App-Sprache (6,4 auf Spanisch, so wie die übrige Bibliothek Zahlen formatiert) anstelle des Zahlenfelds des Browsers, das dessen Sprache folgt. Beim Tippen werden sowohl , als auch . angenommen; Smartphones zeigen den Ziffernblock mit Dezimalzeichen. Lässt sich für die ganze App festlegen (Einrichtung › Globale Standardwerte)",
  "5p224pax": "Wird bei jeder Änderung ausgelöst – Tippen, Stepper-Klicks oder Pfeiltasten – Grundlage für v-model",
  "vlto3ahv": "Wird debounce ms nach dem letzten Tippen ausgelöst (nur bei debounce > 0). Stepper-Klicks/Pfeiltasten lösen weiterhin sofort aus"

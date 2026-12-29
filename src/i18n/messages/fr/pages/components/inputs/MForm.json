@@ -1,6 +1,6 @@
 {
- "ow0muqkq": "Un formulaire qui valide les champs qu’il contient. Chaque champ vérifie ses propres <0>rules</0> ; le formulaire les valide tous à l’envoi, affiche toutes les erreurs, donne le focus à la première et n’émet <1>submit</1> que si tout est valide. Les règles intégrées tirent leurs messages de la locale. Les erreurs d’un serveur ou d’une bibliothèque de validation s’y branchent aussi.",
  "dytp99dm": "Règles",
+ "ow0muqkq": "Un formulaire qui valide les champs qu’il contient. Chaque champ vérifie ses propres <0>rules</0> ; le formulaire les valide tous à l’envoi, affiche toutes les erreurs, donne le focus à la première et n’émet <1>submit</1> que si tout est valide. Les règles intégrées tirent leurs messages de la locale. Les erreurs d’un serveur ou d’une bibliothèque de validation s’y branchent aussi.",
  "yzmjry9f": "Les erreurs s’affichent quand vous quittez un champ, puis se mettent à jour en direct. L’envoi les affiche toutes et donne le focus à la première.",
  "8p5kwds5": "N’importe quel champ de formulaire",
  "8mwq4jj5": "Listes déroulantes, sélecteurs, téléphone, nombre et tags se valident de la même façon. Ouvrir le popup d’un sélecteur ne compte pas comme quitter le champ ; la vérification de longueur propre au téléphone bloque aussi l’envoi.",

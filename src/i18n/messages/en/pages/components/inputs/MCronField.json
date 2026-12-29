@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Helpers",
  "wap8eqte": "A cron expression editor that nobody needs to remember cron for: controls for the common schedules, the expression itself for anything else, a sentence saying what it means in the app's language and the next times it runs. Day and month names come from the browser, in the locale's language. When both day fields are set, a day matching either runs, as crontab does.",
  "5pgobzn1": "A scheduled job",
  "vtsn2r0g": "A nightly backup, daily at 2:00. Switch to Weekly and pick days, or to Custom and type any expression; the sentence and the next runs follow.",

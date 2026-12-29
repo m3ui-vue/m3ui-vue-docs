@@ -76,7 +76,7 @@
  "7t1e1zr5": "وحدة التحكم",
  "1awsz3ch": "التطبيق كله",
  "flh7ufj3": "تحوّل الشكل عند الضغط (كما يصبح زر الأيقونة القابل للتبديل أقرب إلى المربع عند تفعيله، بالألوان النابضة بالحياة).",
- "rblhjd9y": "الحقول: MTextField، MNumberField، MMaskField، MPhoneInput، MPinInput، MTagInput، MSelect، MMultiSelect، MAutocomplete، MMultiAutocomplete، MCascader، MTreeSelect، MDatePicker، MDateRangePicker، MTimePicker، MColorPicker، MFormRenderer، MPropertyGrid، MFloorPlanInspector",
+ "9orve6h8": "الحقول: MTextField، MNumberField، MMaskField، MDurationField، MPhoneInput، MPinInput، MTagInput، MSelect، MMultiSelect، MAutocomplete، MMultiAutocomplete، MCascader، MTreeSelect، MDatePicker، MDateRangePicker، MTimePicker، MColorPicker، MFormRenderer، MPropertyGrid، MFloorPlanInspector",
  "geyt7lqf": "الحقل النغمي: زوايا 12dp، بلا خط مؤشر. والمكوّنات المركّبة التي ترسم حقولًا عادية (مرشّحات الجداول وMAddressField…) تحصل عليه عبر حقولها الداخلية.",
  "sj2c6qn3": "القائمة الرأسية الأكثر استدارة (زوايا 16dp).",
  "hohcl47p": "منتقي الوقت النابض بالحياة.",

@@ -3,6 +3,10 @@
  "2gb0zfd5": "Odtwarzacz wideo Material 3 z Media3: napisy, rozdziały, gesty, klawisze, pełny ekran, obraz w obrazie i HLS.",
  "b39kvjzn": "Odtwarzacz audio: minikontroler z Media3 lub pełny pasek z odtwarzaniem losowym, powtarzaniem, prędkością i głośnością.",
  "3je9ehxb": "Nagrywa notatki głosowe z falą dźwiękową na żywo; wynik to Blob z czasem trwania i szczytami.",
+ "btpb5512": "Przebieg dźwięku do przewijania nagrania, z fragmentami, uchwytami przycinania, znacznikami, powiększaniem i mapą.",
+ "o44tsy62": "Korektor graficzny: rysowanie pasm, presety, przedwzmacniacz, obejście i widmo na żywo w tle.",
+ "unu6g2fb": "Oś czasu animacji lub wideo: ścieżki klatek kluczowych i klipów, krzywe tempa, przyciąganie, pętla i powiększanie.",
  "f2a6ljxc": "Robi zdjęcie aparatem urządzenia: podgląd, migawka, przód / tył, ponowienie; wynik to Blob.",
- "4wj3i3v0": "Odczytuje kody QR i kreskowe aparatem przez wizjer M3 (BarcodeDetector lub twój własny czytnik)."
+ "4wj3i3v0": "Odczytuje kody QR i kreskowe aparatem przez wizjer M3 (BarcodeDetector lub twój własny czytnik).",
+ "i8urqw2o": "Prostokąty, wielokąty, punkty i linie na obrazie, z etykietami, powiększaniem i cofaniem."
 }

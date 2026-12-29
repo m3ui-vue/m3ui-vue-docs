@@ -3,6 +3,10 @@
  "2gb0zfd5": "Le lecteur vidéo Material 3 de Media3 : sous-titres, chapitres, gestes, touches, plein écran, image dans l’image et HLS.",
  "b39kvjzn": "Un lecteur audio : le mini-contrôleur de Media3, ou une barre complète avec lecture aléatoire, répétition, vitesse et volume.",
  "3je9ehxb": "Enregistre des messages vocaux avec une forme d’onde en direct ; le résultat est un Blob avec sa durée et ses pics.",
+ "btpb5512": "Une forme d’onde audio où se déplacer, avec régions, poignées de découpe, repères, zoom et vue d’ensemble.",
+ "o44tsy62": "Un égaliseur graphique : dessinez les bandes, préréglages, préampli, bypass et le spectre en direct derrière elles.",
+ "unu6g2fb": "Une chronologie d’animation ou de vidéo : pistes d’images clés et de clips, accélération, magnétisme, boucle et zoom.",
  "f2a6ljxc": "Prend une photo avec la caméra de l’appareil : aperçu, déclencheur, avant / arrière, reprise ; le résultat est un Blob.",
- "4wj3i3v0": "Lit les QR codes et les codes-barres avec la caméra à travers un viseur M3 (BarcodeDetector, ou votre propre lecteur)."
+ "4wj3i3v0": "Lit les QR codes et les codes-barres avec la caméra à travers un viseur M3 (BarcodeDetector, ou votre propre lecteur).",
+ "i8urqw2o": "Rectangles, polygones, points et lignes sur une image, avec étiquettes, zoom et annulation."
 }

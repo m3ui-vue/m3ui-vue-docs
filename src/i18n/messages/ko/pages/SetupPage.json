@@ -76,7 +76,7 @@
  "7t1e1zr5": "콘솔",
  "1awsz3ch": "앱 전체",
  "flh7ufj3": "누를 때의 모양 모핑(토글 아이콘 버튼은 선택되면 각진 모양이 되고 생동감 있는 색상을 사용).",
- "rblhjd9y": "필드: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "필드: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "토널 필드: 12dp 모서리, 표시선 없음. 일반 필드로 구성된 복합 컴포넌트(표 필터, MAddressField 등)는 내부 필드를 통해 적용.",
  "sj2c6qn3": "더 둥근 세로 메뉴(16dp 모서리).",
  "hohcl47p": "생동감 있는 시간 선택기.",

@@ -76,7 +76,7 @@
  "7t1e1zr5": "コンソール",
  "1awsz3ch": "アプリ全体",
  "flh7ufj3": "押したときのシェイプモーフ（トグルのアイコンボタンは、オンのときに角張った形になり、ビビッドな色になる）。",
- "rblhjd9y": "フィールド: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "フィールド: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "トーナルのフィールド: 12dp の角、インジケーターラインなし。通常のフィールドを描画する複合コンポーネント（テーブルのフィルター、MAddressField など）には、内側のフィールドを通じて適用される。",
  "sj2c6qn3": "より丸い縦型メニュー（16dp の角）。",
  "hohcl47p": "ビビッドなタイムピッカー。",

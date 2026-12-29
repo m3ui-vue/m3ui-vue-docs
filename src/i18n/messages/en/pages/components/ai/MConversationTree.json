@@ -2,7 +2,6 @@
  "b7554890": "A map of a branching AI conversation. Editing a message or regenerating a reply adds a version instead of replacing it; this draws every message as a dot (yours and the assistant's in their own colors), one row per turn, versions stepping to the side, and the thread on screen in primary. Click a dot, or walk the tree with the arrow keys and Enter, to jump to that branch. <0>MBranchNavigator</0> is the “‹ 2/3 ›” switch under each message, and pure helpers (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) work on the same flat list. Not an M3 component.",
  "v0brl0sk": "Branches of a trip plan",
  "oaqf86dk": "The thread follows the active leaf. Use the arrows under a message to switch versions, regenerate the last reply to add one, or click a dot in the map.",
- "zsqlgp90": "Helpers",
  "pfujojjs": "Pure functions exported from the main entry, on the same <0>ConversationNode</0> list (no Vue needed).",
  "ql3plpzu": "The messages: { id, parentId, role?, content? }, a flat list where each points at the message it follows",
  "963j36ll": "The active leaf: the end of the thread on screen (default: the newest leaf of the first root)",

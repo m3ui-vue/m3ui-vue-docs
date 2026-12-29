@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Funkcje pomocnicze",
  "55ps4bix": "Wizualny filtr: warunki pole · operator · wartość połączone tak, aby pasowały wszystkie lub dowolny z nich, z grupami dla połączeń w rodzaju „nieukończone ORAZ (Ana LUB więcej niż 5 punktów)”. Typ pola określa jego operatory i sposób wpisywania (pole tekstowe, liczba, selektor daty, lista wielokrotnego wyboru). Filtr to zwykły JSON w v-model; <0>filterRows()</0> stosuje go do wierszy dowolnej tabeli, możesz go też wysłać na serwer. Układ zależy od szerokości samego komponentu: gdy jest wąsko, warunki się zawijają.",
  "a0s83zgq": "Nad tabelą",
  "e11xfhpv": "40 zmyślonych zadań w MDataTable, filtrowanych na bieżąco. Na początku: nieukończone ORAZ (przypisane do Any LUB więcej niż 5 punktów): zmień warunek, dodaj nowy albo grupę.",

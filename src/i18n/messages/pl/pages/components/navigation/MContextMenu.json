@@ -1,6 +1,5 @@
 {
  "4xyvckyt": "Menu kontekstowe",
- "o03g8wiy": "Home / End",
  "gain7516": "Menu kontekstowe pod prawym przyciskiem, budowane z MMenuItem – te same elementy, linie oddzielające i podmenu co w MMenu, ale umieszczone przy kursorze, a nie zakotwiczone przy elemencie wyzwalającym.",
  "b0njv9od": "Menu pod prawym przyciskiem budowane z MMenuItem – według tego samego wzorca co MMenu. Każda pozycja bez podmenu pokazuje po kliknięciu toast, więc możesz sprawdzić, że kliknięcie naprawdę zadziałało (dawniej zawodziło to przy dotyku wewnątrz podmenu).",
  "vr07d3b2": "Wariant ekspresywny",

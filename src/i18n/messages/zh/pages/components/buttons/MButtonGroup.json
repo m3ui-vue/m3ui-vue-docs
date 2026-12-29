@@ -38,7 +38,6 @@
  "3uc9ohz5": "kind: 'toggleable' 的选项请求新的选中状态",
  "l5kcglxt": "kind: 'custom' 的选项在按钮组中的内容（Compose 的 buttonGroupContent）。选项设置了 animateWidth 时，给内容的根元素加上 w-full，让它跟随按下时的变宽",
  "7inh5lwt": "kind: 'custom' 的选项在溢出菜单中的行（Compose 的 menuContent）；close() 关闭菜单",
- "oz7z494s": "Tab",
  "s187q1hb": "单选：进入按钮组并聚焦选中的按钮（没有则为第一个可用的按钮），再按则离开。多选：依次聚焦每个按钮",
  "lyc7tmmw": "单选：移到下一个 / 上一个可用的按钮并选中它（首尾循环；← → 跟随页面方向）",
  "e2wdoqzo": "空格键 / Enter",

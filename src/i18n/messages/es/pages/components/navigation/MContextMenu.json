@@ -1,6 +1,5 @@
 {
  "4xyvckyt": "Menú contextual",
- "o03g8wiy": "Home / End",
  "gain7516": "Un menú contextual de clic derecho compuesto con MMenuItem — las mismas piezas que MMenu (elementos, divisores, submenús), pero ubicado en el cursor en lugar de anclado a un activador.",
  "b0njv9od": "Menú de clic derecho compuesto con MMenuItem — el mismo patrón que MMenu. Cada elemento sin submenú muestra un toast al hacer clic, para comprobar que el clic llegó de verdad (antes fallaba en pantallas táctiles dentro de un submenú).",
  "vr07d3b2": "Variante expresiva",

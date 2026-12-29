@@ -76,7 +76,7 @@
  "7t1e1zr5": "Konsola",
  "1awsz3ch": "Cała aplikacja",
  "flh7ufj3": "Przekształcanie kształtu przy naciśnięciu (przełączany przycisk z ikoną po zaznaczeniu staje się też bardziej kwadratowy i dostaje żywe kolory).",
- "rblhjd9y": "Pola: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "Pola: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "Pole tonalne: rogi 12dp, bez linii wskaźnika. Komponenty złożone, które rysują zwykłe pola (filtry tabel, MAddressField…), dostają ten wygląd przez swoje pola wewnętrzne.",
  "sj2c6qn3": "Bardziej zaokrąglone menu pionowe (rogi 16dp).",
  "hohcl47p": "Żywy selektor godziny.",

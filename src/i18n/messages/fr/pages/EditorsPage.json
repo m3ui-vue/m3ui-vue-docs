@@ -8,5 +8,8 @@
  "pd8pomsb": "Une visionneuse de journaux virtualisée : niveaux, recherche par regex, couleurs ANSI, suivi de la fin, données dépliables.",
  "q4083z0j": "Affiche une source markdown en HTML stylé, avec des blocs de code à coloration syntaxique.",
  "3maxhc60": "Un émulateur de terminal basé sur xterm.js, statique ou entièrement interactif.",
- "axqjdkpk": "Un éditeur WYSIWYG basé sur tiptap, avec une barre d’outils de mise en forme."
+ "axqjdkpk": "Un éditeur WYSIWYG basé sur tiptap, avec une barre d’outils de mise en forme.",
+ "nzvg7m0z": "Façonnez des accélérations, des ressorts et des courbes par points : poignées déplaçables, préréglages, aperçu en direct, CSS.",
+ "qxl3i2za": "Des points de couleur sur une barre pour des dégradés linéaires, radiaux et coniques : opacité, angle, préréglages, CSS en entrée et en sortie.",
+ "kwfvkw8c": "Surlignez et étiquetez des passages d’un texte : chevauchements, notes, raccourcis et suggestions à accepter ou à refuser."
 }

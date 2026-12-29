@@ -1,5 +1,4 @@
 {
- "jr4irlks": "Język BCP-47 dla liczb; domyślnie locale aplikacji",
  "nszajltf": "Dymki po najechaniu i z klawiatury, zdarzenia hover / select",
  "86b77v5w": "Rozkład próby, jako SVG bez biblioteki wykresów. Przedziały wynikają z reguły, liczby lub twoich własnych granic; słupki pokazują liczebność, procenty lub gęstość, z opcjonalną krzywą normalną oraz liniami średniej / mediany. Najedź na słupek albo ustaw fokus na wykresie i użyj strzałek, aby zobaczyć jego zakres i liczebność; czytniki ekranu dostają przedziały jako listę. Wypełnia swoją ramkę (domyślnie 240px wysokości) i przechodzi do nowych danych na sprężynie. Z <0>/math</0>, razem z silnikiem (<1>histogram</1>, <2>histogramEdges</2>, <3>binCount</3>).",
  "vni2nwqd": "Przedziały, miara i krzywa normalna",

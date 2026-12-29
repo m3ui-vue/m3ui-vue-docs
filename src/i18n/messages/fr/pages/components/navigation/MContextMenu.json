@@ -1,6 +1,5 @@
 {
  "4xyvckyt": "Menu contextuel",
- "o03g8wiy": "Début / Fin",
  "gain7516": "Un menu contextuel au clic droit, composé avec MMenuItem : les mêmes éléments, séparateurs et sous-menus que MMenu, mais positionné au curseur au lieu d’être ancré à un déclencheur.",
  "b0njv9od": "Menu au clic droit composé avec MMenuItem, sur le même modèle que MMenu. Chaque élément final affiche un toast au clic, pour vérifier que le clic a bien abouti (cela échouait auparavant au toucher dans un sous-menu).",
  "vr07d3b2": "Variante expressive",

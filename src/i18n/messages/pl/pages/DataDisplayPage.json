@@ -11,6 +11,12 @@
  "zjrm81gs": "Najważniejsza liczba, duża: animowana kwota, chip trendu, sparkline i ekspresywne kształty na tonalnym kontenerze.",
  "r9f20xdz": "Miernik do pulpitów: łuk, półkole, pierścień, liniowy i sygnał, z zakresami i wskazówką.",
  "oypv61sg": "Mały wykres trendu, liniowy, obszarowy lub słupkowy, do umieszczenia obok liczby, bez biblioteki wykresów.",
+ "7iuphvvv": "Przepływy między węzłami: każde połączenie jest tak szerokie jak jego wartość, a ścieżki rozświetlają się po najechaniu.",
+ "dczyh647": "Lejek konwersji: zwężany, gładki lub ze słupków, z odpływem, segmentami i poprzednim okresem.",
+ "1zbeu5s0": "Koncentryczne pierścienie postępu, po jednym na cel, które po 100% zaczynają kolejne okrążenie, z ikonami i legendą.",
+ "8jzt6724": "Hierarchia jako zagnieżdżone prostokąty o rozmiarze zależnym od wartości, z powiększaniem, ścieżką nawigacji i kolorem według gałęzi lub zmiany.",
+ "w7kg3ady": "Hierarchia jako pierścienie: kliknij łuk, aby go powiększyć, a środek, aby wrócić; etykiety się mieszczą.",
+ "0ixcaagr": "Macierz wartości na skali kolorów, z sumami, brakującymi komórkami i nagłówkami, które zostają przy przewijaniu.",
  "u2g0as38": "Liczba, której cyfry przewijają się do nowej wartości na sprężynie, w formacie twojego locale.",
  "2thrwk9h": "Odliczanie do daty z przewijanymi cyframi, w ramkach lub w tekście, z nazwami jednostek w twoim języku.",
  "odsaw3ww": "Tekst, który sam się pisze i przechodzi przez kolejne frazy za migającym kursorem.",
@@ -43,6 +49,7 @@
  "965j0vns": "Dymek wiadomości na czacie z nadawcą, awatarem i stanem przeczytania.",
  "fz5uapfb": "Komentarze z zagnieżdżonymi odpowiedziami, reakcjami, wzmiankami, edycją i usuwaniem.",
  "5dhbul4h": "Samoaktualizujący się czas względny w stylu „5 minut temu”.",
+ "nj4hkq6u": "Przycina tekst do kilku wierszy i pokazuje „Pokaż więcej” tylko wtedy, gdy naprawdę jest przycięty; wielokropek w środku dla nazw plików.",
  "145zgp3f": "Prognoza pogody: pasek godzinowy i lista dni, której paski minimum–maksimum mają wspólną skalę.",
  "dclezams": "Animowana postać z MShape: nastroje, oczy, które podążają za wskaźnikiem i mrugają, dymek z tekstem."
 }

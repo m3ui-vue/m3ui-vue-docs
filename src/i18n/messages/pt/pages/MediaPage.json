@@ -3,6 +3,10 @@
  "2gb0zfd5": "O player de vídeo Material 3 do Media3: legendas, capítulos, gestos, teclas, tela cheia, picture-in-picture e HLS.",
  "b39kvjzn": "Um player de áudio: o minicontrolador do Media3 ou uma barra completa com aleatório, repetição, velocidade e volume.",
  "3je9ehxb": "Grava mensagens de voz com uma forma de onda ao vivo; entrega um Blob com duração e picos.",
+ "btpb5512": "Uma forma de onda de áudio para navegar pela gravação, com regiões, alças de corte, marcadores, zoom e um mapa.",
+ "o44tsy62": "Um equalizador gráfico: pinte as bandas, predefinições, pré-amplificador, bypass e o espectro ao vivo por trás.",
+ "unu6g2fb": "Uma linha do tempo de animação ou vídeo: faixas de quadros-chave e clipes, easing, encaixe, repetição e zoom.",
  "f2a6ljxc": "Tira uma foto com a câmera do dispositivo: prévia, disparador, frontal / traseira, repetir; entrega um Blob.",
- "4wj3i3v0": "Lê QR codes e códigos de barras com a câmera por um visor M3 (BarcodeDetector ou seu próprio leitor)."
+ "4wj3i3v0": "Lê QR codes e códigos de barras com a câmera por um visor M3 (BarcodeDetector ou seu próprio leitor).",
+ "i8urqw2o": "Retângulos, polígonos, pontos e linhas sobre uma imagem, com rótulos, zoom e desfazer."
 }

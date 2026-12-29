@@ -2,7 +2,6 @@
  "b7554890": "Eine Karte eines verzweigten KI-Gesprächs. Wer eine Nachricht bearbeitet oder eine Antwort neu generiert, fügt eine Version hinzu, statt sie zu ersetzen; hier ist jede Nachricht ein Punkt (deine und die des Assistenten in eigenen Farben), mit einer Zeile pro Gesprächsschritt, Versionen zur Seite versetzt und dem angezeigten Verlauf in primary. Klicke auf einen Punkt oder geh mit den Pfeiltasten und Enter durch den Baum, um zu diesem Zweig zu springen. <0>MBranchNavigator</0> ist der Umschalter „‹ 2/3 ›“ unter jeder Nachricht, und reine Hilfsfunktionen (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) arbeiten mit derselben flachen Liste. Keine M3-Komponente.",
  "v0brl0sk": "Zweige eines Reiseplans",
  "oaqf86dk": "Der Verlauf folgt dem aktiven Blatt. Wechsle mit den Pfeilen unter einer Nachricht die Version, generiere die letzte Antwort neu, um eine hinzuzufügen, oder klicke auf einen Punkt in der Karte.",
- "zsqlgp90": "Hilfsfunktionen",
  "pfujojjs": "Reine Funktionen aus dem Haupteinstieg, für dieselbe Liste aus <0>ConversationNode</0> (ohne Vue).",
  "ql3plpzu": "Die Nachrichten: { id, parentId, role?, content? }, eine flache Liste, in der jede auf die Nachricht verweist, der sie folgt",
  "963j36ll": "Das aktive Blatt: das Ende des angezeigten Verlaufs (Standard: das neueste Blatt der ersten Wurzel)",

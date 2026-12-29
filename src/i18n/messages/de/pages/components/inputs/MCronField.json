@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Hilfsfunktionen",
  "wap8eqte": "Ein Editor für Cron-Ausdrücke, für den niemand Cron im Kopf haben muss: Bedienelemente für die üblichen Zeitpläne, für alles andere der Ausdruck selbst, ein Satz in der Sprache der App, der sagt, was er bedeutet, und die nächsten Ausführungen. Die Namen von Tagen und Monaten kommen vom Browser, in der Sprache der Locale. Sind beide Tagesfelder gesetzt, genügt es wie bei crontab, dass ein Tag zu einem davon passt.",
  "5pgobzn1": "Ein geplanter Job",
  "vtsn2r0g": "Ein nächtliches Backup, täglich um 2:00. Wechsle zu „Wöchentlich“ und wähle Tage oder zu „Benutzerdefiniert“ und tippe einen beliebigen Ausdruck; der Satz und die nächsten Ausführungen ziehen mit.",

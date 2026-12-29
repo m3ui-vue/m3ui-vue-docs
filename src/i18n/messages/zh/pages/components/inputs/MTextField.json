@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "状态",
- "daxa0df1": "每次按键时触发，用于支持 v-model",
- "ynln8yey": "用户停止输入 debounce 毫秒后触发（仅当 debounce > 0 时）",
  "osyoxdrn": "原生 name，同时也是该字段在所在 MForm 中的键",
+ "ynln8yey": "用户停止输入 debounce 毫秒后触发（仅当 debounce > 0 时）",
+ "daxa0df1": "每次按键时触发，用于支持 v-model",
  "251ra38l": "标准的单行或多行文本框，填充或轮廓样式，带浮动标签。",
  "5d33fk7b": "填充和轮廓样式。",
  "632ukyag": "前置内容",

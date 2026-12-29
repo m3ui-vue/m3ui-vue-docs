@@ -1,6 +1,7 @@
 {
  "yszkih96": "Nazwa dostępnościowa siatki",
  "vwgac8ho": "Formuły",
+ "n01321b4": "Delete, Backspace",
  "o909g3r4": "Edytowalna siatka komórek, jak mały Excel lub Arkusze Google: wpisywanie w komórki, zaznaczanie zakresów, kopiowanie i wklejanie z Excela i do niego, przeciąganie uchwytu wypełniania, formuły z odwołaniami względnymi i blokowanymi znakiem <0>$</0>, cofanie, zablokowane wiersze i kolumny, kolumny o zmiennej szerokości. Renderowane są tylko widoczne wiersze. To nie jest komponent ze specyfikacji M3: jeśli chcesz pokazywać wiersze, a nie edytować komórki, użyj <1>MDataTable</1>.",
  "2r22s9zg": "Zamówienie",
  "ktfz0bxq": "Zmień ilość lub cenę, a sumy się przeliczą. Zaznacz D2 i przeciągnij jej róg w dół albo skopiuj blok i wklej go do Excela.",
@@ -46,7 +47,6 @@
  "uze4s8na": "Przeskakuje do krawędzi danych, na początek lub koniec wiersza, o stronę",
  "c42p0n6u": "Ctrl+C, Ctrl+X, Ctrl+V",
  "hha2pt9i": "Kopiuje, wycina i wkleja tekst rozdzielany tabulatorami: do i z Excela, Google Sheets, LibreOffice",
- "n01321b4": "Delete, Backspace",
  "lk6qceqo": "Czyści zaznaczone komórki",
  "i2vlo58y": "Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y",
  "jzuhfr4t": "Cofa, ponawia",

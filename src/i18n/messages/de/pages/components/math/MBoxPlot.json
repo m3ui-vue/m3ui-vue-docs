@@ -17,7 +17,6 @@
  "uijays9x": "Gitterlinien an den Teilstrichen der Werte",
  "t5ab8wsa": "Dicke einer Box, als Anteil des Platzes jeder Gruppe",
  "6ogguxdm": "Intl.NumberFormat-Optionen für die Werte (Achse und Tooltip)",
- "jr4irlks": "BCP-47-Sprache für die Zahlen; standardmäßig die Locale der App",
  "nszajltf": "Tooltips bei Hover und per Tastatur, Events hover / select",
  "087usc1b": "Barrierefreier Name; standardmäßig „Boxplot“",
  "ysg3oaa9": "Lässt die Boxen zu neuen Daten federn; mit false (oder bei reduzierter Bewegung) springen sie",

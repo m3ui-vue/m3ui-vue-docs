@@ -1,6 +1,6 @@
 {
- "ow0muqkq": "A form that validates the fields inside it. Each field checks its own <0>rules</0>; the form validates them all on submit, shows every error and focuses the first one, and only emits <1>submit</1> when everything passes. Built-in rules take their messages from the locale. Errors from a server or a validation library plug in too.",
  "dytp99dm": "Rules",
+ "ow0muqkq": "A form that validates the fields inside it. Each field checks its own <0>rules</0>; the form validates them all on submit, shows every error and focuses the first one, and only emits <1>submit</1> when everything passes. Built-in rules take their messages from the locale. Errors from a server or a validation library plug in too.",
  "yzmjry9f": "Errors show when you leave a field and update live after that. Submit shows them all and focuses the first one.",
  "8p5kwds5": "Any form field",
  "8mwq4jj5": "Selects, pickers, phone, number and tags validate the same way. Opening a picker's popup isn't leaving the field; the phone's own length check blocks submit too.",

@@ -98,6 +98,14 @@ tree-shaking, tree-shakeable, SSR, scroll spy, bento, teleport, v-model, locale 
 | chart / plot | gráfico / gráfica |
 | toggle button | botón de alternancia |
 | handler, listener, canvas, splash, spinner, skeleton (the component) | igual que en inglés |
+| keyframe / clip / playhead | fotograma clave / clip / cabezal |
+| region / trim (waveform) | región / recorte |
+| preamp / gain / band | preamplificador / ganancia / banda |
+| knob / detent / tick | perilla / muesca / marca |
+| color stop / tone curve | parada de color / curva de tonos |
+| funnel stage / drop-off | etapa / abandono |
+| treemap / sunburst / heatmap | mapa de árbol / gráfico de anillos / mapa de calor |
+| watermark | marca de agua |
 
 ### fr (français international, on s'adresse au lecteur avec « vous » : « Utilisez », « vous pouvez »)
 
@@ -218,6 +226,14 @@ Typography:
 | virtualized / syntax highlighting / log viewer | virtualisé / coloration syntaxique / visionneuse de journaux |
 | the math family / Math (section) | famille mathématique / Mathématiques |
 | Without the font swap (SetupPage heading, linked from NuxtPage) | Sans changement de police visible |
+| keyframe / clip / playhead | image clé / clip / tête de lecture |
+| region / trim (waveform) | région / découpe |
+| preamp / gain / band | préampli / gain / bande |
+| knob / detent / tick | bouton rotatif / cran / graduation |
+| color stop / tone curve | point de couleur / courbe des tons |
+| funnel stage / drop-off | étape / abandon, perte |
+| treemap / sunburst / heatmap | carte proportionnelle / graphique en rayons de soleil / carte de chaleur |
+| watermark | filigrane |
 
 ### pt (Brazilian Portuguese, addressing the reader as "você": "Use", "você pode")
 
@@ -324,6 +340,14 @@ case in headings and buttons. Post-reform spelling (ideia, frequência). `{0}` m
 | tap to flip / roll (digits) | virar / rolar |
 | yourself / by hand | por conta própria, à mão (not "você mesmo") |
 | composer (chat) | campo de mensagem |
+| keyframe / clip / playhead | quadro-chave / clipe / cursor de reprodução |
+| region / trim (waveform) | região / corte |
+| preamp / gain / band | pré-amplificador / ganho / banda |
+| knob / detent / tick | botão giratório / ponto de retenção / marca |
+| color stop / tone curve | parada de cor / curva de tons |
+| funnel stage / drop-off | etapa / desistência |
+| treemap / sunburst / heatmap | mapa de árvore / gráfico de explosão solar / mapa de calor |
+| watermark | marca d’água |
 
 ### de (Standard German of Germany, addressing the reader as "du", lowercase: "Verwende", "du kannst", "deine App")
 
@@ -451,6 +475,14 @@ Typography and grammar:
 | cooldown / skill tree / achievement / leaderboard | Abklingzeit / Talentbaum / Erfolg / Bestenliste |
 | paper doll / slot (inventory) / item (game) | Ausrüstungspuppe / Platz / Gegenstand |
 | grid (plot, chart) | Gitter |
+| keyframe / clip / playhead | Keyframe (der) / Clip (der) / Abspielposition |
+| region / trim (waveform) | Bereich / Zuschnitt |
+| preamp / gain / band | Vorverstärker / Verstärkung / Band |
+| knob / detent / tick | Drehregler / Rastpunkt / Teilstrich |
+| color stop / tone curve | Farbstopp / Gradationskurve |
+| funnel stage / drop-off | Stufe / Verlust |
+| treemap / sunburst / heatmap | Kacheldiagramm / Sunburst-Diagramm / Heatmap |
+| watermark | Wasserzeichen |
 
 ### pl (standard Polish, addressing the reader as "ty" in lower case: "Użyj", "możesz", "twój"; never "Państwo", never "Pan/Pani")
 
@@ -559,6 +591,14 @@ Typography and grammar:
 | table (restaurant) / table (data) | stolik / tabela |
 | Needs X 1.2.0 | Wymaga X 1.2.0 |
 | canvas (drawing or node surface) / canvas (the HTML element) | płótno / canvas |
+| keyframe / clip / playhead | klatka kluczowa / klip / wskaźnik odtwarzania |
+| region / trim (waveform) | fragment / przycięcie |
+| preamp / gain / band | przedwzmacniacz / wzmocnienie / pasmo |
+| knob / detent / tick | pokrętło / zapadka / kreska |
+| color stop / tone curve | punkt koloru / krzywa tonalna |
+| funnel stage / drop-off | etap / odpływ |
+| treemap / sunburst / heatmap | mapa drzewa / wykres pierścieniowy hierarchiczny / mapa cieplna |
+| watermark | znak wodny |
 
 ### ja (standard Japanese, です・ます; the reader is not named: no 「あなた」, drop the subject)
 
@@ -685,6 +725,14 @@ Typography
 | parametric / tracing / domain coloring (math) | 媒介変数（表示） / トレース / 定義域の着色 |
 | flashcard / spaced repetition | フラッシュカード / 間隔反復 |
 | Without the font swap (a Setup section) / Preview on page | フォントの切り替わりをなくす / ページでプレビュー |
+| keyframe / clip / playhead | キーフレーム / クリップ / 再生ヘッド |
+| region / trim (waveform) | 範囲 / トリミング |
+| preamp / gain / band | プリアンプ / ゲイン / バンド |
+| knob / detent / tick | ノブ / デテント / 目盛り |
+| color stop / tone curve | カラーストップ / トーンカーブ |
+| funnel stage / drop-off | ステージ / 離脱 |
+| treemap / sunburst / heatmap | ツリーマップ / サンバースト / ヒートマップ |
+| watermark | 透かし |
 
 ### zh (Simplified Chinese, mainland usage, addressing the reader as "你", never "您")
 
@@ -798,6 +846,14 @@ Typography
 | falls back to X / Needs X 1.2.0 / Emitted … — powers v-model | 回退到 X / 需要 X 1.2.0 / …时触发，用于支持 v-model |
 | map feature / marker / popup / base layer / identify | 要素 / 标记 / 弹窗 / 底图图层 / 要素识别 |
 | aspect ratio / gap / wrap / main axis / cross axis | 宽高比 / 间距 / 换行 / 主轴 / 交叉轴 |
+| keyframe / clip / playhead | 关键帧 / 片段 / 播放头 |
+| region / trim (waveform) | 区域 / 裁剪 |
+| preamp / gain / band | 前置放大 / 增益 / 频段 |
+| knob / detent / tick | 旋钮 / 定位点 / 刻度 |
+| color stop / tone curve | 色标 / 色调曲线 |
+| funnel stage / drop-off | 阶段 / 流失 |
+| treemap / sunburst / heatmap | 矩形树图 / 旭日图 / 热力图 |
+| watermark | 水印 |
 
 ### ko (standard South Korean, 합니다체: "사용합니다", "~할 수 있습니다", instructions with "~하세요")
 
@@ -921,6 +977,14 @@ Typography
 | feature (map) / place search / popup | 지형지물 / 장소 검색 / 팝업 |
 | Needs X 1.2.0 | X 1.2.0이 필요합니다 |
 | powers v-model (event descriptions) | v-model에 사용 |
+| keyframe / clip / playhead | 키프레임 / 클립 / 재생 헤드 |
+| region / trim (waveform) | 구간 / 자르기 |
+| preamp / gain / band | 프리앰프 / 게인 / 대역 |
+| knob / detent / tick | 노브 / 디텐트 / 눈금 |
+| color stop / tone curve | 색상 정지점 / 톤 곡선 |
+| funnel stage / drop-off | 단계 / 이탈 |
+| treemap / sunburst / heatmap | 트리맵 / 선버스트 / 히트맵 |
+| watermark | 워터마크 |
 
 ### ar (Modern Standard Arabic, addressing the reader in the masculine singular: "استخدم", "يمكنك")
 
@@ -1056,3 +1120,11 @@ Typography and grammar:
 | modal (adjective) / inline | نافذي / ضمن الصفحة، ضمن السطر |
 | tone, tonal palette, swatch | درجة / لوحة الدرجات النغمية / عينة لون |
 | Without the font swap (Setup page heading, quoted on the Nuxt page) | دون تبدّل الخط |
+| keyframe / clip / playhead | إطار رئيسي / مقطع / مؤشر التشغيل |
+| region / trim (waveform) | مقطع / الاقتصاص |
+| preamp / gain / band | مضخم أولي / كسب / نطاق |
+| knob / detent / tick | مقبض دوّار / نقطة تثبيت / علامة تدريج |
+| color stop / tone curve | نقطة لون / منحنى الدرجات اللونية |
+| funnel stage / drop-off | مرحلة / الفقد |
+| treemap / sunburst / heatmap | خريطة شجرية / مخطط شعاعي / خريطة حرارية |
+| watermark | علامة مائية |

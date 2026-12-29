@@ -38,7 +38,6 @@
  "3uc9ohz5": "kind: 'toggleable' のオプションが、新しい checked 状態を要求したときに発行",
  "l5kcglxt": "グループ内に表示する、kind: 'custom' のオプションのコンテンツ（Compose の buttonGroupContent）。オプションに animateWidth を付けた場合は、押下時の広がりに追従するようルート要素に w-full を付ける",
  "7inh5lwt": "オーバーフローメニューに表示する、kind: 'custom' のオプションの行（Compose の menuContent）。close() でメニューを閉じる",
- "oz7z494s": "Tab",
  "s187q1hb": "単一選択: グループ内の選択中のボタン（なければ最初の有効なボタン）に入り、次に外へ出る。複数選択: ボタンを 1 つずつ移動",
  "lyc7tmmw": "単一選択: 次 / 前の有効なボタンに移動して選択する（端で反対側に回り込む。← → はページの方向に従う）",
  "e2wdoqzo": "Space / Enter",

@@ -1,8 +1,9 @@
 {
  "n02jg0k9": "Oznacza pole jako wymagane – dodaje czerwoną gwiazdkę za etykietą.",
- "zn7iimdn": "Tekst podpowiedzi",
+ "08chtrad": "Pokazuje przyciski +/-",
+ "osyoxdrn": "Natywny atrybut name; także klucz tego pola w jego MForm",
  "dwpewhpj": "Ikona Material Symbols (lub dowolna treść w slocie #leading)",
- "cbjjxjjv": "Opóźnienie (ms) przed wyemitowaniem zdarzenia @debounced",
+ "zn7iimdn": "Tekst podpowiedzi",
  "0hc49tjm": "Pole liczbowe z przyciskami +/-, ograniczeniem do zakresu min/max i obsługą strzałek na klawiaturze.",
  "x2c8wdm4": "Pole liczbowe",
  "v1yt902k": "Wprowadzanie liczb z przyciskami +/-, ograniczeniem do zakresu min/max i strzałkami na klawiaturze.",
@@ -13,8 +14,6 @@
  "uakhs07t": "Najmniejsza dozwolona wartość",
  "zhsgpvc4": "Największa dozwolona wartość",
  "lyjigtou": "Krok zwiększania i zmniejszania",
- "osyoxdrn": "Natywny atrybut name; także klucz tego pola w jego MForm",
- "08chtrad": "Pokazuje przyciski +/-",
  "m0wqbw4a": "Wyświetla i przyjmuje liczbę z separatorem dziesiętnym języka aplikacji (6,4 po hiszpańsku, tak jak formatuje liczby reszta biblioteki) zamiast pola liczbowego przeglądarki, które trzyma się jej języka. Podczas pisania przyjmuje zarówno , jak i .; telefony pokazują klawiaturę dziesiętną. Można ustawić dla całej aplikacji (Konfiguracja › Globalne wartości domyślne)",
  "5p224pax": "Emitowane przy każdej zmianie – podczas pisania, po kliknięciu przycisków +/- lub użyciu strzałek – obsługuje v-model",
  "vlto3ahv": "Emitowane debounce ms po tym, jak użytkownik przestanie pisać (tylko gdy debounce > 0). Przyciski +/- i strzałki nadal emitują od razu"

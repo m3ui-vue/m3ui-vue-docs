@@ -11,6 +11,12 @@
  "zjrm81gs": "El número principal, en grande: un importe que rueda, chip de tendencia, sparkline y formas expresivas sobre un contenedor tonal.",
  "r9f20xdz": "Un medidor para paneles de datos: arco, semicírculo, anillo, lineal y de señal, con rangos y aguja.",
  "oypv61sg": "Un pequeño gráfico de tendencia de línea, área o barras para acompañar a un número, sin librería de gráficos.",
+ "7iuphvvv": "Flujos entre nodos, cada enlace tan ancho como su valor, con recorridos que se iluminan al pasar el puntero.",
+ "dczyh647": "Embudo de conversión: en punta, suave o en barras, con abandono, segmentos y un período anterior.",
+ "1zbeu5s0": "Anillos de progreso concéntricos, uno por objetivo, que dan otra vuelta al pasar del 100%, con iconos y leyenda.",
+ "8jzt6724": "Una jerarquía como rectángulos anidados según su valor, con zoom, ruta de navegación y color por rama o por cambio.",
+ "w7kg3ady": "Una jerarquía como anillos: haz clic en un arco para acercarte y en el centro para volver, con etiquetas que caben.",
+ "0ixcaagr": "Una matriz de valores en una escala de color, con totales, celdas sin datos y encabezados que se quedan al hacer scroll.",
  "u2g0as38": "Un número cuyos dígitos ruedan hasta su nuevo valor con un resorte, con el formato de tu locale.",
  "2thrwk9h": "Una cuenta regresiva hasta una fecha con dígitos que ruedan, en cajas o en línea, con los nombres de las unidades en tu idioma.",
  "odsaw3ww": "Texto que se escribe solo y va pasando por frases detrás de un cursor que parpadea.",
@@ -43,6 +49,7 @@
  "965j0vns": "Una burbuja de mensaje de chat con remitente, avatar y estado de lectura.",
  "fz5uapfb": "Comentarios con respuestas anidadas, reacciones, menciones, edición y eliminación.",
  "5dhbul4h": "Una marca de tiempo relativa estilo \"hace 5 minutos\" que se actualiza sola.",
+ "nj4hkq6u": "Recorta un texto a unas pocas líneas, con Mostrar más solo cuando de verdad se corta; puntos suspensivos en medio para nombres de archivo.",
  "145zgp3f": "Un pronóstico: una tira por horas y una lista diaria cuyas barras de mínima y máxima comparten una escala.",
  "dclezams": "Un personaje MShape animado: estados de ánimo, ojos que siguen el puntero y parpadean, y un globo de diálogo."
 }

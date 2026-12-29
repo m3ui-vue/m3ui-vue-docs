@@ -76,7 +76,7 @@
  "7t1e1zr5": "Consola",
  "1awsz3ch": "Toda la app",
  "flh7ufj3": "La transformación de forma al presionar (un botón de icono alternable, además, se vuelve más cuadrado al activarse, con los colores vibrantes).",
- "rblhjd9y": "Campos: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "Campos: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "El campo tonal: esquinas de 12dp, sin línea indicadora. Los componentes compuestos que dibujan campos simples (los filtros de las tablas, MAddressField…) lo reciben a través de sus campos internos.",
  "sj2c6qn3": "El menú vertical más redondeado (esquinas de 16dp).",
  "hohcl47p": "El selector de hora vibrante.",

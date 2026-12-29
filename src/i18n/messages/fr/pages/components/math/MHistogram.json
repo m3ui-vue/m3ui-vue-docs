@@ -1,5 +1,4 @@
 {
- "jr4irlks": "Langue BCP-47 pour les nombres ; par défaut, la locale de l’application",
  "nszajltf": "Infobulles au survol et au clavier, événements hover / select",
  "86b77v5w": "La répartition d’un échantillon, en SVG et sans bibliothèque de graphiques. Les classes viennent d’une règle, d’un nombre ou de vos propres bornes ; les barres montrent des effectifs, des pourcentages ou une densité, avec en option une courbe normale et des lignes de moyenne / médiane. Survolez une barre, ou donnez le focus au graphique et utilisez les flèches, pour voir son intervalle et son effectif ; les lecteurs d’écran reçoivent les classes sous forme de liste. Il remplit sa boîte (240px de haut par défaut) et s’anime vers les nouvelles données avec un ressort. Depuis <0>/math</0>, avec le moteur (<1>histogram</1>, <2>histogramEdges</2>, <3>binCount</3>).",
  "vni2nwqd": "Classes, mesure et courbe normale",

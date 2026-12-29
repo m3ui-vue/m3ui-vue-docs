@@ -2,7 +2,6 @@
  "b7554890": "El mapa de una conversación de IA con ramas. Editar un mensaje o regenerar una respuesta agrega una versión en lugar de reemplazarla; esto dibuja cada mensaje como un punto (los tuyos y los del asistente, cada uno con su color), una fila por turno, con las versiones hacia un lado y la conversación en pantalla en primary. Haz clic en un punto, o recorre el árbol con las flechas y Enter, para saltar a esa rama. <0>MBranchNavigator</0> es el selector “‹ 2/3 ›” bajo cada mensaje, y unas funciones auxiliares puras (<1>conversationPath</1>, <2>switchBranch</2>, <3>branchFrom</3>…) trabajan con la misma lista plana. No es un componente de M3.",
  "v0brl0sk": "Ramas de un plan de viaje",
  "oaqf86dk": "La conversación sigue a la hoja activa. Usa las flechas bajo un mensaje para cambiar de versión, regenera la última respuesta para agregar una o haz clic en un punto del mapa.",
- "zsqlgp90": "Funciones auxiliares",
  "pfujojjs": "Funciones puras exportadas desde el punto de entrada principal, sobre la misma lista de <0>ConversationNode</0> (no necesitan Vue).",
  "ql3plpzu": "Los mensajes: { id, parentId, role?, content? }, una lista plana en la que cada uno apunta al mensaje al que sigue",
  "963j36ll": "La hoja activa: el final de la conversación en pantalla (por defecto, la hoja más nueva de la primera raíz)",

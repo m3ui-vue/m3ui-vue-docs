@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "States",
- "daxa0df1": "Emitted on every keystroke — powers v-model",
- "ynln8yey": "Emitted debounce ms after the user stops typing (only when debounce > 0)",
  "osyoxdrn": "Native name; also the key of this field in its MForm",
+ "ynln8yey": "Emitted debounce ms after the user stops typing (only when debounce > 0)",
+ "daxa0df1": "Emitted on every keystroke — powers v-model",
  "251ra38l": "The standard single- or multi-line text input, filled or outlined, with floating label.",
  "5d33fk7b": "Filled and outlined styles.",
  "632ukyag": "Leading content",

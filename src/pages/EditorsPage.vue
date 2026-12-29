@@ -12,6 +12,9 @@ const components = [
   { name: 'MMarkdown', description: 'Renders markdown source as styled HTML, with syntax-highlighted code blocks.' },
   { name: 'MTerminal', description: 'A terminal emulator built on xterm.js, static or fully interactive.' },
   { name: 'MRichTextEditor', description: 'A WYSIWYG editor built on tiptap with a formatting toolbar.' },
+  { name: 'MCurveEditor', description: 'Shape easings, springs and curves through points: draggable handles, presets, live preview, CSS.' },
+  { name: 'MGradientEditor', description: 'Color stops on a bar for linear, radial and conic gradients: opacity, angle, presets, CSS in and out.' },
+  { name: 'MTextAnnotator', description: 'Highlight and label ranges of a text: overlaps, notes, shortcuts and suggestions to accept or reject.' },
 ]
 </script>
 

@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "Zustände",
- "daxa0df1": "Wird bei jedem Tastendruck ausgelöst – Grundlage für v-model",
- "ynln8yey": "Wird debounce ms nach dem letzten Tastendruck ausgelöst (nur bei debounce > 0)",
  "osyoxdrn": "Natives name; zugleich der Schlüssel dieses Felds in seinem MForm",
+ "ynln8yey": "Wird debounce ms nach dem letzten Tastendruck ausgelöst (nur bei debounce > 0)",
+ "daxa0df1": "Wird bei jedem Tastendruck ausgelöst – Grundlage für v-model",
  "251ra38l": "Das Standardfeld für ein- oder mehrzeilige Texteingabe, gefüllt oder umrandet, mit schwebender Beschriftung.",
  "5d33fk7b": "Gefüllter und umrandeter Stil.",
  "632ukyag": "Vorangestellter Inhalt",

@@ -1,8 +1,9 @@
 {
  "n02jg0k9": "Marca o campo como obrigatório: adiciona um asterisco vermelho depois do rótulo.",
- "zn7iimdn": "Texto de dica",
+ "08chtrad": "Mostra os botões +/-",
+ "osyoxdrn": "name nativo; também é a chave deste campo no seu MForm",
  "dwpewhpj": "Ícone do Material Symbols (ou qualquer conteúdo no slot #leading)",
- "cbjjxjjv": "Atraso (ms) antes de emitir o evento @debounced",
+ "zn7iimdn": "Texto de dica",
  "0hc49tjm": "Um campo de texto numérico com botões +/- de controle de quantidade, limites min/max e suporte às setas do teclado.",
  "x2c8wdm4": "Entrada numérica",
  "v1yt902k": "Entrada numérica com botões +/- de controle de quantidade, limites min/max e setas do teclado.",
@@ -13,8 +14,6 @@
  "uakhs07t": "Valor mínimo permitido",
  "zhsgpvc4": "Valor máximo permitido",
  "lyjigtou": "Passo de incremento/decremento",
- "osyoxdrn": "name nativo; também é a chave deste campo no seu MForm",
- "08chtrad": "Mostra os botões +/-",
  "m0wqbw4a": "Mostra e aceita o número com o separador decimal do idioma do app (6,4 em português, como o resto da biblioteca formata os números), em vez da entrada numérica do navegador, que segue o idioma dele. Ao digitar, aceita tanto , quanto .; os celulares mostram o teclado decimal. Pode ser definida para o app inteiro (Configuração › Padrões globais)",
  "5p224pax": "Emitido a cada mudança (digitação, cliques nos botões +/- ou setas do teclado); é o que faz v-model funcionar",
  "vlto3ahv": "Emitido debounce ms depois que o usuário para de digitar (só quando debounce > 0). Os cliques nos botões +/- e as setas do teclado continuam emitindo na hora"

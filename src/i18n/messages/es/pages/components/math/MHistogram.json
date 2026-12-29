@@ -1,5 +1,4 @@
 {
- "jr4irlks": "Idioma BCP-47 para los números; por defecto, el locale de la app",
  "nszajltf": "Tooltips con el puntero y el teclado, eventos hover / select",
  "86b77v5w": "Cómo se distribuye una muestra, en SVG y sin librería de gráficos. Los intervalos salen de una regla, de una cantidad o de tus propios límites; las barras muestran conteos, porcentajes o una densidad, con una curva normal y líneas de media / mediana opcionales. Pasa el puntero por una barra, o da el foco al gráfico y usa las flechas del teclado, para ver su rango y su conteo; los lectores de pantalla reciben los intervalos como una lista. Llena su caja (240px de alto por defecto) y llega a los datos nuevos con un resorte. Se importa de <0>/math</0>, con el motor (<1>histogram</1>, <2>histogramEdges</2>, <3>binCount</3>).",
  "vni2nwqd": "Intervalos, medida y curva normal",

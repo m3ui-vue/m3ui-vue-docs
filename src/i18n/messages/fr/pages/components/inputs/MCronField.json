@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Fonctions utilitaires",
  "wap8eqte": "Un éditeur d’expressions cron qui n’oblige personne à se souvenir de cron : des contrôles pour les planifications courantes, l’expression elle-même pour tout le reste, une phrase qui dit ce qu’elle signifie dans la langue de l’application et ses prochaines exécutions. Les noms des jours et des mois viennent du navigateur, dans la langue de la locale. Quand les deux champs de jour sont définis, un jour qui correspond à l’un ou à l’autre déclenche l’exécution, comme avec crontab.",
  "5pgobzn1": "Une tâche planifiée",
  "vtsn2r0g": "Une sauvegarde nocturne, tous les jours à 2:00. Passez à Hebdomadaire et choisissez des jours, ou à Personnalisé et saisissez n’importe quelle expression ; la phrase et les prochaines exécutions suivent.",

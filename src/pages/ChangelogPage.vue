@@ -18,6 +18,23 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.5.0',
+    date: '2026-12-29',
+    changes: {
+      added: [
+        '20 new components, with keyboard, screen reader and right-to-left support',
+        'Creative tools: MCurveEditor (easings, springs, curves), MGradientEditor, MKeyframeTimeline and MTransformBox',
+        'Audio: MWaveform (regions, trimming, zoom), MEqualizer (with a Web Audio node) and MKnob',
+        'Charts in plain SVG, with no dependency: MSankey, MFunnel, MTreemap, MSunburst, MHeatmap and MActivityRings',
+        'Annotation: MImageAnnotator (to and from YOLO and COCO) and MTextAnnotator',
+        'Fields and text: MQueryField (a search field with a small query language), MDurationField, MInlineEdit, MTextClamp and MWatermark',
+      ],
+      fixed: [
+        'cubicBezier() could return huge values where a curve is nearly flat in x',
+      ],
+    },
+  },
+  {
     version: '2.4.3',
     date: '2026-12-28',
     changes: {

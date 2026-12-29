@@ -1,6 +1,6 @@
 {
- "ow0muqkq": "Ein Formular, das die Felder darin validiert. Jedes Feld prüft seine eigenen <0>rules</0>; das Formular validiert beim Absenden alle, zeigt jeden Fehler, fokussiert den ersten und löst <1>submit</1> nur aus, wenn alles gültig ist. Integrierte Regeln nehmen ihre Meldungen aus der Locale. Auch Fehler von einem Server oder einer Validierungsbibliothek lassen sich einbinden.",
  "dytp99dm": "Regeln",
+ "ow0muqkq": "Ein Formular, das die Felder darin validiert. Jedes Feld prüft seine eigenen <0>rules</0>; das Formular validiert beim Absenden alle, zeigt jeden Fehler, fokussiert den ersten und löst <1>submit</1> nur aus, wenn alles gültig ist. Integrierte Regeln nehmen ihre Meldungen aus der Locale. Auch Fehler von einem Server oder einer Validierungsbibliothek lassen sich einbinden.",
  "yzmjry9f": "Fehler erscheinen, wenn du ein Feld verlässt, und aktualisieren sich danach live. Beim Absenden erscheinen alle, und das erste fehlerhafte Feld bekommt den Fokus.",
  "8p5kwds5": "Jedes Formularfeld",
  "8mwq4jj5": "Auswahlfelder, Picker, Telefon, Zahlen und Tags validieren genauso. Das Popup eines Pickers zu öffnen gilt nicht als Verlassen des Felds; auch die eigene Längenprüfung des Telefonfelds blockiert das Absenden.",

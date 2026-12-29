@@ -1,6 +1,6 @@
 {
- "ow0muqkq": "Formularz, który waliduje pola umieszczone w środku. Każde pole sprawdza własne <0>rules</0>; formularz waliduje wszystkie przy wysyłaniu, pokazuje każdy błąd i ustawia fokus na pierwszym, a <1>submit</1> emituje dopiero wtedy, gdy wszystko się zgadza. Wbudowane reguły biorą komunikaty z locale. Można też podłączyć błędy z serwera lub z biblioteki do walidacji.",
  "dytp99dm": "Reguły",
+ "ow0muqkq": "Formularz, który waliduje pola umieszczone w środku. Każde pole sprawdza własne <0>rules</0>; formularz waliduje wszystkie przy wysyłaniu, pokazuje każdy błąd i ustawia fokus na pierwszym, a <1>submit</1> emituje dopiero wtedy, gdy wszystko się zgadza. Wbudowane reguły biorą komunikaty z locale. Można też podłączyć błędy z serwera lub z biblioteki do walidacji.",
  "yzmjry9f": "Błędy pojawiają się po opuszczeniu pola, a potem aktualizują się na żywo. Wysłanie pokazuje wszystkie i ustawia fokus na pierwszym.",
  "8p5kwds5": "Dowolne pole formularza",
  "8mwq4jj5": "Listy rozwijane, selektory, telefon, liczba i tagi walidują się tak samo. Otwarcie popupu selektora nie liczy się jako opuszczenie pola; wbudowana w pole telefonu kontrola długości również blokuje wysłanie.",

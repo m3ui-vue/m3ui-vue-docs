@@ -1,5 +1,4 @@
 {
- "jr4irlks": "BCP-47-Sprache für die Zahlen; standardmäßig die Locale der App",
  "nszajltf": "Tooltips bei Hover und per Tastatur, Events hover / select",
  "86b77v5w": "Wie sich eine Stichprobe verteilt, als SVG ohne Diagrammbibliothek. Die Klassen ergeben sich aus einer Regel, einer Anzahl oder eigenen Grenzen; die Balken zeigen Anzahlen, Prozentwerte oder eine Dichte, optional mit Normalverteilungskurve und Linien für Mittelwert / Median. Fahre über einen Balken oder fokussiere das Diagramm und nimm die Pfeiltasten, um Bereich und Anzahl zu sehen; Screenreader bekommen die Klassen als Liste. Es füllt seine Box (standardmäßig 240px hoch) und federt zu neuen Daten. Aus <0>/math</0>, mit der Engine (<1>histogram</1>, <2>histogramEdges</2>, <3>binCount</3>).",
  "vni2nwqd": "Klassen, Maß und Normalverteilung",

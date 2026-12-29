@@ -1,6 +1,7 @@
 {
  "yszkih96": "网格的无障碍名称",
  "vwgac8ho": "公式",
+ "n01321b4": "Delete、Backspace",
  "o909g3r4": "可编辑的单元格网格，像一个小型 Excel 或 Google Sheets：在单元格中键入、选择区域、与 Excel 互相复制粘贴、拖动填充柄、支持相对引用和用 <0>$</0> 锁定引用的公式、撤销、冻结行列、调整列宽。只渲染可见的行。不属于 M3 规范的组件；如果只是展示行而不编辑单元格，请使用 <1>MDataTable</1>。",
  "2r22s9zg": "一张订单",
  "ktfz0bxq": "修改数量或价格，总计随之更新。选中 D2 并向下拖动它的角，或复制一块区域粘贴到 Excel 中。",
@@ -46,7 +47,6 @@
  "uze4s8na": "跳到数据边缘、行首或行尾、翻一页",
  "c42p0n6u": "Ctrl+C、Ctrl+X、Ctrl+V",
  "hha2pt9i": "复制、剪切和粘贴以制表符分隔的文本：可与 Excel、Google Sheets、LibreOffice 互通",
- "n01321b4": "Delete、Backspace",
  "lk6qceqo": "清除选区内容",
  "i2vlo58y": "Ctrl+Z、Ctrl+Shift+Z / Ctrl+Y",
  "jzuhfr4t": "撤销、重做",

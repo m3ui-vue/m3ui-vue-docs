@@ -11,6 +11,12 @@
  "zjrm81gs": "Le chiffre clé, en grand : un montant qui défile, un chip de tendance, une sparkline et des formes expressives sur un conteneur tonal.",
  "r9f20xdz": "Une jauge pour tableaux de bord : arc, demi-cercle, anneau, linéaire et signal, avec plages et aiguille.",
  "oypv61sg": "Un petit graphique de tendance en ligne, aire ou barres, à placer à côté d’un nombre, sans bibliothèque de graphiques.",
+ "7iuphvvv": "Des flux entre nœuds, chaque lien aussi large que sa valeur, avec des chemins qui s’illuminent au survol.",
+ "dczyh647": "Entonnoir de conversion : effilé, lisse ou en barres, avec abandons, segments et période précédente.",
+ "1zbeu5s0": "Des anneaux de progression concentriques, un par objectif, qui entament un nouveau tour au-delà de 100 %, avec icônes et légende.",
+ "8jzt6724": "Une hiérarchie en rectangles imbriqués dimensionnés par valeur, avec zoom, fil d’Ariane et couleur par branche ou par variation.",
+ "w7kg3ady": "Une hiérarchie en anneaux : cliquez sur un arc pour zoomer, au centre pour revenir, avec des libellés qui tiennent dans la place disponible.",
+ "0ixcaagr": "Une matrice de valeurs sur une échelle de couleurs, avec totaux, cellules manquantes et en-têtes qui restent visibles au défilement.",
  "u2g0as38": "Un nombre dont les chiffres défilent jusqu’à leur nouvelle valeur avec un ressort, au format de votre locale.",
  "2thrwk9h": "Un compte à rebours jusqu’à une date, aux chiffres qui défilent, en cases ou dans le texte, avec les unités dans votre langue.",
  "odsaw3ww": "Un texte qui s’écrit tout seul et enchaîne les phrases derrière un curseur clignotant.",
@@ -43,6 +49,7 @@
  "965j0vns": "Une bulle de message de chat avec expéditeur, avatar et état de lecture.",
  "fz5uapfb": "Des commentaires avec réponses imbriquées, réactions, mentions, modification et suppression.",
  "5dhbul4h": "Une date relative du type « il y a 5 minutes », qui se met à jour toute seule.",
+ "nj4hkq6u": "Coupe un texte à quelques lignes, avec « Afficher plus » seulement s’il est vraiment coupé ; points de suspension au milieu pour les noms de fichiers.",
  "145zgp3f": "Des prévisions météo : une bande heure par heure et une liste par jour dont les barres min-max partagent une même échelle.",
  "dclezams": "Un personnage MShape animé : des humeurs, des yeux qui suivent le pointeur et clignent, une bulle de dialogue."
 }

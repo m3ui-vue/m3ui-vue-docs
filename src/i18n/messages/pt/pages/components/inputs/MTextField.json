@@ -1,8 +1,8 @@
 {
  "wo6f1og1": "Estados",
- "daxa0df1": "Emitido a cada tecla; é o que faz v-model funcionar",
- "ynln8yey": "Emitido debounce ms depois que o usuário para de digitar (só quando debounce > 0)",
  "osyoxdrn": "name nativo; também é a chave deste campo no seu MForm",
+ "ynln8yey": "Emitido debounce ms depois que o usuário para de digitar (só quando debounce > 0)",
+ "daxa0df1": "Emitido a cada tecla; é o que faz v-model funcionar",
  "251ra38l": "O campo de texto padrão, de uma ou várias linhas, preenchido ou com contorno, com rótulo flutuante.",
  "5d33fk7b": "Estilos preenchido e com contorno.",
  "632ukyag": "Conteúdo inicial",

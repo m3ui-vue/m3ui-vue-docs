@@ -1,5 +1,4 @@
 {
- "zsqlgp90": "Hilfsfunktionen",
  "55ps4bix": "Ein visueller Filter: Bedingungen aus Feld · Operator · Wert, so kombiniert, dass alle oder eine davon zutreffen müssen, mit Gruppen für Mischungen wie „nicht erledigt UND (Ana ODER mehr als 5 Punkte)“. Der Typ jedes Felds bestimmt seine Operatoren und seine Eingabe (ein Textfeld, eine Zahl, eine Datumsauswahl, eine Mehrfachauswahl). Der Filter ist einfaches JSON in einem v-model; <0>filterRows()</0> wendet ihn auf die Zeilen jeder Tabelle an, oder du schickst ihn an deinen Server. Das Layout richtet sich nach der eigenen Breite: Wird es schmal, brechen die Bedingungen um.",
  "a0s83zgq": "Über einer Tabelle",
  "e11xfhpv": "40 erfundene Aufgaben in einer MDataTable, gefiltert, während du baust. Am Anfang steht: nicht erledigt UND (Ana zugewiesen ODER mehr als 5 Punkte). Ändere eine Bedingung, füge eine hinzu oder gleich eine Gruppe.",

@@ -76,7 +76,7 @@
  "7t1e1zr5": "Console",
  "1awsz3ch": "The whole app",
  "flh7ufj3": "The press shape morph (a toggle icon button also squares off when checked, with the vibrant colors).",
- "rblhjd9y": "Fields: MTextField, MNumberField, MMaskField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
+ "9orve6h8": "Fields: MTextField, MNumberField, MMaskField, MDurationField, MPhoneInput, MPinInput, MTagInput, MSelect, MMultiSelect, MAutocomplete, MMultiAutocomplete, MCascader, MTreeSelect, MDatePicker, MDateRangePicker, MTimePicker, MColorPicker, MFormRenderer, MPropertyGrid, MFloorPlanInspector",
  "geyt7lqf": "The tonal field: 12dp corners, no indicator line. Composites that draw plain fields (table filters, MAddressField…) get it through their inner fields.",
  "sj2c6qn3": "The rounder vertical menu (16dp corners).",
  "hohcl47p": "The vibrant time picker.",

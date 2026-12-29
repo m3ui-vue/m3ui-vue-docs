@@ -1,6 +1,6 @@
 {
- "ow0muqkq": "Um formulário que valida os campos dentro dele. Cada campo verifica suas próprias <0>rules</0>; o formulário valida todos no envio, mostra cada erro, foca o primeiro e só emite <1>submit</1> quando tudo passa. As regras incluídas tiram suas mensagens do locale. Os erros de um servidor ou de uma biblioteca de validação também se encaixam.",
  "dytp99dm": "Regras",
+ "ow0muqkq": "Um formulário que valida os campos dentro dele. Cada campo verifica suas próprias <0>rules</0>; o formulário valida todos no envio, mostra cada erro, foca o primeiro e só emite <1>submit</1> quando tudo passa. As regras incluídas tiram suas mensagens do locale. Os erros de um servidor ou de uma biblioteca de validação também se encaixam.",
  "yzmjry9f": "Os erros aparecem quando você sai de um campo e depois disso se atualizam ao vivo. O envio mostra todos e foca o primeiro.",
  "8p5kwds5": "Qualquer campo de formulário",
  "8mwq4jj5": "Selects, seletores, telefone, número e tags são validados do mesmo jeito. Abrir o popup de um seletor não conta como sair do campo; a verificação de tamanho do próprio telefone também bloqueia o envio.",

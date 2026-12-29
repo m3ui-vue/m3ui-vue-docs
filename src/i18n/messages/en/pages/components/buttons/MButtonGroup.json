@@ -38,7 +38,6 @@
  "3uc9ohz5": "A kind: 'toggleable' option asks for a new checked state",
  "l5kcglxt": "A kind: 'custom' option's content in the group (Compose's buttonGroupContent). With animateWidth on the option, give its root w-full so it follows the press growth",
  "7inh5lwt": "A kind: 'custom' option's row in the overflow menu (Compose's menuContent); close() dismisses the menu",
- "oz7z494s": "Tab",
  "s187q1hb": "Single select: into the group on the selected button (or the first enabled one), then out. Multi select: each button",
  "lyc7tmmw": "Single select: the next / previous enabled button, selecting it (wraps; ← → follow the page direction)",
  "e2wdoqzo": "Space / Enter",

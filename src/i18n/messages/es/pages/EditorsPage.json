@@ -8,5 +8,8 @@
  "pd8pomsb": "Un visor de registros virtualizado: niveles, búsqueda con regex, colores ANSI, seguir el final, datos expandibles.",
  "q4083z0j": "Renderiza markdown como HTML con estilos, con bloques de código con resaltado de sintaxis.",
  "3maxhc60": "Un emulador de terminal construido sobre xterm.js, estático o totalmente interactivo.",
- "axqjdkpk": "Un editor WYSIWYG construido sobre tiptap, con una barra de herramientas de formato."
+ "axqjdkpk": "Un editor WYSIWYG construido sobre tiptap, con una barra de herramientas de formato.",
+ "nzvg7m0z": "Da forma a easings, resortes y curvas por puntos: tiradores arrastrables, preajustes, vista previa en vivo, CSS.",
+ "qxl3i2za": "Paradas de color en una barra para degradados lineales, radiales y cónicos: opacidad, ángulo, preajustes, CSS de entrada y de salida.",
+ "kwfvkw8c": "Resalta y etiqueta rangos de un texto: superposiciones, notas, atajos y sugerencias para aceptar o rechazar."
 }
