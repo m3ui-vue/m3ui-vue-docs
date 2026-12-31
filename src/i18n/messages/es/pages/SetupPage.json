@@ -84,6 +84,7 @@
  "h8r0cl99": "El calendario y la agenda expresivos.",
  "ru5a8zpd": "Editores: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown",
  "tokwegta": "Mosaicos tonales con esquinas grandes en lugar de bordes, encabezados en forma de píldora y botones alternables que se transforman en la barra de herramientas (usa expressive-contained en cada componente para el aspecto con marco).",
+ "rc5ksczu": "El icono sobre una forma que se transforma, esquinas más redondeadas sobre un contenedor tonal al seleccionar y puntos de conexión que se convierten en una forma mientras los conectas.",
  "zn2vvh79": "Mosaicos tonales con esquinas extragrandes; los paneles contiguos se unen en un grupo y el abierto se separa con un resorte.",
  "y6evye88": "Resortes con más rebote para hojas, paneles laterales, menús, MFab, MGauge… A menos que definas motionScheme tú mismo.",
  "htkh1ks1": "Texto más suave sobre los contenedores en modo claro. A menos que definas colorScheme tú mismo.",

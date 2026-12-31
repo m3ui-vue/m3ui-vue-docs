@@ -34,7 +34,6 @@
  "ylbrvu18": "Acción principal, p. ej. un MFab: en el encabezado del riel (o del panel lateral), o flotando sobre la barra (fabAlign). expanded, igual que en menu (false sobre la barra): enlázalo al expanded de un MFab extendido",
  "u41b2moc": "Identificador único, usado en modelValue",
  "7c8t0obj": "Nombre del destino",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Icono cuando está seleccionado, p. ej. un glifo relleno (los ejemplos de Compose cambian a un icono relleno)",
  "8oicdrox": "Reemplaza el fillSelected de la suite en este elemento (un extra, no está en Compose)",
  "0tbxd8cl": "Dónde va el elemento en un riel: arriba, al centro o abajo, con los tres grupos a la vez (section de MNavigationRail). Las barras la ignoran",

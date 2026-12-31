@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "Ikona na jednym z ekspresywnych kształtów M3, w jednym kawałku: kształt w roli koloru, a ikona w jej kolorze treści. Przekształca się pod wskaźnikiem i gdy jest zaznaczona. To nie jest komponent M3: składa się z <0>MShape</0> i ról kolorów.",
+ "8dxln8rk": "Kształty, kolory i rozmiary",
+ "bjtyrsr0": "Najedź na nie. tonal używa kontenera roli, a filled samej roli.",
+ "cpfew51s": "Zaznaczanie z zewnątrz",
+ "1qwhnkas": "W wierszu wskaźnik jest nad czymś więcej niż ikona, więc to wiersz decyduje kiedy: selected utrzymuje aktywny kształt.",
+ "m8n2rwwa": "Jeden z 35 kształtów M3",
+ "yts59x3d": "Kształt, w który zmienia się po najechaniu i gdy jest zaznaczona; false pozostawia ją bez ruchu",
+ "swyktqra": "Rola koloru; neutral to zwykła powierzchnia",
+ "jtyipoje": "tonal: kolor kontenera roli; filled: sam kolor roli",
+ "sm66kwy8": "Szerokość i wysokość, px",
+ "samsex56": "Rozmiar ikony, px (domyślnie około połowy size)",
+ "hcgk7ln3": "Utrzymuje activeShape i wypełnia ikonę; pozwala też ją przekształcić, gdy wskaźnik jest nad tym, co ją zawiera",
+ "wg4o0rs4": "Przekształca się, gdy wskaźnik jest nad nią",
+ "lzp041xg": "Odczytywana przez czytniki ekranu; bez niej ikona jest przed nimi ukryta",
+ "nklfvs2l": "Zamiast ikony: inicjały, obraz, liczba"
+}

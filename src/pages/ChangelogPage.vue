@@ -18,6 +18,28 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '2.6.0',
+    date: '2026-12-31',
+    changes: {
+      added: [
+        'MFlow: routing="avoid" takes edges around nodes and groups, bundle gives them a shared trunk, and getAvoidingRoute() does it for one edge',
+        'MFlow: edge emphasis (quiet, strong), dots that travel along an edge (animated: \'dots\'), and pointerenter and pointerleave events for nodes and edges',
+        'MFlow: levels shows less in each node as the view zooms out, and fitView, setCenter and fitOptions take padding in pixels and per side',
+        'MFlowNode: a status dot, and an expressive look. MFlowHandle: expressive, a bar that turns into a shape while you connect',
+        'MShapeIcon: an icon on an expressive shape that morphs',
+        'MStatStrip: a few numbers in one connected strip that rearranges by its own width',
+      ],
+      changed: [
+        'createM3UI({ expressive: true }) also turns on the expressive look of MFlowNode and MFlowHandle',
+        'MFlow: the fit button and the ! key use the padding of fitOptions',
+        'MShape: going back in the middle of a morph runs it backwards instead of jumping',
+      ],
+      fixed: [
+        'MFlow: fitView with a padding of 0.5 or more broke the view',
+      ],
+    },
+  },
+  {
     version: '2.5.0',
     date: '2026-12-29',
     changes: {

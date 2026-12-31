@@ -1,4 +1,5 @@
 {
+ "0t4z3zq2": "Qué es",
  "8byc4c6e": "Límites del zoom",
  "trroo943": "Se cargó el documento",
  "93jtaru6": "Un visor de PDF sobre pdf.js, inspirado en el PdfViewer de Android y el de Google Drive: páginas con scroll continuo, renderizadas solo cerca de la vista, con texto seleccionable y enlaces que funcionan. Haz zoom al ancho, a la página o a un porcentaje, con Ctrl + rueda, pellizcando en el trackpad o la pantalla, o con un doble clic. La búsqueda marca todas las coincidencias en el texto; un panel lateral muestra las miniaturas y el esquema; un indicador de página sigue el scroll. Con <0>annotate</0> puedes resaltar texto, agregar notas y dibujar, todo guardado como JSON en <1>v-model:annotations</1>. Disponible desde el punto de entrada <2>/pdf</2>, con <3>pdfjs-dist</3> instalado.",
@@ -33,7 +34,6 @@
  "0dhvov5h": "Botones adicionales al final de la barra superior. Props: { pdf } (el estado de usePdf)",
  "sm2u3qmk": "Se muestra cuando no hay src",
  "d8u01ddt": "Las posiciones están en puntos PDF desde la esquina inferior izquierda de la página, así que sobreviven al zoom y la rotación",
- "0t4z3zq2": "Qué es",
  "b7sysowc": "Página, desde 1",
  "ot62tt0q": "Cualquier color CSS",
  "dn36fy2x": "highlight: las líneas que cubre y su texto",

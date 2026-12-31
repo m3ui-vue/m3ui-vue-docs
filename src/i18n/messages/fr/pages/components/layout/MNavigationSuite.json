@@ -34,7 +34,6 @@
  "ylbrvu18": "Action principale, p. ex. un MFab : dans l’en-tête du rail (ou du panneau latéral), ou flottant au-dessus de la barre (fabAlign). expanded comme dans menu (false au-dessus de la barre) : liez-le au expanded d’un MFab étendu",
  "u41b2moc": "Identifiant unique, utilisé dans modelValue",
  "7c8t0obj": "Nom de la destination",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Icône à l’état sélectionné, p. ex. un glyphe rempli (les exemples de Compose passent à une icône remplie)",
  "8oicdrox": "Remplace le fillSelected de la suite pour cet élément (un plus, absent de Compose)",
  "0tbxd8cl": "La place de l’élément dans un rail : en haut, au centre ou en bas, toutes en même temps (section de MNavigationRail). Les barres l’ignorent",

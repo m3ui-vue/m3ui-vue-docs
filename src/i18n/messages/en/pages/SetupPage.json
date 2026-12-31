@@ -84,6 +84,7 @@
  "h8r0cl99": "The expressive calendar and scheduler.",
  "ru5a8zpd": "Editors: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown",
  "tokwegta": "Tonal tiles with big corners instead of outlines, pill headers, morphing toolbar toggles (set expressive-contained per component for the framed look).",
+ "rc5ksczu": "The icon on a morphing shape, rounder corners on a tonal container when selected, and handles that turn into a shape while you connect them.",
  "zn2vvh79": "Tonal tiles with extra-large corners; panels side by side join into a group and the open one springs apart.",
  "y6evye88": "Bouncier springs for sheets, drawers, menus, MFab, MGauge… Unless you set motionScheme yourself.",
  "htkh1ks1": "Softer text on containers in light mode. Unless you set colorScheme yourself.",

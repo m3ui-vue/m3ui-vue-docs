@@ -22,12 +22,25 @@ const edges = ref<FlowEdge[]>([
   { id: 'e3', source: 'b', target: 'd', type: 'smoothstep' },
 ])
 
+const appNodes = ref<FlowNode[]>([
+  { id: 'web', type: 'app', position: { x: 0, y: 60 }, data: { label: 'Web', subtitle: 'nginx', icon: 'public', color: 'primary', status: 'success', statusLabel: 'Running' } },
+  { id: 'api', type: 'app', position: { x: 280, y: 0 }, data: { label: 'API', subtitle: 'Rust', icon: 'api', color: 'tertiary', status: 'warning', statusLabel: 'Slow' } },
+  { id: 'db', type: 'app', position: { x: 280, y: 130 }, data: { label: 'Database', subtitle: 'Postgres', icon: 'database', color: 'secondary', status: 'success', statusLabel: 'Running' } },
+])
+const appEdges = ref<FlowEdge[]>([
+  { id: 'a1', source: 'web', target: 'api' },
+  { id: 'a2', source: 'web', target: 'db' },
+])
+
 const props: PropDef[] = [
   { name: 'label', type: 'string', description: 'The title' },
   { name: 'subtitle', type: 'string', description: 'A second line' },
   { name: 'icon', type: 'string', description: 'A Material Symbol, in a colored square' },
   { name: 'variant', type: "'outlined' | 'filled' | 'elevated'", default: "'outlined'", description: 'The M3 card style' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'neutral'", default: "'primary'", description: "The icon square's color role" },
+  { name: 'expressive', type: 'boolean', default: 'false', description: 'The icon on a shape that morphs, and rounder corners that grow on a tonal container when selected, at the same size, with expressive handles. On with createM3UI({ expressive: true })' },
+  { name: 'status', type: "'success' | 'warning' | 'error' | 'info' | 'neutral'", description: 'A status dot on the icon' },
+  { name: 'statusLabel', type: 'string', description: "The status in words, for screen readers and the dot's tooltip" },
   { name: 'handles', type: "'both' | 'source' | 'target' | 'none'", default: "'both'", description: 'Which handles it draws' },
   { name: 'sourcePosition / targetPosition', type: "'top' | 'right' | 'bottom' | 'left'", description: "The handles' sides; default the node's, then MFlow's direction" },
 ]
@@ -97,6 +110,32 @@ const edges = ref<FlowEdge[]>([
                 <MIconButton icon="stop_circle" label="Stop" size="xs" />
               </div>
             </MFlowNode>
+          </template>
+        </MFlow>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="Hover and select them: the icon's shape morphs and the corners grow, and the node keeps its size. Its handles are bars that turn into a shape while you drag a connection. status puts a dot on the icon."
+      flush
+      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; fit-view>
+  <template #node-app=&quot;{ data }&quot;>
+    <MFlowNode expressive v-bind=&quot;data&quot; />
+  </template>
+</MFlow>`"
+      :script="`const nodes = ref<FlowNode[]>([
+  { id: 'web', type: 'app', position: { x: 0, y: 60 }, data: { label: 'Web', subtitle: 'nginx', icon: 'public', color: 'primary', status: 'success', statusLabel: 'Running' } },
+  // …
+])
+
+// Or for every node, the default ones included:
+app.use(createM3UI({ defaults: { MFlowNode: { expressive: true } } }))`"
+    >
+      <div class="p-4 sm:p-6">
+        <MFlow v-model:nodes="appNodes" v-model:edges="appEdges" fit-view class="h-[320px] rounded-xl border border-outline-variant">
+          <template #node-app="{ data }">
+            <MFlowNode expressive v-bind="data" />
           </template>
         </MFlow>
       </div>

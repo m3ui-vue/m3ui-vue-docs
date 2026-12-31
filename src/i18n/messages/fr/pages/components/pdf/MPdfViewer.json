@@ -1,4 +1,5 @@
 {
+ "0t4z3zq2": "Sa nature",
  "8byc4c6e": "Limites du zoom",
  "trroo943": "Le document est chargé",
  "93jtaru6": "Une visionneuse de PDF fondée sur pdf.js, d’après le PdfViewer d’Android et celui de Google Drive : des pages qui défilent en continu, rendues seulement à proximité de la vue, avec du texte sélectionnable et des liens actifs. Zoom sur la largeur, sur la page ou en pourcentage, avec Ctrl + molette, un pincement au pavé tactile ou à l’écran, ou un double-clic. La recherche marque tous les résultats dans le texte ; un panneau latéral affiche les miniatures et le sommaire ; un indicateur de page suit le défilement. Avec <0>annotate</0>, surlignez du texte, ajoutez des notes et dessinez, le tout conservé en JSON dans <1>v-model:annotations</1>. Disponible depuis le point d’entrée <2>/pdf</2>, avec <3>pdfjs-dist</3> installé.",
@@ -33,7 +34,6 @@
  "0dhvov5h": "Boutons supplémentaires à la fin de la barre supérieure. Props : { pdf } (l’état de usePdf)",
  "sm2u3qmk": "Affiché sans src",
  "d8u01ddt": "Les positions sont en points PDF depuis le coin inférieur gauche de la page : elles résistent donc au zoom et à la rotation",
- "0t4z3zq2": "Sa nature",
  "b7sysowc": "Page, à partir de 1",
  "ot62tt0q": "N’importe quelle couleur CSS",
  "dn36fy2x": "highlight : les lignes couvertes, et leur texte",

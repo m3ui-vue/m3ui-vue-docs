@@ -34,7 +34,6 @@
  "ylbrvu18": "Główne działanie, np. MFab: w nagłówku kolumny (lub panelu nawigacji) albo unoszące się nad paskiem (fabAlign). expanded jak w menu (nad paskiem false): powiąż je z expanded rozszerzonego MFab",
  "u41b2moc": "Unikalny identyfikator, używany w modelValue",
  "7c8t0obj": "Nazwa miejsca docelowego",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Ikona wybranego elementu, np. wypełniony glif (przykłady Compose zmieniają ją na wypełnioną)",
  "8oicdrox": "Nadpisuje fillSelected całego komponentu dla tego elementu (dodatek, którego nie ma w Compose)",
  "0tbxd8cl": "Położenie elementu w kolumnie: top, center lub bottom, także jednocześnie (section w MNavigationRail). Paski je ignorują",

@@ -34,7 +34,6 @@
  "ylbrvu18": "Ação principal, por exemplo um MFab: no cabeçalho da coluna (ou da gaveta), ou flutuando acima da barra (fabAlign). expanded como em menu (false acima da barra): vincule-o ao expanded de um MFab estendido",
  "u41b2moc": "Identificador único, usado em modelValue",
  "7c8t0obj": "Nome do destino",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Ícone enquanto selecionado, por exemplo um glifo preenchido (os exemplos do Compose trocam para um ícone preenchido)",
  "8oicdrox": "Substitui o fillSelected da suíte neste item (um extra, não existe no Compose)",
  "0tbxd8cl": "Onde o item fica em uma coluna: em cima, no centro ou embaixo, os três ao mesmo tempo (section do MNavigationRail). As barras o ignoram",

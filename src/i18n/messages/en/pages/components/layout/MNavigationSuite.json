@@ -34,7 +34,6 @@
  "ylbrvu18": "Primary action, e.g. an MFab: in the rail's (or drawer's) header, or floating above the bar (fabAlign). expanded as in menu (false above the bar): bind it to an extended MFab's expanded",
  "u41b2moc": "Unique identifier, used in modelValue",
  "7c8t0obj": "Destination name",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Icon while selected, e.g. a filled glyph (Compose's samples swap to a filled icon)",
  "8oicdrox": "Overrides the suite's fillSelected for this item (a plus, not in Compose)",
  "0tbxd8cl": "Where the item sits in a rail: top, center or bottom, all at once (MNavigationRail's section). The bars ignore it",

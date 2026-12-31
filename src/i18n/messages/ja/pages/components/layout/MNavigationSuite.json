@@ -34,7 +34,6 @@
  "ylbrvu18": "主要なアクション。例: MFab。レール（またはドロワー）のヘッダーに置くか、バーの上に浮かべる（fabAlign）。expanded は menu と同じ（バーの上では false）で、拡張 MFab の expanded にバインドする",
  "u41b2moc": "modelValue で使う一意の識別子",
  "7c8t0obj": "移動先の名前",
- "igear3xx": "Material Symbol",
  "so4g0eps": "選択中のアイコン。例: 塗りつぶしのグリフ（Compose のサンプルは塗りつぶしのアイコンに切り替える）",
  "8oicdrox": "この項目でスイートの fillSelected を上書きする（Compose にはない独自の追加機能）",
  "0tbxd8cl": "項目をレールのどこに置くか: 上、中央、下。同時に使える（MNavigationRail の section）。バーでは無視される",

@@ -2,8 +2,10 @@
  "l9xihqs5": "A connection point for nodes of your own (inside a <0>#node-<type></0> slot): drag from it to another node's handle to connect them. It sits centered on its node's side; move it anywhere with your own classes or style, since it's measured where it ends up. Give each one an <1>id</1> when a node has several. While a connection is dragged, the handle it would snap to turns primary, or error when <2>isValidConnection</2> refuses it. From <3>/flow</3>.",
  "qspu3x9q": "Typed Ports",
  "ugmmwbyt": "Nodes with a port per signal, stacked along the sides with classes. isValidConnection only lets video meet video and audio meet audio: try connecting the camera's audio to the mixer's video input.",
+ "k9i365p7": "Bars along the side that grow under the pointer. Drag from one: it turns into a shape, and so does the one it would land on, or it turns to the error color when they don't match. Edges end at the same point. An expressive MFlowNode sets it on its own handles.",
  "xkeau2th": "Source: edges leave from it. Target: edges arrive",
  "vc8ux5qi": "The side it sits centered on, and the way edges leave it; default from MFlow's direction. 'auto' sits in the node's middle (or where you place it) and each edge leaves or arrives on the side facing its other end: a junction dot, a hub",
  "j0850rhm": "Needed when a node has several of a type; edges name it in sourceHandle / targetHandle",
- "janhgfu0": "Off, it only anchors edges (and is drawn invisible), and a drag on it moves its node: turn it off while a handle-covered node is selected (a junction dot) to let it be moved. A tap on a connectable handle selects its node, a drag from it connects"
+ "janhgfu0": "Off, it only anchors edges (and is drawn invisible), and a drag on it moves its node: turn it off while a handle-covered node is selected (a junction dot) to let it be moved. A tap on a connectable handle selects its node, a drag from it connects",
+ "n09jgvdw": "A bar along the side that grows under the pointer and turns into a shape while a connection leaves from it or would land on it. An expressive MFlowNode sets it on its own; on with createM3UI({ expressive: true })"
 }

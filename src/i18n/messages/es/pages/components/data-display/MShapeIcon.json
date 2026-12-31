@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "Un icono sobre una de las formas expresivas de M3, en una sola pieza: la forma en un rol de color y el icono en su color de contenido. Se transforma bajo el puntero y mientras está seleccionado. No es un componente de M3: está hecho con <0>MShape</0> y los roles de color.",
+ "8dxln8rk": "Formas, colores y tamaños",
+ "bjtyrsr0": "Pasa el puntero sobre ellos. tonal usa el contenedor del rol; filled, el rol mismo.",
+ "cpfew51s": "Seleccionado desde afuera",
+ "1qwhnkas": "En una fila el puntero está sobre algo más que el icono, así que la fila decide cuándo: selected mantiene la forma activa.",
+ "m8n2rwwa": "Una de las 35 formas de M3",
+ "yts59x3d": "La forma en la que se transforma al pasar el puntero y mientras está seleccionado; false la deja quieta",
+ "swyktqra": "El rol de color; neutral es una superficie simple",
+ "jtyipoje": "tonal: el color de contenedor del rol; filled: el color del rol mismo",
+ "sm66kwy8": "Su ancho y alto, px",
+ "samsex56": "El tamaño del icono, px (por defecto, cerca de la mitad de size)",
+ "hcgk7ln3": "Mantiene activeShape y rellena el icono; también sirve para transformarlo cuando el puntero está sobre lo que lo contiene",
+ "wg4o0rs4": "Se transforma mientras el puntero está encima",
+ "lzp041xg": "Lo leen los lectores de pantalla; sin ella queda oculto para ellos",
+ "nklfvs2l": "En lugar del icono: iniciales, una imagen, un número"
+}

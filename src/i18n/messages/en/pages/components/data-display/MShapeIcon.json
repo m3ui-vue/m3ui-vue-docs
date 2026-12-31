@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "An icon on one of M3's expressive shapes, in one piece: the shape in a color role, the icon in its content color. It morphs under the pointer and while selected. Not an M3 component: it's built from <0>MShape</0> and the color roles.",
+ "8dxln8rk": "Shapes, Colors and Sizes",
+ "bjtyrsr0": "Hover them. tonal uses the role's container, filled the role itself.",
+ "cpfew51s": "Selected From Outside",
+ "1qwhnkas": "In a row the pointer is over more than the icon, so the row says when: selected holds the active shape.",
+ "m8n2rwwa": "One of M3's 35 shapes",
+ "yts59x3d": "The shape it morphs into on hover and while selected; false keeps it still",
+ "swyktqra": "The color role; neutral is a plain surface",
+ "jtyipoje": "tonal: the role's container color; filled: the role color itself",
+ "sm66kwy8": "Its width and height, px",
+ "samsex56": "The icon's size, px (default about half of size)",
+ "hcgk7ln3": "Holds activeShape and fills the icon; also the way to morph it when the pointer is over what contains it",
+ "wg4o0rs4": "Morphs while the pointer is over it",
+ "lzp041xg": "Read by screen readers; without it it's hidden from them",
+ "nklfvs2l": "Instead of the icon: initials, an image, a number"
+}

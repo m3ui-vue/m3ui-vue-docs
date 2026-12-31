@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "Ein Icon auf einer der expressiven Formen von M3, aus einem Stück: die Form in einer Farbrolle, das Icon in deren Inhaltsfarbe. Es morpht unter dem Zeiger und solange es ausgewählt ist. Keine M3-Komponente: Es besteht aus <0>MShape</0> und den Farbrollen.",
+ "8dxln8rk": "Formen, Farben und Größen",
+ "bjtyrsr0": "Fahr darüber. tonal nutzt den Container der Rolle, filled die Rolle selbst.",
+ "cpfew51s": "Von außen ausgewählt",
+ "1qwhnkas": "In einer Zeile ist der Zeiger über mehr als dem Icon, also bestimmt die Zeile, wann: selected hält die aktive Form.",
+ "m8n2rwwa": "Eine der 35 Formen von M3",
+ "yts59x3d": "Die Form, zu der es bei Hover und solange es ausgewählt ist morpht; false lässt es unbewegt",
+ "swyktqra": "Die Farbrolle; neutral ist eine schlichte Oberfläche",
+ "jtyipoje": "tonal: die Containerfarbe der Rolle; filled: die Rollenfarbe selbst",
+ "sm66kwy8": "Seine Breite und Höhe, px",
+ "samsex56": "Die Größe des Icons, px (Standard: etwa die Hälfte von size)",
+ "hcgk7ln3": "Hält activeShape und füllt das Icon; auch der Weg, es zu morphen, wenn der Zeiger über dem ist, was es enthält",
+ "wg4o0rs4": "Morpht, solange der Zeiger darüber ist",
+ "lzp041xg": "Wird von Screenreadern vorgelesen; ohne bleibt es für sie verborgen",
+ "nklfvs2l": "Statt des Icons: Initialen, ein Bild, eine Zahl"
+}

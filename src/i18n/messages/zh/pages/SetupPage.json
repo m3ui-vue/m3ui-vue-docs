@@ -84,6 +84,7 @@
  "h8r0cl99": "Expressive 风格的日历和日程表。",
  "ru5a8zpd": "编辑器：MCodeEditor、MJsonEditor、MDiffViewer、MJsonViewer、MTerminal、MLogViewer、MRichTextEditor、MSpreadsheet、MMarkdown",
  "tokwegta": "用大圆角的色调磁贴代替轮廓，胶囊形头部，会变形的工具栏切换按钮（要使用带外框的样式，请逐个组件设置 expressive-contained）。",
+ "rc5ksczu": "图标位于会变形的形状上，选中时采用色调容器和更圆的圆角，连接点在连接时会变成一个形状。",
  "zn2vvh79": "超大圆角的色调磁贴；并排的面板连成一组，打开的那个会弹开。",
  "y6evye88": "动作条、抽屉、菜单、MFab、MGauge… 使用回弹更强的弹簧。除非你自行设置了 motionScheme。",
  "htkh1ks1": "浅色模式下，容器上的文字更柔和。除非你自行设置了 colorScheme。",

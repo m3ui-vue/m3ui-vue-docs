@@ -17,6 +17,8 @@ const edges = ref<FlowEdge[]>([
   { id: 'v1', source: 'cam', sourceHandle: 'out-0', target: 'mix', targetHandle: 'in-0', markerEnd: 'none' },
   { id: 'a1', source: 'mic', sourceHandle: 'out-0', target: 'mix', targetHandle: 'in-2', markerEnd: 'none' },
 ])
+const moreNodes = ref<FlowNode[]>(nodes.value.map((n) => ({ ...n })))
+const moreEdges = ref<FlowEdge[]>(edges.value.map((e) => ({ ...e })))
 // Ports only connect to a port of the same kind
 const kindOf = (nodeId: string, handle: string | null) => {
   const d = nodes.value.find((n) => n.id === nodeId)?.data as { ins: string[]; outs: string[] }
@@ -30,6 +32,7 @@ const props: PropDef[] = [
   { name: 'position', type: "'top' | 'right' | 'bottom' | 'left' | 'auto'", description: "The side it sits centered on, and the way edges leave it; default from MFlow's direction. 'auto' sits in the node's middle (or where you place it) and each edge leaves or arrives on the side facing its other end: a junction dot, a hub" },
   { name: 'id', type: 'string', description: 'Needed when a node has several of a type; edges name it in sourceHandle / targetHandle' },
   { name: 'connectable', type: 'boolean', default: 'true', description: "Off, it only anchors edges (and is drawn invisible), and a drag on it moves its node: turn it off while a handle-covered node is selected (a junction dot) to let it be moved. A tap on a connectable handle selects its node, a drag from it connects" },
+  { name: 'expressive', type: 'boolean', default: 'false', description: 'A bar along the side that grows under the pointer and turns into a shape while a connection leaves from it or would land on it. An expressive MFlowNode sets it on its own; on with createM3UI({ expressive: true })' },
 ]
 </script>
 
@@ -100,6 +103,49 @@ const isValidConnection = (c: FlowConnection) => kindOf(c.source, c.sourceHandle
               <div v-for="(kind, i) in data.outs" :key="'out' + i" class="relative px-3 text-end text-body-small text-on-surface-variant">
                 {{ kind }}
                 <MFlowHandle :id="`out-${i}`" position="right" />
+              </div>
+            </div>
+          </template>
+        </MFlow>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive"
+      description="Bars along the side that grow under the pointer. Drag from one: it turns into a shape, and so does the one it would land on, or it turns to the error color when they don't match. Edges end at the same point. An expressive MFlowNode sets it on its own handles."
+      flush
+      :code="`<div class=&quot;p-4 sm:p-6&quot;>
+  <MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; :is-valid-connection=&quot;isValidConnection&quot; fit-view class=&quot;h-[360px] rounded-xl border border-outline-variant&quot;>
+    <template #node-device=&quot;{ data, selected }&quot;>
+      <div class=&quot;w-40 rounded-md border bg-surface-container-low py-2&quot; :class=&quot;selected ? 'border-primary' : 'border-outline-variant'&quot;>
+        <div class=&quot;px-3 pb-1 text-title-small&quot;>{{ data.label }}</div>
+        <div v-for=&quot;(kind, i) in data.ins&quot; :key=&quot;'in' + i&quot; class=&quot;relative px-3 text-body-small text-on-surface-variant&quot;>
+          {{ kind }}
+          <MFlowHandle expressive :id=&quot;\`in-\${i}\`&quot; type=&quot;target&quot; position=&quot;left&quot; />
+        </div>
+        <div v-for=&quot;(kind, i) in data.outs&quot; :key=&quot;'out' + i&quot; class=&quot;relative px-3 text-end text-body-small text-on-surface-variant&quot;>
+          {{ kind }}
+          <MFlowHandle expressive :id=&quot;\`out-\${i}\`&quot; position=&quot;right&quot; />
+        </div>
+      </div>
+    </template>
+  </MFlow>
+</div>`"
+      :script="`// The same nodes, edges and isValidConnection as above. Or for every handle and node in the app:
+app.use(createM3UI({ defaults: { MFlowNode: { expressive: true }, MFlowHandle: { expressive: true } } }))`"
+    >
+      <div class="p-4 sm:p-6">
+        <MFlow v-model:nodes="moreNodes" v-model:edges="moreEdges" :is-valid-connection="isValidConnection" fit-view class="h-[360px] rounded-xl border border-outline-variant">
+          <template #node-device="{ data, selected }">
+            <div class="w-40 rounded-md border bg-surface-container-low py-2" :class="selected ? 'border-primary' : 'border-outline-variant'">
+              <div class="px-3 pb-1 text-title-small">{{ data.label }}</div>
+              <div v-for="(kind, i) in data.ins" :key="'in' + i" class="relative px-3 text-body-small text-on-surface-variant">
+                {{ kind }}
+                <MFlowHandle expressive :id="`in-${i}`" type="target" position="left" />
+              </div>
+              <div v-for="(kind, i) in data.outs" :key="'out' + i" class="relative px-3 text-end text-body-small text-on-surface-variant">
+                {{ kind }}
+                <MFlowHandle expressive :id="`out-${i}`" position="right" />
               </div>
             </div>
           </template>

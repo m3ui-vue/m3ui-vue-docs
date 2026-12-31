@@ -84,6 +84,7 @@
  "h8r0cl99": "Expressive なカレンダーとスケジューラー。",
  "ru5a8zpd": "エディター: MCodeEditor, MJsonEditor, MDiffViewer, MJsonViewer, MTerminal, MLogViewer, MRichTextEditor, MSpreadsheet, MMarkdown",
  "tokwegta": "枠線の代わりに大きな角のトーナルのタイル、ピル型のヘッダー、モーフするツールバーのトグル（枠付きの見た目にするには、コンポーネントごとに expressive-contained を設定）。",
+ "rc5ksczu": "モーフするシェイプに載せたアイコン、選択時のトーナルなコンテナと丸みの増した角、接続中にシェイプへ変わるハンドル。",
  "zn2vvh79": "特大の角を持つトーナルのタイル。隣り合うパネルはグループとしてつながり、開いたパネルがスプリングで離れる。",
  "y6evye88": "シート、ドロワー、メニュー、MFab、MGauge などのスプリングがより弾む。motionScheme を自分で設定した場合を除く。",
  "htkh1ks1": "ライトモードで、コンテナ上のテキストがやわらかくなる。colorScheme を自分で設定した場合を除く。",

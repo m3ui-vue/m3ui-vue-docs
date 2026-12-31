@@ -1,4 +1,5 @@
 {
+ "0t4z3zq2": "Was sie ist",
  "8byc4c6e": "Zoomgrenzen",
  "trroo943": "Das Dokument wurde geladen",
  "93jtaru6": "Ein PDF-Viewer auf Basis von pdf.js, nach dem Vorbild von PdfViewer in Android und Google Drive: fortlaufend scrollende Seiten, nur in der Nähe der Ansicht gerendert, mit auswählbarem Text und funktionierenden Links. Zoome auf die Breite, die Seite oder einen Prozentwert, mit Strg + Mausrad, zwei Fingern auf Trackpad oder Touchscreen oder per Doppelklick. Die Suche markiert jeden Treffer im Text; ein Seitenpanel zeigt Vorschaubilder und die Gliederung; eine Seitenanzeige folgt dem Scrollen. Mit <0>annotate</0> kannst du Text markieren, Notizen hinzufügen und zeichnen, gespeichert als JSON in <1>v-model:annotations</1>. Verfügbar über den Einstiegspunkt <2>/pdf</2>, mit installiertem <3>pdfjs-dist</3>.",
@@ -33,7 +34,6 @@
  "0dhvov5h": "Zusätzliche Buttons am Ende der oberen Leiste. Props: { pdf } (der Zustand von usePdf)",
  "sm2u3qmk": "Sichtbar ohne src",
  "d8u01ddt": "Positionen sind in PDF-Punkten ab der linken unteren Ecke der Seite angegeben und überstehen so Zoom und Drehung",
- "0t4z3zq2": "Was sie ist",
  "b7sysowc": "Seite, ab 1 gezählt",
  "ot62tt0q": "Eine beliebige CSS-Farbe",
  "dn36fy2x": "highlight: die abgedeckten Zeilen und ihr Text",

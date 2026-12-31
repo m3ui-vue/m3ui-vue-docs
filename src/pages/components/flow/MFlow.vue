@@ -13,6 +13,9 @@ import type { EventDef } from '@/components/EventsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import FlowTrafficDemo from '@/components/demos/FlowTrafficDemo.vue'
+import FlowAvoidDemo from '@/components/demos/FlowAvoidDemo.vue'
+import FlowLevelsDemo from '@/components/demos/FlowLevelsDemo.vue'
 
 // ── Basic ───────────────────────────────────────────────────────────────────────────────────────────────
 const nodes = ref<FlowNode[]>([
@@ -232,6 +235,7 @@ const flowProps: PropDef[] = [
   { name: 'snapToGrid', type: 'boolean', default: 'false', description: 'Dragged nodes snap to the grid' },
   { name: 'minZoom / maxZoom', type: 'number', default: '0.2 / 4', description: 'Zoom limits' },
   { name: 'fitView', type: 'boolean', default: 'false', description: 'Fits the nodes in view once measured' },
+  { name: 'fitOptions', type: 'FlowFitOptions', description: 'Options for those fits (see Types). The fit button and the ! key take their padding from here too' },
   { name: 'wheel', type: "'pan' | 'zoom'", default: "'pan'", description: 'What the plain wheel does; Ctrl + wheel always zooms' },
   { name: 'zoomOnDoubleClick', type: 'boolean', default: 'true', description: 'A double click on the background zooms in' },
   { name: 'panOnDrag', type: 'boolean', default: 'true', description: 'Dragging the background pans; off, it draws a selection box' },
@@ -256,6 +260,9 @@ const flowProps: PropDef[] = [
   { name: 'dropIntoGroups', type: 'boolean', default: 'false', description: 'Nodes dropped on a group join it, and leave it when dropped outside' },
   { name: 'animate', type: 'boolean', default: 'true', description: 'Positions spring to their new place when changed from outside' },
   { name: 'edgeSpacing', type: 'number', default: '0', description: "smoothstep and step edges from different sources whose middle runs would lie on top of each other, running the same way, move apart by this many px, so two wires never read as one. Edges from the same output may share a run; edges with their own route stay put and the others keep off them. 0: off" },
+  { name: 'routing', type: "'direct' | 'avoid'", default: "'direct'", description: "avoid: smoothstep and step edges go around nodes and groups (not the groups their ends are in), again as nodes move, and runs of different sources sit edgeSpacing (default 10) apart. Edges with their own route keep it" },
+  { name: 'routingMargin', type: 'number', default: '20', description: 'With avoid, how far from the nodes edges run, px; in a narrower gap, as far as there is room' },
+  { name: 'levels', type: 'boolean | { far?, mid? }', default: 'false', description: 'Less detail in the nodes as the view zooms out, at the same size: true, or the zooms it changes at (far 0.4, mid 0.7)' },
   { name: 'getId', type: "(kind: 'node' | 'edge') => string", description: 'Ids for pasted nodes and new edges' },
   { name: 'label', type: 'string', description: "The canvas's accessible name" },
 ]
@@ -270,6 +277,8 @@ const flowEvents: EventDef[] = [
   { name: 'reroute', payload: '(edge)', description: 'A segment was dragged (edgesReroutable): the edge with its new route' },
   { name: 'insert', payload: '{ node, edge, connections }', description: 'A lone node was dropped onto an edge and spliced in (with autoConnect the edge becomes the two connections, keeping its look)' },
   { name: 'node-click / node-dblclick / node-contextmenu', payload: '(node, event)', description: 'On a node' },
+  { name: 'node-pointerenter / node-pointerleave', payload: '(node, event)', description: 'The pointer is over a node, the innermost one (out of a child, its group fires again). Not while something is dragged or the view moves: they catch up when it ends' },
+  { name: 'edge-pointerenter / edge-pointerleave', payload: '(edge, event)', description: 'The same for edges, their label included' },
   { name: 'node-drag-start / node-drag', payload: '(nodes, event)', description: 'While dragging' },
   { name: 'node-drag-stop', payload: '{ nodes, intersecting, event }', description: 'Dropped; intersecting are the nodes under the dragged one' },
   { name: 'edge-click / edge-dblclick / edge-contextmenu', payload: '(edge, event)', description: 'On an edge' },
@@ -280,7 +289,7 @@ const flowEvents: EventDef[] = [
 
 const flowSlots: SlotDef[] = [
   { name: 'default', description: 'Over the canvas: MFlowControls, MFlowMinimap, panels of yours. The canvas\'s gestures and wheel leave what\'s here alone, and useFlow() works inside. Props: { flow }' },
-  { name: 'node-<type>', description: 'Nodes of that type. Props: { node, data, selected, dragging }' },
+  { name: 'node-<type>', description: 'Nodes of that type. Props: { node, data, selected, dragging, level }' },
   { name: 'edge-<type>', description: 'Edges of that type, as SVG inside a <g>. Props: { edge, path, labelX, labelY, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, sourceAngle, targetAngle, sourceInset, targetInset, selected, highlighted }: the angles are the directions the path leaves and arrives in (for arrowPath), the insets how far an end sits inside a handle, highlighted that a dragged node would splice in' },
   { name: 'edge-label', description: "An edge's label instead of the chip. Props: { edge, selected }" },
   { name: 'empty', description: 'Shown while there are no nodes' },
@@ -293,12 +302,22 @@ const types: TypeDef[] = [
       { name: 'id', type: 'string', description: 'Unique id' },
       { name: 'type', type: 'string', description: "'default', 'input' (source only), 'output' (target only), 'circle' (a round vertex: data.label, color, badge, ring, size; its edges run center to center in any direction), 'group', or a #node-<type> slot" },
       { name: 'position', type: '{ x, y }', description: 'Top left corner; relative to the parent with parentId' },
-      { name: 'data', type: 'any', description: 'Yours; the default node shows label, subtitle and icon' },
+      { name: 'data', type: 'any', description: 'Yours; the default node shows label, subtitle, icon and status' },
       { name: 'width / height', type: 'number', description: 'A fixed size; otherwise measured (a group wraps its children)' },
       { name: 'parentId / extent', type: "string / 'parent'", description: 'The group it moves with; extent keeps it inside' },
       { name: 'sourcePosition / targetPosition', type: "'top' | 'right' | 'bottom' | 'left'", description: "The default node's handle sides" },
       { name: 'gridOffset', type: '{ x, y }', description: "With snapToGrid, what lands on the grid is its position plus this (default its corner): half its size puts its middle on the grid, e.g. a junction dot whose edges run along the grid lines" },
       { name: 'hidden, draggable, selectable, connectable, deletable, insertable, class', type: '…', description: 'Per node (insertable: false keeps it from splicing into an edge)' },
+    ],
+  },
+  {
+    name: 'FlowFitOptions',
+    fields: [
+      { name: 'padding', type: 'number | string | { top?, right?, bottom?, left? }', description: "Room on each side: a fraction of the view (default 0.1), '24px' or '10%', or a value per side (the ones left out keep 0.1). Two opposite sides never take more than 90% together. setCenter takes it too, with 0 by default" },
+      { name: 'nodes', type: 'string[]', description: 'Only these nodes' },
+      { name: 'minZoom / maxZoom', type: 'number', description: 'Limits for this fit' },
+      { name: 'align', type: "'center' | 'start'", description: "Where a graph that doesn't fit at minZoom sits" },
+      { name: 'animate', type: 'boolean', description: 'Default true' },
     ],
   },
   {
@@ -309,7 +328,10 @@ const types: TypeDef[] = [
       { name: 'type', type: 'string', description: "'bezier' (default), 'smoothstep', 'step', 'straight', or an #edge-<type> slot" },
       { name: 'pathType', type: "'bezier' | 'smoothstep' | 'step' | 'straight'", description: "For an #edge-<type> slot: how it's routed, which is the path the slot gets and where the edge is hit (default 'bezier')" },
       { name: 'label', type: 'string', description: 'A chip on the middle' },
-      { name: 'animated', type: "boolean | 'reverse'", description: 'Dashes flowing toward the target (reverse: toward the source)' },
+      { name: 'animated', type: "boolean | 'reverse' | 'dots'", description: 'Dashes flowing toward the target (reverse: toward the source), or dots traveling along the line' },
+      { name: 'flowSpeed / flowDensity', type: 'number', description: 'How fast it flows, px per second (default 25 for dashes, 60 for dots; negative runs back), and with dots how many every 100 px (default 2.5)' },
+      { name: 'emphasis', type: "'quiet' | 'normal' | 'strong'", description: 'quiet fades the line, the arrow and the label, and stops its animation; strong is thicker and drawn over the others (except #edge-<type> slots). Changes animate' },
+      { name: 'bundle', type: 'string', description: 'With routing="avoid", edges with the same one share a trunk and open up near their targets' },
       { name: 'color / width / dashed', type: 'string / number / boolean', description: 'Restyle the line without a slot: an M3 role (primary, tertiary, error, outline…) or any CSS color, a width in px, still dashes. Changes animate' },
       { name: 'labelTone', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'neutral'", description: "The label chip's color" },
       { name: 'markerEnd / markerStart', type: "'arrow' | 'arrow-closed' | 'none'", description: "Arrowheads (end defaults to 'arrow-closed')" },
@@ -450,6 +472,87 @@ const keepApart = ref(true)`"
       <div class="flex flex-col gap-3 p-4 sm:p-6">
         <label class="flex items-center gap-3 text-body-medium"><MSwitch v-model="keepApart" />Keep apart (edge-spacing 12)</label>
         <MFlow v-model:nodes="spaceNodes" v-model:edges="spaceEdges" :edge-spacing="keepApart ? 12 : 0" fit-view class="h-[360px] rounded-xl border border-outline-variant" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Traffic and Emphasis"
+      description="Dots that travel at the pace of each app's traffic (animated: 'dots', with flowSpeed and flowDensity). Hover a node or an edge: node-pointerenter and edge-pointerenter bring its edges forward (emphasis) and quiet the rest. Click a node: fitView centers it in what the panel leaves free, with a padding per side."
+      flush
+      :code="`<MFlow
+  ref=&quot;flow&quot;
+  v-model:nodes=&quot;nodes&quot;
+  :edges=&quot;edges&quot;
+  fit-view
+  @node-pointerenter=&quot;(n) => (over = edgesOf(n.id))&quot;
+  @node-pointerleave=&quot;over = null&quot;
+  @edge-pointerenter=&quot;(e) => (over = [e.id])&quot;
+  @edge-pointerleave=&quot;over = null&quot;
+  @node-click=&quot;pick&quot;
+>
+  <MFlowControls :lock=&quot;false&quot; />
+  <div v-if=&quot;picked&quot; class=&quot;absolute inset-y-3 end-3 w-[196px] …&quot;>…</div>
+</MFlow>`"
+      :script="`const traffic = { shop: 840, blog: 260, docs: 70 }
+const over = ref<string[] | null>(null)
+const edgesOf = (id: string) => (id === 'web' ? Object.keys(traffic) : [id])
+
+const edges = computed<FlowEdge[]>(() =>
+  Object.entries(traffic).map(([id, visits]) => ({
+    id, source: 'web', target: id, color: 'primary',
+    animated: 'dots',
+    flowSpeed: 30 + visits / 8,
+    flowDensity: 1 + visits / 200,
+    emphasis: !over.value ? 'normal' : over.value.includes(id) ? 'strong' : 'quiet',
+  })))
+
+function pick(node: FlowNode) {
+  picked.value = node
+  flow.value?.fitView({ nodes: [node.id], maxZoom: 1.2, padding: { right: '220px', left: 0.05 } })
+}`"
+    >
+      <div class="p-4 sm:p-6">
+        <FlowTrafficDemo />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Edges Around Nodes"
+      description="routing=&quot;avoid&quot; takes smoothstep and step edges around nodes and groups, a margin away, and again as you drag them. Edges with the same bundle share a trunk and open up near their targets."
+      flush
+      :code="`<MFlow v-model:nodes=&quot;nodes&quot; :edges=&quot;edges&quot; routing=&quot;avoid&quot; :routing-margin=&quot;24&quot; fit-view>
+  <MFlowControls :lock=&quot;false&quot; />
+</MFlow>`"
+      :script="`const edges: FlowEdge[] = [
+  { id: 'shop', source: 'nginx', target: 'shop', type: 'smoothstep', bundle: 'proxy' },
+  { id: 'blog', source: 'nginx', target: 'blog', type: 'smoothstep', bundle: 'proxy' },
+  { id: 'jobs', source: 'nginx', target: 'jobs', type: 'smoothstep', bundle: 'proxy' },
+  { id: 'c', source: 'cache', target: 'jobs', type: 'smoothstep' },
+]`"
+    >
+      <div class="p-4 sm:p-6">
+        <FlowAvoidDemo />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Detail by Zoom"
+      description="With levels the default node shows its icon and status big from far away, its name too from halfway, and everything up close, at the same size so the edges stay put. Nodes of your own get level in their slot."
+      flush
+      :code="`<MFlow v-model:nodes=&quot;nodes&quot; v-model:edges=&quot;edges&quot; levels>
+  <!-- Nodes of your own -->
+  <template #node-app=&quot;{ data, level }&quot;>
+    <MyApp :app=&quot;data&quot; :compact=&quot;level !== 'near'&quot; />
+  </template>
+</MFlow>`"
+      :script="`// The zooms it changes at, if the defaults don't suit: :levels=&quot;{ far: 0.4, mid: 0.7 }&quot;
+const nodes = ref<FlowNode[]>([
+  { id: 'shop', position: { x: 0, y: 0 }, data: { label: 'Shop', subtitle: 'Server 1', icon: 'storefront', status: 'success', statusLabel: 'Running' } },
+  // …
+])`"
+    >
+      <div class="p-4 sm:p-6">
+        <FlowLevelsDemo />
       </div>
     </ComponentDemo>
 

@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "Um ícone sobre uma das formas expressivas do M3, em uma só peça: a forma em um papel de cor, o ícone na cor de conteúdo dela. Ele se transforma sob o cursor e enquanto está selecionado. Não é um componente do M3: é feito com <0>MShape</0> e os papéis de cor.",
+ "8dxln8rk": "Formas, cores e tamanhos",
+ "bjtyrsr0": "Passe o cursor sobre eles. tonal usa o contêiner do papel; filled, o próprio papel.",
+ "cpfew51s": "Selecionado de fora",
+ "1qwhnkas": "Em uma linha, o cursor está sobre mais do que o ícone, então é a linha que diz quando: selected mantém a forma ativa.",
+ "m8n2rwwa": "Uma das 35 formas do M3",
+ "yts59x3d": "A forma em que se transforma ao passar o cursor e enquanto está selecionado; false o deixa parado",
+ "swyktqra": "O papel de cor; neutral é uma superfície simples",
+ "jtyipoje": "tonal: a cor do contêiner do papel; filled: a própria cor do papel",
+ "sm66kwy8": "Sua largura e altura, px",
+ "samsex56": "O tamanho do ícone, px (padrão: cerca de metade de size)",
+ "hcgk7ln3": "Mantém activeShape e preenche o ícone; também serve para transformá-lo quando o cursor está sobre o que o contém",
+ "wg4o0rs4": "Transforma-se enquanto o cursor está sobre ele",
+ "lzp041xg": "Lido pelos leitores de tela; sem ele, fica oculto para eles",
+ "nklfvs2l": "No lugar do ícone: iniciais, uma imagem, um número"
+}

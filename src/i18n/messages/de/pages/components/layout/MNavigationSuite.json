@@ -34,7 +34,6 @@
  "ylbrvu18": "Hauptaktion, z. B. ein MFab: im Kopfbereich der Rail (oder des Drawers) oder schwebend über der Leiste (fabAlign). expanded wie bei menu (false über der Leiste): Binde es an expanded eines erweiterten MFab",
  "u41b2moc": "Eindeutige Kennung, die in modelValue verwendet wird",
  "7c8t0obj": "Name des Ziels",
- "igear3xx": "Material Symbol",
  "so4g0eps": "Icon im ausgewählten Zustand, z. B. ein gefülltes Zeichen (die Beispiele von Compose wechseln zu einem gefüllten Icon)",
  "8oicdrox": "Überschreibt fillSelected der Suite für diesen Eintrag (ein Extra, nicht in Compose)",
  "0tbxd8cl": "Wo der Eintrag in einer Rail sitzt: oben, in der Mitte oder unten, auch alles zugleich (section von MNavigationRail). Die Leisten ignorieren es",

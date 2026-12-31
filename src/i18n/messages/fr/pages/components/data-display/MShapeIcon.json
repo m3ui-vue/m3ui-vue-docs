@@ -1,0 +1,17 @@
+{
+ "okmoigr9": "Une icône sur l’une des formes expressives de M3, d’un seul tenant : la forme dans un rôle de couleur, l’icône dans sa couleur de contenu. Elle se transforme sous le pointeur et tant qu’elle est sélectionnée. Ce n’est pas un composant M3 : elle est construite avec <0>MShape</0> et les rôles de couleur.",
+ "8dxln8rk": "Formes, couleurs et tailles",
+ "bjtyrsr0": "Survolez-les. tonal utilise le conteneur du rôle, filled le rôle lui-même.",
+ "cpfew51s": "Sélection depuis l’extérieur",
+ "1qwhnkas": "Dans une ligne, le pointeur survole plus que l’icône : c’est donc la ligne qui décide quand, et selected maintient la forme active.",
+ "m8n2rwwa": "L’une des 35 formes de M3",
+ "yts59x3d": "La forme qu’elle prend au survol et tant qu’elle est sélectionnée ; false la laisse immobile",
+ "swyktqra": "Le rôle de couleur ; neutral est une simple surface",
+ "jtyipoje": "tonal : la couleur de conteneur du rôle ; filled : la couleur du rôle elle-même",
+ "sm66kwy8": "Sa largeur et sa hauteur, px",
+ "samsex56": "La taille de l’icône, px (par défaut, environ la moitié de size)",
+ "hcgk7ln3": "Maintient activeShape et remplit l’icône ; sert aussi à la transformer quand le pointeur survole ce qui la contient",
+ "wg4o0rs4": "Se transforme tant que le pointeur la survole",
+ "lzp041xg": "Lu par les lecteurs d’écran ; sans lui, elle leur est masquée",
+ "nklfvs2l": "À la place de l’icône : des initiales, une image, un nombre"
+}

@@ -34,7 +34,6 @@
  "ylbrvu18": "主要操作，例如 MFab：位于侧边导航栏（或抽屉）的头部，或悬浮在底部导航栏上方（fabAlign）。expanded 与 menu 中的相同（在底部导航栏上方时为 false）：可将它绑定到扩展 MFab 的 expanded",
  "u41b2moc": "唯一标识符，用于 modelValue",
  "7c8t0obj": "目标页面名称",
- "igear3xx": "Material Symbol",
  "so4g0eps": "选中时的图标，例如填充样式的字形（Compose 的示例会换成填充图标）",
  "8oicdrox": "为该项覆盖导航套件的 fillSelected（额外提供，Compose 中没有）",
  "0tbxd8cl": "该项在侧边导航栏中的位置：顶部、居中或底部，可同时使用（MNavigationRail 的 section）。底部导航栏会忽略它",

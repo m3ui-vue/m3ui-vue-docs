@@ -1,4 +1,5 @@
 {
+ "0t4z3zq2": "Rodzaj adnotacji",
  "8byc4c6e": "Granice powiększenia",
  "trroo943": "Dokument został załadowany",
  "93jtaru6": "Przeglądarka PDF na pdf.js, wzorowana na PdfViewer z Androida i na Dysku Google: strony przewijają się w sposób ciągły, renderowane są tylko te w pobliżu widoku, tekst można zaznaczać, a linki działają. Powiększaj do szerokości, do strony lub o wybrany procent, za pomocą Ctrl + kółka myszy, gestu szczypania na gładziku lub ekranie albo dwukrotnego kliknięcia. Wyszukiwanie oznacza wszystkie trafienia w tekście; panel boczny pokazuje miniatury i spis treści; wskaźnik strony podąża za przewijaniem. Z <0>annotate</0> możesz wyróżniać tekst, dodawać notatki i rysować, a wszystko jest przechowywane jako JSON w <1>v-model:annotations</1>. Dostępna z punktu wejścia <2>/pdf</2>, po zainstalowaniu <3>pdfjs-dist</3>.",
@@ -33,7 +34,6 @@
  "0dhvov5h": "Dodatkowe przyciski na końcu górnego paska. Propsy: { pdf } (stan z usePdf)",
  "sm2u3qmk": "Wyświetlany, gdy nie ma src",
  "d8u01ddt": "Pozycje są w punktach PDF od lewego dolnego rogu strony, więc nie zmieniają się przy powiększaniu i obracaniu",
- "0t4z3zq2": "Rodzaj adnotacji",
  "b7sysowc": "Strona numerowana od 1",
  "ot62tt0q": "Dowolny kolor CSS",
  "dn36fy2x": "highlight: wiersze, które obejmuje, i ich tekst",

@@ -34,7 +34,6 @@
  "ylbrvu18": "주요 작업. 예: MFab. 레일(또는 드로어)의 헤더에 놓이거나 바 위에 떠 있음(fabAlign). expanded는 menu와 동일(바 위에서는 false): 확장형 MFab의 expanded에 바인딩",
  "u41b2moc": "고유 식별자, modelValue에 사용",
  "7c8t0obj": "목적지 이름",
- "igear3xx": "Material Symbol",
  "so4g0eps": "선택된 동안의 아이콘. 예: 채워진 글리프(Compose의 샘플은 채워진 아이콘으로 교체)",
  "8oicdrox": "이 항목에서 스위트의 fillSelected 재정의(Compose에는 없는 추가 기능)",
  "0tbxd8cl": "레일에서 항목이 놓이는 위치: 위, 가운데, 아래를 동시에 사용 가능(MNavigationRail의 section). 바에서는 무시",

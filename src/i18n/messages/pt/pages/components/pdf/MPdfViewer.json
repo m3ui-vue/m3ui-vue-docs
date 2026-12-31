@@ -1,4 +1,5 @@
 {
+ "0t4z3zq2": "O que ela é",
  "8byc4c6e": "Limites do zoom",
  "trroo943": "O documento foi carregado",
  "93jtaru6": "Um visualizador de PDF sobre o pdf.js, inspirado no PdfViewer do Android e no do Google Drive: páginas com rolagem contínua, renderizadas só perto da área visível, com texto selecionável e links que funcionam. Ajuste o zoom à largura, à página ou a uma porcentagem, com Ctrl + roda do mouse, a pinça no trackpad ou na tela, ou um clique duplo. A pesquisa marca todas as correspondências no texto; um painel lateral mostra as miniaturas e o sumário; um indicador de página acompanha a rolagem. Com <0>annotate</0>, destaque texto, adicione notas e desenhe, tudo guardado como JSON em <1>v-model:annotations</1>. Disponível no ponto de entrada <2>/pdf</2>, com <3>pdfjs-dist</3> instalado.",
@@ -33,7 +34,6 @@
  "0dhvov5h": "Botões extras no fim da barra superior. Props: { pdf } (o estado de usePdf)",
  "sm2u3qmk": "Exibido quando não há src",
  "d8u01ddt": "As posições são em pontos de PDF a partir do canto inferior esquerdo da página, então resistem ao zoom e à rotação",
- "0t4z3zq2": "O que ela é",
  "b7sysowc": "Página, a partir de 1",
  "ot62tt0q": "Qualquer cor CSS",
  "dn36fy2x": "highlight: as linhas que cobre e o texto delas",
