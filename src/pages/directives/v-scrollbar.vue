@@ -33,25 +33,28 @@ const types: TypeDef[] = [
     fields: [
       { name: '(none) / true', type: 'undefined | true', description: 'The indicator, on the axes the element scrolls on' },
       { name: 'false', type: 'false', description: "Off: the browser's scrollbar comes back (same as { disabled: true })" },
-      { name: "'indicator' / 'interactive'", type: 'string', description: 'Same as { mode }' },
+      { name: "'indicator' / 'interactive' / 'expressive'", type: 'string', description: 'Same as { mode }' },
       { name: '{ … }', type: 'ScrollbarDirectiveOptions', description: 'Several settings at once' },
     ],
   },
   {
     name: 'ScrollbarDirectiveOptions',
     fields: [
-      { name: 'mode', type: "'indicator' | 'interactive'", description: "'indicator' (default): thin and visual only, like Compose's nonInteractiveScrollbar. 'interactive': drag the thumb, or press the track to jump there and keep dragging, like interactiveScrollbar" },
+      { name: 'mode', type: "'indicator' | 'interactive' | 'expressive'", description: "'indicator' (default): thin and visual only, like Compose's nonInteractiveScrollbar. 'interactive': drag the thumb, or press the track to jump there and keep dragging, like interactiveScrollbar. 'expressive' (not Material 3): thin while scrolling, wider with the mouse near the edge, to drag it" },
       { name: 'direction', type: "'auto' | 'vertical' | 'horizontal' | 'both'", description: "Which axes get one; 'auto' (default) follows the element's overflow-x / overflow-y" },
       { name: 'fade', type: 'boolean', description: 'Show it only while scrolling (and while a mouse is over the interactive one), fading out after (default true)' },
-      { name: 'thickness', type: 'number', description: 'px (default 4 indicator, 8 interactive)' },
+      { name: 'thickness', type: 'number', description: 'px (default 4 indicator and expressive, 8 interactive)' },
+      { name: 'expandedThickness', type: 'number', description: "'expressive': px with the mouse on it or while dragging (default 10)" },
+      { name: 'hoverArea', type: 'number', description: "'expressive': how close to the edge the mouse widens it, px (default 16)" },
+      { name: 'collapseDelay', type: 'number', description: "'expressive': ms after the mouse leaves before it gets thin again, and then fades (default 400)" },
       { name: 'thumbMinLength', type: 'number', description: 'Shortest the thumb gets, px (default 24)' },
       { name: 'thumbMaxLengthFraction', type: 'number', description: 'Longest the thumb gets, as a fraction of the track (default 0.9)' },
       { name: 'fadeDelay', type: 'number', description: 'ms after the last scroll before it fades (default 400)' },
       { name: 'fadeDuration', type: 'number', description: 'ms the fade lasts (default 250)' },
       { name: 'mainAxisInset', type: 'number', description: 'Gap at both ends of the track, px (default 2)' },
-      { name: 'crossAxisInset', type: 'number', description: 'Gap from the edge, px (default 0 indicator, 2 interactive)' },
+      { name: 'crossAxisInset', type: 'number', description: 'Gap from the edge, px (default 0 indicator, 2 interactive and expressive)' },
       { name: 'thumbColor', type: 'string', description: "Any CSS color (default var(--color-outline)); M3's opacities go on top: 70%, 80% hovered, 95% pressed" },
-      { name: 'trackColor', type: 'string', description: 'Any CSS color (default transparent)' },
+      { name: 'trackColor', type: 'string', description: 'Any CSS color (default transparent; expressive, on-surface at 10%, shown only while wide)' },
       { name: 'colors', type: 'string | ScrollbarColors', description: "Compose's InteractiveScrollbarColors: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }, each any CSS color used as given (no opacity on top); one left out keeps its default (thumbColor above at M3's opacities, the trackColor above). Win over thumbColor / trackColor. A string is the same as thumbColor. The indicator uses thumbColor and trackColor" },
       { name: 'onThumbInteraction', type: '(i: ScrollbarThumbInteraction) => void', description: "Called on each interaction with the interactive thumb, as Compose emits them into thumbInteractionSource: { axis: 'vertical' | 'horizontal', type, state: { hovered, pressed, dragged } }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one until it drags the thumb" },
       { name: 'thumbState', type: 'ScrollbarThumbStates', description: "{ vertical?: { hovered, pressed, dragged }, horizontal?: … }: draws that thumb in this state instead of its own, as a hoisted thumbInteractionSource does (to preview states, or to mirror onThumbInteraction back). Look only: it doesn't wake a faded scrollbar" },
@@ -130,6 +133,24 @@ const messages = Array.from({ length: 30 }, (_, i) => ({
 }))`"
     >
       <ul v-scrollbar="'interactive'" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
+        <li v-for="(m, i) in messages" :key="i" class="px-4 py-3 text-body-large">{{ i + 1 }}. {{ m.text }}</li>
+      </ul>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Expressive Scrollbar"
+      description="'expressive' is our own, not a Material 3 scrollbar: thin while you scroll, and with the mouse near the edge it widens and shows its track, to drag the thumb or press to jump. It stays wide while you drag. Touch never widens it."
+      :code="`<ul v-scrollbar=&quot;'expressive'&quot; class=&quot;h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface&quot;>
+  <li v-for=&quot;(m, i) in messages&quot; :key=&quot;i&quot; class=&quot;px-4 py-3 text-body-large&quot;>{{ i + 1 }}. {{ m.text }}</li>
+</ul>`"
+      :script="`import { vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const messages = Array.from({ length: 30 }, (_, i) => ({
+  from: ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis'][i % 6]!,
+  text: ['Lunch tomorrow?', 'Draft attached', 'Build is green', 'Re: the release', 'Photos from Saturday', 'Quick question'][i % 6]!,
+}))`"
+    >
+      <ul v-scrollbar="'expressive'" class="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-outline-variant bg-surface">
         <li v-for="(m, i) in messages" :key="i" class="px-4 py-3 text-body-large">{{ i + 1 }}. {{ m.text }}</li>
       </ul>
     </ComponentDemo>
