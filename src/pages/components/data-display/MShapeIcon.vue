@@ -65,7 +65,7 @@ const slots: SlotDef[] = [{ name: 'default', description: 'Instead of the icon: 
       title="Selected From Outside"
       description="In a row the pointer is over more than the icon, so the row says when: selected holds the active shape."
       :code="`<MList class=&quot;w-full max-w-sm&quot;>
-  <MListItem v-for=&quot;s in services&quot; :key=&quot;s.id&quot; :title=&quot;s.label&quot; clickable :selected=&quot;picked === s.id&quot; @click=&quot;picked = s.id&quot;>
+  <MListItem v-for=&quot;s in services&quot; :key=&quot;s.id&quot; :title=&quot;s.label&quot; clickable :active=&quot;picked === s.id&quot; @click=&quot;picked = s.id&quot;>
     <template #leading>
       <MShapeIcon :icon=&quot;s.icon&quot; :shape=&quot;s.shape&quot; :color=&quot;s.color&quot; :size=&quot;40&quot; :selected=&quot;picked === s.id&quot; />
     </template>
@@ -82,7 +82,7 @@ const services = [
 ] as const`"
     >
       <MList class="w-full max-w-sm">
-        <MListItem v-for="s in services" :key="s.id" :title="s.label" clickable :selected="picked === s.id" @click="picked = s.id">
+        <MListItem v-for="s in services" :key="s.id" :title="s.label" clickable :active="picked === s.id" @click="picked = s.id">
           <template #leading>
             <MShapeIcon :icon="s.icon" :shape="s.shape" :color="s.color" :size="40" :selected="picked === s.id" />
           </template>

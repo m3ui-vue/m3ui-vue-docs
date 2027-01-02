@@ -219,8 +219,8 @@ const open = ref(false)`"
       description="Open multiple windows — clicking or dragging a window brings it to the front automatically."
       :code="`<div class=&quot;relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low&quot;>
   <div class=&quot;absolute start-4 top-4 flex gap-2&quot;>
-    <MButton v-if=&quot;!win1&quot; variant=&quot;tonal&quot; size=&quot;small&quot; @click=&quot;win1 = true&quot;>Notes</MButton>
-    <MButton v-if=&quot;!win2&quot; variant=&quot;tonal&quot; size=&quot;small&quot; @click=&quot;win2 = true&quot;>Calculator</MButton>
+    <MButton v-if=&quot;!win1&quot; variant=&quot;tonal&quot; size=&quot;sm&quot; @click=&quot;win1 = true&quot;>Notes</MButton>
+    <MButton v-if=&quot;!win2&quot; variant=&quot;tonal&quot; size=&quot;sm&quot; @click=&quot;win2 = true&quot;>Calculator</MButton>
   </div>
   <MWindow
     v-model=&quot;win1&quot;
@@ -257,8 +257,8 @@ const win2 = ref(false)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
         <div class="absolute start-4 top-4 flex gap-2">
-          <MButton v-if="!windowMulti1" variant="tonal" size="small" @click="windowMulti1 = true">Notes</MButton>
-          <MButton v-if="!windowMulti2" variant="tonal" size="small" @click="windowMulti2 = true">Calculator</MButton>
+          <MButton v-if="!windowMulti1" variant="tonal" size="sm" @click="windowMulti1 = true">Notes</MButton>
+          <MButton v-if="!windowMulti2" variant="tonal" size="sm" @click="windowMulti2 = true">Calculator</MButton>
         </div>
         <MWindow
           v-model="windowMulti1"

@@ -44,7 +44,7 @@ const positionProps: PropDef[] = [
         </MBadge>
       </MAbsolute>
       <MAbsolute :bottom=&quot;12&quot; :left=&quot;12&quot;>
-        <MButton size=&quot;small&quot; variant=&quot;tonal&quot; label=&quot;Action&quot; />
+        <MButton size=&quot;sm&quot; variant=&quot;tonal&quot;>Action</MButton>
       </MAbsolute>
     </MRelative>
   </div>
@@ -62,7 +62,7 @@ const positionProps: PropDef[] = [
             </MBadge>
           </MAbsolute>
           <MAbsolute :bottom="12" :left="12">
-            <MButton size="small" variant="tonal" label="Action" />
+            <MButton size="sm" variant="tonal">Action</MButton>
           </MAbsolute>
         </MRelative>
       </div>

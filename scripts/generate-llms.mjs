@@ -261,7 +261,7 @@ function guideMd(file, url) {
 
 const components = new Map(api.components.map((c) => [c.name, c]))
 const values = new Map(api.values.map((v) => [v.name, v]))
-const extraHosts = { MRadio: 'MRadioGroup', MSnackbar: 'useToast' }
+const extraHosts = { MRadio: 'MRadioGroup', MSnackbar: 'useToast', MStatStripItem: 'MStatStrip' }
 
 const pages = [] // { name, section, url, md, docs, summary }
 for (const { section, names } of order) {

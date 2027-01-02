@@ -56,8 +56,8 @@ const sectionSlots: SlotDef[] = [
       :code="`<template>
   <MSection title=&quot;Notifications&quot; subtitle=&quot;Configure how you receive alerts&quot;>
     <template #actions>
-      <MButton variant=&quot;text&quot; size=&quot;small&quot;>Mark all read</MButton>
-      <MButton size=&quot;small&quot;>Settings</MButton>
+      <MButton variant=&quot;text&quot; size=&quot;sm&quot;>Mark all read</MButton>
+      <MButton size=&quot;sm&quot;>Settings</MButton>
     </template>
     <MCard variant=&quot;outlined&quot; class=&quot;p-4&quot;>Notification preferences</MCard>
   </MSection>
@@ -67,8 +67,8 @@ const sectionSlots: SlotDef[] = [
       <div class="w-full">
         <MSection title="Notifications" subtitle="Configure how you receive alerts">
           <template #actions>
-            <MButton variant="text" size="small">Mark all read</MButton>
-            <MButton size="small">Settings</MButton>
+            <MButton variant="text" size="sm">Mark all read</MButton>
+            <MButton size="sm">Settings</MButton>
           </template>
           <MCard variant="outlined" class="p-4">Notification preferences</MCard>
         </MSection>
