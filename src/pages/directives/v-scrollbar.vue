@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { MCard, MIcon, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
+import { computed, ref } from 'vue'
+import { MCard, MIcon, MScheme, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -25,6 +25,33 @@ const stateColorsOptions = {
   },
   onThumbInteraction: (i: { type: string }) => (lastInteraction.value = i.type),
 }
+
+const light = 'bg-primary-fixed-dim text-on-primary-fixed'
+const deep = 'bg-on-primary-fixed-variant text-primary-fixed'
+const sections = [
+  { palette: 'red', bg: deep },
+  { palette: 'orange', bg: light },
+  { palette: 'purple', bg: deep },
+  { palette: 'lime', bg: light },
+  { palette: 'blue', bg: deep },
+  { palette: 'teal', bg: light },
+  { palette: 'magenta', bg: deep },
+  { palette: 'amber', bg: light },
+  { palette: 'green', bg: deep },
+  { palette: 'monochrome', bg: light },
+]
+// Where each section is, and a tone between its text and its background
+const measure = (el: HTMLElement) => {
+  const top = el.getBoundingClientRect().top + el.clientTop - el.scrollTop
+  return [...el.querySelectorAll<HTMLElement>('[data-band]')].map((s) => {
+    const r = s.getBoundingClientRect()
+    const { color, backgroundColor } = getComputedStyle(s)
+    const mix = (n: number) => `color-mix(in oklab, ${color} ${n}%, ${backgroundColor})`
+    return { start: r.top - top, end: r.bottom - top, thumbColor: mix(80), trackColor: mix(18) }
+  })
+}
+const withBands = ref(true)
+const bandOptions = computed(() => ({ mode: 'expressive' as const, fade: false, bands: withBands.value ? measure : undefined }))
 
 const types: TypeDef[] = [
   {
@@ -56,6 +83,7 @@ const types: TypeDef[] = [
       { name: 'thumbColor', type: 'string', description: "Any CSS color (default var(--color-outline)); M3's opacities go on top: 70%, 80% hovered, 95% pressed" },
       { name: 'trackColor', type: 'string', description: 'Any CSS color (default transparent; expressive, on-surface at 10%, shown only while wide)' },
       { name: 'colors', type: 'string | ScrollbarColors', description: "Compose's InteractiveScrollbarColors: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }, each any CSS color used as given (no opacity on top); one left out keeps its default (thumbColor above at M3's opacities, the trackColor above). Win over thumbColor / trackColor. A string is the same as thumbColor. The indicator uses thumbColor and trackColor" },
+      { name: 'bands', type: 'ScrollbarBand[] | ((el, axis) => ScrollbarBand[])', description: "Stretches of the content with their own colors, { start, end, thumbColor, trackColor? } in px from the start of the content along the scrollbar's axis, or a function (el, axis) => bands that measures them. M3's opacities go on top of thumbColor; outside the bands, the usual colors" },
       { name: 'onThumbInteraction', type: '(i: ScrollbarThumbInteraction) => void', description: "Called on each interaction with the interactive thumb, as Compose emits them into thumbInteractionSource: { axis: 'vertical' | 'horizontal', type, state: { hovered, pressed, dragged } }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one until it drags the thumb" },
       { name: 'thumbState', type: 'ScrollbarThumbStates', description: "{ vertical?: { hovered, pressed, dragged }, horizontal?: … }: draws that thumb in this state instead of its own, as a hoisted thumbInteractionSource does (to preview states, or to mirror onThumbInteraction back). Look only: it doesn't wake a faded scrollbar" },
       { name: 'disabled', type: 'boolean', description: "Gives the browser's scrollbar back while true" },
@@ -235,6 +263,63 @@ const options = {
       </ul>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="A scrollbar that follows the page's colors"
+      description="bands gives stretches of the content their own scrollbar colors, so it contrasts with sections of any color, and the cut lines up with the page's. Each section here is an MScheme. The function mixes the section's text color into its background, for a tone that stands out from both in any theme."
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <label class=&quot;flex items-center gap-3 text-body-medium&quot;>
+    <MSwitch v-model=&quot;withBands&quot; />
+    bands
+  </label>
+  <div v-scrollbar=&quot;bandOptions&quot; class=&quot;h-96 overflow-y-auto rounded-xl&quot;>
+    <MScheme v-for=&quot;s in sections&quot; :key=&quot;s.palette&quot; :palette=&quot;s.palette&quot;>
+      <section data-band class=&quot;flex h-36 items-center justify-center text-headline-small&quot; :class=&quot;s.bg&quot;>{{ s.palette }}</section>
+    </MScheme>
+  </div>
+</div>`"
+      :script="`import { computed, ref } from 'vue'
+import { MScheme, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const light = 'bg-primary-fixed-dim text-on-primary-fixed'
+const deep = 'bg-on-primary-fixed-variant text-primary-fixed'
+const sections = [
+  { palette: 'red', bg: deep },
+  { palette: 'orange', bg: light },
+  { palette: 'purple', bg: deep },
+  { palette: 'lime', bg: light },
+  { palette: 'blue', bg: deep },
+  { palette: 'teal', bg: light },
+  { palette: 'magenta', bg: deep },
+  { palette: 'amber', bg: light },
+  { palette: 'green', bg: deep },
+  { palette: 'monochrome', bg: light },
+]
+// Where each section is, and a tone between its text and its background
+const measure = (el: HTMLElement) => {
+  const top = el.getBoundingClientRect().top + el.clientTop - el.scrollTop
+  return [...el.querySelectorAll<HTMLElement>('[data-band]')].map((s) => {
+    const r = s.getBoundingClientRect()
+    const { color, backgroundColor } = getComputedStyle(s)
+    const mix = (n: number) => \`color-mix(in oklab, \${color} \${n}%, \${backgroundColor})\`
+    return { start: r.top - top, end: r.bottom - top, thumbColor: mix(80), trackColor: mix(18) }
+  })
+}
+const withBands = ref(true)
+const bandOptions = computed(() => ({ mode: 'expressive' as const, fade: false, bands: withBands.value ? measure : undefined }))`"
+    >
+      <div class="flex w-full max-w-md flex-col gap-3">
+        <label class="flex items-center gap-3 text-body-medium">
+          <MSwitch v-model="withBands" />
+          bands
+        </label>
+        <div v-scrollbar="bandOptions" class="h-96 overflow-y-auto rounded-xl">
+          <MScheme v-for="s in sections" :key="s.palette" :palette="s.palette">
+            <section data-band class="flex h-36 items-center justify-center text-headline-small" :class="s.bg">{{ s.palette }}</section>
+          </MScheme>
+        </div>
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
@@ -244,6 +329,7 @@ const options = {
         <li>A port of Compose's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">Modifier.nonInteractiveScrollbar</code> and <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">Modifier.interactiveScrollbar</code>: same sizes, insets, outline opacities, fade delay and duration</li>
         <li>The track is drawn inside the element (absolutely positioned; a static element gets <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">position: relative</code>), so it doesn't work on elements without children, like a textarea</li>
         <li>It follows the element's size and its content's (a ResizeObserver), and puts itself back if the content is replaced</li>
+        <li>A bands function reads colors already resolved: the scrollbar sits outside each section and can't see its variables. It runs again when sizes change, and when the page's theme or palette does (once more as the transition ends), never while scrolling. For any other change, set the options again. A section that is an image needs its color given by hand</li>
         <li>For a ready-made scroll area with a fixed or maximum height, MScrollable's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop does the same</li>
       </ul>
     </MCard>

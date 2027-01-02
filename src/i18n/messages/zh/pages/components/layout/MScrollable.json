@@ -16,7 +16,9 @@
  "drhq1paq": "浏览器的滚动条、Material 3 仅供查看的细长指示器、Material 3 的交互式滚动条（拖动滑块，按下轨道可跳转），或不显示。'expressive'（非 Material 3）：滚动时很细，鼠标靠近边缘时变宽，可拖动",
  "uzrjr0o7": "使用指示器或交互式滚动条时，仅在滚动时显示（设为 false 则始终可见）。悬停在交互式滚动条上也会让它保持可见",
  "g0vmi4pb": "滚动条颜色。传入 CSS 颜色是简写：滑块使用该颜色，不透明度为 Material 3 的 70%（悬停 80%，按下或拖动 95%）。传入对象则对应 Compose 的 InteractiveScrollbarColors，每个颜色都按原样使用：{ thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }；省略的保持默认值（上述不透明度的 outline，以及透明轨道）。指示器使用 thumbColor 和 trackColor",
+ "fyec4wsc": "带有自己颜色的内容段：{ start, end, thumbColor, trackColor? }，单位为 px，沿滚动条轴线从内容起点算起；或用函数 (el, axis) => bands 测量。thumbColor 会叠加 M3 的不透明度；各段之外使用常规颜色",
  "znuy8m7e": "交互式滚动条滑块在各轴上的状态，{ vertical?: { hovered, pressed, dragged }, horizontal?: … }（v-model:thumb-state，对应 Compose 中提升的 thumbInteractionSource）。绑定后，它也会控制滑块的外观，因此可从外部设置状态来预览（仅限外观：关闭 scrollbarFade 才能看到）",
  "rlev32q8": "与交互式滚动条滑块的每次交互，与 Compose 发送到 thumbInteractionSource 的相同：{ axis, type, state }，type 为 hover-enter、hover-exit、press、release、press-cancel、drag-start、drag-stop、drag-cancel 之一。按下轨道不算（滑块到达指针下方并开始移动后，会成为拖动）",
- "nsnyddnt": "每次交互后滑块的状态（v-model:thumb-state）"
+ "nsnyddnt": "每次交互后滑块的状态（v-model:thumb-state）",
+ "v66l00hg": "scrollbarBands 为函数时：重新测量，用于颜色变了而尺寸未变的情况"
 }

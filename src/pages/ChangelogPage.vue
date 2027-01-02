@@ -23,6 +23,7 @@ const versions: Version[] = [
     changes: {
       added: [
         'v-scrollbar and MScrollable: expressive, a scrollbar that is thin while scrolling and widens with the mouse near it',
+        'v-scrollbar bands and MScrollable scrollbarBands: a scrollbar that takes the colors of the sections beside it',
       ],
       fixed: [
         'MScrollable and v-scrollbar: the scrollbar shook on a fast scroll, on phones above all',

@@ -4,6 +4,7 @@ import { MScrollable, MCard, MText, MBox, MFlex } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
+import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -15,12 +16,17 @@ const scrollableProps: PropDef[] = [
   { name: 'scrollbar', type: "'native' | 'indicator' | 'interactive' | 'expressive' | 'none'", default: "'native'", description: "The browser's scrollbar, Material 3's thin visual-only indicator, Material 3's interactive scrollbar (drag the thumb, press the track to jump), or none. 'expressive' (not Material 3): thin while scrolling, wider with the mouse near the edge, to drag it" },
   { name: 'scrollbarFade', type: 'boolean', default: 'true', description: 'With the indicator or the interactive scrollbar: show it only while scrolling (false keeps it visible). Hovering the interactive one keeps it visible too' },
   { name: 'scrollbarColors', type: 'string | ScrollbarColors', description: "Scrollbar colors. A CSS color is the shorthand: the thumb in that color at Material 3's 70% (80% hovered, 95% pressed or dragged). An object is Compose's InteractiveScrollbarColors, each color used as given: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }; any left out keeps its default (outline at those opacities, a transparent track). The indicator uses thumbColor and trackColor" },
+  { name: 'scrollbarBands', type: 'ScrollbarBand[] | ((el, axis) => ScrollbarBand[])', description: "Stretches of the content with their own colors, { start, end, thumbColor, trackColor? } in px from the start of the content along the scrollbar's axis, or a function (el, axis) => bands that measures them. M3's opacities go on top of thumbColor; outside the bands, the usual colors" },
   { name: 'thumbState', type: 'ScrollbarThumbStates', description: "The interactive thumb's state per axis, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, Compose's hoisted thumbInteractionSource). Bound, it also drives the thumb's look, so a state set from outside previews it (look only: turn scrollbarFade off to see it)" },
 ]
 
 const scrollableEvents = [
   { name: 'thumbInteraction', description: "Each interaction with the interactive scrollbar's thumb, as Compose emits them into its thumbInteractionSource: { axis, type, state }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one (it becomes a drag once the thumb is under the pointer and it moves)" },
   { name: 'update:thumbState', description: "The thumbs' states after each interaction (v-model:thumb-state)" },
+]
+
+const exposed = [
+  { name: 'Exposed', fields: [{ name: 'measureBands', type: '() => void', description: "With scrollbarBands as a function: measures them again, when their colors changed and no size did" }] },
 ]
 
 const thumbState = ref<Record<string, { hovered?: boolean; pressed?: boolean; dragged?: boolean }>>({})
@@ -250,6 +256,9 @@ const demoColors = {
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="scrollableEvents" />
+
+    <h3 class="mb-3 mt-6 text-title-large font-medium">Methods</h3>
+    <TypesTable :types="exposed" />
 
     <ComponentPager current="MScrollable" />
   </div>

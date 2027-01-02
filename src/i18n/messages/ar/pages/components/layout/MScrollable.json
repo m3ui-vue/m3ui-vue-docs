@@ -16,7 +16,9 @@
  "drhq1paq": "شريط تمرير المتصفح، أو مؤشر Material 3 الرفيع للعرض فقط، أو شريط التمرير التفاعلي من Material 3 (اسحب المقبض، أو اضغط المسار للقفز)، أو بلا شريط. و'expressive' (ليس من Material 3): رفيع أثناء التمرير، وأعرض عندما تقترب الفأرة من الحافة، لسحبه",
  "uzrjr0o7": "مع المؤشر أو شريط التمرير التفاعلي: يظهر أثناء التمرير فقط (false تُبقيه ظاهرًا). وتمرير المؤشر فوق الشريط التفاعلي يُبقيه ظاهرًا أيضًا",
  "g0vmi4pb": "ألوان شريط التمرير. لون CSS هو الصيغة المختصرة: المقبض بذلك اللون بعتامة 70% من Material 3 (80% عند تمرير المؤشر، و95% عند الضغط أو السحب). أما الكائن فهو InteractiveScrollbarColors من Compose، ويُستخدم كل لون فيه كما هو: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }؛ وما يُترك منها يحتفظ بقيمته الافتراضية (outline بدرجات العتامة تلك، ومسار شفاف). ويستخدم المؤشر thumbColor وtrackColor",
+ "fyec4wsc": "أجزاء من المحتوى بألوانها الخاصة، { start, end, thumbColor, trackColor? } بوحدة px من بداية المحتوى على محور الشريط، أو دالة (el, axis) => bands تقيسها. تُطبَّق درجات شفافية M3 على thumbColor؛ وخارج الأجزاء تبقى الألوان المعتادة",
  "znuy8m7e": "حالة المقبض التفاعلي لكل محور، { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state، أي thumbInteractionSource المرفوع إلى الأصل في Compose). وعند ربطها تتحكم أيضًا في مظهر المقبض، فالحالة المضبوطة من الخارج تعطي معاينة له (المظهر فقط: أوقف scrollbarFade لتراها)",
  "rlev32q8": "كل تفاعل مع مقبض شريط التمرير التفاعلي، كما يُطلقه Compose في thumbInteractionSource: { axis, type, state }، وtype إحدى القيم hover-enter وhover-exit وpress وrelease وpress-cancel وdrag-start وdrag-stop وdrag-cancel. والضغط على المسار لا يُعد تفاعلًا (بل يصير سحبًا حين يصبح المقبض تحت المؤشر ويتحرك)",
- "nsnyddnt": "حالات المقابض بعد كل تفاعل (v-model:thumb-state)"
+ "nsnyddnt": "حالات المقابض بعد كل تفاعل (v-model:thumb-state)",
+ "v66l00hg": "عندما تكون scrollbarBands دالة: تعيد قياسها إذا تغيّرت ألوانها دون أي حجم"
 }

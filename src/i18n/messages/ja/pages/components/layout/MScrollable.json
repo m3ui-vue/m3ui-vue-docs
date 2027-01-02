@@ -16,7 +16,9 @@
  "drhq1paq": "ブラウザーのスクロールバー、Material 3 の表示専用の細いインジケーター、Material 3 のインタラクティブなスクロールバー（つまみをドラッグ、トラックを押して移動）、またはなし。'expressive'（Material 3 にはない）: スクロール中は細く、マウスが端に近づくと太くなり、ドラッグできる",
  "uzrjr0o7": "インジケーターまたはインタラクティブなスクロールバーを、スクロール中だけ表示する（false では表示したまま）。インタラクティブなものはホバー中も表示される",
  "g0vmi4pb": "スクロールバーの色。CSS カラーを渡すと簡略指定になり、つまみをその色と Material 3 の不透明度 70%（ホバー時 80%、押下とドラッグ時 95%）で描く。オブジェクトは Compose の InteractiveScrollbarColors で、各色を指定どおりに使う: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }。省略した色はデフォルト（同じ不透明度の outline、透明なトラック）のまま。インジケーターは thumbColor と trackColor を使う",
+ "fyec4wsc": "独自の色を持つコンテンツの区間。{ start, end, thumbColor, trackColor? } をスクロールバーの軸に沿ったコンテンツ先頭からの px で指定するか、それを測る関数 (el, axis) => bands を渡す。thumbColor には M3 の不透明度が適用され、区間の外は通常の色",
  "znuy8m7e": "インタラクティブなつまみの軸ごとの状態。{ vertical?: { hovered, pressed, dragged }, horizontal?: … }（v-model:thumb-state、Compose の hoist された thumbInteractionSource）。バインドするとつまみの見た目も制御するので、外から設定した状態をプレビューできる（見た目のみ。確認するには scrollbarFade をオフにする）",
  "rlev32q8": "インタラクティブなスクロールバーのつまみに対する各操作。Compose が thumbInteractionSource に発行するものと同じ: { axis, type, state }。type は hover-enter、hover-exit、press、release、press-cancel、drag-start、drag-stop、drag-cancel のいずれか。トラックを押した場合は含まれない（つまみがポインターの下に来て動き始めるとドラッグになる）",
- "nsnyddnt": "各操作の後のつまみの状態（v-model:thumb-state）"
+ "nsnyddnt": "各操作の後のつまみの状態（v-model:thumb-state）",
+ "v66l00hg": "scrollbarBands が関数のとき: 区間を測り直す。サイズは変わらず色だけが変わったときに使う"
 }

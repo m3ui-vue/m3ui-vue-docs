@@ -16,7 +16,9 @@
  "drhq1paq": "브라우저의 스크롤바, 표시 전용인 Material 3의 얇은 표시기, Material 3의 대화형 스크롤바(썸을 드래그하거나 트랙을 눌러 이동), 또는 없음. 'expressive'(Material 3 아님): 스크롤하는 동안 얇고, 마우스가 가장자리에 가까워지면 넓어져 드래그 가능",
  "uzrjr0o7": "표시기나 대화형 스크롤바를 스크롤하는 동안에만 표시(false이면 계속 표시). 대화형 스크롤바는 호버하는 동안에도 계속 표시",
  "g0vmi4pb": "스크롤바 색상. CSS 색상은 단축 표기: 썸이 그 색상에 Material 3의 불투명도 70%(호버 시 80%, 누르거나 드래그할 때 95%)로 표시. 객체는 각 색상을 지정한 그대로 쓰는 Compose의 InteractiveScrollbarColors: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }. 생략한 값은 기본값 유지(같은 불투명도의 outline, 투명한 트랙). 표시기는 thumbColor와 trackColor를 사용",
+ "fyec4wsc": "고유한 색을 가진 콘텐츠 구간. 스크롤바 축을 따라 콘텐츠 시작점부터의 px로 { start, end, thumbColor, trackColor? }를 지정하거나, 구간을 측정하는 함수 (el, axis) => bands. thumbColor에는 M3의 불투명도가 적용되며, 구간 밖은 기본 색",
  "znuy8m7e": "축별 대화형 썸의 상태, { vertical?: { hovered, pressed, dragged }, horizontal?: … }(v-model:thumb-state, Compose의 호이스팅된 thumbInteractionSource). 바인딩하면 썸의 모습도 이 값을 따르므로 외부에서 상태를 설정해 미리 볼 수 있음(모습만 해당. 보려면 scrollbarFade를 끌 것)",
  "rlev32q8": "Compose가 thumbInteractionSource로 내보내는 것과 같은, 대화형 스크롤바 썸과의 상호작용 하나하나: { axis, type, state }. type은 hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel 중 하나. 트랙을 누르는 것은 포함되지 않음(썸이 포인터 아래로 온 뒤 포인터가 움직이면 드래그가 됨)",
- "nsnyddnt": "상호작용할 때마다의 썸 상태(v-model:thumb-state)"
+ "nsnyddnt": "상호작용할 때마다의 썸 상태(v-model:thumb-state)",
+ "v66l00hg": "scrollbarBands가 함수일 때: 크기는 그대로이고 색만 바뀌었을 때 구간을 다시 측정"
 }

@@ -16,7 +16,9 @@
  "drhq1paq": "The browser's scrollbar, Material 3's thin visual-only indicator, Material 3's interactive scrollbar (drag the thumb, press the track to jump), or none. 'expressive' (not Material 3): thin while scrolling, wider with the mouse near the edge, to drag it",
  "uzrjr0o7": "With the indicator or the interactive scrollbar: show it only while scrolling (false keeps it visible). Hovering the interactive one keeps it visible too",
  "g0vmi4pb": "Scrollbar colors. A CSS color is the shorthand: the thumb in that color at Material 3's 70% (80% hovered, 95% pressed or dragged). An object is Compose's InteractiveScrollbarColors, each color used as given: { thumbColor, hoveredThumbColor, pressedThumbColor, draggedThumbColor, trackColor }; any left out keeps its default (outline at those opacities, a transparent track). The indicator uses thumbColor and trackColor",
+ "fyec4wsc": "Stretches of the content with their own colors, { start, end, thumbColor, trackColor? } in px from the start of the content along the scrollbar's axis, or a function (el, axis) => bands that measures them. M3's opacities go on top of thumbColor; outside the bands, the usual colors",
  "znuy8m7e": "The interactive thumb's state per axis, { vertical?: { hovered, pressed, dragged }, horizontal?: … } (v-model:thumb-state, Compose's hoisted thumbInteractionSource). Bound, it also drives the thumb's look, so a state set from outside previews it (look only: turn scrollbarFade off to see it)",
  "rlev32q8": "Each interaction with the interactive scrollbar's thumb, as Compose emits them into its thumbInteractionSource: { axis, type, state }, type one of hover-enter, hover-exit, press, release, press-cancel, drag-start, drag-stop, drag-cancel. A press on the track isn't one (it becomes a drag once the thumb is under the pointer and it moves)",
- "nsnyddnt": "The thumbs' states after each interaction (v-model:thumb-state)"
+ "nsnyddnt": "The thumbs' states after each interaction (v-model:thumb-state)",
+ "v66l00hg": "With scrollbarBands as a function: measures them again, when their colors changed and no size did"
 }
