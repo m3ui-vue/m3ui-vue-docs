@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MCard, MIcon, MScheme, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
+import { MButton, MCard, MIcon, MScheme, MSwitch, vScrollbar } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
@@ -52,6 +52,22 @@ const measure = (el: HTMLElement) => {
 }
 const withBands = ref(true)
 const bandOptions = computed(() => ({ mode: 'expressive' as const, fade: false, bands: withBands.value ? measure : undefined }))
+const names = ['red', 'orange', 'purple', 'lime', 'blue', 'teal', 'magenta', 'amber', 'green', 'pink', 'cyan', 'monochrome']
+let nextId = 0
+const block = () => {
+  const i = nextId++
+  return { id: i, palette: names[i % names.length]!, bg: i % 2 ? light : deep, height: 120 }
+}
+const blocks = ref([block(), block(), block(), block()])
+const addBlock = () => blocks.value.push(block())
+const removeBlock = () => blocks.value.shift()
+const resizeBlocks = () => blocks.value.forEach((b) => (b.height = 64 + Math.round(Math.random() * 200)))
+const recolorBlocks = () => blocks.value.forEach((b) => {
+  b.palette = names[(names.indexOf(b.palette) + 1) % names.length]!
+})
+const options = ref({ mode: 'expressive' as const, fade: false, bands: measure })
+// Assigning the options again measures again
+const remeasure = () => { options.value = { ...options.value } }
 
 const types: TypeDef[] = [
   {
@@ -320,6 +336,83 @@ const bandOptions = computed(() => ({ mode: 'expressive' as const, fade: false, 
       </div>
     </ComponentDemo>
 
+    <ComponentDemo
+      title="Bands that change"
+      description="Add or remove sections, resize them or change their colors: the function measures again and the scrollbar follows, also while the sizes animate. New sections slide in with a transform, which changes no size, so the example measures again when that ends."
+      :code="`<div class=&quot;flex w-full max-w-md flex-col gap-3&quot;>
+  <div class=&quot;flex flex-wrap gap-2&quot;>
+    <MButton size=&quot;sm&quot; variant=&quot;tonal&quot; icon=&quot;add&quot; @click=&quot;addBlock&quot;>Add</MButton>
+    <MButton size=&quot;sm&quot; variant=&quot;tonal&quot; icon=&quot;remove&quot; :disabled=&quot;blocks.length < 2&quot; @click=&quot;removeBlock&quot;>Remove</MButton>
+    <MButton size=&quot;sm&quot; variant=&quot;tonal&quot; icon=&quot;height&quot; @click=&quot;resizeBlocks&quot;>Resize</MButton>
+    <MButton size=&quot;sm&quot; variant=&quot;tonal&quot; icon=&quot;palette&quot; @click=&quot;recolorBlocks&quot;>Recolor</MButton>
+  </div>
+  <div v-scrollbar=&quot;options&quot; class=&quot;h-96 overflow-y-auto rounded-xl bg-surface-container&quot; @transitionend=&quot;remeasure&quot;>
+    <MScheme v-for=&quot;b in blocks&quot; :key=&quot;b.id&quot; :palette=&quot;b.palette&quot;>
+      <section
+        data-band
+        class=&quot;flex items-center justify-center text-title-large transition-[height,translate] duration-500 starting:translate-y-16&quot;
+        :class=&quot;b.bg&quot;
+        :style=&quot;{ height: \`\${b.height}px\` }&quot;
+      >
+        {{ b.palette }} · {{ b.height }}px
+      </section>
+    </MScheme>
+  </div>
+</div>`"
+      :script="`import { ref } from 'vue'
+import { MButton, MScheme, vScrollbar } from '@m3ui-vue/m3ui-vue'
+
+const light = 'bg-primary-fixed-dim text-on-primary-fixed'
+const deep = 'bg-on-primary-fixed-variant text-primary-fixed'
+// Where each section is, and a tone between its text and its background
+const measure = (el: HTMLElement) => {
+  const top = el.getBoundingClientRect().top + el.clientTop - el.scrollTop
+  return [...el.querySelectorAll<HTMLElement>('[data-band]')].map((s) => {
+    const r = s.getBoundingClientRect()
+    const { color, backgroundColor } = getComputedStyle(s)
+    const mix = (n: number) => \`color-mix(in oklab, \${color} \${n}%, \${backgroundColor})\`
+    return { start: r.top - top, end: r.bottom - top, thumbColor: mix(80), trackColor: mix(18) }
+  })
+}
+const names = ['red', 'orange', 'purple', 'lime', 'blue', 'teal', 'magenta', 'amber', 'green', 'pink', 'cyan', 'monochrome']
+let nextId = 0
+const block = () => {
+  const i = nextId++
+  return { id: i, palette: names[i % names.length]!, bg: i % 2 ? light : deep, height: 120 }
+}
+const blocks = ref([block(), block(), block(), block()])
+const addBlock = () => blocks.value.push(block())
+const removeBlock = () => blocks.value.shift()
+const resizeBlocks = () => blocks.value.forEach((b) => (b.height = 64 + Math.round(Math.random() * 200)))
+const recolorBlocks = () => blocks.value.forEach((b) => {
+  b.palette = names[(names.indexOf(b.palette) + 1) % names.length]!
+})
+const options = ref({ mode: 'expressive' as const, fade: false, bands: measure })
+// Assigning the options again measures again
+const remeasure = () => { options.value = { ...options.value } }`"
+    >
+      <div class="flex w-full max-w-md flex-col gap-3">
+        <div class="flex flex-wrap gap-2">
+          <MButton size="sm" variant="tonal" icon="add" @click="addBlock">Add</MButton>
+          <MButton size="sm" variant="tonal" icon="remove" :disabled="blocks.length < 2" @click="removeBlock">Remove</MButton>
+          <MButton size="sm" variant="tonal" icon="height" @click="resizeBlocks">Resize</MButton>
+          <MButton size="sm" variant="tonal" icon="palette" @click="recolorBlocks">Recolor</MButton>
+        </div>
+        <div v-scrollbar="options" class="h-96 overflow-y-auto rounded-xl bg-surface-container" @transitionend="remeasure">
+          <MScheme v-for="b in blocks" :key="b.id" :palette="b.palette">
+            <section
+              data-band
+              class="flex items-center justify-center text-title-large transition-[height,translate] duration-500 starting:translate-y-16"
+              :class="b.bg"
+              :style="{ height: `${b.height}px` }"
+            >
+              {{ b.palette }} · {{ b.height }}px
+            </section>
+          </MScheme>
+        </div>
+      </div>
+    </ComponentDemo>
+
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
@@ -330,6 +423,8 @@ const bandOptions = computed(() => ({ mode: 'expressive' as const, fade: false, 
         <li>The track is drawn inside the element (absolutely positioned; a static element gets <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">position: relative</code>), so it doesn't work on elements without children, like a textarea</li>
         <li>It follows the element's size and its content's (a ResizeObserver), and puts itself back if the content is replaced</li>
         <li>A bands function reads colors already resolved: the scrollbar sits outside each section and can't see its variables. It runs again when sizes change, and when the page's theme or palette does (once more as the transition ends), never while scrolling. For any other change, set the options again. A section that is an image needs its color given by hand</li>
+        <li>It also measures again when an MScheme in the content changes its colors. What it can't see is a change with no new size: a section recolored on hover, or moved with a transform by an entrance animation. Measure again yourself, in the second case on transitionend or animationend</li>
+        <li>To measure again with v-scrollbar, assign the options again: <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">options.value = { ...options.value }</code>. MScrollable has <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">measureBands()</code> for it</li>
         <li>For a ready-made scroll area with a fixed or maximum height, MScrollable's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">scrollbar</code> prop does the same</li>
       </ul>
     </MCard>

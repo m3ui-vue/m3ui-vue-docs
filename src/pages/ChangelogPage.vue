@@ -19,7 +19,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '2.7.0',
-    date: 'Unreleased',
+    date: '2027-01-02',
     changes: {
       added: [
         'v-scrollbar and MScrollable: expressive, a scrollbar that is thin while scrolling and widens with the mouse near it',
@@ -28,6 +28,7 @@ const versions: Version[] = [
       fixed: [
         'MScrollable and v-scrollbar: the scrollbar shook on a fast scroll, on phones above all',
         'MScrollable and v-scrollbar: the scrollbar stayed on its side when the page changed direction',
+        'MScrollable and v-scrollbar: a horizontal scrollbar with nothing to scroll showed up when the container got narrower',
         'MRouteTransition: inside <RouterView v-slot> the view didn\'t change on navigation',
         'Expressive menus with groups: content from a parent slot\'s arguments stayed old',
       ],
